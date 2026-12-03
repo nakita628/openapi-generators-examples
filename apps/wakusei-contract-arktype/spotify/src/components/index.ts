@@ -414,10 +414,10 @@ export const PlaylistTrackObjectSchema = type({
   'is_local?': type('boolean').describe(
     'Whether this track or episode is a [local file](/documentation/web-api/concepts/playlists/#local-files) or not.\n',
   ),
-  'item?': type(type(TrackObjectSchema).and({ type: "'TrackObject'" }))
+  'item?': type(type(TrackObjectSchema).and({ type: "'track'" }))
     .or(type(EpisodeObjectSchema).and({ type: "'EpisodeObject'" }))
     .describe('Information about the track or episode.'),
-  'track?': type(type(TrackObjectSchema).and({ type: "'TrackObject'" }))
+  'track?': type(type(TrackObjectSchema).and({ type: "'track'" }))
     .or(type(EpisodeObjectSchema).and({ type: "'EpisodeObject'" }))
     .describe('**Deprecated:** Use `item` instead. Information about the track or episode.\n'),
 })
@@ -425,11 +425,11 @@ export const PlaylistTrackObjectSchema = type({
 export type PlaylistTrackObjectSchema = typeof PlaylistTrackObjectSchema.infer
 
 export const QueueObjectSchema = type({
-  'currently_playing?': type(type(TrackObjectSchema).and({ type: "'TrackObject'" }))
+  'currently_playing?': type(type(TrackObjectSchema).and({ type: "'track'" }))
     .or(type(EpisodeObjectSchema).and({ type: "'EpisodeObject'" }))
     .describe('The currently playing track or episode. Can be `null`.'),
   'queue?': type(
-    type(type(TrackObjectSchema).and({ type: "'TrackObject'" })).or(
+    type(type(TrackObjectSchema).and({ type: "'track'" })).or(
       type(EpisodeObjectSchema).and({ type: "'EpisodeObject'" }),
     ),
   )
@@ -500,7 +500,7 @@ export const CurrentlyPlayingContextObjectSchema = type({
     'Progress into the currently playing track or episode. Can be `null`.',
   ),
   'is_playing?': type('boolean').describe('If something is currently playing, return `true`.'),
-  'item?': type(type(TrackObjectSchema).and({ type: "'TrackObject'" }))
+  'item?': type(type(TrackObjectSchema).and({ type: "'track'" }))
     .or(type(EpisodeObjectSchema).and({ type: "'EpisodeObject'" }))
     .describe('The currently playing track or episode. Can be `null`.'),
   'currently_playing_type?': type('string').describe(
@@ -1468,7 +1468,7 @@ export const CurrentlyPlayingObjectSchema = type({
     'Progress into the currently playing track or episode. Can be `null`.',
   ),
   'is_playing?': type('boolean').describe('If something is currently playing, return `true`.'),
-  'item?': type(type(TrackObjectSchema).and({ type: "'TrackObject'" }))
+  'item?': type(type(TrackObjectSchema).and({ type: "'track'" }))
     .or(type(EpisodeObjectSchema).and({ type: "'EpisodeObject'" }))
     .describe('The currently playing track or episode. Can be `null`.'),
   'currently_playing_type?': type('string').describe(

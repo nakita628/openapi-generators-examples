@@ -17,14 +17,30 @@ export const partnerSdkHandler = new Hono()
     sValidator(
       'json',
       v.pipe(
-        v.record(v.string(), v.pipe(v.string(), v.maxCodePoints(2000))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 5),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) => v.safeParse(v.pipe(v.string(), v.maxCodePoints(2000)), value).success,
+            ),
+          ),
+        ),
         v.description('The moderation metadata attached to the message'),
       ),
     ),
     sValidator(
       'form',
       v.pipe(
-        v.record(v.string(), v.pipe(v.string(), v.maxCodePoints(2000))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 5),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) => v.safeParse(v.pipe(v.string(), v.maxCodePoints(2000)), value).success,
+            ),
+          ),
+        ),
         v.description('The moderation metadata attached to the message'),
       ),
     ),

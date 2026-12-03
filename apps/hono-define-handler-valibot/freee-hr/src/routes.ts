@@ -12146,7 +12146,7 @@ export const getApiV1CompaniesCompanyIdEmployeesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -12161,7 +12161,7 @@ export const getApiV1CompaniesCompanyIdEmployeesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -12171,13 +12171,20 @@ export const getApiV1CompaniesCompanyIdEmployeesHandler = defineHandler({
         v.metadata({ examples: [0] }),
       ),
     ),
-    with_no_payroll_calculation: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    with_no_payroll_calculation: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
   }),
   response: v.array(ApiV1CompaniesEmployeeSerializerSchema),
@@ -12220,7 +12227,7 @@ export const getApiV1EmployeesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -12235,7 +12242,7 @@ export const getApiV1EmployeesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -12245,13 +12252,20 @@ export const getApiV1EmployeesHandler = defineHandler({
         v.metadata({ examples: [0] }),
       ),
     ),
-    with_no_payroll_calculation: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    with_no_payroll_calculation: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
   }),
   response: ApiV1EmployeesIndexSerializerSchema,
@@ -12425,7 +12439,7 @@ export const getApiV1EmployeesEmployeeIdHealthInsuranceRuleHandler = defineHandl
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -12440,7 +12454,7 @@ export const getApiV1EmployeesEmployeeIdHealthInsuranceRuleHandler = defineHandl
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -12453,7 +12467,7 @@ export const getApiV1EmployeesEmployeeIdHealthInsuranceRuleHandler = defineHandl
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 2000, maximum: 2100 }),
+        v.metadata({ type: 'integer', minimum: 2000, maximum: 2100, examples: [2021] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -12466,7 +12480,7 @@ export const getApiV1EmployeesEmployeeIdHealthInsuranceRuleHandler = defineHandl
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 12 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 12, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -12485,7 +12499,7 @@ export const putApiV1EmployeesEmployeeIdHealthInsuranceRuleHandler = defineHandl
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -12700,7 +12714,7 @@ export const getApiV1EmployeesEmployeeIdBasicPayRuleHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -12715,7 +12729,7 @@ export const getApiV1EmployeesEmployeeIdBasicPayRuleHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -12728,7 +12742,7 @@ export const getApiV1EmployeesEmployeeIdBasicPayRuleHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 2000, maximum: 2100 }),
+        v.metadata({ type: 'integer', minimum: 2000, maximum: 2100, examples: [2021] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -12741,7 +12755,7 @@ export const getApiV1EmployeesEmployeeIdBasicPayRuleHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 12 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 12, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -12760,7 +12774,7 @@ export const putApiV1EmployeesEmployeeIdBasicPayRuleHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -13125,7 +13139,7 @@ export const getApiV1EmployeesEmployeeIdProfileCustomFieldsHandler = defineHandl
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -13140,7 +13154,7 @@ export const getApiV1EmployeesEmployeeIdProfileCustomFieldsHandler = defineHandl
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -13153,7 +13167,7 @@ export const getApiV1EmployeesEmployeeIdProfileCustomFieldsHandler = defineHandl
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 2000, maximum: 2100 }),
+        v.metadata({ type: 'integer', minimum: 2000, maximum: 2100, examples: [2021] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -13166,7 +13180,7 @@ export const getApiV1EmployeesEmployeeIdProfileCustomFieldsHandler = defineHandl
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 12 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 12, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -13268,7 +13282,7 @@ export const deleteApiV1EmployeesEmployeeIdWorkRecordsDateHandler = defineHandle
     company_id: v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
-      v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+      v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 2147483647 }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -13286,7 +13300,7 @@ export const getApiV1EmployeesEmployeeIdWorkRecordSummariesYearMonthHandler = de
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -13299,7 +13313,7 @@ export const getApiV1EmployeesEmployeeIdWorkRecordSummariesYearMonthHandler = de
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 2000, maximum: 2100 }),
+        v.metadata({ type: 'integer', minimum: 2000, maximum: 2100, examples: [2021] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -13312,7 +13326,7 @@ export const getApiV1EmployeesEmployeeIdWorkRecordSummariesYearMonthHandler = de
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 12 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 12, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -13336,8 +13350,12 @@ export const getApiV1EmployeesEmployeeIdWorkRecordSummariesYearMonthHandler = de
     work_records: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
     ),
   }),
@@ -13350,7 +13368,7 @@ export const putApiV1EmployeesEmployeeIdWorkRecordSummariesYearMonthHandler = de
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -13363,7 +13381,7 @@ export const putApiV1EmployeesEmployeeIdWorkRecordSummariesYearMonthHandler = de
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 2000, maximum: 2100 }),
+        v.metadata({ type: 'integer', minimum: 2000, maximum: 2100, examples: [2021] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -13376,7 +13394,7 @@ export const putApiV1EmployeesEmployeeIdWorkRecordSummariesYearMonthHandler = de
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 12 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 12, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -13558,7 +13576,7 @@ export const getApiV1EmployeesEmployeeIdSpecialHolidaysHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -13814,7 +13832,7 @@ export const getApiV1EmployeesEmployeeIdAttendanceTagSummariesYearMonthHandler =
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 2000, maximum: 2100 }),
+        v.metadata({ type: 'integer', minimum: 2000, maximum: 2100, examples: [2021] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -13827,7 +13845,7 @@ export const getApiV1EmployeesEmployeeIdAttendanceTagSummariesYearMonthHandler =
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 12 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 12, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -13868,7 +13886,7 @@ export const putApiV1EmployeesEmployeeIdAttendanceTagSummariesYearMonthHandler =
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 2000, maximum: 2100 }),
+        v.metadata({ type: 'integer', minimum: 2000, maximum: 2100, examples: [2021] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -13881,7 +13899,7 @@ export const putApiV1EmployeesEmployeeIdAttendanceTagSummariesYearMonthHandler =
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 1, maximum: 12 }),
+        v.metadata({ type: 'integer', minimum: 1, maximum: 12, examples: [1] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -14176,7 +14194,7 @@ export const getApiV1BonusesEmployeePayrollStatementsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14191,7 +14209,7 @@ export const getApiV1BonusesEmployeePayrollStatementsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14272,13 +14290,20 @@ export const getApiV1EmployeeGroupMembershipsHandler = defineHandler({
       ),
       v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/),
     ),
-    with_no_payroll_calculation: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    with_no_payroll_calculation: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
     employee_ids: v.optional(v.pipe(v.string(), v.maxCodePoints(8192))),
     limit: v.optional(
@@ -14286,7 +14311,7 @@ export const getApiV1EmployeeGroupMembershipsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14301,7 +14326,7 @@ export const getApiV1EmployeeGroupMembershipsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14353,7 +14378,7 @@ export const getApiV1EmployeesEmployeeIdGroupMembershipsHandler = defineHandler(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14368,7 +14393,7 @@ export const getApiV1EmployeesEmployeeIdGroupMembershipsHandler = defineHandler(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14463,8 +14488,12 @@ export const getApiV1AllowancesHandler = defineHandler({
     is_active: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
     ),
     limit: v.optional(
@@ -14556,8 +14585,12 @@ export const getApiV1DeductionsHandler = defineHandler({
     is_active: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
     ),
     limit: v.optional(
@@ -14791,8 +14824,12 @@ export const getApiV1ApprovalRequestsMonthlyAttendancesHandler = defineHandler({
     passed_auto_check: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
     ),
     limit: v.optional(
@@ -14800,7 +14837,7 @@ export const getApiV1ApprovalRequestsMonthlyAttendancesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14815,7 +14852,7 @@ export const getApiV1ApprovalRequestsMonthlyAttendancesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -15016,8 +15053,12 @@ export const getApiV1ApprovalRequestsWorkTimesHandler = defineHandler({
     passed_auto_check: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
     ),
     limit: v.optional(
@@ -15025,7 +15066,7 @@ export const getApiV1ApprovalRequestsWorkTimesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -15040,7 +15081,7 @@ export const getApiV1ApprovalRequestsWorkTimesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -15331,8 +15372,12 @@ export const getApiV1ApprovalRequestsPaidHolidaysHandler = defineHandler({
     passed_auto_check: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
     ),
     limit: v.optional(
@@ -15340,7 +15385,7 @@ export const getApiV1ApprovalRequestsPaidHolidaysHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -15355,7 +15400,7 @@ export const getApiV1ApprovalRequestsPaidHolidaysHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -15556,8 +15601,12 @@ export const getApiV1ApprovalRequestsSpecialHolidaysHandler = defineHandler({
     passed_auto_check: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
     ),
     limit: v.optional(
@@ -15565,7 +15614,7 @@ export const getApiV1ApprovalRequestsSpecialHolidaysHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -15580,7 +15629,7 @@ export const getApiV1ApprovalRequestsSpecialHolidaysHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -15781,8 +15830,12 @@ export const getApiV1ApprovalRequestsOvertimeWorksHandler = defineHandler({
     passed_auto_check: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
     ),
     limit: v.optional(
@@ -15790,7 +15843,7 @@ export const getApiV1ApprovalRequestsOvertimeWorksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -15805,7 +15858,7 @@ export const getApiV1ApprovalRequestsOvertimeWorksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),

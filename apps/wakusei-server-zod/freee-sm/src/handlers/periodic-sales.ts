@@ -185,7 +185,7 @@ export const postPeriodicSales = os
               'collecting_partner_id',
               'collection_method_type',
               'lines',
-            ].every((key) => key in val),
+            ].every((key) => Object.hasOwn(val, key)),
           ),
       ),
       PeriodicSaleRequestBaseSchema,

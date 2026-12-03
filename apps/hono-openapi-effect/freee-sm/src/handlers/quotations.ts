@@ -342,7 +342,7 @@ export const quotationsHandler = new Hono()
             Schema.Record(Schema.String, Schema.Unknown),
           ]).check(
             Schema.makeFilter((input) =>
-              ['quotation_date', 'customer_id', 'lines'].every((key) => key in input),
+              ['quotation_date', 'customer_id', 'lines'].every((key) => Object.hasOwn(input, key)),
             ),
             Schema.makeFilter((input) => Object.keys(input).length === 0),
           )

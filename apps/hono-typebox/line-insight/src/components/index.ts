@@ -309,7 +309,13 @@ export type GetMessageEventResponseOverview = Static<typeof GetMessageEventRespo
 
 export const GetMessageEventResponseMessageSchema = Type.Object(
   {
-    seq: Type.Optional(Type.Integer({ description: "Bubble's serial number." })),
+    seq: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: "Bubble's serial number.",
+      }),
+    ),
     impression: Type.Optional(
       Type.Union([
         Type.Integer({ description: 'Number of times the bubble was displayed.' }),
@@ -416,7 +422,13 @@ export type GetMessageEventResponseMessage = Static<typeof GetMessageEventRespon
 
 export const GetMessageEventResponseClickSchema = Type.Object(
   {
-    seq: Type.Optional(Type.Integer({ description: "The URL's serial number." })),
+    seq: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: "The URL's serial number.",
+      }),
+    ),
     url: Type.Optional(Type.String({ description: 'URL.' })),
     click: Type.Optional(
       Type.Union([
@@ -523,7 +535,11 @@ export type GetStatisticsPerUnitResponseOverview = Static<
 
 export const GetStatisticsPerUnitResponseMessageSchema = Type.Object(
   {
-    seq: Type.Integer({ description: "Bubble's serial number." }),
+    seq: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: "Bubble's serial number.",
+    }),
     impression: Type.Optional(
       Type.Union([
         Type.Integer({ description: 'Number of times the bubble was displayed.' }),
@@ -718,10 +734,26 @@ export type GetRichMenuInsightSummaryResponseImpression = Static<
 
 export const GetRichMenuInsightSummaryResponseBoundsSchema = Type.Object(
   {
-    x: Type.Integer({ description: 'The x coordinate of the top-left corner of the target area.' }),
-    y: Type.Integer({ description: 'The y coordinate of the top-left corner of the target area.' }),
-    width: Type.Integer({ description: 'The width of the target area.' }),
-    height: Type.Integer({ description: 'The height of the target area.' }),
+    x: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: 'The x coordinate of the top-left corner of the target area.',
+    }),
+    y: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: 'The y coordinate of the top-left corner of the target area.',
+    }),
+    width: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: 'The width of the target area.',
+    }),
+    height: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: 'The height of the target area.',
+    }),
   },
   {
     description:
@@ -822,10 +854,26 @@ export type GetRichMenuInsightDailyResponseImpression = Static<
 
 export const GetRichMenuInsightDailyResponseBoundsSchema = Type.Object(
   {
-    x: Type.Integer({ description: 'The x coordinate of the top-left corner of the target area.' }),
-    y: Type.Integer({ description: 'The y coordinate of the top-left corner of the target area.' }),
-    width: Type.Integer({ description: 'The width of the target area.' }),
-    height: Type.Integer({ description: 'The height of the target area.' }),
+    x: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: 'The x coordinate of the top-left corner of the target area.',
+    }),
+    y: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: 'The y coordinate of the top-left corner of the target area.',
+    }),
+    width: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: 'The width of the target area.',
+    }),
+    height: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: 'The height of the target area.',
+    }),
   },
   {
     description:

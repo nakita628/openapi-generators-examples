@@ -302,7 +302,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: -2147483648, maximum: 1000 }),
+                v.metadata({
+                  type: 'integer',
+                  format: 'int32',
+                  minimum: -2147483648,
+                  maximum: 1000,
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -702,7 +707,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 1000 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 1000 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -731,6 +736,11 @@ export const contract = {
         status: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              uniqueItems: true,
+              type: 'array',
+              items: { type: 'string', enum: ['DRAFT', 'RUNNING', 'CLOSED'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['DRAFT', 'RUNNING', 'CLOSED'])),
             v.check((input) => new Set(input).size === input.length),
@@ -743,7 +753,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),

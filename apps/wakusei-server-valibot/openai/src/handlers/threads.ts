@@ -320,6 +320,13 @@ export const postThreadsThreadIdRuns = os
       'include[]': v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: {
+              type: 'string',
+              enum: ['step_details.tool_calls[*].file_search.results[*].content'],
+            },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.literal('step_details.tool_calls[*].file_search.results[*].content')),
         ),
@@ -505,6 +512,13 @@ export const getThreadsThreadIdRunsRunIdSteps = os
       'include[]': v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: {
+              type: 'string',
+              enum: ['step_details.tool_calls[*].file_search.results[*].content'],
+            },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.literal('step_details.tool_calls[*].file_search.results[*].content')),
         ),
@@ -530,6 +544,13 @@ export const getThreadsThreadIdRunsRunIdStepsStepId = os
       'include[]': v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: {
+              type: 'string',
+              enum: ['step_details.tool_calls[*].file_search.results[*].content'],
+            },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.literal('step_details.tool_calls[*].file_search.results[*].content')),
         ),

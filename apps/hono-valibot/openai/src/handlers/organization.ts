@@ -27,6 +27,7 @@ import {
   UpdateProjectServiceAccountBodySchema,
   UploadCertificateRequestSchema,
   UserRoleUpdateRequestSchema,
+  ProjectApiKeyStatusFilterSchema,
   UpdateProjectApiKeyBodySchema,
   OrderEnumSchema,
   ExternalKeyPurposeSchema,
@@ -69,7 +70,7 @@ export const organizationHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({ type: 'integer', description: 'Maximum number of keys to return.' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -132,7 +133,11 @@ export const organizationHandler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
+                  v.metadata({
+                    type: 'integer',
+                    description:
+                      'Return only events whose `effective_at` (Unix seconds) is greater than this value.',
+                  }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -145,7 +150,11 @@ export const organizationHandler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
+                  v.metadata({
+                    type: 'integer',
+                    description:
+                      'Return only events whose `effective_at` (Unix seconds) is greater than or equal to this value.',
+                  }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -158,7 +167,11 @@ export const organizationHandler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
+                  v.metadata({
+                    type: 'integer',
+                    description:
+                      'Return only events whose `effective_at` (Unix seconds) is less than this value.',
+                  }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -171,7 +184,11 @@ export const organizationHandler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
+                  v.metadata({
+                    type: 'integer',
+                    description:
+                      'Return only events whose `effective_at` (Unix seconds) is less than or equal to this value.',
+                  }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -186,6 +203,7 @@ export const organizationHandler = new Hono()
         'project_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -200,6 +218,7 @@ export const organizationHandler = new Hono()
         'actor_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -207,6 +226,7 @@ export const organizationHandler = new Hono()
         'actor_emails[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -214,17 +234,25 @@ export const organizationHandler = new Hono()
         'resource_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
         ),
-        tenant_only: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        tenant_only: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
         limit: v.pipe(
           v.optional(
@@ -291,6 +319,7 @@ export const organizationHandler = new Hono()
         v.object({
           include: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string', enum: ['content'] } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('content')),
           ),
@@ -337,6 +366,7 @@ export const organizationHandler = new Hono()
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -344,6 +374,7 @@ export const organizationHandler = new Hono()
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -351,6 +382,7 @@ export const organizationHandler = new Hono()
         line_items: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -358,6 +390,13 @@ export const organizationHandler = new Hono()
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: ['project_id', 'user_id', 'line_item', 'api_key_id', 'api_source'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['project_id', 'user_id', 'line_item', 'api_key_id', 'api_source'])),
           ),
@@ -570,13 +609,20 @@ export const organizationHandler = new Hono()
           v.metadata({ default: 20 }),
         ),
         after: v.optional(v.string()),
-        include_archived: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        include_archived: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
       }),
     ),
@@ -616,6 +662,7 @@ export const organizationHandler = new Hono()
         ),
         after: v.optional(v.string()),
         owner_project_access: v.optional(v.picklist(['active', 'inactive', 'any'])),
+        status: v.optional(ProjectApiKeyStatusFilterSchema),
       }),
     ),
     (c) => { throw new Error('Not implemented') },
@@ -623,6 +670,26 @@ export const organizationHandler = new Hono()
   .get(
     '/organization/projects/:project_id/api_keys/:api_key_id',
     sValidator('param', v.object({ project_id: v.string(), api_key_id: v.string() })),
+    sValidator(
+      'query',
+      v.object({
+        include_disabled: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
+          ),
+          v.metadata({ default: false }),
+        ),
+      }),
+    ),
     (c) => { throw new Error('Not implemented') },
   )
   .post(
@@ -1054,6 +1121,7 @@ export const organizationHandler = new Hono()
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1061,6 +1129,7 @@ export const organizationHandler = new Hono()
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1068,6 +1137,7 @@ export const organizationHandler = new Hono()
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1075,6 +1145,7 @@ export const organizationHandler = new Hono()
         models: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1082,6 +1153,10 @@ export const organizationHandler = new Hono()
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', enum: ['project_id', 'user_id', 'api_key_id', 'model'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model'])),
           ),
@@ -1128,6 +1203,7 @@ export const organizationHandler = new Hono()
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1135,6 +1211,7 @@ export const organizationHandler = new Hono()
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1142,6 +1219,7 @@ export const organizationHandler = new Hono()
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1149,6 +1227,7 @@ export const organizationHandler = new Hono()
         models: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1156,6 +1235,10 @@ export const organizationHandler = new Hono()
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', enum: ['project_id', 'user_id', 'api_key_id', 'model'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model'])),
           ),
@@ -1202,6 +1285,7 @@ export const organizationHandler = new Hono()
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1209,6 +1293,7 @@ export const organizationHandler = new Hono()
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string', enum: ['project_id'] } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('project_id')),
           ),
@@ -1255,6 +1340,7 @@ export const organizationHandler = new Hono()
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1262,6 +1348,7 @@ export const organizationHandler = new Hono()
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1269,6 +1356,7 @@ export const organizationHandler = new Hono()
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1276,6 +1364,7 @@ export const organizationHandler = new Hono()
         models: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1283,13 +1372,32 @@ export const organizationHandler = new Hono()
         batch: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'project_id',
+                  'user_id',
+                  'api_key_id',
+                  'model',
+                  'batch',
+                  'service_tier',
+                  'api_source',
+                ],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.picklist([
@@ -1346,6 +1454,7 @@ export const organizationHandler = new Hono()
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1353,6 +1462,7 @@ export const organizationHandler = new Hono()
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1360,6 +1470,7 @@ export const organizationHandler = new Hono()
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1367,6 +1478,7 @@ export const organizationHandler = new Hono()
         models: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1374,6 +1486,10 @@ export const organizationHandler = new Hono()
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', enum: ['project_id', 'user_id', 'api_key_id', 'model'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model'])),
           ),
@@ -1420,6 +1536,7 @@ export const organizationHandler = new Hono()
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1427,6 +1544,7 @@ export const organizationHandler = new Hono()
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1434,6 +1552,7 @@ export const organizationHandler = new Hono()
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1441,6 +1560,7 @@ export const organizationHandler = new Hono()
         vector_store_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1448,6 +1568,13 @@ export const organizationHandler = new Hono()
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: ['project_id', 'user_id', 'api_key_id', 'vector_store_id'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'vector_store_id'])),
           ),
@@ -1494,6 +1621,13 @@ export const organizationHandler = new Hono()
         sources: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: ['image.generation', 'image.edit', 'image.variation'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['image.generation', 'image.edit', 'image.variation'])),
           ),
@@ -1501,6 +1635,13 @@ export const organizationHandler = new Hono()
         sizes: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: ['256x256', '512x512', '1024x1024', '1792x1792', '1024x1792'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['256x256', '512x512', '1024x1024', '1792x1792', '1024x1792'])),
           ),
@@ -1508,6 +1649,7 @@ export const organizationHandler = new Hono()
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1515,6 +1657,7 @@ export const organizationHandler = new Hono()
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1522,6 +1665,7 @@ export const organizationHandler = new Hono()
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1529,6 +1673,7 @@ export const organizationHandler = new Hono()
         models: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1536,6 +1681,13 @@ export const organizationHandler = new Hono()
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: ['project_id', 'user_id', 'api_key_id', 'model', 'size', 'source'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model', 'size', 'source'])),
           ),
@@ -1582,6 +1734,7 @@ export const organizationHandler = new Hono()
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1589,6 +1742,7 @@ export const organizationHandler = new Hono()
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1596,6 +1750,7 @@ export const organizationHandler = new Hono()
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1603,6 +1758,7 @@ export const organizationHandler = new Hono()
         models: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1610,6 +1766,10 @@ export const organizationHandler = new Hono()
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', enum: ['project_id', 'user_id', 'api_key_id', 'model'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model'])),
           ),
@@ -1656,6 +1816,7 @@ export const organizationHandler = new Hono()
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1663,6 +1824,7 @@ export const organizationHandler = new Hono()
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string', enum: ['project_id'] } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('project_id')),
           ),
@@ -1709,6 +1871,7 @@ export const organizationHandler = new Hono()
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1716,6 +1879,7 @@ export const organizationHandler = new Hono()
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1723,6 +1887,7 @@ export const organizationHandler = new Hono()
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1730,6 +1895,7 @@ export const organizationHandler = new Hono()
         models: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1737,6 +1903,10 @@ export const organizationHandler = new Hono()
         context_levels: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', enum: ['low', 'medium', 'high'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['low', 'medium', 'high'])),
           ),
@@ -1744,6 +1914,20 @@ export const organizationHandler = new Hono()
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'project_id',
+                  'user_id',
+                  'api_key_id',
+                  'model',
+                  'context_level',
+                  'api_source',
+                ],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.picklist([
@@ -1795,6 +1979,7 @@ export const organizationHandler = new Hono()
         emails: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1876,14 +2061,19 @@ export const organizationHandler = new Hono()
             v.maxValue(100),
           ),
           order: OrderEnumSchema,
-          after: v.union([
-            v.string(),
-            v.pipe(
-              v.unknown(),
-              v.transform((input) => (input === 'null' ? null : input)),
-              v.null(),
-            ),
-          ]),
+          after: v.pipe(
+            v.unknown(),
+            v.metadata({ anyOf: [{ type: 'string' }, { type: 'null' }] }),
+            v.union([
+              v.string(),
+              v.pipe(
+                v.unknown(),
+                v.metadata({ type: 'null' }),
+                v.transform((input) => (input === 'null' ? null : input)),
+                v.null(),
+              ),
+            ]),
+          ),
           purpose: ExternalKeyPurposeSchema,
         }),
       ),
@@ -2056,6 +2246,7 @@ export const organizationHandler = new Hono()
         end_time: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ anyOf: [{ type: 'integer' }, { type: 'null' }] }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.union([
@@ -2069,6 +2260,7 @@ export const organizationHandler = new Hono()
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -2090,6 +2282,7 @@ export const organizationHandler = new Hono()
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -2100,6 +2293,7 @@ export const organizationHandler = new Hono()
         limit: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ anyOf: [{ type: 'integer' }, { type: 'null' }] }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.union([
@@ -2113,6 +2307,7 @@ export const organizationHandler = new Hono()
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -2121,40 +2316,72 @@ export const organizationHandler = new Hono()
           ),
         ),
         page: v.optional(
-          v.union([
-            v.pipe(
-              v.string(),
-              v.description(
-                'A cursor for use in pagination. Corresponding to the `next_page` field from the previous response.',
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  description:
+                    'A cursor for use in pagination. Corresponding to the `next_page` field from the previous response.',
+                  type: 'string',
+                },
+                { type: 'null' },
+              ],
+            }),
+            v.union([
+              v.pipe(
+                v.string(),
+                v.description(
+                  'A cursor for use in pagination. Corresponding to the `next_page` field from the previous response.',
+                ),
               ),
-            ),
-            v.pipe(
-              v.unknown(),
-              v.transform((input) => (input === 'null' ? null : input)),
-              v.null(),
-            ),
-          ]),
+              v.pipe(
+                v.unknown(),
+                v.metadata({ type: 'null' }),
+                v.transform((input) => (input === 'null' ? null : input)),
+                v.null(),
+              ),
+            ]),
+          ),
         ),
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  description: 'Return only usage for these projects.',
+                  oneOf: [{ type: 'array', items: { type: 'string' } }],
+                },
+                { type: 'null' },
+              ],
+            }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.union([
                 v.pipe(
-                  v.union([
-                    v.pipe(
-                      v.unknown(),
-                      v.transform((input) =>
-                        input === undefined || Array.isArray(input) ? input : [input],
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({
+                      description: 'Return only usage for these projects.',
+                      oneOf: [{ type: 'array', items: { type: 'string' } }],
+                    }),
+                    v.union([
+                      v.pipe(
+                        v.unknown(),
+                        v.metadata({ type: 'array', items: { type: 'string' } }),
+                        v.transform((input) =>
+                          input === undefined || Array.isArray(input) ? input : [input],
+                        ),
+                        v.array(v.string()),
                       ),
-                      v.array(v.string()),
-                    ),
-                  ]),
+                    ]),
+                  ),
                   v.description('Return only usage for these projects.'),
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -2184,6 +2411,7 @@ export const organizationHandler = new Hono()
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -2194,23 +2422,41 @@ export const organizationHandler = new Hono()
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  description: 'Return only usage for these users.',
+                  oneOf: [{ type: 'array', items: { type: 'string' } }],
+                },
+                { type: 'null' },
+              ],
+            }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.union([
                 v.pipe(
-                  v.union([
-                    v.pipe(
-                      v.unknown(),
-                      v.transform((input) =>
-                        input === undefined || Array.isArray(input) ? input : [input],
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({
+                      description: 'Return only usage for these users.',
+                      oneOf: [{ type: 'array', items: { type: 'string' } }],
+                    }),
+                    v.union([
+                      v.pipe(
+                        v.unknown(),
+                        v.metadata({ type: 'array', items: { type: 'string' } }),
+                        v.transform((input) =>
+                          input === undefined || Array.isArray(input) ? input : [input],
+                        ),
+                        v.array(v.string()),
                       ),
-                      v.array(v.string()),
-                    ),
-                  ]),
+                    ]),
+                  ),
                   v.description('Return only usage for these users.'),
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -2221,23 +2467,41 @@ export const organizationHandler = new Hono()
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  description: 'Return only usage for these API keys.',
+                  oneOf: [{ type: 'array', items: { type: 'string' } }],
+                },
+                { type: 'null' },
+              ],
+            }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.union([
                 v.pipe(
-                  v.union([
-                    v.pipe(
-                      v.unknown(),
-                      v.transform((input) =>
-                        input === undefined || Array.isArray(input) ? input : [input],
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({
+                      description: 'Return only usage for these API keys.',
+                      oneOf: [{ type: 'array', items: { type: 'string' } }],
+                    }),
+                    v.union([
+                      v.pipe(
+                        v.unknown(),
+                        v.metadata({ type: 'array', items: { type: 'string' } }),
+                        v.transform((input) =>
+                          input === undefined || Array.isArray(input) ? input : [input],
+                        ),
+                        v.array(v.string()),
                       ),
-                      v.array(v.string()),
-                    ),
-                  ]),
+                    ]),
+                  ),
                   v.description('Return only usage for these API keys.'),
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -2248,23 +2512,41 @@ export const organizationHandler = new Hono()
         models: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  description: 'Return only usage for these models.',
+                  oneOf: [{ type: 'array', items: { type: 'string' } }],
+                },
+                { type: 'null' },
+              ],
+            }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.union([
                 v.pipe(
-                  v.union([
-                    v.pipe(
-                      v.unknown(),
-                      v.transform((input) =>
-                        input === undefined || Array.isArray(input) ? input : [input],
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({
+                      description: 'Return only usage for these models.',
+                      oneOf: [{ type: 'array', items: { type: 'string' } }],
+                    }),
+                    v.union([
+                      v.pipe(
+                        v.unknown(),
+                        v.metadata({ type: 'array', items: { type: 'string' } }),
+                        v.transform((input) =>
+                          input === undefined || Array.isArray(input) ? input : [input],
+                        ),
+                        v.array(v.string()),
                       ),
-                      v.array(v.string()),
-                    ),
-                  ]),
+                    ]),
+                  ),
                   v.description('Return only usage for these models.'),
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -2275,16 +2557,22 @@ export const organizationHandler = new Hono()
         batch: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ anyOf: [{ type: 'boolean' }, { type: 'null' }] }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.union([
                 v.pipe(
                   v.string(),
-                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  v.metadata({ type: 'boolean' }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  ),
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -2302,25 +2590,43 @@ export const organizationHandler = new Hono()
       'query',
       v.partial(
         v.object({
-          project_id: v.union([
-            v.pipe(v.string(), v.metadata({ examples: ['proj_123'] })),
-            v.pipe(
-              v.unknown(),
-              v.transform((input) => (input === 'null' ? null : input)),
-              v.null(),
-            ),
-          ]),
-          after: v.union([
-            v.pipe(
-              v.string(),
-              v.description('Return external storage configurations after this ID.'),
-            ),
-            v.pipe(
-              v.unknown(),
-              v.transform((input) => (input === 'null' ? null : input)),
-              v.null(),
-            ),
-          ]),
+          project_id: v.pipe(
+            v.unknown(),
+            v.metadata({ anyOf: [{ type: 'string', examples: ['proj_123'] }, { type: 'null' }] }),
+            v.union([
+              v.pipe(v.string(), v.metadata({ examples: ['proj_123'] })),
+              v.pipe(
+                v.unknown(),
+                v.metadata({ type: 'null' }),
+                v.transform((input) => (input === 'null' ? null : input)),
+                v.null(),
+              ),
+            ]),
+          ),
+          after: v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  description: 'Return external storage configurations after this ID.',
+                  type: 'string',
+                },
+                { type: 'null' },
+              ],
+            }),
+            v.union([
+              v.pipe(
+                v.string(),
+                v.description('Return external storage configurations after this ID.'),
+              ),
+              v.pipe(
+                v.unknown(),
+                v.metadata({ type: 'null' }),
+                v.transform((input) => (input === 'null' ? null : input)),
+                v.null(),
+              ),
+            ]),
+          ),
           order: ExternalStorageOrderSchema,
           limit: v.pipe(
             v.string(),
@@ -2455,8 +2761,12 @@ export const organizationHandler = new Hono()
           type: RuleTypeSchema,
           enabled: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           limit: v.pipe(
             v.string(),
@@ -2545,8 +2855,12 @@ export const organizationHandler = new Hono()
           type: RuleTypeSchema,
           enabled: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           limit: v.pipe(
             v.string(),

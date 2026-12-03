@@ -226,7 +226,7 @@ export const quotationsRouter = t.router({
         v.pipe(
           v.strictObject({}),
           v.check((input) =>
-            ['quotation_date', 'customer_id', 'lines'].every((key) => key in input),
+            ['quotation_date', 'customer_id', 'lines'].every((key) => Object.hasOwn(input, key)),
           ),
         ),
         QuotationRequestBaseSchema,

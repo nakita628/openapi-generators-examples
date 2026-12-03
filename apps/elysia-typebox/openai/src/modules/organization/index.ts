@@ -9,6 +9,9 @@ import {
   AlertRuleNotificationsParamsSchema,
   AlertWindowSchema,
   ApiKeyListSchema,
+  ApiKeySpendLimitBodySchema,
+  ApiKeySpendLimitEnforcementBodySchema,
+  ApiKeySpendLimitEnforcementStatusSchema,
   AssignedRoleDetailsSchema,
   AuditLogSchema,
   AuditLogActorSchema,
@@ -33,6 +36,7 @@ import {
   CreatePlatformWorkloadIdentityProviderBodySchema,
   CreateProjectServiceAccountApiKeyBodySchema,
   CreateSpendAlertBodySchema,
+  CreateSpendLimitParamsSchema,
   DecisionsUsageApiSourceSchema,
   DecisionsUsageBucketSchema,
   DecisionsUsageErrorDetailsSchema,
@@ -98,6 +102,8 @@ import {
   OrganizationCertificateSchema,
   OrganizationCertificateActivationResponseSchema,
   OrganizationCertificateDeactivationResponseSchema,
+  OrganizationCostAmountModelSchema,
+  OrganizationCostQuantityUnitSchema,
   OrganizationDataRetentionSchema,
   OrganizationProjectCertificateSchema,
   OrganizationProjectCertificateActivationResponseSchema,
@@ -120,6 +126,7 @@ import {
   ProjectApiKeyListResponseSchema,
   ProjectApiKeyOwnerServiceAccountSchema,
   ProjectApiKeyOwnerUserSchema,
+  ProjectApiKeyStatusSchema,
   ProjectCreateRequestSchema,
   ProjectDataRetentionSchema,
   ProjectDefaultServiceTierSchema,
@@ -160,6 +167,9 @@ import {
   PublicAssignOrganizationGroupRoleBodySchema,
   PublicCreateOrganizationRoleBodySchema,
   PublicDecisionsUsageResponseResourceSchema,
+  PublicOrganizationCostBucketModelSchema,
+  PublicOrganizationCostResultModelSchema,
+  PublicOrganizationCostsResourceSchema,
   PublicProjectResidencySchema,
   PublicRoleListResourceSchema,
   PublicUpdateOrganizationRoleBodySchema,
@@ -199,6 +209,7 @@ import {
   UpdatePlatformWorkloadIdentityProviderBodySchema,
   UpdateProjectApiKeyBodySchema,
   UpdateProjectDataRetentionBodySchema,
+  UpdateProjectKeySpendLimitParamsSchema,
   UpdateProjectServiceAccountBodySchema,
   UpdateProjectServiceTierSettingsBodySchema,
   UpdateProjectSpendLimitBodySchema,
@@ -230,7 +241,10 @@ import {
   WebhookParamsSchema,
   MisalignmentErrorTypeSchema,
   MisalignmentSteerSchema,
+  DeletedAtSchema,
+  PropertiesSpendLimitSchema,
   ProviderSchema,
+  SpendLimitSchema,
 } from '../../components/schemas'
 import { OrganizationModel } from './model'
 
@@ -245,6 +259,9 @@ export const organization = new Elysia()
     AlertRuleNotificationsParams: AlertRuleNotificationsParamsSchema,
     AlertWindow: AlertWindowSchema,
     ApiKeyList: ApiKeyListSchema,
+    ApiKeySpendLimitBody: ApiKeySpendLimitBodySchema,
+    ApiKeySpendLimitEnforcementBody: ApiKeySpendLimitEnforcementBodySchema,
+    ApiKeySpendLimitEnforcementStatus: ApiKeySpendLimitEnforcementStatusSchema,
     AssignedRoleDetails: AssignedRoleDetailsSchema,
     AuditLog: AuditLogSchema,
     AuditLogActor: AuditLogActorSchema,
@@ -270,6 +287,7 @@ export const organization = new Elysia()
     CreatePlatformWorkloadIdentityProviderBody: CreatePlatformWorkloadIdentityProviderBodySchema,
     CreateProjectServiceAccountApiKeyBody: CreateProjectServiceAccountApiKeyBodySchema,
     CreateSpendAlertBody: CreateSpendAlertBodySchema,
+    CreateSpendLimitParams: CreateSpendLimitParamsSchema,
     DecisionsUsageApiSource: DecisionsUsageApiSourceSchema,
     DecisionsUsageBucket: DecisionsUsageBucketSchema,
     DecisionsUsageErrorDetails: DecisionsUsageErrorDetailsSchema,
@@ -335,6 +353,8 @@ export const organization = new Elysia()
     OrganizationCertificate: OrganizationCertificateSchema,
     OrganizationCertificateActivationResponse: OrganizationCertificateActivationResponseSchema,
     OrganizationCertificateDeactivationResponse: OrganizationCertificateDeactivationResponseSchema,
+    OrganizationCostAmountModel: OrganizationCostAmountModelSchema,
+    OrganizationCostQuantityUnit: OrganizationCostQuantityUnitSchema,
     OrganizationDataRetention: OrganizationDataRetentionSchema,
     OrganizationProjectCertificate: OrganizationProjectCertificateSchema,
     OrganizationProjectCertificateActivationResponse:
@@ -359,6 +379,7 @@ export const organization = new Elysia()
     ProjectApiKeyListResponse: ProjectApiKeyListResponseSchema,
     ProjectApiKeyOwnerServiceAccount: ProjectApiKeyOwnerServiceAccountSchema,
     ProjectApiKeyOwnerUser: ProjectApiKeyOwnerUserSchema,
+    ProjectApiKeyStatus: ProjectApiKeyStatusSchema,
     ProjectCreateRequest: ProjectCreateRequestSchema,
     ProjectDataRetention: ProjectDataRetentionSchema,
     ProjectDefaultServiceTier: ProjectDefaultServiceTierSchema,
@@ -399,6 +420,9 @@ export const organization = new Elysia()
     PublicAssignOrganizationGroupRoleBody: PublicAssignOrganizationGroupRoleBodySchema,
     PublicCreateOrganizationRoleBody: PublicCreateOrganizationRoleBodySchema,
     PublicDecisionsUsageResponseResource: PublicDecisionsUsageResponseResourceSchema,
+    PublicOrganizationCostBucketModel: PublicOrganizationCostBucketModelSchema,
+    PublicOrganizationCostResultModel: PublicOrganizationCostResultModelSchema,
+    PublicOrganizationCostsResource: PublicOrganizationCostsResourceSchema,
     PublicProjectResidency: PublicProjectResidencySchema,
     PublicRoleListResource: PublicRoleListResourceSchema,
     PublicUpdateOrganizationRoleBody: PublicUpdateOrganizationRoleBodySchema,
@@ -439,6 +463,7 @@ export const organization = new Elysia()
     UpdatePlatformWorkloadIdentityProviderBody: UpdatePlatformWorkloadIdentityProviderBodySchema,
     UpdateProjectApiKeyBody: UpdateProjectApiKeyBodySchema,
     UpdateProjectDataRetentionBody: UpdateProjectDataRetentionBodySchema,
+    UpdateProjectKeySpendLimitParams: UpdateProjectKeySpendLimitParamsSchema,
     UpdateProjectServiceAccountBody: UpdateProjectServiceAccountBodySchema,
     UpdateProjectServiceTierSettingsBody: UpdateProjectServiceTierSettingsBodySchema,
     UpdateProjectSpendLimitBody: UpdateProjectSpendLimitBodySchema,
@@ -470,7 +495,10 @@ export const organization = new Elysia()
     WebhookParams: WebhookParamsSchema,
     MisalignmentErrorType: MisalignmentErrorTypeSchema,
     MisalignmentSteer: MisalignmentSteerSchema,
+    DeletedAt: DeletedAtSchema,
+    PropertiesSpendLimit: PropertiesSpendLimitSchema,
     Provider: ProviderSchema,
+    SpendLimit: SpendLimitSchema,
   })
   .get('/organization/admin_api_keys', ({ query }) => { throw new Error('Not implemented') }, {
     query: OrganizationModel.adminApiKeysListQuery,
@@ -671,7 +699,7 @@ export const organization = new Elysia()
   .get('/organization/costs', ({ query }) => { throw new Error('Not implemented') }, {
     query: OrganizationModel.usageCostsQuery,
     response: {
-      200: 'UsageResponse',
+      200: 'PublicOrganizationCostsResource',
       400: 'ErrorResponse',
       403: 'PermissionErrorResponse',
       429: 'ErrorResponse',
@@ -1100,13 +1128,15 @@ export const organization = new Elysia()
     detail: {
       tags: ['Projects'],
       summary: 'List project API keys',
-      description: 'Returns a list of API keys in the project.',
+      description:
+        "Returns a list of API keys in the project. Use `status` to list active,\ninactive, or all retained keys. Inactive keys include expired, disabled,\nand revoked keys. Omitting `status` preserves the existing results and\nordering, which can include expired keys.\n\nStatus-filtered lists may take time to reflect changes, including revocations.\nKeep filters unchanged between pages; each page is a separate read. To check\na known key's current retained metadata, use the retrieve endpoint with\n`include_disabled=true`. Keys whose owner or redacted value is no longer\nretained are omitted.\n",
       operationId: 'list-project-api-keys',
       security: [{ AdminApiKeyAuth: [] }],
     },
   })
-  .get('/organization/projects/:project_id/api_keys/:api_key_id', ({ params }) => { throw new Error('Not implemented') }, {
+  .get('/organization/projects/:project_id/api_keys/:api_key_id', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: OrganizationModel.retrieveProjectApiKeyParams,
+    query: OrganizationModel.retrieveProjectApiKeyQuery,
     response: {
       200: 'ProjectApiKey',
       400: 'ErrorResponse',
@@ -1117,7 +1147,8 @@ export const organization = new Elysia()
     detail: {
       tags: ['Projects'],
       summary: 'Retrieve project API key',
-      description: 'Retrieves an API key in the project.',
+      description:
+        'Retrieves an API key\'s current retained metadata in the project.\n\nSet `include_disabled=true` to retrieve disabled or revoked keys, or active\nkeys whose owners have lost project access. Revoked keys return\n`status: "inactive"`. Without this option, existing not-found responses are\npreserved. Keys whose owner or redacted value is no longer retained return\n`404` even when `include_disabled=true`.\n',
       operationId: 'retrieve-project-api-key',
       security: [{ AdminApiKeyAuth: [] }],
     },
@@ -1136,7 +1167,7 @@ export const organization = new Elysia()
       tags: ['Projects'],
       summary: 'Update project API key',
       description:
-        'Updates the scopes and/or expiration of an existing API key in the project, including a\nservice-account-owned key. Requires permission to write project API keys.\n\nProvide at least one of `scopes` or `expires_in_seconds`. Omitted fields stay\nunchanged; neither field accepts `null`. Both changes are saved together.\n\n`scopes` replaces the key\'s scope restrictions using the same scope identifiers\nas the dashboard. An empty array means All permissions, subject to the owner\'s\neffective access; it does not mean no access. Use `["api.all.read"]` for read-only\naccess or specific scopes such as `["api.files.read"]` for restricted access.\nThis does not change user or service-account roles or grant admin permissions.\nScope changes follow the same authentication-cache propagation as dashboard edits.\n\nProvide `expires_in_seconds` to set the expiration relative to this request.\nThe value must satisfy the organization\'s and project\'s expiry policies.\nExpired keys cannot be updated. Retrying resets the expiration relative to\nthe new request. The response contains only the redacted key, not its secret.\n',
+        'Updates the scopes, expiration, or monthly hard spend limit of an existing\nproject API key, including keys owned by service accounts. Requires\npermission to write project API keys.\n\nProvide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`.\nOmitted fields stay unchanged. Set `spend_limit` to `null` to remove the limit.\n\n`scopes` replaces the key\'s scope restrictions using the same scope identifiers\nas the dashboard. An empty array means All permissions, subject to the owner\'s\neffective access; it does not mean no access. Use `["api.all.read"]` for read-only\naccess or specific scopes such as `["api.files.read"]` for restricted access.\nThis does not change user or service-account roles or grant admin permissions.\nScope changes follow the same authentication-cache propagation as dashboard edits.\n\nProvide `expires_in_seconds` to set the expiration relative to this request.\nThe value must satisfy the organization\'s and project\'s expiry policies.\nExpired keys cannot be updated. Retrying resets the expiration relative to\nthe new request. The response contains only the redacted key, not its secret.\n',
       operationId: 'update-project-api-key',
       security: [{ AdminApiKeyAuth: [] }],
     },

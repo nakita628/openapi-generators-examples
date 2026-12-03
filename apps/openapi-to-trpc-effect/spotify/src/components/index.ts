@@ -747,7 +747,7 @@ export const PlaylistTrackObjectSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = TrackObjectSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('TrackObject') })
+        const M1 = Schema.Struct({ type: Schema.Literal('track') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -809,7 +809,7 @@ export const PlaylistTrackObjectSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = TrackObjectSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('TrackObject') })
+        const M1 = Schema.Struct({ type: Schema.Literal('track') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -879,7 +879,7 @@ export const QueueObjectSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = TrackObjectSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('TrackObject') })
+        const M1 = Schema.Struct({ type: Schema.Literal('track') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -942,7 +942,7 @@ export const QueueObjectSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = TrackObjectSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('TrackObject') })
+          const M1 = Schema.Struct({ type: Schema.Literal('track') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -1136,7 +1136,7 @@ export const CurrentlyPlayingContextObjectSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = TrackObjectSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('TrackObject') })
+        const M1 = Schema.Struct({ type: Schema.Literal('track') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -2175,7 +2175,7 @@ export const PagingObjectSchema = Schema.StructWithRest(
     }),
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
-).check(Schema.makeFilter((input) => ['items'].every((key) => key in input)))
+).check(Schema.makeFilter((input) => ['items'].every((key) => Object.hasOwn(input, key))))
 
 export type PagingObjectSchema = Schema.Schema.Type<typeof PagingObjectSchema>
 
@@ -3497,7 +3497,7 @@ export const CurrentlyPlayingObjectSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = TrackObjectSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('TrackObject') })
+        const M1 = Schema.Struct({ type: Schema.Literal('track') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(

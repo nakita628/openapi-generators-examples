@@ -276,7 +276,7 @@ export const procurementsHandler = new Hono()
                 'payment_method_type',
                 'payment_partner_id',
                 'lines',
-              ].every((key) => key in input),
+              ].every((key) => Object.hasOwn(input, key)),
             ),
             Schema.makeFilter((input) => Object.keys(input).length === 0),
           )

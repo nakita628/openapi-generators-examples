@@ -57,6 +57,7 @@ export const getPetFindByTags = os
     v.object({
       tags: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -78,10 +79,14 @@ export const getPetPetId = os
     v.object({
       petId: v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
     }),
   )
@@ -101,10 +106,14 @@ export const postPetPetId = os
     v.object({
       petId: v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       name: v.optional(v.string()),
       status: v.optional(v.string()),
@@ -126,10 +135,14 @@ export const deletePetPetId = os
     v.object({
       petId: v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
     }),
   )
@@ -148,10 +161,14 @@ export const postPetPetIdUploadImage = os
     v.object({
       petId: v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       additionalMetadata: v.optional(v.string()),
     }),

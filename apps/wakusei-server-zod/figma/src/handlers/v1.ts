@@ -1557,7 +1557,7 @@ export const putV1DevResources = os
           .meta({ description: 'An array of errors.' })
           .exactOptional(),
       })
-      .refine((val) => ['links_created'].every((key) => key in val)),
+      .refine((val) => ['links_created'].every((key) => Object.hasOwn(val, key))),
   )
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 

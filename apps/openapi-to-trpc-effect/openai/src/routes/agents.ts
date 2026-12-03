@@ -217,17 +217,33 @@ export const agentsRouter = t.router({
             }),
           ),
           metadata: Schema.optionalKey(
-            Schema.Record(
-              Schema.String,
-              Schema.String.check(
-                Schema.makeFilter((input) => [...input].length >= 0, {
-                  expected: 'a string of at least 0 characters',
-                }),
-                Schema.makeFilter((input) => [...input].length <= 512, {
-                  expected: 'a string of at most 512 characters',
-                }),
-              ),
-            ).annotate({ description: 'Replaces all metadata; omit to leave unchanged.' }),
+            Schema.StructWithRest(Schema.Struct({}), [Schema.Record(Schema.String, Schema.Unknown)])
+              .check(
+                Schema.makeFilter((input) => Object.keys(input).length >= 0),
+                Schema.makeFilter((input) => Object.keys(input).length <= 16),
+                Schema.makeFilter(
+                  (input) =>
+                    Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                    Object.keys(input).every((key) => Array.from(key).length <= 64),
+                ),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length >= 0, {
+                            expected: 'a string of at least 0 characters',
+                          }),
+                          Schema.makeFilter((input) => [...input].length <= 512, {
+                            expected: 'a string of at most 512 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
+                ),
+              )
+              .annotate({ description: 'Replaces all metadata; omit to leave unchanged.' }),
           ),
           expression: Schema.optionalKey(
             Schema.String.check(
@@ -1162,15 +1178,31 @@ export const agentsRouter = t.router({
           ),
           metadata: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.String.check(
-                  Schema.makeFilter((input) => [...input].length >= 0, {
-                    expected: 'a string of at least 0 characters',
-                  }),
-                  Schema.makeFilter((input) => [...input].length <= 512, {
-                    expected: 'a string of at most 512 characters',
-                  }),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length >= 0),
+                Schema.makeFilter((input) => Object.keys(input).length <= 16),
+                Schema.makeFilter(
+                  (input) =>
+                    Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                    Object.keys(input).every((key) => Array.from(key).length <= 64),
+                ),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length >= 0, {
+                            expected: 'a string of at least 0 characters',
+                          }),
+                          Schema.makeFilter((input) => [...input].length <= 512, {
+                            expected: 'a string of at most 512 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
                 ),
               ),
             ).annotate({
@@ -1361,15 +1393,31 @@ export const agentsRouter = t.router({
           ),
           env: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.String.check(
-                  Schema.makeFilter((input) => [...input].length >= 0, {
-                    expected: 'a string of at least 0 characters',
-                  }),
-                  Schema.makeFilter((input) => [...input].length <= 1048576, {
-                    expected: 'a string of at most 1048576 characters',
-                  }),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length >= 0),
+                Schema.makeFilter((input) => Object.keys(input).length <= 1024),
+                Schema.makeFilter(
+                  (input) =>
+                    Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                    Object.keys(input).every((key) => Array.from(key).length <= 256),
+                ),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length >= 0, {
+                            expected: 'a string of at least 0 characters',
+                          }),
+                          Schema.makeFilter((input) => [...input].length <= 1048576, {
+                            expected: 'a string of at most 1048576 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
                 ),
               ),
             ).annotate({ description: 'Replacement confidential environment values.' }),
@@ -1493,15 +1541,31 @@ export const agentsRouter = t.router({
             ),
           ),
           metadata: Schema.optionalKey(
-            Schema.Record(
-              Schema.String,
-              Schema.String.check(
-                Schema.makeFilter((input) => [...input].length >= 0, {
-                  expected: 'a string of at least 0 characters',
-                }),
-                Schema.makeFilter((input) => [...input].length <= 512, {
-                  expected: 'a string of at most 512 characters',
-                }),
+            Schema.StructWithRest(Schema.Struct({}), [
+              Schema.Record(Schema.String, Schema.Unknown),
+            ]).check(
+              Schema.makeFilter((input) => Object.keys(input).length >= 0),
+              Schema.makeFilter((input) => Object.keys(input).length <= 16),
+              Schema.makeFilter(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 64),
+              ),
+              Schema.makeFilter((input) =>
+                Object.values(input).every((value) =>
+                  Schema.is(
+                    Schema.toEncoded(
+                      Schema.String.check(
+                        Schema.makeFilter((input) => [...input].length >= 0, {
+                          expected: 'a string of at least 0 characters',
+                        }),
+                        Schema.makeFilter((input) => [...input].length <= 512, {
+                          expected: 'a string of at most 512 characters',
+                        }),
+                      ),
+                    ),
+                  )(value),
+                ),
               ),
             ),
           ),
@@ -1602,15 +1666,31 @@ export const agentsRouter = t.router({
           ),
           metadata: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.String.check(
-                  Schema.makeFilter((input) => [...input].length >= 0, {
-                    expected: 'a string of at least 0 characters',
-                  }),
-                  Schema.makeFilter((input) => [...input].length <= 512, {
-                    expected: 'a string of at most 512 characters',
-                  }),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length >= 0),
+                Schema.makeFilter((input) => Object.keys(input).length <= 16),
+                Schema.makeFilter(
+                  (input) =>
+                    Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                    Object.keys(input).every((key) => Array.from(key).length <= 64),
+                ),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length >= 0, {
+                            expected: 'a string of at least 0 characters',
+                          }),
+                          Schema.makeFilter((input) => [...input].length <= 512, {
+                            expected: 'a string of at most 512 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
                 ),
               ),
             ).annotate({

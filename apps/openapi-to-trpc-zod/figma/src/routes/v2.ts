@@ -220,7 +220,7 @@ export const v2Router = t.router({
             })
             .exactOptional(),
         })
-        .refine((val) => ['team_id'].every((key) => key in val)),
+        .refine((val) => ['team_id'].every((key) => Object.hasOwn(val, key))),
     )
     .output(WebhookV2Schema)
     .mutation(() => {

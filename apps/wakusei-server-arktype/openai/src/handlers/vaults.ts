@@ -50,11 +50,24 @@ export const getVaults = os
           }, {})
           return Object.keys(out).length > 0 ? out : data
         },
-        type({
-          '[string]': type('string')
-            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-        }),
+        type({})
+          .narrow((data) => Object.keys(data).length >= 0)
+          .narrow((data) => Object.keys(data).length <= 16)
+          .narrow(
+            (data) =>
+              Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(data).every((key) => Array.from(key).length <= 64),
+          )
+          .narrow((data) =>
+            Object.values(data).every((value) =>
+              type('string')
+                .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+                .narrow(
+                  (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                )
+                .allows(value),
+            ),
+          ),
       ),
       'status?': VaultStatusFilterParamSchema,
     }),
@@ -116,13 +129,27 @@ export const postVaultsVaultId = os
         .narrow(
           (data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
         ),
-      'metadata?': type({
-        '[string]': type('string')
-          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-          .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-      }).describe(
-        'Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
-      ),
+      'metadata?': type({})
+        .narrow((data) => Object.keys(data).length >= 0)
+        .narrow((data) => Object.keys(data).length <= 16)
+        .narrow(
+          (data) =>
+            Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(data).every((key) => Array.from(key).length <= 64),
+        )
+        .narrow((data) =>
+          Object.values(data).every((value) =>
+            type('string')
+              .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+              .narrow(
+                (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+              )
+              .allows(value),
+          ),
+        )
+        .describe(
+          'Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
+        ),
       'name?': type(
         type('string')
           .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
@@ -202,11 +229,24 @@ export const getVaultsVaultIdCredentials = os
           }, {})
           return Object.keys(out).length > 0 ? out : data
         },
-        type({
-          '[string]': type('string')
-            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-        }),
+        type({})
+          .narrow((data) => Object.keys(data).length >= 0)
+          .narrow((data) => Object.keys(data).length <= 16)
+          .narrow(
+            (data) =>
+              Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(data).every((key) => Array.from(key).length <= 64),
+          )
+          .narrow((data) =>
+            Object.values(data).every((value) =>
+              type('string')
+                .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+                .narrow(
+                  (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                )
+                .allows(value),
+            ),
+          ),
       ),
       'status?': VaultStatusFilterParamSchema,
     }),
@@ -241,13 +281,27 @@ export const postVaultsVaultIdCredentials = os
           'The name is trimmed before storage. It must contain 1 to 256 UTF-8 bytes after trimming.',
         ),
       auth: CreateVaultCredentialAuthParamSchema,
-      'metadata?': type({
-        '[string]': type('string')
-          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-          .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-      }).describe(
-        'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.',
-      ),
+      'metadata?': type({})
+        .narrow((data) => Object.keys(data).length >= 0)
+        .narrow((data) => Object.keys(data).length <= 16)
+        .narrow(
+          (data) =>
+            Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(data).every((key) => Array.from(key).length <= 64),
+        )
+        .narrow((data) =>
+          Object.values(data).every((value) =>
+            type('string')
+              .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+              .narrow(
+                (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+              )
+              .allows(value),
+          ),
+        )
+        .describe(
+          'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.',
+        ),
     }),
   )
   .output(VaultCredentialResourceSchema)
@@ -303,13 +357,27 @@ export const postVaultsVaultIdCredentialsCredentialId = os
           (data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
         ),
       'auth?': RotateVaultCredentialAuthParamSchema,
-      'metadata?': type({
-        '[string]': type('string')
-          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-          .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-      }).describe(
-        'Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
-      ),
+      'metadata?': type({})
+        .narrow((data) => Object.keys(data).length >= 0)
+        .narrow((data) => Object.keys(data).length <= 16)
+        .narrow(
+          (data) =>
+            Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(data).every((key) => Array.from(key).length <= 64),
+        )
+        .narrow((data) =>
+          Object.values(data).every((value) =>
+            type('string')
+              .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+              .narrow(
+                (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+              )
+              .allows(value),
+          ),
+        )
+        .describe(
+          'Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
+        ),
     }),
   )
   .output(VaultCredentialResourceSchema)

@@ -1000,7 +1000,7 @@ export const ProcurementCostBudgetCreateRequestSchema = z
       .strictObject({ type: z.literal('procurement') })
       .refine((val) =>
         ['period_from_date', 'period_to_date', 'quantity', 'unit_price', 'deal_line_type_id'].every(
-          (key) => key in val,
+          (key) => Object.hasOwn(val, key),
         ),
       ),
   )
@@ -1031,7 +1031,9 @@ export const BasicCostBudgetCreateRequestSchema = z
     z
       .looseObject({ type: z.enum(['external_procurement', 'other_cost']) })
       .refine((val) =>
-        ['period_from_date', 'period_to_date', 'amount_excluding_tax'].every((key) => key in val),
+        ['period_from_date', 'period_to_date', 'amount_excluding_tax'].every((key) =>
+          Object.hasOwn(val, key),
+        ),
       ),
   )
   .meta({ description: '原価予算登録リクエスト (外部仕入・その他原価)' })

@@ -59,19 +59,19 @@ export const filesHandler = new Hono()
                 seconds: Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
-                      ),
-                      (value) => Number(value) >= 3600,
+                      Type.String({
+                        description:
+                          'The number of seconds after the anchor time that the file will expire. Must be between 3600 (1 hour) and 2592000 (30 days).',
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) >= 3600n,
                       () => 'must be >= 3600',
                     ),
-                    (value) => Number(value) <= 2592000,
+                    (value) => BigInt(value) <= 2592000n,
                     () => 'must be <= 2592000',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               },
               {

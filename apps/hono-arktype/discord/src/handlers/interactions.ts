@@ -157,19 +157,24 @@ export const interactionsHandler = new Hono().post(
                                     'name_localizations?': type('unknown').pipe(
                                       (data) => (data === 'null' ? null : data),
                                       type(
-                                        type({
-                                          '[string]': type('string')
-                                            .narrow(
-                                              (data, ctx) =>
-                                                [...data].length >= 1 ||
-                                                ctx.mustBe('at least 1 character'),
-                                            )
-                                            .narrow(
-                                              (data, ctx) =>
-                                                [...data].length <= 100 ||
-                                                ctx.mustBe('at most 100 characters'),
+                                        type({})
+                                          .narrow((data) => Object.keys(data).length <= 34)
+                                          .narrow((data) =>
+                                            Object.values(data).every((value) =>
+                                              type('string')
+                                                .narrow(
+                                                  (data, ctx) =>
+                                                    [...data].length >= 1 ||
+                                                    ctx.mustBe('at least 1 character'),
+                                                )
+                                                .narrow(
+                                                  (data, ctx) =>
+                                                    [...data].length <= 100 ||
+                                                    ctx.mustBe('at most 100 characters'),
+                                                )
+                                                .allows(value),
                                             ),
-                                        }),
+                                          ),
                                       ).or('null'),
                                     ),
                                     value: type('string')
@@ -240,19 +245,24 @@ export const interactionsHandler = new Hono().post(
                                     'name_localizations?': type('unknown').pipe(
                                       (data) => (data === 'null' ? null : data),
                                       type(
-                                        type({
-                                          '[string]': type('string')
-                                            .narrow(
-                                              (data, ctx) =>
-                                                [...data].length >= 1 ||
-                                                ctx.mustBe('at least 1 character'),
-                                            )
-                                            .narrow(
-                                              (data, ctx) =>
-                                                [...data].length <= 100 ||
-                                                ctx.mustBe('at most 100 characters'),
+                                        type({})
+                                          .narrow((data) => Object.keys(data).length <= 34)
+                                          .narrow((data) =>
+                                            Object.values(data).every((value) =>
+                                              type('string')
+                                                .narrow(
+                                                  (data, ctx) =>
+                                                    [...data].length >= 1 ||
+                                                    ctx.mustBe('at least 1 character'),
+                                                )
+                                                .narrow(
+                                                  (data, ctx) =>
+                                                    [...data].length <= 100 ||
+                                                    ctx.mustBe('at most 100 characters'),
+                                                )
+                                                .allows(value),
                                             ),
-                                        }),
+                                          ),
                                       ).or('null'),
                                     ),
                                     value: type('string').pipe((data, ctx) => {
@@ -308,19 +318,24 @@ export const interactionsHandler = new Hono().post(
                                     'name_localizations?': type('unknown').pipe(
                                       (data) => (data === 'null' ? null : data),
                                       type(
-                                        type({
-                                          '[string]': type('string')
-                                            .narrow(
-                                              (data, ctx) =>
-                                                [...data].length >= 1 ||
-                                                ctx.mustBe('at least 1 character'),
-                                            )
-                                            .narrow(
-                                              (data, ctx) =>
-                                                [...data].length <= 100 ||
-                                                ctx.mustBe('at most 100 characters'),
+                                        type({})
+                                          .narrow((data) => Object.keys(data).length <= 34)
+                                          .narrow((data) =>
+                                            Object.values(data).every((value) =>
+                                              type('string')
+                                                .narrow(
+                                                  (data, ctx) =>
+                                                    [...data].length >= 1 ||
+                                                    ctx.mustBe('at least 1 character'),
+                                                )
+                                                .narrow(
+                                                  (data, ctx) =>
+                                                    [...data].length <= 100 ||
+                                                    ctx.mustBe('at most 100 characters'),
+                                                )
+                                                .allows(value),
                                             ),
-                                        }),
+                                          ),
                                       ).or('null'),
                                     ),
                                     value: type('string').narrow(

@@ -42,20 +42,40 @@ export const skillsHandler = new Hono()
       'form',
       v.pipe(
         v.object({
-          files: v.union([
-            v.pipe(
+          files: v.pipe(
+            v.unknown(),
+            v.metadata({
+              oneOf: [
+                {
+                  items: { type: 'string', format: 'binary' },
+                  type: 'array',
+                  maxItems: 500,
+                  description: 'Skill files to upload (directory upload) or a single zip file.',
+                },
+                { type: 'string', format: 'binary', description: 'Skill zip file to upload.' },
+              ],
+            }),
+            v.union([
               v.pipe(
-                v.unknown(),
-                v.transform((input) =>
-                  input === undefined || Array.isArray(input) ? input : [input],
+                v.pipe(
+                  v.unknown(),
+                  v.metadata({
+                    items: { type: 'string', format: 'binary' },
+                    type: 'array',
+                    maxItems: 500,
+                    description: 'Skill files to upload (directory upload) or a single zip file.',
+                  }),
+                  v.transform((input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  ),
+                  v.array(v.file()),
+                  v.maxLength(500),
                 ),
-                v.array(v.file()),
-                v.maxLength(500),
+                v.description('Skill files to upload (directory upload) or a single zip file.'),
               ),
-              v.description('Skill files to upload (directory upload) or a single zip file.'),
-            ),
-            v.pipe(v.file(), v.description('Skill zip file to upload.')),
-          ]),
+              v.pipe(v.file(), v.description('Skill zip file to upload.')),
+            ]),
+          ),
         }),
         v.description(
           'Uploads a skill either as a directory (multipart `files[]`) or as a single zip file.',
@@ -135,26 +155,53 @@ export const skillsHandler = new Hono()
       'form',
       v.pipe(
         v.object({
-          files: v.union([
-            v.pipe(
+          files: v.pipe(
+            v.unknown(),
+            v.metadata({
+              oneOf: [
+                {
+                  items: { type: 'string', format: 'binary' },
+                  type: 'array',
+                  maxItems: 500,
+                  description: 'Skill files to upload (directory upload) or a single zip file.',
+                },
+                { type: 'string', format: 'binary', description: 'Skill zip file to upload.' },
+              ],
+            }),
+            v.union([
               v.pipe(
-                v.unknown(),
-                v.transform((input) =>
-                  input === undefined || Array.isArray(input) ? input : [input],
+                v.pipe(
+                  v.unknown(),
+                  v.metadata({
+                    items: { type: 'string', format: 'binary' },
+                    type: 'array',
+                    maxItems: 500,
+                    description: 'Skill files to upload (directory upload) or a single zip file.',
+                  }),
+                  v.transform((input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  ),
+                  v.array(v.file()),
+                  v.maxLength(500),
                 ),
-                v.array(v.file()),
-                v.maxLength(500),
+                v.description('Skill files to upload (directory upload) or a single zip file.'),
               ),
-              v.description('Skill files to upload (directory upload) or a single zip file.'),
-            ),
-            v.pipe(v.file(), v.description('Skill zip file to upload.')),
-          ]),
+              v.pipe(v.file(), v.description('Skill zip file to upload.')),
+            ]),
+          ),
           default: v.optional(
             v.pipe(
               v.pipe(
                 v.string(),
-                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                v.metadata({
+                  type: 'boolean',
+                  description: 'Whether to set this version as the default.',
+                }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
               ),
               v.description('Whether to set this version as the default.'),
             ),

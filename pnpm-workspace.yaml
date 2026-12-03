@@ -43,11 +43,11 @@ minimumReleaseAgeExclude:
   - effect@4.1.5
   - asphodelos@0.8.2
   - "@tanstack/angular-query@5.108.4"
-  - openapi-to-trpc@0.4.0
-  - takibi-hono@0.11.1
-  - oas-truth@0.8.2
-  - schema-truth@0.9.5
-  - wakusei@0.1.1
+  - openapi-to-trpc@0.4.1
+  - takibi-hono@0.11.2
+  - oas-truth@0.13.1
+  - schema-truth@0.15.2
+  - wakusei@0.1.2
   - "@tanstack/query-core@5.108.4"
 overrides:
   # wakusei 0.0.5 pins effect 4.0.5 (asphodelos 0.3.1: 4.0.6), while @effect/platform-node 4.0.x

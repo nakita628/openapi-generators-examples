@@ -43,7 +43,17 @@ export const postLobbies = os
           ),
         ),
         members: v.nullable(v.pipe(v.array(LobbyMemberRequestSchema), v.maxLength(25))),
-        metadata: v.nullable(v.record(v.string(), v.pipe(v.string(), v.maxCodePoints(1024)))),
+        metadata: v.nullable(
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length <= 25),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) => v.safeParse(v.pipe(v.string(), v.maxCodePoints(1024)), value).success,
+              ),
+            ),
+          ),
+        ),
         flags: v.union([v.null(), v.literal(1)]),
         override_event_webhooks_url: v.nullable(v.pipe(v.string(), v.url(), v.maxCodePoints(512))),
         name: v.nullable(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
@@ -74,10 +84,30 @@ export const putLobbies = os
         ),
       ),
       lobby_metadata: v.optional(
-        v.nullable(v.record(v.string(), v.pipe(v.string(), v.maxCodePoints(1024)))),
+        v.nullable(
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length <= 25),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) => v.safeParse(v.pipe(v.string(), v.maxCodePoints(1024)), value).success,
+              ),
+            ),
+          ),
+        ),
       ),
       member_metadata: v.optional(
-        v.nullable(v.record(v.string(), v.pipe(v.string(), v.maxCodePoints(1024)))),
+        v.nullable(
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length <= 25),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) => v.safeParse(v.pipe(v.string(), v.maxCodePoints(1024)), value).success,
+              ),
+            ),
+          ),
+        ),
       ),
       secret: v.pipe(v.string(), v.maxCodePoints(250)),
       flags: v.optional(v.union([v.null(), v.literal(1)])),
@@ -131,7 +161,17 @@ export const patchLobbiesLobbyId = os
         ),
       ),
       metadata: v.optional(
-        v.nullable(v.record(v.string(), v.pipe(v.string(), v.maxCodePoints(1024)))),
+        v.nullable(
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length <= 25),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) => v.safeParse(v.pipe(v.string(), v.maxCodePoints(1024)), value).success,
+              ),
+            ),
+          ),
+        ),
       ),
       members: v.optional(v.nullable(v.pipe(v.array(LobbyMemberRequestSchema), v.maxLength(25)))),
       flags: v.optional(v.union([v.null(), v.literal(1)])),
@@ -200,7 +240,17 @@ export const putLobbiesLobbyIdMembersUserId = os
       lobby_id: SnowflakeTypeSchema,
       user_id: SnowflakeTypeSchema,
       metadata: v.optional(
-        v.nullable(v.record(v.string(), v.pipe(v.string(), v.maxCodePoints(1024)))),
+        v.nullable(
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length <= 25),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) => v.safeParse(v.pipe(v.string(), v.maxCodePoints(1024)), value).success,
+              ),
+            ),
+          ),
+        ),
       ),
       flags: v.optional(v.union([v.null(), v.literal(1)])),
       additional_name: v.optional(

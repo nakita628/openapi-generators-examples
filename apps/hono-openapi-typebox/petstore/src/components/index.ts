@@ -31,7 +31,9 @@ export const OrderSchema = Type.Object(
   {
     id: Type.Optional(Type.Integer({ examples: [10] })),
     petId: Type.Optional(Type.Integer({ examples: [198772] })),
-    quantity: Type.Optional(Type.Integer({ examples: [7] })),
+    quantity: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, examples: [7] }),
+    ),
     shipDate: Type.Optional(Type.String({ format: 'date-time' })),
     status: Type.Optional(
       Type.Union([Type.Literal('placed'), Type.Literal('approved'), Type.Literal('delivered')], {
@@ -65,7 +67,14 @@ export const UserSchema = Type.Object(
     email: Type.Optional(Type.String({ examples: ['john@email.com'] })),
     password: Type.Optional(Type.String({ examples: ['12345'] })),
     phone: Type.Optional(Type.String({ examples: ['12345'] })),
-    userStatus: Type.Optional(Type.Integer({ description: 'User Status', examples: [1] })),
+    userStatus: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'User Status',
+        examples: [1],
+      }),
+    ),
   },
   { ref: 'User' },
 )
@@ -99,7 +108,7 @@ export type Pet = Static<typeof PetSchema>
 
 export const ApiResponseSchema = Type.Object(
   {
-    code: Type.Optional(Type.Integer()),
+    code: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
     type: Type.Optional(Type.String()),
     message: Type.Optional(Type.String()),
   },

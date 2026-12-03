@@ -2374,7 +2374,7 @@ export const APIEntitiesMergeRequestBasicSchema = t.Object({
     t.Date({
       example: '2022-01-31T15:10:45.080Z',
       description:
-        'Timestamp of when the merge request was prepared. Set one time, after the diff is created, pipeline creation and the mergeability check are started, Git LFS objects are linked, and notifications are sent. Not updated when more changes are added.',
+        'Timestamp of when the merge request was prepared. Set one time, after the diff is created and Git LFS objects are linked. Pipeline creation, the mergeability check, and notifications can still be running in the background when it is set. To check pipeline creation and mergeability, use `detailed_merge_status`, and `head_pipeline` when retrieving a single merge request. Not updated when more changes are added.',
     }),
   ),
   allow_collaboration: t.Optional(
@@ -3149,492 +3149,1416 @@ export const APIEntitiesNamespaceBasicSchema = t.Object({
 export const StorageShardEntitySchema = t.Object({ name: t.Optional(t.String()) })
 
 export const APIEntitiesGeoSiteStatusSchema = t.Object({
-  geo_node_id: t.Optional(t.String()),
-  projects_count: t.Optional(t.String()),
-  container_repositories_replication_enabled: t.Optional(t.String()),
-  abuse_report_uploads_count: t.Optional(t.String()),
-  abuse_report_uploads_checksum_total_count: t.Optional(t.String()),
-  abuse_report_uploads_checksummed_count: t.Optional(t.String()),
-  abuse_report_uploads_checksum_failed_count: t.Optional(t.String()),
-  abuse_report_uploads_synced_count: t.Optional(t.String()),
-  abuse_report_uploads_failed_count: t.Optional(t.String()),
-  abuse_report_uploads_registry_count: t.Optional(t.String()),
-  abuse_report_uploads_verification_total_count: t.Optional(t.String()),
-  abuse_report_uploads_verified_count: t.Optional(t.String()),
-  abuse_report_uploads_verification_failed_count: t.Optional(t.String()),
-  abuse_report_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  achievement_uploads_count: t.Optional(t.String()),
-  achievement_uploads_checksum_total_count: t.Optional(t.String()),
-  achievement_uploads_checksummed_count: t.Optional(t.String()),
-  achievement_uploads_checksum_failed_count: t.Optional(t.String()),
-  achievement_uploads_synced_count: t.Optional(t.String()),
-  achievement_uploads_failed_count: t.Optional(t.String()),
-  achievement_uploads_registry_count: t.Optional(t.String()),
-  achievement_uploads_verification_total_count: t.Optional(t.String()),
-  achievement_uploads_verified_count: t.Optional(t.String()),
-  achievement_uploads_verification_failed_count: t.Optional(t.String()),
-  achievement_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  alert_management_metric_image_uploads_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_checksum_total_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_checksummed_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_checksum_failed_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_synced_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_failed_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_registry_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_verification_total_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_verified_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_verification_failed_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  appearance_uploads_count: t.Optional(t.String()),
-  appearance_uploads_checksum_total_count: t.Optional(t.String()),
-  appearance_uploads_checksummed_count: t.Optional(t.String()),
-  appearance_uploads_checksum_failed_count: t.Optional(t.String()),
-  appearance_uploads_synced_count: t.Optional(t.String()),
-  appearance_uploads_failed_count: t.Optional(t.String()),
-  appearance_uploads_registry_count: t.Optional(t.String()),
-  appearance_uploads_verification_total_count: t.Optional(t.String()),
-  appearance_uploads_verified_count: t.Optional(t.String()),
-  appearance_uploads_verification_failed_count: t.Optional(t.String()),
-  appearance_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_checksum_total_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_checksummed_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_checksum_failed_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_synced_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_failed_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_registry_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_verification_total_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_verified_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_verification_failed_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  ci_secure_files_count: t.Optional(t.String()),
-  ci_secure_files_checksum_total_count: t.Optional(t.String()),
-  ci_secure_files_checksummed_count: t.Optional(t.String()),
-  ci_secure_files_checksum_failed_count: t.Optional(t.String()),
-  ci_secure_files_synced_count: t.Optional(t.String()),
-  ci_secure_files_failed_count: t.Optional(t.String()),
-  ci_secure_files_registry_count: t.Optional(t.String()),
-  ci_secure_files_verification_total_count: t.Optional(t.String()),
-  ci_secure_files_verified_count: t.Optional(t.String()),
-  ci_secure_files_verification_failed_count: t.Optional(t.String()),
-  ci_secure_files_oldest_unsynced_time: t.Optional(t.String()),
-  container_repositories_count: t.Optional(t.String()),
-  container_repositories_checksum_total_count: t.Optional(t.String()),
-  container_repositories_checksummed_count: t.Optional(t.String()),
-  container_repositories_checksum_failed_count: t.Optional(t.String()),
-  container_repositories_synced_count: t.Optional(t.String()),
-  container_repositories_failed_count: t.Optional(t.String()),
-  container_repositories_registry_count: t.Optional(t.String()),
-  container_repositories_verification_total_count: t.Optional(t.String()),
-  container_repositories_verified_count: t.Optional(t.String()),
-  container_repositories_verification_failed_count: t.Optional(t.String()),
-  container_repositories_oldest_unsynced_time: t.Optional(t.String()),
-  dependency_list_export_part_uploads_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_checksum_total_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_checksummed_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_checksum_failed_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_synced_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_failed_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_registry_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_verification_total_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_verified_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_verification_failed_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  dependency_list_export_uploads_count: t.Optional(t.String()),
-  dependency_list_export_uploads_checksum_total_count: t.Optional(t.String()),
-  dependency_list_export_uploads_checksummed_count: t.Optional(t.String()),
-  dependency_list_export_uploads_checksum_failed_count: t.Optional(t.String()),
-  dependency_list_export_uploads_synced_count: t.Optional(t.String()),
-  dependency_list_export_uploads_failed_count: t.Optional(t.String()),
-  dependency_list_export_uploads_registry_count: t.Optional(t.String()),
-  dependency_list_export_uploads_verification_total_count: t.Optional(t.String()),
-  dependency_list_export_uploads_verified_count: t.Optional(t.String()),
-  dependency_list_export_uploads_verification_failed_count: t.Optional(t.String()),
-  dependency_list_export_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  dependency_proxy_blobs_count: t.Optional(t.String()),
-  dependency_proxy_blobs_checksum_total_count: t.Optional(t.String()),
-  dependency_proxy_blobs_checksummed_count: t.Optional(t.String()),
-  dependency_proxy_blobs_checksum_failed_count: t.Optional(t.String()),
-  dependency_proxy_blobs_synced_count: t.Optional(t.String()),
-  dependency_proxy_blobs_failed_count: t.Optional(t.String()),
-  dependency_proxy_blobs_registry_count: t.Optional(t.String()),
-  dependency_proxy_blobs_verification_total_count: t.Optional(t.String()),
-  dependency_proxy_blobs_verified_count: t.Optional(t.String()),
-  dependency_proxy_blobs_verification_failed_count: t.Optional(t.String()),
-  dependency_proxy_blobs_oldest_unsynced_time: t.Optional(t.String()),
-  dependency_proxy_manifests_count: t.Optional(t.String()),
-  dependency_proxy_manifests_checksum_total_count: t.Optional(t.String()),
-  dependency_proxy_manifests_checksummed_count: t.Optional(t.String()),
-  dependency_proxy_manifests_checksum_failed_count: t.Optional(t.String()),
-  dependency_proxy_manifests_synced_count: t.Optional(t.String()),
-  dependency_proxy_manifests_failed_count: t.Optional(t.String()),
-  dependency_proxy_manifests_registry_count: t.Optional(t.String()),
-  dependency_proxy_manifests_verification_total_count: t.Optional(t.String()),
-  dependency_proxy_manifests_verified_count: t.Optional(t.String()),
-  dependency_proxy_manifests_verification_failed_count: t.Optional(t.String()),
-  dependency_proxy_manifests_oldest_unsynced_time: t.Optional(t.String()),
-  design_management_action_uploads_count: t.Optional(t.String()),
-  design_management_action_uploads_checksum_total_count: t.Optional(t.String()),
-  design_management_action_uploads_checksummed_count: t.Optional(t.String()),
-  design_management_action_uploads_checksum_failed_count: t.Optional(t.String()),
-  design_management_action_uploads_synced_count: t.Optional(t.String()),
-  design_management_action_uploads_failed_count: t.Optional(t.String()),
-  design_management_action_uploads_registry_count: t.Optional(t.String()),
-  design_management_action_uploads_verification_total_count: t.Optional(t.String()),
-  design_management_action_uploads_verified_count: t.Optional(t.String()),
-  design_management_action_uploads_verification_failed_count: t.Optional(t.String()),
-  design_management_action_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  design_management_repositories_count: t.Optional(t.String()),
-  design_management_repositories_checksum_total_count: t.Optional(t.String()),
-  design_management_repositories_checksummed_count: t.Optional(t.String()),
-  design_management_repositories_checksum_failed_count: t.Optional(t.String()),
-  design_management_repositories_synced_count: t.Optional(t.String()),
-  design_management_repositories_failed_count: t.Optional(t.String()),
-  design_management_repositories_registry_count: t.Optional(t.String()),
-  design_management_repositories_verification_total_count: t.Optional(t.String()),
-  design_management_repositories_verified_count: t.Optional(t.String()),
-  design_management_repositories_verification_failed_count: t.Optional(t.String()),
-  design_management_repositories_oldest_unsynced_time: t.Optional(t.String()),
-  group_uploads_count: t.Optional(t.String()),
-  group_uploads_checksum_total_count: t.Optional(t.String()),
-  group_uploads_checksummed_count: t.Optional(t.String()),
-  group_uploads_checksum_failed_count: t.Optional(t.String()),
-  group_uploads_synced_count: t.Optional(t.String()),
-  group_uploads_failed_count: t.Optional(t.String()),
-  group_uploads_registry_count: t.Optional(t.String()),
-  group_uploads_verification_total_count: t.Optional(t.String()),
-  group_uploads_verified_count: t.Optional(t.String()),
-  group_uploads_verification_failed_count: t.Optional(t.String()),
-  group_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  group_wiki_repositories_count: t.Optional(t.String()),
-  group_wiki_repositories_checksum_total_count: t.Optional(t.String()),
-  group_wiki_repositories_checksummed_count: t.Optional(t.String()),
-  group_wiki_repositories_checksum_failed_count: t.Optional(t.String()),
-  group_wiki_repositories_synced_count: t.Optional(t.String()),
-  group_wiki_repositories_failed_count: t.Optional(t.String()),
-  group_wiki_repositories_registry_count: t.Optional(t.String()),
-  group_wiki_repositories_verification_total_count: t.Optional(t.String()),
-  group_wiki_repositories_verified_count: t.Optional(t.String()),
-  group_wiki_repositories_verification_failed_count: t.Optional(t.String()),
-  group_wiki_repositories_oldest_unsynced_time: t.Optional(t.String()),
-  import_export_upload_uploads_count: t.Optional(t.String()),
-  import_export_upload_uploads_checksum_total_count: t.Optional(t.String()),
-  import_export_upload_uploads_checksummed_count: t.Optional(t.String()),
-  import_export_upload_uploads_checksum_failed_count: t.Optional(t.String()),
-  import_export_upload_uploads_synced_count: t.Optional(t.String()),
-  import_export_upload_uploads_failed_count: t.Optional(t.String()),
-  import_export_upload_uploads_registry_count: t.Optional(t.String()),
-  import_export_upload_uploads_verification_total_count: t.Optional(t.String()),
-  import_export_upload_uploads_verified_count: t.Optional(t.String()),
-  import_export_upload_uploads_verification_failed_count: t.Optional(t.String()),
-  import_export_upload_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  issuable_metric_image_uploads_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_checksum_total_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_checksummed_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_checksum_failed_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_synced_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_failed_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_registry_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_verification_total_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_verified_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_verification_failed_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  job_artifacts_count: t.Optional(t.String()),
-  job_artifacts_checksum_total_count: t.Optional(t.String()),
-  job_artifacts_checksummed_count: t.Optional(t.String()),
-  job_artifacts_checksum_failed_count: t.Optional(t.String()),
-  job_artifacts_synced_count: t.Optional(t.String()),
-  job_artifacts_failed_count: t.Optional(t.String()),
-  job_artifacts_registry_count: t.Optional(t.String()),
-  job_artifacts_verification_total_count: t.Optional(t.String()),
-  job_artifacts_verified_count: t.Optional(t.String()),
-  job_artifacts_verification_failed_count: t.Optional(t.String()),
-  job_artifacts_oldest_unsynced_time: t.Optional(t.String()),
-  lfs_objects_count: t.Optional(t.String()),
-  lfs_objects_checksum_total_count: t.Optional(t.String()),
-  lfs_objects_checksummed_count: t.Optional(t.String()),
-  lfs_objects_checksum_failed_count: t.Optional(t.String()),
-  lfs_objects_synced_count: t.Optional(t.String()),
-  lfs_objects_failed_count: t.Optional(t.String()),
-  lfs_objects_registry_count: t.Optional(t.String()),
-  lfs_objects_verification_total_count: t.Optional(t.String()),
-  lfs_objects_verified_count: t.Optional(t.String()),
-  lfs_objects_verification_failed_count: t.Optional(t.String()),
-  lfs_objects_oldest_unsynced_time: t.Optional(t.String()),
-  merge_request_diffs_count: t.Optional(t.String()),
-  merge_request_diffs_checksum_total_count: t.Optional(t.String()),
-  merge_request_diffs_checksummed_count: t.Optional(t.String()),
-  merge_request_diffs_checksum_failed_count: t.Optional(t.String()),
-  merge_request_diffs_synced_count: t.Optional(t.String()),
-  merge_request_diffs_failed_count: t.Optional(t.String()),
-  merge_request_diffs_registry_count: t.Optional(t.String()),
-  merge_request_diffs_verification_total_count: t.Optional(t.String()),
-  merge_request_diffs_verified_count: t.Optional(t.String()),
-  merge_request_diffs_verification_failed_count: t.Optional(t.String()),
-  merge_request_diffs_oldest_unsynced_time: t.Optional(t.String()),
-  organization_detail_uploads_count: t.Optional(t.String()),
-  organization_detail_uploads_checksum_total_count: t.Optional(t.String()),
-  organization_detail_uploads_checksummed_count: t.Optional(t.String()),
-  organization_detail_uploads_checksum_failed_count: t.Optional(t.String()),
-  organization_detail_uploads_synced_count: t.Optional(t.String()),
-  organization_detail_uploads_failed_count: t.Optional(t.String()),
-  organization_detail_uploads_registry_count: t.Optional(t.String()),
-  organization_detail_uploads_verification_total_count: t.Optional(t.String()),
-  organization_detail_uploads_verified_count: t.Optional(t.String()),
-  organization_detail_uploads_verification_failed_count: t.Optional(t.String()),
-  organization_detail_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  package_files_count: t.Optional(t.String()),
-  package_files_checksum_total_count: t.Optional(t.String()),
-  package_files_checksummed_count: t.Optional(t.String()),
-  package_files_checksum_failed_count: t.Optional(t.String()),
-  package_files_synced_count: t.Optional(t.String()),
-  package_files_failed_count: t.Optional(t.String()),
-  package_files_registry_count: t.Optional(t.String()),
-  package_files_verification_total_count: t.Optional(t.String()),
-  package_files_verified_count: t.Optional(t.String()),
-  package_files_verification_failed_count: t.Optional(t.String()),
-  package_files_oldest_unsynced_time: t.Optional(t.String()),
-  packages_debian_project_component_files_count: t.Optional(t.String()),
-  packages_debian_project_component_files_checksum_total_count: t.Optional(t.String()),
-  packages_debian_project_component_files_checksummed_count: t.Optional(t.String()),
-  packages_debian_project_component_files_checksum_failed_count: t.Optional(t.String()),
-  packages_debian_project_component_files_synced_count: t.Optional(t.String()),
-  packages_debian_project_component_files_failed_count: t.Optional(t.String()),
-  packages_debian_project_component_files_registry_count: t.Optional(t.String()),
-  packages_debian_project_component_files_verification_total_count: t.Optional(t.String()),
-  packages_debian_project_component_files_verified_count: t.Optional(t.String()),
-  packages_debian_project_component_files_verification_failed_count: t.Optional(t.String()),
-  packages_debian_project_component_files_oldest_unsynced_time: t.Optional(t.String()),
-  packages_helm_metadata_caches_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_checksum_total_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_checksummed_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_checksum_failed_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_synced_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_failed_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_registry_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_verification_total_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_verified_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_verification_failed_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_oldest_unsynced_time: t.Optional(t.String()),
-  packages_nuget_symbols_count: t.Optional(t.String()),
-  packages_nuget_symbols_checksum_total_count: t.Optional(t.String()),
-  packages_nuget_symbols_checksummed_count: t.Optional(t.String()),
-  packages_nuget_symbols_checksum_failed_count: t.Optional(t.String()),
-  packages_nuget_symbols_synced_count: t.Optional(t.String()),
-  packages_nuget_symbols_failed_count: t.Optional(t.String()),
-  packages_nuget_symbols_registry_count: t.Optional(t.String()),
-  packages_nuget_symbols_verification_total_count: t.Optional(t.String()),
-  packages_nuget_symbols_verified_count: t.Optional(t.String()),
-  packages_nuget_symbols_verification_failed_count: t.Optional(t.String()),
-  packages_nuget_symbols_oldest_unsynced_time: t.Optional(t.String()),
-  pages_deployments_count: t.Optional(t.String()),
-  pages_deployments_checksum_total_count: t.Optional(t.String()),
-  pages_deployments_checksummed_count: t.Optional(t.String()),
-  pages_deployments_checksum_failed_count: t.Optional(t.String()),
-  pages_deployments_synced_count: t.Optional(t.String()),
-  pages_deployments_failed_count: t.Optional(t.String()),
-  pages_deployments_registry_count: t.Optional(t.String()),
-  pages_deployments_verification_total_count: t.Optional(t.String()),
-  pages_deployments_verified_count: t.Optional(t.String()),
-  pages_deployments_verification_failed_count: t.Optional(t.String()),
-  pages_deployments_oldest_unsynced_time: t.Optional(t.String()),
-  personal_snippet_uploads_count: t.Optional(t.String()),
-  personal_snippet_uploads_checksum_total_count: t.Optional(t.String()),
-  personal_snippet_uploads_checksummed_count: t.Optional(t.String()),
-  personal_snippet_uploads_checksum_failed_count: t.Optional(t.String()),
-  personal_snippet_uploads_synced_count: t.Optional(t.String()),
-  personal_snippet_uploads_failed_count: t.Optional(t.String()),
-  personal_snippet_uploads_registry_count: t.Optional(t.String()),
-  personal_snippet_uploads_verification_total_count: t.Optional(t.String()),
-  personal_snippet_uploads_verified_count: t.Optional(t.String()),
-  personal_snippet_uploads_verification_failed_count: t.Optional(t.String()),
-  personal_snippet_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  pipeline_artifacts_count: t.Optional(t.String()),
-  pipeline_artifacts_checksum_total_count: t.Optional(t.String()),
-  pipeline_artifacts_checksummed_count: t.Optional(t.String()),
-  pipeline_artifacts_checksum_failed_count: t.Optional(t.String()),
-  pipeline_artifacts_synced_count: t.Optional(t.String()),
-  pipeline_artifacts_failed_count: t.Optional(t.String()),
-  pipeline_artifacts_registry_count: t.Optional(t.String()),
-  pipeline_artifacts_verification_total_count: t.Optional(t.String()),
-  pipeline_artifacts_verified_count: t.Optional(t.String()),
-  pipeline_artifacts_verification_failed_count: t.Optional(t.String()),
-  pipeline_artifacts_oldest_unsynced_time: t.Optional(t.String()),
-  project_import_export_relation_export_upload_uploads_count: t.Optional(t.String()),
-  project_import_export_relation_export_upload_uploads_checksum_total_count: t.Optional(t.String()),
-  project_import_export_relation_export_upload_uploads_checksummed_count: t.Optional(t.String()),
+  geo_node_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
+  projects_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  container_repositories_replication_enabled: t.Optional(t.Union([t.Boolean(), t.Null()])),
+  abuse_report_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  ci_secure_files_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  group_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  job_artifacts_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  lfs_objects_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  package_files_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_import_export_relation_export_upload_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_import_export_relation_export_upload_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_import_export_relation_export_upload_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
   project_import_export_relation_export_upload_uploads_checksum_failed_count: t.Optional(
-    t.String(),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
-  project_import_export_relation_export_upload_uploads_synced_count: t.Optional(t.String()),
-  project_import_export_relation_export_upload_uploads_failed_count: t.Optional(t.String()),
-  project_import_export_relation_export_upload_uploads_registry_count: t.Optional(t.String()),
+  project_import_export_relation_export_upload_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_import_export_relation_export_upload_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_import_export_relation_export_upload_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
   project_import_export_relation_export_upload_uploads_verification_total_count: t.Optional(
-    t.String(),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
-  project_import_export_relation_export_upload_uploads_verified_count: t.Optional(t.String()),
+  project_import_export_relation_export_upload_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
   project_import_export_relation_export_upload_uploads_verification_failed_count: t.Optional(
-    t.String(),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
-  project_import_export_relation_export_upload_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  project_repositories_count: t.Optional(t.String()),
-  project_repositories_checksum_total_count: t.Optional(t.String()),
-  project_repositories_checksummed_count: t.Optional(t.String()),
-  project_repositories_checksum_failed_count: t.Optional(t.String()),
-  project_repositories_synced_count: t.Optional(t.String()),
-  project_repositories_failed_count: t.Optional(t.String()),
-  project_repositories_registry_count: t.Optional(t.String()),
-  project_repositories_verification_total_count: t.Optional(t.String()),
-  project_repositories_verified_count: t.Optional(t.String()),
-  project_repositories_verification_failed_count: t.Optional(t.String()),
-  project_repositories_oldest_unsynced_time: t.Optional(t.String()),
-  project_topic_uploads_count: t.Optional(t.String()),
-  project_topic_uploads_checksum_total_count: t.Optional(t.String()),
-  project_topic_uploads_checksummed_count: t.Optional(t.String()),
-  project_topic_uploads_checksum_failed_count: t.Optional(t.String()),
-  project_topic_uploads_synced_count: t.Optional(t.String()),
-  project_topic_uploads_failed_count: t.Optional(t.String()),
-  project_topic_uploads_registry_count: t.Optional(t.String()),
-  project_topic_uploads_verification_total_count: t.Optional(t.String()),
-  project_topic_uploads_verified_count: t.Optional(t.String()),
-  project_topic_uploads_verification_failed_count: t.Optional(t.String()),
-  project_topic_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  project_uploads_count: t.Optional(t.String()),
-  project_uploads_checksum_total_count: t.Optional(t.String()),
-  project_uploads_checksummed_count: t.Optional(t.String()),
-  project_uploads_checksum_failed_count: t.Optional(t.String()),
-  project_uploads_synced_count: t.Optional(t.String()),
-  project_uploads_failed_count: t.Optional(t.String()),
-  project_uploads_registry_count: t.Optional(t.String()),
-  project_uploads_verification_total_count: t.Optional(t.String()),
-  project_uploads_verified_count: t.Optional(t.String()),
-  project_uploads_verification_failed_count: t.Optional(t.String()),
-  project_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  project_wiki_repositories_count: t.Optional(t.String()),
-  project_wiki_repositories_checksum_total_count: t.Optional(t.String()),
-  project_wiki_repositories_checksummed_count: t.Optional(t.String()),
-  project_wiki_repositories_checksum_failed_count: t.Optional(t.String()),
-  project_wiki_repositories_synced_count: t.Optional(t.String()),
-  project_wiki_repositories_failed_count: t.Optional(t.String()),
-  project_wiki_repositories_registry_count: t.Optional(t.String()),
-  project_wiki_repositories_verification_total_count: t.Optional(t.String()),
-  project_wiki_repositories_verified_count: t.Optional(t.String()),
-  project_wiki_repositories_verification_failed_count: t.Optional(t.String()),
-  project_wiki_repositories_oldest_unsynced_time: t.Optional(t.String()),
-  snippet_repositories_count: t.Optional(t.String()),
-  snippet_repositories_checksum_total_count: t.Optional(t.String()),
-  snippet_repositories_checksummed_count: t.Optional(t.String()),
-  snippet_repositories_checksum_failed_count: t.Optional(t.String()),
-  snippet_repositories_synced_count: t.Optional(t.String()),
-  snippet_repositories_failed_count: t.Optional(t.String()),
-  snippet_repositories_registry_count: t.Optional(t.String()),
-  snippet_repositories_verification_total_count: t.Optional(t.String()),
-  snippet_repositories_verified_count: t.Optional(t.String()),
-  snippet_repositories_verification_failed_count: t.Optional(t.String()),
-  snippet_repositories_oldest_unsynced_time: t.Optional(t.String()),
-  supply_chain_attestations_count: t.Optional(t.String()),
-  supply_chain_attestations_checksum_total_count: t.Optional(t.String()),
-  supply_chain_attestations_checksummed_count: t.Optional(t.String()),
-  supply_chain_attestations_checksum_failed_count: t.Optional(t.String()),
-  supply_chain_attestations_synced_count: t.Optional(t.String()),
-  supply_chain_attestations_failed_count: t.Optional(t.String()),
-  supply_chain_attestations_registry_count: t.Optional(t.String()),
-  supply_chain_attestations_verification_total_count: t.Optional(t.String()),
-  supply_chain_attestations_verified_count: t.Optional(t.String()),
-  supply_chain_attestations_verification_failed_count: t.Optional(t.String()),
-  supply_chain_attestations_oldest_unsynced_time: t.Optional(t.String()),
-  terraform_state_versions_count: t.Optional(t.String()),
-  terraform_state_versions_checksum_total_count: t.Optional(t.String()),
-  terraform_state_versions_checksummed_count: t.Optional(t.String()),
-  terraform_state_versions_checksum_failed_count: t.Optional(t.String()),
-  terraform_state_versions_synced_count: t.Optional(t.String()),
-  terraform_state_versions_failed_count: t.Optional(t.String()),
-  terraform_state_versions_registry_count: t.Optional(t.String()),
-  terraform_state_versions_verification_total_count: t.Optional(t.String()),
-  terraform_state_versions_verified_count: t.Optional(t.String()),
-  terraform_state_versions_verification_failed_count: t.Optional(t.String()),
-  terraform_state_versions_oldest_unsynced_time: t.Optional(t.String()),
-  uploads_count: t.Optional(t.String()),
-  uploads_checksum_total_count: t.Optional(t.String()),
-  uploads_checksummed_count: t.Optional(t.String()),
-  uploads_checksum_failed_count: t.Optional(t.String()),
-  uploads_synced_count: t.Optional(t.String()),
-  uploads_failed_count: t.Optional(t.String()),
-  uploads_registry_count: t.Optional(t.String()),
-  uploads_verification_total_count: t.Optional(t.String()),
-  uploads_verified_count: t.Optional(t.String()),
-  uploads_verification_failed_count: t.Optional(t.String()),
-  uploads_oldest_unsynced_time: t.Optional(t.String()),
-  user_permission_export_upload_uploads_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_checksum_total_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_checksummed_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_checksum_failed_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_synced_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_failed_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_registry_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_verification_total_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_verified_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_verification_failed_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  user_uploads_count: t.Optional(t.String()),
-  user_uploads_checksum_total_count: t.Optional(t.String()),
-  user_uploads_checksummed_count: t.Optional(t.String()),
-  user_uploads_checksum_failed_count: t.Optional(t.String()),
-  user_uploads_synced_count: t.Optional(t.String()),
-  user_uploads_failed_count: t.Optional(t.String()),
-  user_uploads_registry_count: t.Optional(t.String()),
-  user_uploads_verification_total_count: t.Optional(t.String()),
-  user_uploads_verified_count: t.Optional(t.String()),
-  user_uploads_verification_failed_count: t.Optional(t.String()),
-  user_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_checksum_total_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_checksummed_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_checksum_failed_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_synced_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_failed_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_registry_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_verification_total_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_verified_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_verification_failed_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  vulnerability_export_part_uploads_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_checksum_total_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_checksummed_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_checksum_failed_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_synced_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_failed_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_registry_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_verification_total_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_verified_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_verification_failed_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  vulnerability_export_uploads_count: t.Optional(t.String()),
-  vulnerability_export_uploads_checksum_total_count: t.Optional(t.String()),
-  vulnerability_export_uploads_checksummed_count: t.Optional(t.String()),
-  vulnerability_export_uploads_checksum_failed_count: t.Optional(t.String()),
-  vulnerability_export_uploads_synced_count: t.Optional(t.String()),
-  vulnerability_export_uploads_failed_count: t.Optional(t.String()),
-  vulnerability_export_uploads_registry_count: t.Optional(t.String()),
-  vulnerability_export_uploads_verification_total_count: t.Optional(t.String()),
-  vulnerability_export_uploads_verified_count: t.Optional(t.String()),
-  vulnerability_export_uploads_verification_failed_count: t.Optional(t.String()),
-  vulnerability_export_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  vulnerability_remediation_uploads_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_checksum_total_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_checksummed_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_checksum_failed_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_synced_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_failed_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_registry_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_verification_total_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_verified_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_verification_failed_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  git_fetch_event_count_weekly: t.Optional(t.String()),
-  git_push_event_count_weekly: t.Optional(t.String()),
-  proxy_remote_requests_event_count_weekly: t.Optional(t.String()),
-  proxy_local_requests_event_count_weekly: t.Optional(t.String()),
+  project_import_export_relation_export_upload_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  project_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  uploads_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  uploads_synced_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  uploads_failed_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  uploads_registry_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  uploads_verified_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  user_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  git_fetch_event_count_weekly: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  git_push_event_count_weekly: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  proxy_remote_requests_event_count_weekly: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  proxy_local_requests_event_count_weekly: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
   repositories_checked_in_percentage: t.Optional(t.String()),
   replication_slots_used_in_percentage: t.Optional(t.String()),
   abuse_report_uploads_synced_in_percentage: t.Optional(t.String()),
@@ -3760,29 +4684,49 @@ export const APIEntitiesGeoSiteStatusSchema = t.Object({
   ),
   ai_vectorizable_file_uploads_synced_in_percentage: t.Optional(t.String({ example: '0.00%' })),
   ai_vectorizable_file_uploads_verified_in_percentage: t.Optional(t.String({ example: '0.00%' })),
-  repositories_count: t.Optional(t.String()),
-  replication_slots_count: t.Optional(t.String()),
-  replication_slots_used_count: t.Optional(t.String()),
-  healthy: t.Optional(t.String()),
+  repositories_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  replication_slots_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  replication_slots_used_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  healthy: t.Optional(t.Boolean()),
   health: t.Optional(t.String()),
   health_status: t.Optional(t.String()),
-  missing_oauth_application: t.Optional(t.String()),
-  db_replication_lag_seconds: t.Optional(t.String()),
-  replication_slots_max_retained_wal_bytes: t.Optional(t.String()),
-  repositories_checked_count: t.Optional(t.String()),
-  repositories_checked_failed_count: t.Optional(t.String()),
-  last_event_id: t.Optional(t.String()),
-  last_event_timestamp: t.Optional(t.String()),
-  cursor_last_event_id: t.Optional(t.String()),
-  cursor_last_event_timestamp: t.Optional(t.String()),
-  last_successful_status_check_timestamp: t.Optional(t.String()),
+  missing_oauth_application: t.Optional(t.Boolean()),
+  db_replication_lag_seconds: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  replication_slots_max_retained_wal_bytes: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  repositories_checked_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  repositories_checked_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  last_event_id: t.Optional(
+    t.Union([t.Integer({ format: 'int64', maximum: 9007199254740991 }), t.Null()]),
+  ),
+  last_event_timestamp: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  cursor_last_event_id: t.Optional(
+    t.Union([t.Integer({ format: 'int64', maximum: 9007199254740991 }), t.Null()]),
+  ),
+  cursor_last_event_timestamp: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  last_successful_status_check_timestamp: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
   version: t.Optional(t.String()),
   revision: t.Optional(t.String()),
   selective_sync_type: t.Optional(t.String()),
   namespaces: t.Optional(t.Array(APIEntitiesNamespaceBasicSchema)),
   updated_at: t.Optional(t.String()),
   storage_shards: t.Optional(t.Array(StorageShardEntitySchema)),
-  storage_shards_match: t.Optional(t.String()),
+  storage_shards_match: t.Optional(t.Boolean()),
   _links: t.Optional(t.Object({ self: t.Optional(t.String()), site: t.Optional(t.String()) })),
 })
 
@@ -3821,492 +4765,1416 @@ export const APIEntitiesGeoNodeSchema = t.Object({
 })
 
 export const APIEntitiesGeoNodeStatusSchema = t.Object({
-  geo_node_id: t.Optional(t.String()),
-  projects_count: t.Optional(t.String()),
-  container_repositories_replication_enabled: t.Optional(t.String()),
-  abuse_report_uploads_count: t.Optional(t.String()),
-  abuse_report_uploads_checksum_total_count: t.Optional(t.String()),
-  abuse_report_uploads_checksummed_count: t.Optional(t.String()),
-  abuse_report_uploads_checksum_failed_count: t.Optional(t.String()),
-  abuse_report_uploads_synced_count: t.Optional(t.String()),
-  abuse_report_uploads_failed_count: t.Optional(t.String()),
-  abuse_report_uploads_registry_count: t.Optional(t.String()),
-  abuse_report_uploads_verification_total_count: t.Optional(t.String()),
-  abuse_report_uploads_verified_count: t.Optional(t.String()),
-  abuse_report_uploads_verification_failed_count: t.Optional(t.String()),
-  abuse_report_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  achievement_uploads_count: t.Optional(t.String()),
-  achievement_uploads_checksum_total_count: t.Optional(t.String()),
-  achievement_uploads_checksummed_count: t.Optional(t.String()),
-  achievement_uploads_checksum_failed_count: t.Optional(t.String()),
-  achievement_uploads_synced_count: t.Optional(t.String()),
-  achievement_uploads_failed_count: t.Optional(t.String()),
-  achievement_uploads_registry_count: t.Optional(t.String()),
-  achievement_uploads_verification_total_count: t.Optional(t.String()),
-  achievement_uploads_verified_count: t.Optional(t.String()),
-  achievement_uploads_verification_failed_count: t.Optional(t.String()),
-  achievement_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  alert_management_metric_image_uploads_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_checksum_total_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_checksummed_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_checksum_failed_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_synced_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_failed_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_registry_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_verification_total_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_verified_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_verification_failed_count: t.Optional(t.String()),
-  alert_management_metric_image_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  appearance_uploads_count: t.Optional(t.String()),
-  appearance_uploads_checksum_total_count: t.Optional(t.String()),
-  appearance_uploads_checksummed_count: t.Optional(t.String()),
-  appearance_uploads_checksum_failed_count: t.Optional(t.String()),
-  appearance_uploads_synced_count: t.Optional(t.String()),
-  appearance_uploads_failed_count: t.Optional(t.String()),
-  appearance_uploads_registry_count: t.Optional(t.String()),
-  appearance_uploads_verification_total_count: t.Optional(t.String()),
-  appearance_uploads_verified_count: t.Optional(t.String()),
-  appearance_uploads_verification_failed_count: t.Optional(t.String()),
-  appearance_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_checksum_total_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_checksummed_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_checksum_failed_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_synced_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_failed_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_registry_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_verification_total_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_verified_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_verification_failed_count: t.Optional(t.String()),
-  bulk_import_export_upload_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  ci_secure_files_count: t.Optional(t.String()),
-  ci_secure_files_checksum_total_count: t.Optional(t.String()),
-  ci_secure_files_checksummed_count: t.Optional(t.String()),
-  ci_secure_files_checksum_failed_count: t.Optional(t.String()),
-  ci_secure_files_synced_count: t.Optional(t.String()),
-  ci_secure_files_failed_count: t.Optional(t.String()),
-  ci_secure_files_registry_count: t.Optional(t.String()),
-  ci_secure_files_verification_total_count: t.Optional(t.String()),
-  ci_secure_files_verified_count: t.Optional(t.String()),
-  ci_secure_files_verification_failed_count: t.Optional(t.String()),
-  ci_secure_files_oldest_unsynced_time: t.Optional(t.String()),
-  container_repositories_count: t.Optional(t.String()),
-  container_repositories_checksum_total_count: t.Optional(t.String()),
-  container_repositories_checksummed_count: t.Optional(t.String()),
-  container_repositories_checksum_failed_count: t.Optional(t.String()),
-  container_repositories_synced_count: t.Optional(t.String()),
-  container_repositories_failed_count: t.Optional(t.String()),
-  container_repositories_registry_count: t.Optional(t.String()),
-  container_repositories_verification_total_count: t.Optional(t.String()),
-  container_repositories_verified_count: t.Optional(t.String()),
-  container_repositories_verification_failed_count: t.Optional(t.String()),
-  container_repositories_oldest_unsynced_time: t.Optional(t.String()),
-  dependency_list_export_part_uploads_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_checksum_total_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_checksummed_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_checksum_failed_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_synced_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_failed_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_registry_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_verification_total_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_verified_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_verification_failed_count: t.Optional(t.String()),
-  dependency_list_export_part_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  dependency_list_export_uploads_count: t.Optional(t.String()),
-  dependency_list_export_uploads_checksum_total_count: t.Optional(t.String()),
-  dependency_list_export_uploads_checksummed_count: t.Optional(t.String()),
-  dependency_list_export_uploads_checksum_failed_count: t.Optional(t.String()),
-  dependency_list_export_uploads_synced_count: t.Optional(t.String()),
-  dependency_list_export_uploads_failed_count: t.Optional(t.String()),
-  dependency_list_export_uploads_registry_count: t.Optional(t.String()),
-  dependency_list_export_uploads_verification_total_count: t.Optional(t.String()),
-  dependency_list_export_uploads_verified_count: t.Optional(t.String()),
-  dependency_list_export_uploads_verification_failed_count: t.Optional(t.String()),
-  dependency_list_export_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  dependency_proxy_blobs_count: t.Optional(t.String()),
-  dependency_proxy_blobs_checksum_total_count: t.Optional(t.String()),
-  dependency_proxy_blobs_checksummed_count: t.Optional(t.String()),
-  dependency_proxy_blobs_checksum_failed_count: t.Optional(t.String()),
-  dependency_proxy_blobs_synced_count: t.Optional(t.String()),
-  dependency_proxy_blobs_failed_count: t.Optional(t.String()),
-  dependency_proxy_blobs_registry_count: t.Optional(t.String()),
-  dependency_proxy_blobs_verification_total_count: t.Optional(t.String()),
-  dependency_proxy_blobs_verified_count: t.Optional(t.String()),
-  dependency_proxy_blobs_verification_failed_count: t.Optional(t.String()),
-  dependency_proxy_blobs_oldest_unsynced_time: t.Optional(t.String()),
-  dependency_proxy_manifests_count: t.Optional(t.String()),
-  dependency_proxy_manifests_checksum_total_count: t.Optional(t.String()),
-  dependency_proxy_manifests_checksummed_count: t.Optional(t.String()),
-  dependency_proxy_manifests_checksum_failed_count: t.Optional(t.String()),
-  dependency_proxy_manifests_synced_count: t.Optional(t.String()),
-  dependency_proxy_manifests_failed_count: t.Optional(t.String()),
-  dependency_proxy_manifests_registry_count: t.Optional(t.String()),
-  dependency_proxy_manifests_verification_total_count: t.Optional(t.String()),
-  dependency_proxy_manifests_verified_count: t.Optional(t.String()),
-  dependency_proxy_manifests_verification_failed_count: t.Optional(t.String()),
-  dependency_proxy_manifests_oldest_unsynced_time: t.Optional(t.String()),
-  design_management_action_uploads_count: t.Optional(t.String()),
-  design_management_action_uploads_checksum_total_count: t.Optional(t.String()),
-  design_management_action_uploads_checksummed_count: t.Optional(t.String()),
-  design_management_action_uploads_checksum_failed_count: t.Optional(t.String()),
-  design_management_action_uploads_synced_count: t.Optional(t.String()),
-  design_management_action_uploads_failed_count: t.Optional(t.String()),
-  design_management_action_uploads_registry_count: t.Optional(t.String()),
-  design_management_action_uploads_verification_total_count: t.Optional(t.String()),
-  design_management_action_uploads_verified_count: t.Optional(t.String()),
-  design_management_action_uploads_verification_failed_count: t.Optional(t.String()),
-  design_management_action_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  design_management_repositories_count: t.Optional(t.String()),
-  design_management_repositories_checksum_total_count: t.Optional(t.String()),
-  design_management_repositories_checksummed_count: t.Optional(t.String()),
-  design_management_repositories_checksum_failed_count: t.Optional(t.String()),
-  design_management_repositories_synced_count: t.Optional(t.String()),
-  design_management_repositories_failed_count: t.Optional(t.String()),
-  design_management_repositories_registry_count: t.Optional(t.String()),
-  design_management_repositories_verification_total_count: t.Optional(t.String()),
-  design_management_repositories_verified_count: t.Optional(t.String()),
-  design_management_repositories_verification_failed_count: t.Optional(t.String()),
-  design_management_repositories_oldest_unsynced_time: t.Optional(t.String()),
-  group_uploads_count: t.Optional(t.String()),
-  group_uploads_checksum_total_count: t.Optional(t.String()),
-  group_uploads_checksummed_count: t.Optional(t.String()),
-  group_uploads_checksum_failed_count: t.Optional(t.String()),
-  group_uploads_synced_count: t.Optional(t.String()),
-  group_uploads_failed_count: t.Optional(t.String()),
-  group_uploads_registry_count: t.Optional(t.String()),
-  group_uploads_verification_total_count: t.Optional(t.String()),
-  group_uploads_verified_count: t.Optional(t.String()),
-  group_uploads_verification_failed_count: t.Optional(t.String()),
-  group_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  group_wiki_repositories_count: t.Optional(t.String()),
-  group_wiki_repositories_checksum_total_count: t.Optional(t.String()),
-  group_wiki_repositories_checksummed_count: t.Optional(t.String()),
-  group_wiki_repositories_checksum_failed_count: t.Optional(t.String()),
-  group_wiki_repositories_synced_count: t.Optional(t.String()),
-  group_wiki_repositories_failed_count: t.Optional(t.String()),
-  group_wiki_repositories_registry_count: t.Optional(t.String()),
-  group_wiki_repositories_verification_total_count: t.Optional(t.String()),
-  group_wiki_repositories_verified_count: t.Optional(t.String()),
-  group_wiki_repositories_verification_failed_count: t.Optional(t.String()),
-  group_wiki_repositories_oldest_unsynced_time: t.Optional(t.String()),
-  import_export_upload_uploads_count: t.Optional(t.String()),
-  import_export_upload_uploads_checksum_total_count: t.Optional(t.String()),
-  import_export_upload_uploads_checksummed_count: t.Optional(t.String()),
-  import_export_upload_uploads_checksum_failed_count: t.Optional(t.String()),
-  import_export_upload_uploads_synced_count: t.Optional(t.String()),
-  import_export_upload_uploads_failed_count: t.Optional(t.String()),
-  import_export_upload_uploads_registry_count: t.Optional(t.String()),
-  import_export_upload_uploads_verification_total_count: t.Optional(t.String()),
-  import_export_upload_uploads_verified_count: t.Optional(t.String()),
-  import_export_upload_uploads_verification_failed_count: t.Optional(t.String()),
-  import_export_upload_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  issuable_metric_image_uploads_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_checksum_total_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_checksummed_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_checksum_failed_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_synced_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_failed_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_registry_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_verification_total_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_verified_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_verification_failed_count: t.Optional(t.String()),
-  issuable_metric_image_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  job_artifacts_count: t.Optional(t.String()),
-  job_artifacts_checksum_total_count: t.Optional(t.String()),
-  job_artifacts_checksummed_count: t.Optional(t.String()),
-  job_artifacts_checksum_failed_count: t.Optional(t.String()),
-  job_artifacts_synced_count: t.Optional(t.String()),
-  job_artifacts_failed_count: t.Optional(t.String()),
-  job_artifacts_registry_count: t.Optional(t.String()),
-  job_artifacts_verification_total_count: t.Optional(t.String()),
-  job_artifacts_verified_count: t.Optional(t.String()),
-  job_artifacts_verification_failed_count: t.Optional(t.String()),
-  job_artifacts_oldest_unsynced_time: t.Optional(t.String()),
-  lfs_objects_count: t.Optional(t.String()),
-  lfs_objects_checksum_total_count: t.Optional(t.String()),
-  lfs_objects_checksummed_count: t.Optional(t.String()),
-  lfs_objects_checksum_failed_count: t.Optional(t.String()),
-  lfs_objects_synced_count: t.Optional(t.String()),
-  lfs_objects_failed_count: t.Optional(t.String()),
-  lfs_objects_registry_count: t.Optional(t.String()),
-  lfs_objects_verification_total_count: t.Optional(t.String()),
-  lfs_objects_verified_count: t.Optional(t.String()),
-  lfs_objects_verification_failed_count: t.Optional(t.String()),
-  lfs_objects_oldest_unsynced_time: t.Optional(t.String()),
-  merge_request_diffs_count: t.Optional(t.String()),
-  merge_request_diffs_checksum_total_count: t.Optional(t.String()),
-  merge_request_diffs_checksummed_count: t.Optional(t.String()),
-  merge_request_diffs_checksum_failed_count: t.Optional(t.String()),
-  merge_request_diffs_synced_count: t.Optional(t.String()),
-  merge_request_diffs_failed_count: t.Optional(t.String()),
-  merge_request_diffs_registry_count: t.Optional(t.String()),
-  merge_request_diffs_verification_total_count: t.Optional(t.String()),
-  merge_request_diffs_verified_count: t.Optional(t.String()),
-  merge_request_diffs_verification_failed_count: t.Optional(t.String()),
-  merge_request_diffs_oldest_unsynced_time: t.Optional(t.String()),
-  organization_detail_uploads_count: t.Optional(t.String()),
-  organization_detail_uploads_checksum_total_count: t.Optional(t.String()),
-  organization_detail_uploads_checksummed_count: t.Optional(t.String()),
-  organization_detail_uploads_checksum_failed_count: t.Optional(t.String()),
-  organization_detail_uploads_synced_count: t.Optional(t.String()),
-  organization_detail_uploads_failed_count: t.Optional(t.String()),
-  organization_detail_uploads_registry_count: t.Optional(t.String()),
-  organization_detail_uploads_verification_total_count: t.Optional(t.String()),
-  organization_detail_uploads_verified_count: t.Optional(t.String()),
-  organization_detail_uploads_verification_failed_count: t.Optional(t.String()),
-  organization_detail_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  package_files_count: t.Optional(t.String()),
-  package_files_checksum_total_count: t.Optional(t.String()),
-  package_files_checksummed_count: t.Optional(t.String()),
-  package_files_checksum_failed_count: t.Optional(t.String()),
-  package_files_synced_count: t.Optional(t.String()),
-  package_files_failed_count: t.Optional(t.String()),
-  package_files_registry_count: t.Optional(t.String()),
-  package_files_verification_total_count: t.Optional(t.String()),
-  package_files_verified_count: t.Optional(t.String()),
-  package_files_verification_failed_count: t.Optional(t.String()),
-  package_files_oldest_unsynced_time: t.Optional(t.String()),
-  packages_debian_project_component_files_count: t.Optional(t.String()),
-  packages_debian_project_component_files_checksum_total_count: t.Optional(t.String()),
-  packages_debian_project_component_files_checksummed_count: t.Optional(t.String()),
-  packages_debian_project_component_files_checksum_failed_count: t.Optional(t.String()),
-  packages_debian_project_component_files_synced_count: t.Optional(t.String()),
-  packages_debian_project_component_files_failed_count: t.Optional(t.String()),
-  packages_debian_project_component_files_registry_count: t.Optional(t.String()),
-  packages_debian_project_component_files_verification_total_count: t.Optional(t.String()),
-  packages_debian_project_component_files_verified_count: t.Optional(t.String()),
-  packages_debian_project_component_files_verification_failed_count: t.Optional(t.String()),
-  packages_debian_project_component_files_oldest_unsynced_time: t.Optional(t.String()),
-  packages_helm_metadata_caches_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_checksum_total_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_checksummed_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_checksum_failed_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_synced_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_failed_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_registry_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_verification_total_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_verified_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_verification_failed_count: t.Optional(t.String()),
-  packages_helm_metadata_caches_oldest_unsynced_time: t.Optional(t.String()),
-  packages_nuget_symbols_count: t.Optional(t.String()),
-  packages_nuget_symbols_checksum_total_count: t.Optional(t.String()),
-  packages_nuget_symbols_checksummed_count: t.Optional(t.String()),
-  packages_nuget_symbols_checksum_failed_count: t.Optional(t.String()),
-  packages_nuget_symbols_synced_count: t.Optional(t.String()),
-  packages_nuget_symbols_failed_count: t.Optional(t.String()),
-  packages_nuget_symbols_registry_count: t.Optional(t.String()),
-  packages_nuget_symbols_verification_total_count: t.Optional(t.String()),
-  packages_nuget_symbols_verified_count: t.Optional(t.String()),
-  packages_nuget_symbols_verification_failed_count: t.Optional(t.String()),
-  packages_nuget_symbols_oldest_unsynced_time: t.Optional(t.String()),
-  pages_deployments_count: t.Optional(t.String()),
-  pages_deployments_checksum_total_count: t.Optional(t.String()),
-  pages_deployments_checksummed_count: t.Optional(t.String()),
-  pages_deployments_checksum_failed_count: t.Optional(t.String()),
-  pages_deployments_synced_count: t.Optional(t.String()),
-  pages_deployments_failed_count: t.Optional(t.String()),
-  pages_deployments_registry_count: t.Optional(t.String()),
-  pages_deployments_verification_total_count: t.Optional(t.String()),
-  pages_deployments_verified_count: t.Optional(t.String()),
-  pages_deployments_verification_failed_count: t.Optional(t.String()),
-  pages_deployments_oldest_unsynced_time: t.Optional(t.String()),
-  personal_snippet_uploads_count: t.Optional(t.String()),
-  personal_snippet_uploads_checksum_total_count: t.Optional(t.String()),
-  personal_snippet_uploads_checksummed_count: t.Optional(t.String()),
-  personal_snippet_uploads_checksum_failed_count: t.Optional(t.String()),
-  personal_snippet_uploads_synced_count: t.Optional(t.String()),
-  personal_snippet_uploads_failed_count: t.Optional(t.String()),
-  personal_snippet_uploads_registry_count: t.Optional(t.String()),
-  personal_snippet_uploads_verification_total_count: t.Optional(t.String()),
-  personal_snippet_uploads_verified_count: t.Optional(t.String()),
-  personal_snippet_uploads_verification_failed_count: t.Optional(t.String()),
-  personal_snippet_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  pipeline_artifacts_count: t.Optional(t.String()),
-  pipeline_artifacts_checksum_total_count: t.Optional(t.String()),
-  pipeline_artifacts_checksummed_count: t.Optional(t.String()),
-  pipeline_artifacts_checksum_failed_count: t.Optional(t.String()),
-  pipeline_artifacts_synced_count: t.Optional(t.String()),
-  pipeline_artifacts_failed_count: t.Optional(t.String()),
-  pipeline_artifacts_registry_count: t.Optional(t.String()),
-  pipeline_artifacts_verification_total_count: t.Optional(t.String()),
-  pipeline_artifacts_verified_count: t.Optional(t.String()),
-  pipeline_artifacts_verification_failed_count: t.Optional(t.String()),
-  pipeline_artifacts_oldest_unsynced_time: t.Optional(t.String()),
-  project_import_export_relation_export_upload_uploads_count: t.Optional(t.String()),
-  project_import_export_relation_export_upload_uploads_checksum_total_count: t.Optional(t.String()),
-  project_import_export_relation_export_upload_uploads_checksummed_count: t.Optional(t.String()),
+  geo_node_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
+  projects_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  container_repositories_replication_enabled: t.Optional(t.Union([t.Boolean(), t.Null()])),
+  abuse_report_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  abuse_report_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  achievement_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  alert_management_metric_image_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  appearance_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  bulk_import_export_upload_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  ci_secure_files_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ci_secure_files_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  container_repositories_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_part_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_list_export_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_blobs_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  dependency_proxy_manifests_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_action_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  design_management_repositories_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  group_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  group_wiki_repositories_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  import_export_upload_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  issuable_metric_image_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  job_artifacts_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  job_artifacts_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  lfs_objects_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  lfs_objects_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  merge_request_diffs_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  organization_detail_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  package_files_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  package_files_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_debian_project_component_files_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_helm_metadata_caches_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  packages_nuget_symbols_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pages_deployments_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  personal_snippet_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  pipeline_artifacts_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_import_export_relation_export_upload_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_import_export_relation_export_upload_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_import_export_relation_export_upload_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
   project_import_export_relation_export_upload_uploads_checksum_failed_count: t.Optional(
-    t.String(),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
-  project_import_export_relation_export_upload_uploads_synced_count: t.Optional(t.String()),
-  project_import_export_relation_export_upload_uploads_failed_count: t.Optional(t.String()),
-  project_import_export_relation_export_upload_uploads_registry_count: t.Optional(t.String()),
+  project_import_export_relation_export_upload_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_import_export_relation_export_upload_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_import_export_relation_export_upload_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
   project_import_export_relation_export_upload_uploads_verification_total_count: t.Optional(
-    t.String(),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
-  project_import_export_relation_export_upload_uploads_verified_count: t.Optional(t.String()),
+  project_import_export_relation_export_upload_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
   project_import_export_relation_export_upload_uploads_verification_failed_count: t.Optional(
-    t.String(),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
-  project_import_export_relation_export_upload_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  project_repositories_count: t.Optional(t.String()),
-  project_repositories_checksum_total_count: t.Optional(t.String()),
-  project_repositories_checksummed_count: t.Optional(t.String()),
-  project_repositories_checksum_failed_count: t.Optional(t.String()),
-  project_repositories_synced_count: t.Optional(t.String()),
-  project_repositories_failed_count: t.Optional(t.String()),
-  project_repositories_registry_count: t.Optional(t.String()),
-  project_repositories_verification_total_count: t.Optional(t.String()),
-  project_repositories_verified_count: t.Optional(t.String()),
-  project_repositories_verification_failed_count: t.Optional(t.String()),
-  project_repositories_oldest_unsynced_time: t.Optional(t.String()),
-  project_topic_uploads_count: t.Optional(t.String()),
-  project_topic_uploads_checksum_total_count: t.Optional(t.String()),
-  project_topic_uploads_checksummed_count: t.Optional(t.String()),
-  project_topic_uploads_checksum_failed_count: t.Optional(t.String()),
-  project_topic_uploads_synced_count: t.Optional(t.String()),
-  project_topic_uploads_failed_count: t.Optional(t.String()),
-  project_topic_uploads_registry_count: t.Optional(t.String()),
-  project_topic_uploads_verification_total_count: t.Optional(t.String()),
-  project_topic_uploads_verified_count: t.Optional(t.String()),
-  project_topic_uploads_verification_failed_count: t.Optional(t.String()),
-  project_topic_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  project_uploads_count: t.Optional(t.String()),
-  project_uploads_checksum_total_count: t.Optional(t.String()),
-  project_uploads_checksummed_count: t.Optional(t.String()),
-  project_uploads_checksum_failed_count: t.Optional(t.String()),
-  project_uploads_synced_count: t.Optional(t.String()),
-  project_uploads_failed_count: t.Optional(t.String()),
-  project_uploads_registry_count: t.Optional(t.String()),
-  project_uploads_verification_total_count: t.Optional(t.String()),
-  project_uploads_verified_count: t.Optional(t.String()),
-  project_uploads_verification_failed_count: t.Optional(t.String()),
-  project_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  project_wiki_repositories_count: t.Optional(t.String()),
-  project_wiki_repositories_checksum_total_count: t.Optional(t.String()),
-  project_wiki_repositories_checksummed_count: t.Optional(t.String()),
-  project_wiki_repositories_checksum_failed_count: t.Optional(t.String()),
-  project_wiki_repositories_synced_count: t.Optional(t.String()),
-  project_wiki_repositories_failed_count: t.Optional(t.String()),
-  project_wiki_repositories_registry_count: t.Optional(t.String()),
-  project_wiki_repositories_verification_total_count: t.Optional(t.String()),
-  project_wiki_repositories_verified_count: t.Optional(t.String()),
-  project_wiki_repositories_verification_failed_count: t.Optional(t.String()),
-  project_wiki_repositories_oldest_unsynced_time: t.Optional(t.String()),
-  snippet_repositories_count: t.Optional(t.String()),
-  snippet_repositories_checksum_total_count: t.Optional(t.String()),
-  snippet_repositories_checksummed_count: t.Optional(t.String()),
-  snippet_repositories_checksum_failed_count: t.Optional(t.String()),
-  snippet_repositories_synced_count: t.Optional(t.String()),
-  snippet_repositories_failed_count: t.Optional(t.String()),
-  snippet_repositories_registry_count: t.Optional(t.String()),
-  snippet_repositories_verification_total_count: t.Optional(t.String()),
-  snippet_repositories_verified_count: t.Optional(t.String()),
-  snippet_repositories_verification_failed_count: t.Optional(t.String()),
-  snippet_repositories_oldest_unsynced_time: t.Optional(t.String()),
-  supply_chain_attestations_count: t.Optional(t.String()),
-  supply_chain_attestations_checksum_total_count: t.Optional(t.String()),
-  supply_chain_attestations_checksummed_count: t.Optional(t.String()),
-  supply_chain_attestations_checksum_failed_count: t.Optional(t.String()),
-  supply_chain_attestations_synced_count: t.Optional(t.String()),
-  supply_chain_attestations_failed_count: t.Optional(t.String()),
-  supply_chain_attestations_registry_count: t.Optional(t.String()),
-  supply_chain_attestations_verification_total_count: t.Optional(t.String()),
-  supply_chain_attestations_verified_count: t.Optional(t.String()),
-  supply_chain_attestations_verification_failed_count: t.Optional(t.String()),
-  supply_chain_attestations_oldest_unsynced_time: t.Optional(t.String()),
-  terraform_state_versions_count: t.Optional(t.String()),
-  terraform_state_versions_checksum_total_count: t.Optional(t.String()),
-  terraform_state_versions_checksummed_count: t.Optional(t.String()),
-  terraform_state_versions_checksum_failed_count: t.Optional(t.String()),
-  terraform_state_versions_synced_count: t.Optional(t.String()),
-  terraform_state_versions_failed_count: t.Optional(t.String()),
-  terraform_state_versions_registry_count: t.Optional(t.String()),
-  terraform_state_versions_verification_total_count: t.Optional(t.String()),
-  terraform_state_versions_verified_count: t.Optional(t.String()),
-  terraform_state_versions_verification_failed_count: t.Optional(t.String()),
-  terraform_state_versions_oldest_unsynced_time: t.Optional(t.String()),
-  uploads_count: t.Optional(t.String()),
-  uploads_checksum_total_count: t.Optional(t.String()),
-  uploads_checksummed_count: t.Optional(t.String()),
-  uploads_checksum_failed_count: t.Optional(t.String()),
-  uploads_synced_count: t.Optional(t.String()),
-  uploads_failed_count: t.Optional(t.String()),
-  uploads_registry_count: t.Optional(t.String()),
-  uploads_verification_total_count: t.Optional(t.String()),
-  uploads_verified_count: t.Optional(t.String()),
-  uploads_verification_failed_count: t.Optional(t.String()),
-  uploads_oldest_unsynced_time: t.Optional(t.String()),
-  user_permission_export_upload_uploads_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_checksum_total_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_checksummed_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_checksum_failed_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_synced_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_failed_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_registry_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_verification_total_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_verified_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_verification_failed_count: t.Optional(t.String()),
-  user_permission_export_upload_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  user_uploads_count: t.Optional(t.String()),
-  user_uploads_checksum_total_count: t.Optional(t.String()),
-  user_uploads_checksummed_count: t.Optional(t.String()),
-  user_uploads_checksum_failed_count: t.Optional(t.String()),
-  user_uploads_synced_count: t.Optional(t.String()),
-  user_uploads_failed_count: t.Optional(t.String()),
-  user_uploads_registry_count: t.Optional(t.String()),
-  user_uploads_verification_total_count: t.Optional(t.String()),
-  user_uploads_verified_count: t.Optional(t.String()),
-  user_uploads_verification_failed_count: t.Optional(t.String()),
-  user_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_checksum_total_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_checksummed_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_checksum_failed_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_synced_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_failed_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_registry_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_verification_total_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_verified_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_verification_failed_count: t.Optional(t.String()),
-  vulnerability_archive_export_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  vulnerability_export_part_uploads_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_checksum_total_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_checksummed_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_checksum_failed_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_synced_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_failed_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_registry_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_verification_total_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_verified_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_verification_failed_count: t.Optional(t.String()),
-  vulnerability_export_part_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  vulnerability_export_uploads_count: t.Optional(t.String()),
-  vulnerability_export_uploads_checksum_total_count: t.Optional(t.String()),
-  vulnerability_export_uploads_checksummed_count: t.Optional(t.String()),
-  vulnerability_export_uploads_checksum_failed_count: t.Optional(t.String()),
-  vulnerability_export_uploads_synced_count: t.Optional(t.String()),
-  vulnerability_export_uploads_failed_count: t.Optional(t.String()),
-  vulnerability_export_uploads_registry_count: t.Optional(t.String()),
-  vulnerability_export_uploads_verification_total_count: t.Optional(t.String()),
-  vulnerability_export_uploads_verified_count: t.Optional(t.String()),
-  vulnerability_export_uploads_verification_failed_count: t.Optional(t.String()),
-  vulnerability_export_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  vulnerability_remediation_uploads_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_checksum_total_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_checksummed_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_checksum_failed_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_synced_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_failed_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_registry_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_verification_total_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_verified_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_verification_failed_count: t.Optional(t.String()),
-  vulnerability_remediation_uploads_oldest_unsynced_time: t.Optional(t.String()),
-  git_fetch_event_count_weekly: t.Optional(t.String()),
-  git_push_event_count_weekly: t.Optional(t.String()),
-  proxy_remote_requests_event_count_weekly: t.Optional(t.String()),
-  proxy_local_requests_event_count_weekly: t.Optional(t.String()),
+  project_import_export_relation_export_upload_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_repositories_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_topic_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  project_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  project_wiki_repositories_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  snippet_repositories_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  supply_chain_attestations_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  terraform_state_versions_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  uploads_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  uploads_synced_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  uploads_failed_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  uploads_registry_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  uploads_verified_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_permission_export_upload_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_count: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  user_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  user_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_archive_export_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_part_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_export_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_checksum_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_checksummed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_checksum_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_verification_total_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_verification_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  vulnerability_remediation_uploads_oldest_unsynced_time: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  git_fetch_event_count_weekly: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  git_push_event_count_weekly: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  proxy_remote_requests_event_count_weekly: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  proxy_local_requests_event_count_weekly: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
   repositories_checked_in_percentage: t.Optional(t.String()),
   replication_slots_used_in_percentage: t.Optional(t.String()),
   abuse_report_uploads_synced_in_percentage: t.Optional(t.String()),
@@ -4432,29 +6300,49 @@ export const APIEntitiesGeoNodeStatusSchema = t.Object({
   ),
   ai_vectorizable_file_uploads_synced_in_percentage: t.Optional(t.String({ example: '0.00%' })),
   ai_vectorizable_file_uploads_verified_in_percentage: t.Optional(t.String({ example: '0.00%' })),
-  repositories_count: t.Optional(t.String()),
-  replication_slots_count: t.Optional(t.String()),
-  replication_slots_used_count: t.Optional(t.String()),
-  healthy: t.Optional(t.String()),
+  repositories_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  replication_slots_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  replication_slots_used_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  healthy: t.Optional(t.Boolean()),
   health: t.Optional(t.String()),
   health_status: t.Optional(t.String()),
-  missing_oauth_application: t.Optional(t.String()),
-  db_replication_lag_seconds: t.Optional(t.String()),
-  replication_slots_max_retained_wal_bytes: t.Optional(t.String()),
-  repositories_checked_count: t.Optional(t.String()),
-  repositories_checked_failed_count: t.Optional(t.String()),
-  last_event_id: t.Optional(t.String()),
-  last_event_timestamp: t.Optional(t.String()),
-  cursor_last_event_id: t.Optional(t.String()),
-  cursor_last_event_timestamp: t.Optional(t.String()),
-  last_successful_status_check_timestamp: t.Optional(t.String()),
+  missing_oauth_application: t.Optional(t.Boolean()),
+  db_replication_lag_seconds: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  replication_slots_max_retained_wal_bytes: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  repositories_checked_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  repositories_checked_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  last_event_id: t.Optional(
+    t.Union([t.Integer({ format: 'int64', maximum: 9007199254740991 }), t.Null()]),
+  ),
+  last_event_timestamp: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+  cursor_last_event_id: t.Optional(
+    t.Union([t.Integer({ format: 'int64', maximum: 9007199254740991 }), t.Null()]),
+  ),
+  cursor_last_event_timestamp: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  last_successful_status_check_timestamp: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
   version: t.Optional(t.String()),
   revision: t.Optional(t.String()),
   selective_sync_type: t.Optional(t.String()),
   namespaces: t.Optional(t.Array(APIEntitiesNamespaceBasicSchema)),
   updated_at: t.Optional(t.String()),
   storage_shards: t.Optional(t.Array(StorageShardEntitySchema)),
-  storage_shards_match: t.Optional(t.String()),
+  storage_shards_match: t.Optional(t.Boolean()),
   _links: t.Optional(t.Object({ self: t.Optional(t.String()), node: t.Optional(t.String()) })),
 })
 
@@ -4622,6 +6510,35 @@ export const APIEntitiesRelatedEpicLinkSchema = t.Object({
   link_type: t.Optional(t.String({ example: 'relates_to' })),
   created_at: t.Optional(t.Date({ example: '2022-01-31T15:10:45.080Z' })),
   updated_at: t.Optional(t.Date({ example: '2022-01-31T15:10:45.080Z' })),
+})
+
+export const APIEntitiesWorkItemsFeaturesFeatureFlagSchema = t.Object({
+  id: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 1,
+      description: 'ID of the feature flag, unique across the instance.',
+    }),
+  ),
+  name: t.Optional(
+    t.String({ example: 'my_feature_flag', description: 'Name of the feature flag.' }),
+  ),
+  active: t.Optional(
+    t.Boolean({ example: true, description: 'Whether the feature flag is active.' }),
+  ),
+  path: t.Optional(
+    t.String({
+      example: '/group/project/-/feature_flags/1/edit',
+      description: 'Relative path to the edit page of the feature flag.',
+    }),
+  ),
+  reference: t.Optional(
+    t.String({
+      example: '[feature_flag:1]',
+      description:
+        "Reference to the feature flag, using its internal ID. Includes the project path when the feature flag's project differs from the work item's namespace.",
+    }),
+  ),
 })
 
 export const APIEntitiesLabelBasicSchema = t.Object({
@@ -4965,13 +6882,22 @@ export const APIEntitiesExternalStatusCheckSchema = t.Object({
 })
 
 export const DetailedStatusEntitySchema = t.Object({
-  icon: t.Optional(t.String({ example: 'status_success' })),
-  text: t.Optional(t.String({ example: 'passed' })),
-  label: t.Optional(t.String({ example: 'passed' })),
-  group: t.Optional(t.String({ example: 'success' })),
-  tooltip: t.Optional(t.String({ example: 'passed' })),
-  has_details: t.Optional(t.Boolean({ example: true })),
-  details_path: t.Optional(t.String({ example: '/test-group/test-project/-/pipelines/287' })),
+  icon: t.Optional(
+    t.String({ example: 'status_success', description: 'Name of the status icon.' }),
+  ),
+  text: t.Optional(t.String({ example: 'passed', description: 'Status text.' })),
+  label: t.Optional(t.String({ example: 'passed', description: 'Status label.' })),
+  group: t.Optional(t.String({ example: 'success', description: 'Status group.' })),
+  tooltip: t.Optional(t.String({ example: 'passed', description: 'Status tooltip text.' })),
+  has_details: t.Optional(
+    t.Boolean({ example: true, description: 'If `true`, a detailed view is available.' }),
+  ),
+  details_path: t.Optional(
+    t.String({
+      example: '/test-group/test-project/-/pipelines/287',
+      description: 'Path to the detailed view.',
+    }),
+  ),
   illustration: t.Optional(
     t.Object(
       {},
@@ -4983,18 +6909,33 @@ export const DetailedStatusEntitySchema = t.Object({
           content:
             'This job depends on upstream jobs that need to succeed in order for this job to be triggered',
         },
+        description: 'Illustration for the status, with `image`, `size`, `title` and `content`.',
       },
     ),
   ),
-  favicon: t.Optional(t.String({ example: '/assets/ci_favicons/favicon_status_success.png' })),
+  favicon: t.Optional(
+    t.String({
+      example: '/assets/ci_favicons/favicon_status_success.png',
+      description: 'Path to the status favicon.',
+    }),
+  ),
   action: t.Optional(
     t.Object({
-      icon: t.Optional(t.String({ example: 'cancel' })),
-      title: t.Optional(t.String({ example: 'Cancel' })),
-      path: t.Optional(t.String({ example: '/namespace1/project1/-/jobs/2/cancel' })),
-      method: t.Optional(t.String({ example: 'post' })),
-      button_title: t.Optional(t.String({ example: 'Cancel this job' })),
-      confirmation_message: t.Optional(t.String({ example: 'Are you sure?' })),
+      icon: t.Optional(t.String({ example: 'cancel', description: 'Icon of the action.' })),
+      title: t.Optional(t.String({ example: 'Cancel', description: 'Title of the action.' })),
+      path: t.Optional(
+        t.String({
+          example: '/namespace1/project1/-/jobs/2/cancel',
+          description: 'Path of the action.',
+        }),
+      ),
+      method: t.Optional(t.String({ example: 'post', description: 'HTTP method of the action.' })),
+      button_title: t.Optional(
+        t.String({ example: 'Cancel this job', description: 'Button title of the action.' }),
+      ),
+      confirmation_message: t.Optional(
+        t.String({ example: 'Are you sure?', description: 'Confirmation message of the action.' }),
+      ),
     }),
   ),
 })
@@ -5290,7 +7231,7 @@ export const APIEntitiesMergeRequestSchema = t.Object({
     t.Date({
       example: '2022-01-31T15:10:45.080Z',
       description:
-        'Timestamp of when the merge request was prepared. Set one time, after the diff is created, pipeline creation and the mergeability check are started, Git LFS objects are linked, and notifications are sent. Not updated when more changes are added.',
+        'Timestamp of when the merge request was prepared. Set one time, after the diff is created and Git LFS objects are linked. Pipeline creation, the mergeability check, and notifications can still be running in the background when it is set. To check pipeline creation and mergeability, use `detailed_merge_status`, and `head_pipeline` when retrieving a single merge request. Not updated when more changes are added.',
     }),
   ),
   allow_collaboration: t.Optional(
@@ -7642,6 +9583,7 @@ export const APIEntitiesApplicationSettingSchema = t.Object({
   merge_request_diffs_page_request_limit: t.Optional(t.String()),
   merge_request_diff_resources_request_limit: t.Optional(t.String()),
   graphql_participant_fields_request_limit: t.Optional(t.String()),
+  participant_walk_seconds_limit: t.Optional(t.String()),
   work_item_hierarchy_add_children_limit: t.Optional(t.String()),
   work_item_move_limit: t.Optional(t.String()),
   work_item_update_limit: t.Optional(t.String()),
@@ -8465,6 +10407,1238 @@ export const APIEntitiesWikiAttachmentSchema = t.Object({
       ),
     }),
   ),
+})
+
+export const APIEntitiesWorkItemsEmailParticipantSchema = t.Object({
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 42,
+      description: 'ID of the email participant.',
+    }),
+  ),
+  email: t.Optional(
+    t.String({
+      example: 'us**@ex*****.com',
+      description:
+        "Email address of the participant. Obfuscated unless the current user has at least the Reporter role in the work item's project. Always obfuscated for work items in groups.",
+    }),
+  ),
+  created_at: t.Optional(
+    t.Date({
+      example: '2024-01-15T10:00:00.000Z',
+      description: 'Time the email participant was added to the work item.',
+    }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2024-01-15T10:00:00.000Z',
+      description: 'Time the email participant was last updated.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesRelatedBranchSchema = t.Object({
+  name: t.Optional(
+    t.String({
+      example: '1-my-feature-branch',
+      description: 'Name of the branch. Starts with the work item IID followed by a hyphen.',
+    }),
+  ),
+  compare_path: t.Optional(
+    t.String({
+      example: '/group/project/-/compare/master...1-fix',
+      description: "Path to compare the branch with the project's default branch.",
+    }),
+  ),
+  pipeline_status: t.Optional(DetailedStatusEntitySchema),
+})
+
+export const APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema = t.Object({
+  id: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 1,
+      description:
+        'ID of the link between the work item and the closing merge request. Not the merge request ID.',
+    }),
+  ),
+  from_mr_description: t.Optional(
+    t.Boolean({
+      example: true,
+      description:
+        'Whether the link comes from a closing pattern, such as `Closes #1`, in the merge request description. False if a user linked the merge request manually.',
+    }),
+  ),
+  merge_request: t.Optional(APIEntitiesMergeRequestBasicSchema),
+})
+
+export const APIEntitiesAwardEmojiSchema = t.Object({
+  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 1 })),
+  name: t.Optional(t.String({ example: 'lizard' })),
+  user: t.Optional(APIEntitiesUserBasicSchema),
+  created_at: t.Optional(t.Date({ example: '2019-01-10T13:39:08Z' })),
+  updated_at: t.Optional(t.Date({ example: '2020-06-28T10:52:04Z' })),
+  awardable_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 42 })),
+  awardable_type: t.Optional(t.String({ example: 'Issue' })),
+  url: t.Optional(t.String({ example: 'https://example.com/emojis/example.gif' })),
+})
+
+export const APIEntitiesWorkItemsLinkedResourceSchema = t.Object({
+  url: t.Optional(
+    t.String({
+      example: 'https://example.zoom.us/j/123456789',
+      description: 'URL of a Zoom meeting linked to the work item.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsAuthorSchema = t.Object({
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 1,
+      description: 'ID of the user.',
+    }),
+  ),
+  username: t.Optional(t.String({ example: 'admin', description: 'Username of the user.' })),
+  public_email: t.Optional(
+    t.String({ example: 'john@example.com', description: 'Public email address of the user.' }),
+  ),
+  name: t.Optional(
+    t.String({
+      example: 'Administrator',
+      description:
+        "Name of the user. For a bot user, `****` if the current user cannot read the bot's project or group.",
+    }),
+  ),
+  state: t.Optional(
+    t.String({
+      example: 'active',
+      description:
+        'State of the user account. Possible values: `active`, `blocked`, `ldap_blocked`, `blocked_pending_approval`, `banned`, or `deactivated`.',
+    }),
+  ),
+  locked: t.Optional(
+    t.Boolean({
+      description:
+        'If `true`, the user account is locked, and the user cannot sign in until the lock expires or an administrator unlocks the account.',
+    }),
+  ),
+  avatar_url: t.Optional(
+    t.String({
+      example: 'https://gravatar.com/avatar/1',
+      description: "URL of the user's avatar.",
+    }),
+  ),
+  avatar_path: t.Optional(t.String({ example: '/user/avatar/28/The-Big-Lebowski-400-400.png' })),
+  custom_attributes: t.Optional(t.Array(APIEntitiesCustomAttributeSchema)),
+  web_url: t.Optional(
+    t.String({
+      example: 'https://gitlab.example.com/root',
+      description: "URL of the user's profile.",
+    }),
+  ),
+  web_path: t.Optional(
+    t.String({
+      example: '/root',
+      description: "Path of the user's profile, without the GitLab host.",
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsTypeSchema = t.Object({
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 1,
+      description: 'ID of the work item type.',
+    }),
+  ),
+  name: t.Optional(
+    t.String({ example: 'Issue', description: 'Name of the work item type, for example `Issue`.' }),
+  ),
+  icon_name: t.Optional(
+    t.String({
+      example: 'work-item-issue',
+      description: 'Name of the icon for the work item type.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsPermissionsSchema = t.Object({
+  read_work_item: t.Optional(
+    t.Boolean({ example: true, description: 'Whether the current user can view the work item.' }),
+  ),
+  update_work_item: t.Optional(
+    t.Boolean({
+      example: true,
+      description:
+        'Whether the current user can edit the work item, for example its title and description.',
+    }),
+  ),
+  delete_work_item: t.Optional(
+    t.Boolean({ example: true, description: 'Whether the current user can delete the work item.' }),
+  ),
+  admin_work_item: t.Optional(
+    t.Boolean({
+      example: true,
+      description:
+        'Whether the current user can manage the work item, for example set its weight, iteration, health status, or severity.',
+    }),
+  ),
+  admin_parent_link: t.Optional(
+    t.Boolean({
+      example: true,
+      description:
+        'Whether the current user can add or remove the parent and child items of the work item.',
+    }),
+  ),
+  set_work_item_metadata: t.Optional(
+    t.Boolean({
+      example: true,
+      description:
+        'Whether the current user can set metadata on the work item, for example assignees, start and due dates, and status.',
+    }),
+  ),
+  create_note: t.Optional(
+    t.Boolean({
+      example: true,
+      description: 'Whether the current user can comment on the work item.',
+    }),
+  ),
+  admin_work_item_link: t.Optional(
+    t.Boolean({
+      example: true,
+      description:
+        'Whether the current user can add or remove links between the work item and related items.',
+    }),
+  ),
+  mark_note_as_internal: t.Optional(
+    t.Boolean({
+      example: true,
+      description: 'Whether the current user can make comments on the work item internal.',
+    }),
+  ),
+  report_spam: t.Optional(
+    t.Boolean({
+      example: true,
+      description:
+        'Whether the current user can report the work item as spam to Akismet. True only for administrators, when Akismet is enabled and the work item has user agent details that were not submitted yet.',
+    }),
+  ),
+  move_work_item: t.Optional(
+    t.Boolean({
+      example: true,
+      description:
+        'Whether the current user can move the work item to another project, or to another group for group work items. False for work item types other than issue, incident, ticket, test case, and epic.',
+    }),
+  ),
+  clone_work_item: t.Optional(
+    t.Boolean({
+      example: true,
+      description:
+        'Whether the current user can copy the work item to another project, or to another group for group work items. False for work item types other than issue, incident, ticket, test case, and epic.',
+    }),
+  ),
+  summarize_comments: t.Optional(
+    t.Boolean({
+      example: true,
+      description:
+        'Whether the current user can generate an AI summary of the comments on the work item.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesDescriptionSchema = t.Object({
+  description: t.Optional(
+    t.String({
+      example: 'Repellendus impedit et vel velit dignissimos.',
+      description:
+        'Description of the work item in Markdown. Null or empty if the work item has no description.',
+    }),
+  ),
+  description_html: t.Optional(
+    t.String({
+      example: '<p>Repellendus impedit et vel velit dignissimos.</p>',
+      description:
+        'Description of the work item rendered as HTML. Empty if the work item has no description.',
+    }),
+  ),
+  edited: t.Optional(
+    t.Boolean({
+      example: false,
+      description: 'Whether the description was edited since the work item was created.',
+    }),
+  ),
+  last_edited_at: t.Optional(
+    t.Date({
+      example: '2022-11-15T08:30:55.232Z',
+      description: 'Time the description was last edited. Null if it was never edited.',
+    }),
+  ),
+  last_edited_by: t.Optional(APIEntitiesUserBasicSchema),
+  task_completion_status: t.Optional(APIEntitiesTaskCompletionStatusSchema),
+})
+
+export const APIEntitiesWorkItemsLabelSchema = t.Object({
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 1,
+      description: 'ID of the label.',
+    }),
+  ),
+  title: t.Optional(t.String({ example: 'bug', description: 'Title of the label.' })),
+  description: t.Optional(
+    t.String({
+      example: 'Bug reports',
+      description: 'Description of the label. Null or empty if the label has no description.',
+    }),
+  ),
+  color: t.Optional(
+    t.String({
+      example: '#FF0000',
+      description:
+        'Background color of the label, as a hex code. Defaults to `#6699cc` if no color is set.',
+    }),
+  ),
+  text_color: t.Optional(
+    t.String({
+      example: '#FFFFFF',
+      description:
+        'Text color that contrasts with the label color: `#1F1E24` for a light color, `#FFFFFF` for a dark color.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesLabelsSchema = t.Object({
+  allows_scoped_labels: t.Optional(
+    t.Boolean({
+      example: true,
+      description:
+        'Whether scoped labels are available in the project or group. With scoped labels, a work item can have only one label per key, such as one `priority::` label.',
+    }),
+  ),
+  labels: t.Optional(
+    t.Array(APIEntitiesWorkItemsLabelSchema, {
+      description: 'Labels applied to the work item. Empty if it has no labels.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema = t.Object({
+  id: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 1,
+      description: 'ID of the work item, unique across the instance.',
+    }),
+  ),
+  global_id: t.Optional(
+    t.String({
+      example: 'gid://gitlab/WorkItem/1',
+      description: 'Global ID of the work item, as used by the GraphQL API.',
+    }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 42,
+      description:
+        'Internal ID of the work item, unique within its project or group. Used in work item URLs.',
+    }),
+  ),
+  title: t.Optional(
+    t.String({ example: 'Plan first milestone', description: 'Title of the work item.' }),
+  ),
+  title_html: t.Optional(
+    t.String({
+      example: '<p>Plan first milestone</p>',
+      description: 'Title of the work item rendered as HTML.',
+    }),
+  ),
+  state: t.Optional(
+    t.String({ example: 'opened', description: 'State of the work item: `opened` or `closed`.' }),
+  ),
+  confidential: t.Optional(
+    t.Boolean({
+      example: false,
+      description:
+        'Whether the work item is confidential. Confidential work items are visible only to the author, assignees, and members with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role.',
+    }),
+  ),
+  work_item_type: t.Optional(APIEntitiesWorkItemsTypeSchema),
+  reference: t.Optional(
+    t.String({
+      example: 'gitlab-org/example#42',
+      description: 'Full reference of the work item, including the path of its project or group.',
+    }),
+  ),
+  web_url: t.Optional(
+    t.String({
+      example: 'https://gitlab.example.com/groups/example/-/work_items/42',
+      description: 'URL of the work item.',
+    }),
+  ),
+  web_path: t.Optional(
+    t.String({
+      example: '/groups/example/-/work_items/42',
+      description: 'Path of the work item, without the GitLab host.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesStartAndDueDateSchema = t.Object({
+  start_date: t.Optional(
+    t.Date({
+      example: '2022-08-17',
+      description:
+        'Start date of the work item. When `roll_up` is `true` and the dates are not fixed, this is the earliest start date of its child items and their milestones. Null if no start date is set.',
+    }),
+  ),
+  due_date: t.Optional(
+    t.Date({
+      example: '2022-08-30',
+      description:
+        'Due date of the work item. When `roll_up` is `true` and the dates are not fixed, this is the latest due date of its child items and their milestones. Null if no due date is set.',
+    }),
+  ),
+  roll_up: t.Optional(
+    t.Boolean({
+      example: false,
+      description:
+        'Whether the start and due dates can be inherited from child items and their milestones. True if the work item type can have child items and date roll-up is available.',
+    }),
+  ),
+  is_fixed: t.Optional(
+    t.Boolean({
+      example: true,
+      description:
+        'Whether the dates are set on the work item itself instead of rolled up from its child work items and their milestones. Always `true` for work item types that cannot have children.',
+    }),
+  ),
+  start_date_sourcing_work_item: t.Optional(APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema),
+  start_date_sourcing_milestone: t.Optional(APIEntitiesMilestoneSchema),
+  due_date_sourcing_work_item: t.Optional(APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema),
+  due_date_sourcing_milestone: t.Optional(APIEntitiesMilestoneSchema),
+})
+
+export const APIEntitiesWorkItemsFeaturesDesignsDesignCollectionSchema = t.Object({
+  copy_state: t.Optional(
+    t.UnionEnum(['ready', 'in_progress', 'error'], {
+      example: 'ready',
+      description:
+        'State of copying designs into this work item after it was moved or cloned: `ready` if no copy is running, `in_progress` while designs are being copied, or `error` if the copy failed.',
+      default: undefined,
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesDesignsSchema = t.Object({
+  design_collection: t.Optional(APIEntitiesWorkItemsFeaturesDesignsDesignCollectionSchema),
+})
+
+export const APIEntitiesWorkItemsFeaturesTimeTrackingHumanReadableAttributesSchema = t.Object({
+  time_estimate: t.Optional(
+    t.String({
+      example: '3h 30m',
+      description:
+        'Time estimate in human-readable format, such as `3h 30m`. Null if the estimate is 0.',
+    }),
+  ),
+  total_time_spent: t.Optional(
+    t.String({
+      example: '1h 15m',
+      description:
+        'Total time spent in human-readable format, such as `1h 15m`. Null if the total is 0.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesTimeTrackingTimelogSchema = t.Object({
+  id: t.Optional(
+    t.Integer({ maximum: 9007199254740991, example: 1, description: 'ID of the time log.' }),
+  ),
+  spent_at: t.Optional(
+    t.Date({
+      example: '2024-01-15T10:00:00.000Z',
+      description:
+        'When the time was spent. Defaults to when the time log was created if no date was given.',
+    }),
+  ),
+  time_spent: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 3600,
+      description: 'Time logged, in seconds. Negative if the log subtracts time.',
+    }),
+  ),
+  user: t.Optional(APIEntitiesUserBasicSchema),
+  summary: t.Optional(
+    t.String({
+      example: 'Reviewed MR',
+      description: 'Summary of the time log. Null if none was given.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesTimeTrackingSchema = t.Object({
+  time_estimate: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 12600,
+      description: 'Time estimate, in seconds. 0 if no estimate is set.',
+    }),
+  ),
+  total_time_spent: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 4500,
+      description: 'Total time spent, in seconds: the sum of `time_spent` across all `timelogs`.',
+    }),
+  ),
+  human_readable_attributes: t.Optional(
+    APIEntitiesWorkItemsFeaturesTimeTrackingHumanReadableAttributesSchema,
+  ),
+  timelogs: t.Optional(
+    t.Array(APIEntitiesWorkItemsFeaturesTimeTrackingTimelogSchema, {
+      description:
+        'All time logs of the work item, in no guaranteed order. Empty if no time is logged.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesErrorTrackingSchema = t.Object({
+  identifier: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 12345,
+      description:
+        'ID of the Sentry issue (error) linked to the work item. Null if the work item is not linked to a Sentry error.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesHierarchyParentSchema = t.Object({
+  id: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 1,
+      description: 'ID of the work item, unique across the instance.',
+    }),
+  ),
+  global_id: t.Optional(
+    t.String({
+      example: 'gid://gitlab/WorkItem/1',
+      description: 'Global ID of the work item, as used by the GraphQL API.',
+    }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 42,
+      description:
+        'Internal ID of the work item, unique within its project or group. Used in work item URLs.',
+    }),
+  ),
+  title: t.Optional(
+    t.String({ example: 'Plan first milestone', description: 'Title of the work item.' }),
+  ),
+  title_html: t.Optional(
+    t.String({
+      example: '<p>Plan first milestone</p>',
+      description: 'Title of the work item rendered as HTML.',
+    }),
+  ),
+  state: t.Optional(
+    t.String({ example: 'opened', description: 'State of the work item: `opened` or `closed`.' }),
+  ),
+  confidential: t.Optional(
+    t.Boolean({
+      example: false,
+      description:
+        'Whether the work item is confidential. Confidential work items are visible only to the author, assignees, and members with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role.',
+    }),
+  ),
+  work_item_type: t.Optional(APIEntitiesWorkItemsTypeSchema),
+  reference: t.Optional(
+    t.String({
+      example: 'gitlab-org/example#42',
+      description: 'Full reference of the work item, including the path of its project or group.',
+    }),
+  ),
+  web_url: t.Optional(
+    t.String({
+      example: 'https://gitlab.example.com/groups/example/-/work_items/42',
+      description: 'URL of the work item.',
+    }),
+  ),
+  web_path: t.Optional(
+    t.String({
+      example: '/groups/example/-/work_items/42',
+      description: 'Path of the work item, without the GitLab host.',
+    }),
+  ),
+  namespace: t.Optional(APIEntitiesNamespaceBasicSchema),
+})
+
+export const APIEntitiesWorkItemsFeaturesHierarchySchema = t.Object({
+  parent: t.Optional(APIEntitiesWorkItemsFeaturesHierarchyParentSchema),
+  has_parent: t.Optional(
+    t.Boolean({
+      example: false,
+      description:
+        'Whether the work item has a parent. Can be `true` even if the current user cannot view the parent.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesAwardEmojiSchema = t.Object({
+  upvotes: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 5,
+      description: 'Number of upvotes (thumbs up emoji reactions) on the work item.',
+    }),
+  ),
+  downvotes: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 1,
+      description: 'Number of downvotes (thumbs down emoji reactions) on the work item.',
+    }),
+  ),
+  new_custom_emoji_path: t.Optional(
+    t.String({
+      example: '/groups/gitlab-org/-/custom_emoji/new',
+      description:
+        "Path to the page for adding a custom emoji to the work item's group. Null if the work item is not in a group or the current user cannot create custom emoji there.",
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesDevelopmentSchema = t.Object({
+  closing_merge_requests_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 2,
+      description:
+        'Number of merge requests, in any state, that close the work item when merged. Excludes merge requests in projects where merge requests are disabled or private, unless the current user has at least the Reporter role there.',
+    }),
+  ),
+  will_auto_close_by_merge_request: t.Optional(
+    t.Boolean({
+      example: false,
+      description:
+        'Whether merging an open merge request closes the work item. True if the work item is open, belongs to a project that closes referenced issues automatically, and has at least one open closing merge request, even one the current user cannot see. Can be `true` when `closing_merge_requests_count` is 0.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesNotificationsSchema = t.Object({
+  subscribed: t.Optional(
+    t.Boolean({
+      example: true,
+      description:
+        'Whether the current user gets notifications about the work item. An explicit subscribe or unsubscribe takes priority. Otherwise, `true` for the author and assignees. When one work item is returned, also `true` if the user commented, was mentioned, or reacted with an emoji. False if unauthenticated.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesColorSchema = t.Object({
+  color: t.Optional(
+    t.String({
+      example: '#A8DADC',
+      description:
+        'Color of the work item as a hex code. Defaults to `#1068bf` if no color is set.',
+    }),
+  ),
+  text_color: t.Optional(
+    t.UnionEnum(['#1F1E24', '#FFFFFF'], {
+      example: '#1F1E24',
+      description:
+        'Text color that contrasts with `color`: `#1F1E24` for a light color, `#FFFFFF` for a dark color.',
+      default: undefined,
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesProgressSchema = t.Object({
+  progress: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 65,
+      description:
+        "Progress as a percentage from 0 to 100, calculated from where `current_value` lies between `start_value` and `end_value`. When a child work item's progress changes, it is set to the average progress of all child work items, counting children without progress as 0. Null if progress was never set.",
+    }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2024-02-12T09:45:00Z',
+      description:
+        'Time the progress or its values were last changed. Null if progress was never set.',
+    }),
+  ),
+  current_value: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 13,
+      description:
+        'Current value. If it is outside the range from `start_value` to `end_value`, progress is capped at 0 or 100. Null if progress was never set.',
+    }),
+  ),
+  start_value: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 0,
+      description: 'Value at which progress is 0. Defaults to 0. Null if progress was never set.',
+    }),
+  ),
+  end_value: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 20,
+      description:
+        'Value at which progress is 100. Defaults to 100. Null if progress was never set.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesIterationSchema = t.Object({
+  iteration: t.Optional(APIEntitiesIterationSchema),
+})
+
+export const APIEntitiesWorkItemsFeaturesHealthStatusSchema = t.Object({
+  health_status: t.Optional(
+    t.UnionEnum(['on_track', 'needs_attention', 'at_risk'], {
+      example: 'needs_attention',
+      description:
+        'Health status of the work item: `on_track`, `needs_attention`, or `at_risk`. Null if not set.',
+      default: undefined,
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesWeightSchema = t.Object({
+  weight: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 3,
+      description: 'Weight of the work item. Null if not set.',
+    }),
+  ),
+  rolled_up_weight: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 8,
+      description:
+        'Total weight of the child work items, open and closed. A child that has its own rolled-up weight counts with that instead of its own weight. Null if no child has a weight or the rollup has not been calculated.',
+    }),
+  ),
+  rolled_up_completed_weight: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 5,
+      description:
+        'Part of `rolled_up_weight` that is completed. A closed child counts with its rolled-up weight, or its own weight if it has none. An open child counts with its own `rolled_up_completed_weight`. 0 if nothing is completed. Null if the rollup has not been calculated.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesRequirementLegacySchema = t.Object({
+  legacy_iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 1,
+      description:
+        'Internal ID of the legacy requirement linked to the work item. Null if none is linked.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesStatusStatusObjectSchema = t.Object({
+  id: t.Optional(
+    t.String({
+      example: 'gid://gitlab/WorkItems::Statuses::SystemDefined::Status/1',
+      description:
+        'Global ID of the status. Shows whether the status is a default or a custom status.',
+    }),
+  ),
+  name: t.Optional(t.String({ example: 'To do', description: 'Name of the status.' })),
+  icon_name: t.Optional(
+    t.UnionEnum(
+      ['status-neutral', 'status-waiting', 'status-running', 'status-success', 'status-cancelled'],
+      {
+        example: 'status-waiting',
+        description: 'Name of the icon for the status, set by its category.',
+        default: undefined,
+      },
+    ),
+  ),
+  color: t.Optional(
+    t.String({ example: '#737278', description: 'Color of the status as a hex code.' }),
+  ),
+  position: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 0,
+      description: 'Position of the status in its category. Always 0 for custom statuses.',
+    }),
+  ),
+  description: t.Optional(
+    t.String({ description: 'Description of the status. Always null for default statuses.' }),
+  ),
+  category: t.Optional(
+    t.UnionEnum(['triage', 'to_do', 'in_progress', 'done', 'canceled'], {
+      example: 'to_do',
+      description:
+        'Category of the status. Open categories are `triage`, `to_do`, and `in_progress`. Closed categories are `done` and `canceled`.',
+      default: undefined,
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesStatusSchema = t.Object({
+  status: t.Optional(APIEntitiesWorkItemsFeaturesStatusStatusObjectSchema),
+})
+
+export const APIEntitiesWorkItemsFeaturesVerificationStatusSchema = t.Object({
+  verification_status: t.Optional(
+    t.UnionEnum(['satisfied', 'failed', 'unverified'], {
+      example: 'satisfied',
+      description:
+        "Result of the requirement's latest test report: `satisfied` if it passed, `failed` if it failed, or `unverified` if there is no test report.",
+      default: undefined,
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesLinkedItemsSchema = t.Object({
+  blocking_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 2,
+      description: 'Number of work items this work item blocks.',
+    }),
+  ),
+  blocked_by_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 1,
+      description: 'Number of work items that block this work item.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesAgentPlanSchema = t.Object({
+  ai_planning_enabled: t.Optional(t.Boolean({ example: true })),
+  has_content: t.Optional(t.Boolean({ example: true })),
+  readiness_score: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 85,
+      description:
+        'Readiness score of the agent plan, from 0 to 100. Requires the `workplan` feature flag for the root namespace.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema = t.Object({
+  id: t.Optional(
+    t.Integer({ maximum: 9007199254740991, example: 1, description: 'ID of the select option.' }),
+  ),
+  value: t.Optional(t.String({ example: 'High', description: 'Text of the select option.' })),
+})
+
+export const APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldSchema = t.Object({
+  id: t.Optional(
+    t.Integer({ maximum: 9007199254740991, example: 1, description: 'ID of the custom field.' }),
+  ),
+  name: t.Optional(t.String({ example: 'Priority', description: 'Name of the custom field.' })),
+  field_type: t.Optional(
+    t.UnionEnum(['single_select', 'multi_select', 'number', 'text', 'date'], {
+      example: 'single_select',
+      description:
+        'Type of the custom field. Select fields return their value in `selected_options`, other types in `value`.',
+      default: undefined,
+    }),
+  ),
+  active: t.Optional(
+    t.Boolean({
+      example: true,
+      description:
+        'Whether the custom field is active, that is, not archived. Always `true` in work item responses, which list only active fields.',
+    }),
+  ),
+  created_at: t.Optional(
+    t.Date({ example: '2024-02-12T09:45:00Z', description: 'Time the custom field was created.' }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2024-02-12T09:45:00Z',
+      description: 'Time the custom field was last updated.',
+    }),
+  ),
+  created_by: t.Optional(APIEntitiesUserBasicSchema),
+  updated_by: t.Optional(APIEntitiesUserBasicSchema),
+  select_options: t.Optional(
+    t.Array(APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema, {
+      description: 'Options of a select field, in display order. Omitted for other field types.',
+    }),
+  ),
+  work_item_types: t.Optional(
+    t.Array(APIEntitiesWorkItemsTypeSchema, {
+      description: 'Work item types the custom field is available for, sorted by name.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValueSchema = t.Object({
+  custom_field: t.Optional(APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldSchema),
+  value: t.Optional(
+    t.String({
+      example: 'In progress',
+      description:
+        'Value of a number, text, or date field: a number, a string, or a date in `YYYY-MM-DD` format. Null if not set. Omitted for select fields.',
+    }),
+  ),
+  selected_options: t.Optional(
+    t.Array(APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema, {
+      description:
+        'Selected options of a `single_select` or `multi_select` field, in display order. Null if no option is selected. Omitted for other field types.',
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesCustomFieldsSchema = t.Object({
+  custom_field_values: t.Optional(
+    t.Array(APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValueSchema, {
+      description:
+        "Active custom fields of the top-level group that are available for the work item's type, each with its value on this work item. Includes fields that have no value.",
+    }),
+  ),
+})
+
+export const APIEntitiesWorkItemsFeaturesEntitySchema = t.Object({
+  description: t.Optional(APIEntitiesWorkItemsFeaturesDescriptionSchema),
+  assignees: t.Optional(
+    t.Array(APIEntitiesUserBasicSchema, {
+      description: 'Users assigned to the work item. Empty if no one is assigned.',
+    }),
+  ),
+  labels: t.Optional(APIEntitiesWorkItemsFeaturesLabelsSchema),
+  milestone: t.Optional(APIEntitiesMilestoneSchema),
+  start_and_due_date: t.Optional(APIEntitiesWorkItemsFeaturesStartAndDueDateSchema),
+  designs: t.Optional(APIEntitiesWorkItemsFeaturesDesignsSchema),
+  time_tracking: t.Optional(APIEntitiesWorkItemsFeaturesTimeTrackingSchema),
+  error_tracking: t.Optional(APIEntitiesWorkItemsFeaturesErrorTrackingSchema),
+  hierarchy: t.Optional(APIEntitiesWorkItemsFeaturesHierarchySchema),
+  award_emoji: t.Optional(APIEntitiesWorkItemsFeaturesAwardEmojiSchema),
+  development: t.Optional(APIEntitiesWorkItemsFeaturesDevelopmentSchema),
+  notifications: t.Optional(APIEntitiesWorkItemsFeaturesNotificationsSchema),
+  color: t.Optional(APIEntitiesWorkItemsFeaturesColorSchema),
+  progress: t.Optional(APIEntitiesWorkItemsFeaturesProgressSchema),
+  iteration: t.Optional(APIEntitiesWorkItemsFeaturesIterationSchema),
+  health_status: t.Optional(APIEntitiesWorkItemsFeaturesHealthStatusSchema),
+  weight: t.Optional(APIEntitiesWorkItemsFeaturesWeightSchema),
+  requirement_legacy: t.Optional(APIEntitiesWorkItemsFeaturesRequirementLegacySchema),
+  status: t.Optional(APIEntitiesWorkItemsFeaturesStatusSchema),
+  verification_status: t.Optional(APIEntitiesWorkItemsFeaturesVerificationStatusSchema),
+  linked_items: t.Optional(APIEntitiesWorkItemsFeaturesLinkedItemsSchema),
+  agent_plan: t.Optional(APIEntitiesWorkItemsFeaturesAgentPlanSchema),
+  custom_fields: t.Optional(APIEntitiesWorkItemsFeaturesCustomFieldsSchema),
+})
+
+export const APIEntitiesWorkItemsLinkedWorkItemSchema = t.Object({
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 1,
+      description: 'ID of the work item, unique across the instance.',
+    }),
+  ),
+  global_id: t.Optional(
+    t.String({
+      example: 'gid://gitlab/WorkItem/1',
+      description: 'Global ID of the work item, as used by the GraphQL API.',
+    }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 1,
+      description:
+        'Internal ID of the work item, unique within its project or group. Used in work item URLs.',
+    }),
+  ),
+  title: t.Optional(t.String({ example: 'Fix the bug' })),
+  state: t.Optional(
+    t.String({ example: 'opened', description: 'State of the work item: `opened` or `closed`.' }),
+  ),
+  confidential: t.Optional(
+    t.Boolean({
+      example: false,
+      description:
+        'Whether the work item is confidential. Confidential work items are visible only to the author, assignees, and members with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role.',
+    }),
+  ),
+  imported: t.Optional(
+    t.Boolean({ example: false, description: 'Whether the work item was created by an import.' }),
+  ),
+  hidden: t.Optional(
+    t.Boolean({
+      example: false,
+      description: 'Whether the work item is hidden because its author is banned.',
+    }),
+  ),
+  lock_version: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 0,
+      description: 'Lock version of the work item. Incremented each time the work item is updated.',
+    }),
+  ),
+  created_at: t.Optional(t.Date({ example: '2022-08-17T12:46:35.053Z' })),
+  updated_at: t.Optional(t.Date({ example: '2022-11-14T17:22:01.470Z' })),
+  closed_at: t.Optional(
+    t.Date({
+      example: '2022-11-15T08:30:55.232Z',
+      description: 'Time the work item was closed. Null if the work item is open.',
+    }),
+  ),
+  title_html: t.Optional(
+    t.String({
+      example: '<p>Fix the bug</p>',
+      description: 'Title of the work item rendered as HTML.',
+    }),
+  ),
+  author: t.Optional(APIEntitiesWorkItemsAuthorSchema),
+  external_author: t.Optional(
+    t.String({
+      example: 'user@example.com',
+      description:
+        'Email address of the non-GitLab user who created the work item through Service Desk. Obfuscated for users without at least the Reporter role. Null if not created through Service Desk.',
+    }),
+  ),
+  closed_by: t.Optional(APIEntitiesWorkItemsAuthorSchema),
+  work_item_type: t.Optional(APIEntitiesWorkItemsTypeSchema),
+  namespace: t.Optional(APIEntitiesNamespaceBasicSchema),
+  create_note_email: t.Optional(
+    t.String({
+      example: 'issue-1@example.com',
+      description:
+        'Email address the current user can send email to, in order to add a comment to the work item. Null if adding comments by email is not available, for example for work items in groups, when the token does not have the `api` scope, for CI/CD job tokens, or when a fine-grained personal access token cannot add comments to work items in the project.',
+    }),
+  ),
+  duplicated_to_work_item_url: t.Optional(
+    t.String({
+      example: 'https://gitlab.example.com/groups/gitlab-org/-/work_items/2',
+      description:
+        'URL of the work item this work item was marked as a duplicate of. Null if it is not a duplicate, or if the current user cannot view that work item.',
+    }),
+  ),
+  moved_to_work_item_url: t.Optional(
+    t.String({
+      example: 'https://gitlab.example.com/groups/gitlab-org/-/work_items/3',
+      description:
+        'URL of the work item this work item was moved to. Null if it was not moved, or if the current user cannot view that work item.',
+    }),
+  ),
+  moved_to_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 3 })),
+  reference: t.Optional(
+    t.String({
+      example: 'gitlab-org#1',
+      description: 'Full reference of the work item, including the path of its project or group.',
+    }),
+  ),
+  web_url: t.Optional(
+    t.String({
+      example: 'https://gitlab.example.com/groups/gitlab-org/-/work_items/1',
+      description: 'URL of the work item.',
+    }),
+  ),
+  web_path: t.Optional(
+    t.String({
+      example: '/groups/gitlab-org/-/work_items/1',
+      description: 'Path of the work item, without the GitLab host.',
+    }),
+  ),
+  user_permissions: t.Optional(APIEntitiesWorkItemsPermissionsSchema),
+  user_discussions_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 3,
+      description: 'Number of discussions on the work item, not counting system notes.',
+    }),
+  ),
+  has_children: t.Optional(
+    t.Boolean({
+      example: true,
+      description:
+        'Whether the work item has child items. Can be `true` when the current user cannot view any of the children.',
+    }),
+  ),
+  features: t.Optional(APIEntitiesWorkItemsFeaturesEntitySchema),
+  link_id: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 1,
+      description: 'ID of the link between the two work items.',
+    }),
+  ),
+  link_type: t.Optional(
+    t.UnionEnum(['relates_to', 'blocks', 'is_blocked_by'], {
+      example: 'relates_to',
+      description:
+        'Type of link, from the side of the work item in the request. For example, `blocks` means the requested work item blocks this linked item.',
+      default: undefined,
+    }),
+  ),
+  link_created_at: t.Optional(
+    t.Date({ example: '2022-01-31T15:10:44.988Z', description: 'Time the link was created.' }),
+  ),
+  link_updated_at: t.Optional(
+    t.Date({ example: '2022-01-31T15:10:44.988Z', description: 'Time the link was last updated.' }),
+  ),
+})
+
+export const APIEntitiesWorkItemBasicSchema = t.Object({
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 1,
+      description: 'ID of the work item, unique across the instance.',
+    }),
+  ),
+  global_id: t.Optional(
+    t.String({
+      example: 'gid://gitlab/WorkItem/1',
+      description: 'Global ID of the work item, as used by the GraphQL API.',
+    }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 1,
+      description:
+        'Internal ID of the work item, unique within its project or group. Used in work item URLs.',
+    }),
+  ),
+  title: t.Optional(t.String({ example: 'Fix the bug' })),
+  state: t.Optional(
+    t.String({ example: 'opened', description: 'State of the work item: `opened` or `closed`.' }),
+  ),
+  confidential: t.Optional(
+    t.Boolean({
+      example: false,
+      description:
+        'Whether the work item is confidential. Confidential work items are visible only to the author, assignees, and members with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role.',
+    }),
+  ),
+  imported: t.Optional(
+    t.Boolean({ example: false, description: 'Whether the work item was created by an import.' }),
+  ),
+  hidden: t.Optional(
+    t.Boolean({
+      example: false,
+      description: 'Whether the work item is hidden because its author is banned.',
+    }),
+  ),
+  lock_version: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 0,
+      description: 'Lock version of the work item. Incremented each time the work item is updated.',
+    }),
+  ),
+  created_at: t.Optional(t.Date({ example: '2022-08-17T12:46:35.053Z' })),
+  updated_at: t.Optional(t.Date({ example: '2022-11-14T17:22:01.470Z' })),
+  closed_at: t.Optional(
+    t.Date({
+      example: '2022-11-15T08:30:55.232Z',
+      description: 'Time the work item was closed. Null if the work item is open.',
+    }),
+  ),
+  title_html: t.Optional(
+    t.String({
+      example: '<p>Fix the bug</p>',
+      description: 'Title of the work item rendered as HTML.',
+    }),
+  ),
+  author: t.Optional(APIEntitiesWorkItemsAuthorSchema),
+  external_author: t.Optional(
+    t.String({
+      example: 'user@example.com',
+      description:
+        'Email address of the non-GitLab user who created the work item through Service Desk. Obfuscated for users without at least the Reporter role. Null if not created through Service Desk.',
+    }),
+  ),
+  closed_by: t.Optional(APIEntitiesWorkItemsAuthorSchema),
+  work_item_type: t.Optional(APIEntitiesWorkItemsTypeSchema),
+  namespace: t.Optional(APIEntitiesNamespaceBasicSchema),
+  create_note_email: t.Optional(
+    t.String({
+      example: 'issue-1@example.com',
+      description:
+        'Email address the current user can send email to, in order to add a comment to the work item. Null if adding comments by email is not available, for example for work items in groups, when the token does not have the `api` scope, for CI/CD job tokens, or when a fine-grained personal access token cannot add comments to work items in the project.',
+    }),
+  ),
+  duplicated_to_work_item_url: t.Optional(
+    t.String({
+      example: 'https://gitlab.example.com/groups/gitlab-org/-/work_items/2',
+      description:
+        'URL of the work item this work item was marked as a duplicate of. Null if it is not a duplicate, or if the current user cannot view that work item.',
+    }),
+  ),
+  moved_to_work_item_url: t.Optional(
+    t.String({
+      example: 'https://gitlab.example.com/groups/gitlab-org/-/work_items/3',
+      description:
+        'URL of the work item this work item was moved to. Null if it was not moved, or if the current user cannot view that work item.',
+    }),
+  ),
+  moved_to_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 3 })),
+  reference: t.Optional(
+    t.String({
+      example: 'gitlab-org#1',
+      description: 'Full reference of the work item, including the path of its project or group.',
+    }),
+  ),
+  web_url: t.Optional(
+    t.String({
+      example: 'https://gitlab.example.com/groups/gitlab-org/-/work_items/1',
+      description: 'URL of the work item.',
+    }),
+  ),
+  web_path: t.Optional(
+    t.String({
+      example: '/groups/gitlab-org/-/work_items/1',
+      description: 'Path of the work item, without the GitLab host.',
+    }),
+  ),
+  user_permissions: t.Optional(APIEntitiesWorkItemsPermissionsSchema),
+  user_discussions_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 3,
+      description: 'Number of discussions on the work item, not counting system notes.',
+    }),
+  ),
+  has_children: t.Optional(
+    t.Boolean({
+      example: true,
+      description:
+        'Whether the work item has child items. Can be `true` when the current user cannot view any of the children.',
+    }),
+  ),
+  features: t.Optional(APIEntitiesWorkItemsFeaturesEntitySchema),
 })
 
 export const APIEntitiesCiRunnerRegistrationDetailsSchema = t.Object({
@@ -16050,7 +19224,7 @@ export const APIEntitiesMergeRequestChangesSchema = t.Object({
     t.Date({
       example: '2022-01-31T15:10:45.080Z',
       description:
-        'Timestamp of when the merge request was prepared. Set one time, after the diff is created, pipeline creation and the mergeability check are started, Git LFS objects are linked, and notifications are sent. Not updated when more changes are added.',
+        'Timestamp of when the merge request was prepared. Set one time, after the diff is created and Git LFS objects are linked. Pipeline creation, the mergeability check, and notifications can still be running in the background when it is set. To check pipeline creation and mergeability, use `detailed_merge_status`, and `head_pipeline` when retrieving a single merge request. Not updated when more changes are added.',
     }),
   ),
   allow_collaboration: t.Optional(
@@ -18484,6 +21658,12 @@ export const APIEntitiesCiJobRequestDependencySchema = t.Object({
 export const APIEntitiesCiJobRequestResponseSchema = t.Object({
   id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   token: t.Optional(t.String()),
+  job_scoped_runner_token: t.Optional(
+    t.String({
+      description:
+        'Token issued for this job. Absent unless the runner supports `job_scoped_runner_token` and the `ci_job_scoped_runner_token` feature flag is enabled for the runner.',
+    }),
+  ),
   allow_git_fetch: t.Optional(t.Boolean()),
   job_info: t.Optional(APIEntitiesCiJobRequestJobInfoSchema),
   git_info: t.Optional(APIEntitiesCiJobRequestGitInfoSchema),
@@ -19046,17 +22226,6 @@ export const APIEntitiesBasicBadgeDetailsSchema = t.Object({
   image_url: t.Optional(t.String({ example: 'https://example.gitlab.com' })),
   rendered_link_url: t.Optional(t.String({ example: 'https://example.gitlab.com' })),
   rendered_image_url: t.Optional(t.String({ example: 'https://example.gitlab.com' })),
-})
-
-export const APIEntitiesAwardEmojiSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 1 })),
-  name: t.Optional(t.String({ example: 'lizard' })),
-  user: t.Optional(APIEntitiesUserBasicSchema),
-  created_at: t.Optional(t.Date({ example: '2019-01-10T13:39:08Z' })),
-  updated_at: t.Optional(t.Date({ example: '2020-06-28T10:52:04Z' })),
-  awardable_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 42 })),
-  awardable_type: t.Optional(t.String({ example: 'Issue' })),
-  url: t.Optional(t.String({ example: 'https://example.com/emojis/example.gif' })),
 })
 
 export const APIEntitiesAppearanceSchema = t.Object({
@@ -26743,10 +29912,14 @@ export const PutApiV4AdminActiveContextCollectionsIdRequestSchema = t.Object({
 })
 
 export const PostApiV4AdminActiveContextDeadQueueReplayRequestSchema = t.Object({
-  queue: t.Union([
+  source_queue: t.UnionEnum(['dead_queue', 'retry_queue'], {
+    description: 'Name of the source queue to take the items from: `dead_queue` or `retry_queue`.',
+    default: undefined,
+  }),
+  target_queue: t.Union([
     t.String({
       description:
-        'Name of the target queue, for example `retry_queue`, `second_retry_queue`, `code`, or `code_backfill`.',
+        'Name of the target queue that receives the items, for example `retry_queue`, `second_retry_queue`, `code`, or `code_backfill`.',
     }),
     t.Null(),
   ]),
@@ -29044,6 +32217,16 @@ export const PutApiV4ApplicationSettingsRequestSchema = t.Object({
         maximum: 9007199254740991,
         description:
           'Maximum number of Pages custom domain verification requests per minute for each user. Default: `5`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268633) in GitLab 19.6.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  participant_walk_seconds_limit: t.Optional(
+    t.Union([
+      t.Integer({
+        maximum: 9007199254740991,
+        description:
+          'Maximum number of seconds per minute that each user, or each IP address for unauthenticated requests, can spend finding the participants of issues and work items in REST API requests. Default: `60`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276027) in GitLab 19.7.',
       }),
       t.Null(),
     ]),
@@ -31595,7 +34778,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = t.Object({
     t.Union([
       t.String({
         description:
-          'Maximum number of runner managers each runner can create every 10 minutes. Applies only when the `log_runner_manager_creation_limit` or `enforce_runner_manager_creation_limit` feature flag is enabled. Default: `1000`. To disable the limit, set to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267108) in GitLab 19.6.',
+          'Maximum number of runner managers each runner can create every 10 minutes. Default: `1000`. To disable the limit, set to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267108) in GitLab 19.6.',
       }),
       t.Null(),
     ]),
@@ -36665,6 +39848,3000 @@ export const PostApiV4ProjectsIdWikisAttachmentsRequestSchema = t.Object({
     t.Union([
       t.String({
         description: 'The name of the branch. Defaults to the wiki repository default branch.',
+      }),
+      t.Null(),
+    ]),
+  ),
+})
+
+export const PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  t.Object({
+    body: t.Union([t.String({ description: 'The content of a note' }), t.Null()]),
+    created_at: t.Optional(
+      t.Union([t.String({ description: 'The creation date of the note' }), t.Null()]),
+    ),
+  })
+
+export const PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  t.Object({
+    body: t.Optional(
+      t.Union([
+        t.String({
+          description: 'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+        }),
+        t.Null(),
+      ]),
+    ),
+    resolved: t.Optional(
+      t.Boolean({
+        description:
+          'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+      }),
+    ),
+  })
+
+export const PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  t.Object({
+    body: t.Union([t.String({ description: 'The content of a note' }), t.Null()]),
+    created_at: t.Optional(
+      t.Union([t.String({ description: 'The creation date of the note' }), t.Null()]),
+    ),
+  })
+
+export const PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  t.Object({
+    body: t.Optional(
+      t.Union([
+        t.String({
+          description: 'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+        }),
+        t.Null(),
+      ]),
+    ),
+    resolved: t.Optional(
+      t.Boolean({
+        description:
+          'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+      }),
+    ),
+  })
+
+export const PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  t.Object({
+    body: t.Union([t.String({ description: 'The content of a note' }), t.Null()]),
+    created_at: t.Optional(
+      t.Union([t.String({ description: 'The creation date of the note' }), t.Null()]),
+    ),
+  })
+
+export const PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  t.Object({
+    body: t.Optional(
+      t.Union([
+        t.String({
+          description: 'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+        }),
+        t.Null(),
+      ]),
+    ),
+    resolved: t.Optional(
+      t.Boolean({
+        description:
+          'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+      }),
+    ),
+  })
+
+export const PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = t.Object({
+  body: t.Union([t.String({ description: 'The content of a note' }), t.Null()]),
+  internal: t.Optional(
+    t.Union([t.Boolean({ description: 'Internal note flag, default is false' }), t.Null()]),
+  ),
+  created_at: t.Optional(
+    t.Union([t.String({ description: 'The creation date of the note' }), t.Null()]),
+  ),
+})
+
+export const PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  t.Object({
+    resolved: t.Union([
+      t.Boolean({ description: 'Mark discussion resolved/unresolved' }),
+      t.Null(),
+    ]),
+  })
+
+export const PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = t.Object({
+  body: t.Union([t.String({ description: 'The content of a note' }), t.Null()]),
+  internal: t.Optional(
+    t.Union([t.Boolean({ description: 'Internal note flag, default is false' }), t.Null()]),
+  ),
+  created_at: t.Optional(
+    t.Union([t.String({ description: 'The creation date of the note' }), t.Null()]),
+  ),
+})
+
+export const PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  t.Object({
+    resolved: t.Union([
+      t.Boolean({ description: 'Mark discussion resolved/unresolved' }),
+      t.Null(),
+    ]),
+  })
+
+export const PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = t.Object({
+  body: t.Union([t.String({ description: 'The content of a note' }), t.Null()]),
+  internal: t.Optional(
+    t.Union([t.Boolean({ description: 'Internal note flag, default is false' }), t.Null()]),
+  ),
+  created_at: t.Optional(
+    t.Union([t.String({ description: 'The creation date of the note' }), t.Null()]),
+  ),
+})
+
+export const PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  t.Object({
+    resolved: t.Union([
+      t.Boolean({ description: 'Mark discussion resolved/unresolved' }),
+      t.Null(),
+    ]),
+  })
+
+export const PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequestSchema = t.Object({
+  body: t.Union([t.String({ description: 'The content of a note' }), t.Null()]),
+  internal: t.Optional(
+    t.Union([t.Boolean({ description: 'Internal note flag, default is false' }), t.Null()]),
+  ),
+  created_at: t.Optional(
+    t.Union([t.String({ description: 'The creation date of the note' }), t.Null()]),
+  ),
+})
+
+export const PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = t.Object({
+  body: t.String({ minLength: 1, description: 'The content of a note' }),
+})
+
+export const PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequestSchema = t.Object({
+  body: t.Union([t.String({ description: 'The content of a note' }), t.Null()]),
+  internal: t.Optional(
+    t.Union([t.Boolean({ description: 'Internal note flag, default is false' }), t.Null()]),
+  ),
+  created_at: t.Optional(
+    t.Union([t.String({ description: 'The creation date of the note' }), t.Null()]),
+  ),
+})
+
+export const PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = t.Object({
+  body: t.String({ minLength: 1, description: 'The content of a note' }),
+})
+
+export const PostApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequestSchema = t.Object({
+  body: t.Union([t.String({ description: 'The content of a note' }), t.Null()]),
+  internal: t.Optional(
+    t.Union([t.Boolean({ description: 'Internal note flag, default is false' }), t.Null()]),
+  ),
+  created_at: t.Optional(
+    t.Union([t.String({ description: 'The creation date of the note' }), t.Null()]),
+  ),
+})
+
+export const PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = t.Object({
+  body: t.String({ minLength: 1, description: 'The content of a note' }),
+})
+
+export const PutApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema = t.Object({
+  move_before_id: t.Optional(
+    t.Union([
+      t.Integer({
+        maximum: 9007199254740991,
+        description:
+          'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  move_after_id: t.Optional(
+    t.Union([
+      t.Integer({
+        maximum: 9007199254740991,
+        description:
+          'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+      }),
+      t.Null(),
+    ]),
+  ),
+})
+
+export const PutApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema = t.Object({
+  move_before_id: t.Optional(
+    t.Union([
+      t.Integer({
+        maximum: 9007199254740991,
+        description:
+          'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  move_after_id: t.Optional(
+    t.Union([
+      t.Integer({
+        maximum: 9007199254740991,
+        description:
+          'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+      }),
+      t.Null(),
+    ]),
+  ),
+})
+
+export const PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema = t.Object({
+  move_before_id: t.Optional(
+    t.Union([
+      t.Integer({
+        maximum: 9007199254740991,
+        description:
+          'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  move_after_id: t.Optional(
+    t.Union([
+      t.Integer({
+        maximum: 9007199254740991,
+        description:
+          'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+      }),
+      t.Null(),
+    ]),
+  ),
+})
+
+export const PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequestSchema = t.Object({
+  title: t.Optional(t.Union([t.String({ description: 'Title of the work item.' }), t.Null()])),
+  confidential: t.Optional(
+    t.Union([t.Boolean({ description: 'Whether the work item is confidential.' }), t.Null()]),
+  ),
+  state_event: t.Optional(
+    t.Union([
+      t.UnionEnum(['close', 'reopen'], {
+        description: 'Close or reopen the work item. Supported values: close, reopen.',
+        default: undefined,
+      }),
+      t.Null(),
+    ]),
+  ),
+  lock_version: t.Optional(
+    t.Integer({
+      minimum: 0,
+      maximum: 2147483647,
+      description:
+        'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+    }),
+  ),
+  features: t.Optional(
+    t.Union([
+      t.Object(
+        {
+          description: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  description: t.Union([
+                    t.String({ description: 'Description text for the work item.' }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for description feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          assignees: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  assignee_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of users to assign to the work item. Maximum 30.',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for assignees feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          labels: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  add_label_ids: t.Optional(
+                    t.Union([
+                      t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                        description: 'IDs of labels to add to the work item. Maximum 30.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  remove_label_ids: t.Optional(
+                    t.Union([
+                      t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                        description: 'IDs of labels to remove from the work item. Maximum 30.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for labels feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          milestone: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  milestone_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'ID of the milestone to assign. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for milestone feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          hierarchy: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  parent_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'ID of the parent work item. Null to remove the association.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for hierarchy feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          start_and_due_date: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  start_date: t.Optional(
+                    t.Union([t.Date({ description: 'Start date for the work item.' }), t.Null()]),
+                  ),
+                  due_date: t.Optional(
+                    t.Union([t.Date({ description: 'Due date for the work item.' }), t.Null()]),
+                  ),
+                },
+                { description: 'Input for start and due date feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          crm_contacts: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  contact_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of CRM contacts to set on the work item.',
+                    }),
+                    t.Null(),
+                  ]),
+                  operation_mode: t.Optional(
+                    t.Union([
+                      t.UnionEnum(['REPLACE', 'APPEND', 'REMOVE'], {
+                        description:
+                          'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                        default: 'REPLACE',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for CRM contacts feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          notes: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  discussion_locked: t.Union([
+                    t.Boolean({ description: 'Whether discussion is locked on the work item.' }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for notes feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          notifications: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  subscribed: t.Union([
+                    t.Boolean({ description: 'Desired state of the subscription.' }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for notifications feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          current_user_todos: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  action: t.UnionEnum(['mark_as_done', 'add'], {
+                    description:
+                      'Action for the to-do update. Supported values: mark_as_done, add.',
+                    default: undefined,
+                  }),
+                  todo_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description:
+                          'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for current user todos feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          award_emoji: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  action: t.UnionEnum(['add', 'remove', 'toggle'], {
+                    description:
+                      'Action for the award emoji update. Supported values: add, remove, toggle.',
+                    default: undefined,
+                  }),
+                  name: t.Union([t.String({ description: 'Name of the emoji.' }), t.Null()]),
+                },
+                { description: 'Input for award emoji feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          time_tracking: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  time_estimate: t.Optional(
+                    t.Union([
+                      t.String({
+                        description: 'Time estimate in human readable format. For example: 1h 30m.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  timelog: t.Optional(
+                    t.Union([
+                      t.Object(
+                        {
+                          time_spent: t.Union([
+                            t.String({
+                              description:
+                                'Amount of time spent in human readable format. For example: 1h 30m.',
+                            }),
+                            t.Null(),
+                          ]),
+                          spent_at: t.Optional(
+                            t.Union([
+                              t.Date({
+                                description:
+                                  'Timestamp of when the time was spent. Defaults to current timestamp.',
+                              }),
+                              t.Null(),
+                            ]),
+                          ),
+                          summary: t.Optional(
+                            t.Union([
+                              t.String({ description: 'Summary of how the time was spent.' }),
+                              t.Null(),
+                            ]),
+                          ),
+                        },
+                        { description: 'Timelog entry for time spent.' },
+                      ),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for time tracking feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          color: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  color: t.Union([
+                    t.String({
+                      description: 'Color of the work item as a hex code (for example, "#e24329").',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for color feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          health_status: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  health_status: t.Optional(
+                    t.Union([
+                      t.UnionEnum(['on_track', 'needs_attention', 'at_risk'], {
+                        description:
+                          'Health status. Values: on_track, needs_attention, or at_risk.',
+                        default: undefined,
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for health status feature. Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          iteration: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  iteration_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description:
+                          'ID of the iteration to assign to the work item. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for iteration feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          weight: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  weight: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Weight of the work item. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for weight feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          progress: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  current_value: t.Union([
+                    t.Integer({
+                      maximum: 9007199254740991,
+                      description: 'Current progress value of the work item.',
+                    }),
+                    t.Null(),
+                  ]),
+                  start_value: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Start value of the work item.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  end_value: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'End value of the work item.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for progress feature. Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          verification_status: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  verification_status: t.UnionEnum(['passed', 'failed'], {
+                    description: 'Verification status of the work item.',
+                    default: undefined,
+                  }),
+                },
+                { description: 'Input for verification status feature. Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          status: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  status_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description:
+                          'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for status feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          agent_plan: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  content: t.Optional(
+                    t.Union([
+                      t.String({ maxLength: 131072, description: 'Content of the agent plan.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  readiness_score: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Readiness score of the agent plan (0-100).',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  readiness_score_feedback: t.Optional(
+                    t.Union([
+                      t.String({
+                        maxLength: 131072,
+                        description: 'Markdown feedback explaining the readiness score.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for agent plan feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          custom_fields: t.Optional(
+            t.Union([
+              t.Array(
+                t.Object({
+                  custom_field_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Numeric ID of the custom field.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  text_value: t.Optional(
+                    t.Union([
+                      t.String({ description: 'Value for custom fields with text type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  number_value: t.Optional(
+                    t.Union([
+                      t.Number({ description: 'Value for custom fields with number type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  date_value: t.Optional(
+                    t.Union([
+                      t.Date({ description: 'Value for custom fields with date type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  selected_option_ids: t.Optional(
+                    t.Union([
+                      t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                        description:
+                          'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                }),
+                {
+                  description:
+                    'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                },
+              ),
+              t.Null(),
+            ]),
+          ),
+        },
+        {
+          description:
+            'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
+  fields: t.Optional(
+    t.Union([
+      t.String({
+        description:
+          'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+      }),
+      t.Null(),
+    ]),
+  ),
+})
+
+export const PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequestSchema = t.Object({
+  title: t.Optional(t.Union([t.String({ description: 'Title of the work item.' }), t.Null()])),
+  confidential: t.Optional(
+    t.Union([t.Boolean({ description: 'Whether the work item is confidential.' }), t.Null()]),
+  ),
+  state_event: t.Optional(
+    t.Union([
+      t.UnionEnum(['close', 'reopen'], {
+        description: 'Close or reopen the work item. Supported values: close, reopen.',
+        default: undefined,
+      }),
+      t.Null(),
+    ]),
+  ),
+  lock_version: t.Optional(
+    t.Integer({
+      minimum: 0,
+      maximum: 2147483647,
+      description:
+        'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+    }),
+  ),
+  features: t.Optional(
+    t.Union([
+      t.Object(
+        {
+          description: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  description: t.Union([
+                    t.String({ description: 'Description text for the work item.' }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for description feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          assignees: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  assignee_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of users to assign to the work item. Maximum 30.',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for assignees feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          labels: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  add_label_ids: t.Optional(
+                    t.Union([
+                      t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                        description: 'IDs of labels to add to the work item. Maximum 30.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  remove_label_ids: t.Optional(
+                    t.Union([
+                      t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                        description: 'IDs of labels to remove from the work item. Maximum 30.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for labels feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          milestone: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  milestone_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'ID of the milestone to assign. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for milestone feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          hierarchy: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  parent_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'ID of the parent work item. Null to remove the association.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for hierarchy feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          start_and_due_date: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  start_date: t.Optional(
+                    t.Union([t.Date({ description: 'Start date for the work item.' }), t.Null()]),
+                  ),
+                  due_date: t.Optional(
+                    t.Union([t.Date({ description: 'Due date for the work item.' }), t.Null()]),
+                  ),
+                },
+                { description: 'Input for start and due date feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          crm_contacts: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  contact_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of CRM contacts to set on the work item.',
+                    }),
+                    t.Null(),
+                  ]),
+                  operation_mode: t.Optional(
+                    t.Union([
+                      t.UnionEnum(['REPLACE', 'APPEND', 'REMOVE'], {
+                        description:
+                          'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                        default: 'REPLACE',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for CRM contacts feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          notes: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  discussion_locked: t.Union([
+                    t.Boolean({ description: 'Whether discussion is locked on the work item.' }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for notes feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          notifications: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  subscribed: t.Union([
+                    t.Boolean({ description: 'Desired state of the subscription.' }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for notifications feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          current_user_todos: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  action: t.UnionEnum(['mark_as_done', 'add'], {
+                    description:
+                      'Action for the to-do update. Supported values: mark_as_done, add.',
+                    default: undefined,
+                  }),
+                  todo_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description:
+                          'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for current user todos feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          award_emoji: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  action: t.UnionEnum(['add', 'remove', 'toggle'], {
+                    description:
+                      'Action for the award emoji update. Supported values: add, remove, toggle.',
+                    default: undefined,
+                  }),
+                  name: t.Union([t.String({ description: 'Name of the emoji.' }), t.Null()]),
+                },
+                { description: 'Input for award emoji feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          time_tracking: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  time_estimate: t.Optional(
+                    t.Union([
+                      t.String({
+                        description: 'Time estimate in human readable format. For example: 1h 30m.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  timelog: t.Optional(
+                    t.Union([
+                      t.Object(
+                        {
+                          time_spent: t.Union([
+                            t.String({
+                              description:
+                                'Amount of time spent in human readable format. For example: 1h 30m.',
+                            }),
+                            t.Null(),
+                          ]),
+                          spent_at: t.Optional(
+                            t.Union([
+                              t.Date({
+                                description:
+                                  'Timestamp of when the time was spent. Defaults to current timestamp.',
+                              }),
+                              t.Null(),
+                            ]),
+                          ),
+                          summary: t.Optional(
+                            t.Union([
+                              t.String({ description: 'Summary of how the time was spent.' }),
+                              t.Null(),
+                            ]),
+                          ),
+                        },
+                        { description: 'Timelog entry for time spent.' },
+                      ),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for time tracking feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          color: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  color: t.Union([
+                    t.String({
+                      description: 'Color of the work item as a hex code (for example, "#e24329").',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for color feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          health_status: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  health_status: t.Optional(
+                    t.Union([
+                      t.UnionEnum(['on_track', 'needs_attention', 'at_risk'], {
+                        description:
+                          'Health status. Values: on_track, needs_attention, or at_risk.',
+                        default: undefined,
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for health status feature. Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          iteration: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  iteration_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description:
+                          'ID of the iteration to assign to the work item. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for iteration feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          weight: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  weight: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Weight of the work item. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for weight feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          progress: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  current_value: t.Union([
+                    t.Integer({
+                      maximum: 9007199254740991,
+                      description: 'Current progress value of the work item.',
+                    }),
+                    t.Null(),
+                  ]),
+                  start_value: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Start value of the work item.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  end_value: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'End value of the work item.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for progress feature. Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          verification_status: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  verification_status: t.UnionEnum(['passed', 'failed'], {
+                    description: 'Verification status of the work item.',
+                    default: undefined,
+                  }),
+                },
+                { description: 'Input for verification status feature. Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          status: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  status_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description:
+                          'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for status feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          agent_plan: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  content: t.Optional(
+                    t.Union([
+                      t.String({ maxLength: 131072, description: 'Content of the agent plan.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  readiness_score: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Readiness score of the agent plan (0-100).',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  readiness_score_feedback: t.Optional(
+                    t.Union([
+                      t.String({
+                        maxLength: 131072,
+                        description: 'Markdown feedback explaining the readiness score.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for agent plan feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          custom_fields: t.Optional(
+            t.Union([
+              t.Array(
+                t.Object({
+                  custom_field_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Numeric ID of the custom field.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  text_value: t.Optional(
+                    t.Union([
+                      t.String({ description: 'Value for custom fields with text type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  number_value: t.Optional(
+                    t.Union([
+                      t.Number({ description: 'Value for custom fields with number type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  date_value: t.Optional(
+                    t.Union([
+                      t.Date({ description: 'Value for custom fields with date type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  selected_option_ids: t.Optional(
+                    t.Union([
+                      t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                        description:
+                          'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                }),
+                {
+                  description:
+                    'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                },
+              ),
+              t.Null(),
+            ]),
+          ),
+        },
+        {
+          description:
+            'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
+  fields: t.Optional(
+    t.Union([
+      t.String({
+        description:
+          'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+      }),
+      t.Null(),
+    ]),
+  ),
+})
+
+export const PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestSchema = t.Object({
+  title: t.Optional(t.Union([t.String({ description: 'Title of the work item.' }), t.Null()])),
+  confidential: t.Optional(
+    t.Union([t.Boolean({ description: 'Whether the work item is confidential.' }), t.Null()]),
+  ),
+  state_event: t.Optional(
+    t.Union([
+      t.UnionEnum(['close', 'reopen'], {
+        description: 'Close or reopen the work item. Supported values: close, reopen.',
+        default: undefined,
+      }),
+      t.Null(),
+    ]),
+  ),
+  lock_version: t.Optional(
+    t.Integer({
+      minimum: 0,
+      maximum: 2147483647,
+      description:
+        'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+    }),
+  ),
+  features: t.Optional(
+    t.Union([
+      t.Object(
+        {
+          description: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  description: t.Union([
+                    t.String({ description: 'Description text for the work item.' }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for description feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          assignees: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  assignee_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of users to assign to the work item. Maximum 30.',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for assignees feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          labels: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  add_label_ids: t.Optional(
+                    t.Union([
+                      t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                        description: 'IDs of labels to add to the work item. Maximum 30.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  remove_label_ids: t.Optional(
+                    t.Union([
+                      t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                        description: 'IDs of labels to remove from the work item. Maximum 30.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for labels feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          milestone: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  milestone_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'ID of the milestone to assign. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for milestone feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          hierarchy: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  parent_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'ID of the parent work item. Null to remove the association.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for hierarchy feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          start_and_due_date: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  start_date: t.Optional(
+                    t.Union([t.Date({ description: 'Start date for the work item.' }), t.Null()]),
+                  ),
+                  due_date: t.Optional(
+                    t.Union([t.Date({ description: 'Due date for the work item.' }), t.Null()]),
+                  ),
+                },
+                { description: 'Input for start and due date feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          crm_contacts: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  contact_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of CRM contacts to set on the work item.',
+                    }),
+                    t.Null(),
+                  ]),
+                  operation_mode: t.Optional(
+                    t.Union([
+                      t.UnionEnum(['REPLACE', 'APPEND', 'REMOVE'], {
+                        description:
+                          'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                        default: 'REPLACE',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for CRM contacts feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          notes: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  discussion_locked: t.Union([
+                    t.Boolean({ description: 'Whether discussion is locked on the work item.' }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for notes feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          notifications: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  subscribed: t.Union([
+                    t.Boolean({ description: 'Desired state of the subscription.' }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for notifications feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          current_user_todos: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  action: t.UnionEnum(['mark_as_done', 'add'], {
+                    description:
+                      'Action for the to-do update. Supported values: mark_as_done, add.',
+                    default: undefined,
+                  }),
+                  todo_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description:
+                          'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for current user todos feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          award_emoji: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  action: t.UnionEnum(['add', 'remove', 'toggle'], {
+                    description:
+                      'Action for the award emoji update. Supported values: add, remove, toggle.',
+                    default: undefined,
+                  }),
+                  name: t.Union([t.String({ description: 'Name of the emoji.' }), t.Null()]),
+                },
+                { description: 'Input for award emoji feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          time_tracking: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  time_estimate: t.Optional(
+                    t.Union([
+                      t.String({
+                        description: 'Time estimate in human readable format. For example: 1h 30m.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  timelog: t.Optional(
+                    t.Union([
+                      t.Object(
+                        {
+                          time_spent: t.Union([
+                            t.String({
+                              description:
+                                'Amount of time spent in human readable format. For example: 1h 30m.',
+                            }),
+                            t.Null(),
+                          ]),
+                          spent_at: t.Optional(
+                            t.Union([
+                              t.Date({
+                                description:
+                                  'Timestamp of when the time was spent. Defaults to current timestamp.',
+                              }),
+                              t.Null(),
+                            ]),
+                          ),
+                          summary: t.Optional(
+                            t.Union([
+                              t.String({ description: 'Summary of how the time was spent.' }),
+                              t.Null(),
+                            ]),
+                          ),
+                        },
+                        { description: 'Timelog entry for time spent.' },
+                      ),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for time tracking feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          color: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  color: t.Union([
+                    t.String({
+                      description: 'Color of the work item as a hex code (for example, "#e24329").',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for color feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          health_status: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  health_status: t.Optional(
+                    t.Union([
+                      t.UnionEnum(['on_track', 'needs_attention', 'at_risk'], {
+                        description:
+                          'Health status. Values: on_track, needs_attention, or at_risk.',
+                        default: undefined,
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for health status feature. Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          iteration: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  iteration_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description:
+                          'ID of the iteration to assign to the work item. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for iteration feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          weight: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  weight: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Weight of the work item. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for weight feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          progress: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  current_value: t.Union([
+                    t.Integer({
+                      maximum: 9007199254740991,
+                      description: 'Current progress value of the work item.',
+                    }),
+                    t.Null(),
+                  ]),
+                  start_value: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Start value of the work item.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  end_value: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'End value of the work item.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for progress feature. Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          verification_status: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  verification_status: t.UnionEnum(['passed', 'failed'], {
+                    description: 'Verification status of the work item.',
+                    default: undefined,
+                  }),
+                },
+                { description: 'Input for verification status feature. Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          status: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  status_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description:
+                          'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for status feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          agent_plan: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  content: t.Optional(
+                    t.Union([
+                      t.String({ maxLength: 131072, description: 'Content of the agent plan.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  readiness_score: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Readiness score of the agent plan (0-100).',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  readiness_score_feedback: t.Optional(
+                    t.Union([
+                      t.String({
+                        maxLength: 131072,
+                        description: 'Markdown feedback explaining the readiness score.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for agent plan feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          custom_fields: t.Optional(
+            t.Union([
+              t.Array(
+                t.Object({
+                  custom_field_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Numeric ID of the custom field.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  text_value: t.Optional(
+                    t.Union([
+                      t.String({ description: 'Value for custom fields with text type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  number_value: t.Optional(
+                    t.Union([
+                      t.Number({ description: 'Value for custom fields with number type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  date_value: t.Optional(
+                    t.Union([
+                      t.Date({ description: 'Value for custom fields with date type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  selected_option_ids: t.Optional(
+                    t.Union([
+                      t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                        description:
+                          'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                }),
+                {
+                  description:
+                    'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                },
+              ),
+              t.Null(),
+            ]),
+          ),
+        },
+        {
+          description:
+            'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
+  fields: t.Optional(
+    t.Union([
+      t.String({
+        description:
+          'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+      }),
+      t.Null(),
+    ]),
+  ),
+})
+
+export const PostApiV4NamespacesIdDashWorkItemsRequestSchema = t.Object({
+  title: t.Union([t.String({ description: 'Title of the work item.' }), t.Null()]),
+  work_item_type_name: t.Optional(
+    t.Union([
+      t.UnionEnum(
+        [
+          'issue',
+          'incident',
+          'test_case',
+          'requirement',
+          'task',
+          'objective',
+          'key_result',
+          'epic',
+          'ticket',
+        ],
+        {
+          description:
+            'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+          default: undefined,
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
+  work_item_type_id: t.Optional(
+    t.Union([
+      t.Integer({
+        maximum: 9007199254740991,
+        description:
+          'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  confidential: t.Optional(
+    t.Union([t.Boolean({ description: 'Whether the work item is confidential.' }), t.Null()]),
+  ),
+  created_at: t.Optional(
+    t.Union([
+      t.Date({
+        description: 'Timestamp for the creation. Available only for admins and project owners.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  features: t.Optional(
+    t.Union([
+      t.Object(
+        {
+          description: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  description: t.Union([
+                    t.String({ description: 'Description text for the work item.' }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for description feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          assignees: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  assignee_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of users to assign to the work item. Maximum 30.',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for assignees feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          labels: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  label_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of labels to add to the work item. Maximum 30.',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for labels feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          milestone: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  milestone_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'ID of the milestone to assign. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for milestone feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          hierarchy: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  parent_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'ID of the parent work item.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for hierarchy feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          start_and_due_date: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  start_date: t.Optional(
+                    t.Union([t.Date({ description: 'Start date for the work item.' }), t.Null()]),
+                  ),
+                  due_date: t.Optional(
+                    t.Union([t.Date({ description: 'Due date for the work item.' }), t.Null()]),
+                  ),
+                },
+                { description: 'Input for start and due date feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          linked_items: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  work_items_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of work items to link. Maximum 30.',
+                    }),
+                    t.Null(),
+                  ]),
+                  link_type: t.Optional(
+                    t.Union([
+                      t.Literal('relates_to', {
+                        description: 'Type of link. Supported values: relates_to.',
+                        default: 'relates_to',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for linked items feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          crm_contacts: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  contact_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of CRM contacts to set on the work item.',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for CRM contacts feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          color: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  color: t.Union([
+                    t.String({
+                      description: 'Color of the work item as a hex code (for example, "#e24329").',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for color feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          health_status: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  health_status: t.Optional(
+                    t.Union([
+                      t.UnionEnum(['on_track', 'needs_attention', 'at_risk'], {
+                        description:
+                          'Health status. Values: on_track, needs_attention, or at_risk.',
+                        default: undefined,
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for health status feature. Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          iteration: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  iteration_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description:
+                          'ID of the iteration to assign to the work item. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for iteration feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          weight: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  weight: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Weight of the work item. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for weight feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          status: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  status_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description:
+                          'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for status feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          agent_plan: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  content: t.Optional(
+                    t.Union([
+                      t.String({ maxLength: 131072, description: 'Content of the agent plan.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  readiness_score: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Readiness score of the agent plan (0-100).',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  readiness_score_feedback: t.Optional(
+                    t.Union([
+                      t.String({
+                        maxLength: 131072,
+                        description: 'Markdown feedback explaining the readiness score.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for agent plan feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          custom_fields: t.Optional(
+            t.Union([
+              t.Array(
+                t.Object({
+                  custom_field_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Numeric ID of the custom field.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  text_value: t.Optional(
+                    t.Union([
+                      t.String({ description: 'Value for custom fields with text type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  number_value: t.Optional(
+                    t.Union([
+                      t.Number({ description: 'Value for custom fields with number type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  date_value: t.Optional(
+                    t.Union([
+                      t.Date({ description: 'Value for custom fields with date type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  selected_option_ids: t.Optional(
+                    t.Union([
+                      t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                        description:
+                          'Numeric IDs of the selected options for custom fields with select type.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                }),
+                {
+                  description:
+                    'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                },
+              ),
+              t.Null(),
+            ]),
+          ),
+        },
+        {
+          description:
+            'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
+  fields: t.Optional(
+    t.Union([
+      t.String({
+        description:
+          'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+      }),
+      t.Null(),
+    ]),
+  ),
+})
+
+export const PostApiV4ProjectsIdDashWorkItemsRequestSchema = t.Object({
+  title: t.Union([t.String({ description: 'Title of the work item.' }), t.Null()]),
+  work_item_type_name: t.Optional(
+    t.Union([
+      t.UnionEnum(
+        [
+          'issue',
+          'incident',
+          'test_case',
+          'requirement',
+          'task',
+          'objective',
+          'key_result',
+          'epic',
+          'ticket',
+        ],
+        {
+          description:
+            'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+          default: undefined,
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
+  work_item_type_id: t.Optional(
+    t.Union([
+      t.Integer({
+        maximum: 9007199254740991,
+        description:
+          'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  confidential: t.Optional(
+    t.Union([t.Boolean({ description: 'Whether the work item is confidential.' }), t.Null()]),
+  ),
+  created_at: t.Optional(
+    t.Union([
+      t.Date({
+        description: 'Timestamp for the creation. Available only for admins and project owners.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  features: t.Optional(
+    t.Union([
+      t.Object(
+        {
+          description: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  description: t.Union([
+                    t.String({ description: 'Description text for the work item.' }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for description feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          assignees: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  assignee_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of users to assign to the work item. Maximum 30.',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for assignees feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          labels: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  label_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of labels to add to the work item. Maximum 30.',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for labels feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          milestone: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  milestone_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'ID of the milestone to assign. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for milestone feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          hierarchy: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  parent_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'ID of the parent work item.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for hierarchy feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          start_and_due_date: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  start_date: t.Optional(
+                    t.Union([t.Date({ description: 'Start date for the work item.' }), t.Null()]),
+                  ),
+                  due_date: t.Optional(
+                    t.Union([t.Date({ description: 'Due date for the work item.' }), t.Null()]),
+                  ),
+                },
+                { description: 'Input for start and due date feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          linked_items: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  work_items_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of work items to link. Maximum 30.',
+                    }),
+                    t.Null(),
+                  ]),
+                  link_type: t.Optional(
+                    t.Union([
+                      t.Literal('relates_to', {
+                        description: 'Type of link. Supported values: relates_to.',
+                        default: 'relates_to',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for linked items feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          crm_contacts: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  contact_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of CRM contacts to set on the work item.',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for CRM contacts feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          color: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  color: t.Union([
+                    t.String({
+                      description: 'Color of the work item as a hex code (for example, "#e24329").',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for color feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          health_status: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  health_status: t.Optional(
+                    t.Union([
+                      t.UnionEnum(['on_track', 'needs_attention', 'at_risk'], {
+                        description:
+                          'Health status. Values: on_track, needs_attention, or at_risk.',
+                        default: undefined,
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for health status feature. Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          iteration: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  iteration_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description:
+                          'ID of the iteration to assign to the work item. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for iteration feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          weight: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  weight: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Weight of the work item. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for weight feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          status: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  status_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description:
+                          'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for status feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          agent_plan: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  content: t.Optional(
+                    t.Union([
+                      t.String({ maxLength: 131072, description: 'Content of the agent plan.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  readiness_score: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Readiness score of the agent plan (0-100).',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  readiness_score_feedback: t.Optional(
+                    t.Union([
+                      t.String({
+                        maxLength: 131072,
+                        description: 'Markdown feedback explaining the readiness score.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for agent plan feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          custom_fields: t.Optional(
+            t.Union([
+              t.Array(
+                t.Object({
+                  custom_field_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Numeric ID of the custom field.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  text_value: t.Optional(
+                    t.Union([
+                      t.String({ description: 'Value for custom fields with text type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  number_value: t.Optional(
+                    t.Union([
+                      t.Number({ description: 'Value for custom fields with number type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  date_value: t.Optional(
+                    t.Union([
+                      t.Date({ description: 'Value for custom fields with date type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  selected_option_ids: t.Optional(
+                    t.Union([
+                      t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                        description:
+                          'Numeric IDs of the selected options for custom fields with select type.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                }),
+                {
+                  description:
+                    'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                },
+              ),
+              t.Null(),
+            ]),
+          ),
+        },
+        {
+          description:
+            'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
+  fields: t.Optional(
+    t.Union([
+      t.String({
+        description:
+          'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+      }),
+      t.Null(),
+    ]),
+  ),
+})
+
+export const PostApiV4GroupsIdDashWorkItemsRequestSchema = t.Object({
+  title: t.Union([t.String({ description: 'Title of the work item.' }), t.Null()]),
+  work_item_type_name: t.Optional(
+    t.Union([
+      t.UnionEnum(
+        [
+          'issue',
+          'incident',
+          'test_case',
+          'requirement',
+          'task',
+          'objective',
+          'key_result',
+          'epic',
+          'ticket',
+        ],
+        {
+          description:
+            'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+          default: undefined,
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
+  work_item_type_id: t.Optional(
+    t.Union([
+      t.Integer({
+        maximum: 9007199254740991,
+        description:
+          'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  confidential: t.Optional(
+    t.Union([t.Boolean({ description: 'Whether the work item is confidential.' }), t.Null()]),
+  ),
+  created_at: t.Optional(
+    t.Union([
+      t.Date({
+        description: 'Timestamp for the creation. Available only for admins and project owners.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  features: t.Optional(
+    t.Union([
+      t.Object(
+        {
+          description: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  description: t.Union([
+                    t.String({ description: 'Description text for the work item.' }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for description feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          assignees: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  assignee_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of users to assign to the work item. Maximum 30.',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for assignees feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          labels: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  label_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of labels to add to the work item. Maximum 30.',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for labels feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          milestone: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  milestone_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'ID of the milestone to assign. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for milestone feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          hierarchy: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  parent_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'ID of the parent work item.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for hierarchy feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          start_and_due_date: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  start_date: t.Optional(
+                    t.Union([t.Date({ description: 'Start date for the work item.' }), t.Null()]),
+                  ),
+                  due_date: t.Optional(
+                    t.Union([t.Date({ description: 'Due date for the work item.' }), t.Null()]),
+                  ),
+                },
+                { description: 'Input for start and due date feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          linked_items: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  work_items_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of work items to link. Maximum 30.',
+                    }),
+                    t.Null(),
+                  ]),
+                  link_type: t.Optional(
+                    t.Union([
+                      t.Literal('relates_to', {
+                        description: 'Type of link. Supported values: relates_to.',
+                        default: 'relates_to',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for linked items feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          crm_contacts: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  contact_ids: t.Union([
+                    t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                      description: 'IDs of CRM contacts to set on the work item.',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for CRM contacts feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          color: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  color: t.Union([
+                    t.String({
+                      description: 'Color of the work item as a hex code (for example, "#e24329").',
+                    }),
+                    t.Null(),
+                  ]),
+                },
+                { description: 'Input for color feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          health_status: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  health_status: t.Optional(
+                    t.Union([
+                      t.UnionEnum(['on_track', 'needs_attention', 'at_risk'], {
+                        description:
+                          'Health status. Values: on_track, needs_attention, or at_risk.',
+                        default: undefined,
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for health status feature. Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          iteration: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  iteration_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description:
+                          'ID of the iteration to assign to the work item. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for iteration feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          weight: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  weight: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Weight of the work item. Null to unset.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for weight feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          status: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  status_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description:
+                          'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for status feature. Premium and Ultimate only.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          agent_plan: t.Optional(
+            t.Union([
+              t.Object(
+                {
+                  content: t.Optional(
+                    t.Union([
+                      t.String({ maxLength: 131072, description: 'Content of the agent plan.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  readiness_score: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Readiness score of the agent plan (0-100).',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  readiness_score_feedback: t.Optional(
+                    t.Union([
+                      t.String({
+                        maxLength: 131072,
+                        description: 'Markdown feedback explaining the readiness score.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                },
+                { description: 'Input for agent plan feature.' },
+              ),
+              t.Null(),
+            ]),
+          ),
+          custom_fields: t.Optional(
+            t.Union([
+              t.Array(
+                t.Object({
+                  custom_field_id: t.Optional(
+                    t.Union([
+                      t.Integer({
+                        maximum: 9007199254740991,
+                        description: 'Numeric ID of the custom field.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                  text_value: t.Optional(
+                    t.Union([
+                      t.String({ description: 'Value for custom fields with text type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  number_value: t.Optional(
+                    t.Union([
+                      t.Number({ description: 'Value for custom fields with number type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  date_value: t.Optional(
+                    t.Union([
+                      t.Date({ description: 'Value for custom fields with date type.' }),
+                      t.Null(),
+                    ]),
+                  ),
+                  selected_option_ids: t.Optional(
+                    t.Union([
+                      t.Array(t.Integer({ maximum: 9007199254740991 }), {
+                        description:
+                          'Numeric IDs of the selected options for custom fields with select type.',
+                      }),
+                      t.Null(),
+                    ]),
+                  ),
+                }),
+                {
+                  description:
+                    'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                },
+              ),
+              t.Null(),
+            ]),
+          ),
+        },
+        {
+          description:
+            'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
+  fields: t.Optional(
+    t.Union([
+      t.String({
+        description:
+          'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
       }),
       t.Null(),
     ]),
@@ -48284,8 +54461,7 @@ export const PutApiV4ProjectsIdServicesJiraRequestSchema = t.Object({
   jira_check_enabled: t.Optional(
     t.Union([
       t.Boolean({
-        description:
-          'Verify Jira issues referenced in commit messages exist before allowing the push.',
+        description: 'Check commits against the selected rules before allowing the push.',
       }),
       t.Null(),
     ]),
@@ -48293,7 +54469,7 @@ export const PutApiV4ProjectsIdServicesJiraRequestSchema = t.Object({
   jira_exists_check_enabled: t.Optional(
     t.Union([
       t.Boolean({
-        description: 'Verify the Jira issues referenced in commit messages exist in Jira.',
+        description: 'Require every commit message to reference a Jira issue that exists in Jira.',
       }),
       t.Null(),
     ]),
@@ -48302,20 +54478,26 @@ export const PutApiV4ProjectsIdServicesJiraRequestSchema = t.Object({
     t.Union([
       t.Boolean({
         description:
-          'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+          'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
       }),
       t.Null(),
     ]),
   ),
   jira_status_check_enabled: t.Optional(
     t.Union([
-      t.Boolean({ description: 'Verify the status of Jira issues referenced in commit messages.' }),
+      t.Boolean({
+        description:
+          'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+      }),
       t.Null(),
     ]),
   ),
   jira_allowed_statuses_as_string: t.Optional(
     t.Union([
-      t.String({ description: 'Comma-separated list of allowed Jira issue statuses.' }),
+      t.String({
+        description:
+          'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+      }),
       t.Null(),
     ]),
   ),
@@ -49509,6 +55691,9 @@ export const PutApiV4ProjectsIdServicesTelegramRequestSchema = t.Object({
       }),
       t.Null(),
     ]),
+  ),
+  disable_link_previews: t.Optional(
+    t.Union([t.Boolean({ description: 'Send notifications without link previews.' }), t.Null()]),
   ),
   push_events: t.Optional(
     t.Union([t.Boolean({ description: 'Trigger event for pushes to the repository.' }), t.Null()]),
@@ -51252,8 +57437,7 @@ export const PutApiV4ProjectsIdIntegrationsJiraRequestSchema = t.Object({
   jira_check_enabled: t.Optional(
     t.Union([
       t.Boolean({
-        description:
-          'Verify Jira issues referenced in commit messages exist before allowing the push.',
+        description: 'Check commits against the selected rules before allowing the push.',
       }),
       t.Null(),
     ]),
@@ -51261,7 +57445,7 @@ export const PutApiV4ProjectsIdIntegrationsJiraRequestSchema = t.Object({
   jira_exists_check_enabled: t.Optional(
     t.Union([
       t.Boolean({
-        description: 'Verify the Jira issues referenced in commit messages exist in Jira.',
+        description: 'Require every commit message to reference a Jira issue that exists in Jira.',
       }),
       t.Null(),
     ]),
@@ -51270,20 +57454,26 @@ export const PutApiV4ProjectsIdIntegrationsJiraRequestSchema = t.Object({
     t.Union([
       t.Boolean({
         description:
-          'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+          'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
       }),
       t.Null(),
     ]),
   ),
   jira_status_check_enabled: t.Optional(
     t.Union([
-      t.Boolean({ description: 'Verify the status of Jira issues referenced in commit messages.' }),
+      t.Boolean({
+        description:
+          'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+      }),
       t.Null(),
     ]),
   ),
   jira_allowed_statuses_as_string: t.Optional(
     t.Union([
-      t.String({ description: 'Comma-separated list of allowed Jira issue statuses.' }),
+      t.String({
+        description:
+          'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+      }),
       t.Null(),
     ]),
   ),
@@ -52477,6 +58667,9 @@ export const PutApiV4ProjectsIdIntegrationsTelegramRequestSchema = t.Object({
       }),
       t.Null(),
     ]),
+  ),
+  disable_link_previews: t.Optional(
+    t.Union([t.Boolean({ description: 'Send notifications without link previews.' }), t.Null()]),
   ),
   push_events: t.Optional(
     t.Union([t.Boolean({ description: 'Trigger event for pushes to the repository.' }), t.Null()]),
@@ -54221,8 +60414,7 @@ export const PutApiV4GroupsIdIntegrationsJiraRequestSchema = t.Object({
   jira_check_enabled: t.Optional(
     t.Union([
       t.Boolean({
-        description:
-          'Verify Jira issues referenced in commit messages exist before allowing the push.',
+        description: 'Check commits against the selected rules before allowing the push.',
       }),
       t.Null(),
     ]),
@@ -54230,7 +60422,7 @@ export const PutApiV4GroupsIdIntegrationsJiraRequestSchema = t.Object({
   jira_exists_check_enabled: t.Optional(
     t.Union([
       t.Boolean({
-        description: 'Verify the Jira issues referenced in commit messages exist in Jira.',
+        description: 'Require every commit message to reference a Jira issue that exists in Jira.',
       }),
       t.Null(),
     ]),
@@ -54239,20 +60431,26 @@ export const PutApiV4GroupsIdIntegrationsJiraRequestSchema = t.Object({
     t.Union([
       t.Boolean({
         description:
-          'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+          'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
       }),
       t.Null(),
     ]),
   ),
   jira_status_check_enabled: t.Optional(
     t.Union([
-      t.Boolean({ description: 'Verify the status of Jira issues referenced in commit messages.' }),
+      t.Boolean({
+        description:
+          'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+      }),
       t.Null(),
     ]),
   ),
   jira_allowed_statuses_as_string: t.Optional(
     t.Union([
-      t.String({ description: 'Comma-separated list of allowed Jira issue statuses.' }),
+      t.String({
+        description:
+          'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+      }),
       t.Null(),
     ]),
   ),
@@ -55446,6 +61644,9 @@ export const PutApiV4GroupsIdIntegrationsTelegramRequestSchema = t.Object({
       }),
       t.Null(),
     ]),
+  ),
+  disable_link_previews: t.Optional(
+    t.Union([t.Boolean({ description: 'Send notifications without link previews.' }), t.Null()]),
   ),
   push_events: t.Optional(
     t.Union([t.Boolean({ description: 'Trigger event for pushes to the repository.' }), t.Null()]),

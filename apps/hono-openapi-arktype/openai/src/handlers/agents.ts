@@ -2236,11 +2236,24 @@ export const agentsHandler = new Hono()
           .narrow(
             (data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
           ),
-        'metadata?': type({
-          '[string]': type('string')
-            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-        }),
+        'metadata?': type({})
+          .narrow((data) => Object.keys(data).length >= 0)
+          .narrow((data) => Object.keys(data).length <= 16)
+          .narrow(
+            (data) =>
+              Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(data).every((key) => Array.from(key).length <= 64),
+          )
+          .narrow((data) =>
+            Object.values(data).every((value) =>
+              type('string')
+                .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+                .narrow(
+                  (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                )
+                .allows(value),
+            ),
+          ),
       }),
     ),
     (c) => { throw new Error('Not implemented') },
@@ -2424,7 +2437,7 @@ export const agentsHandler = new Hono()
       operationId: 'deleteAgentSession',
       summary: 'Delete an agent session',
       description:
-        'Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Running execution must be cancelled first. Physical cleanup may continue asynchronously. See [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).',
+        'Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Deletion may stop an active turn. If an active turn prevents deletion, cancel it or wait for it to finish, then retry. Physical cleanup may continue asynchronously. See [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).',
       tags: ['Agents'],
       responses: {
         '200': {

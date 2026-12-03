@@ -27,19 +27,15 @@ export const agentsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ pattern: '^-?\\d+$', default: '20' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 100,
+              (value) => BigInt(value) <= 100n,
               () => 'must be <= 100',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         order: Type.Optional(Type.Intersect([ListOrderParamSchema], { default: 'desc' })),
@@ -104,19 +100,15 @@ export const agentsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ pattern: '^-?\\d+$', default: '20' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 100,
+              (value) => BigInt(value) <= 100n,
               () => 'must be <= 100',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         order: Type.Optional(Type.Intersect([ListOrderParamSchema], { default: 'desc' })),
@@ -153,19 +145,15 @@ export const agentsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ pattern: '^-?\\d+$', default: '20' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 100,
+              (value) => BigInt(value) <= 100n,
               () => 'must be <= 100',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         order: Type.Optional(Type.Intersect([ListOrderParamSchema], { default: 'desc' })),
@@ -211,19 +199,15 @@ export const agentsHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 100,
+                (value) => BigInt(value) <= 100n,
                 () => 'must be <= 100',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
             Type.Null(),
           ]),
@@ -256,19 +240,15 @@ export const agentsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ pattern: '^-?\\d+$', default: '20' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 100,
+              (value) => BigInt(value) <= 100n,
               () => 'must be <= 100',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         order: Type.Optional(Type.Intersect([ListOrderParamSchema], { default: 'desc' })),
@@ -304,19 +284,15 @@ export const agentsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ pattern: '^-?\\d+$', default: '20' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 100,
+              (value) => BigInt(value) <= 100n,
               () => 'must be <= 100',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         order: Type.Optional(Type.Intersect([ListOrderParamSchema], { default: 'desc' })),
@@ -341,19 +317,15 @@ export const agentsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ pattern: '^-?\\d+$', default: '20' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 100,
+              (value) => BigInt(value) <= 100n,
               () => 'must be <= 100',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         order: Type.Optional(Type.Intersect([ListOrderParamSchema], { default: 'desc' })),
@@ -391,19 +363,15 @@ export const agentsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ pattern: '^-?\\d+$', default: '20' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 100,
+              (value) => BigInt(value) <= 100n,
               () => 'must be <= 100',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         order: Type.Optional(Type.Intersect([ListOrderParamSchema], { default: 'desc' })),
@@ -421,19 +389,15 @@ export const agentsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ pattern: '^-?\\d+$', default: '20' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 100,
+              (value) => BigInt(value) <= 100n,
               () => 'must be <= 100',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         order: Type.Optional(Type.Intersect([ListOrderParamSchema], { default: 'desc' })),
@@ -477,19 +441,15 @@ export const agentsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ pattern: '^-?\\d+$', default: '20' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 100,
+              (value) => BigInt(value) <= 100n,
               () => 'must be <= 100',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         order: Type.Optional(Type.Intersect([ListOrderParamSchema], { default: 'desc' })),
@@ -537,19 +497,15 @@ export const agentsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ pattern: '^-?\\d+$', default: '20' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 100,
+              (value) => BigInt(value) <= 100n,
               () => 'must be <= 100',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         order: Type.Optional(Type.Intersect([ListOrderParamSchema], { default: 'desc' })),
@@ -605,19 +561,15 @@ export const agentsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ pattern: '^-?\\d+$', default: '20' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 100,
+              (value) => BigInt(value) <= 100n,
               () => 'must be <= 100',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         order: Type.Optional(Type.Intersect([ListOrderParamSchema], { default: 'desc' })),
@@ -714,19 +666,15 @@ export const agentsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ pattern: '^-?\\d+$', default: '20' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 100,
+              (value) => BigInt(value) <= 100n,
               () => 'must be <= 100',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         order: Type.Optional(Type.Intersect([ListOrderParamSchema], { default: 'desc' })),
@@ -748,19 +696,15 @@ export const agentsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ pattern: '^-?\\d+$', default: '20' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 100,
+              (value) => BigInt(value) <= 100n,
               () => 'must be <= 100',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         order: Type.Optional(Type.Intersect([ListOrderParamSchema], { default: 'desc' })),
@@ -782,19 +726,15 @@ export const agentsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ pattern: '^-?\\d+$', default: '20' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 100,
+              (value) => BigInt(value) <= 100n,
               () => 'must be <= 100',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         order: Type.Optional(Type.Intersect([ListOrderParamSchema], { default: 'desc' })),
@@ -830,19 +770,15 @@ export const agentsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ pattern: '^-?\\d+$', default: '20' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 100,
+              (value) => BigInt(value) <= 100n,
               () => 'must be <= 100',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         order: Type.Optional(Type.Intersect([ListOrderParamSchema], { default: 'desc' })),

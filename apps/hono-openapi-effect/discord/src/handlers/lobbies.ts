@@ -65,24 +65,44 @@ export const lobbiesHandler = new Hono()
           ),
           lobby_metadata: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.String.check(
-                  Schema.makeFilter((input) => [...input].length <= 1024, {
-                    expected: 'a string of at most 1024 characters',
-                  }),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length <= 25),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length <= 1024, {
+                            expected: 'a string of at most 1024 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
                 ),
               ),
             ),
           ),
           member_metadata: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.String.check(
-                  Schema.makeFilter((input) => [...input].length <= 1024, {
-                    expected: 'a string of at most 1024 characters',
-                  }),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length <= 25),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length <= 1024, {
+                            expected: 'a string of at most 1024 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
                 ),
               ),
             ),
@@ -153,12 +173,22 @@ export const lobbiesHandler = new Hono()
           ),
           metadata: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.String.check(
-                  Schema.makeFilter((input) => [...input].length <= 1024, {
-                    expected: 'a string of at most 1024 characters',
-                  }),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length <= 25),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length <= 1024, {
+                            expected: 'a string of at most 1024 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
                 ),
               ),
             ),
@@ -285,12 +315,22 @@ export const lobbiesHandler = new Hono()
           ),
           metadata: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.String.check(
-                  Schema.makeFilter((input) => [...input].length <= 1024, {
-                    expected: 'a string of at most 1024 characters',
-                  }),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length <= 25),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length <= 1024, {
+                            expected: 'a string of at most 1024 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
                 ),
               ),
             ),
@@ -491,12 +531,22 @@ export const lobbiesHandler = new Hono()
         Schema.Struct({
           metadata: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.String.check(
-                  Schema.makeFilter((input) => [...input].length <= 1024, {
-                    expected: 'a string of at most 1024 characters',
-                  }),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length <= 25),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length <= 1024, {
+                            expected: 'a string of at most 1024 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
                 ),
               ),
             ),
@@ -16499,27 +16549,47 @@ export const lobbiesHandler = new Hono()
     validator(
       'json',
       Schema.toStandardSchemaV1(
-        Schema.Record(
-          Schema.String,
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length <= 2000, {
-              expected: 'a string of at most 2000 characters',
-            }),
-          ),
-        ).annotate({ description: 'The moderation metadata attached to the message' }),
+        Schema.StructWithRest(Schema.Struct({}), [Schema.Record(Schema.String, Schema.Unknown)])
+          .check(
+            Schema.makeFilter((input) => Object.keys(input).length <= 5),
+            Schema.makeFilter((input) =>
+              Object.values(input).every((value) =>
+                Schema.is(
+                  Schema.toEncoded(
+                    Schema.String.check(
+                      Schema.makeFilter((input) => [...input].length <= 2000, {
+                        expected: 'a string of at most 2000 characters',
+                      }),
+                    ),
+                  ),
+                )(value),
+              ),
+            ),
+          )
+          .annotate({ description: 'The moderation metadata attached to the message' }),
       ),
     ),
     validator(
       'form',
       Schema.toStandardSchemaV1(
-        Schema.Record(
-          Schema.String,
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length <= 2000, {
-              expected: 'a string of at most 2000 characters',
-            }),
-          ),
-        ).annotate({ description: 'The moderation metadata attached to the message' }),
+        Schema.StructWithRest(Schema.Struct({}), [Schema.Record(Schema.String, Schema.Unknown)])
+          .check(
+            Schema.makeFilter((input) => Object.keys(input).length <= 5),
+            Schema.makeFilter((input) =>
+              Object.values(input).every((value) =>
+                Schema.is(
+                  Schema.toEncoded(
+                    Schema.String.check(
+                      Schema.makeFilter((input) => [...input].length <= 2000, {
+                        expected: 'a string of at most 2000 characters',
+                      }),
+                    ),
+                  ),
+                )(value),
+              ),
+            ),
+          )
+          .annotate({ description: 'The moderation metadata attached to the message' }),
       ),
     ),
     (c) => { throw new Error('Not implemented') },

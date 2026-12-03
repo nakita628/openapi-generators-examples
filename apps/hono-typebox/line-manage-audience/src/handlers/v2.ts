@@ -31,12 +31,16 @@ export const v2Handler = new Hono()
           audienceGroupId: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ description: 'The audience ID.', pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           uploadDescription: Type.Optional(
@@ -68,6 +72,8 @@ export const v2Handler = new Hono()
           isIfaAudience: Type.Optional(
             Codec(
               Type.String({
+                description:
+                  'To specify recipients by IFAs: set `true`.\nTo specify recipients by user IDs: set `false` or omit isIfaAudience property.\n',
                 pattern:
                   '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
               }),
@@ -107,12 +113,16 @@ export const v2Handler = new Hono()
       Type.Object({
         audienceGroupId: Codec(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-            (value) => Number.isSafeInteger(Number(value)),
-            () => 'must be a safe integer',
+            Type.Refine(
+              Type.String({ pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) >= -9223372036854775808n,
+              () => 'must be >= -9223372036854775808',
+            ),
+            (value) => BigInt(value) <= 9223372036854775807n,
+            () => 'must be <= 9223372036854775807',
           ),
         )
-          .Decode((value) => Number(value))
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
       }),
     ),
@@ -126,12 +136,16 @@ export const v2Handler = new Hono()
       Type.Object({
         audienceGroupId: Codec(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-            (value) => Number.isSafeInteger(Number(value)),
-            () => 'must be a safe integer',
+            Type.Refine(
+              Type.String({ pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) >= -9223372036854775808n,
+              () => 'must be >= -9223372036854775808',
+            ),
+            (value) => BigInt(value) <= 9223372036854775807n,
+            () => 'must be <= 9223372036854775807',
           ),
         )
-          .Decode((value) => Number(value))
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
       }),
     ),
@@ -144,12 +158,16 @@ export const v2Handler = new Hono()
       Type.Object({
         audienceGroupId: Codec(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-            (value) => Number.isSafeInteger(Number(value)),
-            () => 'must be a safe integer',
+            Type.Refine(
+              Type.String({ pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) >= -9223372036854775808n,
+              () => 'must be >= -9223372036854775808',
+            ),
+            (value) => BigInt(value) <= 9223372036854775807n,
+            () => 'must be <= 9223372036854775807',
           ),
         )
-          .Decode((value) => Number(value))
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
       }),
     ),
@@ -163,15 +181,15 @@ export const v2Handler = new Hono()
         page: Codec(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.String({ pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
-            (value) => Number(value) >= 1,
+            (value) => BigInt(value) >= 1n,
             () => 'must be >= 1',
           ),
         )
-          .Decode((value) => Number(value))
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
         description: Type.Optional(Type.String()),
         status: Type.Optional(AudienceGroupStatusSchema),
@@ -179,20 +197,21 @@ export const v2Handler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['20'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
               ),
-              (value) => Number(value) <= 40,
+              (value) => BigInt(value) <= 40n,
               () => 'must be <= 40',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         includesExternalPublicGroups: Type.Optional(
           Codec(
             Type.String({
+              examples: ['true'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -212,12 +231,16 @@ export const v2Handler = new Hono()
       Type.Object({
         audienceGroupId: Codec(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-            (value) => Number.isSafeInteger(Number(value)),
-            () => 'must be a safe integer',
+            Type.Refine(
+              Type.String({ pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) >= -9223372036854775808n,
+              () => 'must be >= -9223372036854775808',
+            ),
+            (value) => BigInt(value) <= 9223372036854775807n,
+            () => 'must be <= 9223372036854775807',
           ),
         )
-          .Decode((value) => Number(value))
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
       }),
     ),
@@ -231,15 +254,15 @@ export const v2Handler = new Hono()
         page: Codec(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.String({ pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
-            (value) => Number(value) >= 1,
+            (value) => BigInt(value) >= 1n,
             () => 'must be >= 1',
           ),
         )
-          .Decode((value) => Number(value))
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
         description: Type.Optional(Type.String()),
         status: Type.Optional(AudienceGroupStatusSchema),
@@ -247,15 +270,15 @@ export const v2Handler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['20'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
               ),
-              (value) => Number(value) <= 40,
+              (value) => BigInt(value) <= 40n,
               () => 'must be <= 40',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         createRoute: Type.Optional(AudienceGroupCreateRouteSchema),

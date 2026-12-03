@@ -14,6 +14,7 @@ import {
   CreateHealthAlertRuleBodySchema,
   CreatePlatformWorkloadIdentityProviderBodySchema,
   CreateSpendAlertBodySchema,
+  CreateSpendLimitParamsSchema,
   DecisionsUsageBucketWidthSchema,
   DecisionsUsageGroupBySchema,
   DefaultPermissionsParamSchema,
@@ -68,6 +69,7 @@ import {
   ProjectApiKeyDeleteResponseSchema,
   ProjectApiKeyListResponseSchema,
   ProjectApiKeySchema,
+  ProjectApiKeyStatusFilterSchema,
   ProjectCreateRequestSchema,
   ProjectDataRetentionSchema,
   ProjectDefaultServiceTierSchema,
@@ -96,8 +98,10 @@ import {
   ProjectUserListResponseSchema,
   ProjectUserSchema,
   PromptCacheHitRateConditionParamsSchema,
+  PropertiesSpendLimitSchema,
   PublicCreateOrganizationRoleBodySchema,
   PublicDecisionsUsageResponseResourceSchema,
+  PublicOrganizationCostsResourceSchema,
   PublicRoleListResourceSchema,
   RateLimitUtilizationConditionParamsSchema,
   RestrictedPermissionsParamSchema,
@@ -114,6 +118,7 @@ import {
   UpdateAlertRuleNotificationsParamsSchema,
   UpdateOrganizationDataRetentionBodySchema,
   UpdateOrganizationSpendLimitBodySchema,
+  UpdateProjectKeySpendLimitParamsSchema,
   UploadCertificateRequestSchema,
   UploadedJwksVerificationParamSchema,
   UsageResponseSchema,
@@ -267,7 +272,7 @@ export const organizationRouter = t.router({
         'page?': 'string',
       }),
     )
-    .output(UsageResponseSchema)
+    .output(PublicOrganizationCostsResourceSchema)
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -464,6 +469,7 @@ export const organizationRouter = t.router({
         'limit?': 'number.integer',
         'after?': 'string',
         'owner_project_access?': "'active' | 'inactive' | 'any'",
+        'status?': ProjectApiKeyStatusFilterSchema,
       }),
     )
     .output(ProjectApiKeyListResponseSchema)
@@ -471,7 +477,7 @@ export const organizationRouter = t.router({
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
   getOrganizationProjectsProjectIdApiKeysApiKeyId: t.procedure
-    .input(type({ project_id: 'string', api_key_id: 'string' }))
+    .input(type({ project_id: 'string', api_key_id: 'string', 'include_disabled?': 'boolean' }))
     .output(ProjectApiKeySchema)
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
@@ -481,6 +487,11 @@ export const organizationRouter = t.router({
       type({
         project_id: 'string',
         api_key_id: 'string',
+        'spend_limit?': type(
+          UpdateProjectKeySpendLimitParamsSchema.describe(
+            'The monthly hard spend limit for this API key. Set to `null` to remove the limit.',
+          ),
+        ).or('null'),
         'expires_in_seconds?': type('number.integer >= 1 & number.integer <= 31536000').describe(
           'Number of seconds from this request until the API key expires. Must comply with the organization and project expiry policies. Expired keys cannot be updated. Retrying resets the expiry relative to the new request. Omit to keep the current expiration.',
         ),
@@ -705,6 +716,7 @@ export const organizationRouter = t.router({
     .input(
       type({
         project_id: 'string',
+        'spend_limit?': PropertiesSpendLimitSchema,
         name: type('string').describe('The name of the service account being created.'),
         'create_service_account_only?': type(
           type('boolean').describe(
@@ -1582,6 +1594,11 @@ export const organizationRouter = t.router({
         'expires_in_seconds?': type(
           type('number.integer >= 1 & number.integer <= 31536000').describe(
             'Number of seconds until the API key expires.',
+          ),
+        ).or('null'),
+        'spend_limit?': type(
+          CreateSpendLimitParamsSchema.describe(
+            'The monthly hard spend limit for the new API key.',
           ),
         ).or('null'),
       }),

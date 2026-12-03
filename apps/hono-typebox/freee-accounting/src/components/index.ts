@@ -1183,6 +1183,8 @@ export const WalletTxnReconcileAdjustmentDealSchema = Type.Object(
           ),
           tax_code: Type.Optional(
             Type.Integer({
+              minimum: -2147483648,
+              maximum: 2147483647,
               description:
                 '税区分コード。省略時は勘定科目に紐づくデフォルトの税区分が適用されます。',
               examples: [21],
@@ -1245,6 +1247,8 @@ export const WalletTxnDealLineSchema = Type.Object(
     ),
     tax_code: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: '税区分コード。省略時は勘定科目に紐づくデフォルトの税区分が適用されます。',
         examples: [21],
       }),
@@ -1520,7 +1524,12 @@ export const WalletTxnTransferChargeLineSchema = Type.Object(
     }),
     tax_code: Type.Optional(
       Type.Union([
-        Type.Integer({ description: '手数料等の仕訳行に適用する税区分コード', examples: [21] }),
+        Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
+          description: '手数料等の仕訳行に適用する税区分コード',
+          examples: [21],
+        }),
         Type.Null(),
       ]),
     ),
@@ -4437,7 +4446,14 @@ export const ReportJournalsJournalSchema = Type.Object(
             }),
             Type.Null(),
           ]),
-          tax_code: Type.Union([Type.Integer({ description: '税区分コード。' }), Type.Null()]),
+          tax_code: Type.Union([
+            Type.Integer({
+              minimum: -2147483648,
+              maximum: 2147483647,
+              description: '税区分コード。',
+            }),
+            Type.Null(),
+          ]),
           partner_id: Type.Union([Type.Integer({ description: '取引先ID。' }), Type.Null()]),
           item_id: Type.Union([
             Type.Integer({ description: '品目ID。消費税行では null。' }),
@@ -4516,7 +4532,10 @@ export const ReportJournalsJournalLineSchema = Type.Object(
       Type.Integer({ description: '消費税額。通常明細ではその明細の税額、消費税行では null。' }),
       Type.Null(),
     ]),
-    tax_code: Type.Union([Type.Integer({ description: '税区分コード。' }), Type.Null()]),
+    tax_code: Type.Union([
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '税区分コード。' }),
+      Type.Null(),
+    ]),
     partner_id: Type.Union([Type.Integer({ description: '取引先ID。' }), Type.Null()]),
     item_id: Type.Union([
       Type.Integer({ description: '品目ID。消費税行では null。' }),

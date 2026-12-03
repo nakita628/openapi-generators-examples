@@ -11349,7 +11349,7 @@ export const PaymentIntentNextActionSchema = type({
     ),
   'upi_handle_redirect_or_display_qr_code?':
     PaymentIntentNextActionUpiHandleRedirectOrDisplayQrCodeSchema,
-  'use_stripe_sdk?': type('unknown').describe(
+  'use_stripe_sdk?': type({}).describe(
     'When confirming a PaymentIntent with Stripe.js, Stripe.js depends on the contents of this dictionary to invoke authentication flows. The shape of the contents is subject to change and is only intended to be used by Stripe.js.',
   ),
   'verify_with_microdeposits?': PaymentIntentNextActionVerifyWithMicrodepositsSchema,
@@ -14439,7 +14439,7 @@ export const SetupIntentNextActionSchema = type({
     ),
   'upi_handle_redirect_or_display_qr_code?':
     PaymentIntentNextActionUpiHandleRedirectOrDisplayQrCodeSchema,
-  'use_stripe_sdk?': type('unknown').describe(
+  'use_stripe_sdk?': type({}).describe(
     'When confirming a SetupIntent with Stripe.js, Stripe.js depends on the contents of this dictionary to invoke authentication flows. The shape of the contents is subject to change and is only intended to be used by Stripe.js.',
   ),
   'verify_with_microdeposits?': SetupIntentNextActionVerifyWithMicrodepositsSchema,
@@ -882066,10 +882066,10 @@ export const ErrorSchema = type({ error: ApiErrorsSchema }).describe(
 export type Error = typeof ErrorSchema.infer
 
 export const NotificationEventDataSchema = type({
-  object: type('unknown').describe(
+  object: type({}).describe(
     'Object containing the API resource relevant to the event. For example, an `invoice.created` event will have a full [invoice object](https://docs.stripe.com/api#invoice_object) as the value of the object key.',
   ),
-  'previous_attributes?': type('unknown').describe(
+  'previous_attributes?': type({}).describe(
     'Object containing the names of the updated attributes and their values prior to the event (only included in events of type `*.updated`). If an array attribute has any updated elements, this object contains the entire array. In Stripe API versions 2017-04-06 or earlier, an updated array attribute in this object includes only the updated array elements.',
   ),
 }).describe('')

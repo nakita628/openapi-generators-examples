@@ -169,7 +169,7 @@ export const businessesRouter = t.router({
         BusinessRequestBaseSchema,
         v.pipe(
           v.strictObject({}),
-          v.check((input) => ['name'].every((key) => key in input)),
+          v.check((input) => ['name'].every((key) => Object.hasOwn(input, key))),
         ),
       ]),
     )

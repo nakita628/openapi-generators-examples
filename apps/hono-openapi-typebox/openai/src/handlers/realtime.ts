@@ -164,6 +164,8 @@ export const realtimeHandler = new Hono()
                                           Type.Refine(
                                             Type.Refine(
                                               Type.String({
+                                                description:
+                                                  'Input noise suppression strength. Higher values apply more suppression.\nDefaults to 1 when noise reduction is first enabled. Omitting strength\nfrom a session update preserves the current strength.\n',
                                                 pattern:
                                                   '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
                                                 default: '1',
@@ -208,6 +210,8 @@ export const realtimeHandler = new Hono()
                                           Codec(
                                             Type.Refine(
                                               Type.String({
+                                                description:
+                                                  'Used only for `server_vad` mode. Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A\nhigher threshold will require louder audio to activate the model, and\nthus might perform better in noisy environments.\n',
                                                 pattern:
                                                   '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
                                               }),
@@ -221,7 +225,11 @@ export const realtimeHandler = new Hono()
                                         prefix_padding_ms: Type.Optional(
                                           Codec(
                                             Type.Refine(
-                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              Type.String({
+                                                description:
+                                                  'Used only for `server_vad` mode. Amount of audio to include before the VAD detected speech (in\nmilliseconds). Defaults to 300ms.\n',
+                                                pattern: '^-?(?:0|[1-9]\\d*)$',
+                                              }),
                                               (value) => Number.isSafeInteger(Number(value)),
                                               () => 'must be a safe integer',
                                             ),
@@ -232,7 +240,11 @@ export const realtimeHandler = new Hono()
                                         silence_duration_ms: Type.Optional(
                                           Codec(
                                             Type.Refine(
-                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              Type.String({
+                                                description:
+                                                  'Used only for `server_vad` mode. Duration of silence to detect speech stop (in milliseconds). Defaults\nto 500ms. With shorter values the model will respond more quickly,\nbut may jump in on short pauses from the user.\n',
+                                                pattern: '^-?(?:0|[1-9]\\d*)$',
+                                              }),
                                               (value) => Number.isSafeInteger(Number(value)),
                                               () => 'must be a safe integer',
                                             ),
@@ -243,6 +255,8 @@ export const realtimeHandler = new Hono()
                                         create_response: Type.Optional(
                                           Codec(
                                             Type.String({
+                                              description:
+                                                'Whether or not to automatically generate a response when a VAD stop event occurs. If `interrupt_response` is set to `false` this may fail to create a response if the model is already responding.\n\nIf both `create_response` and `interrupt_response` are set to `false`, the model will never respond automatically but VAD events will still be emitted.\n',
                                               pattern:
                                                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                               default: 'true',
@@ -256,6 +270,8 @@ export const realtimeHandler = new Hono()
                                         interrupt_response: Type.Optional(
                                           Codec(
                                             Type.String({
+                                              description:
+                                                'Whether or not to automatically interrupt (cancel) any ongoing response with output to the default\nconversation (i.e. `conversation` of `auto`) when a VAD start event occurs. If `true` then the response will be cancelled, otherwise it will continue until complete.\n\nIf both `create_response` and `interrupt_response` are set to `false`, the model will never respond automatically but VAD events will still be emitted.\n',
                                               pattern:
                                                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                               default: 'true',
@@ -272,7 +288,11 @@ export const realtimeHandler = new Hono()
                                               Type.Refine(
                                                 Type.Refine(
                                                   Type.Refine(
-                                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                    Type.String({
+                                                      description:
+                                                        "Optional timeout after which a model response will be triggered automatically. This is\nuseful for situations in which a long pause from the user is unexpected, such as a phone\ncall. The model will effectively prompt the user to continue the conversation based\non the current context.\n\nThe timeout value will be applied after the last model response's audio has finished playing,\ni.e. it's set to the `response.done` time plus audio playback duration.\n\nAn `input_audio_buffer.timeout_triggered` event (plus events\nassociated with the Response) will be emitted when the timeout is reached.\nIdle timeout is currently only supported for `server_vad` mode.\n",
+                                                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                                                    }),
                                                     (value) => Number.isSafeInteger(Number(value)),
                                                     () => 'must be a safe integer',
                                                   ),
@@ -318,6 +338,8 @@ export const realtimeHandler = new Hono()
                                         create_response: Type.Optional(
                                           Codec(
                                             Type.String({
+                                              description:
+                                                'Whether or not to automatically generate a response when a VAD stop event occurs.\n',
                                               pattern:
                                                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                               default: 'true',
@@ -331,6 +353,8 @@ export const realtimeHandler = new Hono()
                                         interrupt_response: Type.Optional(
                                           Codec(
                                             Type.String({
+                                              description:
+                                                'Whether or not to automatically interrupt any ongoing response with output to the default\nconversation (i.e. `conversation` of `auto`) when a VAD start event occurs.\n',
                                               pattern:
                                                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                               default: 'true',
@@ -370,6 +394,8 @@ export const realtimeHandler = new Hono()
                                   Type.Refine(
                                     Type.Refine(
                                       Type.String({
+                                        description:
+                                          "The speed of the model's spoken response as a multiple of the original speed.\n1.0 is the default speed. 0.25 is the minimum speed. 1.5 is the maximum speed. This value can only be changed in between model turns, not while a response is in progress.\n\nThis parameter is a post-processing adjustment to the audio after it is generated, it's\nalso possible to prompt the model to speak faster or slower.\n",
                                         pattern:
                                           '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
                                         default: '1',
@@ -528,6 +554,8 @@ export const realtimeHandler = new Hono()
                                         read_only: Type.Optional(
                                           Codec(
                                             Type.String({
+                                              description:
+                                                'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
                                               pattern:
                                                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
@@ -579,6 +607,8 @@ export const realtimeHandler = new Hono()
                                                 read_only: Type.Optional(
                                                   Codec(
                                                     Type.String({
+                                                      description:
+                                                        'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
                                                       pattern:
                                                         '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                                     }),
@@ -607,6 +637,8 @@ export const realtimeHandler = new Hono()
                                                 read_only: Type.Optional(
                                                   Codec(
                                                     Type.String({
+                                                      description:
+                                                        'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
                                                       pattern:
                                                         '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                                     }),
@@ -649,6 +681,8 @@ export const realtimeHandler = new Hono()
                             defer_loading: Type.Optional(
                               Codec(
                                 Type.String({
+                                  description:
+                                    'Whether this MCP tool is deferred and discovered via tool search.\n',
                                   pattern:
                                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
@@ -679,6 +713,8 @@ export const realtimeHandler = new Hono()
                   parallel_tool_calls: Type.Optional(
                     Codec(
                       Type.String({
+                        description:
+                          'Whether the model may call multiple tools in parallel. Only supported by\nreasoning Realtime models such as `gpt-realtime-2`.\n',
                         pattern:
                           '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                       }),
@@ -724,6 +760,8 @@ export const realtimeHandler = new Hono()
                                 Type.Refine(
                                   Type.Refine(
                                     Type.String({
+                                      description:
+                                        'Fraction of post-instruction conversation tokens to retain (`0.0` - `1.0`) when the conversation exceeds the input token limit. Setting this to `0.8` means that messages will be dropped until 80% of the maximum allowed tokens are used. This helps reduce the frequency of truncations and improve cache rates.\n',
                                       pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
                                     }),
                                     (value) => Number.isFinite(Number(value)),
@@ -745,7 +783,11 @@ export const realtimeHandler = new Hono()
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.String({
+                                            description:
+                                              "Maximum tokens allowed in the conversation after instructions (which including tool definitions). For example, setting this to 5,000 would mean that truncation would occur when the conversation exceeds 5,000 tokens after instructions. This cannot be higher than the model's context window size minus the maximum output tokens.",
+                                            pattern: '^-?(?:0|[1-9]\\d*)$',
+                                          }),
                                           (value) => Number.isSafeInteger(Number(value)),
                                           () => 'must be a safe integer',
                                         ),

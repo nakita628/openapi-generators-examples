@@ -3824,13 +3824,20 @@ export const PageParamsSchema = v.pipe(
   ),
   v.metadata({ default: 1 }),
 )
-export const TotalRequiredParamsSchema = v.optional(
-  v.pipe(
-    v.string(),
-    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+export const TotalRequiredParamsSchema = v.pipe(
+  v.optional(
+    v.pipe(
+      v.string(),
+      v.metadata({ type: 'boolean' }),
+      v.pipe(
+        v.string(),
+        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+      ),
+    ),
+    'false',
   ),
-  'false',
+  v.metadata({ default: false }),
 )
 export const IdParamsSchema = v.string()
 export const FieldsParamsSchema = v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))

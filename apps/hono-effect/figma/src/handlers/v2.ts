@@ -138,7 +138,9 @@ export const v2Handler = new Hono()
             ),
           }),
           [Schema.Record(Schema.String, Schema.Unknown)],
-        ).check(Schema.makeFilter((input) => ['team_id'].every((key) => key in input))),
+        ).check(
+          Schema.makeFilter((input) => ['team_id'].every((key) => Object.hasOwn(input, key))),
+        ),
       ),
     ),
     (c) => { throw new Error('Not implemented') },

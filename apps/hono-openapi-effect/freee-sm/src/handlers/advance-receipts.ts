@@ -301,7 +301,7 @@ export const advanceReceiptsHandler = new Hono()
                 'collects_on',
                 'customer_id',
                 'lines',
-              ].every((key) => key in input),
+              ].every((key) => Object.hasOwn(input, key)),
             ),
             Schema.makeFilter((input) => Object.keys(input).length === 0),
           )

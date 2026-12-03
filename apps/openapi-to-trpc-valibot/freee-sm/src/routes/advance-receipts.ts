@@ -230,7 +230,7 @@ export const advanceReceiptsRouter = t.router({
               'collects_on',
               'customer_id',
               'lines',
-            ].every((key) => key in input),
+            ].every((key) => Object.hasOwn(input, key)),
           ),
         ),
         AdvanceReceiptRequestBaseSchema,

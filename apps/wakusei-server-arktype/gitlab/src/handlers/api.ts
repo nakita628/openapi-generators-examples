@@ -361,7 +361,14 @@ import {
   APIEntitiesWikiAttachmentSchema,
   APIEntitiesWikiPageBasicSchema,
   APIEntitiesWikiPageSchema,
+  APIEntitiesWorkItemBasicSchema,
   APIEntitiesWorkItemSchema,
+  APIEntitiesWorkItemsEmailParticipantSchema,
+  APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema,
+  APIEntitiesWorkItemsFeaturesFeatureFlagSchema,
+  APIEntitiesWorkItemsFeaturesRelatedBranchSchema,
+  APIEntitiesWorkItemsLinkedResourceSchema,
+  APIEntitiesWorkItemsLinkedWorkItemSchema,
   APIVsCodeSettingsEntitiesVsCodeManifestSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingReferenceSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingSchema,
@@ -1602,6 +1609,9 @@ export const postApiV4AiDuoWorkflowsWorkflowsIdCheckpoints = os
       'channel_keys?': type('string[] | null').describe(
         'Live channel membership of the checkpoint.',
       ),
+      'consumed_message_ids?': type('string[] | null').describe(
+        'The `correlation_id` values of the mailbox messages that this checkpoint contains, at most 100. The checkpoint is stored only if each one is a `queued` or `consumed` mailbox message of the workflow.',
+      ),
       'channel_blobs?': type(
         type(
           type({
@@ -1892,7 +1902,7 @@ export const postApiV4AiDuoWorkflowsWorkflows = os
     tags: ['GitLab Duo workflows'],
     summary: 'Create a flow',
     description:
-      "Creates and starts a flow. Returns `403 Forbidden` if the user must complete identity verification before using GitLab Duo Agent Platform. If `start_workflow` is `true` and the project has an empty repository, returns `422 Unprocessable entity` with `reason` set to `repository_empty`. If `start_workflow` is `true`, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request's composite identity. This requirement is behind a feature flag named `enforce_composite_identity_for_api_started_workflows`, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns `409 Conflict` with `reason` set to `resolution_in_progress` or `resolution_merge_request_open`. This check is behind a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`, disabled by default.",
+      "Creates and starts a flow. Returns `403 Forbidden` if the user must complete identity verification before using GitLab Duo Agent Platform. If `start_workflow` is `true` and the project has an empty repository, returns `422 Unprocessable entity` with `reason` set to `repository_empty`. If `start_workflow` is `true`, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request's composite identity. This requirement is behind a feature flag named `enforce_composite_identity_for_api_started_workflows`, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns `409 Conflict` with `reason` set to `resolution_in_progress` or `resolution_merge_request_open`. This check is behind a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`, enabled by default.",
     successStatus: 201,
   })
   .input(PostApiV4AiDuoWorkflowsWorkflowsRequestSchema)
@@ -2042,8 +2052,9 @@ export const postApiV4AiDuoWorkflowsWorkflowsWorkflowIdResume = os
     method: 'POST',
     path: '/api/v4/ai/duo_workflows/workflows/{workflow_id}/resume',
     tags: ['GitLab Duo workflows'],
-    summary: 'Resume a paused workflow',
-    description: 'Resumes execution of a previously paused workflow.',
+    summary: 'Resume a paused or idle workflow',
+    description:
+      'Resumes execution of a previously paused workflow. If the workflow is idle, a `human_message` starts its next turn. If a turn is still running, the endpoint returns `409 Conflict`.',
     successStatus: 201,
   })
   .input(
@@ -8981,6 +8992,153 @@ export const getApiV4ProjectsIdDependencyProxyPackagesMavenPathFileName = os
   )
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
+export const getApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlags = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/feature_flags',
+    tags: ['Work items'],
+    summary: 'List feature flags of a work item.',
+    description:
+      'This feature was introduced in GitLab 19.3. Get a paginated list of feature flags associated with a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsFeaturesFeatureFlagSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlags = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/feature_flags',
+    tags: ['Work items'],
+    summary: 'List feature flags of a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.3. Get a paginated list of feature flags associated with a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsFeaturesFeatureFlagSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItemsWorkItemIidFeatureFlags = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/feature_flags',
+    tags: ['Work items'],
+    summary: 'List feature flags of a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.3. Get a paginated list of feature flags associated with a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsFeaturesFeatureFlagSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
 export const getApiV4GroupsIdEpicBoards = os
   .route({
     method: 'GET',
@@ -12124,9 +12282,9 @@ export const postApiV4AdminActiveContextDeadQueueReplay = os
     method: 'POST',
     path: '/api/v4/admin/active_context/dead_queue/replay',
     tags: ['Active context'],
-    summary: 'Replay items from the dead queue into another queue',
+    summary: 'Replay items from a queue into another queue',
     description:
-      'Enqueues a background task that replays dead queue items into the specified target queue.',
+      'Enqueues a background task that replays items of the source queue into the target queue.',
     successStatus: 201,
   })
   .input(PostApiV4AdminActiveContextDeadQueueReplayRequestSchema)
@@ -22849,6 +23007,7336 @@ export const postApiV4ProjectsIdWikisAttachments = os
   .output(APIEntitiesWikiAttachmentSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
+export const getApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipants = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/email_participants',
+    tags: ['Work items'],
+    summary: 'List email participants of a work item.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of email participants for a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'fields?': type('string | null'),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsEmailParticipantSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipants = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/email_participants',
+    tags: ['Work items'],
+    summary: 'List email participants of a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of email participants for a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'fields?': type('string | null'),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsEmailParticipantSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItemsWorkItemIidEmailParticipants = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/email_participants',
+    tags: ['Work items'],
+    summary: 'List email participants of a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of email participants for a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'fields?': type('string | null'),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsEmailParticipantSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    tags: ['Work items'],
+    summary: 'List notes in a discussion on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.5. Get a paginated list of notes in a single discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesNoteSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes = os
+  .route({
+    method: 'POST',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    tags: ['Work items'],
+    summary: 'Create a note in a discussion on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.5. Adds a reply to an existing discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+    successStatus: 201,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      body: type('string | null').describe('The content of a note'),
+      'created_at?': type('string | null').describe('The creation date of the note'),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Get a note in a discussion on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.5. Get a single note from a discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId = os
+  .route({
+    method: 'PUT',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Update a note in a discussion on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.5. Edit the body of a note or resolve/unresolve a single note in a discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'body?': type('string | null').describe(
+        'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+      ),
+      'resolved?': type('boolean').describe(
+        'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+      ),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId = os
+  .route({
+    method: 'DELETE',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Delete a note from a discussion on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.5. Deletes a single note from a discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+    successStatus: 204,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    tags: ['Work items'],
+    summary: 'List notes in a discussion on a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.5. Get a paginated list of notes in a single discussion thread on a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesNoteSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes = os
+  .route({
+    method: 'POST',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    tags: ['Work items'],
+    summary: 'Create a note in a discussion on a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.5. Adds a reply to an existing discussion thread on a work item in a project.',
+    successStatus: 201,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      body: type('string | null').describe('The content of a note'),
+      'created_at?': type('string | null').describe('The creation date of the note'),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Get a note in a discussion on a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.5. Get a single note from a discussion thread on a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId = os
+  .route({
+    method: 'PUT',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Update a note in a discussion on a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.5. Edit the body of a note or resolve/unresolve a single note in a discussion thread on a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'body?': type('string | null').describe(
+        'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+      ),
+      'resolved?': type('boolean').describe(
+        'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+      ),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId = os
+  .route({
+    method: 'DELETE',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Delete a note from a discussion on a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.5. Deletes a single note from a discussion thread on a work item in a project.',
+    successStatus: 204,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    tags: ['Work items'],
+    summary: 'List notes in a discussion on a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.5. Get a paginated list of notes in a single discussion thread on a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesNoteSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes = os
+  .route({
+    method: 'POST',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    tags: ['Work items'],
+    summary: 'Create a note in a discussion on a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.5. Adds a reply to an existing discussion thread on a work item in a group.',
+    successStatus: 201,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      body: type('string | null').describe('The content of a note'),
+      'created_at?': type('string | null').describe('The creation date of the note'),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Get a note in a discussion on a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.5. Get a single note from a discussion thread on a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId = os
+  .route({
+    method: 'PUT',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Update a note in a discussion on a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.5. Edit the body of a note or resolve/unresolve a single note in a discussion thread on a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'body?': type('string | null').describe(
+        'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+      ),
+      'resolved?': type('boolean').describe(
+        'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+      ),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId = os
+  .route({
+    method: 'DELETE',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Delete a note from a discussion on a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.5. Deletes a single note from a discussion thread on a work item in a group.',
+    successStatus: 204,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4NamespacesIdWorkItemsWorkItemIidDiscussions = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions',
+    tags: ['Work items'],
+    summary: 'List discussions on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.2. Get a paginated list of discussions for a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'sort?': type("'asc' | 'desc' | null"),
+      'activity_filter?': type("'all_notes' | 'only_comments' | 'only_activity' | null"),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesDiscussionSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postApiV4NamespacesIdWorkItemsWorkItemIidDiscussions = os
+  .route({
+    method: 'POST',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions',
+    tags: ['Work items'],
+    summary: 'Create a discussion on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.5. Create a new discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+    successStatus: 201,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      body: type('string | null').describe('The content of a note'),
+      'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+      'created_at?': type('string | null').describe('The creation date of the note'),
+    }),
+  )
+  .output(APIEntitiesDiscussionSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    tags: ['Work items'],
+    summary: 'Get a discussion on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.4. Get a single discussion (thread of notes) for a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+    }),
+  )
+  .output(APIEntitiesDiscussionSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId = os
+  .route({
+    method: 'PUT',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    tags: ['Work items'],
+    summary: 'Resolve or unresolve a discussion on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.5. Resolves or unresolves all resolvable notes in a discussion on a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      resolved: type('boolean | null').describe('Mark discussion resolved/unresolved'),
+    }),
+  )
+  .output(APIEntitiesDiscussionSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItemsWorkItemIidDiscussions = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions',
+    tags: ['Work items'],
+    summary: 'List discussions on a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.2. Get a paginated list of discussions for a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'sort?': type("'asc' | 'desc' | null"),
+      'activity_filter?': type("'all_notes' | 'only_comments' | 'only_activity' | null"),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesDiscussionSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postApiV4ProjectsIdWorkItemsWorkItemIidDiscussions = os
+  .route({
+    method: 'POST',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions',
+    tags: ['Work items'],
+    summary: 'Create a discussion on a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.5. Create a new discussion thread on a work item in a project.',
+    successStatus: 201,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      body: type('string | null').describe('The content of a note'),
+      'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+      'created_at?': type('string | null').describe('The creation date of the note'),
+    }),
+  )
+  .output(APIEntitiesDiscussionSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    tags: ['Work items'],
+    summary: 'Get a discussion on a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.4. Get a single discussion (thread of notes) for a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+    }),
+  )
+  .output(APIEntitiesDiscussionSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId = os
+  .route({
+    method: 'PUT',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    tags: ['Work items'],
+    summary: 'Resolve or unresolve a discussion on a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.5. Resolves or unresolves all resolvable notes in a discussion on a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      resolved: type('boolean | null').describe('Mark discussion resolved/unresolved'),
+    }),
+  )
+  .output(APIEntitiesDiscussionSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItemsWorkItemIidDiscussions = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions',
+    tags: ['Work items'],
+    summary: 'List discussions on a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.2. Get a paginated list of discussions for a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'sort?': type("'asc' | 'desc' | null"),
+      'activity_filter?': type("'all_notes' | 'only_comments' | 'only_activity' | null"),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesDiscussionSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postApiV4GroupsIdWorkItemsWorkItemIidDiscussions = os
+  .route({
+    method: 'POST',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions',
+    tags: ['Work items'],
+    summary: 'Create a discussion on a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.5. Create a new discussion thread on a work item in a group.',
+    successStatus: 201,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      body: type('string | null').describe('The content of a note'),
+      'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+      'created_at?': type('string | null').describe('The creation date of the note'),
+    }),
+  )
+  .output(APIEntitiesDiscussionSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    tags: ['Work items'],
+    summary: 'Get a discussion on a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.4. Get a single discussion (thread of notes) for a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+    }),
+  )
+  .output(APIEntitiesDiscussionSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId = os
+  .route({
+    method: 'PUT',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    tags: ['Work items'],
+    summary: 'Resolve or unresolve a discussion on a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.5. Resolves or unresolves all resolvable notes in a discussion on a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      discussion_id: type('string'),
+      resolved: type('boolean | null').describe('Mark discussion resolved/unresolved'),
+    }),
+  )
+  .output(APIEntitiesDiscussionSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4NamespacesIdWorkItemsWorkItemIidNotes = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes',
+    tags: ['Work items'],
+    summary: 'List notes on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of notes for a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'order_by?': type("'created_at' | 'updated_at' | null"),
+      'sort?': type("'asc' | 'desc' | null"),
+      'activity_filter?': type("'all_notes' | 'only_comments' | 'only_activity' | null"),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesNoteSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postApiV4NamespacesIdWorkItemsWorkItemIidNotes = os
+  .route({
+    method: 'POST',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes',
+    tags: ['Work items'],
+    summary: 'Create a note on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.4. Create a new note on a work item in a namespace. Project and group namespaces are supported.',
+    successStatus: 201,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      body: type('string | null').describe('The content of a note'),
+      'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+      'created_at?': type('string | null').describe('The creation date of the note'),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Get a note on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.4. Get a single note for a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId = os
+  .route({
+    method: 'PUT',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Update a note on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.6. Update an existing note on a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      body: type('string')
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .describe('The content of a note'),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId = os
+  .route({
+    method: 'DELETE',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Delete a note on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.6. Delete a note from a work item in a namespace. Project and group namespaces are supported.',
+    successStatus: 204,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItemsWorkItemIidNotes = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes',
+    tags: ['Work items'],
+    summary: 'List notes on a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of notes for a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'order_by?': type("'created_at' | 'updated_at' | null"),
+      'sort?': type("'asc' | 'desc' | null"),
+      'activity_filter?': type("'all_notes' | 'only_comments' | 'only_activity' | null"),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesNoteSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postApiV4ProjectsIdWorkItemsWorkItemIidNotes = os
+  .route({
+    method: 'POST',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes',
+    tags: ['Work items'],
+    summary: 'Create a note on a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.4. Create a new note on a work item in a project.',
+    successStatus: 201,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      body: type('string | null').describe('The content of a note'),
+      'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+      'created_at?': type('string | null').describe('The creation date of the note'),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Get a note on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.4. Get a single note for a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId = os
+  .route({
+    method: 'PUT',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Update a note on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.6. Update an existing note on a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      body: type('string')
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .describe('The content of a note'),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId = os
+  .route({
+    method: 'DELETE',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Delete a note on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.6. Delete a note from a work item in a project.',
+    successStatus: 204,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItemsWorkItemIidNotes = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes',
+    tags: ['Work items'],
+    summary: 'List notes on a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of notes for a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'order_by?': type("'created_at' | 'updated_at' | null"),
+      'sort?': type("'asc' | 'desc' | null"),
+      'activity_filter?': type("'all_notes' | 'only_comments' | 'only_activity' | null"),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesNoteSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postApiV4GroupsIdWorkItemsWorkItemIidNotes = os
+  .route({
+    method: 'POST',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes',
+    tags: ['Work items'],
+    summary: 'Create a note on a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.4. Create a new note on a work item in a group.',
+    successStatus: 201,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      body: type('string | null').describe('The content of a note'),
+      'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+      'created_at?': type('string | null').describe('The creation date of the note'),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Get a note on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.4. Get a single note for a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId = os
+  .route({
+    method: 'PUT',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Update a note on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.6. Update an existing note on a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      body: type('string')
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .describe('The content of a note'),
+    }),
+  )
+  .output(APIEntitiesNoteSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId = os
+  .route({
+    method: 'DELETE',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    tags: ['Work items'],
+    summary: 'Delete a note on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.6. Delete a note from a work item in a group.',
+    successStatus: 204,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      note_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodos = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/current_user_todos',
+    tags: ['Work items'],
+    summary: 'List current user to-do items on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.2. Get a paginated list of the current user to-do items for a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'state?': type("'pending' | 'done' | null"),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesTodoSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodos = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/current_user_todos',
+    tags: ['Work items'],
+    summary: 'List current user to-do items on a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.2. Get a paginated list of the current user to-do items for a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'state?': type("'pending' | 'done' | null"),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesTodoSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodos = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/current_user_todos',
+    tags: ['Work items'],
+    summary: 'List current user to-do items on a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.2. Get a paginated list of the current user to-do items for a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'state?': type("'pending' | 'done' | null"),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesTodoSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequests = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_merge_requests',
+    tags: ['Work items'],
+    summary: 'List related merge requests of a work item.',
+    description:
+      'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests related to a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesMergeRequestBasicSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequests = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_merge_requests',
+    tags: ['Work items'],
+    summary: 'List related merge requests of a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests related to a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesMergeRequestBasicSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequests = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/related_merge_requests',
+    tags: ['Work items'],
+    summary: 'List related merge requests of a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests related to a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesMergeRequestBasicSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranches = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_branches',
+    tags: ['Work items'],
+    summary: 'List related branches of a work item.',
+    description:
+      'This feature was introduced in GitLab 19.4. Get a paginated list of branches that reference a work item in a namespace. Project and group namespaces are supported. Group-level work items have no repository to search, so they always return an empty list.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsFeaturesRelatedBranchSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranches = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_branches',
+    tags: ['Work items'],
+    summary: 'List related branches of a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.4. Get a paginated list of branches that reference a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsFeaturesRelatedBranchSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItemsWorkItemIidRelatedBranches = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/related_branches',
+    tags: ['Work items'],
+    summary: 'List related branches of a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.4. Get a paginated list of branches that reference a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsFeaturesRelatedBranchSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequests = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/closing_merge_requests',
+    tags: ['Work items'],
+    summary: 'List closing merge requests of a work item.',
+    description:
+      'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests that close a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequests = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/closing_merge_requests',
+    tags: ['Work items'],
+    summary: 'List closing merge requests of a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests that close a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequests = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/closing_merge_requests',
+    tags: ['Work items'],
+    summary: 'List closing merge requests of a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests that close a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4NamespacesIdWorkItemsWorkItemIidAwardEmoji = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/award_emoji',
+    tags: ['Work items'],
+    summary: 'List emoji reactions on a work item.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of emoji reactions for a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesAwardEmojiSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItemsWorkItemIidAwardEmoji = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/award_emoji',
+    tags: ['Work items'],
+    summary: 'List emoji reactions on a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of emoji reactions for a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesAwardEmojiSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItemsWorkItemIidAwardEmoji = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/award_emoji',
+    tags: ['Work items'],
+    summary: 'List emoji reactions on a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of emoji reactions for a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesAwardEmojiSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4NamespacesIdWorkItemsWorkItemIidLinkedResources = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_resources',
+    tags: ['Work items'],
+    summary: 'List linked resources of a work item.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of resources linked to a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsLinkedResourceSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItemsWorkItemIidLinkedResources = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/linked_resources',
+    tags: ['Work items'],
+    summary: 'List linked resources of a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of resources linked to a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsLinkedResourceSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItemsWorkItemIidLinkedResources = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/linked_resources',
+    tags: ['Work items'],
+    summary: 'List linked resources of a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of resources linked to a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsLinkedResourceSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4NamespacesIdWorkItemsWorkItemIidLinkedItems = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_items',
+    tags: ['Work items'],
+    summary: 'List linked items of a work item.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of items linked to a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'fields?': type('string | null'),
+      'features?': type('string | null'),
+      'state?': type("'opened' | 'closed' | null"),
+      'link_type?': type("'relates_to' | 'blocks' | 'is_blocked_by' | null"),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsLinkedWorkItemSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItemsWorkItemIidLinkedItems = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/linked_items',
+    tags: ['Work items'],
+    summary: 'List linked items of a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of items linked to a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'fields?': type('string | null'),
+      'features?': type('string | null'),
+      'state?': type("'opened' | 'closed' | null"),
+      'link_type?': type("'relates_to' | 'blocks' | 'is_blocked_by' | null"),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsLinkedWorkItemSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItemsWorkItemIidLinkedItems = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/linked_items',
+    tags: ['Work items'],
+    summary: 'List linked items of a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of items linked to a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'fields?': type('string | null'),
+      'features?': type('string | null'),
+      'state?': type("'opened' | 'closed' | null"),
+      'link_type?': type("'relates_to' | 'blocks' | 'is_blocked_by' | null"),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemsLinkedWorkItemSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4NamespacesIdWorkItemsWorkItemIidChildren = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children',
+    tags: ['Work items'],
+    summary: 'List child work items of a work item.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of child work items for a work item in a namespace. Project and group namespaces are supported. Opened child work items are listed before closed child work items, each in the order set on the parent work item.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'fields?': type('string | null'),
+      'features?': type('string | null'),
+      'state?': type("'opened' | 'closed' | null"),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemBasicSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId = os
+  .route({
+    method: 'POST',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    tags: ['Work items'],
+    summary: 'Attach a child work item.',
+    description:
+      'This feature was introduced in GitLab 19.3. Attach an existing work item as a child work item of a work item in a namespace. Project and group namespaces are supported. The child work item is placed first. A work item that already has a different parent work item is moved to this parent work item. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. If the parent work item is an epic in a group, only the child work item needs that membership.',
+    successStatus: 201,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      child_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .output(APIEntitiesWorkItemBasicSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId = os
+  .route({
+    method: 'PUT',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    tags: ['Work items'],
+    summary: 'Reorder a child work item.',
+    description:
+      'This feature was introduced in GitLab 19.4. Reorder a child work item in the list of child work items of its parent work item in a namespace. Project and group namespaces are supported. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. The work item in `move_before_id` or `move_after_id` must be another child work item of the same parent work item that the current user can view.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      child_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'move_before_id?': type('number.integer | null').describe(
+        'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+      ),
+      'move_after_id?': type('number.integer | null').describe(
+        'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+      ),
+    }),
+  )
+  .output(APIEntitiesWorkItemBasicSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId = os
+  .route({
+    method: 'DELETE',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    tags: ['Work items'],
+    summary: 'Detach a child work item.',
+    description:
+      'This feature was introduced in GitLab 19.4. Remove a child work item from its parent work item in a namespace. Project and group namespaces are supported. The child work item is not deleted. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found.',
+    successStatus: 204,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      child_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItemsWorkItemIidChildren = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/children',
+    tags: ['Work items'],
+    summary: 'List child work items of a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of child work items for a work item in a project. Opened child work items are listed before closed child work items, each in the order set on the parent work item.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'fields?': type('string | null'),
+      'features?': type('string | null'),
+      'state?': type("'opened' | 'closed' | null"),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemBasicSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId = os
+  .route({
+    method: 'POST',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    tags: ['Work items'],
+    summary: 'Attach a child work item to a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.3. Attach an existing work item as a child work item of a work item in a project. The child work item is placed first. A work item that already has a different parent work item is moved to this parent work item. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. If the parent work item is an epic in a group, only the child work item needs that membership.',
+    successStatus: 201,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      child_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .output(APIEntitiesWorkItemBasicSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId = os
+  .route({
+    method: 'PUT',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    tags: ['Work items'],
+    summary: 'Reorder a child work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.4. Reorder a child work item in the list of child work items of its parent work item in a project. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. The work item in `move_before_id` or `move_after_id` must be another child work item of the same parent work item that the current user can view.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      child_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'move_before_id?': type('number.integer | null').describe(
+        'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+      ),
+      'move_after_id?': type('number.integer | null').describe(
+        'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+      ),
+    }),
+  )
+  .output(APIEntitiesWorkItemBasicSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId = os
+  .route({
+    method: 'DELETE',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    tags: ['Work items'],
+    summary: 'Detach a child work item from a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 19.4. Remove a child work item from its parent work item in a project. The child work item is not deleted. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found.',
+    successStatus: 204,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      child_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItemsWorkItemIidChildren = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/children',
+    tags: ['Work items'],
+    summary: 'List child work items of a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.1. Get a paginated list of child work items for a work item in a group. Opened child work items are listed before closed child work items, each in the order set on the parent work item.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'fields?': type('string | null'),
+      'features?': type('string | null'),
+      'state?': type("'opened' | 'closed' | null"),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemBasicSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId = os
+  .route({
+    method: 'POST',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    tags: ['Work items'],
+    summary: 'Attach a child work item to a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.3. Attach an existing work item as a child work item of a work item in a group. The child work item is placed first. A work item that already has a different parent work item is moved to this parent work item. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. If the parent work item is an epic in a group, only the child work item needs that membership.',
+    successStatus: 201,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      child_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .output(APIEntitiesWorkItemBasicSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId = os
+  .route({
+    method: 'PUT',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    tags: ['Work items'],
+    summary: 'Reorder a child work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.4. Reorder a child work item in the list of child work items of its parent work item in a group. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. The work item in `move_before_id` or `move_after_id` must be another child work item of the same parent work item that the current user can view.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      child_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'move_before_id?': type('number.integer | null').describe(
+        'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+      ),
+      'move_after_id?': type('number.integer | null').describe(
+        'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+      ),
+    }),
+  )
+  .output(APIEntitiesWorkItemBasicSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId = os
+  .route({
+    method: 'DELETE',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    tags: ['Work items'],
+    summary: 'Detach a child work item from a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 19.4. Remove a child work item from its parent work item in a group. The child work item is not deleted. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found.',
+    successStatus: 204,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      child_id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4NamespacesIdWorkItemsWorkItemIid = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}',
+    tags: ['Work items'],
+    summary: 'Get a work item.',
+    description:
+      'This feature was introduced in GitLab 18.10. Get a single work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'fields?': type('string | null'),
+      'features?': type('string | null'),
+    }),
+  )
+  .output(APIEntitiesWorkItemBasicSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteApiV4NamespacesIdWorkItemsWorkItemIid = os
+  .route({
+    method: 'DELETE',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}',
+    tags: ['Work items'],
+    summary: 'Delete a work item.',
+    description:
+      'This feature was introduced in GitLab 18.11. Delete a work item in a namespace. Project and group namespaces are supported. Requires administrator access or the Planner or Owner role. Authors who are members of the project or group can also delete their own work items. Only administrators and users with the Owner role can delete incidents.',
+    successStatus: 204,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchApiV4NamespacesIdWorkItemsWorkItemIid = os
+  .route({
+    method: 'PATCH',
+    path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}',
+    tags: ['Work items'],
+    summary: 'Update a work item.',
+    description:
+      'This feature was introduced in GitLab 19.0. Update a work item in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'title?': type('string | null').describe('Title of the work item.'),
+      'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+      'state_event?': type("'close' | 'reopen' | null").describe(
+        'Close or reopen the work item. Supported values: close, reopen.',
+      ),
+      'lock_version?': type('number.integer >= 0 & number.integer <= 2147483647').describe(
+        'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+      ),
+      'features?': type(
+        type({
+          'description?': type(
+            type({
+              description: type('string | null').describe('Description text for the work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for description feature.'),
+          'assignees?': type(
+            type({
+              assignee_ids: type('number.integer[] | null').describe(
+                'IDs of users to assign to the work item. Maximum 30.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for assignees feature.'),
+          'labels?': type(
+            type({
+              'add_label_ids?': type('number.integer[] | null').describe(
+                'IDs of labels to add to the work item. Maximum 30.',
+              ),
+              'remove_label_ids?': type('number.integer[] | null').describe(
+                'IDs of labels to remove from the work item. Maximum 30.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for labels feature.'),
+          'milestone?': type(
+            type({
+              'milestone_id?': type('number.integer | null').describe(
+                'ID of the milestone to assign. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for milestone feature.'),
+          'hierarchy?': type(
+            type({
+              'parent_id?': type('number.integer | null').describe(
+                'ID of the parent work item. Null to remove the association.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for hierarchy feature.'),
+          'start_and_due_date?': type(
+            type({
+              'start_date?': type(
+                type(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              )
+                .or('null')
+                .describe('Start date for the work item.'),
+              'due_date?': type(
+                type(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              )
+                .or('null')
+                .describe('Due date for the work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for start and due date feature.'),
+          'crm_contacts?': type(
+            type({
+              contact_ids: type('number.integer[] | null').describe(
+                'IDs of CRM contacts to set on the work item.',
+              ),
+              'operation_mode?': type("'REPLACE' | 'APPEND' | 'REMOVE' | null").describe(
+                'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for CRM contacts feature.'),
+          'notes?': type(
+            type({
+              discussion_locked: type('boolean | null').describe(
+                'Whether discussion is locked on the work item.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for notes feature.'),
+          'notifications?': type(
+            type({
+              subscribed: type('boolean | null').describe('Desired state of the subscription.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for notifications feature.'),
+          'current_user_todos?': type(
+            type({
+              action: type("'mark_as_done' | 'add'").describe(
+                'Action for the to-do update. Supported values: mark_as_done, add.',
+              ),
+              'todo_id?': type('number.integer | null').describe(
+                'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for current user todos feature.'),
+          'award_emoji?': type(
+            type({
+              action: type("'add' | 'remove' | 'toggle'").describe(
+                'Action for the award emoji update. Supported values: add, remove, toggle.',
+              ),
+              name: type('string | null').describe('Name of the emoji.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for award emoji feature.'),
+          'time_tracking?': type(
+            type({
+              'time_estimate?': type('string | null').describe(
+                'Time estimate in human readable format. For example: 1h 30m.',
+              ),
+              'timelog?': type(
+                type({
+                  time_spent: type('string | null').describe(
+                    'Amount of time spent in human readable format. For example: 1h 30m.',
+                  ),
+                  'spent_at?': type(
+                    type(
+                      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                    ),
+                  )
+                    .or('null')
+                    .describe(
+                      'Timestamp of when the time was spent. Defaults to current timestamp.',
+                    ),
+                  'summary?': type('string | null').describe('Summary of how the time was spent.'),
+                }),
+              )
+                .or('null')
+                .describe('Timelog entry for time spent.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for time tracking feature.'),
+          'color?': type(
+            type({
+              color: type('string | null').describe(
+                'Color of the work item as a hex code (for example, "#e24329").',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for color feature. Premium and Ultimate only.'),
+          'health_status?': type(
+            type({
+              'health_status?': type("'on_track' | 'needs_attention' | 'at_risk' | null").describe(
+                'Health status. Values: on_track, needs_attention, or at_risk.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for health status feature. Ultimate only.'),
+          'iteration?': type(
+            type({
+              'iteration_id?': type('number.integer | null').describe(
+                'ID of the iteration to assign to the work item. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for iteration feature. Premium and Ultimate only.'),
+          'weight?': type(
+            type({
+              'weight?': type('number.integer | null').describe(
+                'Weight of the work item. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for weight feature. Premium and Ultimate only.'),
+          'progress?': type(
+            type({
+              current_value: type('number.integer | null').describe(
+                'Current progress value of the work item.',
+              ),
+              'start_value?': type('number.integer | null').describe(
+                'Start value of the work item.',
+              ),
+              'end_value?': type('number.integer | null').describe('End value of the work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for progress feature. Ultimate only.'),
+          'verification_status?': type(
+            type({
+              verification_status: type("'passed' | 'failed'").describe(
+                'Verification status of the work item.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for verification status feature. Ultimate only.'),
+          'status?': type(
+            type({
+              'status_id?': type('number.integer | null').describe(
+                'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for status feature. Premium and Ultimate only.'),
+          'agent_plan?': type(
+            type({
+              'content?': type(
+                type('string').narrow(
+                  (data, ctx) =>
+                    [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                ),
+              )
+                .or('null')
+                .describe('Content of the agent plan.'),
+              'readiness_score?': type('number.integer | null').describe(
+                'Readiness score of the agent plan (0-100).',
+              ),
+              'readiness_score_feedback?': type(
+                type('string').narrow(
+                  (data, ctx) =>
+                    [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                ),
+              )
+                .or('null')
+                .describe('Markdown feedback explaining the readiness score.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for agent plan feature.'),
+          'custom_fields?': type(
+            type(
+              type({
+                'custom_field_id?': type('number.integer | null').describe(
+                  'Numeric ID of the custom field.',
+                ),
+                'text_value?': type('string | null').describe(
+                  'Value for custom fields with text type.',
+                ),
+                'number_value?': type('number | null').describe(
+                  'Value for custom fields with number type.',
+                ),
+                'date_value?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Value for custom fields with date type.'),
+                'selected_option_ids?': type('number.integer[] | null').describe(
+                  'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                ),
+              }),
+            ).array(),
+          )
+            .or('null')
+            .describe(
+              'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+            ),
+        }),
+      )
+        .or('null')
+        .describe(
+          'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+        ),
+      'fields?': type('string | null').describe(
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+      ),
+    }),
+  )
+  .output(APIEntitiesWorkItemBasicSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItemsWorkItemIid = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}',
+    tags: ['Work items'],
+    summary: 'Get a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 18.10. Get a single work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'fields?': type('string | null'),
+      'features?': type('string | null'),
+    }),
+  )
+  .output(APIEntitiesWorkItemBasicSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteApiV4ProjectsIdWorkItemsWorkItemIid = os
+  .route({
+    method: 'DELETE',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}',
+    tags: ['Work items'],
+    summary: 'Delete a work item in a project.',
+    description:
+      'This feature was introduced in GitLab 18.11. Delete a work item in a project. Requires administrator access or the Planner or Owner role. Authors who are members of the project or group can also delete their own work items. Only administrators and users with the Owner role can delete incidents.',
+    successStatus: 204,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchApiV4ProjectsIdWorkItemsWorkItemIid = os
+  .route({
+    method: 'PATCH',
+    path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}',
+    tags: ['Work items'],
+    summary: 'Update a work item in a project.',
+    description: 'This feature was introduced in GitLab 19.0. Update a work item in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'title?': type('string | null').describe('Title of the work item.'),
+      'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+      'state_event?': type("'close' | 'reopen' | null").describe(
+        'Close or reopen the work item. Supported values: close, reopen.',
+      ),
+      'lock_version?': type('number.integer >= 0 & number.integer <= 2147483647').describe(
+        'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+      ),
+      'features?': type(
+        type({
+          'description?': type(
+            type({
+              description: type('string | null').describe('Description text for the work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for description feature.'),
+          'assignees?': type(
+            type({
+              assignee_ids: type('number.integer[] | null').describe(
+                'IDs of users to assign to the work item. Maximum 30.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for assignees feature.'),
+          'labels?': type(
+            type({
+              'add_label_ids?': type('number.integer[] | null').describe(
+                'IDs of labels to add to the work item. Maximum 30.',
+              ),
+              'remove_label_ids?': type('number.integer[] | null').describe(
+                'IDs of labels to remove from the work item. Maximum 30.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for labels feature.'),
+          'milestone?': type(
+            type({
+              'milestone_id?': type('number.integer | null').describe(
+                'ID of the milestone to assign. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for milestone feature.'),
+          'hierarchy?': type(
+            type({
+              'parent_id?': type('number.integer | null').describe(
+                'ID of the parent work item. Null to remove the association.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for hierarchy feature.'),
+          'start_and_due_date?': type(
+            type({
+              'start_date?': type(
+                type(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              )
+                .or('null')
+                .describe('Start date for the work item.'),
+              'due_date?': type(
+                type(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              )
+                .or('null')
+                .describe('Due date for the work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for start and due date feature.'),
+          'crm_contacts?': type(
+            type({
+              contact_ids: type('number.integer[] | null').describe(
+                'IDs of CRM contacts to set on the work item.',
+              ),
+              'operation_mode?': type("'REPLACE' | 'APPEND' | 'REMOVE' | null").describe(
+                'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for CRM contacts feature.'),
+          'notes?': type(
+            type({
+              discussion_locked: type('boolean | null').describe(
+                'Whether discussion is locked on the work item.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for notes feature.'),
+          'notifications?': type(
+            type({
+              subscribed: type('boolean | null').describe('Desired state of the subscription.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for notifications feature.'),
+          'current_user_todos?': type(
+            type({
+              action: type("'mark_as_done' | 'add'").describe(
+                'Action for the to-do update. Supported values: mark_as_done, add.',
+              ),
+              'todo_id?': type('number.integer | null').describe(
+                'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for current user todos feature.'),
+          'award_emoji?': type(
+            type({
+              action: type("'add' | 'remove' | 'toggle'").describe(
+                'Action for the award emoji update. Supported values: add, remove, toggle.',
+              ),
+              name: type('string | null').describe('Name of the emoji.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for award emoji feature.'),
+          'time_tracking?': type(
+            type({
+              'time_estimate?': type('string | null').describe(
+                'Time estimate in human readable format. For example: 1h 30m.',
+              ),
+              'timelog?': type(
+                type({
+                  time_spent: type('string | null').describe(
+                    'Amount of time spent in human readable format. For example: 1h 30m.',
+                  ),
+                  'spent_at?': type(
+                    type(
+                      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                    ),
+                  )
+                    .or('null')
+                    .describe(
+                      'Timestamp of when the time was spent. Defaults to current timestamp.',
+                    ),
+                  'summary?': type('string | null').describe('Summary of how the time was spent.'),
+                }),
+              )
+                .or('null')
+                .describe('Timelog entry for time spent.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for time tracking feature.'),
+          'color?': type(
+            type({
+              color: type('string | null').describe(
+                'Color of the work item as a hex code (for example, "#e24329").',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for color feature. Premium and Ultimate only.'),
+          'health_status?': type(
+            type({
+              'health_status?': type("'on_track' | 'needs_attention' | 'at_risk' | null").describe(
+                'Health status. Values: on_track, needs_attention, or at_risk.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for health status feature. Ultimate only.'),
+          'iteration?': type(
+            type({
+              'iteration_id?': type('number.integer | null').describe(
+                'ID of the iteration to assign to the work item. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for iteration feature. Premium and Ultimate only.'),
+          'weight?': type(
+            type({
+              'weight?': type('number.integer | null').describe(
+                'Weight of the work item. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for weight feature. Premium and Ultimate only.'),
+          'progress?': type(
+            type({
+              current_value: type('number.integer | null').describe(
+                'Current progress value of the work item.',
+              ),
+              'start_value?': type('number.integer | null').describe(
+                'Start value of the work item.',
+              ),
+              'end_value?': type('number.integer | null').describe('End value of the work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for progress feature. Ultimate only.'),
+          'verification_status?': type(
+            type({
+              verification_status: type("'passed' | 'failed'").describe(
+                'Verification status of the work item.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for verification status feature. Ultimate only.'),
+          'status?': type(
+            type({
+              'status_id?': type('number.integer | null').describe(
+                'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for status feature. Premium and Ultimate only.'),
+          'agent_plan?': type(
+            type({
+              'content?': type(
+                type('string').narrow(
+                  (data, ctx) =>
+                    [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                ),
+              )
+                .or('null')
+                .describe('Content of the agent plan.'),
+              'readiness_score?': type('number.integer | null').describe(
+                'Readiness score of the agent plan (0-100).',
+              ),
+              'readiness_score_feedback?': type(
+                type('string').narrow(
+                  (data, ctx) =>
+                    [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                ),
+              )
+                .or('null')
+                .describe('Markdown feedback explaining the readiness score.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for agent plan feature.'),
+          'custom_fields?': type(
+            type(
+              type({
+                'custom_field_id?': type('number.integer | null').describe(
+                  'Numeric ID of the custom field.',
+                ),
+                'text_value?': type('string | null').describe(
+                  'Value for custom fields with text type.',
+                ),
+                'number_value?': type('number | null').describe(
+                  'Value for custom fields with number type.',
+                ),
+                'date_value?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Value for custom fields with date type.'),
+                'selected_option_ids?': type('number.integer[] | null').describe(
+                  'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                ),
+              }),
+            ).array(),
+          )
+            .or('null')
+            .describe(
+              'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+            ),
+        }),
+      )
+        .or('null')
+        .describe(
+          'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+        ),
+      'fields?': type('string | null').describe(
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+      ),
+    }),
+  )
+  .output(APIEntitiesWorkItemBasicSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItemsWorkItemIid = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}',
+    tags: ['Work items'],
+    summary: 'Get a work item in a group.',
+    description: 'This feature was introduced in GitLab 18.10. Get a single work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'fields?': type('string | null'),
+      'features?': type('string | null'),
+    }),
+  )
+  .output(APIEntitiesWorkItemBasicSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteApiV4GroupsIdWorkItemsWorkItemIid = os
+  .route({
+    method: 'DELETE',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}',
+    tags: ['Work items'],
+    summary: 'Delete a work item in a group.',
+    description:
+      'This feature was introduced in GitLab 18.11. Delete a work item in a group. Requires administrator access or the Planner or Owner role. Authors who are members of the project or group can also delete their own work items. Only administrators and users with the Owner role can delete incidents.',
+    successStatus: 204,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchApiV4GroupsIdWorkItemsWorkItemIid = os
+  .route({
+    method: 'PATCH',
+    path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}',
+    tags: ['Work items'],
+    summary: 'Update a work item in a group.',
+    description: 'This feature was introduced in GitLab 19.0. Update a work item in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      work_item_iid: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'title?': type('string | null').describe('Title of the work item.'),
+      'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+      'state_event?': type("'close' | 'reopen' | null").describe(
+        'Close or reopen the work item. Supported values: close, reopen.',
+      ),
+      'lock_version?': type('number.integer >= 0 & number.integer <= 2147483647').describe(
+        'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+      ),
+      'features?': type(
+        type({
+          'description?': type(
+            type({
+              description: type('string | null').describe('Description text for the work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for description feature.'),
+          'assignees?': type(
+            type({
+              assignee_ids: type('number.integer[] | null').describe(
+                'IDs of users to assign to the work item. Maximum 30.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for assignees feature.'),
+          'labels?': type(
+            type({
+              'add_label_ids?': type('number.integer[] | null').describe(
+                'IDs of labels to add to the work item. Maximum 30.',
+              ),
+              'remove_label_ids?': type('number.integer[] | null').describe(
+                'IDs of labels to remove from the work item. Maximum 30.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for labels feature.'),
+          'milestone?': type(
+            type({
+              'milestone_id?': type('number.integer | null').describe(
+                'ID of the milestone to assign. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for milestone feature.'),
+          'hierarchy?': type(
+            type({
+              'parent_id?': type('number.integer | null').describe(
+                'ID of the parent work item. Null to remove the association.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for hierarchy feature.'),
+          'start_and_due_date?': type(
+            type({
+              'start_date?': type(
+                type(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              )
+                .or('null')
+                .describe('Start date for the work item.'),
+              'due_date?': type(
+                type(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              )
+                .or('null')
+                .describe('Due date for the work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for start and due date feature.'),
+          'crm_contacts?': type(
+            type({
+              contact_ids: type('number.integer[] | null').describe(
+                'IDs of CRM contacts to set on the work item.',
+              ),
+              'operation_mode?': type("'REPLACE' | 'APPEND' | 'REMOVE' | null").describe(
+                'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for CRM contacts feature.'),
+          'notes?': type(
+            type({
+              discussion_locked: type('boolean | null').describe(
+                'Whether discussion is locked on the work item.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for notes feature.'),
+          'notifications?': type(
+            type({
+              subscribed: type('boolean | null').describe('Desired state of the subscription.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for notifications feature.'),
+          'current_user_todos?': type(
+            type({
+              action: type("'mark_as_done' | 'add'").describe(
+                'Action for the to-do update. Supported values: mark_as_done, add.',
+              ),
+              'todo_id?': type('number.integer | null').describe(
+                'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for current user todos feature.'),
+          'award_emoji?': type(
+            type({
+              action: type("'add' | 'remove' | 'toggle'").describe(
+                'Action for the award emoji update. Supported values: add, remove, toggle.',
+              ),
+              name: type('string | null').describe('Name of the emoji.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for award emoji feature.'),
+          'time_tracking?': type(
+            type({
+              'time_estimate?': type('string | null').describe(
+                'Time estimate in human readable format. For example: 1h 30m.',
+              ),
+              'timelog?': type(
+                type({
+                  time_spent: type('string | null').describe(
+                    'Amount of time spent in human readable format. For example: 1h 30m.',
+                  ),
+                  'spent_at?': type(
+                    type(
+                      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                    ),
+                  )
+                    .or('null')
+                    .describe(
+                      'Timestamp of when the time was spent. Defaults to current timestamp.',
+                    ),
+                  'summary?': type('string | null').describe('Summary of how the time was spent.'),
+                }),
+              )
+                .or('null')
+                .describe('Timelog entry for time spent.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for time tracking feature.'),
+          'color?': type(
+            type({
+              color: type('string | null').describe(
+                'Color of the work item as a hex code (for example, "#e24329").',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for color feature. Premium and Ultimate only.'),
+          'health_status?': type(
+            type({
+              'health_status?': type("'on_track' | 'needs_attention' | 'at_risk' | null").describe(
+                'Health status. Values: on_track, needs_attention, or at_risk.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for health status feature. Ultimate only.'),
+          'iteration?': type(
+            type({
+              'iteration_id?': type('number.integer | null').describe(
+                'ID of the iteration to assign to the work item. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for iteration feature. Premium and Ultimate only.'),
+          'weight?': type(
+            type({
+              'weight?': type('number.integer | null').describe(
+                'Weight of the work item. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for weight feature. Premium and Ultimate only.'),
+          'progress?': type(
+            type({
+              current_value: type('number.integer | null').describe(
+                'Current progress value of the work item.',
+              ),
+              'start_value?': type('number.integer | null').describe(
+                'Start value of the work item.',
+              ),
+              'end_value?': type('number.integer | null').describe('End value of the work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for progress feature. Ultimate only.'),
+          'verification_status?': type(
+            type({
+              verification_status: type("'passed' | 'failed'").describe(
+                'Verification status of the work item.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for verification status feature. Ultimate only.'),
+          'status?': type(
+            type({
+              'status_id?': type('number.integer | null').describe(
+                'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for status feature. Premium and Ultimate only.'),
+          'agent_plan?': type(
+            type({
+              'content?': type(
+                type('string').narrow(
+                  (data, ctx) =>
+                    [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                ),
+              )
+                .or('null')
+                .describe('Content of the agent plan.'),
+              'readiness_score?': type('number.integer | null').describe(
+                'Readiness score of the agent plan (0-100).',
+              ),
+              'readiness_score_feedback?': type(
+                type('string').narrow(
+                  (data, ctx) =>
+                    [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                ),
+              )
+                .or('null')
+                .describe('Markdown feedback explaining the readiness score.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for agent plan feature.'),
+          'custom_fields?': type(
+            type(
+              type({
+                'custom_field_id?': type('number.integer | null').describe(
+                  'Numeric ID of the custom field.',
+                ),
+                'text_value?': type('string | null').describe(
+                  'Value for custom fields with text type.',
+                ),
+                'number_value?': type('number | null').describe(
+                  'Value for custom fields with number type.',
+                ),
+                'date_value?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Value for custom fields with date type.'),
+                'selected_option_ids?': type('number.integer[] | null').describe(
+                  'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                ),
+              }),
+            ).array(),
+          )
+            .or('null')
+            .describe(
+              'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+            ),
+        }),
+      )
+        .or('null')
+        .describe(
+          'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+        ),
+      'fields?': type('string | null').describe(
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+      ),
+    }),
+  )
+  .output(APIEntitiesWorkItemBasicSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4NamespacesIdWorkItems = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/namespaces/{id}/-/work_items',
+    tags: ['Work items'],
+    summary: 'List work items.',
+    description:
+      'This feature was introduced in GitLab 18.10. Get a list of work items in a namespace. Project and group namespaces are supported.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+      'ids?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').pipe((data, ctx) => {
+                  const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                  return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                }),
+              ).array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'iids?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown')
+              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+              .to('string[]'),
+          ).or('null'),
+        ),
+      ),
+      'state?': type("'opened' | 'closed' | 'all' | null"),
+      'work_item_type_ids?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').pipe((data, ctx) => {
+                  const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                  return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                }),
+              ).array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'work_item_type_names?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown')
+              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+              .to('string[]'),
+          ).or('null'),
+        ),
+      ),
+      'author_username?': type('string | null'),
+      'assignee_usernames?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown')
+              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+              .to('string[]'),
+          ).or('null'),
+        ),
+      ),
+      'assignee_wildcard_id?': type("'None' | 'Any' | 'Me' | null"),
+      'label_name?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown')
+              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+              .to('string[]'),
+          ).or('null'),
+        ),
+      ),
+      'milestone_title?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'milestone_wildcard_id?': type("'None' | 'Any' | 'Upcoming' | 'Started' | null"),
+      'my_reaction_emoji?': type('string | null'),
+      'created_before?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'created_after?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'updated_before?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'updated_after?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'closed_before?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'closed_after?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'due_before?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'due_after?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'relative_date_filters?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[created_after]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[created_after][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[created_after][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[created_before]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[created_before][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[created_before][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[updated_after]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[updated_after][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[updated_after][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[updated_before]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[updated_before][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[updated_before][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[closed_after]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[closed_after][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[closed_after][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[closed_before]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[closed_before][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[closed_before][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[due_after]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[due_after][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[due_after][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[due_before]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[due_before][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[due_before][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'search?': type('string | null'),
+      'in?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type("'title' | 'description'").array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'timeframe?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'timeframe[start]?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ).or('null'),
+      'timeframe[end]?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ).or('null'),
+      'confidential?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        ).or('null'),
+      ),
+      'subscribed?': type("'explicitly_subscribed' | 'explicitly_unsubscribed' | null"),
+      'parent_ids?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').pipe((data, ctx) => {
+                  const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                  return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                }),
+              ).array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'parent_wildcard_id?': type("'None' | 'Any' | null"),
+      'include_descendant_work_items?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        ).or('null'),
+      ),
+      'release_tag?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown')
+              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+              .to('string[]'),
+          ).or('null'),
+        ),
+      ),
+      'release_tag_wildcard_id?': type("'None' | 'Any' | null"),
+      'crm_contact_id?': type('string | null'),
+      'crm_organization_id?': type('string | null'),
+      'not?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'not[assignee_usernames]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[author_username]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[label_name]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[milestone_title]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[milestone_wildcard_id]?': type("'Started' | 'Upcoming' | null"),
+      'not[my_reaction_emoji]?': type('string | null'),
+      'not[parent_ids]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              type('string').pipe((data, ctx) => {
+                const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+              }),
+            ).array(),
+          ),
+        ).or('null'),
+      ),
+      'not[release_tag]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[work_item_type_ids]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              type('string').pipe((data, ctx) => {
+                const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+              }),
+            ).array(),
+          ),
+        ).or('null'),
+      ),
+      'not[work_item_type_names]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[iteration_id]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ).or('null'),
+      ),
+      'not[iteration_wildcard_id]?': type("'None' | 'Any' | 'Current' | null"),
+      'not[health_status_filter]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'on_track' | 'needs_attention' | 'at_risk'").array(),
+          ),
+        ).or('null'),
+      ),
+      'not[weight]?': type('string | null'),
+      'or?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'or[assignee_usernames]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'or[author_usernames]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'or[label_names]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'iteration_id?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ).or('null'),
+      ),
+      'iteration_wildcard_id?': type("'None' | 'Any' | 'Current' | null"),
+      'iteration_cadence_id?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').pipe((data, ctx) => {
+                  const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                  return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                }),
+              ).array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'health_status_filter?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type("'none' | 'any' | 'on_track' | 'needs_attention' | 'at_risk'").array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'weight?': type('string | null'),
+      'weight_wildcard_id?': type("'None' | 'Any' | null"),
+      'custom_field?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('unknown[]'),
+        ).or('null'),
+      ),
+      'custom_field[custom_field_id]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ).or('null'),
+      ),
+      'custom_field[custom_field_name]?': type('string | null'),
+      'custom_field[selected_option_ids]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              type('string').pipe((data, ctx) => {
+                const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+              }),
+            ).array(),
+          ),
+        ).or('null'),
+      ),
+      'custom_field[selected_option_values]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'status?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'status[id]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ).or('null'),
+      ),
+      'status[name]?': type('string | null'),
+      'verification_status_widget?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'verification_status_widget[verification_status]?': type(
+        "'passed' | 'failed' | 'missing' | null",
+      ),
+      'progress_widget?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'progress_widget[greater_than_or_equal_to]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 0 & number.integer <= 100'),
+        ).or('null'),
+      ),
+      'progress_widget[less_than_or_equal_to]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 0 & number.integer <= 100'),
+        ).or('null'),
+      ),
+      'order_by?': type(
+        type.enumerated(
+          'closed_at',
+          'escalation_status',
+          'popularity',
+          'priority',
+          'relative_position',
+          'severity',
+          'updated_at',
+          'created_at',
+          'title',
+          'health_status',
+          'label_priority',
+          'blocking_issues',
+          'milestone_due',
+          'start_date',
+          'due_date',
+          'weight',
+          'status',
+        ),
+      ).or('null'),
+      'sort?': type("'asc' | 'desc' | null"),
+      'fields?': type('string | null'),
+      'features?': type('string | null'),
+      'include_ancestors?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        ).or('null'),
+      ),
+      'include_descendants?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        ).or('null'),
+      ),
+      'include_archived?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemBasicSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postApiV4NamespacesIdWorkItems = os
+  .route({
+    method: 'POST',
+    path: '/api/v4/namespaces/{id}/-/work_items',
+    tags: ['Work items'],
+    summary: 'Create a work item.',
+    description:
+      'This feature was introduced in GitLab 18.11. Create a work item in a namespace. Project and group namespaces are supported.',
+    successStatus: 201,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      title: type('string | null').describe('Title of the work item.'),
+      'work_item_type_name?': type(
+        "'issue' | 'incident' | 'test_case' | 'requirement' | 'task' | 'objective' | 'key_result' | 'epic' | 'ticket' | null",
+      ).describe(
+        'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+      ),
+      'work_item_type_id?': type('number.integer | null').describe(
+        'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+      ),
+      'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+      'created_at?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      )
+        .or('null')
+        .describe('Timestamp for the creation. Available only for admins and project owners.'),
+      'features?': type(
+        type({
+          'description?': type(
+            type({
+              description: type('string | null').describe('Description text for the work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for description feature.'),
+          'assignees?': type(
+            type({
+              assignee_ids: type('number.integer[] | null').describe(
+                'IDs of users to assign to the work item. Maximum 30.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for assignees feature.'),
+          'labels?': type(
+            type({
+              label_ids: type('number.integer[] | null').describe(
+                'IDs of labels to add to the work item. Maximum 30.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for labels feature.'),
+          'milestone?': type(
+            type({
+              'milestone_id?': type('number.integer | null').describe(
+                'ID of the milestone to assign. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for milestone feature.'),
+          'hierarchy?': type(
+            type({
+              'parent_id?': type('number.integer | null').describe('ID of the parent work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for hierarchy feature.'),
+          'start_and_due_date?': type(
+            type({
+              'start_date?': type(
+                type(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              )
+                .or('null')
+                .describe('Start date for the work item.'),
+              'due_date?': type(
+                type(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              )
+                .or('null')
+                .describe('Due date for the work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for start and due date feature.'),
+          'linked_items?': type(
+            type({
+              work_items_ids: type('number.integer[] | null').describe(
+                'IDs of work items to link. Maximum 30.',
+              ),
+              'link_type?': type("'relates_to' | null").describe(
+                'Type of link. Supported values: relates_to.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for linked items feature.'),
+          'crm_contacts?': type(
+            type({
+              contact_ids: type('number.integer[] | null').describe(
+                'IDs of CRM contacts to set on the work item.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for CRM contacts feature.'),
+          'color?': type(
+            type({
+              color: type('string | null').describe(
+                'Color of the work item as a hex code (for example, "#e24329").',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for color feature. Premium and Ultimate only.'),
+          'health_status?': type(
+            type({
+              'health_status?': type("'on_track' | 'needs_attention' | 'at_risk' | null").describe(
+                'Health status. Values: on_track, needs_attention, or at_risk.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for health status feature. Ultimate only.'),
+          'iteration?': type(
+            type({
+              'iteration_id?': type('number.integer | null').describe(
+                'ID of the iteration to assign to the work item. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for iteration feature. Premium and Ultimate only.'),
+          'weight?': type(
+            type({
+              'weight?': type('number.integer | null').describe(
+                'Weight of the work item. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for weight feature. Premium and Ultimate only.'),
+          'status?': type(
+            type({
+              'status_id?': type('number.integer | null').describe(
+                'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for status feature. Premium and Ultimate only.'),
+          'agent_plan?': type(
+            type({
+              'content?': type(
+                type('string').narrow(
+                  (data, ctx) =>
+                    [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                ),
+              )
+                .or('null')
+                .describe('Content of the agent plan.'),
+              'readiness_score?': type('number.integer | null').describe(
+                'Readiness score of the agent plan (0-100).',
+              ),
+              'readiness_score_feedback?': type(
+                type('string').narrow(
+                  (data, ctx) =>
+                    [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                ),
+              )
+                .or('null')
+                .describe('Markdown feedback explaining the readiness score.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for agent plan feature.'),
+          'custom_fields?': type(
+            type(
+              type({
+                'custom_field_id?': type('number.integer | null').describe(
+                  'Numeric ID of the custom field.',
+                ),
+                'text_value?': type('string | null').describe(
+                  'Value for custom fields with text type.',
+                ),
+                'number_value?': type('number | null').describe(
+                  'Value for custom fields with number type.',
+                ),
+                'date_value?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Value for custom fields with date type.'),
+                'selected_option_ids?': type('number.integer[] | null').describe(
+                  'Numeric IDs of the selected options for custom fields with select type.',
+                ),
+              }),
+            ).array(),
+          )
+            .or('null')
+            .describe(
+              'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+            ),
+        }),
+      )
+        .or('null')
+        .describe(
+          'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+        ),
+      'fields?': type('string | null').describe(
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+      ),
+    }),
+  )
+  .output(APIEntitiesWorkItemBasicSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4ProjectsIdWorkItems = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/-/work_items',
+    tags: ['Work items'],
+    summary: 'List work items in a project.',
+    description:
+      'This feature was introduced in GitLab 18.10. Get a list of work items in a project.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+      'ids?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').pipe((data, ctx) => {
+                  const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                  return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                }),
+              ).array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'iids?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown')
+              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+              .to('string[]'),
+          ).or('null'),
+        ),
+      ),
+      'state?': type("'opened' | 'closed' | 'all' | null"),
+      'work_item_type_ids?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').pipe((data, ctx) => {
+                  const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                  return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                }),
+              ).array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'work_item_type_names?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown')
+              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+              .to('string[]'),
+          ).or('null'),
+        ),
+      ),
+      'author_username?': type('string | null'),
+      'assignee_usernames?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown')
+              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+              .to('string[]'),
+          ).or('null'),
+        ),
+      ),
+      'assignee_wildcard_id?': type("'None' | 'Any' | 'Me' | null"),
+      'label_name?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown')
+              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+              .to('string[]'),
+          ).or('null'),
+        ),
+      ),
+      'milestone_title?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'milestone_wildcard_id?': type("'None' | 'Any' | 'Upcoming' | 'Started' | null"),
+      'my_reaction_emoji?': type('string | null'),
+      'created_before?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'created_after?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'updated_before?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'updated_after?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'closed_before?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'closed_after?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'due_before?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'due_after?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'relative_date_filters?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[created_after]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[created_after][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[created_after][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[created_before]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[created_before][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[created_before][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[updated_after]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[updated_after][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[updated_after][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[updated_before]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[updated_before][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[updated_before][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[closed_after]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[closed_after][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[closed_after][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[closed_before]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[closed_before][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[closed_before][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[due_after]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[due_after][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[due_after][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[due_before]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[due_before][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[due_before][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'search?': type('string | null'),
+      'in?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type("'title' | 'description'").array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'timeframe?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'timeframe[start]?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ).or('null'),
+      'timeframe[end]?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ).or('null'),
+      'confidential?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        ).or('null'),
+      ),
+      'subscribed?': type("'explicitly_subscribed' | 'explicitly_unsubscribed' | null"),
+      'parent_ids?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').pipe((data, ctx) => {
+                  const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                  return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                }),
+              ).array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'parent_wildcard_id?': type("'None' | 'Any' | null"),
+      'include_descendant_work_items?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        ).or('null'),
+      ),
+      'release_tag?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown')
+              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+              .to('string[]'),
+          ).or('null'),
+        ),
+      ),
+      'release_tag_wildcard_id?': type("'None' | 'Any' | null"),
+      'crm_contact_id?': type('string | null'),
+      'crm_organization_id?': type('string | null'),
+      'not?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'not[assignee_usernames]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[author_username]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[label_name]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[milestone_title]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[milestone_wildcard_id]?': type("'Started' | 'Upcoming' | null"),
+      'not[my_reaction_emoji]?': type('string | null'),
+      'not[parent_ids]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              type('string').pipe((data, ctx) => {
+                const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+              }),
+            ).array(),
+          ),
+        ).or('null'),
+      ),
+      'not[release_tag]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[work_item_type_ids]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              type('string').pipe((data, ctx) => {
+                const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+              }),
+            ).array(),
+          ),
+        ).or('null'),
+      ),
+      'not[work_item_type_names]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[iteration_id]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ).or('null'),
+      ),
+      'not[iteration_wildcard_id]?': type("'None' | 'Any' | 'Current' | null"),
+      'not[health_status_filter]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'on_track' | 'needs_attention' | 'at_risk'").array(),
+          ),
+        ).or('null'),
+      ),
+      'not[weight]?': type('string | null'),
+      'or?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'or[assignee_usernames]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'or[author_usernames]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'or[label_names]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'iteration_id?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ).or('null'),
+      ),
+      'iteration_wildcard_id?': type("'None' | 'Any' | 'Current' | null"),
+      'iteration_cadence_id?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').pipe((data, ctx) => {
+                  const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                  return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                }),
+              ).array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'health_status_filter?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type("'none' | 'any' | 'on_track' | 'needs_attention' | 'at_risk'").array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'weight?': type('string | null'),
+      'weight_wildcard_id?': type("'None' | 'Any' | null"),
+      'custom_field?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('unknown[]'),
+        ).or('null'),
+      ),
+      'custom_field[custom_field_id]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ).or('null'),
+      ),
+      'custom_field[custom_field_name]?': type('string | null'),
+      'custom_field[selected_option_ids]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              type('string').pipe((data, ctx) => {
+                const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+              }),
+            ).array(),
+          ),
+        ).or('null'),
+      ),
+      'custom_field[selected_option_values]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'status?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'status[id]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ).or('null'),
+      ),
+      'status[name]?': type('string | null'),
+      'verification_status_widget?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'verification_status_widget[verification_status]?': type(
+        "'passed' | 'failed' | 'missing' | null",
+      ),
+      'progress_widget?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'progress_widget[greater_than_or_equal_to]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 0 & number.integer <= 100'),
+        ).or('null'),
+      ),
+      'progress_widget[less_than_or_equal_to]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 0 & number.integer <= 100'),
+        ).or('null'),
+      ),
+      'order_by?': type(
+        type.enumerated(
+          'closed_at',
+          'escalation_status',
+          'popularity',
+          'priority',
+          'relative_position',
+          'severity',
+          'updated_at',
+          'created_at',
+          'title',
+          'health_status',
+          'label_priority',
+          'blocking_issues',
+          'milestone_due',
+          'start_date',
+          'due_date',
+          'weight',
+          'status',
+        ),
+      ).or('null'),
+      'sort?': type("'asc' | 'desc' | null"),
+      'fields?': type('string | null'),
+      'features?': type('string | null'),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemBasicSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postApiV4ProjectsIdWorkItems = os
+  .route({
+    method: 'POST',
+    path: '/api/v4/projects/{id}/-/work_items',
+    tags: ['Work items'],
+    summary: 'Create a work item in a project.',
+    description: 'This feature was introduced in GitLab 18.11. Create a work item in a project.',
+    successStatus: 201,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      title: type('string | null').describe('Title of the work item.'),
+      'work_item_type_name?': type(
+        "'issue' | 'incident' | 'test_case' | 'requirement' | 'task' | 'objective' | 'key_result' | 'epic' | 'ticket' | null",
+      ).describe(
+        'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+      ),
+      'work_item_type_id?': type('number.integer | null').describe(
+        'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+      ),
+      'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+      'created_at?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      )
+        .or('null')
+        .describe('Timestamp for the creation. Available only for admins and project owners.'),
+      'features?': type(
+        type({
+          'description?': type(
+            type({
+              description: type('string | null').describe('Description text for the work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for description feature.'),
+          'assignees?': type(
+            type({
+              assignee_ids: type('number.integer[] | null').describe(
+                'IDs of users to assign to the work item. Maximum 30.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for assignees feature.'),
+          'labels?': type(
+            type({
+              label_ids: type('number.integer[] | null').describe(
+                'IDs of labels to add to the work item. Maximum 30.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for labels feature.'),
+          'milestone?': type(
+            type({
+              'milestone_id?': type('number.integer | null').describe(
+                'ID of the milestone to assign. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for milestone feature.'),
+          'hierarchy?': type(
+            type({
+              'parent_id?': type('number.integer | null').describe('ID of the parent work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for hierarchy feature.'),
+          'start_and_due_date?': type(
+            type({
+              'start_date?': type(
+                type(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              )
+                .or('null')
+                .describe('Start date for the work item.'),
+              'due_date?': type(
+                type(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              )
+                .or('null')
+                .describe('Due date for the work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for start and due date feature.'),
+          'linked_items?': type(
+            type({
+              work_items_ids: type('number.integer[] | null').describe(
+                'IDs of work items to link. Maximum 30.',
+              ),
+              'link_type?': type("'relates_to' | null").describe(
+                'Type of link. Supported values: relates_to.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for linked items feature.'),
+          'crm_contacts?': type(
+            type({
+              contact_ids: type('number.integer[] | null').describe(
+                'IDs of CRM contacts to set on the work item.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for CRM contacts feature.'),
+          'color?': type(
+            type({
+              color: type('string | null').describe(
+                'Color of the work item as a hex code (for example, "#e24329").',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for color feature. Premium and Ultimate only.'),
+          'health_status?': type(
+            type({
+              'health_status?': type("'on_track' | 'needs_attention' | 'at_risk' | null").describe(
+                'Health status. Values: on_track, needs_attention, or at_risk.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for health status feature. Ultimate only.'),
+          'iteration?': type(
+            type({
+              'iteration_id?': type('number.integer | null').describe(
+                'ID of the iteration to assign to the work item. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for iteration feature. Premium and Ultimate only.'),
+          'weight?': type(
+            type({
+              'weight?': type('number.integer | null').describe(
+                'Weight of the work item. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for weight feature. Premium and Ultimate only.'),
+          'status?': type(
+            type({
+              'status_id?': type('number.integer | null').describe(
+                'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for status feature. Premium and Ultimate only.'),
+          'agent_plan?': type(
+            type({
+              'content?': type(
+                type('string').narrow(
+                  (data, ctx) =>
+                    [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                ),
+              )
+                .or('null')
+                .describe('Content of the agent plan.'),
+              'readiness_score?': type('number.integer | null').describe(
+                'Readiness score of the agent plan (0-100).',
+              ),
+              'readiness_score_feedback?': type(
+                type('string').narrow(
+                  (data, ctx) =>
+                    [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                ),
+              )
+                .or('null')
+                .describe('Markdown feedback explaining the readiness score.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for agent plan feature.'),
+          'custom_fields?': type(
+            type(
+              type({
+                'custom_field_id?': type('number.integer | null').describe(
+                  'Numeric ID of the custom field.',
+                ),
+                'text_value?': type('string | null').describe(
+                  'Value for custom fields with text type.',
+                ),
+                'number_value?': type('number | null').describe(
+                  'Value for custom fields with number type.',
+                ),
+                'date_value?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Value for custom fields with date type.'),
+                'selected_option_ids?': type('number.integer[] | null').describe(
+                  'Numeric IDs of the selected options for custom fields with select type.',
+                ),
+              }),
+            ).array(),
+          )
+            .or('null')
+            .describe(
+              'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+            ),
+        }),
+      )
+        .or('null')
+        .describe(
+          'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+        ),
+      'fields?': type('string | null').describe(
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+      ),
+    }),
+  )
+  .output(APIEntitiesWorkItemBasicSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getApiV4GroupsIdWorkItems = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/groups/{id}/-/work_items',
+    tags: ['Work items'],
+    summary: 'List work items in a group.',
+    description:
+      'This feature was introduced in GitLab 18.10. Get a list of work items in a group.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      'cursor?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+        ),
+      ).or('null'),
+      'per_page?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 1 & number.integer <= 100'),
+        ).or('null'),
+      ),
+      'ids?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').pipe((data, ctx) => {
+                  const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                  return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                }),
+              ).array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'iids?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown')
+              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+              .to('string[]'),
+          ).or('null'),
+        ),
+      ),
+      'state?': type("'opened' | 'closed' | 'all' | null"),
+      'work_item_type_ids?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').pipe((data, ctx) => {
+                  const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                  return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                }),
+              ).array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'work_item_type_names?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown')
+              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+              .to('string[]'),
+          ).or('null'),
+        ),
+      ),
+      'author_username?': type('string | null'),
+      'assignee_usernames?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown')
+              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+              .to('string[]'),
+          ).or('null'),
+        ),
+      ),
+      'assignee_wildcard_id?': type("'None' | 'Any' | 'Me' | null"),
+      'label_name?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown')
+              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+              .to('string[]'),
+          ).or('null'),
+        ),
+      ),
+      'milestone_title?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'milestone_wildcard_id?': type("'None' | 'Any' | 'Upcoming' | 'Started' | null"),
+      'my_reaction_emoji?': type('string | null'),
+      'created_before?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'created_after?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'updated_before?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'updated_after?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'closed_before?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'closed_after?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'due_before?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'due_after?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).or('null'),
+      'relative_date_filters?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[created_after]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[created_after][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[created_after][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[created_before]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[created_before][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[created_before][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[updated_after]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[updated_after][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[updated_after][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[updated_before]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[updated_before][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[updated_before][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[closed_after]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[closed_after][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[closed_after][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[closed_before]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[closed_before][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[closed_before][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[due_after]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[due_after][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[due_after][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'relative_date_filters[due_before]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'relative_date_filters[due_before][amount]': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -9999 & number.integer <= 9999'),
+      'relative_date_filters[due_before][unit]': type("'DAY' | 'WEEK' | 'MONTH' | 'YEAR'"),
+      'search?': type('string | null'),
+      'in?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type("'title' | 'description'").array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'timeframe?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'timeframe[start]?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ).or('null'),
+      'timeframe[end]?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ).or('null'),
+      'confidential?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        ).or('null'),
+      ),
+      'subscribed?': type("'explicitly_subscribed' | 'explicitly_unsubscribed' | null"),
+      'parent_ids?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').pipe((data, ctx) => {
+                  const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                  return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                }),
+              ).array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'parent_wildcard_id?': type("'None' | 'Any' | null"),
+      'include_descendant_work_items?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        ).or('null'),
+      ),
+      'release_tag?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown')
+              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+              .to('string[]'),
+          ).or('null'),
+        ),
+      ),
+      'release_tag_wildcard_id?': type("'None' | 'Any' | null"),
+      'crm_contact_id?': type('string | null'),
+      'crm_organization_id?': type('string | null'),
+      'not?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'not[assignee_usernames]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[author_username]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[label_name]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[milestone_title]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[milestone_wildcard_id]?': type("'Started' | 'Upcoming' | null"),
+      'not[my_reaction_emoji]?': type('string | null'),
+      'not[parent_ids]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              type('string').pipe((data, ctx) => {
+                const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+              }),
+            ).array(),
+          ),
+        ).or('null'),
+      ),
+      'not[release_tag]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[work_item_type_ids]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              type('string').pipe((data, ctx) => {
+                const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+              }),
+            ).array(),
+          ),
+        ).or('null'),
+      ),
+      'not[work_item_type_names]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'not[iteration_id]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ).or('null'),
+      ),
+      'not[iteration_wildcard_id]?': type("'None' | 'Any' | 'Current' | null"),
+      'not[health_status_filter]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'on_track' | 'needs_attention' | 'at_risk'").array(),
+          ),
+        ).or('null'),
+      ),
+      'not[weight]?': type('string | null'),
+      'or?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'or[assignee_usernames]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'or[author_usernames]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'or[label_names]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'iteration_id?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ).or('null'),
+      ),
+      'iteration_wildcard_id?': type("'None' | 'Any' | 'Current' | null"),
+      'iteration_cadence_id?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').pipe((data, ctx) => {
+                  const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                  return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                }),
+              ).array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'health_status_filter?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown').pipe(
+          (data) => (data === 'null' ? null : data),
+          type(
+            type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type("'none' | 'any' | 'on_track' | 'needs_attention' | 'at_risk'").array(),
+            ),
+          ).or('null'),
+        ),
+      ),
+      'weight?': type('string | null'),
+      'weight_wildcard_id?': type("'None' | 'Any' | null"),
+      'custom_field?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('unknown[]'),
+        ).or('null'),
+      ),
+      'custom_field[custom_field_id]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ).or('null'),
+      ),
+      'custom_field[custom_field_name]?': type('string | null'),
+      'custom_field[selected_option_ids]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              type('string').pipe((data, ctx) => {
+                const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+              }),
+            ).array(),
+          ),
+        ).or('null'),
+      ),
+      'custom_field[selected_option_values]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        ).or('null'),
+      ),
+      'status?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'status[id]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ).or('null'),
+      ),
+      'status[name]?': type('string | null'),
+      'verification_status_widget?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'verification_status_widget[verification_status]?': type(
+        "'passed' | 'failed' | 'missing' | null",
+      ),
+      'progress_widget?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'progress_widget[greater_than_or_equal_to]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 0 & number.integer <= 100'),
+        ).or('null'),
+      ),
+      'progress_widget[less_than_or_equal_to]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 0 & number.integer <= 100'),
+        ).or('null'),
+      ),
+      'order_by?': type(
+        type.enumerated(
+          'closed_at',
+          'escalation_status',
+          'popularity',
+          'priority',
+          'relative_position',
+          'severity',
+          'updated_at',
+          'created_at',
+          'title',
+          'health_status',
+          'label_priority',
+          'blocking_issues',
+          'milestone_due',
+          'start_date',
+          'due_date',
+          'weight',
+          'status',
+        ),
+      ).or('null'),
+      'sort?': type("'asc' | 'desc' | null"),
+      'fields?': type('string | null'),
+      'features?': type('string | null'),
+      'include_ancestors?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        ).or('null'),
+      ),
+      'include_descendants?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        ).or('null'),
+      ),
+      'include_archived?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        ).or('null'),
+      ),
+    }),
+  )
+  .output(type(APIEntitiesWorkItemBasicSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postApiV4GroupsIdWorkItems = os
+  .route({
+    method: 'POST',
+    path: '/api/v4/groups/{id}/-/work_items',
+    tags: ['Work items'],
+    summary: 'Create a work item in a group.',
+    description: 'This feature was introduced in GitLab 18.11. Create a work item in a group.',
+    successStatus: 201,
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      title: type('string | null').describe('Title of the work item.'),
+      'work_item_type_name?': type(
+        "'issue' | 'incident' | 'test_case' | 'requirement' | 'task' | 'objective' | 'key_result' | 'epic' | 'ticket' | null",
+      ).describe(
+        'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+      ),
+      'work_item_type_id?': type('number.integer | null').describe(
+        'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+      ),
+      'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+      'created_at?': type(
+        type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      )
+        .or('null')
+        .describe('Timestamp for the creation. Available only for admins and project owners.'),
+      'features?': type(
+        type({
+          'description?': type(
+            type({
+              description: type('string | null').describe('Description text for the work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for description feature.'),
+          'assignees?': type(
+            type({
+              assignee_ids: type('number.integer[] | null').describe(
+                'IDs of users to assign to the work item. Maximum 30.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for assignees feature.'),
+          'labels?': type(
+            type({
+              label_ids: type('number.integer[] | null').describe(
+                'IDs of labels to add to the work item. Maximum 30.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for labels feature.'),
+          'milestone?': type(
+            type({
+              'milestone_id?': type('number.integer | null').describe(
+                'ID of the milestone to assign. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for milestone feature.'),
+          'hierarchy?': type(
+            type({
+              'parent_id?': type('number.integer | null').describe('ID of the parent work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for hierarchy feature.'),
+          'start_and_due_date?': type(
+            type({
+              'start_date?': type(
+                type(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              )
+                .or('null')
+                .describe('Start date for the work item.'),
+              'due_date?': type(
+                type(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              )
+                .or('null')
+                .describe('Due date for the work item.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for start and due date feature.'),
+          'linked_items?': type(
+            type({
+              work_items_ids: type('number.integer[] | null').describe(
+                'IDs of work items to link. Maximum 30.',
+              ),
+              'link_type?': type("'relates_to' | null").describe(
+                'Type of link. Supported values: relates_to.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for linked items feature.'),
+          'crm_contacts?': type(
+            type({
+              contact_ids: type('number.integer[] | null').describe(
+                'IDs of CRM contacts to set on the work item.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for CRM contacts feature.'),
+          'color?': type(
+            type({
+              color: type('string | null').describe(
+                'Color of the work item as a hex code (for example, "#e24329").',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for color feature. Premium and Ultimate only.'),
+          'health_status?': type(
+            type({
+              'health_status?': type("'on_track' | 'needs_attention' | 'at_risk' | null").describe(
+                'Health status. Values: on_track, needs_attention, or at_risk.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for health status feature. Ultimate only.'),
+          'iteration?': type(
+            type({
+              'iteration_id?': type('number.integer | null').describe(
+                'ID of the iteration to assign to the work item. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for iteration feature. Premium and Ultimate only.'),
+          'weight?': type(
+            type({
+              'weight?': type('number.integer | null').describe(
+                'Weight of the work item. Null to unset.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for weight feature. Premium and Ultimate only.'),
+          'status?': type(
+            type({
+              'status_id?': type('number.integer | null').describe(
+                'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+              ),
+            }),
+          )
+            .or('null')
+            .describe('Input for status feature. Premium and Ultimate only.'),
+          'agent_plan?': type(
+            type({
+              'content?': type(
+                type('string').narrow(
+                  (data, ctx) =>
+                    [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                ),
+              )
+                .or('null')
+                .describe('Content of the agent plan.'),
+              'readiness_score?': type('number.integer | null').describe(
+                'Readiness score of the agent plan (0-100).',
+              ),
+              'readiness_score_feedback?': type(
+                type('string').narrow(
+                  (data, ctx) =>
+                    [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                ),
+              )
+                .or('null')
+                .describe('Markdown feedback explaining the readiness score.'),
+            }),
+          )
+            .or('null')
+            .describe('Input for agent plan feature.'),
+          'custom_fields?': type(
+            type(
+              type({
+                'custom_field_id?': type('number.integer | null').describe(
+                  'Numeric ID of the custom field.',
+                ),
+                'text_value?': type('string | null').describe(
+                  'Value for custom fields with text type.',
+                ),
+                'number_value?': type('number | null').describe(
+                  'Value for custom fields with number type.',
+                ),
+                'date_value?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Value for custom fields with date type.'),
+                'selected_option_ids?': type('number.integer[] | null').describe(
+                  'Numeric IDs of the selected options for custom fields with select type.',
+                ),
+              }),
+            ).array(),
+          )
+            .or('null')
+            .describe(
+              'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+            ),
+        }),
+      )
+        .or('null')
+        .describe(
+          'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+        ),
+      'fields?': type('string | null').describe(
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+      ),
+    }),
+  )
+  .output(APIEntitiesWorkItemBasicSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
 export const getApiV4WebCommitsPublicKey = os
   .route({
     method: 'GET',
@@ -26407,7 +33895,7 @@ export const getApiV4ProjectsIdRepositoryCompare = os
     tags: ['Repositories'],
     summary: 'Compare branches, tags, or commits',
     description:
-      'Compares branches, tags, or commits. Retrieves the differences between two branches, tags, or commits in a specified project. This endpoint can be accessed without authentication if the repository is publicly accessible. When `compare_timeout` is `true`, the comparison exceeded size limits: the `commits` array is still complete, but the `diffs` array might be incomplete, and individual diff objects might have empty `diff` strings. This endpoint is rate-limited for each authenticated user, and for each IP address for unauthenticated requests. On GitLab Self-Managed and GitLab Dedicated, an administrator can change these limits in the application settings.',
+      'Compares branches, tags, or commits. Retrieves the differences between two branches, tags, or commits in a specified project. This endpoint can be accessed without authentication if the repository is publicly accessible. For unauthenticated requests, the `commits` array contains at most the 100 most recent commits in the range. Authenticate to retrieve all commits. This commit limit is behind a feature flag named `compare_api_anonymous_commits_limit`, disabled by default. When `compare_timeout` is `true`, the comparison exceeded size limits: the `commits` array is still complete, but the `diffs` array might be incomplete, and individual diff objects might have empty `diff` strings. If computing the diff times out in Gitaly, the endpoint returns `503 Service Unavailable` with a `Retry-After` header. Requests for the same comparison return `503` without recomputing the diff until the `Retry-After` period has passed. This behavior is behind a feature flag named `compare_api_diff_timeout_cache`, disabled by default. This endpoint is rate-limited for each authenticated user, and for each IP address for unauthenticated requests. On GitLab Self-Managed and GitLab Dedicated, an administrator can change these limits in the application settings. On GitLab.com, each user can make 5,000 requests every minute, and unauthenticated requests are limited to 100 requests every minute for each IP address. On GitLab Self-Managed and GitLab Dedicated, the limits are off by default. These rate limits are behind a feature flag named `compare_api_rate_limit`, disabled by default. On GitLab.com, requests also count toward the general limit of 2,000 requests every minute for each user, which applies whether or not the flag is enabled.',
   })
   .input(
     type({
@@ -28223,7 +35711,7 @@ export const postApiV4ProjectsIdProtectedBranches = os
     tags: ['Protected branches'],
     summary: 'Protect repository branches',
     description:
-      'Protects a specified repository branch or several project repository branches using a wildcard protected branch. You can set multiple access levels for `allowed_to_push` and `allowed_to_merge`. The most permissive access level determines who can perform the action. Do not include `id` in the `allowed_to_push`, `allowed_to_merge`, or `allowed_to_unprotect` arrays. An `id` that does not match an existing record returns `404 Not Found`. Unlike the UI, the API does not clear other access levels when an element sets `access_level` to `0` (No access).',
+      "Protects a specified repository branch or several project repository branches using a wildcard protected branch. By default, GitLab protects a project's default branch when the branch is created, based on the initial default branch protection settings. To change an existing protection, update the protected branch instead. You can set multiple access levels for `allowed_to_push` and `allowed_to_merge`. The most permissive access level determines who can perform the action. Do not include `id` in the `allowed_to_push`, `allowed_to_merge`, or `allowed_to_unprotect` arrays. An `id` that does not match an existing record returns `404 Not Found`. Unlike the UI, the API does not clear other access levels when an element sets `access_level` to `0` (No access).",
     successStatus: 201,
   })
   .input(
@@ -37136,7 +44624,8 @@ export const getApiV4ProjectsIdMergeRequestsMergeRequestIidVersionsVersionId = o
     path: '/api/v4/projects/{id}/merge_requests/{merge_request_iid}/versions/{version_id}',
     tags: ['Merge requests'],
     summary: 'Retrieve a merge request diff version',
-    description: 'Retrieves a merge request diff version.',
+    description:
+      'Retrieves a merge request diff version. Requests count toward the merge request diff read rate limit. By default, the limit is 300 requests every minute for each user or IP address, set by the `merge_requests_read_diffs_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_read_diffs_rate_limit_enforce`, disabled by default.',
   })
   .input(
     type({
@@ -37251,7 +44740,7 @@ export const postApiV4ProjectsIdMergeRequestsMergeRequestIidApprove = os
     tags: ['Merge request approvals'],
     summary: 'Approve merge request',
     description:
-      'Approves a specified merge request. The currently authenticated user must be an eligible approver. The `sha` parameter ensures you are approving the current version of the merge request. If defined, the value must match the merge request’s HEAD commit SHA, and the diff must not have changed since a version with that SHA, for example after a target branch change. Otherwise returns a `409 Conflict` response. An approval sent immediately after the merge request is created can come before its commit is processed, and a new commit can then reset the approval. To avoid this, wait until `detailed_merge_status` is not `checking` or `approvals_syncing` and the merge request diff has a `patch_id_sha`, or send `sha`. With `sha`, GitLab records the approved version even before a diff exists, so a later push does not reset the approval. The response has the same attributes as retrieving the approval state, which depend on the edition.',
+      'Approves a specified merge request. The currently authenticated user must be an eligible approver. The `sha` parameter ensures you are approving the current version of the merge request. If defined, the value must match the merge request’s HEAD commit SHA, and the diff must not have changed since a version with that SHA, for example after a target branch change. Otherwise returns a `409 Conflict` response. If the diff changed since a version with that SHA, wait for the next commit to the source branch, or review the current diff and approve without `sha`. An approval sent immediately after the merge request is created can come before its commit is processed, and a new commit can then reset the approval. To avoid this, wait until `detailed_merge_status` is not `checking` or `approvals_syncing` and the merge request diff has a `patch_id_sha`, or send `sha`. With `sha`, GitLab records the approved version even before a diff exists, so a later push does not reset the approval. The response has the same attributes as retrieving the approval state, which depend on the edition.',
     successStatus: 201,
   })
   .input(
@@ -38734,7 +46223,8 @@ export const putApiV4ProjectsIdMergeRequestsMergeRequestIid = os
     path: '/api/v4/projects/{id}/merge_requests/{merge_request_iid}',
     tags: ['Merge requests'],
     summary: 'Update a merge request',
-    description: 'Updates a merge request for a specified project.',
+    description:
+      'Updates a merge request for a specified project. By default, this endpoint has a rate limit of 600 requests every minute for each user, set by the `merge_requests_update_limit` application setting. The limit is shared with other ways of updating merge requests, like GraphQL and the UI. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_update_rate_limit`, disabled by default. The `lock_version` check covers only the title and description. Changes to other attributes, like labels or reviewers, do not cause a conflict. When a request returns `409 Conflict`, label and state changes in the same request might already be applied. Retrieve the merge request again and retry with the new `lock_version`.',
   })
   .input(
     type({
@@ -39100,7 +46590,7 @@ export const getApiV4ProjectsIdMergeRequestsMergeRequestIidChanges = os
     tags: ['Merge requests'],
     summary: 'Retrieve merge request changes',
     description:
-      'Retrieves changes for a specified merge request. The diffs have the same size limits as other diffs returned by the API or shown in the UI. When the limits affect the results, the `overflow` field is `true`. Deprecated in GitLab 15.7 and scheduled for removal in API v5. Use GET /projects/:id/merge_requests/:merge_request_iid/diffs instead.',
+      'Retrieves changes for a specified merge request. The diffs have the same size limits as other diffs returned by the API or shown in the UI. When the limits affect the results, the `overflow` field is `true`. Requests count toward the merge request diff read rate limit. By default, the limit is 300 requests every minute for each user or IP address, set by the `merge_requests_read_diffs_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_read_diffs_rate_limit_enforce`, disabled by default. Deprecated in GitLab 15.7 and scheduled for removal in API v5. Use GET /projects/:id/merge_requests/:merge_request_iid/diffs instead.',
     deprecated: true,
   })
   .input(
@@ -39142,7 +46632,7 @@ export const getApiV4ProjectsIdMergeRequestsMergeRequestIidDiffs = os
     tags: ['Merge requests'],
     summary: 'List all merge request diffs',
     description:
-      'Lists all merge request diffs. This endpoint is subject to merge request diff limits. Merge requests that exceed the diff limits return limited results.',
+      'Lists all merge request diffs. This endpoint is subject to merge request diff limits. Merge requests that exceed the diff limits return limited results. Requests count toward the merge request diff read rate limit. By default, the limit is 300 requests every minute for each user or IP address, set by the `merge_requests_read_diffs_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_read_diffs_rate_limit_enforce`, disabled by default.',
   })
   .input(
     type({
@@ -39200,7 +46690,8 @@ export const getApiV4ProjectsIdMergeRequestsMergeRequestIidRawDiffs = os
     path: '/api/v4/projects/{id}/merge_requests/{merge_request_iid}/raw_diffs',
     tags: ['Merge requests'],
     summary: 'Retrieve merge request raw diffs',
-    description: 'Retrieves the raw diffs of the files changed in a merge request.',
+    description:
+      'Retrieves the raw diffs of the files changed in a merge request. Requests count toward the merge request diff read rate limit. By default, the limit is 300 requests every minute for each user or IP address, set by the `merge_requests_read_diffs_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_read_diffs_rate_limit_enforce`, disabled by default.',
   })
   .input(
     type({
@@ -39456,7 +46947,7 @@ export const putApiV4ProjectsIdMergeRequestsMergeRequestIidRebase = os
     tags: ['Merge requests'],
     summary: 'Rebase a merge request',
     description:
-      'Rebases a merge request. Automatically rebases the `source_branch` of the merge request against its `target_branch`. The rebase runs asynchronously. To check its status, poll the retrieve merge request endpoint with `include_rebase_in_progress` set to `true`. While the rebase runs, `rebase_in_progress` is `true`. When it ends, `rebase_in_progress` is `false`, and `merge_error` holds the error if the rebase failed.',
+      'Rebases a merge request. Automatically rebases the `source_branch` of the merge request against its `target_branch`. The rebase runs asynchronously. To check its status, poll the retrieve merge request endpoint with `include_rebase_in_progress` set to `true`. While the rebase runs, `rebase_in_progress` is `true`. When it ends, `rebase_in_progress` is `false`, and `merge_error` holds the error if the rebase failed. By default, this endpoint has a rate limit of 30 requests every minute for each user, set by the `merge_requests_rebase_limit` application setting. Rebases from the UI and the `/rebase` quick action count toward the same limit. Set the limit to `0` to turn it off. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_rebase_rate_limit`, disabled by default.',
     successStatus: 202,
     successDescription: 'Accepted',
   })
@@ -45560,19 +53051,19 @@ export const putApiV4ProjectsIdServicesJira = os
         'When set to `true`, opens a prefilled form on the Jira instancewhen creating a Jira issue from a vulnerability.',
       ),
       'jira_check_enabled?': type('boolean | null').describe(
-        'Verify Jira issues referenced in commit messages exist before allowing the push.',
+        'Check commits against the selected rules before allowing the push.',
       ),
       'jira_exists_check_enabled?': type('boolean | null').describe(
-        'Verify the Jira issues referenced in commit messages exist in Jira.',
+        'Require every commit message to reference a Jira issue that exists in Jira.',
       ),
       'jira_assignee_check_enabled?': type('boolean | null').describe(
-        'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+        'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
       ),
       'jira_status_check_enabled?': type('boolean | null').describe(
-        'Verify the status of Jira issues referenced in commit messages.',
+        'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
       ),
       'jira_allowed_statuses_as_string?': type('string | null').describe(
-        'Comma-separated list of allowed Jira issue statuses.',
+        'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
       ),
       'comment_on_event_enabled?': type('boolean | null').describe(
         'Enable comments inside Jira issues on each GitLab event (commit / merge request)',
@@ -46649,6 +54140,9 @@ export const putApiV4ProjectsIdServicesTelegram = os
       ),
       'branches_to_be_notified?': type('string | null').describe(
         'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
+      ),
+      'disable_link_previews?': type('boolean | null').describe(
+        'Send notifications without link previews.',
       ),
       'push_events?': type('boolean | null').describe(
         'Trigger event for pushes to the repository.',
@@ -48555,19 +56049,19 @@ export const putApiV4ProjectsIdIntegrationsJira = os
         'When set to `true`, opens a prefilled form on the Jira instancewhen creating a Jira issue from a vulnerability.',
       ),
       'jira_check_enabled?': type('boolean | null').describe(
-        'Verify Jira issues referenced in commit messages exist before allowing the push.',
+        'Check commits against the selected rules before allowing the push.',
       ),
       'jira_exists_check_enabled?': type('boolean | null').describe(
-        'Verify the Jira issues referenced in commit messages exist in Jira.',
+        'Require every commit message to reference a Jira issue that exists in Jira.',
       ),
       'jira_assignee_check_enabled?': type('boolean | null').describe(
-        'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+        'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
       ),
       'jira_status_check_enabled?': type('boolean | null').describe(
-        'Verify the status of Jira issues referenced in commit messages.',
+        'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
       ),
       'jira_allowed_statuses_as_string?': type('string | null').describe(
-        'Comma-separated list of allowed Jira issue statuses.',
+        'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
       ),
       'comment_on_event_enabled?': type('boolean | null').describe(
         'Enable comments inside Jira issues on each GitLab event (commit / merge request)',
@@ -49644,6 +57138,9 @@ export const putApiV4ProjectsIdIntegrationsTelegram = os
       ),
       'branches_to_be_notified?': type('string | null').describe(
         'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
+      ),
+      'disable_link_previews?': type('boolean | null').describe(
+        'Send notifications without link previews.',
       ),
       'push_events?': type('boolean | null').describe(
         'Trigger event for pushes to the repository.',
@@ -51550,19 +59047,19 @@ export const putApiV4GroupsIdIntegrationsJira = os
         'When set to `true`, opens a prefilled form on the Jira instancewhen creating a Jira issue from a vulnerability.',
       ),
       'jira_check_enabled?': type('boolean | null').describe(
-        'Verify Jira issues referenced in commit messages exist before allowing the push.',
+        'Check commits against the selected rules before allowing the push.',
       ),
       'jira_exists_check_enabled?': type('boolean | null').describe(
-        'Verify the Jira issues referenced in commit messages exist in Jira.',
+        'Require every commit message to reference a Jira issue that exists in Jira.',
       ),
       'jira_assignee_check_enabled?': type('boolean | null').describe(
-        'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+        'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
       ),
       'jira_status_check_enabled?': type('boolean | null').describe(
-        'Verify the status of Jira issues referenced in commit messages.',
+        'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
       ),
       'jira_allowed_statuses_as_string?': type('string | null').describe(
-        'Comma-separated list of allowed Jira issue statuses.',
+        'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
       ),
       'comment_on_event_enabled?': type('boolean | null').describe(
         'Enable comments inside Jira issues on each GitLab event (commit / merge request)',
@@ -52639,6 +60136,9 @@ export const putApiV4GroupsIdIntegrationsTelegram = os
       ),
       'branches_to_be_notified?': type('string | null').describe(
         'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
+      ),
+      'disable_link_previews?': type('boolean | null').describe(
+        'Send notifications without link previews.',
       ),
       'push_events?': type('boolean | null').describe(
         'Trigger event for pushes to the repository.',
@@ -55312,7 +62812,7 @@ export const getApiV4ProjectsIdRepositoryFilesFilePathBlame = os
     tags: ['Files'],
     summary: 'Retrieve file blame history from a repository',
     description:
-      'Retrieves blame history for a specified file in a repository. Each blame range contains lines and their corresponding commit information. This endpoint is rate-limited for each authenticated user for a given project, and for each IP address for unauthenticated requests. On GitLab Self-Managed and GitLab Dedicated, an administrator can change these limits in the application settings. The default limits are 400 requests every minute for each user and project, set by `project_repositories_blame_limit`, and 400 requests every minute for each IP address, set by `project_repositories_blame_unauthenticated_limit`. A limit of `0` disables it. `HEAD` requests do not count toward these limits. The GraphQL `blame` field on `RepositoryBlob` shares these limits.',
+      'Retrieves blame history for a specified file in a repository. Each blame range contains lines and their corresponding commit information. For files larger than 300 MiB, this endpoint does not return the `X-Gitlab-Content-Sha256` header. This size limit is behind a feature flag named `files_api_content_sha_size_cap`, disabled by default. This endpoint is rate-limited for each authenticated user for a given project, and for each IP address for unauthenticated requests. On GitLab Self-Managed and GitLab Dedicated, an administrator can change these limits in the application settings. The default limits are 400 requests every minute for each user and project, set by `project_repositories_blame_limit`, and 400 requests every minute for each IP address, set by `project_repositories_blame_unauthenticated_limit`. A limit of `0` disables it. `HEAD` requests do not count toward these limits. The GraphQL `blame` field on `RepositoryBlob` shares these limits.',
   })
   .input(
     type({
@@ -61080,7 +68580,8 @@ export const getApiV4ProjectsIdRepositoryCommits = os
     path: '/api/v4/projects/{id}/repository/commits',
     tags: ['Commits'],
     summary: 'List all repository commits',
-    description: 'Lists all commits for a specified project repository.',
+    description:
+      'Lists all commits for a specified project repository. Requests that use the `with_stats` or `all` parameter are rate-limited for each user, or for each IP address for unauthenticated requests. A request with `with_stats` counts as the number of commits returned, and a request that uses `all` counts as `3` more. The default limit is 5,000 every minute, set by the `project_repository_commits_api_limit` application setting. A limit of `0` disables it. This rate limit is behind a feature flag named `rate_limit_project_repository_commits_api`, disabled by default.',
   })
   .input(
     type({
@@ -61546,7 +69047,8 @@ export const getApiV4ProjectsIdRepositoryCommitsShaMergeRequests = os
     path: '/api/v4/projects/{id}/repository/commits/{sha}/merge_requests',
     tags: ['Commits'],
     summary: 'List all merge requests associated with a commit',
-    description: 'Lists all merge requests associated with a specified commit.',
+    description:
+      'Lists all merge requests associated with a specified commit. A merge request is associated with a commit when the commit is in the latest diff version of the merge request, when the commit is the merge commit or squash commit of the merge request, or when GitLab created the commit by rebasing the merge request before the merge. The response can include more than one merge request and does not identify which one first introduced the commit. To return only merged merge requests, set `state` to `merged`.',
   })
   .input(
     type({
@@ -67753,7 +75255,7 @@ export const deleteApiV4ProjectsIdRepositoryMergedBranches = os
     tags: ['Branches'],
     summary: 'Delete all merged branches',
     description:
-      'Deletes all branches that are merged into the default branch for a project. Protected branches are not deleted.',
+      'Deletes all branches that are merged into the default branch for a project. Protected branches are not deleted. This endpoint is rate-limited for each user. On GitLab.com, each user can make 60 requests every minute. The limit is shared with deleting merged branches in the UI. An administrator can change the limit with the `delete_merged_branches_limit` application setting. This rate limit is behind a feature flag named `delete_merged_branches_rate_limit`, disabled by default.',
     successStatus: 202,
     successDescription: '202 Accepted',
   })

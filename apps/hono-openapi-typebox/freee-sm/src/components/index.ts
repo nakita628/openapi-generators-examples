@@ -165,11 +165,13 @@ export type BusinessDigest = Static<typeof BusinessDigestSchema>
 export const PaginationMetaSchema = Type.Object(
   {
     limit_value: Type.Integer({
+      minimum: -2147483648,
       maximum: 2147483647,
       description: '現在の1ページあたりの件数',
       examples: [50],
     }),
     current_offset: Type.Integer({
+      minimum: -2147483648,
       maximum: 2147483647,
       description: '現在のオフセット件数',
       examples: [0],
@@ -177,6 +179,7 @@ export const PaginationMetaSchema = Type.Object(
     next_offset: Type.Optional(
       Type.Union([
         Type.Integer({
+          minimum: -2147483648,
           maximum: 2147483647,
           description: '次のオフセット（存在しない場合はnull）',
           examples: [50],
@@ -187,6 +190,7 @@ export const PaginationMetaSchema = Type.Object(
     prev_offset: Type.Optional(
       Type.Union([
         Type.Integer({
+          minimum: -2147483648,
           maximum: 2147483647,
           description: '前のオフセット（存在しない場合はnull）',
           examples: [0],
@@ -195,6 +199,7 @@ export const PaginationMetaSchema = Type.Object(
       ]),
     ),
     total_count: Type.Integer({
+      minimum: -2147483648,
       maximum: 2147483647,
       description: '現在のフィルタ条件での総件数',
       examples: [200],
@@ -735,7 +740,15 @@ export const BusinessDetailSchema = Type.Intersect(
           ]),
         ),
         margin_actual_rate_percent: Type.Optional(
-          Type.Union([Type.Number({ description: '粗利率実績', examples: [20.5] }), Type.Null()]),
+          Type.Union([
+            Type.Number({
+              minimum: -3.4028234663852886e38,
+              maximum: 3.4028234663852886e38,
+              description: '粗利率実績',
+              examples: [20.5],
+            }),
+            Type.Null(),
+          ]),
         ),
         budget_total_labor_cost: Type.Optional(
           Type.Union([
@@ -907,6 +920,7 @@ export const TaxTypeDetailSchema = Type.Union([
   Type.Object(
     {
       code: Type.Integer({
+        minimum: -2147483648,
         maximum: 2147483647,
         description: '税区分コード<br>※freee会計 APIで参照可能な税区分のコードです',
         examples: [10],
@@ -1386,11 +1400,24 @@ export const MasterItemSchema = Type.Object(
       Type.Union([Type.String({ description: '単位', examples: ['個'] }), Type.Null()]),
     ),
     unit_price: Type.Optional(
-      Type.Union([Type.Number({ description: '単価', examples: [1000] }), Type.Null()]),
+      Type.Union([
+        Type.Number({
+          minimum: -3.4028234663852886e38,
+          maximum: 3.4028234663852886e38,
+          description: '単価',
+          examples: [1000],
+        }),
+        Type.Null(),
+      ]),
     ),
     tax_code: Type.Optional(
       Type.Union([
-        Type.Integer({ maximum: 2147483647, description: '税区分', examples: [128] }),
+        Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
+          description: '税区分',
+          examples: [128],
+        }),
         Type.Null(),
       ]),
     ),
@@ -1408,7 +1435,15 @@ export const MasterItemSchema = Type.Object(
       description: 'メモタグID',
     }),
     quantity: Type.Optional(
-      Type.Union([Type.Number({ description: '標準数量', examples: [10] }), Type.Null()]),
+      Type.Union([
+        Type.Number({
+          minimum: -3.4028234663852886e38,
+          maximum: 3.4028234663852886e38,
+          description: '標準数量',
+          examples: [10],
+        }),
+        Type.Null(),
+      ]),
     ),
     account_item_id: Type.Optional(
       Type.Union([
@@ -1451,7 +1486,12 @@ export const DealLineTypeSchema = Type.Object(
       description: '勘定科目ID',
       examples: [12345],
     }),
-    tax_code: Type.Integer({ maximum: 2147483647, description: '税区分', examples: [128] }),
+    tax_code: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: '税区分',
+      examples: [128],
+    }),
     reduced: Type.Boolean({ description: '軽減税率対象フラグ', examples: [false] }),
     is_default: Type.Boolean({ description: '既定フラグ', examples: [false] }),
   },
@@ -1836,7 +1876,15 @@ export const PurchaseOrderDigestSchema = Type.Object(
     business: Type.Optional(BusinessSchema),
     purchase_order_no: Type.String({ description: '発注No.', examples: ['PO211212-00001'] }),
     branch_no: Type.Optional(
-      Type.Union([Type.Integer({ description: '枝番', examples: [1] }), Type.Null()]),
+      Type.Union([
+        Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
+          description: '枝番',
+          examples: [1],
+        }),
+        Type.Null(),
+      ]),
     ),
     internal_subject: Type.Optional(
       Type.Union([
@@ -2308,7 +2356,12 @@ export type AmountSetRate = Static<typeof AmountSetRateSchema>
 
 export const BasicLineDetailSchema = Type.Object(
   {
-    line_no: Type.Integer({ maximum: 2147483647, description: '明細行番号', examples: [1] }),
+    line_no: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: '明細行番号',
+      examples: [1],
+    }),
     line_type: LineTypeSchema,
     master_item: Type.Optional(MasterItemDetailSchema),
     deal_line_type: DealLineTypeDetailSchema,
@@ -2342,7 +2395,12 @@ export type BasicLineDetail = Static<typeof BasicLineDetailSchema>
 
 export const TextLineDetailSchema = Type.Object(
   {
-    line_no: Type.Integer({ maximum: 2147483647, description: '明細行番号', examples: [1] }),
+    line_no: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: '明細行番号',
+      examples: [1],
+    }),
     line_type: LineTypeSchema,
     text: Type.String({ description: 'テキスト行', examples: ['備考：特急料金が含まれます'] }),
   },
@@ -2449,7 +2507,15 @@ export const QuotationDigestSchema = Type.Object(
     registered_by_member: Type.Optional(Type.Union([MemberSchema, Type.Null()])),
     quotation_no: Type.String({ description: '見積No.', examples: ['Q211212-00001'] }),
     branch_no: Type.Optional(
-      Type.Union([Type.Integer({ description: '枝番', examples: [1] }), Type.Null()]),
+      Type.Union([
+        Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
+          description: '枝番',
+          examples: [1],
+        }),
+        Type.Null(),
+      ]),
     ),
     quotation_date: Type.String({
       format: 'date',
@@ -3446,7 +3512,15 @@ export const DeliveryDigestSchema = Type.Object(
     business: Type.Optional(BusinessSchema),
     delivery_no: Type.String({ description: '納品No.', examples: ['D211212-00001'] }),
     branch_no: Type.Optional(
-      Type.Union([Type.Integer({ description: '枝番', examples: [1] }), Type.Null()]),
+      Type.Union([
+        Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
+          description: '枝番',
+          examples: [1],
+        }),
+        Type.Null(),
+      ]),
     ),
     internal_subject: Type.Optional(
       Type.Union([
@@ -4375,13 +4449,23 @@ export const PeriodicSaleDigestSchema = Type.Object(
     canceled: Type.Boolean({ description: '取消状態', examples: [false] }),
     total_schedule_count: Type.Optional(
       Type.Union([
-        Type.Integer({ maximum: 2147483647, description: '売上予定の総回数', examples: [12] }),
+        Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
+          description: '売上予定の総回数',
+          examples: [12],
+        }),
         Type.Null(),
       ]),
     ),
     recorded_count: Type.Optional(
       Type.Union([
-        Type.Integer({ maximum: 2147483647, description: '計上済み回数', examples: [3] }),
+        Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
+          description: '計上済み回数',
+          examples: [3],
+        }),
         Type.Null(),
       ]),
     ),
@@ -4564,6 +4648,8 @@ export const PeriodicSaleRequestBaseSchema = Type.Object(
             },
           ),
           day_of_month: Type.Integer({
+            minimum: -2147483648,
+            maximum: 2147483647,
             description:
               '周期日。1〜28 の日付、または末日を指定します。末日は 32 を指定してください（29〜31 は月によって存在しない日があるため指定できません）。',
             examples: [32],
@@ -4596,6 +4682,8 @@ export const PeriodicSaleRequestBaseSchema = Type.Object(
         Type.Object(
           {
             cutoff_day: Type.Integer({
+              minimum: -2147483648,
+              maximum: 2147483647,
               description:
                 '締め日。1〜28 の日付、または末日を指定します。末日は 32 を指定してください（29〜31 は月によって存在しない日があるため指定できません）。',
               examples: [32],
@@ -4607,6 +4695,8 @@ export const PeriodicSaleRequestBaseSchema = Type.Object(
               examples: [1],
             }),
             fixed_day: Type.Integer({
+              minimum: -2147483648,
+              maximum: 2147483647,
               description:
                 '締め日を基準に additional_months か月後の予定日の日。1〜28 の日付、または末日を指定します。末日は 32 を指定してください（29〜31 は月によって存在しない日があるため指定できません）。',
               examples: [32],
@@ -4656,6 +4746,8 @@ export const PeriodicSaleRequestBaseSchema = Type.Object(
         Type.Object(
           {
             cutoff_day: Type.Integer({
+              minimum: -2147483648,
+              maximum: 2147483647,
               description:
                 '締め日。1〜28 の日付、または末日を指定します。末日は 32 を指定してください（29〜31 は月によって存在しない日があるため指定できません）。',
               examples: [32],
@@ -4667,6 +4759,8 @@ export const PeriodicSaleRequestBaseSchema = Type.Object(
               examples: [1],
             }),
             fixed_day: Type.Integer({
+              minimum: -2147483648,
+              maximum: 2147483647,
               description:
                 '締め日を基準に additional_months か月後の予定日の日。1〜28 の日付、または末日を指定します。末日は 32 を指定してください（29〜31 は月によって存在しない日があるため指定できません）。',
               examples: [32],
@@ -4718,6 +4812,8 @@ export type PeriodicSaleMinimalResponse = Static<typeof PeriodicSaleMinimalRespo
 
 export const ScheduledDateRuleDaySchema = Type.Integer({
   ref: 'ScheduledDateRuleDay',
+  minimum: -2147483648,
+  maximum: 2147483647,
   description:
     '予定日ルールの日。1〜28 の日付、または末日を指定します。\n末日は 32 を指定してください（29〜31 は月によって存在しない日があるため指定できません）。\n',
   examples: [32],
@@ -5753,7 +5849,12 @@ export type PurchaseOrderRef = Static<typeof PurchaseOrderRefSchema>
 
 export const ProcurementLineDetailSchema = Type.Object(
   {
-    line_no: Type.Integer({ maximum: 2147483647, description: '明細行番号', examples: [1] }),
+    line_no: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: '明細行番号',
+      examples: [1],
+    }),
     master_item: Type.Optional(MasterItemDetailSchema),
     deal_line_type: DealLineTypeDetailSchema,
     account_item: AccountItemSchema,
@@ -6506,7 +6607,12 @@ export type InvoiceTemplate = Static<typeof InvoiceTemplateSchema>
 
 export const AdvanceReceiptBasicLineDetailSchema = Type.Object(
   {
-    line_no: Type.Integer({ maximum: 2147483647, description: '明細行番号', examples: [1] }),
+    line_no: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: '明細行番号',
+      examples: [1],
+    }),
     line_type: Type.Literal('basic', {
       description: '明細種別（前受金明細は basic のみ）',
       examples: ['basic'],
@@ -6788,18 +6894,18 @@ export const CompanyIdParamsSchema = resolver(
       Type.Refine(
         Type.Refine(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-            (value) => Number.isSafeInteger(Number(value)),
-            () => 'must be a safe integer',
+            Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+            (value) => BigInt(value) <= 9223372036854775807n,
+            () => 'must be <= 9223372036854775807',
           ),
-          (value) => Number(value) >= 1,
+          (value) => BigInt(value) >= 1n,
           () => 'must be >= 1',
         ),
-        (value) => Number(value) <= 9223372036854776000,
-        () => 'must be <= 9223372036854776000',
+        (value) => BigInt(value) <= 9223372036854775808n,
+        () => 'must be <= 9223372036854775808',
       ),
     )
-      .Decode((value) => Number(value))
+      .Decode((value) => BigInt(value))
       .Encode((value) => String(value)),
   ),
 )
@@ -6836,18 +6942,18 @@ export const ChargeEmployeeIdsParamsSchema = resolver(
         Type.Refine(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.String({ examples: ['1001'], pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
-            (value) => Number(value) >= 1,
+            (value) => BigInt(value) >= 1n,
             () => 'must be >= 1',
           ),
-          (value) => Number(value) <= 9223372036854776000,
-          () => 'must be <= 9223372036854776000',
+          (value) => BigInt(value) <= 9223372036854775808n,
+          () => 'must be <= 9223372036854775808',
         ),
       )
-        .Decode((value) => Number(value))
+        .Decode((value) => BigInt(value))
         .Encode((value) => String(value)),
     ),
   ),
@@ -6866,18 +6972,18 @@ export const CustomerIdsParamsSchema = resolver(
         Type.Refine(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.String({ examples: ['12345'], pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
-            (value) => Number(value) >= 1,
+            (value) => BigInt(value) >= 1n,
             () => 'must be >= 1',
           ),
-          (value) => Number(value) <= 9223372036854776000,
-          () => 'must be <= 9223372036854776000',
+          (value) => BigInt(value) <= 9223372036854775808n,
+          () => 'must be <= 9223372036854775808',
         ),
       )
-        .Decode((value) => Number(value))
+        .Decode((value) => BigInt(value))
         .Encode((value) => String(value)),
     ),
   ),
@@ -6963,19 +7069,15 @@ export const StartAmountExcludingTaxParamsSchema = resolver(
     Codec(
       Type.Refine(
         Type.Refine(
-          Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-            (value) => Number.isSafeInteger(Number(value)),
-            () => 'must be a safe integer',
-          ),
-          (value) => Number(value) >= -999999999999,
+          Type.String({ examples: ['100'], pattern: '^-?\\d+$' }),
+          (value) => BigInt(value) >= -999999999999n,
           () => 'must be >= -999999999999',
         ),
-        (value) => Number(value) <= 999999999999,
+        (value) => BigInt(value) <= 999999999999n,
         () => 'must be <= 999999999999',
       ),
     )
-      .Decode((value) => Number(value))
+      .Decode((value) => BigInt(value))
       .Encode((value) => String(value)),
   ),
 )
@@ -6984,19 +7086,15 @@ export const EndAmountExcludingTaxParamsSchema = resolver(
     Codec(
       Type.Refine(
         Type.Refine(
-          Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-            (value) => Number.isSafeInteger(Number(value)),
-            () => 'must be a safe integer',
-          ),
-          (value) => Number(value) >= -999999999999,
+          Type.String({ examples: ['1000'], pattern: '^-?\\d+$' }),
+          (value) => BigInt(value) >= -999999999999n,
           () => 'must be >= -999999999999',
         ),
-        (value) => Number(value) <= 999999999999,
+        (value) => BigInt(value) <= 999999999999n,
         () => 'must be <= 999999999999',
       ),
     )
-      .Decode((value) => Number(value))
+      .Decode((value) => BigInt(value))
       .Encode((value) => String(value)),
   ),
 )
@@ -7018,19 +7116,15 @@ export const StartQuantityParamsSchema = resolver(
     Codec(
       Type.Refine(
         Type.Refine(
-          Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-            (value) => Number.isSafeInteger(Number(value)),
-            () => 'must be a safe integer',
-          ),
-          (value) => Number(value) >= -99999999,
+          Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+          (value) => BigInt(value) >= -99999999n,
           () => 'must be >= -99999999',
         ),
-        (value) => Number(value) <= 99999999,
+        (value) => BigInt(value) <= 99999999n,
         () => 'must be <= 99999999',
       ),
     )
-      .Decode((value) => Number(value))
+      .Decode((value) => BigInt(value))
       .Encode((value) => String(value)),
   ),
 )
@@ -7039,19 +7133,15 @@ export const EndQuantityParamsSchema = resolver(
     Codec(
       Type.Refine(
         Type.Refine(
-          Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-            (value) => Number.isSafeInteger(Number(value)),
-            () => 'must be a safe integer',
-          ),
-          (value) => Number(value) >= -99999999,
+          Type.String({ examples: ['100'], pattern: '^-?\\d+$' }),
+          (value) => BigInt(value) >= -99999999n,
           () => 'must be >= -99999999',
         ),
-        (value) => Number(value) <= 99999999,
+        (value) => BigInt(value) <= 99999999n,
         () => 'must be <= 99999999',
       ),
     )
-      .Decode((value) => Number(value))
+      .Decode((value) => BigInt(value))
       .Encode((value) => String(value)),
   ),
 )
@@ -7060,19 +7150,15 @@ export const StartUnitPriceParamsSchema = resolver(
     Codec(
       Type.Refine(
         Type.Refine(
-          Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-            (value) => Number.isSafeInteger(Number(value)),
-            () => 'must be a safe integer',
-          ),
-          (value) => Number(value) >= -999999999999,
+          Type.String({ examples: ['100'], pattern: '^-?\\d+$' }),
+          (value) => BigInt(value) >= -999999999999n,
           () => 'must be >= -999999999999',
         ),
-        (value) => Number(value) <= 999999999999,
+        (value) => BigInt(value) <= 999999999999n,
         () => 'must be <= 999999999999',
       ),
     )
-      .Decode((value) => Number(value))
+      .Decode((value) => BigInt(value))
       .Encode((value) => String(value)),
   ),
 )
@@ -7081,19 +7167,15 @@ export const EndUnitPriceParamsSchema = resolver(
     Codec(
       Type.Refine(
         Type.Refine(
-          Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-            (value) => Number.isSafeInteger(Number(value)),
-            () => 'must be a safe integer',
-          ),
-          (value) => Number(value) >= -999999999999,
+          Type.String({ examples: ['10000'], pattern: '^-?\\d+$' }),
+          (value) => BigInt(value) >= -999999999999n,
           () => 'must be >= -999999999999',
         ),
-        (value) => Number(value) <= 999999999999,
+        (value) => BigInt(value) <= 999999999999n,
         () => 'must be <= 999999999999',
       ),
     )
-      .Decode((value) => Number(value))
+      .Decode((value) => BigInt(value))
       .Encode((value) => String(value)),
   ),
 )
@@ -7107,18 +7189,18 @@ export const SupplierIdsParamsSchema = resolver(
         Type.Refine(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.String({ examples: ['1001'], pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
-            (value) => Number(value) >= 1,
+            (value) => BigInt(value) >= 1n,
             () => 'must be >= 1',
           ),
-          (value) => Number(value) <= 9223372036854776000,
-          () => 'must be <= 9223372036854776000',
+          (value) => BigInt(value) <= 9223372036854775808n,
+          () => 'must be <= 9223372036854775808',
         ),
       )
-        .Decode((value) => Number(value))
+        .Decode((value) => BigInt(value))
         .Encode((value) => String(value)),
     ),
   ),
@@ -7130,18 +7212,18 @@ export const PaymentPartnerIdsParamsSchema = resolver(
         Type.Refine(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.String({ examples: ['1002'], pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
-            (value) => Number(value) >= 1,
+            (value) => BigInt(value) >= 1n,
             () => 'must be >= 1',
           ),
-          (value) => Number(value) <= 9223372036854776000,
-          () => 'must be <= 9223372036854776000',
+          (value) => BigInt(value) <= 9223372036854775808n,
+          () => 'must be <= 9223372036854775808',
         ),
       )
-        .Decode((value) => Number(value))
+        .Decode((value) => BigInt(value))
         .Encode((value) => String(value)),
     ),
   ),
@@ -7156,18 +7238,18 @@ export const ItemTagIdsParamsSchema = resolver(
         Type.Refine(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.String({ examples: ['2001'], pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
-            (value) => Number(value) >= 1,
+            (value) => BigInt(value) >= 1n,
             () => 'must be >= 1',
           ),
-          (value) => Number(value) <= 9223372036854776000,
-          () => 'must be <= 9223372036854776000',
+          (value) => BigInt(value) <= 9223372036854775808n,
+          () => 'must be <= 9223372036854775808',
         ),
       )
-        .Decode((value) => Number(value))
+        .Decode((value) => BigInt(value))
         .Encode((value) => String(value)),
     ),
   ),
@@ -7179,18 +7261,18 @@ export const SegmentTag1IdsParamsSchema = resolver(
         Type.Refine(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.String({ examples: ['12345'], pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
-            (value) => Number(value) >= 1,
+            (value) => BigInt(value) >= 1n,
             () => 'must be >= 1',
           ),
-          (value) => Number(value) <= 9223372036854776000,
-          () => 'must be <= 9223372036854776000',
+          (value) => BigInt(value) <= 9223372036854775808n,
+          () => 'must be <= 9223372036854775808',
         ),
       )
-        .Decode((value) => Number(value))
+        .Decode((value) => BigInt(value))
         .Encode((value) => String(value)),
     ),
   ),
@@ -7202,18 +7284,18 @@ export const SegmentTag2IdsParamsSchema = resolver(
         Type.Refine(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.String({ examples: ['12345'], pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
-            (value) => Number(value) >= 1,
+            (value) => BigInt(value) >= 1n,
             () => 'must be >= 1',
           ),
-          (value) => Number(value) <= 9223372036854776000,
-          () => 'must be <= 9223372036854776000',
+          (value) => BigInt(value) <= 9223372036854775808n,
+          () => 'must be <= 9223372036854775808',
         ),
       )
-        .Decode((value) => Number(value))
+        .Decode((value) => BigInt(value))
         .Encode((value) => String(value)),
     ),
   ),
@@ -7225,18 +7307,18 @@ export const SegmentTag3IdsParamsSchema = resolver(
         Type.Refine(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.String({ examples: ['12345'], pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
-            (value) => Number(value) >= 1,
+            (value) => BigInt(value) >= 1n,
             () => 'must be >= 1',
           ),
-          (value) => Number(value) <= 9223372036854776000,
-          () => 'must be <= 9223372036854776000',
+          (value) => BigInt(value) <= 9223372036854775808n,
+          () => 'must be <= 9223372036854775808',
         ),
       )
-        .Decode((value) => Number(value))
+        .Decode((value) => BigInt(value))
         .Encode((value) => String(value)),
     ),
   ),
@@ -7337,7 +7419,10 @@ export const StartGrossProfitAmountExcludingTaxParamsSchema = resolver(
       Type.Refine(
         Type.Refine(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            Type.String({
+              examples: ['10000'],
+              pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+            }),
             (value) => Number.isFinite(Number(value)),
             () => 'must be a finite number',
           ),
@@ -7358,7 +7443,10 @@ export const EndGrossProfitAmountExcludingTaxParamsSchema = resolver(
       Type.Refine(
         Type.Refine(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            Type.String({
+              examples: ['500000'],
+              pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+            }),
             (value) => Number.isFinite(Number(value)),
             () => 'must be a finite number',
           ),
@@ -7379,7 +7467,10 @@ export const StartGrossProfitRateParamsSchema = resolver(
       Type.Refine(
         Type.Refine(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            Type.String({
+              examples: ['10'],
+              pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+            }),
             (value) => Number.isFinite(Number(value)),
             () => 'must be a finite number',
           ),
@@ -7400,7 +7491,10 @@ export const EndGrossProfitRateParamsSchema = resolver(
       Type.Refine(
         Type.Refine(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            Type.String({
+              examples: ['50'],
+              pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+            }),
             (value) => Number.isFinite(Number(value)),
             () => 'must be a finite number',
           ),
@@ -7526,7 +7620,7 @@ export const StartRecordedCountParamsSchema = resolver(
       Type.Refine(
         Type.Refine(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            Type.String({ examples: ['0'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
             (value) => Number.isSafeInteger(Number(value)),
             () => 'must be a safe integer',
           ),
@@ -7547,7 +7641,7 @@ export const EndRecordedCountParamsSchema = resolver(
       Type.Refine(
         Type.Refine(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            Type.String({ examples: ['12'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
             (value) => Number.isSafeInteger(Number(value)),
             () => 'must be a safe integer',
           ),
@@ -7568,7 +7662,7 @@ export const StartTotalScheduleCountParamsSchema = resolver(
       Type.Refine(
         Type.Refine(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            Type.String({ examples: ['0'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
             (value) => Number.isSafeInteger(Number(value)),
             () => 'must be a safe integer',
           ),
@@ -7589,7 +7683,7 @@ export const EndTotalScheduleCountParamsSchema = resolver(
       Type.Refine(
         Type.Refine(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            Type.String({ examples: ['12'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
             (value) => Number.isSafeInteger(Number(value)),
             () => 'must be a safe integer',
           ),
@@ -7888,7 +7982,15 @@ export const PurchaseOrderUpdateRequestRequestBody = {
             Type.Object(
               {
                 branch_no: Type.Optional(
-                  Type.Union([Type.Integer({ description: '枝番', examples: [1] }), Type.Null()]),
+                  Type.Union([
+                    Type.Integer({
+                      minimum: -2147483648,
+                      maximum: 2147483647,
+                      description: '枝番',
+                      examples: [1],
+                    }),
+                    Type.Null(),
+                  ]),
                 ),
               },
               { additionalProperties: false },
@@ -7939,7 +8041,15 @@ export const QuotationUpdateRequestRequestBody = {
             Type.Object(
               {
                 branch_no: Type.Optional(
-                  Type.Union([Type.Integer({ description: '枝番', examples: [1] }), Type.Null()]),
+                  Type.Union([
+                    Type.Integer({
+                      minimum: -2147483648,
+                      maximum: 2147483647,
+                      description: '枝番',
+                      examples: [1],
+                    }),
+                    Type.Null(),
+                  ]),
                 ),
               },
               { additionalProperties: false },
@@ -8079,7 +8189,15 @@ export const DeliveryUpdateRequestRequestBody = {
             Type.Object(
               {
                 branch_no: Type.Optional(
-                  Type.Union([Type.Integer({ description: '枝番', examples: [1] }), Type.Null()]),
+                  Type.Union([
+                    Type.Integer({
+                      minimum: -2147483648,
+                      maximum: 2147483647,
+                      description: '枝番',
+                      examples: [1],
+                    }),
+                    Type.Null(),
+                  ]),
                 ),
               },
               { additionalProperties: false },

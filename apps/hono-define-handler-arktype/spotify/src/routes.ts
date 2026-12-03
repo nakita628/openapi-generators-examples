@@ -415,10 +415,10 @@ export const PlaylistTrackObjectSchema = type({
   'is_local?': type('boolean').describe(
     'Whether this track or episode is a [local file](/documentation/web-api/concepts/playlists/#local-files) or not.\n',
   ),
-  'item?': type(type(TrackObjectSchema).and({ type: "'TrackObject'" }))
+  'item?': type(type(TrackObjectSchema).and({ type: "'track'" }))
     .or(type(EpisodeObjectSchema).and({ type: "'EpisodeObject'" }))
     .describe('Information about the track or episode.'),
-  'track?': type(type(TrackObjectSchema).and({ type: "'TrackObject'" }))
+  'track?': type(type(TrackObjectSchema).and({ type: "'track'" }))
     .or(type(EpisodeObjectSchema).and({ type: "'EpisodeObject'" }))
     .describe('**Deprecated:** Use `item` instead. Information about the track or episode.\n'),
 })
@@ -426,11 +426,11 @@ export const PlaylistTrackObjectSchema = type({
 export type PlaylistTrackObject = typeof PlaylistTrackObjectSchema.infer
 
 export const QueueObjectSchema = type({
-  'currently_playing?': type(type(TrackObjectSchema).and({ type: "'TrackObject'" }))
+  'currently_playing?': type(type(TrackObjectSchema).and({ type: "'track'" }))
     .or(type(EpisodeObjectSchema).and({ type: "'EpisodeObject'" }))
     .describe('The currently playing track or episode. Can be `null`.'),
   'queue?': type(
-    type(type(TrackObjectSchema).and({ type: "'TrackObject'" })).or(
+    type(type(TrackObjectSchema).and({ type: "'track'" })).or(
       type(EpisodeObjectSchema).and({ type: "'EpisodeObject'" }),
     ),
   )
@@ -501,7 +501,7 @@ export const CurrentlyPlayingContextObjectSchema = type({
     'Progress into the currently playing track or episode. Can be `null`.',
   ),
   'is_playing?': type('boolean').describe('If something is currently playing, return `true`.'),
-  'item?': type(type(TrackObjectSchema).and({ type: "'TrackObject'" }))
+  'item?': type(type(TrackObjectSchema).and({ type: "'track'" }))
     .or(type(EpisodeObjectSchema).and({ type: "'EpisodeObject'" }))
     .describe('The currently playing track or episode. Can be `null`.'),
   'currently_playing_type?': type('string').describe(
@@ -1468,7 +1468,7 @@ export const CurrentlyPlayingObjectSchema = type({
     'Progress into the currently playing track or episode. Can be `null`.',
   ),
   'is_playing?': type('boolean').describe('If something is currently playing, return `true`.'),
-  'item?': type(type(TrackObjectSchema).and({ type: "'TrackObject'" }))
+  'item?': type(type(TrackObjectSchema).and({ type: "'track'" }))
     .or(type(EpisodeObjectSchema).and({ type: "'EpisodeObject'" }))
     .describe('The currently playing track or episode. Can be `null`.'),
   'currently_playing_type?': type('string').describe(
@@ -2738,7 +2738,7 @@ export const putMePlayerPlayHandler = defineHandler({
       'uris?': type('string[]').describe(
         'Optional. A JSON array of the Spotify track URIs to play.\nFor example: `{"uris": ["spotify:track:4iV5W9uYEdYUVa79Axb7Rh", "spotify:track:1301WleyT98MSxVHPZCA6M"]}`\n',
       ),
-      'offset?': type('unknown').describe(
+      'offset?': type({}).describe(
         'Optional. Indicates from where in the context playback should start. Only available when context_uri corresponds to an album or playlist object\n"position" is zero based and can’t be negative. Example: `"offset": {"position": 5}`\n"uri" is a string representing the uri of the item to start at. Example: `"offset": {"uri": "spotify:track:1301WleyT98MSxVHPZCA6M"}`\n',
       ),
       'position_ms?': type('number.integer').describe(

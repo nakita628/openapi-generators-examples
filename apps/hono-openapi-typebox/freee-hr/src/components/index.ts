@@ -245,12 +245,34 @@ export const ApiV1GroupMembershipSerializerSchema = Type.Object(
         { description: '主務', examples: ['main_duty'] },
       ),
     ),
-    group_id: Type.Optional(Type.Integer({ description: '部門ID', examples: [10] })),
+    group_id: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '部門ID',
+        examples: [10],
+      }),
+    ),
     group_code: Type.Optional(Type.String({ description: '部門コード', examples: ['group2'] })),
     group_name: Type.Optional(Type.String({ description: '部門名称', examples: ['営業部'] })),
-    level: Type.Optional(Type.Integer({ description: '部門階層レベル', examples: [2] })),
+    level: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '部門階層レベル',
+        examples: [2],
+      }),
+    ),
     position_id: Type.Optional(
-      Type.Union([Type.Integer({ description: '役職ID', examples: [1] }), Type.Null()]),
+      Type.Union([
+        Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
+          description: '役職ID',
+          examples: [1],
+        }),
+        Type.Null(),
+      ]),
     ),
     position_code: Type.Optional(
       Type.Union([
@@ -262,7 +284,15 @@ export const ApiV1GroupMembershipSerializerSchema = Type.Object(
       Type.Union([Type.String({ description: '役職名称', examples: ['部長'] }), Type.Null()]),
     ),
     parent_group_id: Type.Optional(
-      Type.Union([Type.Integer({ description: '親部門ID', examples: [1] }), Type.Null()]),
+      Type.Union([
+        Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
+          description: '親部門ID',
+          examples: [1],
+        }),
+        Type.Null(),
+      ]),
     ),
     parent_group_code: Type.Optional(
       Type.Union([Type.String({ description: '親部門コード', examples: ['group1'] }), Type.Null()]),
@@ -278,9 +308,15 @@ export type ApiV1GroupMembershipSerializer = Static<typeof ApiV1GroupMembershipS
 
 export const ApiV1SalariesEmployeePayrollStatementSerializerSchema = Type.Object(
   {
-    id: Type.Optional(Type.Integer({ description: '給与明細ID' })),
-    company_id: Type.Optional(Type.Integer({ description: '事業所ID' })),
-    employee_id: Type.Optional(Type.Integer({ description: '従業員ID' })),
+    id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '給与明細ID' }),
+    ),
+    company_id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '事業所ID' }),
+    ),
+    employee_id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '従業員ID' }),
+    ),
     employee_name: Type.Optional(Type.String({ description: '従業員の姓名' })),
     employee_display_name: Type.Optional(Type.String({ description: '従業員の表示名' })),
     employee_num: Type.Optional(Type.String({ description: '従業員番号' })),
@@ -422,8 +458,12 @@ export type ApiV1SalariesEmployeePayrollStatementSerializer = Static<
 
 export const ApiV1SalariesEmployeePayrollStatementRemarkSerializerSchema = Type.Object(
   {
-    id: Type.Optional(Type.Integer({ description: '給与明細備考ID' })),
-    employee_payroll_statement_id: Type.Optional(Type.Integer({ description: '給与明細ID' })),
+    id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '給与明細備考ID' }),
+    ),
+    employee_payroll_statement_id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '給与明細ID' }),
+    ),
     body: Type.Optional(Type.String({ description: '備考本文' })),
   },
   { ref: 'ApiV1SalariesEmployeePayrollStatementRemarkSerializer' },
@@ -435,8 +475,16 @@ export type ApiV1SalariesEmployeePayrollStatementRemarkSerializer = Static<
 
 export const ApiV1HolidaysAndHoursSerializerSchema = Type.Object(
   {
-    days: Type.Optional(Type.Number({ description: '日数 0.5は半休を表す' })),
-    hours: Type.Optional(Type.Integer({ description: '時間数' })),
+    days: Type.Optional(
+      Type.Number({
+        minimum: -3.4028234663852886e38,
+        maximum: 3.4028234663852886e38,
+        description: '日数 0.5は半休を表す',
+      }),
+    ),
+    hours: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '時間数' }),
+    ),
   },
   { ref: 'ApiV1HolidaysAndHoursSerializer' },
 )
@@ -446,9 +494,13 @@ export type ApiV1HolidaysAndHoursSerializer = Static<typeof ApiV1HolidaysAndHour
 export const ApiV1EmployeesProfileRuleSerializerSchema = Type.Union([
   Type.Object(
     {
-      id: Type.Optional(Type.Integer()),
-      company_id: Type.Optional(Type.Integer({ description: '事業所ID' })),
-      employee_id: Type.Optional(Type.Integer({ description: '従業員ID' })),
+      id: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
+      company_id: Type.Optional(
+        Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '事業所ID' }),
+      ),
+      employee_id: Type.Optional(
+        Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '従業員ID' }),
+      ),
       last_name: Type.Optional(Type.String({ description: '姓' })),
       first_name: Type.Optional(Type.String({ description: '名' })),
       last_name_kana: Type.Optional(Type.String({ description: '姓カナ' })),
@@ -629,9 +681,19 @@ export type ApiV1EmployeesProfileRuleSerializer = Static<
 export const ApiV1EmployeesHealthInsuranceRuleSerializerSchema = Type.Union([
   Type.Object(
     {
-      id: Type.Optional(Type.Integer({ description: '健康保険ルールID' })),
-      company_id: Type.Optional(Type.Integer({ description: '事業所ID' })),
-      employee_id: Type.Optional(Type.Integer({ description: '従業員ID' })),
+      id: Type.Optional(
+        Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
+          description: '健康保険ルールID',
+        }),
+      ),
+      company_id: Type.Optional(
+        Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '事業所ID' }),
+      ),
+      employee_id: Type.Optional(
+        Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '従業員ID' }),
+      ),
       entried: Type.Optional(Type.Boolean({ description: '健康保険に加入しているかどうか' })),
       health_insurance_salary_calc_type: Type.Optional(
         Type.Union([Type.Literal('auto'), Type.Literal('manual')], {
@@ -807,7 +869,9 @@ export const ApiV1EmployeesHealthInsuranceRuleSerializerSchema = Type.Union([
       reference_num: Type.Optional(
         Type.Union([Type.String({ description: '健康保険の被保険者整理番号' }), Type.Null()]),
       ),
-      standard_monthly_remuneration: Type.Optional(Type.Integer({ description: '標準報酬月額' })),
+      standard_monthly_remuneration: Type.Optional(
+        Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '標準報酬月額' }),
+      ),
     },
     { ref: 'ApiV1EmployeesHealthInsuranceRuleSerializer' },
   ),
@@ -821,7 +885,7 @@ export type ApiV1EmployeesHealthInsuranceRuleSerializer = Static<
 export const ApiV1EmployeesWelfarePensionInsuranceRuleSerializerSchema = Type.Union([
   Type.Object(
     {
-      id: Type.Optional(Type.Integer()),
+      id: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
       child_allowance_contribution_bonus_calc_type: Type.Optional(
         Type.Union([Type.Literal('auto'), Type.Literal('manual')], {
           description: '賞与計算時の子ども・子育て拠出金の計算方法',
@@ -834,8 +898,12 @@ export const ApiV1EmployeesWelfarePensionInsuranceRuleSerializerSchema = Type.Un
           examples: ['manual'],
         }),
       ),
-      company_id: Type.Optional(Type.Integer({ description: '事業所ID' })),
-      employee_id: Type.Optional(Type.Integer({ description: '従業員ID' })),
+      company_id: Type.Optional(
+        Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '事業所ID' }),
+      ),
+      employee_id: Type.Optional(
+        Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '従業員ID' }),
+      ),
       entried: Type.Optional(Type.Boolean({ description: '厚生年金保険に加入しているかどうか' })),
       manual_child_allowance_contribution_amount_bonus: Type.Optional(
         Type.Union([
@@ -906,7 +974,9 @@ export const ApiV1EmployeesWelfarePensionInsuranceRuleSerializerSchema = Type.Un
       reference_num: Type.Optional(
         Type.Union([Type.String({ description: '厚生年金保険の被保険者整理番号' }), Type.Null()]),
       ),
-      standard_monthly_remuneration: Type.Optional(Type.Integer({ description: '標準報酬月額' })),
+      standard_monthly_remuneration: Type.Optional(
+        Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '標準報酬月額' }),
+      ),
       welfare_pension_insurance_bonus_calc_type: Type.Optional(
         Type.Union([Type.Literal('auto'), Type.Literal('manual')], {
           description: '賞与計算時の厚生年金保険料の計算方法',
@@ -931,9 +1001,15 @@ export type ApiV1EmployeesWelfarePensionInsuranceRuleSerializer = Static<
 
 export const ApiV1EmployeesDependentRuleSerializerSchema = Type.Object(
   {
-    id: Type.Optional(Type.Integer({ description: '家族情報ルールID' })),
-    company_id: Type.Optional(Type.Integer({ description: '事業所ID' })),
-    employee_id: Type.Optional(Type.Integer({ description: '従業員ID' })),
+    id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '家族情報ルールID' }),
+    ),
+    company_id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '事業所ID' }),
+    ),
+    employee_id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '従業員ID' }),
+    ),
     last_name: Type.Optional(Type.String({ description: '姓' })),
     first_name: Type.Optional(Type.String({ description: '名' })),
     last_name_kana: Type.Optional(
@@ -986,15 +1062,21 @@ export const ApiV1EmployeesDependentRuleSerializerSchema = Type.Object(
     base_pension_num: Type.Optional(
       Type.Union([Type.String({ description: '基礎年金番号' }), Type.Null()]),
     ),
-    income: Type.Optional(Type.Integer({ description: '年間所得' })),
-    annual_revenue: Type.Optional(Type.Integer({ description: '年間収入' })),
+    income: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '年間所得' }),
+    ),
+    annual_revenue: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '年間収入' }),
+    ),
     disability_type: Type.Optional(
       Type.String({
         description: '障害に該当するか na: 障害なし, general: 一般の障害者, heavy: 特別障害者',
       }),
     ),
     occupation: Type.Optional(Type.Union([Type.String({ description: '職業' }), Type.Null()])),
-    annual_remittance_amount: Type.Optional(Type.Integer({ description: '一年間の送金額' })),
+    annual_remittance_amount: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '一年間の送金額' }),
+    ),
     employment_insurance_receive_status: Type.Optional(
       Type.Union([
         Type.Union(
@@ -1219,9 +1301,19 @@ export type ApiV1EmployeesDependentRuleSerializer = Static<
 export const ApiV1EmployeesBankAccountRuleSerializerSchema = Type.Union([
   Type.Object(
     {
-      id: Type.Optional(Type.Integer({ description: '銀行口座ルールID' })),
-      company_id: Type.Optional(Type.Integer({ description: '事業所ID' })),
-      employee_id: Type.Optional(Type.Integer({ description: '従業員ID' })),
+      id: Type.Optional(
+        Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
+          description: '銀行口座ルールID',
+        }),
+      ),
+      company_id: Type.Optional(
+        Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '事業所ID' }),
+      ),
+      employee_id: Type.Optional(
+        Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '従業員ID' }),
+      ),
       bank_name: Type.Optional(
         Type.Union([Type.String({ description: '金融機関名' }), Type.Null()]),
       ),
@@ -1294,8 +1386,12 @@ export type ApiV1EmployeesBasicPayRuleSerializer = Static<
 
 export const ApiV1EmployeeSerializerSchema = Type.Object(
   {
-    id: Type.Optional(Type.Integer({ description: '従業員ID' })),
-    company_id: Type.Optional(Type.Integer({ description: '事業所ID' })),
+    id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '従業員ID' }),
+    ),
+    company_id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '事業所ID' }),
+    ),
     num: Type.Optional(Type.String({ description: '従業員番号' })),
     display_name: Type.Optional(Type.String({ description: '従業員名（表示名）' })),
     base_pension_num: Type.Optional(
@@ -1311,7 +1407,11 @@ export const ApiV1EmployeeSerializerSchema = Type.Object(
     ),
     user_id: Type.Optional(
       Type.Union([
-        Type.Integer({ description: 'ユーザーID(従業員詳細未設定の場合、nullになります。)' }),
+        Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
+          description: 'ユーザーID(従業員詳細未設定の場合、nullになります。)',
+        }),
         Type.Null(),
       ]),
     ),
@@ -1346,7 +1446,9 @@ export type ApiV1EmployeeSerializer = Static<typeof ApiV1EmployeeSerializerSchem
 export const ApiV1EmployeesIndexSerializerSchema = Type.Object(
   {
     employees: Type.Optional(Type.Array(ApiV1EmployeeSerializerSchema)),
-    total_count: Type.Optional(Type.Integer({ description: '合計件数' })),
+    total_count: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '合計件数' }),
+    ),
   },
   { ref: 'ApiV1EmployeesIndexSerializer' },
 )
@@ -1527,7 +1629,14 @@ export type ApiV1PositionRequestParams = Static<typeof ApiV1PositionRequestParam
 
 export const ApiV1EmployeeGroupMembershipSerializerSchema = Type.Object(
   {
-    id: Type.Optional(Type.Integer({ description: '従業員ID', examples: [1] })),
+    id: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '従業員ID',
+        examples: [1],
+      }),
+    ),
     num: Type.Optional(Type.String({ description: '従業員番号', examples: ['A-001'] })),
     display_name: Type.Optional(
       Type.String({ description: '従業員名（表示名）', examples: ['山田 太郎'] }),
@@ -1544,6 +1653,8 @@ export const ApiV1EmployeeGroupMembershipSerializerSchema = Type.Object(
     user_id: Type.Optional(
       Type.Union([
         Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
           description: 'ユーザーID(従業員詳細未設定の場合、nullになります。)',
           examples: [1],
         }),
@@ -2670,7 +2781,9 @@ export type ApiV1OvertimeWorkResponseParams = Static<typeof ApiV1OvertimeWorkRes
 
 export const ApiV1UsersCompanySerializerSchema = Type.Object(
   {
-    id: Type.Optional(Type.Integer({ description: '事業所ID' })),
+    id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '事業所ID' }),
+    ),
     name: Type.Optional(Type.String({ description: '事業所名' })),
     role: Type.Optional(
       Type.String({
@@ -2682,6 +2795,8 @@ export const ApiV1UsersCompanySerializerSchema = Type.Object(
     employee_id: Type.Optional(
       Type.Union([
         Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
           description:
             '事業所に所属する従業員としての従業員ID、従業員情報が未登録の場合はnullになります。',
         }),
@@ -2699,7 +2814,9 @@ export type ApiV1UsersCompanySerializer = Static<typeof ApiV1UsersCompanySeriali
 
 export const ApiV1UsersMeSerializerSchema = Type.Object(
   {
-    id: Type.Optional(Type.Integer({ description: 'ユーザーID' })),
+    id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: 'ユーザーID' }),
+    ),
     companies: Type.Optional(
       Type.Array(ApiV1UsersCompanySerializerSchema, {
         description: 'ユーザーが属する事業所の一覧',
@@ -2716,7 +2833,14 @@ export const ApiV1EmployeeGroupMembershipsIndexSerializerSchema = Type.Object(
     employee_group_memberships: Type.Optional(
       Type.Array(ApiV1EmployeeGroupMembershipSerializerSchema),
     ),
-    total_count: Type.Optional(Type.Integer({ description: '合計件数', examples: [1] })),
+    total_count: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '合計件数',
+        examples: [1],
+      }),
+    ),
   },
   { ref: 'ApiV1EmployeeGroupMembershipsIndexSerializer' },
 )
@@ -2727,9 +2851,15 @@ export type ApiV1EmployeeGroupMembershipsIndexSerializer = Static<
 
 export const ApiV1BonusesEmployeePayrollStatementSerializerSchema = Type.Object(
   {
-    id: Type.Optional(Type.Integer({ description: '賞与明細ID' })),
-    company_id: Type.Optional(Type.Integer({ description: '事業所ID' })),
-    employee_id: Type.Optional(Type.Integer({ description: '従業員ID' })),
+    id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '賞与明細ID' }),
+    ),
+    company_id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '事業所ID' }),
+    ),
+    employee_id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '従業員ID' }),
+    ),
     employee_name: Type.Optional(Type.String({ description: '従業員の姓名' })),
     employee_display_name: Type.Optional(Type.String({ description: '従業員の表示名' })),
     employee_num: Type.Optional(Type.String({ description: '従業員番号' })),
@@ -2787,7 +2917,9 @@ export const ApiV1BonusesEmployeePayrollStatementsIndexSerializerSchema = Type.O
     employee_payroll_statements: Type.Optional(
       Type.Array(ApiV1BonusesEmployeePayrollStatementSerializerSchema),
     ),
-    total_count: Type.Optional(Type.Integer({ description: '合計件数' })),
+    total_count: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '合計件数' }),
+    ),
   },
   { ref: 'ApiV1BonusesEmployeePayrollStatementsIndexSerializer' },
 )
@@ -2798,7 +2930,9 @@ export type ApiV1BonusesEmployeePayrollStatementsIndexSerializer = Static<
 
 export const ApiV1CompaniesEmployeeSerializerSchema = Type.Object(
   {
-    id: Type.Optional(Type.Integer({ description: '従業員ID' })),
+    id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '従業員ID' }),
+    ),
     num: Type.Optional(Type.String({ description: '従業員番号' })),
     display_name: Type.Optional(Type.String({ description: '従業員名（表示名）' })),
     entry_date: Type.Optional(Type.String({ format: 'date', description: '入社日' })),
@@ -2807,7 +2941,11 @@ export const ApiV1CompaniesEmployeeSerializerSchema = Type.Object(
     ),
     user_id: Type.Optional(
       Type.Union([
-        Type.Integer({ description: 'ユーザーID(従業員詳細未設定の場合、nullになります。)' }),
+        Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
+          description: 'ユーザーID(従業員詳細未設定の場合、nullになります。)',
+        }),
         Type.Null(),
       ]),
     ),
@@ -3028,7 +3166,13 @@ export type ApiV1EmployeesProfileRuleUpdateRequestSerializer = Static<
 export const ApiV1EmployeesEmployeeMultiHourlyWageWorkRecordSummarySerializerSchema = Type.Object(
   {
     name: Type.Optional(Type.String({ description: '時給名' })),
-    total_normal_time_mins: Type.Optional(Type.Integer({ description: '所定内労働時間（分）' })),
+    total_normal_time_mins: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '所定内労働時間（分）',
+      }),
+    ),
   },
   { ref: 'ApiV1EmployeesEmployeeMultiHourlyWageWorkRecordSummarySerializer' },
 )
@@ -4000,9 +4144,17 @@ export const ApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
         },
       ),
     ),
-    early_leaving_mins: Type.Optional(Type.Integer({ description: '早退分の時間（分単位）' })),
+    early_leaving_mins: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '早退分の時間（分単位）',
+      }),
+    ),
     half_paid_holiday_mins: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           '[deprecated] 有給休暇の半休を利用した時間（分単位） ※ 削除予定のため holidays を参照してください',
         deprecated: true,
@@ -4010,6 +4162,8 @@ export const ApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     ),
     half_special_holiday_mins: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           '[deprecated] 特別休暇の半休を利用した時間（分単位） ※ 削除予定のため holidays を参照してください',
         deprecated: true,
@@ -4017,6 +4171,8 @@ export const ApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     ),
     hourly_paid_holiday_mins: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           '[deprecated] 有給休暇の時間休を利用した時間（分単位） ※ 削除予定のため holidays を参照してください',
         deprecated: true,
@@ -4024,6 +4180,8 @@ export const ApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     ),
     hourly_special_holiday_mins: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           '[deprecated] 特別休暇の時間休を利用した時間（分単位） ※ 削除予定のため holidays を参照してください',
         deprecated: true,
@@ -4031,7 +4189,13 @@ export const ApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     ),
     is_absence: Type.Optional(Type.Boolean({ description: '欠勤かどうか', examples: [false] })),
     is_editable: Type.Optional(Type.Boolean({ description: '勤怠データが編集可能かどうか' })),
-    lateness_mins: Type.Optional(Type.Integer({ description: '遅刻分の時間（分単位）' })),
+    lateness_mins: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '遅刻分の時間（分単位）',
+      }),
+    ),
     normal_work_clock_in_at: Type.Optional(
       Type.Union([
         Type.String({ format: 'date-time', description: '所定労働開始時刻' }),
@@ -4044,10 +4208,14 @@ export const ApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
         Type.Null(),
       ]),
     ),
-    normal_work_mins: Type.Optional(Type.Integer({ description: '所定労働時間' })),
+    normal_work_mins: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '所定労働時間' }),
+    ),
     note: Type.Optional(Type.String({ maxLength: 255, description: '勤怠メモ' })),
     paid_holiday: Type.Optional(
       Type.Number({
+        minimum: -3.4028234663852886e38,
+        maximum: 3.4028234663852886e38,
         description:
           '[deprecated] この日に対する有給取得日数。半休の場合は0.5が入ります。時間休の場合はhourly_paid_holiday_minsを所定労働時間で割った値が入るため、実際の時間を確認するにはhourly_paid_holiday_minsを参照してください。 ※ 削除予定のため holidays を参照してください',
         deprecated: true,
@@ -4070,8 +4238,15 @@ export const ApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
               examples: ['half'],
             },
           ),
-          mins: Type.Integer({ description: '年次有給休暇の休暇時間（分単位）', examples: [240] }),
+          mins: Type.Integer({
+            minimum: -2147483648,
+            maximum: 2147483647,
+            description: '年次有給休暇の休暇時間（分単位）',
+            examples: [240],
+          }),
           days: Type.Number({
+            minimum: -3.4028234663852886e38,
+            maximum: 3.4028234663852886e38,
             description: '年次有給休暇の消化日数（全休：1, 半日単位：0.5, 時間休：0）',
             examples: [0.5],
           }),
@@ -4091,6 +4266,8 @@ export const ApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     ),
     special_holiday: Type.Optional(
       Type.Number({
+        minimum: -3.4028234663852886e38,
+        maximum: 3.4028234663852886e38,
         description:
           '[deprecated] この日に対する特別休暇取得日数。半休の場合は0.5が入ります。時間休の場合はhourly_special_holiday_minsを所定労働時間で割った値が入るため、実際の時間を確認するにはhourly_special_holiday_minsを参照してください。 ※ 削除予定のため holidays を参照してください',
         deprecated: true,
@@ -4099,6 +4276,8 @@ export const ApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     special_holiday_setting_id: Type.Optional(
       Type.Union([
         Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
           description: '[deprecated] 特別休暇設定ID ※ 削除予定のため holidays を参照してください',
           deprecated: true,
         }),
@@ -4121,15 +4300,33 @@ export const ApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     ),
     total_overtime_work_mins: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           '時間外労働時間（分）（Webの勤怠登録画面にて詳細項目の「勤務時間の長さを自動で計算しない」にチェックを入れた場合0が返却されます。時間外労働時間はtotal_overtime_except_normal_work_minsを参照してください。）',
       }),
     ),
     total_prescribed_holiday_work_mins: Type.Optional(
-      Type.Integer({ description: '所定休日労働時間（分）' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '所定休日労働時間（分）',
+      }),
     ),
-    total_holiday_work_mins: Type.Optional(Type.Integer({ description: '法定休日労働時間（分）' })),
-    total_latenight_work_mins: Type.Optional(Type.Integer({ description: '深夜労働時間（分）' })),
+    total_holiday_work_mins: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '法定休日労働時間（分）',
+      }),
+    ),
+    total_latenight_work_mins: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '深夜労働時間（分）',
+      }),
+    ),
     not_auto_calc_work_time: Type.Optional(
       Type.Boolean({
         description: '勤怠登録時に勤務時間の長さを自動で計算しないかどうか',
@@ -4138,6 +4335,8 @@ export const ApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     ),
     total_excess_statutory_work_mins: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           '[deprecated] 法定内残業時間（分） ※ 削除予定のため total_overtime_within_statutory_work_mins を参照してください',
         deprecated: true,
@@ -4145,22 +4344,40 @@ export const ApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     ),
     total_latenight_excess_statutory_work_mins: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           '[deprecated] 深夜の法定内残業時間（分） ※ 削除予定のため total_latenight_overtime_within_statutory_work_mins を参照してください',
         deprecated: true,
       }),
     ),
     total_overtime_within_statutory_work_mins: Type.Optional(
-      Type.Integer({ description: '法定内残業時間（分）' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '法定内残業時間（分）',
+      }),
     ),
     total_latenight_overtime_within_statutory_work_mins: Type.Optional(
-      Type.Integer({ description: '深夜の法定内残業時間（分）' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '深夜の法定内残業時間（分）',
+      }),
     ),
     total_overtime_except_normal_work_mins: Type.Optional(
-      Type.Integer({ description: '所定外法定外労働時間（分）' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '所定外法定外労働時間（分）',
+      }),
     ),
     total_latenight_overtime_except_normal_work_mins: Type.Optional(
-      Type.Integer({ description: '深夜の所定外法定外労働時間（分）' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '深夜の所定外法定外労働時間（分）',
+      }),
     ),
   },
   { ref: 'ApiV1EmployeesWorkRecordSerializer' },
@@ -4232,9 +4449,17 @@ export const LegacyApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
         },
       ),
     ),
-    early_leaving_mins: Type.Optional(Type.Integer({ description: '早退分の時間（分単位）' })),
+    early_leaving_mins: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '早退分の時間（分単位）',
+      }),
+    ),
     half_paid_holiday_mins: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           '[deprecated] 有給休暇の半休を利用した時間（分単位） ※ 削除予定のため holidays を参照してください',
         deprecated: true,
@@ -4242,6 +4467,8 @@ export const LegacyApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     ),
     half_special_holiday_mins: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           '[deprecated] 特別休暇の半休を利用した時間（分単位） ※ 削除予定のため holidays を参照してください',
         deprecated: true,
@@ -4249,6 +4476,8 @@ export const LegacyApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     ),
     hourly_paid_holiday_mins: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           '[deprecated] 有給休暇の時間休を利用した時間（分単位） ※ 削除予定のため holidays を参照してください',
         deprecated: true,
@@ -4256,6 +4485,8 @@ export const LegacyApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     ),
     hourly_special_holiday_mins: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           '[deprecated] 特別休暇の時間休を利用した時間（分単位） ※ 削除予定のため holidays を参照してください',
         deprecated: true,
@@ -4263,7 +4494,13 @@ export const LegacyApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     ),
     is_absence: Type.Optional(Type.Boolean({ description: '欠勤かどうか', examples: [false] })),
     is_editable: Type.Optional(Type.Boolean({ description: '勤怠データが編集可能かどうか' })),
-    lateness_mins: Type.Optional(Type.Integer({ description: '遅刻分の時間（分単位）' })),
+    lateness_mins: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '遅刻分の時間（分単位）',
+      }),
+    ),
     normal_work_clock_in_at: Type.Optional(
       Type.Union([
         Type.String({ format: 'date-time', description: '所定労働開始時刻' }),
@@ -4276,10 +4513,14 @@ export const LegacyApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
         Type.Null(),
       ]),
     ),
-    normal_work_mins: Type.Optional(Type.Integer({ description: '所定労働時間' })),
+    normal_work_mins: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '所定労働時間' }),
+    ),
     note: Type.Optional(Type.String({ maxLength: 255, description: '勤怠メモ' })),
     paid_holiday: Type.Optional(
       Type.Number({
+        minimum: -3.4028234663852886e38,
+        maximum: 3.4028234663852886e38,
         description:
           '[deprecated] この日に対する有給取得日数。半休の場合は0.5が入ります。時間休の場合はhourly_paid_holiday_minsを所定労働時間で割った値が入るため、実際の時間を確認するにはhourly_paid_holiday_minsを参照してください。 ※ 削除予定のため holidays を参照してください',
         deprecated: true,
@@ -4287,6 +4528,8 @@ export const LegacyApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     ),
     special_holiday: Type.Optional(
       Type.Number({
+        minimum: -3.4028234663852886e38,
+        maximum: 3.4028234663852886e38,
         description:
           '[deprecated] この日に対する特別休暇取得日数。半休の場合は0.5が入ります。時間休の場合はhourly_special_holiday_minsを所定労働時間で割った値が入るため、実際の時間を確認するにはhourly_special_holiday_minsを参照してください。 ※ 削除予定のため holidays を参照してください',
         deprecated: true,
@@ -4295,6 +4538,8 @@ export const LegacyApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     special_holiday_setting_id: Type.Optional(
       Type.Union([
         Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
           description: '[deprecated] 特別休暇設定ID ※ 削除予定のため holidays を参照してください',
           deprecated: true,
         }),
@@ -4317,15 +4562,33 @@ export const LegacyApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     ),
     total_overtime_work_mins: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           '時間外労働時間（分）（Webの勤怠登録画面にて詳細項目の「勤務時間の長さを自動で計算しない」にチェックを入れた場合0が返却されます。時間外労働時間はtotal_overtime_except_normal_work_minsを参照してください。）',
       }),
     ),
     total_prescribed_holiday_work_mins: Type.Optional(
-      Type.Integer({ description: '所定休日労働時間（分）' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '所定休日労働時間（分）',
+      }),
     ),
-    total_holiday_work_mins: Type.Optional(Type.Integer({ description: '法定休日労働時間（分）' })),
-    total_latenight_work_mins: Type.Optional(Type.Integer({ description: '深夜労働時間（分）' })),
+    total_holiday_work_mins: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '法定休日労働時間（分）',
+      }),
+    ),
+    total_latenight_work_mins: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '深夜労働時間（分）',
+      }),
+    ),
     not_auto_calc_work_time: Type.Optional(
       Type.Boolean({
         description: '勤怠登録時に勤務時間の長さを自動で計算しないかどうか',
@@ -4334,6 +4597,8 @@ export const LegacyApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     ),
     total_excess_statutory_work_mins: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           '[deprecated] 法定内残業時間（分） ※ 削除予定のため total_overtime_within_statutory_work_mins を参照してください',
         deprecated: true,
@@ -4341,22 +4606,40 @@ export const LegacyApiV1EmployeesWorkRecordSerializerSchema = Type.Object(
     ),
     total_latenight_excess_statutory_work_mins: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           '[deprecated] 深夜の法定内残業時間（分） ※ 削除予定のため total_latenight_overtime_within_statutory_work_mins を参照してください',
         deprecated: true,
       }),
     ),
     total_overtime_within_statutory_work_mins: Type.Optional(
-      Type.Integer({ description: '法定内残業時間（分）' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '法定内残業時間（分）',
+      }),
     ),
     total_latenight_overtime_within_statutory_work_mins: Type.Optional(
-      Type.Integer({ description: '深夜の法定内残業時間（分）' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '深夜の法定内残業時間（分）',
+      }),
     ),
     total_overtime_except_normal_work_mins: Type.Optional(
-      Type.Integer({ description: '所定外法定外労働時間（分）' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '所定外法定外労働時間（分）',
+      }),
     ),
     total_latenight_overtime_except_normal_work_mins: Type.Optional(
-      Type.Integer({ description: '深夜の所定外法定外労働時間（分）' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '深夜の所定外法定外労働時間（分）',
+      }),
     ),
   },
   { ref: 'LegacyApiV1EmployeesWorkRecordSerializer' },
@@ -4368,47 +4651,131 @@ export type LegacyApiV1EmployeesWorkRecordSerializer = Static<
 
 export const ApiV1EmployeesWorkRecordSummarySerializerSchema = Type.Object(
   {
-    year: Type.Optional(Type.Integer({ description: '給与支払い年' })),
+    year: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '給与支払い年' }),
+    ),
     month: Type.Optional(Type.Integer({ minimum: 1, maximum: 12, description: '給与支払い月' })),
     start_date: Type.Optional(Type.String({ format: 'date', description: '集計開始日' })),
     end_date: Type.Optional(Type.String({ format: 'date', description: '集計終了日' })),
-    work_days: Type.Optional(Type.Number({ description: '労働日数' })),
-    total_work_mins: Type.Optional(Type.Integer({ description: '総勤務時間（分）' })),
-    total_normal_work_mins: Type.Optional(Type.Integer({ description: '所定内労働時間（分）' })),
+    work_days: Type.Optional(
+      Type.Number({
+        minimum: -3.4028234663852886e38,
+        maximum: 3.4028234663852886e38,
+        description: '労働日数',
+      }),
+    ),
+    total_work_mins: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '総勤務時間（分）' }),
+    ),
+    total_normal_work_mins: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '所定内労働時間（分）',
+      }),
+    ),
     total_excess_statutory_work_mins: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           '[deprecated] 給与計算に用いられる法定内残業時間（分） ※ 削除予定のため total_overtime_within_statutory_work_mins を参照してください',
         deprecated: true,
       }),
     ),
     total_overtime_within_statutory_work_mins: Type.Optional(
-      Type.Integer({ description: '給与計算に用いられる法定内残業時間（分）' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '給与計算に用いられる法定内残業時間（分）',
+      }),
     ),
     total_overtime_except_normal_work_mins: Type.Optional(
-      Type.Integer({ description: '所定外法定外労働時間' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '所定外法定外労働時間',
+      }),
     ),
     total_overtime_within_normal_work_mins: Type.Optional(
-      Type.Integer({ description: '所定内法定外労働時間（裁量労働制の場合はみなしベース）' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '所定内法定外労働時間（裁量労働制の場合はみなしベース）',
+      }),
     ),
     total_prescribed_holiday_work_mins: Type.Optional(
-      Type.Integer({ description: '所定休日労働時間（分）' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '所定休日労働時間（分）',
+      }),
     ),
-    total_holiday_work_mins: Type.Optional(Type.Integer({ description: '法定休日労働時間（分）' })),
+    total_holiday_work_mins: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '法定休日労働時間（分）',
+      }),
+    ),
     total_latenight_work_mins: Type.Optional(
-      Type.Integer({ description: '深夜労働allow(company)時間（分）' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '深夜労働allow(company)時間（分）',
+      }),
     ),
-    num_absences: Type.Optional(Type.Number({ description: '欠勤日数' })),
-    num_paid_holidays: Type.Optional(Type.Number({ description: '有給取得日数' })),
+    num_absences: Type.Optional(
+      Type.Number({
+        minimum: -3.4028234663852886e38,
+        maximum: 3.4028234663852886e38,
+        description: '欠勤日数',
+      }),
+    ),
+    num_paid_holidays: Type.Optional(
+      Type.Number({
+        minimum: -3.4028234663852886e38,
+        maximum: 3.4028234663852886e38,
+        description: '有給取得日数',
+      }),
+    ),
     num_paid_holidays_and_hours: Type.Optional(ApiV1HolidaysAndHoursSerializerSchema),
-    num_paid_holidays_left: Type.Optional(Type.Number({ description: '有給残日数' })),
+    num_paid_holidays_left: Type.Optional(
+      Type.Number({
+        minimum: -3.4028234663852886e38,
+        maximum: 3.4028234663852886e38,
+        description: '有給残日数',
+      }),
+    ),
     num_paid_holidays_and_hours_left: Type.Optional(ApiV1HolidaysAndHoursSerializerSchema),
-    num_substitute_holidays_used: Type.Optional(Type.Number({ description: '振替休日の使用日数' })),
-    num_compensatory_holidays_used: Type.Optional(Type.Number({ description: '代休の使用日数' })),
-    num_special_holidays_used: Type.Optional(Type.Number({ description: '特別休暇の使用日数' })),
+    num_substitute_holidays_used: Type.Optional(
+      Type.Number({
+        minimum: -3.4028234663852886e38,
+        maximum: 3.4028234663852886e38,
+        description: '振替休日の使用日数',
+      }),
+    ),
+    num_compensatory_holidays_used: Type.Optional(
+      Type.Number({
+        minimum: -3.4028234663852886e38,
+        maximum: 3.4028234663852886e38,
+        description: '代休の使用日数',
+      }),
+    ),
+    num_special_holidays_used: Type.Optional(
+      Type.Number({
+        minimum: -3.4028234663852886e38,
+        maximum: 3.4028234663852886e38,
+        description: '特別休暇の使用日数',
+      }),
+    ),
     num_special_holidays_and_hours_used: Type.Optional(ApiV1HolidaysAndHoursSerializerSchema),
     total_lateness_and_early_leaving_mins: Type.Optional(
-      Type.Integer({ description: '遅刻早退時間（分）' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '遅刻早退時間（分）',
+      }),
     ),
     multi_hourly_wages: Type.Optional(
       Type.Array(ApiV1EmployeesEmployeeMultiHourlyWageWorkRecordSummarySerializerSchema, {
@@ -4425,11 +4792,16 @@ export const ApiV1EmployeesWorkRecordSummarySerializerSchema = Type.Object(
       ),
     ),
     total_shortage_work_mins: Type.Optional(
-      Type.Union([Type.Integer({ description: '不足時間（分）' }), Type.Null()]),
+      Type.Union([
+        Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '不足時間（分）' }),
+        Type.Null(),
+      ]),
     ),
     total_deemed_paid_excess_statutory_work_mins: Type.Optional(
       Type.Union([
         Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
           description:
             '[deprecated] みなし外の法定内残業時間（分） ※ 削除予定のため total_deemed_paid_overtime_within_statutory_work_mins を参照してください',
           deprecated: true,
@@ -4438,10 +4810,24 @@ export const ApiV1EmployeesWorkRecordSummarySerializerSchema = Type.Object(
       ]),
     ),
     total_deemed_paid_overtime_within_statutory_work_mins: Type.Optional(
-      Type.Union([Type.Integer({ description: 'みなし外の法定内残業時間（分）' }), Type.Null()]),
+      Type.Union([
+        Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
+          description: 'みなし外の法定内残業時間（分）',
+        }),
+        Type.Null(),
+      ]),
     ),
     total_deemed_paid_overtime_except_normal_work_mins: Type.Optional(
-      Type.Union([Type.Integer({ description: 'みなし外の時間外労働時間（分）' }), Type.Null()]),
+      Type.Union([
+        Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
+          description: 'みなし外の時間外労働時間（分）',
+        }),
+        Type.Null(),
+      ]),
     ),
   },
   { ref: 'ApiV1EmployeesWorkRecordSummarySerializer' },
@@ -4631,7 +5017,14 @@ export type ApiV1EmployeesBasicPayRuleUpdateRequestSerializer = Static<
 
 export const ApiV1EmployeeProfileCustomFieldSerializerSchema = Type.Object(
   {
-    id: Type.Optional(Type.Integer({ description: 'カスタム項目ID', examples: [1] })),
+    id: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'カスタム項目ID',
+        examples: [1],
+      }),
+    ),
     field_type: Type.Optional(
       Type.Union(
         [
@@ -4678,7 +5071,14 @@ export type ApiV1EmployeeProfileCustomFieldSerializer = Static<
 
 export const ApiV1ProfileCustomFieldGroupSerializerSchema = Type.Object(
   {
-    id: Type.Optional(Type.Integer({ description: 'グループID', examples: [1] })),
+    id: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'グループID',
+        examples: [1],
+      }),
+    ),
     name: Type.Optional(Type.String({ description: 'グループ名', examples: ['資格取得結果'] })),
     profile_custom_field_rules: Type.Optional(
       Type.Array(ApiV1EmployeeProfileCustomFieldSerializerSchema, { description: 'カスタム項目' }),
@@ -5195,6 +5595,7 @@ export const ApiV1EmployeesWorkRecordsControllerUpdateBodySchema = Type.Object(
           mins: Type.Optional(
             Type.Integer({
               minimum: 0,
+              maximum: 2147483647,
               description:
                 '有給休暇を利用した時間（分単位） ※ 全休の場合や午前休、午後休の場合にはこちらの値は参照されません',
             }),
@@ -5962,8 +6363,16 @@ export const ApiV1WorkTimeIndexResponseParamsSchema = Type.Object(
         { description: '勤務時間のリスト\n  - 登録されている全ての勤務時間のリストを返します。' },
       ),
     ),
-    lateness_mins: Type.Integer({ description: '遅刻分の時間（分単位）' }),
-    early_leaving_mins: Type.Integer({ description: '早退分の時間（分単位）' }),
+    lateness_mins: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: '遅刻分の時間（分単位）',
+    }),
+    early_leaving_mins: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: '早退分の時間（分単位）',
+    }),
     break_records: Type.Optional(
       Type.Array(
         Type.Object({
@@ -6097,8 +6506,16 @@ export const ApiV1WorkTimeResponseParamsSchema = Type.Object(
         description: '勤務時間のリスト\n  - 登録されている全ての勤務時間のリストを返します。',
       }),
     ),
-    lateness_mins: Type.Integer({ description: '遅刻分の時間（分単位）' }),
-    early_leaving_mins: Type.Integer({ description: '早退分の時間（分単位）' }),
+    lateness_mins: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: '遅刻分の時間（分単位）',
+    }),
+    early_leaving_mins: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: '早退分の時間（分単位）',
+    }),
     break_records: Type.Optional(Type.Array(Type.Unknown(), { description: '休憩時間のリスト' })),
     issue_date: Type.String({
       format: 'date',
@@ -7077,7 +7494,9 @@ export type ApiV1ApprovalFlowRouteResponse = Static<typeof ApiV1ApprovalFlowRout
 
 export const ApiV1EmployeeYearendAdjustmentParamsSchema = Type.Object(
   {
-    employee_id: Type.Optional(Type.Integer({ description: '従業員ID' })),
+    employee_id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '従業員ID' }),
+    ),
     num: Type.Optional(Type.String({ description: '従業員番号' })),
     employee_display_name: Type.Optional(Type.String({ description: '従業員名' })),
     is_not_adjust: Type.Optional(
@@ -7254,7 +7673,9 @@ export type ApiV1EmployeeYearendAdjustmentControllerUpdateEmployeeBody = Static<
 
 export const ApiV1EmployeeYearendAdjustmentEmployeeSerializerSchema = Type.Object(
   {
-    employee_id: Type.Optional(Type.Integer({ description: '従業員ID' })),
+    employee_id: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: '従業員ID' }),
+    ),
     num: Type.Optional(
       Type.String({
         description:
@@ -7421,7 +7842,14 @@ export type ApiV1EmployeeYearendAdjustmentControllerUpdateEmployeeResponse = Sta
 
 export const ApiV1EmployeeYearendAdjustmentDependentSerializerSchema = Type.Object(
   {
-    id: Type.Optional(Type.Integer({ description: '家族情報ID', examples: [1] })),
+    id: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: '家族情報ID',
+        examples: [1],
+      }),
+    ),
     last_name: Type.Optional(
       Type.String({ maxLength: 255, description: '姓 null不可', examples: ['山田'] }),
     ),
@@ -9438,11 +9866,24 @@ export const ApiV1EmployeesGroupMembershipsIndexSerializerSchema = Type.Object(
           [Type.Literal('unspecified'), Type.Literal('sub_duty'), Type.Literal('main_duty')],
           { description: '主務', examples: ['main_duty'] },
         ),
-        group_id: Type.Integer({ description: '部門ID', examples: [10] }),
+        group_id: Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
+          description: '部門ID',
+          examples: [10],
+        }),
         group_code: Type.String({ description: '部門コード', examples: ['group2'] }),
         group_name: Type.String({ description: '部門名称', examples: ['営業部'] }),
         position_id: Type.Optional(
-          Type.Union([Type.Integer({ description: '役職ID', examples: [1] }), Type.Null()]),
+          Type.Union([
+            Type.Integer({
+              minimum: -2147483648,
+              maximum: 2147483647,
+              description: '役職ID',
+              examples: [1],
+            }),
+            Type.Null(),
+          ]),
         ),
         position_code: Type.Optional(
           Type.Union([
@@ -9455,7 +9896,12 @@ export const ApiV1EmployeesGroupMembershipsIndexSerializerSchema = Type.Object(
         ),
       }),
     ),
-    total_count: Type.Integer({ description: '合計件数', examples: [1] }),
+    total_count: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: '合計件数',
+      examples: [1],
+    }),
   },
   { ref: 'ApiV1EmployeesGroupMembershipsIndexSerializer' },
 )
@@ -9467,7 +9913,11 @@ export type ApiV1EmployeesGroupMembershipsIndexSerializer = Static<
 export const ApiV1AllowanceSerializerSchema = Type.Object(
   {
     id: Type.Integer({ description: 'その他手当ID' }),
-    company_id: Type.Integer({ description: '事業所ID' }),
+    company_id: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: '事業所ID',
+    }),
     name: Type.String({ description: 'その他手当名' }),
     description: Type.Optional(Type.Union([Type.String({ description: '説明' }), Type.Null()])),
     frequency: Type.Union(
@@ -9646,7 +10096,11 @@ export type ApiV1AllowanceResponse = Static<typeof ApiV1AllowanceResponseSchema>
 export const ApiV1DeductionSerializerSchema = Type.Object(
   {
     id: Type.Integer({ description: '控除ID' }),
-    company_id: Type.Integer({ description: '事業所ID' }),
+    company_id: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: '事業所ID',
+    }),
     name: Type.String({ description: '控除名' }),
     description: Type.Optional(Type.Union([Type.String({ description: '説明' }), Type.Null()])),
     frequency: Type.Union(

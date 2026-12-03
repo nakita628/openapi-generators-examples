@@ -13,12 +13,16 @@ export const petHandler = new Hono()
         id: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ examples: ['10'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         name: Type.String({ examples: ['doggie'] }),
@@ -27,12 +31,16 @@ export const petHandler = new Hono()
             id: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.Refine(
+                    Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) >= -9223372036854775808n,
+                    () => 'must be >= -9223372036854775808',
+                  ),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
             ),
             name: Type.Optional(Type.String({ examples: ['Dogs'] })),
@@ -45,12 +53,16 @@ export const petHandler = new Hono()
               id: Type.Optional(
                 Codec(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.Refine(
+                      Type.String({ pattern: '^-?\\d+$' }),
+                      (value) => BigInt(value) >= -9223372036854775808n,
+                      () => 'must be >= -9223372036854775808',
+                    ),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               name: Type.Optional(Type.String()),
@@ -75,12 +87,16 @@ export const petHandler = new Hono()
         id: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ examples: ['10'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         name: Type.String({ examples: ['doggie'] }),
@@ -89,12 +105,16 @@ export const petHandler = new Hono()
             id: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.Refine(
+                    Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) >= -9223372036854775808n,
+                    () => 'must be >= -9223372036854775808',
+                  ),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
             ),
             name: Type.Optional(Type.String({ examples: ['Dogs'] })),
@@ -107,12 +127,16 @@ export const petHandler = new Hono()
               id: Type.Optional(
                 Codec(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.Refine(
+                      Type.String({ pattern: '^-?\\d+$' }),
+                      (value) => BigInt(value) >= -9223372036854775808n,
+                      () => 'must be >= -9223372036854775808',
+                    ),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               name: Type.Optional(Type.String()),
@@ -154,12 +178,16 @@ export const petHandler = new Hono()
       Type.Object({
         petId: Codec(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-            (value) => Number.isSafeInteger(Number(value)),
-            () => 'must be a safe integer',
+            Type.Refine(
+              Type.String({ pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) >= -9223372036854775808n,
+              () => 'must be >= -9223372036854775808',
+            ),
+            (value) => BigInt(value) <= 9223372036854775807n,
+            () => 'must be <= 9223372036854775807',
           ),
         )
-          .Decode((value) => Number(value))
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
       }),
     ),
@@ -172,12 +200,16 @@ export const petHandler = new Hono()
       Type.Object({
         petId: Codec(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-            (value) => Number.isSafeInteger(Number(value)),
-            () => 'must be a safe integer',
+            Type.Refine(
+              Type.String({ pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) >= -9223372036854775808n,
+              () => 'must be >= -9223372036854775808',
+            ),
+            (value) => BigInt(value) <= 9223372036854775807n,
+            () => 'must be <= 9223372036854775807',
           ),
         )
-          .Decode((value) => Number(value))
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
       }),
     ),
@@ -194,12 +226,16 @@ export const petHandler = new Hono()
       Type.Object({
         petId: Codec(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-            (value) => Number.isSafeInteger(Number(value)),
-            () => 'must be a safe integer',
+            Type.Refine(
+              Type.String({ pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) >= -9223372036854775808n,
+              () => 'must be >= -9223372036854775808',
+            ),
+            (value) => BigInt(value) <= 9223372036854775807n,
+            () => 'must be <= 9223372036854775807',
           ),
         )
-          .Decode((value) => Number(value))
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
       }),
     ),
@@ -213,12 +249,16 @@ export const petHandler = new Hono()
       Type.Object({
         petId: Codec(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-            (value) => Number.isSafeInteger(Number(value)),
-            () => 'must be a safe integer',
+            Type.Refine(
+              Type.String({ pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) >= -9223372036854775808n,
+              () => 'must be >= -9223372036854775808',
+            ),
+            (value) => BigInt(value) <= 9223372036854775807n,
+            () => 'must be <= 9223372036854775807',
           ),
         )
-          .Decode((value) => Number(value))
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
       }),
     ),

@@ -19,18 +19,18 @@ export const costBudgetsHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
-            (value) => Number(value) <= 9223372036854776000,
-            () => 'must be <= 9223372036854776000',
+            (value) => BigInt(value) <= 9223372036854775808n,
+            () => 'must be <= 9223372036854775808',
           ),
         )
-          .Decode((value) => Number(value))
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
         type: Type.Optional(
           Type.Union(
@@ -46,38 +46,30 @@ export const costBudgetsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= -999999999999,
+                Type.String({ examples: ['100'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -999999999999n,
                 () => 'must be >= -999999999999',
               ),
-              (value) => Number(value) <= 999999999999,
+              (value) => BigInt(value) <= 999999999999n,
               () => 'must be <= 999999999999',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         end_amount_excluding_tax: Type.Optional(
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= -999999999999,
+                Type.String({ examples: ['1000'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -999999999999n,
                 () => 'must be >= -999999999999',
               ),
-              (value) => Number(value) <= 999999999999,
+              (value) => BigInt(value) <= 999999999999n,
               () => 'must be <= 999999999999',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         start_date_period: Type.Optional(Type.String({ format: 'date', examples: ['2025-04-01'] })),
@@ -91,76 +83,60 @@ export const costBudgetsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= -99999999,
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -99999999n,
                 () => 'must be >= -99999999',
               ),
-              (value) => Number(value) <= 99999999,
+              (value) => BigInt(value) <= 99999999n,
               () => 'must be <= 99999999',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         end_quantity: Type.Optional(
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= -99999999,
+                Type.String({ examples: ['100'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -99999999n,
                 () => 'must be >= -99999999',
               ),
-              (value) => Number(value) <= 99999999,
+              (value) => BigInt(value) <= 99999999n,
               () => 'must be <= 99999999',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         start_unit_price: Type.Optional(
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= -999999999999,
+                Type.String({ examples: ['100'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -999999999999n,
                 () => 'must be >= -999999999999',
               ),
-              (value) => Number(value) <= 999999999999,
+              (value) => BigInt(value) <= 999999999999n,
               () => 'must be <= 999999999999',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         end_unit_price: Type.Optional(
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= -999999999999,
+                Type.String({ examples: ['10000'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -999999999999n,
                 () => 'must be >= -999999999999',
               ),
-              (value) => Number(value) <= 999999999999,
+              (value) => BigInt(value) <= 999999999999n,
               () => 'must be <= 999999999999',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         'charge_employee_ids[]': Type.Optional(
@@ -169,18 +145,18 @@ export const costBudgetsHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['1001'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         ),
@@ -195,18 +171,18 @@ export const costBudgetsHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['67890'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         ),
@@ -216,18 +192,18 @@ export const costBudgetsHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['1001'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         ),
@@ -237,18 +213,18 @@ export const costBudgetsHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['1002'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         ),
@@ -258,18 +234,18 @@ export const costBudgetsHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['67890'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         ),
@@ -279,18 +255,18 @@ export const costBudgetsHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['2001'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         ),
@@ -300,18 +276,18 @@ export const costBudgetsHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['12345'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         ),
@@ -321,18 +297,18 @@ export const costBudgetsHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['12345'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         ),
@@ -342,18 +318,18 @@ export const costBudgetsHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['12345'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         ),
@@ -442,18 +418,18 @@ export const costBudgetsHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
-            (value) => Number(value) <= 9223372036854776000,
-            () => 'must be <= 9223372036854776000',
+            (value) => BigInt(value) <= 9223372036854775808n,
+            () => 'must be <= 9223372036854775808',
           ),
         )
-          .Decode((value) => Number(value))
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
       }),
     ),

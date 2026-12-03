@@ -361,7 +361,14 @@ import {
   APIEntitiesWikiAttachmentSchema,
   APIEntitiesWikiPageBasicSchema,
   APIEntitiesWikiPageSchema,
+  APIEntitiesWorkItemBasicSchema,
   APIEntitiesWorkItemSchema,
+  APIEntitiesWorkItemsEmailParticipantSchema,
+  APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema,
+  APIEntitiesWorkItemsFeaturesFeatureFlagSchema,
+  APIEntitiesWorkItemsFeaturesRelatedBranchSchema,
+  APIEntitiesWorkItemsLinkedResourceSchema,
+  APIEntitiesWorkItemsLinkedWorkItemSchema,
   APIVsCodeSettingsEntitiesVsCodeManifestSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingReferenceSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingSchema,
@@ -1102,6 +1109,14 @@ export const apiRouter = t.router({
           .array(z.string())
           .nullable()
           .meta({ description: 'Live channel membership of the checkpoint.' })
+          .exactOptional(),
+        consumed_message_ids: z
+          .array(z.string())
+          .nullable()
+          .meta({
+            description:
+              'The `correlation_id` values of the mailbox messages that this checkpoint contains, at most 100. The checkpoint is stored only if each one is a `queued` or `consumed` mailbox message of the workflow.',
+          })
           .exactOptional(),
         channel_blobs: z
           .array(
@@ -6455,6 +6470,45 @@ export const apiRouter = t.router({
     }),
   getApiV4ProjectsIdDependencyProxyPackagesMavenPathFileName: t.procedure
     .input(z.object({ id: z.xor([z.string(), z.int()]), file_name: z.string(), path: z.string() }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlags: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesFeatureFlagSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlags: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesFeatureFlagSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidFeatureFlags: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesFeatureFlagSchema))
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -14012,6 +14066,3771 @@ export const apiRouter = t.router({
   postApiV4ProjectsIdWikisAttachments: t.procedure
     .input(z.object({ id: z.xor([z.string(), z.int()]) }))
     .output(APIEntitiesWikiAttachmentSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipants: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        fields: z.string().nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsEmailParticipantSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipants: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        fields: z.string().nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsEmailParticipantSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidEmailParticipants: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        fields: z.string().nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsEmailParticipantSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        note_id: z.int(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        note_id: z.int(),
+        body: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+          })
+          .exactOptional(),
+        resolved: z
+          .boolean()
+          .meta({
+            description:
+              'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        note_id: z.int(),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        note_id: z.int(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        note_id: z.int(),
+        body: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+          })
+          .exactOptional(),
+        resolved: z
+          .boolean()
+          .meta({
+            description:
+              'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        note_id: z.int(),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        note_id: z.int(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        note_id: z.int(),
+        body: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+          })
+          .exactOptional(),
+        resolved: z
+          .boolean()
+          .meta({
+            description:
+              'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        note_id: z.int(),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        sort: z.enum(['asc', 'desc']).nullable().default('asc').exactOptional(),
+        activity_filter: z
+          .enum(['all_notes', 'only_comments', 'only_activity'])
+          .nullable()
+          .default('all_notes')
+          .exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesDiscussionSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        internal: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Internal note flag, default is false' })
+          .exactOptional(),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        resolved: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Mark discussion resolved/unresolved' }),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        sort: z.enum(['asc', 'desc']).nullable().default('asc').exactOptional(),
+        activity_filter: z
+          .enum(['all_notes', 'only_comments', 'only_activity'])
+          .nullable()
+          .default('all_notes')
+          .exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesDiscussionSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        internal: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Internal note flag, default is false' })
+          .exactOptional(),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        resolved: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Mark discussion resolved/unresolved' }),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        sort: z.enum(['asc', 'desc']).nullable().default('asc').exactOptional(),
+        activity_filter: z
+          .enum(['all_notes', 'only_comments', 'only_activity'])
+          .nullable()
+          .default('all_notes')
+          .exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesDiscussionSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        internal: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Internal note flag, default is false' })
+          .exactOptional(),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        discussion_id: z.string(),
+        resolved: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Mark discussion resolved/unresolved' }),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        order_by: z
+          .enum(['created_at', 'updated_at'])
+          .nullable()
+          .default('created_at')
+          .exactOptional(),
+        sort: z.enum(['asc', 'desc']).nullable().default('asc').exactOptional(),
+        activity_filter: z
+          .enum(['all_notes', 'only_comments', 'only_activity'])
+          .nullable()
+          .default('all_notes')
+          .exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        internal: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Internal note flag, default is false' })
+          .exactOptional(),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(z.object({ id: z.xor([z.string(), z.int()]), work_item_iid: z.int(), note_id: z.int() }))
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        note_id: z.int(),
+        body: z.string().min(1).meta({ description: 'The content of a note' }),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(z.object({ id: z.xor([z.string(), z.int()]), work_item_iid: z.int(), note_id: z.int() }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        order_by: z
+          .enum(['created_at', 'updated_at'])
+          .nullable()
+          .default('created_at')
+          .exactOptional(),
+        sort: z.enum(['asc', 'desc']).nullable().default('asc').exactOptional(),
+        activity_filter: z
+          .enum(['all_notes', 'only_comments', 'only_activity'])
+          .nullable()
+          .default('all_notes')
+          .exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        internal: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Internal note flag, default is false' })
+          .exactOptional(),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(z.object({ id: z.xor([z.string(), z.int()]), work_item_iid: z.int(), note_id: z.int() }))
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        note_id: z.int(),
+        body: z.string().min(1).meta({ description: 'The content of a note' }),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(z.object({ id: z.xor([z.string(), z.int()]), work_item_iid: z.int(), note_id: z.int() }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        order_by: z
+          .enum(['created_at', 'updated_at'])
+          .nullable()
+          .default('created_at')
+          .exactOptional(),
+        sort: z.enum(['asc', 'desc']).nullable().default('asc').exactOptional(),
+        activity_filter: z
+          .enum(['all_notes', 'only_comments', 'only_activity'])
+          .nullable()
+          .default('all_notes')
+          .exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        internal: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Internal note flag, default is false' })
+          .exactOptional(),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(z.object({ id: z.xor([z.string(), z.int()]), work_item_iid: z.int(), note_id: z.int() }))
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        note_id: z.int(),
+        body: z.string().min(1).meta({ description: 'The content of a note' }),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(z.object({ id: z.xor([z.string(), z.int()]), work_item_iid: z.int(), note_id: z.int() }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodos: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        state: z.enum(['pending', 'done']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesTodoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodos: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        state: z.enum(['pending', 'done']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesTodoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodos: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        state: z.enum(['pending', 'done']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesTodoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequests: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesMergeRequestBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequests: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesMergeRequestBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequests: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesMergeRequestBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranches: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesRelatedBranchSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranches: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesRelatedBranchSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidRelatedBranches: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesRelatedBranchSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequests: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequests: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequests: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidAwardEmoji: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesAwardEmojiSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidAwardEmoji: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesAwardEmojiSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidAwardEmoji: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesAwardEmojiSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidLinkedResources: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsLinkedResourceSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidLinkedResources: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsLinkedResourceSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidLinkedResources: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsLinkedResourceSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidLinkedItems: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+        state: z.enum(['opened', 'closed']).nullable().exactOptional(),
+        link_type: z.enum(['relates_to', 'blocks', 'is_blocked_by']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsLinkedWorkItemSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidLinkedItems: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+        state: z.enum(['opened', 'closed']).nullable().exactOptional(),
+        link_type: z.enum(['relates_to', 'blocks', 'is_blocked_by']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsLinkedWorkItemSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidLinkedItems: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+        state: z.enum(['opened', 'closed']).nullable().exactOptional(),
+        link_type: z.enum(['relates_to', 'blocks', 'is_blocked_by']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsLinkedWorkItemSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidChildren: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+        state: z.enum(['opened', 'closed']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        child_id: z.int(),
+        move_before_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+          })
+          .exactOptional(),
+        move_after_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      z.object({ id: z.xor([z.string(), z.int()]), work_item_iid: z.int(), child_id: z.int() }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      z.object({ id: z.xor([z.string(), z.int()]), work_item_iid: z.int(), child_id: z.int() }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidChildren: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+        state: z.enum(['opened', 'closed']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        child_id: z.int(),
+        move_before_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+          })
+          .exactOptional(),
+        move_after_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      z.object({ id: z.xor([z.string(), z.int()]), work_item_iid: z.int(), child_id: z.int() }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      z.object({ id: z.xor([z.string(), z.int()]), work_item_iid: z.int(), child_id: z.int() }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidChildren: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+        state: z.enum(['opened', 'closed']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        child_id: z.int(),
+        move_before_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+          })
+          .exactOptional(),
+        move_after_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      z.object({ id: z.xor([z.string(), z.int()]), work_item_iid: z.int(), child_id: z.int() }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      z.object({ id: z.xor([z.string(), z.int()]), work_item_iid: z.int(), child_id: z.int() }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIid: t.procedure
+    .input(z.object({ id: z.xor([z.string(), z.int()]), work_item_iid: z.int() }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchApiV4NamespacesIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        title: z
+          .string()
+          .nullable()
+          .meta({ description: 'Title of the work item.' })
+          .exactOptional(),
+        confidential: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Whether the work item is confidential.' })
+          .exactOptional(),
+        state_event: z
+          .enum(['close', 'reopen'])
+          .nullable()
+          .meta({ description: 'Close or reopen the work item. Supported values: close, reopen.' })
+          .exactOptional(),
+        lock_version: z
+          .int()
+          .min(0)
+          .max(2147483647)
+          .meta({
+            description:
+              'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+          })
+          .exactOptional(),
+        features: z
+          .object({
+            description: z
+              .object({
+                description: z
+                  .string()
+                  .nullable()
+                  .meta({ description: 'Description text for the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for description feature.' })
+              .exactOptional(),
+            assignees: z
+              .object({
+                assignee_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for assignees feature.' })
+              .exactOptional(),
+            labels: z
+              .object({
+                add_label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' })
+                  .exactOptional(),
+                remove_label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to remove from the work item. Maximum 30.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for labels feature.' })
+              .exactOptional(),
+            milestone: z
+              .object({
+                milestone_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for milestone feature.' })
+              .exactOptional(),
+            hierarchy: z
+              .object({
+                parent_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the parent work item. Null to remove the association.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for hierarchy feature.' })
+              .exactOptional(),
+            start_and_due_date: z
+              .object({
+                start_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Start date for the work item.' })
+                  .exactOptional(),
+                due_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Due date for the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for start and due date feature.' })
+              .exactOptional(),
+            crm_contacts: z
+              .object({
+                contact_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+                operation_mode: z
+                  .enum(['REPLACE', 'APPEND', 'REMOVE'])
+                  .nullable()
+                  .default('REPLACE')
+                  .meta({
+                    description:
+                      'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for CRM contacts feature.' })
+              .exactOptional(),
+            notes: z
+              .object({
+                discussion_locked: z
+                  .boolean()
+                  .nullable()
+                  .meta({ description: 'Whether discussion is locked on the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for notes feature.' })
+              .exactOptional(),
+            notifications: z
+              .object({
+                subscribed: z
+                  .boolean()
+                  .nullable()
+                  .meta({ description: 'Desired state of the subscription.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for notifications feature.' })
+              .exactOptional(),
+            current_user_todos: z
+              .object({
+                action: z
+                  .enum(['mark_as_done', 'add'])
+                  .meta({
+                    description:
+                      'Action for the to-do update. Supported values: mark_as_done, add.',
+                  }),
+                todo_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for current user todos feature.' })
+              .exactOptional(),
+            award_emoji: z
+              .object({
+                action: z
+                  .enum(['add', 'remove', 'toggle'])
+                  .meta({
+                    description:
+                      'Action for the award emoji update. Supported values: add, remove, toggle.',
+                  }),
+                name: z.string().nullable().meta({ description: 'Name of the emoji.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for award emoji feature.' })
+              .exactOptional(),
+            time_tracking: z
+              .object({
+                time_estimate: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Time estimate in human readable format. For example: 1h 30m.',
+                  })
+                  .exactOptional(),
+                timelog: z
+                  .object({
+                    time_spent: z
+                      .string()
+                      .nullable()
+                      .meta({
+                        description:
+                          'Amount of time spent in human readable format. For example: 1h 30m.',
+                      }),
+                    spent_at: z.iso
+                      .datetime({ offset: true })
+                      .nullable()
+                      .meta({
+                        description:
+                          'Timestamp of when the time was spent. Defaults to current timestamp.',
+                      })
+                      .exactOptional(),
+                    summary: z
+                      .string()
+                      .nullable()
+                      .meta({ description: 'Summary of how the time was spent.' })
+                      .exactOptional(),
+                  })
+                  .nullable()
+                  .meta({ description: 'Timelog entry for time spent.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for time tracking feature.' })
+              .exactOptional(),
+            color: z
+              .object({
+                color: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Color of the work item as a hex code (for example, "#e24329").',
+                  }),
+              })
+              .nullable()
+              .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            health_status: z
+              .object({
+                health_status: z
+                  .enum(['on_track', 'needs_attention', 'at_risk'])
+                  .nullable()
+                  .meta({
+                    description: 'Health status. Values: on_track, needs_attention, or at_risk.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for health status feature. Ultimate only.' })
+              .exactOptional(),
+            iteration: z
+              .object({
+                iteration_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the iteration to assign to the work item. Null to unset.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            weight: z
+              .object({
+                weight: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Weight of the work item. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            progress: z
+              .object({
+                current_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Current progress value of the work item.' }),
+                start_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Start value of the work item.' })
+                  .exactOptional(),
+                end_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'End value of the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for progress feature. Ultimate only.' })
+              .exactOptional(),
+            verification_status: z
+              .object({
+                verification_status: z
+                  .enum(['passed', 'failed'])
+                  .meta({ description: 'Verification status of the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for verification status feature. Ultimate only.' })
+              .exactOptional(),
+            status: z
+              .object({
+                status_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            agent_plan: z
+              .object({
+                content: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Content of the agent plan.' })
+                  .exactOptional(),
+                readiness_score: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Readiness score of the agent plan (0-100).' })
+                  .exactOptional(),
+                readiness_score_feedback: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Markdown feedback explaining the readiness score.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for agent plan feature.' })
+              .exactOptional(),
+            custom_fields: z
+              .array(
+                z.object({
+                  custom_field_id: z
+                    .int()
+                    .nullable()
+                    .meta({ description: 'Numeric ID of the custom field.' })
+                    .exactOptional(),
+                  text_value: z
+                    .string()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with text type.' })
+                    .exactOptional(),
+                  number_value: z
+                    .number()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with number type.' })
+                    .exactOptional(),
+                  date_value: z.iso
+                    .date()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with date type.' })
+                    .exactOptional(),
+                  selected_option_ids: z
+                    .array(z.int())
+                    .nullable()
+                    .meta({
+                      description:
+                        'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                    })
+                    .exactOptional(),
+                }),
+              )
+              .nullable()
+              .meta({
+                description:
+                  'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              })
+              .exactOptional(),
+          })
+          .nullable()
+          .meta({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          })
+          .exactOptional(),
+        fields: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIid: t.procedure
+    .input(z.object({ id: z.xor([z.string(), z.int()]), work_item_iid: z.int() }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchApiV4ProjectsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        title: z
+          .string()
+          .nullable()
+          .meta({ description: 'Title of the work item.' })
+          .exactOptional(),
+        confidential: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Whether the work item is confidential.' })
+          .exactOptional(),
+        state_event: z
+          .enum(['close', 'reopen'])
+          .nullable()
+          .meta({ description: 'Close or reopen the work item. Supported values: close, reopen.' })
+          .exactOptional(),
+        lock_version: z
+          .int()
+          .min(0)
+          .max(2147483647)
+          .meta({
+            description:
+              'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+          })
+          .exactOptional(),
+        features: z
+          .object({
+            description: z
+              .object({
+                description: z
+                  .string()
+                  .nullable()
+                  .meta({ description: 'Description text for the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for description feature.' })
+              .exactOptional(),
+            assignees: z
+              .object({
+                assignee_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for assignees feature.' })
+              .exactOptional(),
+            labels: z
+              .object({
+                add_label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' })
+                  .exactOptional(),
+                remove_label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to remove from the work item. Maximum 30.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for labels feature.' })
+              .exactOptional(),
+            milestone: z
+              .object({
+                milestone_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for milestone feature.' })
+              .exactOptional(),
+            hierarchy: z
+              .object({
+                parent_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the parent work item. Null to remove the association.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for hierarchy feature.' })
+              .exactOptional(),
+            start_and_due_date: z
+              .object({
+                start_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Start date for the work item.' })
+                  .exactOptional(),
+                due_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Due date for the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for start and due date feature.' })
+              .exactOptional(),
+            crm_contacts: z
+              .object({
+                contact_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+                operation_mode: z
+                  .enum(['REPLACE', 'APPEND', 'REMOVE'])
+                  .nullable()
+                  .default('REPLACE')
+                  .meta({
+                    description:
+                      'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for CRM contacts feature.' })
+              .exactOptional(),
+            notes: z
+              .object({
+                discussion_locked: z
+                  .boolean()
+                  .nullable()
+                  .meta({ description: 'Whether discussion is locked on the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for notes feature.' })
+              .exactOptional(),
+            notifications: z
+              .object({
+                subscribed: z
+                  .boolean()
+                  .nullable()
+                  .meta({ description: 'Desired state of the subscription.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for notifications feature.' })
+              .exactOptional(),
+            current_user_todos: z
+              .object({
+                action: z
+                  .enum(['mark_as_done', 'add'])
+                  .meta({
+                    description:
+                      'Action for the to-do update. Supported values: mark_as_done, add.',
+                  }),
+                todo_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for current user todos feature.' })
+              .exactOptional(),
+            award_emoji: z
+              .object({
+                action: z
+                  .enum(['add', 'remove', 'toggle'])
+                  .meta({
+                    description:
+                      'Action for the award emoji update. Supported values: add, remove, toggle.',
+                  }),
+                name: z.string().nullable().meta({ description: 'Name of the emoji.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for award emoji feature.' })
+              .exactOptional(),
+            time_tracking: z
+              .object({
+                time_estimate: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Time estimate in human readable format. For example: 1h 30m.',
+                  })
+                  .exactOptional(),
+                timelog: z
+                  .object({
+                    time_spent: z
+                      .string()
+                      .nullable()
+                      .meta({
+                        description:
+                          'Amount of time spent in human readable format. For example: 1h 30m.',
+                      }),
+                    spent_at: z.iso
+                      .datetime({ offset: true })
+                      .nullable()
+                      .meta({
+                        description:
+                          'Timestamp of when the time was spent. Defaults to current timestamp.',
+                      })
+                      .exactOptional(),
+                    summary: z
+                      .string()
+                      .nullable()
+                      .meta({ description: 'Summary of how the time was spent.' })
+                      .exactOptional(),
+                  })
+                  .nullable()
+                  .meta({ description: 'Timelog entry for time spent.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for time tracking feature.' })
+              .exactOptional(),
+            color: z
+              .object({
+                color: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Color of the work item as a hex code (for example, "#e24329").',
+                  }),
+              })
+              .nullable()
+              .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            health_status: z
+              .object({
+                health_status: z
+                  .enum(['on_track', 'needs_attention', 'at_risk'])
+                  .nullable()
+                  .meta({
+                    description: 'Health status. Values: on_track, needs_attention, or at_risk.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for health status feature. Ultimate only.' })
+              .exactOptional(),
+            iteration: z
+              .object({
+                iteration_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the iteration to assign to the work item. Null to unset.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            weight: z
+              .object({
+                weight: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Weight of the work item. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            progress: z
+              .object({
+                current_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Current progress value of the work item.' }),
+                start_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Start value of the work item.' })
+                  .exactOptional(),
+                end_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'End value of the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for progress feature. Ultimate only.' })
+              .exactOptional(),
+            verification_status: z
+              .object({
+                verification_status: z
+                  .enum(['passed', 'failed'])
+                  .meta({ description: 'Verification status of the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for verification status feature. Ultimate only.' })
+              .exactOptional(),
+            status: z
+              .object({
+                status_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            agent_plan: z
+              .object({
+                content: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Content of the agent plan.' })
+                  .exactOptional(),
+                readiness_score: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Readiness score of the agent plan (0-100).' })
+                  .exactOptional(),
+                readiness_score_feedback: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Markdown feedback explaining the readiness score.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for agent plan feature.' })
+              .exactOptional(),
+            custom_fields: z
+              .array(
+                z.object({
+                  custom_field_id: z
+                    .int()
+                    .nullable()
+                    .meta({ description: 'Numeric ID of the custom field.' })
+                    .exactOptional(),
+                  text_value: z
+                    .string()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with text type.' })
+                    .exactOptional(),
+                  number_value: z
+                    .number()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with number type.' })
+                    .exactOptional(),
+                  date_value: z.iso
+                    .date()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with date type.' })
+                    .exactOptional(),
+                  selected_option_ids: z
+                    .array(z.int())
+                    .nullable()
+                    .meta({
+                      description:
+                        'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                    })
+                    .exactOptional(),
+                }),
+              )
+              .nullable()
+              .meta({
+                description:
+                  'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              })
+              .exactOptional(),
+          })
+          .nullable()
+          .meta({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          })
+          .exactOptional(),
+        fields: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4GroupsIdWorkItemsWorkItemIid: t.procedure
+    .input(z.object({ id: z.xor([z.string(), z.int()]), work_item_iid: z.int() }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchApiV4GroupsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        work_item_iid: z.int(),
+        title: z
+          .string()
+          .nullable()
+          .meta({ description: 'Title of the work item.' })
+          .exactOptional(),
+        confidential: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Whether the work item is confidential.' })
+          .exactOptional(),
+        state_event: z
+          .enum(['close', 'reopen'])
+          .nullable()
+          .meta({ description: 'Close or reopen the work item. Supported values: close, reopen.' })
+          .exactOptional(),
+        lock_version: z
+          .int()
+          .min(0)
+          .max(2147483647)
+          .meta({
+            description:
+              'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+          })
+          .exactOptional(),
+        features: z
+          .object({
+            description: z
+              .object({
+                description: z
+                  .string()
+                  .nullable()
+                  .meta({ description: 'Description text for the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for description feature.' })
+              .exactOptional(),
+            assignees: z
+              .object({
+                assignee_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for assignees feature.' })
+              .exactOptional(),
+            labels: z
+              .object({
+                add_label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' })
+                  .exactOptional(),
+                remove_label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to remove from the work item. Maximum 30.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for labels feature.' })
+              .exactOptional(),
+            milestone: z
+              .object({
+                milestone_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for milestone feature.' })
+              .exactOptional(),
+            hierarchy: z
+              .object({
+                parent_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the parent work item. Null to remove the association.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for hierarchy feature.' })
+              .exactOptional(),
+            start_and_due_date: z
+              .object({
+                start_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Start date for the work item.' })
+                  .exactOptional(),
+                due_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Due date for the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for start and due date feature.' })
+              .exactOptional(),
+            crm_contacts: z
+              .object({
+                contact_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+                operation_mode: z
+                  .enum(['REPLACE', 'APPEND', 'REMOVE'])
+                  .nullable()
+                  .default('REPLACE')
+                  .meta({
+                    description:
+                      'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for CRM contacts feature.' })
+              .exactOptional(),
+            notes: z
+              .object({
+                discussion_locked: z
+                  .boolean()
+                  .nullable()
+                  .meta({ description: 'Whether discussion is locked on the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for notes feature.' })
+              .exactOptional(),
+            notifications: z
+              .object({
+                subscribed: z
+                  .boolean()
+                  .nullable()
+                  .meta({ description: 'Desired state of the subscription.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for notifications feature.' })
+              .exactOptional(),
+            current_user_todos: z
+              .object({
+                action: z
+                  .enum(['mark_as_done', 'add'])
+                  .meta({
+                    description:
+                      'Action for the to-do update. Supported values: mark_as_done, add.',
+                  }),
+                todo_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for current user todos feature.' })
+              .exactOptional(),
+            award_emoji: z
+              .object({
+                action: z
+                  .enum(['add', 'remove', 'toggle'])
+                  .meta({
+                    description:
+                      'Action for the award emoji update. Supported values: add, remove, toggle.',
+                  }),
+                name: z.string().nullable().meta({ description: 'Name of the emoji.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for award emoji feature.' })
+              .exactOptional(),
+            time_tracking: z
+              .object({
+                time_estimate: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Time estimate in human readable format. For example: 1h 30m.',
+                  })
+                  .exactOptional(),
+                timelog: z
+                  .object({
+                    time_spent: z
+                      .string()
+                      .nullable()
+                      .meta({
+                        description:
+                          'Amount of time spent in human readable format. For example: 1h 30m.',
+                      }),
+                    spent_at: z.iso
+                      .datetime({ offset: true })
+                      .nullable()
+                      .meta({
+                        description:
+                          'Timestamp of when the time was spent. Defaults to current timestamp.',
+                      })
+                      .exactOptional(),
+                    summary: z
+                      .string()
+                      .nullable()
+                      .meta({ description: 'Summary of how the time was spent.' })
+                      .exactOptional(),
+                  })
+                  .nullable()
+                  .meta({ description: 'Timelog entry for time spent.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for time tracking feature.' })
+              .exactOptional(),
+            color: z
+              .object({
+                color: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Color of the work item as a hex code (for example, "#e24329").',
+                  }),
+              })
+              .nullable()
+              .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            health_status: z
+              .object({
+                health_status: z
+                  .enum(['on_track', 'needs_attention', 'at_risk'])
+                  .nullable()
+                  .meta({
+                    description: 'Health status. Values: on_track, needs_attention, or at_risk.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for health status feature. Ultimate only.' })
+              .exactOptional(),
+            iteration: z
+              .object({
+                iteration_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the iteration to assign to the work item. Null to unset.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            weight: z
+              .object({
+                weight: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Weight of the work item. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            progress: z
+              .object({
+                current_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Current progress value of the work item.' }),
+                start_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Start value of the work item.' })
+                  .exactOptional(),
+                end_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'End value of the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for progress feature. Ultimate only.' })
+              .exactOptional(),
+            verification_status: z
+              .object({
+                verification_status: z
+                  .enum(['passed', 'failed'])
+                  .meta({ description: 'Verification status of the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for verification status feature. Ultimate only.' })
+              .exactOptional(),
+            status: z
+              .object({
+                status_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            agent_plan: z
+              .object({
+                content: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Content of the agent plan.' })
+                  .exactOptional(),
+                readiness_score: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Readiness score of the agent plan (0-100).' })
+                  .exactOptional(),
+                readiness_score_feedback: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Markdown feedback explaining the readiness score.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for agent plan feature.' })
+              .exactOptional(),
+            custom_fields: z
+              .array(
+                z.object({
+                  custom_field_id: z
+                    .int()
+                    .nullable()
+                    .meta({ description: 'Numeric ID of the custom field.' })
+                    .exactOptional(),
+                  text_value: z
+                    .string()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with text type.' })
+                    .exactOptional(),
+                  number_value: z
+                    .number()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with number type.' })
+                    .exactOptional(),
+                  date_value: z.iso
+                    .date()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with date type.' })
+                    .exactOptional(),
+                  selected_option_ids: z
+                    .array(z.int())
+                    .nullable()
+                    .meta({
+                      description:
+                        'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                    })
+                    .exactOptional(),
+                }),
+              )
+              .nullable()
+              .meta({
+                description:
+                  'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              })
+              .exactOptional(),
+          })
+          .nullable()
+          .meta({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          })
+          .exactOptional(),
+        fields: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItems: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+        ids: z.array(z.int()).nullable().exactOptional(),
+        iids: z.array(z.string()).nullable().exactOptional(),
+        state: z.enum(['opened', 'closed', 'all']).nullable().exactOptional(),
+        work_item_type_ids: z.array(z.int()).nullable().exactOptional(),
+        work_item_type_names: z.array(z.string()).nullable().exactOptional(),
+        author_username: z.string().nullable().exactOptional(),
+        assignee_usernames: z.array(z.string()).nullable().exactOptional(),
+        assignee_wildcard_id: z.enum(['None', 'Any', 'Me']).nullable().exactOptional(),
+        label_name: z.array(z.string()).nullable().exactOptional(),
+        milestone_title: z.array(z.string()).nullable().exactOptional(),
+        milestone_wildcard_id: z
+          .enum(['None', 'Any', 'Upcoming', 'Started'])
+          .nullable()
+          .exactOptional(),
+        my_reaction_emoji: z.string().nullable().exactOptional(),
+        created_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        created_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        updated_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        updated_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        closed_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        closed_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        due_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        due_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        relative_date_filters: z.object({}).nullable().exactOptional(),
+        'relative_date_filters[created_after]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[created_after][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[created_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[created_before]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[created_before][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[created_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_after]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[updated_after][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[updated_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_before]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[updated_before][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[updated_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_after]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[closed_after][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[closed_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_before]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[closed_before][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[closed_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_after]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[due_after][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[due_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_before]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[due_before][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[due_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        search: z.string().nullable().exactOptional(),
+        in: z
+          .array(z.enum(['title', 'description']))
+          .nullable()
+          .exactOptional(),
+        timeframe: z.object({}).nullable().exactOptional(),
+        'timeframe[start]': z.iso.date().nullable().exactOptional(),
+        'timeframe[end]': z.iso.date().nullable().exactOptional(),
+        confidential: z.boolean().nullable().exactOptional(),
+        subscribed: z
+          .enum(['explicitly_subscribed', 'explicitly_unsubscribed'])
+          .nullable()
+          .exactOptional(),
+        parent_ids: z.array(z.int()).nullable().exactOptional(),
+        parent_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        include_descendant_work_items: z.boolean().nullable().exactOptional(),
+        release_tag: z.array(z.string()).nullable().exactOptional(),
+        release_tag_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        crm_contact_id: z.string().nullable().exactOptional(),
+        crm_organization_id: z.string().nullable().exactOptional(),
+        not: z.object({}).nullable().exactOptional(),
+        'not[assignee_usernames]': z.array(z.string()).nullable().exactOptional(),
+        'not[author_username]': z.array(z.string()).nullable().exactOptional(),
+        'not[label_name]': z.array(z.string()).nullable().exactOptional(),
+        'not[milestone_title]': z.array(z.string()).nullable().exactOptional(),
+        'not[milestone_wildcard_id]': z.enum(['Started', 'Upcoming']).nullable().exactOptional(),
+        'not[my_reaction_emoji]': z.string().nullable().exactOptional(),
+        'not[parent_ids]': z.array(z.int()).nullable().exactOptional(),
+        'not[release_tag]': z.array(z.string()).nullable().exactOptional(),
+        'not[work_item_type_ids]': z.array(z.int()).nullable().exactOptional(),
+        'not[work_item_type_names]': z.array(z.string()).nullable().exactOptional(),
+        'not[iteration_id]': z.int().nullable().exactOptional(),
+        'not[iteration_wildcard_id]': z.enum(['None', 'Any', 'Current']).nullable().exactOptional(),
+        'not[health_status_filter]': z
+          .array(z.enum(['on_track', 'needs_attention', 'at_risk']))
+          .nullable()
+          .exactOptional(),
+        'not[weight]': z.string().nullable().exactOptional(),
+        or: z.object({}).nullable().exactOptional(),
+        'or[assignee_usernames]': z.array(z.string()).nullable().exactOptional(),
+        'or[author_usernames]': z.array(z.string()).nullable().exactOptional(),
+        'or[label_names]': z.array(z.string()).nullable().exactOptional(),
+        iteration_id: z.int().nullable().exactOptional(),
+        iteration_wildcard_id: z.enum(['None', 'Any', 'Current']).nullable().exactOptional(),
+        iteration_cadence_id: z.array(z.int()).nullable().exactOptional(),
+        health_status_filter: z
+          .array(z.enum(['none', 'any', 'on_track', 'needs_attention', 'at_risk']))
+          .nullable()
+          .exactOptional(),
+        weight: z.string().nullable().exactOptional(),
+        weight_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        custom_field: z.array(z.any()).nullable().exactOptional(),
+        'custom_field[custom_field_id]': z.int().nullable().exactOptional(),
+        'custom_field[custom_field_name]': z.string().nullable().exactOptional(),
+        'custom_field[selected_option_ids]': z.array(z.int()).nullable().exactOptional(),
+        'custom_field[selected_option_values]': z.array(z.string()).nullable().exactOptional(),
+        status: z.object({}).nullable().exactOptional(),
+        'status[id]': z.int().nullable().exactOptional(),
+        'status[name]': z.string().nullable().exactOptional(),
+        verification_status_widget: z.object({}).nullable().exactOptional(),
+        'verification_status_widget[verification_status]': z
+          .enum(['passed', 'failed', 'missing'])
+          .nullable()
+          .exactOptional(),
+        progress_widget: z.object({}).nullable().exactOptional(),
+        'progress_widget[greater_than_or_equal_to]': z
+          .int()
+          .min(0)
+          .max(100)
+          .nullable()
+          .exactOptional(),
+        'progress_widget[less_than_or_equal_to]': z
+          .int()
+          .min(0)
+          .max(100)
+          .nullable()
+          .exactOptional(),
+        order_by: z
+          .enum([
+            'closed_at',
+            'escalation_status',
+            'popularity',
+            'priority',
+            'relative_position',
+            'severity',
+            'updated_at',
+            'created_at',
+            'title',
+            'health_status',
+            'label_priority',
+            'blocking_issues',
+            'milestone_due',
+            'start_date',
+            'due_date',
+            'weight',
+            'status',
+          ])
+          .nullable()
+          .default('created_at')
+          .exactOptional(),
+        sort: z.enum(['asc', 'desc']).nullable().default('desc').exactOptional(),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+        include_ancestors: z.boolean().nullable().exactOptional(),
+        include_descendants: z.boolean().nullable().exactOptional(),
+        include_archived: z.boolean().nullable().default(false).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItems: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        title: z.string().nullable().meta({ description: 'Title of the work item.' }),
+        work_item_type_name: z
+          .enum([
+            'issue',
+            'incident',
+            'test_case',
+            'requirement',
+            'task',
+            'objective',
+            'key_result',
+            'epic',
+            'ticket',
+          ])
+          .nullable()
+          .meta({
+            description:
+              'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+          })
+          .exactOptional(),
+        work_item_type_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+          })
+          .exactOptional(),
+        confidential: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Whether the work item is confidential.' })
+          .exactOptional(),
+        created_at: z.iso
+          .datetime({ offset: true })
+          .nullable()
+          .meta({
+            description:
+              'Timestamp for the creation. Available only for admins and project owners.',
+          })
+          .exactOptional(),
+        features: z
+          .object({
+            description: z
+              .object({
+                description: z
+                  .string()
+                  .nullable()
+                  .meta({ description: 'Description text for the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for description feature.' })
+              .exactOptional(),
+            assignees: z
+              .object({
+                assignee_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for assignees feature.' })
+              .exactOptional(),
+            labels: z
+              .object({
+                label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for labels feature.' })
+              .exactOptional(),
+            milestone: z
+              .object({
+                milestone_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for milestone feature.' })
+              .exactOptional(),
+            hierarchy: z
+              .object({
+                parent_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the parent work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for hierarchy feature.' })
+              .exactOptional(),
+            start_and_due_date: z
+              .object({
+                start_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Start date for the work item.' })
+                  .exactOptional(),
+                due_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Due date for the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for start and due date feature.' })
+              .exactOptional(),
+            linked_items: z
+              .object({
+                work_items_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of work items to link. Maximum 30.' }),
+                link_type: z
+                  .literal('relates_to')
+                  .nullable()
+                  .default('relates_to')
+                  .meta({ description: 'Type of link. Supported values: relates_to.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for linked items feature.' })
+              .exactOptional(),
+            crm_contacts: z
+              .object({
+                contact_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for CRM contacts feature.' })
+              .exactOptional(),
+            color: z
+              .object({
+                color: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Color of the work item as a hex code (for example, "#e24329").',
+                  }),
+              })
+              .nullable()
+              .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            health_status: z
+              .object({
+                health_status: z
+                  .enum(['on_track', 'needs_attention', 'at_risk'])
+                  .nullable()
+                  .meta({
+                    description: 'Health status. Values: on_track, needs_attention, or at_risk.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for health status feature. Ultimate only.' })
+              .exactOptional(),
+            iteration: z
+              .object({
+                iteration_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the iteration to assign to the work item. Null to unset.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            weight: z
+              .object({
+                weight: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Weight of the work item. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            status: z
+              .object({
+                status_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            agent_plan: z
+              .object({
+                content: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Content of the agent plan.' })
+                  .exactOptional(),
+                readiness_score: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Readiness score of the agent plan (0-100).' })
+                  .exactOptional(),
+                readiness_score_feedback: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Markdown feedback explaining the readiness score.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for agent plan feature.' })
+              .exactOptional(),
+            custom_fields: z
+              .array(
+                z.object({
+                  custom_field_id: z
+                    .int()
+                    .nullable()
+                    .meta({ description: 'Numeric ID of the custom field.' })
+                    .exactOptional(),
+                  text_value: z
+                    .string()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with text type.' })
+                    .exactOptional(),
+                  number_value: z
+                    .number()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with number type.' })
+                    .exactOptional(),
+                  date_value: z.iso
+                    .date()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with date type.' })
+                    .exactOptional(),
+                  selected_option_ids: z
+                    .array(z.int())
+                    .nullable()
+                    .meta({
+                      description:
+                        'Numeric IDs of the selected options for custom fields with select type.',
+                    })
+                    .exactOptional(),
+                }),
+              )
+              .nullable()
+              .meta({
+                description:
+                  'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              })
+              .exactOptional(),
+          })
+          .nullable()
+          .meta({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          })
+          .exactOptional(),
+        fields: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItems: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+        ids: z.array(z.int()).nullable().exactOptional(),
+        iids: z.array(z.string()).nullable().exactOptional(),
+        state: z.enum(['opened', 'closed', 'all']).nullable().exactOptional(),
+        work_item_type_ids: z.array(z.int()).nullable().exactOptional(),
+        work_item_type_names: z.array(z.string()).nullable().exactOptional(),
+        author_username: z.string().nullable().exactOptional(),
+        assignee_usernames: z.array(z.string()).nullable().exactOptional(),
+        assignee_wildcard_id: z.enum(['None', 'Any', 'Me']).nullable().exactOptional(),
+        label_name: z.array(z.string()).nullable().exactOptional(),
+        milestone_title: z.array(z.string()).nullable().exactOptional(),
+        milestone_wildcard_id: z
+          .enum(['None', 'Any', 'Upcoming', 'Started'])
+          .nullable()
+          .exactOptional(),
+        my_reaction_emoji: z.string().nullable().exactOptional(),
+        created_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        created_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        updated_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        updated_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        closed_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        closed_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        due_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        due_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        relative_date_filters: z.object({}).nullable().exactOptional(),
+        'relative_date_filters[created_after]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[created_after][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[created_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[created_before]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[created_before][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[created_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_after]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[updated_after][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[updated_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_before]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[updated_before][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[updated_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_after]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[closed_after][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[closed_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_before]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[closed_before][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[closed_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_after]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[due_after][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[due_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_before]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[due_before][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[due_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        search: z.string().nullable().exactOptional(),
+        in: z
+          .array(z.enum(['title', 'description']))
+          .nullable()
+          .exactOptional(),
+        timeframe: z.object({}).nullable().exactOptional(),
+        'timeframe[start]': z.iso.date().nullable().exactOptional(),
+        'timeframe[end]': z.iso.date().nullable().exactOptional(),
+        confidential: z.boolean().nullable().exactOptional(),
+        subscribed: z
+          .enum(['explicitly_subscribed', 'explicitly_unsubscribed'])
+          .nullable()
+          .exactOptional(),
+        parent_ids: z.array(z.int()).nullable().exactOptional(),
+        parent_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        include_descendant_work_items: z.boolean().nullable().exactOptional(),
+        release_tag: z.array(z.string()).nullable().exactOptional(),
+        release_tag_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        crm_contact_id: z.string().nullable().exactOptional(),
+        crm_organization_id: z.string().nullable().exactOptional(),
+        not: z.object({}).nullable().exactOptional(),
+        'not[assignee_usernames]': z.array(z.string()).nullable().exactOptional(),
+        'not[author_username]': z.array(z.string()).nullable().exactOptional(),
+        'not[label_name]': z.array(z.string()).nullable().exactOptional(),
+        'not[milestone_title]': z.array(z.string()).nullable().exactOptional(),
+        'not[milestone_wildcard_id]': z.enum(['Started', 'Upcoming']).nullable().exactOptional(),
+        'not[my_reaction_emoji]': z.string().nullable().exactOptional(),
+        'not[parent_ids]': z.array(z.int()).nullable().exactOptional(),
+        'not[release_tag]': z.array(z.string()).nullable().exactOptional(),
+        'not[work_item_type_ids]': z.array(z.int()).nullable().exactOptional(),
+        'not[work_item_type_names]': z.array(z.string()).nullable().exactOptional(),
+        'not[iteration_id]': z.int().nullable().exactOptional(),
+        'not[iteration_wildcard_id]': z.enum(['None', 'Any', 'Current']).nullable().exactOptional(),
+        'not[health_status_filter]': z
+          .array(z.enum(['on_track', 'needs_attention', 'at_risk']))
+          .nullable()
+          .exactOptional(),
+        'not[weight]': z.string().nullable().exactOptional(),
+        or: z.object({}).nullable().exactOptional(),
+        'or[assignee_usernames]': z.array(z.string()).nullable().exactOptional(),
+        'or[author_usernames]': z.array(z.string()).nullable().exactOptional(),
+        'or[label_names]': z.array(z.string()).nullable().exactOptional(),
+        iteration_id: z.int().nullable().exactOptional(),
+        iteration_wildcard_id: z.enum(['None', 'Any', 'Current']).nullable().exactOptional(),
+        iteration_cadence_id: z.array(z.int()).nullable().exactOptional(),
+        health_status_filter: z
+          .array(z.enum(['none', 'any', 'on_track', 'needs_attention', 'at_risk']))
+          .nullable()
+          .exactOptional(),
+        weight: z.string().nullable().exactOptional(),
+        weight_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        custom_field: z.array(z.any()).nullable().exactOptional(),
+        'custom_field[custom_field_id]': z.int().nullable().exactOptional(),
+        'custom_field[custom_field_name]': z.string().nullable().exactOptional(),
+        'custom_field[selected_option_ids]': z.array(z.int()).nullable().exactOptional(),
+        'custom_field[selected_option_values]': z.array(z.string()).nullable().exactOptional(),
+        status: z.object({}).nullable().exactOptional(),
+        'status[id]': z.int().nullable().exactOptional(),
+        'status[name]': z.string().nullable().exactOptional(),
+        verification_status_widget: z.object({}).nullable().exactOptional(),
+        'verification_status_widget[verification_status]': z
+          .enum(['passed', 'failed', 'missing'])
+          .nullable()
+          .exactOptional(),
+        progress_widget: z.object({}).nullable().exactOptional(),
+        'progress_widget[greater_than_or_equal_to]': z
+          .int()
+          .min(0)
+          .max(100)
+          .nullable()
+          .exactOptional(),
+        'progress_widget[less_than_or_equal_to]': z
+          .int()
+          .min(0)
+          .max(100)
+          .nullable()
+          .exactOptional(),
+        order_by: z
+          .enum([
+            'closed_at',
+            'escalation_status',
+            'popularity',
+            'priority',
+            'relative_position',
+            'severity',
+            'updated_at',
+            'created_at',
+            'title',
+            'health_status',
+            'label_priority',
+            'blocking_issues',
+            'milestone_due',
+            'start_date',
+            'due_date',
+            'weight',
+            'status',
+          ])
+          .nullable()
+          .default('created_at')
+          .exactOptional(),
+        sort: z.enum(['asc', 'desc']).nullable().default('desc').exactOptional(),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItems: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        title: z.string().nullable().meta({ description: 'Title of the work item.' }),
+        work_item_type_name: z
+          .enum([
+            'issue',
+            'incident',
+            'test_case',
+            'requirement',
+            'task',
+            'objective',
+            'key_result',
+            'epic',
+            'ticket',
+          ])
+          .nullable()
+          .meta({
+            description:
+              'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+          })
+          .exactOptional(),
+        work_item_type_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+          })
+          .exactOptional(),
+        confidential: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Whether the work item is confidential.' })
+          .exactOptional(),
+        created_at: z.iso
+          .datetime({ offset: true })
+          .nullable()
+          .meta({
+            description:
+              'Timestamp for the creation. Available only for admins and project owners.',
+          })
+          .exactOptional(),
+        features: z
+          .object({
+            description: z
+              .object({
+                description: z
+                  .string()
+                  .nullable()
+                  .meta({ description: 'Description text for the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for description feature.' })
+              .exactOptional(),
+            assignees: z
+              .object({
+                assignee_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for assignees feature.' })
+              .exactOptional(),
+            labels: z
+              .object({
+                label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for labels feature.' })
+              .exactOptional(),
+            milestone: z
+              .object({
+                milestone_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for milestone feature.' })
+              .exactOptional(),
+            hierarchy: z
+              .object({
+                parent_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the parent work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for hierarchy feature.' })
+              .exactOptional(),
+            start_and_due_date: z
+              .object({
+                start_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Start date for the work item.' })
+                  .exactOptional(),
+                due_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Due date for the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for start and due date feature.' })
+              .exactOptional(),
+            linked_items: z
+              .object({
+                work_items_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of work items to link. Maximum 30.' }),
+                link_type: z
+                  .literal('relates_to')
+                  .nullable()
+                  .default('relates_to')
+                  .meta({ description: 'Type of link. Supported values: relates_to.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for linked items feature.' })
+              .exactOptional(),
+            crm_contacts: z
+              .object({
+                contact_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for CRM contacts feature.' })
+              .exactOptional(),
+            color: z
+              .object({
+                color: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Color of the work item as a hex code (for example, "#e24329").',
+                  }),
+              })
+              .nullable()
+              .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            health_status: z
+              .object({
+                health_status: z
+                  .enum(['on_track', 'needs_attention', 'at_risk'])
+                  .nullable()
+                  .meta({
+                    description: 'Health status. Values: on_track, needs_attention, or at_risk.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for health status feature. Ultimate only.' })
+              .exactOptional(),
+            iteration: z
+              .object({
+                iteration_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the iteration to assign to the work item. Null to unset.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            weight: z
+              .object({
+                weight: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Weight of the work item. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            status: z
+              .object({
+                status_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            agent_plan: z
+              .object({
+                content: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Content of the agent plan.' })
+                  .exactOptional(),
+                readiness_score: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Readiness score of the agent plan (0-100).' })
+                  .exactOptional(),
+                readiness_score_feedback: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Markdown feedback explaining the readiness score.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for agent plan feature.' })
+              .exactOptional(),
+            custom_fields: z
+              .array(
+                z.object({
+                  custom_field_id: z
+                    .int()
+                    .nullable()
+                    .meta({ description: 'Numeric ID of the custom field.' })
+                    .exactOptional(),
+                  text_value: z
+                    .string()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with text type.' })
+                    .exactOptional(),
+                  number_value: z
+                    .number()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with number type.' })
+                    .exactOptional(),
+                  date_value: z.iso
+                    .date()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with date type.' })
+                    .exactOptional(),
+                  selected_option_ids: z
+                    .array(z.int())
+                    .nullable()
+                    .meta({
+                      description:
+                        'Numeric IDs of the selected options for custom fields with select type.',
+                    })
+                    .exactOptional(),
+                }),
+              )
+              .nullable()
+              .meta({
+                description:
+                  'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              })
+              .exactOptional(),
+          })
+          .nullable()
+          .meta({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          })
+          .exactOptional(),
+        fields: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItems: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z.int().min(1).max(100).nullable().default(20).exactOptional(),
+        ids: z.array(z.int()).nullable().exactOptional(),
+        iids: z.array(z.string()).nullable().exactOptional(),
+        state: z.enum(['opened', 'closed', 'all']).nullable().exactOptional(),
+        work_item_type_ids: z.array(z.int()).nullable().exactOptional(),
+        work_item_type_names: z.array(z.string()).nullable().exactOptional(),
+        author_username: z.string().nullable().exactOptional(),
+        assignee_usernames: z.array(z.string()).nullable().exactOptional(),
+        assignee_wildcard_id: z.enum(['None', 'Any', 'Me']).nullable().exactOptional(),
+        label_name: z.array(z.string()).nullable().exactOptional(),
+        milestone_title: z.array(z.string()).nullable().exactOptional(),
+        milestone_wildcard_id: z
+          .enum(['None', 'Any', 'Upcoming', 'Started'])
+          .nullable()
+          .exactOptional(),
+        my_reaction_emoji: z.string().nullable().exactOptional(),
+        created_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        created_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        updated_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        updated_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        closed_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        closed_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        due_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        due_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        relative_date_filters: z.object({}).nullable().exactOptional(),
+        'relative_date_filters[created_after]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[created_after][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[created_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[created_before]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[created_before][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[created_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_after]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[updated_after][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[updated_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_before]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[updated_before][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[updated_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_after]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[closed_after][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[closed_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_before]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[closed_before][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[closed_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_after]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[due_after][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[due_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_before]': z.object({}).nullable().exactOptional(),
+        'relative_date_filters[due_before][amount]': z.int().min(-9999).max(9999),
+        'relative_date_filters[due_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        search: z.string().nullable().exactOptional(),
+        in: z
+          .array(z.enum(['title', 'description']))
+          .nullable()
+          .exactOptional(),
+        timeframe: z.object({}).nullable().exactOptional(),
+        'timeframe[start]': z.iso.date().nullable().exactOptional(),
+        'timeframe[end]': z.iso.date().nullable().exactOptional(),
+        confidential: z.boolean().nullable().exactOptional(),
+        subscribed: z
+          .enum(['explicitly_subscribed', 'explicitly_unsubscribed'])
+          .nullable()
+          .exactOptional(),
+        parent_ids: z.array(z.int()).nullable().exactOptional(),
+        parent_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        include_descendant_work_items: z.boolean().nullable().exactOptional(),
+        release_tag: z.array(z.string()).nullable().exactOptional(),
+        release_tag_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        crm_contact_id: z.string().nullable().exactOptional(),
+        crm_organization_id: z.string().nullable().exactOptional(),
+        not: z.object({}).nullable().exactOptional(),
+        'not[assignee_usernames]': z.array(z.string()).nullable().exactOptional(),
+        'not[author_username]': z.array(z.string()).nullable().exactOptional(),
+        'not[label_name]': z.array(z.string()).nullable().exactOptional(),
+        'not[milestone_title]': z.array(z.string()).nullable().exactOptional(),
+        'not[milestone_wildcard_id]': z.enum(['Started', 'Upcoming']).nullable().exactOptional(),
+        'not[my_reaction_emoji]': z.string().nullable().exactOptional(),
+        'not[parent_ids]': z.array(z.int()).nullable().exactOptional(),
+        'not[release_tag]': z.array(z.string()).nullable().exactOptional(),
+        'not[work_item_type_ids]': z.array(z.int()).nullable().exactOptional(),
+        'not[work_item_type_names]': z.array(z.string()).nullable().exactOptional(),
+        'not[iteration_id]': z.int().nullable().exactOptional(),
+        'not[iteration_wildcard_id]': z.enum(['None', 'Any', 'Current']).nullable().exactOptional(),
+        'not[health_status_filter]': z
+          .array(z.enum(['on_track', 'needs_attention', 'at_risk']))
+          .nullable()
+          .exactOptional(),
+        'not[weight]': z.string().nullable().exactOptional(),
+        or: z.object({}).nullable().exactOptional(),
+        'or[assignee_usernames]': z.array(z.string()).nullable().exactOptional(),
+        'or[author_usernames]': z.array(z.string()).nullable().exactOptional(),
+        'or[label_names]': z.array(z.string()).nullable().exactOptional(),
+        iteration_id: z.int().nullable().exactOptional(),
+        iteration_wildcard_id: z.enum(['None', 'Any', 'Current']).nullable().exactOptional(),
+        iteration_cadence_id: z.array(z.int()).nullable().exactOptional(),
+        health_status_filter: z
+          .array(z.enum(['none', 'any', 'on_track', 'needs_attention', 'at_risk']))
+          .nullable()
+          .exactOptional(),
+        weight: z.string().nullable().exactOptional(),
+        weight_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        custom_field: z.array(z.any()).nullable().exactOptional(),
+        'custom_field[custom_field_id]': z.int().nullable().exactOptional(),
+        'custom_field[custom_field_name]': z.string().nullable().exactOptional(),
+        'custom_field[selected_option_ids]': z.array(z.int()).nullable().exactOptional(),
+        'custom_field[selected_option_values]': z.array(z.string()).nullable().exactOptional(),
+        status: z.object({}).nullable().exactOptional(),
+        'status[id]': z.int().nullable().exactOptional(),
+        'status[name]': z.string().nullable().exactOptional(),
+        verification_status_widget: z.object({}).nullable().exactOptional(),
+        'verification_status_widget[verification_status]': z
+          .enum(['passed', 'failed', 'missing'])
+          .nullable()
+          .exactOptional(),
+        progress_widget: z.object({}).nullable().exactOptional(),
+        'progress_widget[greater_than_or_equal_to]': z
+          .int()
+          .min(0)
+          .max(100)
+          .nullable()
+          .exactOptional(),
+        'progress_widget[less_than_or_equal_to]': z
+          .int()
+          .min(0)
+          .max(100)
+          .nullable()
+          .exactOptional(),
+        order_by: z
+          .enum([
+            'closed_at',
+            'escalation_status',
+            'popularity',
+            'priority',
+            'relative_position',
+            'severity',
+            'updated_at',
+            'created_at',
+            'title',
+            'health_status',
+            'label_priority',
+            'blocking_issues',
+            'milestone_due',
+            'start_date',
+            'due_date',
+            'weight',
+            'status',
+          ])
+          .nullable()
+          .default('created_at')
+          .exactOptional(),
+        sort: z.enum(['asc', 'desc']).nullable().default('desc').exactOptional(),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+        include_ancestors: z.boolean().nullable().exactOptional(),
+        include_descendants: z.boolean().nullable().exactOptional(),
+        include_archived: z.boolean().nullable().default(false).exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItems: t.procedure
+    .input(
+      z.object({
+        id: z.xor([z.string(), z.int()]),
+        title: z.string().nullable().meta({ description: 'Title of the work item.' }),
+        work_item_type_name: z
+          .enum([
+            'issue',
+            'incident',
+            'test_case',
+            'requirement',
+            'task',
+            'objective',
+            'key_result',
+            'epic',
+            'ticket',
+          ])
+          .nullable()
+          .meta({
+            description:
+              'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+          })
+          .exactOptional(),
+        work_item_type_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+          })
+          .exactOptional(),
+        confidential: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Whether the work item is confidential.' })
+          .exactOptional(),
+        created_at: z.iso
+          .datetime({ offset: true })
+          .nullable()
+          .meta({
+            description:
+              'Timestamp for the creation. Available only for admins and project owners.',
+          })
+          .exactOptional(),
+        features: z
+          .object({
+            description: z
+              .object({
+                description: z
+                  .string()
+                  .nullable()
+                  .meta({ description: 'Description text for the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for description feature.' })
+              .exactOptional(),
+            assignees: z
+              .object({
+                assignee_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for assignees feature.' })
+              .exactOptional(),
+            labels: z
+              .object({
+                label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for labels feature.' })
+              .exactOptional(),
+            milestone: z
+              .object({
+                milestone_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for milestone feature.' })
+              .exactOptional(),
+            hierarchy: z
+              .object({
+                parent_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the parent work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for hierarchy feature.' })
+              .exactOptional(),
+            start_and_due_date: z
+              .object({
+                start_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Start date for the work item.' })
+                  .exactOptional(),
+                due_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Due date for the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for start and due date feature.' })
+              .exactOptional(),
+            linked_items: z
+              .object({
+                work_items_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of work items to link. Maximum 30.' }),
+                link_type: z
+                  .literal('relates_to')
+                  .nullable()
+                  .default('relates_to')
+                  .meta({ description: 'Type of link. Supported values: relates_to.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for linked items feature.' })
+              .exactOptional(),
+            crm_contacts: z
+              .object({
+                contact_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for CRM contacts feature.' })
+              .exactOptional(),
+            color: z
+              .object({
+                color: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Color of the work item as a hex code (for example, "#e24329").',
+                  }),
+              })
+              .nullable()
+              .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            health_status: z
+              .object({
+                health_status: z
+                  .enum(['on_track', 'needs_attention', 'at_risk'])
+                  .nullable()
+                  .meta({
+                    description: 'Health status. Values: on_track, needs_attention, or at_risk.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for health status feature. Ultimate only.' })
+              .exactOptional(),
+            iteration: z
+              .object({
+                iteration_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the iteration to assign to the work item. Null to unset.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            weight: z
+              .object({
+                weight: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Weight of the work item. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            status: z
+              .object({
+                status_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            agent_plan: z
+              .object({
+                content: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Content of the agent plan.' })
+                  .exactOptional(),
+                readiness_score: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Readiness score of the agent plan (0-100).' })
+                  .exactOptional(),
+                readiness_score_feedback: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Markdown feedback explaining the readiness score.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for agent plan feature.' })
+              .exactOptional(),
+            custom_fields: z
+              .array(
+                z.object({
+                  custom_field_id: z
+                    .int()
+                    .nullable()
+                    .meta({ description: 'Numeric ID of the custom field.' })
+                    .exactOptional(),
+                  text_value: z
+                    .string()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with text type.' })
+                    .exactOptional(),
+                  number_value: z
+                    .number()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with number type.' })
+                    .exactOptional(),
+                  date_value: z.iso
+                    .date()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with date type.' })
+                    .exactOptional(),
+                  selected_option_ids: z
+                    .array(z.int())
+                    .nullable()
+                    .meta({
+                      description:
+                        'Numeric IDs of the selected options for custom fields with select type.',
+                    })
+                    .exactOptional(),
+                }),
+              )
+              .nullable()
+              .meta({
+                description:
+                  'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              })
+              .exactOptional(),
+          })
+          .nullable()
+          .meta({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          })
+          .exactOptional(),
+        fields: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -24430,15 +28249,15 @@ export const apiRouter = t.router({
           .boolean()
           .nullable()
           .meta({
-            description:
-              'Verify Jira issues referenced in commit messages exist before allowing the push.',
+            description: 'Check commits against the selected rules before allowing the push.',
           })
           .exactOptional(),
         jira_exists_check_enabled: z
           .boolean()
           .nullable()
           .meta({
-            description: 'Verify the Jira issues referenced in commit messages exist in Jira.',
+            description:
+              'Require every commit message to reference a Jira issue that exists in Jira.',
           })
           .exactOptional(),
         jira_assignee_check_enabled: z
@@ -24446,18 +28265,24 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+              'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
           })
           .exactOptional(),
         jira_status_check_enabled: z
           .boolean()
           .nullable()
-          .meta({ description: 'Verify the status of Jira issues referenced in commit messages.' })
+          .meta({
+            description:
+              'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+          })
           .exactOptional(),
         jira_allowed_statuses_as_string: z
           .string()
           .nullable()
-          .meta({ description: 'Comma-separated list of allowed Jira issue statuses.' })
+          .meta({
+            description:
+              'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+          })
           .exactOptional(),
         comment_on_event_enabled: z
           .boolean()
@@ -25728,6 +29553,11 @@ export const apiRouter = t.router({
             description:
               'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
           })
+          .exactOptional(),
+        disable_link_previews: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Send notifications without link previews.' })
           .exactOptional(),
         push_events: z
           .boolean()
@@ -27768,15 +31598,15 @@ export const apiRouter = t.router({
           .boolean()
           .nullable()
           .meta({
-            description:
-              'Verify Jira issues referenced in commit messages exist before allowing the push.',
+            description: 'Check commits against the selected rules before allowing the push.',
           })
           .exactOptional(),
         jira_exists_check_enabled: z
           .boolean()
           .nullable()
           .meta({
-            description: 'Verify the Jira issues referenced in commit messages exist in Jira.',
+            description:
+              'Require every commit message to reference a Jira issue that exists in Jira.',
           })
           .exactOptional(),
         jira_assignee_check_enabled: z
@@ -27784,18 +31614,24 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+              'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
           })
           .exactOptional(),
         jira_status_check_enabled: z
           .boolean()
           .nullable()
-          .meta({ description: 'Verify the status of Jira issues referenced in commit messages.' })
+          .meta({
+            description:
+              'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+          })
           .exactOptional(),
         jira_allowed_statuses_as_string: z
           .string()
           .nullable()
-          .meta({ description: 'Comma-separated list of allowed Jira issue statuses.' })
+          .meta({
+            description:
+              'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+          })
           .exactOptional(),
         comment_on_event_enabled: z
           .boolean()
@@ -29066,6 +32902,11 @@ export const apiRouter = t.router({
             description:
               'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
           })
+          .exactOptional(),
+        disable_link_previews: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Send notifications without link previews.' })
           .exactOptional(),
         push_events: z
           .boolean()
@@ -31106,15 +34947,15 @@ export const apiRouter = t.router({
           .boolean()
           .nullable()
           .meta({
-            description:
-              'Verify Jira issues referenced in commit messages exist before allowing the push.',
+            description: 'Check commits against the selected rules before allowing the push.',
           })
           .exactOptional(),
         jira_exists_check_enabled: z
           .boolean()
           .nullable()
           .meta({
-            description: 'Verify the Jira issues referenced in commit messages exist in Jira.',
+            description:
+              'Require every commit message to reference a Jira issue that exists in Jira.',
           })
           .exactOptional(),
         jira_assignee_check_enabled: z
@@ -31122,18 +34963,24 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+              'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
           })
           .exactOptional(),
         jira_status_check_enabled: z
           .boolean()
           .nullable()
-          .meta({ description: 'Verify the status of Jira issues referenced in commit messages.' })
+          .meta({
+            description:
+              'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+          })
           .exactOptional(),
         jira_allowed_statuses_as_string: z
           .string()
           .nullable()
-          .meta({ description: 'Comma-separated list of allowed Jira issue statuses.' })
+          .meta({
+            description:
+              'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+          })
           .exactOptional(),
         comment_on_event_enabled: z
           .boolean()
@@ -32404,6 +36251,11 @@ export const apiRouter = t.router({
             description:
               'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
           })
+          .exactOptional(),
+        disable_link_previews: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Send notifications without link previews.' })
           .exactOptional(),
         push_events: z
           .boolean()

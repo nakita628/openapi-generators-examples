@@ -1301,7 +1301,7 @@ export const SetVariableModeActionSchema = z
     variableCollectionId: z.string().nullable().exactOptional(),
     variableModeId: z.string().nullable().exactOptional(),
   })
-  .refine((val) => ['variableId', 'variableMode'].every((key) => key in val))
+  .refine((val) => ['variableId', 'variableMode'].every((key) => Object.hasOwn(val, key)))
   .meta({ description: 'Sets a variable to a specific mode.' })
 
 export type SetVariableModeAction = z.infer<typeof SetVariableModeActionSchema>
@@ -2636,7 +2636,7 @@ export const TextPathPropertiesTraitSchema = z
       .record(z.string(), TextPathTypeStyleSchema)
       .meta({ description: 'Map from ID to TextPathTypeStyle for looking up style overrides.' }),
   })
-  .refine((val) => ['textPathStartData'].every((key) => key in val))
+  .refine((val) => ['textPathStartData'].every((key) => Object.hasOwn(val, key)))
 
 export type TextPathPropertiesTrait = z.infer<typeof TextPathPropertiesTraitSchema>
 
@@ -4199,7 +4199,7 @@ export const ActivityLogSchema = z
       .object({
         type: z.string().meta({ description: 'The type of the action.' }),
         details: z
-          .any()
+          .looseObject({})
           .nullable()
           .meta({
             description:
@@ -6405,7 +6405,7 @@ export const PutDevResourcesResponseResponse = {
             .meta({ description: 'An array of errors.' })
             .exactOptional(),
         })
-        .refine((val) => ['links_created'].every((key) => key in val)),
+        .refine((val) => ['links_created'].every((key) => Object.hasOwn(val, key))),
     },
   },
 }

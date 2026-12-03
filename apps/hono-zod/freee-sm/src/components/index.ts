@@ -1000,7 +1000,7 @@ export const ProcurementCostBudgetCreateRequestSchema = z
       .strictObject({ type: z.literal('procurement') })
       .refine((val) =>
         ['period_from_date', 'period_to_date', 'quantity', 'unit_price', 'deal_line_type_id'].every(
-          (key) => key in val,
+          (key) => Object.hasOwn(val, key),
         ),
       ),
   )
@@ -1031,7 +1031,9 @@ export const BasicCostBudgetCreateRequestSchema = z
     z
       .looseObject({ type: z.enum(['external_procurement', 'other_cost']) })
       .refine((val) =>
-        ['period_from_date', 'period_to_date', 'amount_excluding_tax'].every((key) => key in val),
+        ['period_from_date', 'period_to_date', 'amount_excluding_tax'].every((key) =>
+          Object.hasOwn(val, key),
+        ),
       ),
   )
   .meta({ description: '原価予算登録リクエスト (外部仕入・その他原価)' })
@@ -5637,7 +5639,7 @@ export const BusinessCreateRequestRequestBody = {
     'application/json': {
       schema: z.intersection(
         z.intersection(WithCompanyIdSchema, BusinessRequestBaseSchema),
-        z.strictObject({}).refine((val) => ['name'].every((key) => key in val)),
+        z.strictObject({}).refine((val) => ['name'].every((key) => Object.hasOwn(val, key))),
       ),
     },
   },
@@ -5723,7 +5725,7 @@ export const PurchaseOrderCreateRequestRequestBody = {
                 'payment_method_type',
                 'payment_partner_id',
                 'lines',
-              ].every((key) => key in val),
+              ].every((key) => Object.hasOwn(val, key)),
             ),
         ),
         PurchaseOrderRequestBaseSchema,
@@ -5765,7 +5767,9 @@ export const QuotationCreateRequestRequestBody = {
           WithCompanyIdSchema,
           z
             .strictObject({})
-            .refine((val) => ['quotation_date', 'customer_id', 'lines'].every((key) => key in val)),
+            .refine((val) =>
+              ['quotation_date', 'customer_id', 'lines'].every((key) => Object.hasOwn(val, key)),
+            ),
         ),
         QuotationRequestBaseSchema,
       ),
@@ -5810,7 +5814,7 @@ export const SalesOrderCreateRequestRequestBody = {
               'collecting_partner_id',
               'collection_method_type',
               'lines',
-            ].every((key) => key in val),
+            ].every((key) => Object.hasOwn(val, key)),
           ),
       ),
     },
@@ -5869,7 +5873,7 @@ export const DeliveryCreateRequestRequestBody = {
                 'collecting_partner_id',
                 'collection_method_type',
                 'lines',
-              ].every((key) => key in val),
+              ].every((key) => Object.hasOwn(val, key)),
             ),
         ),
         DeliveryRequestBaseSchema,
@@ -5929,7 +5933,7 @@ export const SaleCreateRequestRequestBody = {
                 'collecting_partner_id',
                 'collection_method_type',
                 'lines',
-              ].every((key) => key in val),
+              ].every((key) => Object.hasOwn(val, key)),
             ),
         ),
         SaleRequestBaseSchema,
@@ -5977,7 +5981,7 @@ export const PeriodicSaleCreateRequestRequestBody = {
                 'collecting_partner_id',
                 'collection_method_type',
                 'lines',
-              ].every((key) => key in val),
+              ].every((key) => Object.hasOwn(val, key)),
             ),
         ),
         PeriodicSaleRequestBaseSchema,
@@ -6108,7 +6112,7 @@ export const ProcurementCreateRequestRequestBody = {
                 'payment_method_type',
                 'payment_partner_id',
                 'lines',
-              ].every((key) => key in val),
+              ].every((key) => Object.hasOwn(val, key)),
             ),
         ),
         ProcurementRequestBaseSchema,
@@ -6149,7 +6153,7 @@ export const AdvanceReceiptCreateRequestRequestBody = {
                 'collects_on',
                 'customer_id',
                 'lines',
-              ].every((key) => key in val),
+              ].every((key) => Object.hasOwn(val, key)),
             ),
         ),
         AdvanceReceiptRequestBaseSchema,

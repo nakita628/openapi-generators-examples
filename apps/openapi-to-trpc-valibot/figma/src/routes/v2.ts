@@ -253,7 +253,7 @@ export const v2Router = t.router({
             ),
           ),
         }),
-        v.check((input) => ['team_id'].every((key) => key in input)),
+        v.check((input) => ['team_id'].every((key) => Object.hasOwn(input, key))),
       ),
     )
     .output(WebhookV2Schema)

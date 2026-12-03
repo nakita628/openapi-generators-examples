@@ -142,7 +142,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -163,7 +170,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -268,7 +280,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 10 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 0,
+                  maximum: 10,
+                  description:
+                    'The maximum number of items to return. Default: 5. Minimum: 1. Maximum: 10.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -289,7 +308,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -456,7 +480,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -477,7 +508,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -656,7 +692,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -677,7 +720,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -711,7 +759,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -732,7 +787,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -972,6 +1032,16 @@ export const contract = {
         ),
         type: v.pipe(
           v.unknown(),
+          v.metadata({
+            title: 'Item type',
+            description:
+              'A comma-separated list of item types to search across. Search results include hits\nfrom all the specified item types. For example: `q=abacab&type=album,track` returns\nboth albums and tracks matching "abacab".\n',
+            items: {
+              type: 'string',
+              enum: ['album', 'artist', 'playlist', 'track', 'show', 'episode', 'audiobook'],
+            },
+            type: 'array',
+          }),
           v.transform((input) => {
             if (typeof input !== 'string') return input
             const text = input
@@ -979,6 +1049,16 @@ export const contract = {
           }),
           v.pipe(
             v.unknown(),
+            v.metadata({
+              title: 'Item type',
+              description:
+                'A comma-separated list of item types to search across. Search results include hits\nfrom all the specified item types. For example: `q=abacab&type=album,track` returns\nboth albums and tracks matching "abacab".\n',
+              items: {
+                type: 'string',
+                enum: ['album', 'artist', 'playlist', 'track', 'show', 'episode', 'audiobook'],
+              },
+              type: 'array',
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.picklist(['album', 'artist', 'playlist', 'track', 'show', 'episode', 'audiobook']),
@@ -1003,7 +1083,13 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 10 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 10,
+                  description: 'The maximum number of results to return in each item type.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1022,7 +1108,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 1000 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 0,
+                  maximum: 1000,
+                  description:
+                    'The index of the first result to return. Use\nwith limit to get the next page of search results.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1213,7 +1306,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 100,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 100.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1234,7 +1334,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1284,7 +1389,12 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({
+                type: 'integer',
+                description:
+                  'The position to insert the items, a zero-based index. For example, to insert the items in the first position: `position=0`; to insert the items in the third position: `position=2`. If omitted, the items will be appended to the playlist. Items are added in the order they are listed in the query string or request body.\n',
+                examples: [0],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -1458,7 +1568,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1479,7 +1596,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1527,7 +1649,12 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({
+                type: 'integer',
+                description:
+                  'The position to insert the items, a zero-based index. For example, to insert the items in the first position: `position=0`; to insert the items in the third position: `position=2`. If omitted, the items will be appended to the playlist. Items are added in the order they are listed in the query string or request body.\n',
+                examples: [0],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -1672,7 +1799,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1693,7 +1827,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    "'The index of the first playlist to return. Default:\n0 (the first object). Maximum offset: 100.000\\. Use with `limit` to get the\nnext set of playlists.'\n",
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1852,7 +1991,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1873,7 +2019,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1998,7 +2149,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2019,7 +2177,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2159,7 +2322,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2180,7 +2350,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2283,7 +2458,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2304,7 +2486,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2443,7 +2630,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2464,7 +2658,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first playlist to return. Default:\n0 (the first object). Maximum offset: 100.000\\. Use with `limit` to get the\nnext set of playlists.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2614,7 +2813,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2635,7 +2841,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2679,7 +2890,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2700,7 +2918,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2780,7 +3003,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2801,7 +3031,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2878,7 +3113,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2899,7 +3141,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2944,7 +3191,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -3173,7 +3427,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 100,
+                  description:
+                    'The target size of the list of recommended tracks. For seeds with unusually small pools or when highly restrictive filtering is applied, it may be impossible to generate the requested number of recommended tracks. Debugging information for such cases is available in the response. Default: 20\\. Minimum: 1\\. Maximum: 100.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -3229,7 +3490,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3246,7 +3513,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3263,7 +3536,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3280,7 +3559,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3297,7 +3582,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3314,7 +3605,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3331,7 +3628,11 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({
+                type: 'integer',
+                description:
+                  'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3346,7 +3647,11 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({
+                type: 'integer',
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3361,7 +3666,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({ type: 'integer', description: 'Target duration of the track (ms)' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3374,7 +3679,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3391,7 +3702,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3408,7 +3725,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3425,7 +3748,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3442,7 +3771,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3459,7 +3794,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3476,7 +3817,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 11 }),
+              v.metadata({
+                type: 'integer',
+                minimum: 0,
+                maximum: 11,
+                description:
+                  'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3493,7 +3840,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 11 }),
+              v.metadata({
+                type: 'integer',
+                minimum: 0,
+                maximum: 11,
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3510,7 +3863,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 11 }),
+              v.metadata({
+                type: 'integer',
+                minimum: 0,
+                maximum: 11,
+                description:
+                  'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3527,7 +3886,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3544,7 +3909,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3561,7 +3932,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3578,7 +3955,11 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({
+                type: 'number',
+                description:
+                  'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3593,7 +3974,11 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({
+                type: 'number',
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3608,7 +3993,11 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({
+                type: 'number',
+                description:
+                  'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3623,7 +4012,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'integer',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3640,7 +4035,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'integer',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3657,7 +4058,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'integer',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3674,7 +4081,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
+              v.metadata({
+                type: 'integer',
+                minimum: 0,
+                maximum: 100,
+                description:
+                  'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3691,7 +4104,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
+              v.metadata({
+                type: 'integer',
+                minimum: 0,
+                maximum: 100,
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3708,7 +4127,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
+              v.metadata({
+                type: 'integer',
+                minimum: 0,
+                maximum: 100,
+                description:
+                  'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3725,7 +4150,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3742,7 +4173,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3759,7 +4196,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3776,7 +4219,11 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({
+                type: 'number',
+                description:
+                  'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3791,7 +4238,11 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({
+                type: 'number',
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3806,7 +4257,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({ type: 'number', description: 'Target tempo (BPM)' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3819,7 +4270,12 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', maximum: 11 }),
+              v.metadata({
+                type: 'integer',
+                maximum: 11,
+                description:
+                  'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3835,7 +4291,11 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({
+                type: 'integer',
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3850,7 +4310,11 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({
+                type: 'integer',
+                description:
+                  'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3865,7 +4329,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3882,7 +4352,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3899,7 +4375,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+              v.metadata({
+                type: 'number',
+                minimum: 0,
+                maximum: 1,
+                description:
+                  'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -4076,7 +4558,7 @@ export const contract = {
         ),
         offset: v.optional(
           v.pipe(
-            v.any(),
+            v.looseObject({}),
             v.description(
               'Optional. Indicates from where in the context playback should start. Only available when context_uri corresponds to an album or playlist object\n"position" is zero based and can’t be negative. Example: `"offset": {"position": 5}`\n"uri" is a string representing the uri of the item to start at. Example: `"offset": {"uri": "spotify:track:1301WleyT98MSxVHPZCA6M"}`\n',
             ),
@@ -4181,7 +4663,12 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer' }),
+            v.metadata({
+              type: 'integer',
+              description:
+                'The position in milliseconds to seek to. Must be a\npositive number. Passing in a position that is greater than the length of\nthe track will cause the player to start playing the next song.\n',
+              examples: [25000],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4250,7 +4737,11 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer' }),
+            v.metadata({
+              type: 'integer',
+              description: 'The volume to set. Must be a value from 0 to 100 inclusive.\n',
+              examples: [50],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4285,8 +4776,18 @@ export const contract = {
         state: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({
+              title: 'State',
+              description:
+                "**true** : Shuffle user's playback.<br/>\n**false** : Do not shuffle user's playback.\n",
+              type: 'boolean',
+              examples: [true],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           v.description(
             "**true** : Shuffle user's playback.<br/>\n**false** : Do not shuffle user's playback.\n",
@@ -4322,7 +4823,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -4342,7 +4850,12 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({
+                type: 'integer',
+                description:
+                  'A Unix timestamp in milliseconds. Returns all items\nafter (but not including) this cursor position. If `after` is specified, `before`\nmust not be specified.\n',
+                examples: [1484811043508],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -4358,7 +4871,11 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({
+                type: 'integer',
+                description:
+                  'A Unix timestamp in milliseconds. Returns all items\nbefore (but not including) this cursor position. If `before` is specified,\n`after` must not be specified.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -4455,7 +4972,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -4476,7 +5000,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -4518,7 +5047,14 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 50,
+                  description:
+                    'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                  examples: [10],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -4539,7 +5075,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: [5],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),

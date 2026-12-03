@@ -5320,6 +5320,8 @@ export const v1Handler = new Hono()
             default_for_currency: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'When set to true, or if this is the first external account added in this currency, this account becomes the default external account for its currency.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -5473,6 +5475,8 @@ export const v1Handler = new Hono()
             default_for_currency: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'When set to true, this becomes the default external account for its currency.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -5685,6 +5689,8 @@ export const v1Handler = new Hono()
             requested: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    "To request a new capability for an account, pass true. There can be a delay before the requested capability becomes active. If the capability has any activation requirements, the response includes them in the `requirements` arrays.\n\nIf a capability isn't permanent, you can remove it from the account by passing false. Some capabilities are permanent after they've been requested. Attempting to remove a permanent capability returns an error.",
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -5843,6 +5849,8 @@ export const v1Handler = new Hono()
             default_for_currency: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'When set to true, or if this is the first external account added in this currency, this account becomes the default external account for its currency.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -5996,6 +6004,8 @@ export const v1Handler = new Hono()
             default_for_currency: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'When set to true, this becomes the default external account for its currency.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -8981,7 +8991,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'A positive integer, in _cents (or local equivalent)_, representing how much of this fee to refund. Can refund only up to the remaining unrefunded amount of the fee.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -9438,7 +9452,11 @@ export const v1Handler = new Hono()
             expires_at: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The Unix timestamp for the expiry time of the secret, after which the secret deletes.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -10703,7 +10721,11 @@ export const v1Handler = new Hono()
             effective_at: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The time when the billing credits become effective-when they're eligible for use. It defaults to the current timestamp if not specified.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -10719,7 +10741,11 @@ export const v1Handler = new Hono()
             expires_at: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The time when the billing credits expire. If not specified, the billing credits don't expire.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -10742,7 +10768,11 @@ export const v1Handler = new Hono()
             priority: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The desired priority for applying this credit grant. If not specified, it will be set to the default value of 50. The highest priority is 0 and the lowest is 100.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -11251,7 +11281,11 @@ export const v1Handler = new Hono()
             timestamp: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The time of the event. Measured in seconds since the Unix epoch. Must be within the past 35 calendar days or up to 5 minutes in the future. Defaults to current timestamp if not specified.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -12098,6 +12132,8 @@ export const v1Handler = new Hono()
             active: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Whether the configuration is active and can be used to create portal sessions.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -12741,7 +12777,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Amount intended to be collected by this payment. A positive integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (e.g., 100 cents to charge $1.00 or 100 to charge ¥100, a zero-decimal currency). The minimum amount is $0.50 US or [equivalent in charge currency](https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts). The amount value supports up to eight digits (e.g., a value of 99999999 for a USD charge of $999,999.99).',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -12763,7 +12803,11 @@ export const v1Handler = new Hono()
             application_fee_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "A fee in cents (or local equivalent) that will be applied to the charge and transferred to the application owner's Stripe account. The request must be made with an OAuth key or the `Stripe-Account` header in order to take an application fee. For more information, see the application fees [documentation](https://docs.stripe.com/connect/direct-charges#collect-fees).",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -12774,6 +12818,8 @@ export const v1Handler = new Hono()
             capture: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Whether to immediately capture the charge. Defaults to `true`. When `false`, the charge issues an authorization (or pre-authorization), and will need to be [captured](https://docs.stripe.com/api#capture_charge) later. Uncaptured charges expire after a set number of days (7 by default). For more information, see the [authorizing charges and settling later](https://docs.stripe.com/charges/placing-a-hold) documentation.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -13218,7 +13264,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The amount to capture, which must be less than or equal to the original amount.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -13229,7 +13279,10 @@ export const v1Handler = new Hono()
             application_fee: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description: 'An application fee to add on to this charge.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -13240,7 +13293,11 @@ export const v1Handler = new Hono()
             application_fee_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'An application fee amount to add on to this charge, which must be less than or equal to the original amount.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -13602,6 +13659,8 @@ export const v1Handler = new Hono()
             submit: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Whether to immediately submit evidence to the bank. If `false`, evidence is staged on the dispute. Staged evidence is visible in the API and Dashboard, and can be submitted to the bank by making another request with this attribute set to `true` (the default).',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -13683,7 +13742,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'A positive integer in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) representing how much of this charge to refund. Can refund only up to the remaining, unrefunded amount of the charge.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -13730,6 +13793,8 @@ export const v1Handler = new Hono()
             refund_application_fee: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Boolean indicating whether the application fee should be refunded when refunding this charge. If a full charge refund is given, the full application fee will be refunded. Otherwise, the application fee will be refunded in an amount proportional to the amount of the charge refunded. An application fee can be refunded only by the application that created the charge.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -13740,6 +13805,8 @@ export const v1Handler = new Hono()
             reverse_transfer: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Boolean indicating whether the transfer should be reversed when refunding this charge. The transfer will be reversed proportionally to the amount being refunded (either the entire or partial amount).<br><br>A transfer can be reversed only by the application that created the charge.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -13914,6 +13981,8 @@ export const v1Handler = new Hono()
             refund_application_fee: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Boolean indicating whether the application fee should be refunded when refunding this charge. If a full charge refund is given, the full application fee will be refunded. Otherwise, the application fee will be refunded in an amount proportional to the amount of the charge refunded. An application fee can be refunded only by the application that created the charge.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -13924,6 +13993,8 @@ export const v1Handler = new Hono()
             reverse_transfer: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Boolean indicating whether the transfer should be reversed when refunding this charge. The transfer will be reversed proportionally to the amount being refunded (either the entire or partial amount).<br><br>A transfer can be reversed only by the application that created the charge.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -14220,6 +14291,7 @@ export const v1Handler = new Hono()
             allow_promotion_codes: Type.Optional(
               Codec(
                 Type.String({
+                  description: 'Enables user redeemable promotion codes.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -14688,7 +14760,11 @@ export const v1Handler = new Hono()
             expires_at: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The Epoch time in seconds at which the Checkout Session will expire. It can be anywhere from 30 minutes to 24 hours after Checkout Session creation. By default, this value is 24 hours from creation.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -17214,7 +17290,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Requested amount of carbon removal units. Either this or `metric_tons` must be specified.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -17881,7 +17961,11 @@ export const v1Handler = new Hono()
             amount_off: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'A positive integer representing the amount to subtract from an invoice total (required if `percent_off` is not passed).',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -17936,7 +18020,11 @@ export const v1Handler = new Hono()
             duration_in_months: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Required only if `duration` is `repeating`, in which case it must be a positive integer that specifies the number of months the discount will be in effect.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -17959,7 +18047,11 @@ export const v1Handler = new Hono()
             max_redemptions: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "A positive integer specifying the number of times the coupon can be redeemed before it's no longer valid. For example, you might have a 50% off coupon that the first 20 readers of your blog can use.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -17983,7 +18075,11 @@ export const v1Handler = new Hono()
             percent_off: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'A positive float larger than 0, and smaller or equal to 100, that represents the discount the coupon will apply (required if `amount_off` is not passed).',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -17994,7 +18090,11 @@ export const v1Handler = new Hono()
             redeem_by: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Unix timestamp specifying the last time at which the coupon can be redeemed (cannot be set to more than 5 years in the future). After the redeem_by date, the coupon can no longer be applied to new customers.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -18294,7 +18394,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The integer amount in cents (or local equivalent) representing the total amount of the credit note. One of `amount`, `lines`, or `shipping_cost` must be provided.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -18305,7 +18409,11 @@ export const v1Handler = new Hono()
             credit_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The integer amount in cents (or local equivalent) representing the amount to credit the customer's balance, which will be automatically applied to their next invoice.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -18316,7 +18424,11 @@ export const v1Handler = new Hono()
             effective_at: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The date when this credit note is in effect. Same as `created` unless overwritten. When defined, this value replaces the system-generated 'Date of issue' printed on the credit note PDF.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -18433,7 +18545,11 @@ export const v1Handler = new Hono()
             out_of_band_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The integer amount in cents (or local equivalent) representing the amount that is credited outside of Stripe.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -18458,7 +18574,11 @@ export const v1Handler = new Hono()
             refund_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The integer amount in cents (or local equivalent) representing the amount to refund. If set, a refund will be created for the charge associated with the invoice.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -19544,7 +19664,11 @@ export const v1Handler = new Hono()
             balance: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "An integer amount in cents (or local equivalent) that represents the customer's current balance, which affect the customer's future invoices. A negative amount represents a credit that decreases the amount due on an invoice; a positive amount increases the amount due on an invoice.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -19659,7 +19783,11 @@ export const v1Handler = new Hono()
             next_invoice_sequence: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The sequence to be used on the customer's next invoice. Defaults to 1.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -20020,7 +20148,11 @@ export const v1Handler = new Hono()
             balance: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "An integer amount in cents (or local equivalent) that represents the customer's current balance, which affect the customer's future invoices. A negative amount represents a credit that decreases the amount due on an invoice; a positive amount increases the amount due on an invoice.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -20231,7 +20363,11 @@ export const v1Handler = new Hono()
             next_invoice_sequence: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The sequence to be used on the customer's next invoice. Defaults to 1.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -20500,7 +20636,11 @@ export const v1Handler = new Hono()
           {
             amount: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    "The integer amount in **cents (or local equivalent)** to apply to the customer's credit balance.",
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -22744,7 +22884,11 @@ export const v1Handler = new Hono()
             backdate_start_date: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "A past timestamp to backdate the subscription's start date to. If set, the first invoice will contain line items for the timespan between the start date and the current time. Can be combined with trials and the billing cycle anchor.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -22755,7 +22899,11 @@ export const v1Handler = new Hono()
             billing_cycle_anchor: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "A future timestamp in UTC format to anchor the subscription's [billing cycle](https://docs.stripe.com/subscriptions/billing-cycle). The anchor is the reference point that aligns future billing cycle dates. It sets the day of week for `week` intervals, the day of month for `month` and `year` intervals, and the month of year for `year` intervals.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -22824,6 +22972,8 @@ export const v1Handler = new Hono()
             cancel_at_period_end: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Indicate whether this subscription should cancel at the end of the current period (`current_period_end`). Defaults to `false`.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -22846,7 +22996,11 @@ export const v1Handler = new Hono()
             days_until_due: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Number of days a customer has to pay invoices generated by this subscription. Valid only for subscriptions where `collection_method` is set to `send_invoice`.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -23036,6 +23190,8 @@ export const v1Handler = new Hono()
             off_session: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Indicates if a customer is on or off-session while an invoice payment is attempted. Defaults to `false` (on-session).',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -23570,6 +23726,8 @@ export const v1Handler = new Hono()
             trial_from_plan: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    "Indicates if a plan's `trial_period_days` should be applied to the subscription. Setting `trial_end` per subscription is preferred, and this defaults to `false`. Setting this flag to `true` together with `trial_end` is not allowed. See [Using trial periods on subscriptions](https://docs.stripe.com/billing/subscriptions/trials/free-trials) to learn more.",
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -23580,7 +23738,11 @@ export const v1Handler = new Hono()
             trial_period_days: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Integer representing the number of trial period days before the customer is charged for the first time. This will always overwrite any trials that might apply via a subscribed plan. See [Using trial periods on subscriptions](https://docs.stripe.com/billing/subscriptions/trials/free-trials) to learn more.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -23906,6 +24068,8 @@ export const v1Handler = new Hono()
             cancel_at_period_end: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Indicate whether this subscription should cancel at the end of the current period (`current_period_end`).',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -23946,7 +24110,11 @@ export const v1Handler = new Hono()
             days_until_due: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Number of days a customer has to pay invoices generated by this subscription. Valid only for subscriptions where `collection_method` is set to `send_invoice`.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -24162,6 +24330,8 @@ export const v1Handler = new Hono()
             off_session: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Indicates if a customer is on or off-session while an invoice payment is attempted. Defaults to `false` (on-session).',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -24681,7 +24851,11 @@ export const v1Handler = new Hono()
             proration_date: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'If set, prorations will be calculated as though the subscription was updated at the given time. This can be used to apply exactly the same prorations that were previewed with the [create preview](https://stripe.com/docs/api/invoices/create_preview) endpoint. `proration_date` can also be used to implement custom proration logic, such as prorating by day instead of by second, by providing the time that you wish to use for proration calculations.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -24739,6 +24913,8 @@ export const v1Handler = new Hono()
             trial_from_plan: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    "Indicates if a plan's `trial_period_days` should be applied to the subscription. Setting `trial_end` per subscription is preferred, and this defaults to `false`. Setting this flag to `true` together with `trial_end` is not allowed. See [Using trial periods on subscriptions](https://docs.stripe.com/billing/subscriptions/trials/free-trials) to learn more.",
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -24814,6 +24990,8 @@ export const v1Handler = new Hono()
             invoice_now: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Can be set to `true` if `at_period_end` is not set to `true`. Will generate a final invoice that invoices for any un-invoiced metered usage and new/pending proration invoice items.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -24824,6 +25002,8 @@ export const v1Handler = new Hono()
             prorate: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Can be set to `true` if `at_period_end` is not set to `true`. Will generate a proration invoice item that credits remaining unused time until the subscription period end.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -25623,6 +25803,8 @@ export const v1Handler = new Hono()
             submit: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Whether to immediately submit evidence to the bank. If `false`, evidence is staged on the dispute. Staged evidence is visible in the API and Dashboard, and can be submitted to the bank by making another request with this attribute set to `true` (the default).',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -25961,6 +26143,8 @@ export const v1Handler = new Hono()
             active: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Inactive features cannot be attached to new products and will not be returned from the features list endpoint.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -26444,6 +26628,8 @@ export const v1Handler = new Hono()
             default_for_currency: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'When set to true, this becomes the default external account for its currency.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -26666,7 +26852,10 @@ export const v1Handler = new Hono()
             expires_at: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description: "The link isn't usable after this future timestamp.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -29220,7 +29409,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The integer amount in cents (or local equivalent) of the charge to be applied to the upcoming invoice. Passing in a negative `amount` will reduce the `amount_due` on the invoice.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -29257,6 +29450,8 @@ export const v1Handler = new Hono()
             discountable: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Controls whether discounts apply to this invoice item. Defaults to false for prorations or negative invoice items, and true for all other invoice items.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -29368,7 +29563,11 @@ export const v1Handler = new Hono()
             quantity: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Non-negative integer. The quantity of units for the invoice item. Use `quantity_decimal` instead to provide decimal precision. This field will be deprecated in favor of `quantity_decimal` in a future version.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -29486,7 +29685,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The integer amount in cents (or local equivalent) of the charge to be applied to the upcoming invoice. If you want to apply a credit to the customer's account, pass a negative amount.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -29504,6 +29707,8 @@ export const v1Handler = new Hono()
             discountable: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Controls whether discounts apply to this invoice item. Defaults to false for prorations or negative invoice items, and true for all other invoice items. Cannot be set to true for prorations.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -29614,7 +29819,11 @@ export const v1Handler = new Hono()
             quantity: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Non-negative integer. The quantity of units for the invoice item. Use `quantity_decimal` instead to provide decimal precision. This field will be deprecated in favor of `quantity_decimal` in a future version.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -29921,7 +30130,11 @@ export const v1Handler = new Hono()
             application_fee_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "A fee in cents (or local equivalent) that will be applied to the invoice and transferred to the application owner's Stripe account. The request must be made with an OAuth key or the Stripe-Account header in order to take an application fee. For more information, see the application fees [documentation](https://docs.stripe.com/billing/invoices/connect#collecting-fees).",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -29932,6 +30145,8 @@ export const v1Handler = new Hono()
             auto_advance: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    "Controls whether Stripe performs [automatic collection](https://docs.stripe.com/invoicing/integration/automatic-advancement-collection) of the invoice. If `false`, the invoice's state doesn't automatically advance without an explicit action. Defaults to false.",
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -29963,7 +30178,11 @@ export const v1Handler = new Hono()
             automatically_finalizes_at: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The time when this invoice should be scheduled to finalize (up to 5 years in the future). The invoice is finalized at this time if it's still in draft state.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -30006,7 +30225,11 @@ export const v1Handler = new Hono()
             days_until_due: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The number of days from when the invoice is created until it is due. Valid only for invoices where `collection_method=send_invoice`.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -30062,7 +30285,11 @@ export const v1Handler = new Hono()
             due_date: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The date on which payment for this invoice is due. Valid only for invoices where `collection_method=send_invoice`.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -30073,7 +30300,11 @@ export const v1Handler = new Hono()
             effective_at: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The date when this invoice is in effect. Same as `finalized_at` unless overwritten. When defined, this value replaces the system-generated 'Date of issue' printed on the invoice PDF and receipt.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -32107,7 +32338,11 @@ export const v1Handler = new Hono()
             application_fee_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "A fee in cents (or local equivalent) that will be applied to the invoice and transferred to the application owner's Stripe account. The request must be made with an OAuth key or the Stripe-Account header in order to take an application fee. For more information, see the application fees [documentation](https://docs.stripe.com/billing/invoices/connect#collecting-fees).",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -32118,6 +32353,8 @@ export const v1Handler = new Hono()
             auto_advance: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Controls whether Stripe performs [automatic collection](https://docs.stripe.com/invoicing/integration/automatic-advancement-collection) of the invoice.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -32149,7 +32386,11 @@ export const v1Handler = new Hono()
             automatically_finalizes_at: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The time when this invoice should be scheduled to finalize (up to 5 years in the future). The invoice is finalized at this time if it's still in draft state. To turn off automatic finalization, set `auto_advance` to false.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -32183,7 +32424,11 @@ export const v1Handler = new Hono()
             days_until_due: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The number of days from which the invoice is created until it is due. Only valid for invoices where `collection_method=send_invoice`. This field can only be updated on `draft` invoices.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -32238,7 +32483,11 @@ export const v1Handler = new Hono()
             due_date: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The date on which payment for this invoice is due. Only valid for invoices where `collection_method=send_invoice`. This field can only be updated on `draft` invoices.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -33283,6 +33532,8 @@ export const v1Handler = new Hono()
             auto_advance: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    "Controls whether Stripe performs [automatic collection](https://docs.stripe.com/invoicing/integration/automatic-advancement-collection) of the invoice. If `false`, the invoice's state doesn't automatically advance without an explicit action.",
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -33410,7 +33661,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The integer amount in cents (or local equivalent) of the charge to be applied to the upcoming invoice. If you want to apply a credit to the customer's account, pass a negative amount.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -33428,6 +33683,8 @@ export const v1Handler = new Hono()
             discountable: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Controls whether discounts apply to this line item. Defaults to false for prorations or negative line items, and true for all other line items. Cannot be set to true for prorations.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -33548,7 +33805,11 @@ export const v1Handler = new Hono()
             quantity: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Non-negative integer. The quantity of units for the line item. Use `quantity_decimal` instead to provide decimal precision. This field will be deprecated in favor of `quantity_decimal` in a future version.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -33759,6 +34020,8 @@ export const v1Handler = new Hono()
             forgive: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    "In cases where the source used to pay the invoice has insufficient funds, passing `forgive=true` controls whether a charge should be attempted for the full amount available on the source, up to the amount to fully pay the invoice. This effectively forgives the difference between the amount available on the source and the amount due. \n\nPassing `forgive=false` will fail the charge if the source hasn't been pre-funded with the right amount. An example for this case is with ACH Credit Transfers and wires: if the amount wired is less than the amount due by a small amount, you might want to forgive the difference. Defaults to `false`.",
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -33775,6 +34038,8 @@ export const v1Handler = new Hono()
             off_session: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Indicates if a customer is on or off-session while an invoice payment is attempted. Defaults to `true` (off-session).',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -33785,6 +34050,8 @@ export const v1Handler = new Hono()
             paid_out_of_band: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Boolean representing whether an invoice is paid outside of Stripe. This will result in no charge being made. Defaults to `false`.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -34471,7 +34738,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "If the authorization's `pending_request.is_amount_controllable` property is `true`, you may provide this value to control how much to hold for the authorization. Must be positive (use [`decline`](https://docs.stripe.com/api/issuing/authorizations/decline) to decline an authorization request).",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -37199,7 +37470,11 @@ export const v1Handler = new Hono()
             exp_month: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The desired expiration month (1-12) for this card if [specifying a custom expiration date](/issuing/cards/virtual/issue-cards?testing-method=with-code#exp-dates).',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -37210,7 +37485,11 @@ export const v1Handler = new Hono()
             exp_year: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The desired 4-digit expiration year for this card if [specifying a custom expiration date](/issuing/cards/virtual/issue-cards?testing-method=with-code#exp-dates).',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -39617,7 +39896,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The dispute amount in the card's currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal). If not set, defaults to the full transaction amount.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -40027,7 +40310,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The dispute amount in the card's currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -40608,6 +40895,8 @@ export const v1Handler = new Hono()
             transfer_lookup_key: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'If set to true, will atomically remove the lookup key from the existing personalization design, and assign it to this personalization design.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -40767,6 +41056,8 @@ export const v1Handler = new Hono()
             transfer_lookup_key: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'If set to true, will atomically remove the lookup key from the existing personalization design, and assign it to this personalization design.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -42222,7 +42513,11 @@ export const v1Handler = new Hono()
             ),
             amount: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    'Amount intended to be collected by this PaymentIntent. A positive integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (e.g., 100 cents to charge $1.00 or 100 to charge ¥100, a zero-decimal currency). The minimum amount is $0.50 US or [equivalent in charge currency](https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts). The amount value supports up to eight digits (e.g., a value of 99999999 for a USD charge of $999,999.99).',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -42397,7 +42692,11 @@ export const v1Handler = new Hono()
             application_fee_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The amount of the application fee (if any) that will be requested to be applied to the payment and transferred to the application owner's Stripe account. The amount of the application fee collected will be capped at the total amount captured. For more information, see the PaymentIntents [use case for connected accounts](https://docs.stripe.com/payments/connected-accounts).",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -42442,6 +42741,8 @@ export const v1Handler = new Hono()
             confirm: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Set to `true` to attempt to [confirm this PaymentIntent](https://docs.stripe.com/api/payment_intents/confirm) immediately. This parameter defaults to `false`. When creating and confirming a PaymentIntent at the same time, you can also provide the parameters available in the [Confirm API](https://docs.stripe.com/api/payment_intents/confirm).',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -42490,6 +42791,8 @@ export const v1Handler = new Hono()
             error_on_requires_action: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    "Set to `true` to fail the payment attempt if the PaymentIntent transitions into `requires_action`. Use this parameter for simpler integrations that don't handle customer actions, such as [saving cards without authentication](https://docs.stripe.com/payments/save-card-without-authentication). This parameter can only be used with [`confirm=true`](https://docs.stripe.com/api/payment_intents/create#create_payment_intent-confirm).",
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -44732,6 +45035,8 @@ export const v1Handler = new Hono()
             use_stripe_sdk: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Set to `true` when confirming server-side and using Stripe.js, iOS, or Android client-side SDKs to handle the next actions.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -44993,7 +45298,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Amount intended to be collected by this PaymentIntent. A positive integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (e.g., 100 cents to charge $1.00 or 100 to charge ¥100, a zero-decimal currency). The minimum amount is $0.50 US or [equivalent in charge currency](https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts). The amount value supports up to eight digits (e.g., a value of 99999999 for a USD charge of $999,999.99).',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -47499,7 +47808,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Amount that you intend to apply to this PaymentIntent from the customer’s cash balance. If the PaymentIntent was created by an Invoice, the full amount of the PaymentIntent is applied regardless of this parameter.\n\nA positive integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (for example, 100 cents to charge 1 USD or 100 to charge 100 JPY, a zero-decimal currency). The maximum amount is the amount of the PaymentIntent.\n\nWhen you omit the amount, it defaults to the remaining amount requested on the PaymentIntent.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -47777,7 +48090,11 @@ export const v1Handler = new Hono()
             amount_to_capture: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The amount to capture from the PaymentIntent, which must be less than or equal to the original amount. Defaults to the full `amount_capturable` if it's not provided.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -47788,7 +48105,11 @@ export const v1Handler = new Hono()
             application_fee_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The amount of the application fee (if any) that will be requested to be applied to the payment and transferred to the application owner's Stripe account. The amount of the application fee collected will be capped at the total amount captured. For more information, see the PaymentIntents [use case for connected accounts](https://docs.stripe.com/payments/connected-accounts).",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -47804,6 +48125,8 @@ export const v1Handler = new Hono()
             final_capture: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    "Defaults to `true`. When capturing a PaymentIntent, setting `final_capture` to `false` notifies Stripe to not release the remaining uncaptured funds to make sure that they're captured in future requests. You can only use this setting when [multicapture](https://docs.stripe.com/payments/multicapture) is available for PaymentIntents.",
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -48203,7 +48526,11 @@ export const v1Handler = new Hono()
             amount_to_confirm: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Amount to confirm on the PaymentIntent. Defaults to `amount` if not provided.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -48240,6 +48567,8 @@ export const v1Handler = new Hono()
             error_on_requires_action: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Set to `true` to fail the payment attempt if the PaymentIntent transitions into `requires_action`. This parameter is intended for simpler integrations that do not handle customer actions, like [saving cards without authentication](https://docs.stripe.com/payments/save-card-without-authentication).',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -50428,6 +50757,8 @@ export const v1Handler = new Hono()
             use_stripe_sdk: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Set to `true` when confirming server-side and using Stripe.js, iOS, or Android client-side SDKs to handle the next actions.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -50473,7 +50804,11 @@ export const v1Handler = new Hono()
           {
             amount: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    'The updated total amount that you intend to collect from the cardholder. This amount must be greater than the currently authorized amount.',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -50648,7 +50983,11 @@ export const v1Handler = new Hono()
             application_fee_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The amount of the application fee (if any) that will be requested to be applied to the payment and transferred to the application owner's Stripe account. The amount of the application fee collected will be capped at the total amount captured. For more information, see the PaymentIntents [use case for connected accounts](https://docs.stripe.com/payments/connected-accounts).",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -50927,6 +51266,7 @@ export const v1Handler = new Hono()
             allow_promotion_codes: Type.Optional(
               Codec(
                 Type.String({
+                  description: 'Enables user redeemable promotion codes.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -50937,7 +51277,11 @@ export const v1Handler = new Hono()
             application_fee_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The amount of the application fee (if any) that will be requested to be applied to the payment and transferred to the application owner's Stripe account. Can only be applied when there are no line items with recurring prices.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -50948,7 +51292,11 @@ export const v1Handler = new Hono()
             application_fee_percent: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      "A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. There must be at least 1 line item with a recurring price to use this field.",
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -52037,6 +52385,8 @@ export const v1Handler = new Hono()
             active: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    "Whether the payment link's `url` is active. If `false`, customers visiting the URL will be shown a page saying that the link has been deactivated.",
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -52059,6 +52409,7 @@ export const v1Handler = new Hono()
             allow_promotion_codes: Type.Optional(
               Codec(
                 Type.String({
+                  description: 'Enables user redeemable promotion codes.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -54430,6 +54781,7 @@ export const v1Handler = new Hono()
             active: Type.Optional(
               Codec(
                 Type.String({
+                  description: 'Whether the configuration can be used for new payments.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -55589,6 +55941,8 @@ export const v1Handler = new Hono()
             enabled: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Whether this payment method domain is enabled. If the domain is not enabled, payment methods that require a payment method domain will not appear in Elements or Embedded Checkout.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -55671,6 +56025,8 @@ export const v1Handler = new Hono()
             enabled: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Whether this payment method domain is enabled. If the domain is not enabled, payment methods that require a payment method domain will not appear in Elements or Embedded Checkout.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -57299,7 +57655,11 @@ export const v1Handler = new Hono()
             ),
             initiated_at: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    'When the reported payment was initiated. Measured in seconds since the Unix epoch.',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -57502,7 +57862,11 @@ export const v1Handler = new Hono()
             ),
             initiated_at: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    'When the reported payment was initiated. Measured in seconds since the Unix epoch.',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -57607,7 +57971,11 @@ export const v1Handler = new Hono()
           {
             canceled_at: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    'When the reported payment was canceled. Measured in seconds since the Unix epoch.',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -57665,7 +58033,11 @@ export const v1Handler = new Hono()
             ),
             failed_at: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    'When the reported payment failed. Measured in seconds since the Unix epoch.',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -57718,7 +58090,11 @@ export const v1Handler = new Hono()
             ),
             guaranteed_at: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    'When the reported payment was guaranteed. Measured in seconds since the Unix epoch.',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -57874,7 +58250,11 @@ export const v1Handler = new Hono()
             initiated_at: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'When the reported refund was initiated. Measured in seconds since the Unix epoch.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -58136,7 +58516,10 @@ export const v1Handler = new Hono()
           {
             amount: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description: 'A positive integer in cents representing how much to pay out.',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -58526,6 +58909,8 @@ export const v1Handler = new Hono()
             active: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Whether the plan is currently available for new subscriptions. Defaults to `true`.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -58536,7 +58921,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'A positive integer in cents (or local equivalent) (or 0 for a free plan) representing how much to charge on a recurring basis.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -58587,7 +58976,11 @@ export const v1Handler = new Hono()
             interval_count: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The number of intervals between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks).',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -58727,7 +59120,11 @@ export const v1Handler = new Hono()
             trial_period_days: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Default number of trial days when subscribing a customer to this plan using [`trial_from_plan=true`](https://docs.stripe.com/api#create_subscription-trial_from_plan).',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -58802,6 +59199,7 @@ export const v1Handler = new Hono()
             active: Type.Optional(
               Codec(
                 Type.String({
+                  description: 'Whether the plan is currently available for new subscriptions.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -58836,7 +59234,11 @@ export const v1Handler = new Hono()
             trial_period_days: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Default number of trial days when subscribing a customer to this plan using [`trial_from_plan=true`](https://docs.stripe.com/api#create_subscription-trial_from_plan).',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -59058,6 +59460,8 @@ export const v1Handler = new Hono()
             active: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Whether the price can be used for new purchases. Defaults to `true`.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -59401,6 +59805,8 @@ export const v1Handler = new Hono()
             transfer_lookup_key: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'If set to true, will atomically remove the lookup key from the existing price, and assign it to this price.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -59431,7 +59837,11 @@ export const v1Handler = new Hono()
             unit_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. One of `unit_amount`, `unit_amount_decimal`, or `custom_unit_amount` is required, unless `billing_scheme=tiered`.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -59582,6 +59992,8 @@ export const v1Handler = new Hono()
             active: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Whether the price can be used for new purchases. Defaults to `true`.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -59747,6 +60159,8 @@ export const v1Handler = new Hono()
             transfer_lookup_key: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'If set to true, will atomically remove the lookup key from the existing price, and assign it to this price.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -59928,6 +60342,8 @@ export const v1Handler = new Hono()
             active: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Whether the trial offer can be used for new subscriptions. Defaults to true.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -60043,6 +60459,7 @@ export const v1Handler = new Hono()
             active: Type.Optional(
               Codec(
                 Type.String({
+                  description: 'Whether the trial offer can be used for new purchases.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -60238,6 +60655,8 @@ export const v1Handler = new Hono()
             active: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Whether the product is currently available for purchase. Defaults to `true`.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -60542,6 +60961,7 @@ export const v1Handler = new Hono()
             shippable: Type.Optional(
               Codec(
                 Type.String({
+                  description: 'Whether this product is shipped (i.e., physical goods).',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -60718,6 +61138,7 @@ export const v1Handler = new Hono()
             active: Type.Optional(
               Codec(
                 Type.String({
+                  description: 'Whether the product is available for purchase.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -60830,6 +61251,7 @@ export const v1Handler = new Hono()
             shippable: Type.Optional(
               Codec(
                 Type.String({
+                  description: 'Whether this product is shipped (i.e., physical goods).',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -61261,6 +61683,7 @@ export const v1Handler = new Hono()
             active: Type.Optional(
               Codec(
                 Type.String({
+                  description: 'Whether the promotion code is currently active.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -61297,7 +61720,11 @@ export const v1Handler = new Hono()
             expires_at: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The timestamp at which this promotion code will expire. If the coupon has specified a `redeems_by`, then this value cannot be after the coupon's `redeems_by`.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -61308,7 +61735,11 @@ export const v1Handler = new Hono()
             max_redemptions: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "A positive integer specifying the number of times the promotion code can be redeemed. If the coupon has specified a `max_redemptions`, then this value cannot be greater than the coupon's `max_redemptions`.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -61448,6 +61879,8 @@ export const v1Handler = new Hono()
             active: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Whether the promotion code is currently active. A promotion code can only be reactivated when the coupon is still valid and the promotion code is otherwise redeemable.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -61718,7 +62151,11 @@ export const v1Handler = new Hono()
             expires_at: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'A future timestamp on which the quote will be canceled if in `open` or `draft` status. Measured in seconds since the Unix epoch. If no value is passed, the default expiration date configured in your [quote template settings](https://dashboard.stripe.com/settings/billing/quote) will be used.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -62172,7 +62609,11 @@ export const v1Handler = new Hono()
             expires_at: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'A future timestamp on which the quote will be canceled if in `open` or `draft` status. Measured in seconds since the Unix epoch.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -62595,7 +63036,11 @@ export const v1Handler = new Hono()
             expires_at: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'A future timestamp on which the quote will be canceled if in `open` or `draft` status. Measured in seconds since the Unix epoch.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -63789,6 +64234,8 @@ export const v1Handler = new Hono()
             refund_application_fee: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Boolean indicating whether the application fee should be refunded when refunding this charge. If a full charge refund is given, the full application fee will be refunded. Otherwise, the application fee will be refunded in an amount proportional to the amount of the charge refunded. An application fee can be refunded only by the application that created the charge.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -63799,6 +64246,8 @@ export const v1Handler = new Hono()
             reverse_transfer: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Boolean indicating whether the transfer should be reversed when refunding this charge. The transfer will be reversed proportionally to the amount being refunded (either the entire or partial amount).<br><br>A transfer can be reversed only by the application that created the charge.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -65477,6 +65926,8 @@ export const v1Handler = new Hono()
             attach_to_self: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    "If present, the SetupIntent's payment method will be attached to the in-context Stripe Account.\n\nIt can only be used for this Stripe Account’s own money movement flows like InboundTransfer and OutboundTransfers. It cannot be set to true when setting up a PaymentMethod for a Customer, and defaults to false when attaching a PaymentMethod to a Customer.",
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -65508,6 +65959,8 @@ export const v1Handler = new Hono()
             confirm: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Set to `true` to attempt to confirm this SetupIntent immediately. This parameter defaults to `false`. If a card is the attached payment method, you can provide a `return_url` in case further authentication is necessary.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -66740,6 +67193,8 @@ export const v1Handler = new Hono()
             use_stripe_sdk: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Set to `true` when confirming server-side and using Stripe.js, iOS, or Android client-side SDKs to handle the next actions.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -66935,6 +67390,8 @@ export const v1Handler = new Hono()
             attach_to_self: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    "If present, the SetupIntent's payment method will be attached to the in-context Stripe Account.\n\nIt can only be used for this Stripe Account’s own money movement flows like InboundTransfer and OutboundTransfers. It cannot be set to true when setting up a PaymentMethod for a Customer, and defaults to false when attaching a PaymentMethod to a Customer.",
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -69395,6 +69852,8 @@ export const v1Handler = new Hono()
             use_stripe_sdk: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Set to `true` when confirming server-side and using Stripe.js, iOS, or Android client-side SDKs to handle the next actions.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -69839,6 +70298,8 @@ export const v1Handler = new Hono()
             active: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Whether the shipping rate can be used for new purchases. Defaults to `true`.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -70079,7 +70540,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Amount associated with the source. This is the amount for which the source will be chargeable once ready. Required for `single_use` sources. Not supported for `receiver` type sources, where charge amount may not be specified until funds land.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -70417,7 +70882,10 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description: 'Amount associated with the source.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -71032,7 +71500,11 @@ export const v1Handler = new Hono()
             proration_date: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'If set, the proration will be calculated as though the subscription was updated at the given time. This can be used to apply the same proration that was previewed with the [upcoming invoice](/api/invoices/create_preview) endpoint.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -71043,7 +71515,11 @@ export const v1Handler = new Hono()
             quantity: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The quantity you'd like to apply to the subscription item you're creating.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -71179,6 +71655,8 @@ export const v1Handler = new Hono()
             off_session: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Indicates if a customer is on or off-session while an invoice payment is attempted. Defaults to `false` (on-session).',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -71273,7 +71751,11 @@ export const v1Handler = new Hono()
             proration_date: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'If set, the proration will be calculated as though the subscription was updated at the given time. This can be used to apply the same proration that was previewed with the [upcoming invoice](/api/invoices/create_preview) endpoint.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -71284,7 +71766,11 @@ export const v1Handler = new Hono()
             quantity: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The quantity you'd like to apply to the subscription item you're creating.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -71336,6 +71822,8 @@ export const v1Handler = new Hono()
             clear_usage: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    "Delete all usage for the given subscription item. Allowed only when the current plan's `usage_type` is `metered`.",
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -71373,7 +71861,11 @@ export const v1Handler = new Hono()
             proration_date: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'If set, the proration will be calculated as though the subscription was updated at the given time. This can be used to apply the same proration that was previewed with the [upcoming invoice](/api/invoices/create_preview) endpoint.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -73403,6 +73895,8 @@ export const v1Handler = new Hono()
             invoice_now: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'If the subscription schedule is `active`, indicates if a final invoice will be generated that contains any un-invoiced metered usage and new/pending proration invoice items. Defaults to `true`.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -73413,6 +73907,8 @@ export const v1Handler = new Hono()
             prorate: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'If the subscription schedule is `active`, indicates if the cancellation should be prorated. Defaults to `true`.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -73466,6 +73962,8 @@ export const v1Handler = new Hono()
             preserve_cancel_date: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Keep any cancellation on the subscription that the schedule has set',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -73936,7 +74434,11 @@ export const v1Handler = new Hono()
             backdate_start_date: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "A past timestamp to backdate the subscription's start date to. If set, the first invoice will contain line items for the timespan between the start date and the current time. Can be combined with trials and the billing cycle anchor.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -73947,7 +74449,11 @@ export const v1Handler = new Hono()
             billing_cycle_anchor: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "A future timestamp in UTC format to anchor the subscription's [billing cycle](https://docs.stripe.com/subscriptions/billing-cycle). The anchor is the reference point that aligns future billing cycle dates. It sets the day of week for `week` intervals, the day of month for `month` and `year` intervals, and the month of year for `year` intervals.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -74151,6 +74657,8 @@ export const v1Handler = new Hono()
             cancel_at_period_end: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Indicate whether this subscription should cancel at the end of the current period (`current_period_end`). Defaults to `false`.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -74186,7 +74694,11 @@ export const v1Handler = new Hono()
             days_until_due: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Number of days a customer has to pay invoices generated by this subscription. Valid only for subscriptions where `collection_method` is set to `send_invoice`.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -74383,6 +74895,8 @@ export const v1Handler = new Hono()
             off_session: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Indicates if a customer is on or off-session while an invoice payment is attempted. Defaults to `false` (on-session).',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -74923,6 +75437,8 @@ export const v1Handler = new Hono()
             trial_from_plan: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    "Indicates if a plan's `trial_period_days` should be applied to the subscription. Setting `trial_end` per subscription is preferred, and this defaults to `false`. Setting this flag to `true` together with `trial_end` is not allowed. See [Using trial periods on subscriptions](https://docs.stripe.com/billing/subscriptions/trials/free-trials) to learn more.",
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -74933,7 +75449,11 @@ export const v1Handler = new Hono()
             trial_period_days: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Integer representing the number of trial period days before the customer is charged for the first time. This will always overwrite any trials that might apply via a subscribed plan. See [Using trial periods on subscriptions](https://docs.stripe.com/billing/subscriptions/trials/free-trials) to learn more.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -75387,6 +75907,8 @@ export const v1Handler = new Hono()
             cancel_at_period_end: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Indicate whether this subscription should cancel at the end of the current period (`current_period_end`).',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -75427,7 +75949,11 @@ export const v1Handler = new Hono()
             days_until_due: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Number of days a customer has to pay invoices generated by this subscription. Valid only for subscriptions where `collection_method` is set to `send_invoice`.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -75649,6 +76175,8 @@ export const v1Handler = new Hono()
             off_session: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Indicates if a customer is on or off-session while an invoice payment is attempted. Defaults to `false` (on-session).',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -76174,7 +76702,11 @@ export const v1Handler = new Hono()
             proration_date: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'If set, prorations will be calculated as though the subscription was updated at the given time. This can be used to apply exactly the same prorations that were previewed with the [create preview](https://stripe.com/docs/api/invoices/create_preview) endpoint. `proration_date` can also be used to implement custom proration logic, such as prorating by day instead of by second, by providing the time that you wish to use for proration calculations.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -76232,6 +76764,8 @@ export const v1Handler = new Hono()
             trial_from_plan: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    "Indicates if a plan's `trial_period_days` should be applied to the subscription. Setting `trial_end` per subscription is preferred, and this defaults to `false`. Setting this flag to `true` together with `trial_end` is not allowed. See [Using trial periods on subscriptions](https://docs.stripe.com/billing/subscriptions/trials/free-trials) to learn more.",
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -76328,6 +76862,8 @@ export const v1Handler = new Hono()
             invoice_now: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Will generate a final invoice that invoices for any un-invoiced metered usage and new/pending proration invoice items. Defaults to `false`.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -76338,6 +76874,8 @@ export const v1Handler = new Hono()
             prorate: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Will generate a proration invoice item that credits remaining unused time until the subscription period end. Defaults to `false`.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -76578,7 +77116,11 @@ export const v1Handler = new Hono()
             proration_date: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'If set, prorations will be calculated as though the subscription was resumed at the given time. This can be used to apply exactly the same prorations that were previewed with the [create preview](https://stripe.com/docs/api/invoices/create_preview) endpoint.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -76918,7 +77460,11 @@ export const v1Handler = new Hono()
             tax_date: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The calculation uses the tax rules and rates that are in effect at this timestamp. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window.",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -78346,7 +78892,11 @@ export const v1Handler = new Hono()
             expires_at: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'If set, the Tax Registration stops being active at this time. If not set, the Tax Registration will be active indefinitely. Timestamp measured in seconds since the Unix epoch.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -78607,7 +79157,11 @@ export const v1Handler = new Hono()
             posted_at: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The Unix timestamp representing when the tax liability is assumed or reduced, which determines the liability posting period and handling in tax liability reports. The timestamp must fall within the `tax_date` and the current time, unless the `tax_date` is scheduled in advance. Defaults to the current time.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -78660,7 +79214,11 @@ export const v1Handler = new Hono()
             flat_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'A flat amount to reverse across the entire transaction, in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units) in negative. This value represents the total amount to refund from the transaction, including taxes.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -79441,6 +79999,8 @@ export const v1Handler = new Hono()
             active: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Flag determining whether the tax rate is active or inactive (archived). Inactive tax rates cannot be used with new applications or Checkout Sessions, but will still work for subscriptions and invoices that already have it set.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -79473,6 +80033,7 @@ export const v1Handler = new Hono()
             ),
             inclusive: Codec(
               Type.String({
+                description: 'This specifies if the tax rate is inclusive or exclusive.',
                 pattern:
                   '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
               }),
@@ -79494,7 +80055,10 @@ export const v1Handler = new Hono()
             ),
             percentage: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.String({
+                  description: 'This represents the tax rate percent out of 100.',
+                  pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                }),
                 (value) => Number.isFinite(Number(value)),
                 () => 'must be a finite number',
               ),
@@ -79599,6 +80163,8 @@ export const v1Handler = new Hono()
             active: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Flag determining whether the tax rate is active or inactive (archived). Inactive tax rates cannot be used with new applications or Checkout Sessions, but will still work for subscriptions and invoices that already have it set.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -83340,7 +83906,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'A positive integer in __cents__ representing how much of this charge to refund.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -83368,6 +83938,8 @@ export const v1Handler = new Hono()
             refund_application_fee: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Boolean indicating whether the application fee should be refunded when refunding this charge. If a full charge refund is given, the full application fee will be refunded. Otherwise, the application fee will be refunded in an amount proportional to the amount of the charge refunded. An application fee can be refunded only by the application that created the charge.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -83398,6 +83970,8 @@ export const v1Handler = new Hono()
             reverse_transfer: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Boolean indicating whether the transfer should be reversed when refunding this charge. The transfer will be reversed proportionally to the amount being refunded (either the entire or partial amount). A transfer can be reversed only by the application that created the charge.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -84095,7 +84669,11 @@ export const v1Handler = new Hono()
           {
             amount: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    'Amount to be used for this test cash balance transaction. A positive integer representing how much to fund in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (e.g., 100 cents to fund $1.00 or 100 to fund ¥100, a zero-decimal currency).',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -84154,7 +84732,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "The total amount to attempt to authorize. This amount is in the provided currency, or defaults to the card's currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -84325,6 +84907,8 @@ export const v1Handler = new Hono()
             is_amount_controllable: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -84335,7 +84919,11 @@ export const v1Handler = new Hono()
             merchant_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The total amount to attempt to authorize. This amount is in the provided merchant currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -84878,7 +85466,11 @@ export const v1Handler = new Hono()
             capture_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The amount to capture from the authorization. If not provided, the full amount of the authorization will be captured. This amount is in the authorization currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -84889,6 +85481,8 @@ export const v1Handler = new Hono()
             close_authorization: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Whether to close the authorization after capture. Defaults to true. Set to false to enable multi-capture flows.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -85184,7 +85778,11 @@ export const v1Handler = new Hono()
             ),
             final_amount: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    'The final authorization amount that will be captured by the merchant. This amount is in the authorization currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -85318,6 +85916,8 @@ export const v1Handler = new Hono()
           {
             confirmed: Codec(
               Type.String({
+                description:
+                  'Whether to simulate the user confirming that the transaction was legitimate (true) or telling Stripe that it was fraudulent (false).',
                 pattern:
                   '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
               }),
@@ -85373,7 +85973,11 @@ export const v1Handler = new Hono()
             ),
             increment_amount: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    'The amount to increment the authorization by. This amount is in the authorization currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -85383,6 +85987,8 @@ export const v1Handler = new Hono()
             is_amount_controllable: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -85435,7 +86041,11 @@ export const v1Handler = new Hono()
             reverse_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The amount to reverse from the authorization. If not provided, the full amount of the authorization will be reversed. This amount is in the authorization currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -85831,7 +86441,11 @@ export const v1Handler = new Hono()
             }),
             clearing_date: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    "The date that the transactions are cleared and posted to user's accounts.",
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -85850,7 +86464,11 @@ export const v1Handler = new Hono()
             interchange_fees_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The total interchange received as reimbursement for the transactions.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -85860,7 +86478,10 @@ export const v1Handler = new Hono()
             ),
             net_total_amount: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description: 'The total net amount required to settle with the network.',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -85882,7 +86503,10 @@ export const v1Handler = new Hono()
             transaction_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description: 'The total transaction amount reflected in this settlement.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -85893,7 +86517,10 @@ export const v1Handler = new Hono()
             transaction_count: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description: 'The total number of transactions reflected in this settlement.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -85975,7 +86602,11 @@ export const v1Handler = new Hono()
           {
             amount: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    'The total amount to attempt to capture. This amount is in the provided currency, or defaults to the cards currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -86547,7 +87178,11 @@ export const v1Handler = new Hono()
           {
             amount: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    'The total amount to attempt to refund. This amount is in the provided currency, or defaults to the cards currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -87128,7 +87763,11 @@ export const v1Handler = new Hono()
             refund_amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'The total amount to attempt to refund. This amount is in the provided currency, or defaults to the cards currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -87210,7 +87849,10 @@ export const v1Handler = new Hono()
             amount_tip: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description: 'Simulated on-reader tip amount.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -87474,7 +88116,10 @@ export const v1Handler = new Hono()
             ),
             frozen_time: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description: 'The initial frozen time for this test clock.',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -87591,7 +88236,11 @@ export const v1Handler = new Hono()
             ),
             frozen_time: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    "The time to advance the test clock. Must be after the test clock's current frozen time. Cannot be more than two intervals in the future from the shortest subscription in this test clock. If there are no subscriptions in this test clock, it cannot be more than two years in the future.",
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -88180,7 +88829,10 @@ export const v1Handler = new Hono()
           {
             amount: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description: 'Amount (in cents) to be transferred.',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -88264,7 +88916,10 @@ export const v1Handler = new Hono()
           {
             amount: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description: 'Amount (in cents) to be transferred.',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -88498,7 +89153,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      "A non-negative integer representing the amount in the [smallest currency unit](/currencies#zero-decimal). You can't include this parameter if `message_category` is `non_payment_authentication`",
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -90103,7 +90762,10 @@ export const v1Handler = new Hono()
           {
             amount: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description: 'A positive integer representing how much to transfer.',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -90449,7 +91111,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'A positive integer in cents (or local equivalent) representing how much to transfer.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -90610,7 +91276,11 @@ export const v1Handler = new Hono()
             amount: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'A positive integer in cents (or local equivalent) representing how much of this transfer to reverse. Can only reverse up to the unreversed amount remaining of the transfer. Partial transfer reversals are only allowed for transfers to Stripe Accounts. Defaults to the entire transfer amount.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -90639,6 +91309,8 @@ export const v1Handler = new Hono()
             refund_application_fee: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Boolean indicating whether the application fee should be refunded when reversing this transfer. If a full transfer reversal is given, the full application fee will be refunded. Otherwise, the application fee will be refunded with an amount proportional to the amount of the transfer reversed.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -92136,7 +92808,10 @@ export const v1Handler = new Hono()
           {
             amount: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description: 'Amount (in cents) to be transferred.',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -92427,7 +93102,10 @@ export const v1Handler = new Hono()
           {
             amount: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description: 'Amount (in cents) to be transferred.',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -92753,7 +93431,10 @@ export const v1Handler = new Hono()
           {
             amount: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description: 'Amount (in cents) to be transferred.',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -93808,6 +94489,8 @@ export const v1Handler = new Hono()
             connect: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'Whether this endpoint should receive events from connected accounts (`true`), or from your account (`false`). Defaults to `false`.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -94189,6 +94872,7 @@ export const v1Handler = new Hono()
             disabled: Type.Optional(
               Codec(
                 Type.String({
+                  description: 'Disable the webhook endpoint if set to true.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),

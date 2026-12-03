@@ -71,7 +71,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['50'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -90,7 +90,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['0'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -180,7 +180,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['50'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -199,7 +199,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['0'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -508,7 +508,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -530,7 +530,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -547,7 +547,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['2021'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -564,7 +564,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -590,7 +590,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -944,7 +944,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -966,7 +966,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -983,7 +983,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['2021'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -1000,7 +1000,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -1026,7 +1026,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -1556,7 +1556,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -1578,7 +1578,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -1595,7 +1595,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['2021'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -1612,7 +1612,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -1770,7 +1770,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -1787,7 +1787,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['2021'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -1804,7 +1804,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -1862,7 +1862,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -1879,7 +1879,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['2021'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -1896,7 +1896,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -2158,7 +2158,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -2232,7 +2232,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['2021'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -2249,7 +2249,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -2314,7 +2314,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['2021'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -2331,7 +2331,7 @@ export const apiHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -2771,7 +2771,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['50'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -2790,7 +2790,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['0'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -2930,7 +2930,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['50'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -2949,7 +2949,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['0'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -3019,7 +3019,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['50'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -3038,7 +3038,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['0'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -3691,7 +3691,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['50'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -3710,7 +3710,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['0'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -4000,7 +4000,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['50'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -4019,7 +4019,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['0'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -4063,8 +4063,20 @@ export const apiHandler = new Hono()
         work_records: Type.Optional(
           Type.Array(Type.Unknown(), { description: '勤務時間のリスト' }),
         ),
-        lateness_mins: Type.Optional(Type.Integer({ description: '遅刻分の時間（分単位）' })),
-        early_leaving_mins: Type.Optional(Type.Integer({ description: '早退分の時間（分単位）' })),
+        lateness_mins: Type.Optional(
+          Type.Integer({
+            minimum: -2147483648,
+            maximum: 2147483647,
+            description: '遅刻分の時間（分単位）',
+          }),
+        ),
+        early_leaving_mins: Type.Optional(
+          Type.Integer({
+            minimum: -2147483648,
+            maximum: 2147483647,
+            description: '早退分の時間（分単位）',
+          }),
+        ),
         break_records: Type.Optional(
           Type.Array(Type.Unknown(), { description: '休憩時間のリスト' }),
         ),
@@ -4359,7 +4371,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['50'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -4378,7 +4390,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['0'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -4674,7 +4686,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['50'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -4693,7 +4705,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['0'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -4983,7 +4995,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['50'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -5002,7 +5014,7 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({ examples: ['0'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),

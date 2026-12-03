@@ -133,7 +133,9 @@ export const quotationsRouter = t.router({
           WithCompanyIdSchema,
           z
             .strictObject({})
-            .refine((val) => ['quotation_date', 'customer_id', 'lines'].every((key) => key in val)),
+            .refine((val) =>
+              ['quotation_date', 'customer_id', 'lines'].every((key) => Object.hasOwn(val, key)),
+            ),
         ),
         QuotationRequestBaseSchema,
       ),

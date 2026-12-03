@@ -13,18 +13,18 @@ export const purchaseOrdersHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
-            (value) => Number(value) <= 9223372036854776000,
-            () => 'must be <= 9223372036854776000',
+            (value) => BigInt(value) <= 9223372036854775808n,
+            () => 'must be <= 9223372036854775808',
           ),
         )
-          .Decode((value) => Number(value))
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
         start_registered_date: Type.Optional(
           Type.String({ format: 'date', examples: ['2025-01-01'] }),
@@ -50,18 +50,18 @@ export const purchaseOrdersHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['1001'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         ),
@@ -76,18 +76,18 @@ export const purchaseOrdersHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['1001'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         ),
@@ -213,18 +213,18 @@ export const purchaseOrdersHandler = new Hono()
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
-            (value) => Number(value) <= 9223372036854776000,
-            () => 'must be <= 9223372036854776000',
+            (value) => BigInt(value) <= 9223372036854775808n,
+            () => 'must be <= 9223372036854775808',
           ),
         )
-          .Decode((value) => Number(value))
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
       }),
     ),
@@ -245,7 +245,15 @@ export const purchaseOrdersHandler = new Hono()
         Type.Object(
           {
             branch_no: Type.Optional(
-              Type.Union([Type.Integer({ description: '枝番', examples: [1] }), Type.Null()]),
+              Type.Union([
+                Type.Integer({
+                  minimum: -2147483648,
+                  maximum: 2147483647,
+                  description: '枝番',
+                  examples: [1],
+                }),
+                Type.Null(),
+              ]),
             ),
           },
           { additionalProperties: false },

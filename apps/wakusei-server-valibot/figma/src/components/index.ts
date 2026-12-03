@@ -1382,7 +1382,7 @@ export const SetVariableModeActionSchema = v.pipe(
       variableCollectionId: v.optional(v.nullable(v.string())),
       variableModeId: v.optional(v.nullable(v.string())),
     }),
-    v.check((input) => ['variableId', 'variableMode'].every((key) => key in input)),
+    v.check((input) => ['variableId', 'variableMode'].every((key) => Object.hasOwn(input, key))),
   ),
   v.description('Sets a variable to a specific mode.'),
 )
@@ -2697,7 +2697,7 @@ export const TextPathPropertiesTraitSchema = v.pipe(
       v.description('Map from ID to TextPathTypeStyle for looking up style overrides.'),
     ),
   }),
-  v.check((input) => ['textPathStartData'].every((key) => key in input)),
+  v.check((input) => ['textPathStartData'].every((key) => Object.hasOwn(input, key))),
 )
 
 export type TextPathPropertiesTraitSchema = v.InferOutput<typeof TextPathPropertiesTraitSchema>
@@ -4330,7 +4330,7 @@ export const ActivityLogSchema = v.pipe(
       v.object({
         type: v.pipe(v.string(), v.description('The type of the action.')),
         details: v.pipe(
-          v.nullable(v.any()),
+          v.nullable(v.looseObject({})),
           v.description(
             'Metadata of the action. Each action type supports its own metadata attributes.',
           ),

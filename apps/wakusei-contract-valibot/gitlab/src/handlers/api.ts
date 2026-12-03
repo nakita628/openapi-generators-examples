@@ -552,6 +552,12 @@ export const getApiV4ProjectsIdDependencyProxyPackagesNpmPackageNameFileName =
   )
 export const getApiV4ProjectsIdDependencyProxyPackagesMavenPathFileName =
   os.getApiV4ProjectsIdDependencyProxyPackagesMavenPathFileName.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlags =
+  os.getApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlags.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlags =
+  os.getApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlags.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4GroupsIdWorkItemsWorkItemIidFeatureFlags =
+  os.getApiV4GroupsIdWorkItemsWorkItemIidFeatureFlags.handler(async ({ input }) => { throw new Error('Not implemented') })
 export const getApiV4GroupsIdEpicBoards = os.getApiV4GroupsIdEpicBoards.handler(
   async ({ input }) => { throw new Error('Not implemented') },
 )
@@ -1565,6 +1571,233 @@ export const deleteApiV4ProjectsIdWikisSlug = os.deleteApiV4ProjectsIdWikisSlug.
   async ({ input }) => { throw new Error('Not implemented') },
 )
 export const postApiV4ProjectsIdWikisAttachments = os.postApiV4ProjectsIdWikisAttachments.handler(
+  async ({ input }) => { throw new Error('Not implemented') },
+)
+export const getApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipants =
+  os.getApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipants.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipants =
+  os.getApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipants.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4GroupsIdWorkItemsWorkItemIidEmailParticipants =
+  os.getApiV4GroupsIdWorkItemsWorkItemIidEmailParticipants.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes =
+  os.getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes.handler(
+    async ({ input }) => { throw new Error('Not implemented') },
+  )
+export const postApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes =
+  os.postApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes.handler(
+    async ({ input }) => { throw new Error('Not implemented') },
+  )
+export const getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId =
+  os.getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId.handler(
+    async ({ input }) => { throw new Error('Not implemented') },
+  )
+export const putApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId =
+  os.putApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId.handler(
+    async ({ input }) => { throw new Error('Not implemented') },
+  )
+export const deleteApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId =
+  os.deleteApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId.handler(
+    async ({ input }) => { throw new Error('Not implemented') },
+  )
+export const getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes =
+  os.getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes.handler(
+    async ({ input }) => { throw new Error('Not implemented') },
+  )
+export const postApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes =
+  os.postApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes.handler(
+    async ({ input }) => { throw new Error('Not implemented') },
+  )
+export const getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId =
+  os.getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId.handler(
+    async ({ input }) => { throw new Error('Not implemented') },
+  )
+export const putApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId =
+  os.putApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId.handler(
+    async ({ input }) => { throw new Error('Not implemented') },
+  )
+export const deleteApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId =
+  os.deleteApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId.handler(
+    async ({ input }) => { throw new Error('Not implemented') },
+  )
+export const getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes =
+  os.getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes.handler(
+    async ({ input }) => { throw new Error('Not implemented') },
+  )
+export const postApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes =
+  os.postApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes.handler(
+    async ({ input }) => { throw new Error('Not implemented') },
+  )
+export const getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId =
+  os.getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId.handler(
+    async ({ input }) => { throw new Error('Not implemented') },
+  )
+export const putApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId =
+  os.putApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId.handler(
+    async ({ input }) => { throw new Error('Not implemented') },
+  )
+export const deleteApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId =
+  os.deleteApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId.handler(
+    async ({ input }) => { throw new Error('Not implemented') },
+  )
+export const getApiV4NamespacesIdWorkItemsWorkItemIidDiscussions =
+  os.getApiV4NamespacesIdWorkItemsWorkItemIidDiscussions.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postApiV4NamespacesIdWorkItemsWorkItemIidDiscussions =
+  os.postApiV4NamespacesIdWorkItemsWorkItemIidDiscussions.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId =
+  os.getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId.handler(
+    async ({ input }) => { throw new Error('Not implemented') },
+  )
+export const putApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId =
+  os.putApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId.handler(
+    async ({ input }) => { throw new Error('Not implemented') },
+  )
+export const getApiV4ProjectsIdWorkItemsWorkItemIidDiscussions =
+  os.getApiV4ProjectsIdWorkItemsWorkItemIidDiscussions.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postApiV4ProjectsIdWorkItemsWorkItemIidDiscussions =
+  os.postApiV4ProjectsIdWorkItemsWorkItemIidDiscussions.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId =
+  os.getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const putApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId =
+  os.putApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4GroupsIdWorkItemsWorkItemIidDiscussions =
+  os.getApiV4GroupsIdWorkItemsWorkItemIidDiscussions.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postApiV4GroupsIdWorkItemsWorkItemIidDiscussions =
+  os.postApiV4GroupsIdWorkItemsWorkItemIidDiscussions.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId =
+  os.getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const putApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId =
+  os.putApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4NamespacesIdWorkItemsWorkItemIidNotes =
+  os.getApiV4NamespacesIdWorkItemsWorkItemIidNotes.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postApiV4NamespacesIdWorkItemsWorkItemIidNotes =
+  os.postApiV4NamespacesIdWorkItemsWorkItemIidNotes.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId =
+  os.getApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const putApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId =
+  os.putApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const deleteApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId =
+  os.deleteApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4ProjectsIdWorkItemsWorkItemIidNotes =
+  os.getApiV4ProjectsIdWorkItemsWorkItemIidNotes.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postApiV4ProjectsIdWorkItemsWorkItemIidNotes =
+  os.postApiV4ProjectsIdWorkItemsWorkItemIidNotes.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId =
+  os.getApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const putApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId =
+  os.putApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const deleteApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId =
+  os.deleteApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4GroupsIdWorkItemsWorkItemIidNotes =
+  os.getApiV4GroupsIdWorkItemsWorkItemIidNotes.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postApiV4GroupsIdWorkItemsWorkItemIidNotes =
+  os.postApiV4GroupsIdWorkItemsWorkItemIidNotes.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId =
+  os.getApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const putApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId =
+  os.putApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const deleteApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId =
+  os.deleteApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodos =
+  os.getApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodos.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodos =
+  os.getApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodos.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodos =
+  os.getApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodos.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequests =
+  os.getApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequests.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequests =
+  os.getApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequests.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequests =
+  os.getApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequests.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranches =
+  os.getApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranches.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranches =
+  os.getApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranches.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4GroupsIdWorkItemsWorkItemIidRelatedBranches =
+  os.getApiV4GroupsIdWorkItemsWorkItemIidRelatedBranches.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequests =
+  os.getApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequests.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequests =
+  os.getApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequests.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequests =
+  os.getApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequests.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4NamespacesIdWorkItemsWorkItemIidAwardEmoji =
+  os.getApiV4NamespacesIdWorkItemsWorkItemIidAwardEmoji.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4ProjectsIdWorkItemsWorkItemIidAwardEmoji =
+  os.getApiV4ProjectsIdWorkItemsWorkItemIidAwardEmoji.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4GroupsIdWorkItemsWorkItemIidAwardEmoji =
+  os.getApiV4GroupsIdWorkItemsWorkItemIidAwardEmoji.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4NamespacesIdWorkItemsWorkItemIidLinkedResources =
+  os.getApiV4NamespacesIdWorkItemsWorkItemIidLinkedResources.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4ProjectsIdWorkItemsWorkItemIidLinkedResources =
+  os.getApiV4ProjectsIdWorkItemsWorkItemIidLinkedResources.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4GroupsIdWorkItemsWorkItemIidLinkedResources =
+  os.getApiV4GroupsIdWorkItemsWorkItemIidLinkedResources.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4NamespacesIdWorkItemsWorkItemIidLinkedItems =
+  os.getApiV4NamespacesIdWorkItemsWorkItemIidLinkedItems.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4ProjectsIdWorkItemsWorkItemIidLinkedItems =
+  os.getApiV4ProjectsIdWorkItemsWorkItemIidLinkedItems.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4GroupsIdWorkItemsWorkItemIidLinkedItems =
+  os.getApiV4GroupsIdWorkItemsWorkItemIidLinkedItems.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4NamespacesIdWorkItemsWorkItemIidChildren =
+  os.getApiV4NamespacesIdWorkItemsWorkItemIidChildren.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId =
+  os.postApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const putApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId =
+  os.putApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const deleteApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId =
+  os.deleteApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4ProjectsIdWorkItemsWorkItemIidChildren =
+  os.getApiV4ProjectsIdWorkItemsWorkItemIidChildren.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId =
+  os.postApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const putApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId =
+  os.putApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const deleteApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId =
+  os.deleteApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4GroupsIdWorkItemsWorkItemIidChildren =
+  os.getApiV4GroupsIdWorkItemsWorkItemIidChildren.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId =
+  os.postApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const putApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId =
+  os.putApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const deleteApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId =
+  os.deleteApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4NamespacesIdWorkItemsWorkItemIid =
+  os.getApiV4NamespacesIdWorkItemsWorkItemIid.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const deleteApiV4NamespacesIdWorkItemsWorkItemIid =
+  os.deleteApiV4NamespacesIdWorkItemsWorkItemIid.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const patchApiV4NamespacesIdWorkItemsWorkItemIid =
+  os.patchApiV4NamespacesIdWorkItemsWorkItemIid.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4ProjectsIdWorkItemsWorkItemIid =
+  os.getApiV4ProjectsIdWorkItemsWorkItemIid.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const deleteApiV4ProjectsIdWorkItemsWorkItemIid =
+  os.deleteApiV4ProjectsIdWorkItemsWorkItemIid.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const patchApiV4ProjectsIdWorkItemsWorkItemIid =
+  os.patchApiV4ProjectsIdWorkItemsWorkItemIid.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4GroupsIdWorkItemsWorkItemIid = os.getApiV4GroupsIdWorkItemsWorkItemIid.handler(
+  async ({ input }) => { throw new Error('Not implemented') },
+)
+export const deleteApiV4GroupsIdWorkItemsWorkItemIid =
+  os.deleteApiV4GroupsIdWorkItemsWorkItemIid.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const patchApiV4GroupsIdWorkItemsWorkItemIid =
+  os.patchApiV4GroupsIdWorkItemsWorkItemIid.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4NamespacesIdWorkItems = os.getApiV4NamespacesIdWorkItems.handler(
+  async ({ input }) => { throw new Error('Not implemented') },
+)
+export const postApiV4NamespacesIdWorkItems = os.postApiV4NamespacesIdWorkItems.handler(
+  async ({ input }) => { throw new Error('Not implemented') },
+)
+export const getApiV4ProjectsIdWorkItems = os.getApiV4ProjectsIdWorkItems.handler(
+  async ({ input }) => { throw new Error('Not implemented') },
+)
+export const postApiV4ProjectsIdWorkItems = os.postApiV4ProjectsIdWorkItems.handler(
+  async ({ input }) => { throw new Error('Not implemented') },
+)
+export const getApiV4GroupsIdWorkItems = os.getApiV4GroupsIdWorkItems.handler(
+  async ({ input }) => { throw new Error('Not implemented') },
+)
+export const postApiV4GroupsIdWorkItems = os.postApiV4GroupsIdWorkItems.handler(
   async ({ input }) => { throw new Error('Not implemented') },
 )
 export const getApiV4WebCommitsPublicKey = os.getApiV4WebCommitsPublicKey.handler(

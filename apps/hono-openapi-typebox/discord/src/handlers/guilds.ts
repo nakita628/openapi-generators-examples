@@ -788,7 +788,9 @@ export const guildsHandler = new Hono()
         Type.Array(
           Type.Object({
             id: Type.Optional(Type.Union([Type.Null(), SnowflakeTypeSchema])),
-            position: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+            position: Type.Optional(
+              Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()]),
+            ),
             parent_id: Type.Optional(Type.Union([Type.Null(), SnowflakeTypeSchema])),
             lock_permissions: Type.Optional(Type.Union([Type.Boolean(), Type.Null()])),
           }),
@@ -2193,7 +2195,14 @@ export const guildsHandler = new Hono()
           },
           content: {
             'application/json': {
-              schema: resolver(toStandardSchemaV1(Type.Record(Type.String(), Type.Integer()))),
+              schema: resolver(
+                toStandardSchemaV1(
+                  Type.Record(
+                    Type.String(),
+                    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+                  ),
+                ),
+              ),
             },
           },
         },

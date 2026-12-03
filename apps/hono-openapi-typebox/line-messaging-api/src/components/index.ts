@@ -71,6 +71,8 @@ export const TestWebhookEndpointResponseSchema = Type.Object(
         'Time of the event in milliseconds. Even in the case of a redelivered webhook, it represents the time the event occurred, not the time it was redelivered.\n',
     }),
     statusCode: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         "The HTTP status code. If the webhook response isn't received, the status code is set to zero or a negative number.",
     }),
@@ -376,6 +378,7 @@ export const LimitSchema = Type.Object(
     max: Type.Optional(
       Type.Integer({
         minimum: 1,
+        maximum: 2147483647,
         description:
           'The maximum number of narrowcast messages to send.\nUse this parameter to limit the number of narrowcast messages sent.\nThe recipients will be chosen at random.\n',
       }),
@@ -1084,6 +1087,8 @@ export type GroupSummaryResponse = Static<typeof GroupSummaryResponseSchema>
 export const GroupMemberCountResponseSchema = Type.Object(
   {
     count: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'The count of members in the group chat. The number returned excludes the LINE Official Account.',
     }),
@@ -1101,6 +1106,8 @@ export type GroupMemberCountResponse = Static<typeof GroupMemberCountResponseSch
 export const RoomMemberCountResponseSchema = Type.Object(
   {
     count: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'The count of members in the multi-person chat. The number returned excludes the LINE Official Account.',
     }),
@@ -1642,7 +1649,7 @@ export type PnpTemplatedMessageRequest = Static<typeof PnpTemplatedMessageReques
 
 export const EmojiSchema = Type.Object(
   {
-    index: Type.Optional(Type.Integer()),
+    index: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
     productId: Type.Optional(Type.String()),
     emojiId: Type.Optional(Type.String()),
   },
@@ -1846,14 +1853,22 @@ export const LocationMessageSchema = Type.Intersect(
 export type LocationMessage = Static<typeof LocationMessageSchema>
 
 export const ImagemapBaseSizeSchema = Type.Object(
-  { height: Type.Integer(), width: Type.Integer() },
+  {
+    height: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+    width: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  },
   { ref: 'ImagemapBaseSize' },
 )
 
 export type ImagemapBaseSize = Static<typeof ImagemapBaseSizeSchema>
 
 export const ImagemapAreaSchema = Type.Object(
-  { x: Type.Integer(), y: Type.Integer(), width: Type.Integer(), height: Type.Integer() },
+  {
+    x: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+    y: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+    width: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+    height: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  },
   { ref: 'ImagemapArea' },
 )
 
@@ -2157,7 +2172,7 @@ export const FlexBoxSchema = Type.Intersect(
           Type.Literal('baseline'),
         ]),
       ),
-      flex: Type.Optional(Type.Integer()),
+      flex: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
       contents: Type.Optional(Type.Array(FlexComponentSchema)),
       spacing: Type.Optional(Type.String()),
       margin: Type.Optional(Type.String()),
@@ -2443,7 +2458,7 @@ export const FlexButtonSchema = Type.Intersect(
   [
     FlexComponentSchema,
     Type.Object({
-      flex: Type.Optional(Type.Integer()),
+      flex: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
       color: Type.Optional(Type.String()),
       style: Type.Optional(
         Type.Union([Type.Literal('primary'), Type.Literal('secondary'), Type.Literal('link')]),
@@ -2481,6 +2496,8 @@ export const FlexImageSchema = Type.Intersect(
       ),
       flex: Type.Optional(
         Type.Integer({
+          minimum: -2147483648,
+          maximum: 2147483647,
           description: 'The ratio of the width or height of this component within the parent box.',
         }),
       ),
@@ -2614,7 +2631,7 @@ export const FlexTextSchema = Type.Intersect(
   [
     FlexComponentSchema,
     Type.Object({
-      flex: Type.Optional(Type.Integer()),
+      flex: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
       text: Type.Optional(Type.String()),
       size: Type.Optional(Type.String()),
       align: Type.Optional(
@@ -2638,7 +2655,7 @@ export const FlexTextSchema = Type.Intersect(
       offsetStart: Type.Optional(Type.String()),
       offsetEnd: Type.Optional(Type.String()),
       action: Type.Optional(ActionSchema),
-      maxLines: Type.Optional(Type.Integer()),
+      maxLines: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
       contents: Type.Optional(Type.Array(FlexSpanSchema)),
       adjustMode: Type.Optional(Type.Literal('shrink-to-fit')),
       scaling: Type.Optional(Type.Boolean()),
@@ -2660,7 +2677,12 @@ export const FlexSeparatorSchema = Type.Intersect(
 export type FlexSeparator = Static<typeof FlexSeparatorSchema>
 
 export const FlexFillerSchema = Type.Intersect(
-  [FlexComponentSchema, Type.Object({ flex: Type.Optional(Type.Integer()) })],
+  [
+    FlexComponentSchema,
+    Type.Object({
+      flex: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
+    }),
+  ],
   { ref: 'FlexFiller' },
 )
 
@@ -2995,6 +3017,7 @@ export const CouponCreateRequestSchema = Type.Object(
       }),
     ),
     maxUseCountPerTicket: Type.Integer({
+      minimum: -2147483648,
       maximum: 1,
       description:
         'Maximum number of times a single coupon ticket can be used. Use -1 to indicate no limit.',
@@ -3083,6 +3106,7 @@ export const LotteryAcquisitionConditionRequestSchema = Type.Intersect(
         description: 'Probability (1-99) of winning the coupon in lottery-type campaigns.',
       }),
       maxAcquireCount: Type.Integer({
+        minimum: -2147483648,
         maximum: 999999,
         description:
           'Maximum number of coupons that can be issued in total. Use -1 to indicate no limit',
@@ -3267,7 +3291,11 @@ export const CouponResponseSchema = Type.Object(
       Type.Integer({ description: 'Maximum number of coupons that can be issued in total.' }),
     ),
     maxUseCountPerTicket: Type.Optional(
-      Type.Integer({ description: 'Maximum number of times a single coupon ticket can be used.' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'Maximum number of times a single coupon ticket can be used.',
+      }),
     ),
     maxTicketPerUser: Type.Optional(
       Type.Integer({ description: 'Maximum number of coupon tickets a single user can acquire.' }),
@@ -3359,8 +3387,10 @@ export const LotteryAcquisitionConditionResponseSchema = Type.Intersect(
   [
     AcquisitionConditionResponseSchema,
     Type.Object({
-      lotteryProbability: Type.Optional(Type.Integer()),
-      maxAcquireCount: Type.Optional(Type.Integer()),
+      lotteryProbability: Type.Optional(
+        Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+      ),
+      maxAcquireCount: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
     }),
   ],
   { ref: 'LotteryAcquisitionConditionResponse' },
@@ -3440,7 +3470,12 @@ export const CashBackFixedPriceInfoResponseSchema = Type.Intersect(
 export type CashBackFixedPriceInfoResponse = Static<typeof CashBackFixedPriceInfoResponseSchema>
 
 export const CashBackPercentagePriceInfoResponseSchema = Type.Intersect(
-  [CashBackPriceInfoResponseSchema, Type.Object({ percentage: Type.Optional(Type.Integer()) })],
+  [
+    CashBackPriceInfoResponseSchema,
+    Type.Object({
+      percentage: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
+    }),
+  ],
   { ref: 'CashBackPercentagePriceInfoResponse' },
 )
 
@@ -3466,7 +3501,12 @@ export const DiscountFixedPriceInfoResponseSchema = Type.Intersect(
 export type DiscountFixedPriceInfoResponse = Static<typeof DiscountFixedPriceInfoResponseSchema>
 
 export const DiscountPercentagePriceInfoResponseSchema = Type.Intersect(
-  [DiscountPriceInfoResponseSchema, Type.Object({ percentage: Type.Optional(Type.Integer()) })],
+  [
+    DiscountPriceInfoResponseSchema,
+    Type.Object({
+      percentage: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
+    }),
+  ],
   { ref: 'DiscountPercentagePriceInfoResponse' },
 )
 

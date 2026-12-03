@@ -186,6 +186,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -225,57 +226,76 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.string()),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -341,6 +361,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -395,6 +416,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -438,6 +460,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -483,6 +506,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -516,6 +540,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -588,6 +613,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -643,6 +669,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -660,6 +687,18 @@ export const contract = {
         relationship: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              properties: {
+                authorizer: { type: 'boolean' },
+                director: { type: 'boolean' },
+                executive: { type: 'boolean' },
+                legal_guardian: { type: 'boolean' },
+                owner: { type: 'boolean' },
+                representative: { type: 'boolean' },
+              },
+              title: 'all_people_relationship_specs',
+              type: 'object',
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -675,33 +714,57 @@ export const contract = {
               v.object({
                 authorizer: v.pipe(
                   v.string(),
-                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  v.metadata({ type: 'boolean' }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  ),
                 ),
                 director: v.pipe(
                   v.string(),
-                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  v.metadata({ type: 'boolean' }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  ),
                 ),
                 executive: v.pipe(
                   v.string(),
-                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  v.metadata({ type: 'boolean' }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  ),
                 ),
                 legal_guardian: v.pipe(
                   v.string(),
-                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  v.metadata({ type: 'boolean' }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  ),
                 ),
                 owner: v.pipe(
                   v.string(),
-                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  v.metadata({ type: 'boolean' }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  ),
                 ),
                 representative: v.pipe(
                   v.string(),
-                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  v.metadata({ type: 'boolean' }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  ),
                 ),
               }),
             ),
@@ -759,6 +822,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -813,6 +877,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -830,6 +895,18 @@ export const contract = {
         relationship: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              properties: {
+                authorizer: { type: 'boolean' },
+                director: { type: 'boolean' },
+                executive: { type: 'boolean' },
+                legal_guardian: { type: 'boolean' },
+                owner: { type: 'boolean' },
+                representative: { type: 'boolean' },
+              },
+              title: 'all_people_relationship_specs',
+              type: 'object',
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -845,33 +922,57 @@ export const contract = {
               v.object({
                 authorizer: v.pipe(
                   v.string(),
-                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  v.metadata({ type: 'boolean' }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  ),
                 ),
                 director: v.pipe(
                   v.string(),
-                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  v.metadata({ type: 'boolean' }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  ),
                 ),
                 executive: v.pipe(
                   v.string(),
-                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  v.metadata({ type: 'boolean' }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  ),
                 ),
                 legal_guardian: v.pipe(
                   v.string(),
-                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  v.metadata({ type: 'boolean' }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  ),
                 ),
                 owner: v.pipe(
                   v.string(),
-                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  v.metadata({ type: 'boolean' }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  ),
                 ),
                 representative: v.pipe(
                   v.string(),
-                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  v.metadata({ type: 'boolean' }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  ),
                 ),
               }),
             ),
@@ -929,6 +1030,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -1003,6 +1105,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -1065,6 +1168,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -1094,57 +1198,76 @@ export const contract = {
       v.object({
         charge: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -1202,6 +1325,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -1240,6 +1364,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -1271,6 +1396,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -1339,64 +1465,87 @@ export const contract = {
         approval_required: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         channel: v.optional(v.picklist(['private_live', 'private_test', 'public', 'testing'])),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         created_by: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -1472,6 +1621,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -1514,6 +1664,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -1530,6 +1681,15 @@ export const contract = {
         ),
         scope: v.pipe(
           v.unknown(),
+          v.metadata({
+            properties: {
+              type: { enum: ['account', 'user'], type: 'string' },
+              user: { maxLength: 5000, type: 'string' },
+            },
+            required: ['type'],
+            title: 'scope_param',
+            type: 'object',
+          }),
           v.transform((input) => {
             if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
             const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -1604,6 +1764,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -1611,6 +1772,15 @@ export const contract = {
         name: v.pipe(v.string(), v.maxCodePoints(5000)),
         scope: v.pipe(
           v.unknown(),
+          v.metadata({
+            properties: {
+              type: { enum: ['account', 'user'], type: 'string' },
+              user: { maxLength: 5000, type: 'string' },
+            },
+            required: ['type'],
+            title: 'scope_param',
+            type: 'object',
+          }),
           v.transform((input) => {
             if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
             const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -1644,6 +1814,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -1663,58 +1834,77 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         currency: v.optional(v.string()),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -1774,6 +1964,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -1795,6 +1986,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -1824,58 +2016,77 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         currency: v.optional(v.string()),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -1935,6 +2146,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -1957,6 +2169,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -2022,6 +2235,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -2075,12 +2289,38 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
         ),
         filter: v.pipe(
           v.unknown(),
+          v.metadata({
+            properties: {
+              applicability_scope: {
+                properties: {
+                  price_type: { enum: ['metered'], type: 'string' },
+                  prices: {
+                    items: {
+                      properties: { id: { maxLength: 5000, type: 'string' } },
+                      required: ['id'],
+                      title: 'applicable_price_param',
+                      type: 'object',
+                    },
+                    type: 'array',
+                  },
+                },
+                title: 'scope_param',
+                type: 'object',
+              },
+              credit_grant: { maxLength: 5000, type: 'string' },
+              type: { enum: ['applicability_scope', 'credit_grant'], type: 'string' },
+            },
+            required: ['type'],
+            title: 'balance_summary_filter_param',
+            type: 'object',
+          }),
           v.transform((input) => {
             if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
             const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -2099,6 +2339,15 @@ export const contract = {
                   price_type: v.literal('metered'),
                   prices: v.pipe(
                     v.unknown(),
+                    v.metadata({
+                      items: {
+                        properties: { id: { maxLength: 5000, type: 'string' } },
+                        required: ['id'],
+                        title: 'applicable_price_param',
+                        type: 'object',
+                      },
+                      type: 'array',
+                    }),
                     v.transform((input) =>
                       input === undefined || Array.isArray(input) ? input : [input],
                     ),
@@ -2131,6 +2380,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -2186,6 +2436,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -2209,6 +2460,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -2273,6 +2525,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -2324,6 +2577,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -2389,6 +2643,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -2449,6 +2704,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -2514,6 +2770,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -2557,7 +2814,7 @@ export const contract = {
         end_time: v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer' }),
+          v.metadata({ type: 'integer', format: 'unix-time' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2566,6 +2823,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -2583,7 +2841,7 @@ export const contract = {
         start_time: v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer' }),
+          v.metadata({ type: 'integer', format: 'unix-time' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2645,14 +2903,19 @@ export const contract = {
         active: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -2660,8 +2923,12 @@ export const contract = {
         is_default: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         limit: v.optional(
@@ -2730,6 +2997,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -2769,58 +3037,77 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         customer: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         ending_before: v.optional(v.string()),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -2888,6 +3175,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -2946,6 +3234,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -2988,6 +3277,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -3038,6 +3328,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -3104,6 +3395,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -3131,58 +3423,82 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         customer: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         customer_account: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         customer_details: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              properties: { email: { type: 'string' } },
+              required: ['email'],
+              title: 'customer_details_params',
+              type: 'object',
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -3201,6 +3517,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -3269,6 +3586,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -3314,6 +3632,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -3370,6 +3689,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -3435,6 +3755,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -3478,6 +3799,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -3533,6 +3855,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -3554,6 +3877,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -3609,6 +3933,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -3630,6 +3955,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -3651,6 +3977,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -3706,6 +4033,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -3724,57 +4052,76 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -3840,6 +4187,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -3880,52 +4228,70 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         customer: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         customer_account: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
@@ -3933,6 +4299,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -4019,7 +4386,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer' }),
+            v.metadata({ type: 'integer', format: 'unix-time' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4029,6 +4396,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -4037,6 +4405,48 @@ export const contract = {
         lines: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              items: {
+                properties: {
+                  amount: { type: 'integer' },
+                  description: { maxLength: 5000, type: 'string' },
+                  invoice_line_item: { maxLength: 5000, type: 'string' },
+                  metadata: { additionalProperties: { type: 'string' }, type: 'object' },
+                  quantity: { type: 'integer' },
+                  tax_amounts: {
+                    anyOf: [
+                      {
+                        items: {
+                          properties: {
+                            amount: { type: 'integer' },
+                            tax_rate: { maxLength: 5000, type: 'string' },
+                            taxable_amount: { type: 'integer' },
+                          },
+                          required: ['amount', 'tax_rate', 'taxable_amount'],
+                          title: 'tax_amount_with_tax_rate_param',
+                          type: 'object',
+                        },
+                        type: 'array',
+                      },
+                      { enum: [''], type: 'string' },
+                    ],
+                  },
+                  tax_rates: {
+                    anyOf: [
+                      { items: { maxLength: 5000, type: 'string' }, type: 'array' },
+                      { enum: [''], type: 'string' },
+                    ],
+                  },
+                  type: { enum: ['custom_line_item', 'invoice_line_item'], type: 'string' },
+                  unit_amount: { type: 'integer' },
+                  unit_amount_decimal: { format: 'decimal', type: 'string' },
+                },
+                required: ['type'],
+                title: 'credit_note_line_item_params',
+                type: 'object',
+              },
+              type: 'array',
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.object({
@@ -4064,48 +4474,92 @@ export const contract = {
                   ),
                 ),
                 tax_amounts: v.optional(
-                  v.union([
-                    v.pipe(
-                      v.unknown(),
-                      v.transform((input) =>
-                        input === undefined || Array.isArray(input) ? input : [input],
-                      ),
-                      v.array(
-                        v.object({
-                          amount: v.pipe(
-                            v.string(),
-                            v.regex(/^-?(?:0|[1-9]\d*)$/),
-                            v.metadata({ type: 'integer' }),
-                            v.transform((input) => Number(input)),
-                            v.number(),
-                            v.safeInteger(),
-                          ),
-                          tax_rate: v.pipe(v.string(), v.maxCodePoints(5000)),
-                          taxable_amount: v.pipe(
-                            v.string(),
-                            v.regex(/^-?(?:0|[1-9]\d*)$/),
-                            v.metadata({ type: 'integer' }),
-                            v.transform((input) => Number(input)),
-                            v.number(),
-                            v.safeInteger(),
-                          ),
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({
+                      anyOf: [
+                        {
+                          items: {
+                            properties: {
+                              amount: { type: 'integer' },
+                              tax_rate: { maxLength: 5000, type: 'string' },
+                              taxable_amount: { type: 'integer' },
+                            },
+                            required: ['amount', 'tax_rate', 'taxable_amount'],
+                            title: 'tax_amount_with_tax_rate_param',
+                            type: 'object',
+                          },
+                          type: 'array',
+                        },
+                        { enum: [''], type: 'string' },
+                      ],
+                    }),
+                    v.union([
+                      v.pipe(
+                        v.unknown(),
+                        v.metadata({
+                          items: {
+                            properties: {
+                              amount: { type: 'integer' },
+                              tax_rate: { maxLength: 5000, type: 'string' },
+                              taxable_amount: { type: 'integer' },
+                            },
+                            required: ['amount', 'tax_rate', 'taxable_amount'],
+                            title: 'tax_amount_with_tax_rate_param',
+                            type: 'object',
+                          },
+                          type: 'array',
                         }),
+                        v.transform((input) =>
+                          input === undefined || Array.isArray(input) ? input : [input],
+                        ),
+                        v.array(
+                          v.object({
+                            amount: v.pipe(
+                              v.string(),
+                              v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
+                              v.transform((input) => Number(input)),
+                              v.number(),
+                              v.safeInteger(),
+                            ),
+                            tax_rate: v.pipe(v.string(), v.maxCodePoints(5000)),
+                            taxable_amount: v.pipe(
+                              v.string(),
+                              v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
+                              v.transform((input) => Number(input)),
+                              v.number(),
+                              v.safeInteger(),
+                            ),
+                          }),
+                        ),
                       ),
-                    ),
-                    v.literal(''),
-                  ]),
+                      v.literal(''),
+                    ]),
+                  ),
                 ),
                 tax_rates: v.optional(
-                  v.union([
-                    v.pipe(
-                      v.unknown(),
-                      v.transform((input) =>
-                        input === undefined || Array.isArray(input) ? input : [input],
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({
+                      anyOf: [
+                        { items: { maxLength: 5000, type: 'string' }, type: 'array' },
+                        { enum: [''], type: 'string' },
+                      ],
+                    }),
+                    v.union([
+                      v.pipe(
+                        v.unknown(),
+                        v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
+                        v.transform((input) =>
+                          input === undefined || Array.isArray(input) ? input : [input],
+                        ),
+                        v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
                       ),
-                      v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
-                    ),
-                    v.literal(''),
-                  ]),
+                      v.literal(''),
+                    ]),
+                  ),
                 ),
                 type: v.picklist(['custom_line_item', 'invoice_line_item']),
                 unit_amount: v.optional(
@@ -4127,6 +4581,7 @@ export const contract = {
         metadata: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ additionalProperties: { type: 'string' }, type: 'object' }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -4167,6 +4622,27 @@ export const contract = {
         refunds: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              items: {
+                properties: {
+                  amount_refunded: { type: 'integer' },
+                  payment_record_refund: {
+                    properties: {
+                      payment_record: { maxLength: 5000, type: 'string' },
+                      refund_group: { maxLength: 5000, type: 'string' },
+                    },
+                    required: ['payment_record', 'refund_group'],
+                    title: 'payment_record_refund_params',
+                    type: 'object',
+                  },
+                  refund: { type: 'string' },
+                  type: { enum: ['payment_record_refund', 'refund'], type: 'string' },
+                },
+                title: 'credit_note_refund_params',
+                type: 'object',
+              },
+              type: 'array',
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.partial(
@@ -4193,6 +4669,11 @@ export const contract = {
         shipping_cost: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              properties: { shipping_rate: { maxLength: 5000, type: 'string' } },
+              title: 'credit_note_shipping_cost',
+              type: 'object',
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -4245,7 +4726,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer' }),
+            v.metadata({ type: 'integer', format: 'unix-time' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4256,6 +4737,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -4274,6 +4756,48 @@ export const contract = {
         lines: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              items: {
+                properties: {
+                  amount: { type: 'integer' },
+                  description: { maxLength: 5000, type: 'string' },
+                  invoice_line_item: { maxLength: 5000, type: 'string' },
+                  metadata: { additionalProperties: { type: 'string' }, type: 'object' },
+                  quantity: { type: 'integer' },
+                  tax_amounts: {
+                    anyOf: [
+                      {
+                        items: {
+                          properties: {
+                            amount: { type: 'integer' },
+                            tax_rate: { maxLength: 5000, type: 'string' },
+                            taxable_amount: { type: 'integer' },
+                          },
+                          required: ['amount', 'tax_rate', 'taxable_amount'],
+                          title: 'tax_amount_with_tax_rate_param',
+                          type: 'object',
+                        },
+                        type: 'array',
+                      },
+                      { enum: [''], type: 'string' },
+                    ],
+                  },
+                  tax_rates: {
+                    anyOf: [
+                      { items: { maxLength: 5000, type: 'string' }, type: 'array' },
+                      { enum: [''], type: 'string' },
+                    ],
+                  },
+                  type: { enum: ['custom_line_item', 'invoice_line_item'], type: 'string' },
+                  unit_amount: { type: 'integer' },
+                  unit_amount_decimal: { format: 'decimal', type: 'string' },
+                },
+                required: ['type'],
+                title: 'credit_note_line_item_params',
+                type: 'object',
+              },
+              type: 'array',
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.object({
@@ -4301,48 +4825,92 @@ export const contract = {
                   ),
                 ),
                 tax_amounts: v.optional(
-                  v.union([
-                    v.pipe(
-                      v.unknown(),
-                      v.transform((input) =>
-                        input === undefined || Array.isArray(input) ? input : [input],
-                      ),
-                      v.array(
-                        v.object({
-                          amount: v.pipe(
-                            v.string(),
-                            v.regex(/^-?(?:0|[1-9]\d*)$/),
-                            v.metadata({ type: 'integer' }),
-                            v.transform((input) => Number(input)),
-                            v.number(),
-                            v.safeInteger(),
-                          ),
-                          tax_rate: v.pipe(v.string(), v.maxCodePoints(5000)),
-                          taxable_amount: v.pipe(
-                            v.string(),
-                            v.regex(/^-?(?:0|[1-9]\d*)$/),
-                            v.metadata({ type: 'integer' }),
-                            v.transform((input) => Number(input)),
-                            v.number(),
-                            v.safeInteger(),
-                          ),
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({
+                      anyOf: [
+                        {
+                          items: {
+                            properties: {
+                              amount: { type: 'integer' },
+                              tax_rate: { maxLength: 5000, type: 'string' },
+                              taxable_amount: { type: 'integer' },
+                            },
+                            required: ['amount', 'tax_rate', 'taxable_amount'],
+                            title: 'tax_amount_with_tax_rate_param',
+                            type: 'object',
+                          },
+                          type: 'array',
+                        },
+                        { enum: [''], type: 'string' },
+                      ],
+                    }),
+                    v.union([
+                      v.pipe(
+                        v.unknown(),
+                        v.metadata({
+                          items: {
+                            properties: {
+                              amount: { type: 'integer' },
+                              tax_rate: { maxLength: 5000, type: 'string' },
+                              taxable_amount: { type: 'integer' },
+                            },
+                            required: ['amount', 'tax_rate', 'taxable_amount'],
+                            title: 'tax_amount_with_tax_rate_param',
+                            type: 'object',
+                          },
+                          type: 'array',
                         }),
+                        v.transform((input) =>
+                          input === undefined || Array.isArray(input) ? input : [input],
+                        ),
+                        v.array(
+                          v.object({
+                            amount: v.pipe(
+                              v.string(),
+                              v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
+                              v.transform((input) => Number(input)),
+                              v.number(),
+                              v.safeInteger(),
+                            ),
+                            tax_rate: v.pipe(v.string(), v.maxCodePoints(5000)),
+                            taxable_amount: v.pipe(
+                              v.string(),
+                              v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
+                              v.transform((input) => Number(input)),
+                              v.number(),
+                              v.safeInteger(),
+                            ),
+                          }),
+                        ),
                       ),
-                    ),
-                    v.literal(''),
-                  ]),
+                      v.literal(''),
+                    ]),
+                  ),
                 ),
                 tax_rates: v.optional(
-                  v.union([
-                    v.pipe(
-                      v.unknown(),
-                      v.transform((input) =>
-                        input === undefined || Array.isArray(input) ? input : [input],
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({
+                      anyOf: [
+                        { items: { maxLength: 5000, type: 'string' }, type: 'array' },
+                        { enum: [''], type: 'string' },
+                      ],
+                    }),
+                    v.union([
+                      v.pipe(
+                        v.unknown(),
+                        v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
+                        v.transform((input) =>
+                          input === undefined || Array.isArray(input) ? input : [input],
+                        ),
+                        v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
                       ),
-                      v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
-                    ),
-                    v.literal(''),
-                  ]),
+                      v.literal(''),
+                    ]),
+                  ),
                 ),
                 type: v.picklist(['custom_line_item', 'invoice_line_item']),
                 unit_amount: v.optional(
@@ -4364,6 +4932,7 @@ export const contract = {
         metadata: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ additionalProperties: { type: 'string' }, type: 'object' }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -4404,6 +4973,27 @@ export const contract = {
         refunds: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              items: {
+                properties: {
+                  amount_refunded: { type: 'integer' },
+                  payment_record_refund: {
+                    properties: {
+                      payment_record: { maxLength: 5000, type: 'string' },
+                      refund_group: { maxLength: 5000, type: 'string' },
+                    },
+                    required: ['payment_record', 'refund_group'],
+                    title: 'payment_record_refund_params',
+                    type: 'object',
+                  },
+                  refund: { type: 'string' },
+                  type: { enum: ['payment_record_refund', 'refund'], type: 'string' },
+                },
+                title: 'credit_note_refund_params',
+                type: 'object',
+              },
+              type: 'array',
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.partial(
@@ -4430,6 +5020,11 @@ export const contract = {
         shipping_cost: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              properties: { shipping_rate: { maxLength: 5000, type: 'string' } },
+              title: 'credit_note_shipping_cost',
+              type: 'object',
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -4490,6 +5085,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -4548,6 +5144,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -4598,58 +5195,77 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         email: v.optional(v.pipe(v.string(), v.maxCodePoints(512))),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -4715,6 +5331,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -4772,6 +5389,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -4814,57 +5432,76 @@ export const contract = {
       v.object({
         customer: v.pipe(v.string(), v.maxCodePoints(5000)),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -4937,6 +5574,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -4977,6 +5615,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -5046,6 +5685,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -5110,6 +5750,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -5179,6 +5820,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -5225,6 +5867,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -5258,6 +5901,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -5320,6 +5964,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -5339,6 +5984,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -5383,6 +6029,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -5500,6 +6147,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -5521,6 +6169,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -5591,6 +6240,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -5654,6 +6304,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -5720,6 +6371,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -5772,6 +6424,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -5809,6 +6462,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -5875,6 +6529,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -5904,57 +6559,76 @@ export const contract = {
       v.object({
         charge: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -6011,6 +6685,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -6055,6 +6730,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -6110,6 +6786,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -6130,14 +6807,19 @@ export const contract = {
         archived: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -6203,6 +6885,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -6251,64 +6934,87 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         delivery_success: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -6328,6 +7034,7 @@ export const contract = {
         types: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -6373,6 +7080,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -6395,6 +7103,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -6451,6 +7160,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -6480,57 +7190,76 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.string()),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -6538,8 +7267,12 @@ export const contract = {
         expired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         file: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
@@ -6603,6 +7336,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -6633,57 +7367,76 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -6775,6 +7528,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -6795,6 +7549,15 @@ export const contract = {
         account_holder: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              properties: {
+                account: { maxLength: 5000, type: 'string' },
+                customer: { maxLength: 5000, type: 'string' },
+                customer_account: { maxLength: 5000, type: 'string' },
+              },
+              title: 'accountholder_params',
+              type: 'object',
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -6819,6 +7582,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -6882,6 +7646,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -6915,6 +7680,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -7017,6 +7783,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -7040,6 +7807,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -7056,56 +7824,80 @@ export const contract = {
         ),
         starting_after: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         transacted_at: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         transaction_refresh: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              properties: { after: { maxLength: 5000, type: 'string' } },
+              required: ['after'],
+              title: 'transaction_refresh_params',
+              type: 'object',
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -7168,6 +7960,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -7188,6 +7981,16 @@ export const contract = {
         created: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              properties: {
+                gt: { type: 'integer' },
+                gte: { type: 'integer' },
+                lt: { type: 'integer' },
+                lte: { type: 'integer' },
+              },
+              title: 'created_param',
+              type: 'object',
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -7241,6 +8044,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -7305,6 +8109,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -7324,57 +8129,76 @@ export const contract = {
       v.object({
         client_reference_id: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -7436,6 +8260,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -7455,57 +8280,76 @@ export const contract = {
       v.object({
         client_reference_id: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -7579,6 +8423,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -7631,57 +8476,76 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -7700,6 +8564,16 @@ export const contract = {
         payment: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              properties: {
+                payment_intent: { maxLength: 5000, type: 'string' },
+                payment_record: { maxLength: 5000, type: 'string' },
+                type: { enum: ['payment_intent', 'payment_record'], type: 'string' },
+              },
+              required: ['type'],
+              title: 'payment_param',
+              type: 'object',
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -7760,6 +8634,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -7782,6 +8657,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -7842,6 +8718,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -7893,52 +8770,70 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         customer: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         customer_account: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
@@ -7946,6 +8841,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -7964,8 +8860,12 @@ export const contract = {
         pending: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         starting_after: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
@@ -8019,6 +8919,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -8061,107 +8962,144 @@ export const contract = {
       v.object({
         collection_method: v.optional(v.picklist(['charge_automatically', 'send_invoice'])),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         customer: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         customer_account: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         due_date: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -8239,6 +9177,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -8296,6 +9235,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -8374,6 +9314,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -8511,57 +9452,76 @@ export const contract = {
         card: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         cardholder: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -8618,6 +9578,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -8672,58 +9633,77 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         email: v.optional(v.string()),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -8792,6 +9772,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -8823,52 +9804,70 @@ export const contract = {
       v.object({
         cardholder: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         exp_month: v.optional(
@@ -8894,6 +9893,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -8962,6 +9962,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -8992,57 +9993,76 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9110,6 +10130,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9154,6 +10175,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9171,6 +10193,7 @@ export const contract = {
         lookup_keys: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 200, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(200))),
           ),
@@ -9178,6 +10201,14 @@ export const contract = {
         preferences: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              properties: {
+                is_default: { type: 'boolean' },
+                is_platform_default: { type: 'boolean' },
+              },
+              title: 'preferences_list_param',
+              type: 'object',
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -9193,13 +10224,21 @@ export const contract = {
               v.object({
                 is_default: v.pipe(
                   v.string(),
-                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  v.metadata({ type: 'boolean' }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  ),
                 ),
                 is_platform_default: v.pipe(
                   v.string(),
-                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  v.metadata({ type: 'boolean' }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  ),
                 ),
               }),
             ),
@@ -9260,6 +10299,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9292,6 +10332,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9349,6 +10390,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9370,6 +10412,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9400,57 +10443,76 @@ export const contract = {
       v.object({
         card: v.pipe(v.string(), v.maxCodePoints(5000)),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9507,6 +10569,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9539,57 +10602,76 @@ export const contract = {
         card: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         cardholder: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9646,6 +10728,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9688,6 +10771,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9708,6 +10792,15 @@ export const contract = {
         account_holder: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              properties: {
+                account: { maxLength: 5000, type: 'string' },
+                customer: { maxLength: 5000, type: 'string' },
+                customer_account: { maxLength: 5000, type: 'string' },
+              },
+              title: 'accountholder_params',
+              type: 'object',
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -9732,6 +10825,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9795,6 +10889,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9828,6 +10923,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9898,6 +10994,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9919,6 +11016,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9975,6 +11073,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -9993,52 +11092,70 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         customer: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         customer_account: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
@@ -10046,6 +11163,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -10111,6 +11229,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -10170,6 +11289,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -10203,6 +11323,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -10325,14 +11446,19 @@ export const contract = {
         active: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -10397,6 +11523,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -10430,6 +11557,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -10484,8 +11612,12 @@ export const contract = {
         active: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         application: v.optional(v.union([v.pipe(v.string(), v.maxCodePoints(100)), v.literal('')])),
@@ -10493,6 +11625,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -10561,6 +11694,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -10592,14 +11726,19 @@ export const contract = {
         enabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -10664,6 +11803,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -10709,6 +11849,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -10836,6 +11977,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -10890,7 +12032,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer' }),
+            v.metadata({ type: 'integer', format: 'unix-time' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -10900,7 +12042,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer' }),
+            v.metadata({ type: 'integer', format: 'unix-time' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -10910,6 +12052,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -10975,6 +12118,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -11059,106 +12203,143 @@ export const contract = {
     .input(
       v.object({
         arrival_date: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         destination: v.optional(v.string()),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -11226,6 +12407,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -11279,62 +12461,85 @@ export const contract = {
         active: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -11401,6 +12606,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -11444,63 +12650,86 @@ export const contract = {
         active: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         currency: v.optional(v.string()),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -11518,6 +12747,7 @@ export const contract = {
         lookup_keys: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -11526,6 +12756,15 @@ export const contract = {
         recurring: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              properties: {
+                interval: { enum: ['day', 'month', 'week', 'year'], type: 'string' },
+                meter: { maxLength: 5000, type: 'string' },
+                usage_type: { enum: ['licensed', 'metered'], type: 'string' },
+              },
+              title: 'all_prices_recurring_params',
+              type: 'object',
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -11598,6 +12837,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -11655,6 +12895,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -11686,62 +12927,85 @@ export const contract = {
         active: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -11759,6 +13023,7 @@ export const contract = {
         prices: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -11816,6 +13081,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -11848,62 +13114,85 @@ export const contract = {
         active: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -11911,6 +13200,7 @@ export const contract = {
         ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -11928,8 +13218,12 @@ export const contract = {
         shippable: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         starting_after: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
@@ -11983,6 +13277,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -12041,6 +13336,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -12085,6 +13381,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -12153,6 +13450,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -12188,59 +13486,81 @@ export const contract = {
         active: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         code: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         coupon: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         customer: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         customer_account: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
@@ -12248,6 +13568,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -12314,6 +13635,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -12348,6 +13670,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -12415,6 +13738,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -12468,6 +13792,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -12535,6 +13860,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -12591,6 +13917,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -12609,57 +13936,76 @@ export const contract = {
       v.object({
         charge: v.optional(v.string()),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -12721,6 +14067,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -12750,57 +14097,76 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -12868,6 +14234,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -12900,57 +14267,76 @@ export const contract = {
         alias: v.optional(v.pipe(v.string(), v.maxCodePoints(100))),
         contains: v.optional(v.pipe(v.string(), v.maxCodePoints(800))),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -13016,6 +14402,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -13058,57 +14445,76 @@ export const contract = {
       v.object({
         charge: v.optional(v.string()),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.string()),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -13175,6 +14581,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -13215,57 +14622,76 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -13331,6 +14757,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -13351,6 +14778,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -13396,6 +14824,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -13415,57 +14844,76 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -13521,6 +14969,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -13551,57 +15000,76 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -13657,57 +15125,79 @@ export const contract = {
         attach_to_self: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         customer: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         customer_account: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
@@ -13715,6 +15205,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -13783,6 +15274,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -13845,63 +15337,86 @@ export const contract = {
         active: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         currency: v.optional(v.string()),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -13966,6 +15481,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -14007,6 +15523,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -14066,6 +15583,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -14098,6 +15616,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -14131,6 +15650,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -14152,6 +15672,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -14209,6 +15730,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -14239,6 +15761,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -14305,6 +15828,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -14344,148 +15868,202 @@ export const contract = {
     .input(
       v.object({
         canceled_at: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         completed_at: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         customer: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         customer_account: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
@@ -14493,6 +16071,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -14508,58 +16087,80 @@ export const contract = {
           ),
         ),
         released_at: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         scheduled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         starting_after: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
@@ -14614,6 +16215,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -14667,6 +16269,12 @@ export const contract = {
         automatic_tax: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              properties: { enabled: { type: 'boolean' } },
+              required: ['enabled'],
+              title: 'automatic_tax_filter_params',
+              type: 'object',
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -14681,156 +16289,214 @@ export const contract = {
             v.object({
               enabled: v.pipe(
                 v.string(),
-                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                v.metadata({ type: 'boolean' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
               ),
             }),
           ),
         ),
         collection_method: v.optional(v.picklist(['charge_automatically', 'send_invoice'])),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         current_period_end: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         current_period_start: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         customer: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         customer_account: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
@@ -14838,6 +16504,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -14919,6 +16586,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -14976,6 +16644,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15060,6 +16729,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15093,6 +16763,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15116,6 +16787,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15179,6 +16851,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15246,6 +16919,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15267,6 +16941,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15332,6 +17007,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15363,6 +17039,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15414,6 +17091,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15437,6 +17115,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15500,6 +17179,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15556,6 +17236,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15577,6 +17258,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15594,6 +17276,17 @@ export const contract = {
         owner: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              properties: {
+                account: { type: 'string' },
+                customer: { maxLength: 5000, type: 'string' },
+                customer_account: { maxLength: 5000, type: 'string' },
+                type: { enum: ['account', 'application', 'customer', 'self'], type: 'string' },
+              },
+              required: ['type'],
+              title: 'owner_params',
+              type: 'object',
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -15663,6 +17356,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15694,62 +17388,85 @@ export const contract = {
         active: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15757,8 +17474,12 @@ export const contract = {
         inclusive: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         limit: v.optional(
@@ -15821,6 +17542,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15852,6 +17574,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15859,8 +17582,12 @@ export const contract = {
         is_account_default: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         limit: v.optional(
@@ -15923,6 +17650,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -15974,6 +17702,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -16039,6 +17768,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -16114,6 +17844,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -16181,6 +17912,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -16592,6 +18324,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -16657,6 +18390,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -16837,57 +18571,76 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -16967,6 +18720,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -17020,6 +18774,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -17038,105 +18793,142 @@ export const contract = {
     .input(
       v.object({
         amount: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -17203,6 +18995,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -17243,58 +19036,77 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         destination: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -17363,6 +19175,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -17433,6 +19246,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -17467,6 +19281,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -17504,6 +19319,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -17575,6 +19391,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -17596,6 +19413,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -17667,6 +19485,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -17685,57 +19504,76 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -17806,6 +19644,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -17848,6 +19687,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -17880,6 +19720,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -17949,6 +19790,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -17978,58 +19820,77 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         customer: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -18104,6 +19965,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -18136,6 +19998,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -18206,6 +20069,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -18238,6 +20102,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -18256,6 +20121,23 @@ export const contract = {
         linked_flows: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              properties: {
+                source_flow_type: {
+                  enum: [
+                    'credit_reversal',
+                    'other',
+                    'outbound_payment',
+                    'outbound_transfer',
+                    'payout',
+                  ],
+                  type: 'string',
+                },
+              },
+              required: ['source_flow_type'],
+              title: 'linked_flows_param',
+              type: 'object',
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -18324,6 +20206,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -18345,6 +20228,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -18406,6 +20290,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -18424,105 +20309,142 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         effective_at: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -18588,6 +20510,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -18606,57 +20529,76 @@ export const contract = {
     .input(
       v.object({
         created: v.optional(
-          v.union([
-            v.partial(
-              v.object({
-                gt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                gte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lt: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-                lte: v.pipe(
-                  v.string(),
-                  v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
-                  v.transform((input) => Number(input)),
-                  v.number(),
-                  v.safeInteger(),
-                ),
-              }),
-            ),
-            v.pipe(
-              v.string(),
-              v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
-              v.transform((input) => Number(input)),
-              v.number(),
-              v.safeInteger(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  properties: {
+                    gt: { type: 'integer' },
+                    gte: { type: 'integer' },
+                    lt: { type: 'integer' },
+                    lte: { type: 'integer' },
+                  },
+                  title: 'range_query_specs',
+                  type: 'object',
+                },
+                { type: 'integer' },
+              ],
+            }),
+            v.union([
+              v.partial(
+                v.object({
+                  gt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  gte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lt: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                  lte: v.pipe(
+                    v.string(),
+                    v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
+                    v.transform((input) => Number(input)),
+                    v.number(),
+                    v.safeInteger(),
+                  ),
+                }),
+              ),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+            ]),
+          ),
         ),
         ending_before: v.optional(v.pipe(v.string(), v.maxCodePoints(5000))),
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -18678,6 +20620,27 @@ export const contract = {
         status_transitions: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              properties: {
+                posted_at: {
+                  anyOf: [
+                    {
+                      properties: {
+                        gt: { type: 'integer' },
+                        gte: { type: 'integer' },
+                        lt: { type: 'integer' },
+                        lte: { type: 'integer' },
+                      },
+                      title: 'range_query_specs',
+                      type: 'object',
+                    },
+                    { type: 'integer' },
+                  ],
+                },
+              },
+              title: 'status_transition_timestamp_specs',
+              type: 'object',
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -18691,52 +20654,70 @@ export const contract = {
             }),
             v.partial(
               v.object({
-                posted_at: v.union([
-                  v.partial(
-                    v.object({
-                      gt: v.pipe(
-                        v.string(),
-                        v.regex(/^-?(?:0|[1-9]\d*)$/),
-                        v.metadata({ type: 'integer' }),
-                        v.transform((input) => Number(input)),
-                        v.number(),
-                        v.safeInteger(),
-                      ),
-                      gte: v.pipe(
-                        v.string(),
-                        v.regex(/^-?(?:0|[1-9]\d*)$/),
-                        v.metadata({ type: 'integer' }),
-                        v.transform((input) => Number(input)),
-                        v.number(),
-                        v.safeInteger(),
-                      ),
-                      lt: v.pipe(
-                        v.string(),
-                        v.regex(/^-?(?:0|[1-9]\d*)$/),
-                        v.metadata({ type: 'integer' }),
-                        v.transform((input) => Number(input)),
-                        v.number(),
-                        v.safeInteger(),
-                      ),
-                      lte: v.pipe(
-                        v.string(),
-                        v.regex(/^-?(?:0|[1-9]\d*)$/),
-                        v.metadata({ type: 'integer' }),
-                        v.transform((input) => Number(input)),
-                        v.number(),
-                        v.safeInteger(),
-                      ),
-                    }),
-                  ),
-                  v.pipe(
-                    v.string(),
-                    v.regex(/^-?(?:0|[1-9]\d*)$/),
-                    v.metadata({ type: 'integer' }),
-                    v.transform((input) => Number(input)),
-                    v.number(),
-                    v.safeInteger(),
-                  ),
-                ]),
+                posted_at: v.pipe(
+                  v.unknown(),
+                  v.metadata({
+                    anyOf: [
+                      {
+                        properties: {
+                          gt: { type: 'integer' },
+                          gte: { type: 'integer' },
+                          lt: { type: 'integer' },
+                          lte: { type: 'integer' },
+                        },
+                        title: 'range_query_specs',
+                        type: 'object',
+                      },
+                      { type: 'integer' },
+                    ],
+                  }),
+                  v.union([
+                    v.partial(
+                      v.object({
+                        gt: v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                        gte: v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                        lt: v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                        lte: v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      }),
+                    ),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
+                      v.transform((input) => Number(input)),
+                      v.number(),
+                      v.safeInteger(),
+                    ),
+                  ]),
+                ),
               }),
             ),
           ),
@@ -18784,6 +20765,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -18805,6 +20787,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),
@@ -18870,6 +20853,7 @@ export const contract = {
         expand: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ items: { maxLength: 5000, type: 'string' }, type: 'array' }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.maxCodePoints(5000))),
           ),

@@ -15695,16 +15695,15 @@
   },
   "gitlab": {
     "url": "https://gitlab.com/gitlab-org/gitlab/-/raw/master/doc/api/openapi/openapi_v3.yaml",
-    "pinned": "https://gitlab.com/gitlab-org/gitlab/-/blob/8d5a8b2b0e446a15789dfbe06544b93c63e83a64/doc/api/openapi/openapi_v3.yaml",
+    "pinned": "https://gitlab.com/gitlab-org/gitlab/-/blob/62176ddfe68402d99ff8ae3ae107c7fe2838e8ea/doc/api/openapi/openapi_v3.yaml",
     "title": "GitLab REST API",
     "version": "19.7",
     "openapi": "3.0.0",
-    "operations": 1873,
+    "operations": 1969,
     "added": "2026-11-26",
-    "sha256": "18d3d69d792e3fc72251e7cfb830890469f3e7f1a8d6a1af49ecab04db9faeaf",
-    "updated": "2026-12-02",
-    "etag": "\"c10feb9b49e9cde4ec70534223763ffb\"",
-    "bytes": 5051334
+    "sha256": "ab5d05879877f0a6a198b990618d2344f34e40f37c6fbdb2e8c4f38391e9d40b",
+    "updated": "2026-12-03",
+    "etag": "\"204c4ae2494de6be9724a48224ea95fa\""
   },
   "google-apis-abusiveexperiencereport": {
     "url": "https://api.apis.guru/v2/specs/googleapis.com/abusiveexperiencereport/v1/openapi.yaml",
@@ -23624,11 +23623,10 @@
     "openapi": "3.1.0",
     "operations": 400,
     "added": "2026-11-21",
-    "sha256": "2a4d08dec61e30f9fa31a16c3a8d5e30a9953e92f41a137005684bc56f6fd9c7",
-    "updated": "2026-12-02",
-    "pinned": "https://github.com/openai/openai-openapi/blob/b5670078671a665ea4dbfea3d61c9053efd7f339/openapi.yaml",
-    "etag": "W/\"a09df06a9028130a38dd050356a571adf8de2d7ef524420f27d0e7ca24f81916\"",
-    "bytes": 4388725
+    "sha256": "1cebb446b5a4b1fc18f3732b78ccab6db41098a125f091affb22824f0ffa3a0c",
+    "updated": "2026-12-03",
+    "pinned": "https://github.com/openai/openai-openapi/blob/ae233e02e5dcfcefb434cc3b55b5749e28b4c005/openapi.yaml",
+    "etag": "W/\"2af6781fa6642013a2aff68afad8e37e6c92b475e5b0d01e69ec01e776e5ccc4\""
   },
   "opencost": {
     "url": "https://raw.githubusercontent.com/opencost/opencost/develop/docs/swagger.json",

@@ -62,7 +62,17 @@ export const usersRouter = t.router({
         platform_username: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(100)))),
         metadata: v.optional(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length <= 5),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                      .success,
+                ),
+              ),
+            ),
           ),
         ),
       }),

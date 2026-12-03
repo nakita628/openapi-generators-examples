@@ -137,7 +137,7 @@ export const deliveriesHandler = new Hono()
                 'collecting_partner_id',
                 'collection_method_type',
                 'lines',
-              ].every((key) => key in val),
+              ].every((key) => Object.hasOwn(val, key)),
             ),
         ),
         DeliveryRequestBaseSchema,

@@ -1072,7 +1072,7 @@ export const v1Router = t.router({
             .meta({ description: 'An array of errors.' })
             .exactOptional(),
         })
-        .refine((val) => ['links_created'].every((key) => key in val)),
+        .refine((val) => ['links_created'].every((key) => Object.hasOwn(val, key))),
     )
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })

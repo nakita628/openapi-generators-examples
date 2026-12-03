@@ -33,6 +33,7 @@ export const usersHandler = new Hono()
                     v.union([
                       v.pipe(
                         v.unknown(),
+                        v.metadata({ type: 'null' }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.null(),
                       ),
@@ -47,8 +48,12 @@ export const usersHandler = new Hono()
           ]),
           exclude_consumed: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         }),
       ),
@@ -102,8 +107,12 @@ export const usersHandler = new Hono()
           ),
           with_counts: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         }),
       ),

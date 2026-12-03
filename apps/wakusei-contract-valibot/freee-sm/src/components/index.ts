@@ -1823,7 +1823,7 @@ export const ProcurementCostBudgetCreateRequestSchema = v.pipe(
       v.strictObject({ type: v.literal('procurement') }),
       v.check((input) =>
         ['period_from_date', 'period_to_date', 'quantity', 'unit_price', 'deal_line_type_id'].every(
-          (key) => key in input,
+          (key) => Object.hasOwn(input, key),
         ),
       ),
     ),
@@ -1870,7 +1870,9 @@ export const BasicCostBudgetCreateRequestSchema = v.pipe(
     v.pipe(
       v.looseObject({ type: v.picklist(['external_procurement', 'other_cost']) }),
       v.check((input) =>
-        ['period_from_date', 'period_to_date', 'amount_excluding_tax'].every((key) => key in input),
+        ['period_from_date', 'period_to_date', 'amount_excluding_tax'].every((key) =>
+          Object.hasOwn(input, key),
+        ),
       ),
     ),
   ]),

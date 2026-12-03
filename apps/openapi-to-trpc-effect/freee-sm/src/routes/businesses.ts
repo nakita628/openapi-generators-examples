@@ -192,7 +192,7 @@ export const businessesRouter = t.router({
           const M2 = Schema.StructWithRest(Schema.Struct({}), [
             Schema.Record(Schema.String, Schema.Unknown),
           ]).check(
-            Schema.makeFilter((input) => ['name'].every((key) => key in input)),
+            Schema.makeFilter((input) => ['name'].every((key) => Object.hasOwn(input, key))),
             Schema.makeFilter((input) => Object.keys(input).length === 0),
           )
           const isAll = (

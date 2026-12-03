@@ -482,9 +482,13 @@ export const webhooksHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
+                              (value) => Number(value) <= 2147483647,
+                              () => 'must be <= 2147483647',
                             ),
                             (value) => Number(value) >= 0,
                             () => 'must be >= 0',
@@ -504,9 +508,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -558,9 +566,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -665,9 +677,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -772,9 +788,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -873,9 +893,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -994,9 +1018,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -1099,9 +1127,13 @@ export const webhooksHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
+                              (value) => Number(value) <= 2147483647,
+                              () => 'must be <= 2147483647',
                             ),
                             (value) => Number(value) >= 0,
                             () => 'must be >= 0',
@@ -1143,9 +1175,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -1165,9 +1201,13 @@ export const webhooksHandler = new Hono()
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                          (value) => Number.isSafeInteger(Number(value)),
-                                          () => 'must be a safe integer',
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
+                                          (value) => Number(value) <= 2147483647,
+                                          () => 'must be <= 2147483647',
                                         ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
@@ -1223,9 +1263,13 @@ export const webhooksHandler = new Hono()
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                          (value) => Number.isSafeInteger(Number(value)),
-                                          () => 'must be a safe integer',
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
+                                          (value) => Number(value) <= 2147483647,
+                                          () => 'must be <= 2147483647',
                                         ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
@@ -1334,9 +1378,13 @@ export const webhooksHandler = new Hono()
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                          (value) => Number.isSafeInteger(Number(value)),
-                                          () => 'must be a safe integer',
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
+                                          (value) => Number(value) <= 2147483647,
+                                          () => 'must be <= 2147483647',
                                         ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
@@ -1445,9 +1493,13 @@ export const webhooksHandler = new Hono()
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                          (value) => Number.isSafeInteger(Number(value)),
-                                          () => 'must be a safe integer',
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
+                                          (value) => Number(value) <= 2147483647,
+                                          () => 'must be <= 2147483647',
                                         ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
@@ -1550,9 +1602,13 @@ export const webhooksHandler = new Hono()
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                          (value) => Number.isSafeInteger(Number(value)),
-                                          () => 'must be a safe integer',
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
+                                          (value) => Number(value) <= 2147483647,
+                                          () => 'must be <= 2147483647',
                                         ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
@@ -1677,9 +1733,13 @@ export const webhooksHandler = new Hono()
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                          (value) => Number.isSafeInteger(Number(value)),
-                                          () => 'must be a safe integer',
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
+                                          (value) => Number(value) <= 2147483647,
+                                          () => 'must be <= 2147483647',
                                         ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
@@ -1786,9 +1846,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -1821,9 +1885,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -1867,9 +1935,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -1888,9 +1960,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -1913,9 +1989,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -1967,9 +2047,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -2010,9 +2094,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -2047,9 +2135,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -2086,9 +2178,13 @@ export const webhooksHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
+                              (value) => Number(value) <= 2147483647,
+                              () => 'must be <= 2147483647',
                             ),
                             (value) => Number(value) >= 0,
                             () => 'must be >= 0',
@@ -2121,9 +2217,13 @@ export const webhooksHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
+                              (value) => Number(value) <= 2147483647,
+                              () => 'must be <= 2147483647',
                             ),
                             (value) => Number(value) >= 0,
                             () => 'must be >= 0',
@@ -2164,9 +2264,13 @@ export const webhooksHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
+                              (value) => Number(value) <= 2147483647,
+                              () => 'must be <= 2147483647',
                             ),
                             (value) => Number(value) >= 0,
                             () => 'must be >= 0',
@@ -2185,9 +2289,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -2210,9 +2318,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -2258,9 +2370,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -2298,9 +2414,13 @@ export const webhooksHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
+                              (value) => Number(value) <= 2147483647,
+                              () => 'must be <= 2147483647',
                             ),
                             (value) => Number(value) >= 0,
                             () => 'must be >= 0',
@@ -2335,9 +2455,13 @@ export const webhooksHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
+                              (value) => Number(value) <= 2147483647,
+                              () => 'must be <= 2147483647',
                             ),
                             (value) => Number(value) >= 0,
                             () => 'must be >= 0',
@@ -2454,6 +2578,7 @@ export const webhooksHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.String({
+                                    description: 'Whether the emoji is animated',
                                     pattern:
                                       '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
@@ -2509,6 +2634,7 @@ export const webhooksHandler = new Hono()
                                   Type.Union([
                                     Codec(
                                       Type.String({
+                                        description: 'Whether the emoji is animated',
                                         pattern:
                                           '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
@@ -2539,6 +2665,7 @@ export const webhooksHandler = new Hono()
                   Type.Union([
                     Codec(
                       Type.String({
+                        description: 'Whether a user can select multiple answers',
                         pattern:
                           '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                       }),
@@ -2559,7 +2686,11 @@ export const webhooksHandler = new Hono()
                       Type.Refine(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                            Type.String({
+                              description:
+                                'Number of hours the poll should be open for, up to 32 days. Defaults to 24',
+                              pattern: '^-?(?:0|[1-9]\\d*)$',
+                            }),
                             (value) => Number.isSafeInteger(Number(value)),
                             () => 'must be a safe integer',
                           ),
@@ -2998,9 +3129,13 @@ export const webhooksHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
+                              (value) => Number(value) <= 2147483647,
+                              () => 'must be <= 2147483647',
                             ),
                             (value) => Number(value) >= 0,
                             () => 'must be >= 0',
@@ -3020,9 +3155,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -3074,9 +3213,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -3181,9 +3324,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -3288,9 +3435,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -3389,9 +3540,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -3510,9 +3665,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -3615,9 +3774,13 @@ export const webhooksHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
+                              (value) => Number(value) <= 2147483647,
+                              () => 'must be <= 2147483647',
                             ),
                             (value) => Number(value) >= 0,
                             () => 'must be >= 0',
@@ -3659,9 +3822,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -3681,9 +3848,13 @@ export const webhooksHandler = new Hono()
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                          (value) => Number.isSafeInteger(Number(value)),
-                                          () => 'must be a safe integer',
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
+                                          (value) => Number(value) <= 2147483647,
+                                          () => 'must be <= 2147483647',
                                         ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
@@ -3739,9 +3910,13 @@ export const webhooksHandler = new Hono()
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                          (value) => Number.isSafeInteger(Number(value)),
-                                          () => 'must be a safe integer',
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
+                                          (value) => Number(value) <= 2147483647,
+                                          () => 'must be <= 2147483647',
                                         ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
@@ -3850,9 +4025,13 @@ export const webhooksHandler = new Hono()
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                          (value) => Number.isSafeInteger(Number(value)),
-                                          () => 'must be a safe integer',
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
+                                          (value) => Number(value) <= 2147483647,
+                                          () => 'must be <= 2147483647',
                                         ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
@@ -3961,9 +4140,13 @@ export const webhooksHandler = new Hono()
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                          (value) => Number.isSafeInteger(Number(value)),
-                                          () => 'must be a safe integer',
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
+                                          (value) => Number(value) <= 2147483647,
+                                          () => 'must be <= 2147483647',
                                         ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
@@ -4066,9 +4249,13 @@ export const webhooksHandler = new Hono()
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                          (value) => Number.isSafeInteger(Number(value)),
-                                          () => 'must be a safe integer',
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
+                                          (value) => Number(value) <= 2147483647,
+                                          () => 'must be <= 2147483647',
                                         ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
@@ -4193,9 +4380,13 @@ export const webhooksHandler = new Hono()
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                          (value) => Number.isSafeInteger(Number(value)),
-                                          () => 'must be a safe integer',
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
+                                          (value) => Number(value) <= 2147483647,
+                                          () => 'must be <= 2147483647',
                                         ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
@@ -4302,9 +4493,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -4337,9 +4532,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -4383,9 +4582,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -4404,9 +4607,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -4429,9 +4636,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -4483,9 +4694,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -4526,9 +4741,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -4563,9 +4782,13 @@ export const webhooksHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                    (value) => Number.isSafeInteger(Number(value)),
-                                    () => 'must be a safe integer',
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
                                   ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
@@ -4602,9 +4825,13 @@ export const webhooksHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
+                              (value) => Number(value) <= 2147483647,
+                              () => 'must be <= 2147483647',
                             ),
                             (value) => Number(value) >= 0,
                             () => 'must be >= 0',
@@ -4637,9 +4864,13 @@ export const webhooksHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
+                              (value) => Number(value) <= 2147483647,
+                              () => 'must be <= 2147483647',
                             ),
                             (value) => Number(value) >= 0,
                             () => 'must be >= 0',
@@ -4680,9 +4911,13 @@ export const webhooksHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
+                              (value) => Number(value) <= 2147483647,
+                              () => 'must be <= 2147483647',
                             ),
                             (value) => Number(value) >= 0,
                             () => 'must be >= 0',
@@ -4701,9 +4936,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -4726,9 +4965,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -4774,9 +5017,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -4814,9 +5061,13 @@ export const webhooksHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
+                              (value) => Number(value) <= 2147483647,
+                              () => 'must be <= 2147483647',
                             ),
                             (value) => Number(value) >= 0,
                             () => 'must be >= 0',
@@ -4851,9 +5102,13 @@ export const webhooksHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
+                              (value) => Number(value) <= 2147483647,
+                              () => 'must be <= 2147483647',
                             ),
                             (value) => Number(value) >= 0,
                             () => 'must be >= 0',
@@ -4970,6 +5225,7 @@ export const webhooksHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.String({
+                                    description: 'Whether the emoji is animated',
                                     pattern:
                                       '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
@@ -5025,6 +5281,7 @@ export const webhooksHandler = new Hono()
                                   Type.Union([
                                     Codec(
                                       Type.String({
+                                        description: 'Whether the emoji is animated',
                                         pattern:
                                           '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
@@ -5055,6 +5312,7 @@ export const webhooksHandler = new Hono()
                   Type.Union([
                     Codec(
                       Type.String({
+                        description: 'Whether a user can select multiple answers',
                         pattern:
                           '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                       }),
@@ -5075,7 +5333,11 @@ export const webhooksHandler = new Hono()
                       Type.Refine(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                            Type.String({
+                              description:
+                                'Number of hours the poll should be open for, up to 32 days. Defaults to 24',
+                              pattern: '^-?(?:0|[1-9]\\d*)$',
+                            }),
                             (value) => Number.isSafeInteger(Number(value)),
                             () => 'must be a safe integer',
                           ),
@@ -5591,9 +5853,13 @@ export const webhooksHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
                           ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
@@ -5613,9 +5879,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -5661,9 +5931,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -5768,9 +6042,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -5875,9 +6153,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -5976,9 +6258,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -6097,9 +6383,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -6202,9 +6492,13 @@ export const webhooksHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
                           ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
@@ -6246,9 +6540,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -6268,9 +6566,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -6322,9 +6624,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -6429,9 +6735,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -6536,9 +6846,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -6637,9 +6951,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -6760,9 +7078,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -6865,9 +7187,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -6900,9 +7226,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -6946,9 +7276,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -6967,9 +7301,13 @@ export const webhooksHandler = new Hono()
                                 Codec(
                                   Type.Refine(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                      (value) => Number.isSafeInteger(Number(value)),
-                                      () => 'must be a safe integer',
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
                                     ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
@@ -6992,9 +7330,13 @@ export const webhooksHandler = new Hono()
                                 Codec(
                                   Type.Refine(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                      (value) => Number.isSafeInteger(Number(value)),
-                                      () => 'must be a safe integer',
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
                                     ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
@@ -7046,9 +7388,13 @@ export const webhooksHandler = new Hono()
                                 Codec(
                                   Type.Refine(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                      (value) => Number.isSafeInteger(Number(value)),
-                                      () => 'must be a safe integer',
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
                                     ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
@@ -7089,9 +7435,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -7126,9 +7476,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -7165,9 +7519,13 @@ export const webhooksHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
                           ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
@@ -7200,9 +7558,13 @@ export const webhooksHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
                           ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
@@ -7243,9 +7605,13 @@ export const webhooksHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
                           ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
@@ -7264,9 +7630,13 @@ export const webhooksHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
                               ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
@@ -7289,9 +7659,13 @@ export const webhooksHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
                               ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
@@ -7337,9 +7711,13 @@ export const webhooksHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
                               ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
@@ -7377,9 +7755,13 @@ export const webhooksHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
                           ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
@@ -7414,9 +7796,13 @@ export const webhooksHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
                           ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
@@ -7531,6 +7917,7 @@ export const webhooksHandler = new Hono()
                             Type.Union([
                               Codec(
                                 Type.String({
+                                  description: 'Whether the emoji is animated',
                                   pattern:
                                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
@@ -7586,6 +7973,7 @@ export const webhooksHandler = new Hono()
                                 Type.Union([
                                   Codec(
                                     Type.String({
+                                      description: 'Whether the emoji is animated',
                                       pattern:
                                         '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
@@ -7614,6 +8002,7 @@ export const webhooksHandler = new Hono()
                 Type.Union([
                   Codec(
                     Type.String({
+                      description: 'Whether a user can select multiple answers',
                       pattern:
                         '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                     }),
@@ -7634,7 +8023,11 @@ export const webhooksHandler = new Hono()
                     Type.Refine(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.String({
+                            description:
+                              'Number of hours the poll should be open for, up to 32 days. Defaults to 24',
+                            pattern: '^-?(?:0|[1-9]\\d*)$',
+                          }),
                           (value) => Number.isSafeInteger(Number(value)),
                           () => 'must be a safe integer',
                         ),
@@ -8095,9 +8488,13 @@ export const webhooksHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
                           ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
@@ -8117,9 +8514,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -8165,9 +8566,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -8272,9 +8677,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -8379,9 +8788,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -8480,9 +8893,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -8601,9 +9018,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -8706,9 +9127,13 @@ export const webhooksHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
                           ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
@@ -8750,9 +9175,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -8772,9 +9201,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -8826,9 +9259,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -8933,9 +9370,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -9040,9 +9481,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -9141,9 +9586,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -9264,9 +9713,13 @@ export const webhooksHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                        (value) => Number.isSafeInteger(Number(value)),
-                                        () => 'must be a safe integer',
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
                                       ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
@@ -9369,9 +9822,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -9404,9 +9861,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -9450,9 +9911,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -9471,9 +9936,13 @@ export const webhooksHandler = new Hono()
                                 Codec(
                                   Type.Refine(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                      (value) => Number.isSafeInteger(Number(value)),
-                                      () => 'must be a safe integer',
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
                                     ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
@@ -9496,9 +9965,13 @@ export const webhooksHandler = new Hono()
                                 Codec(
                                   Type.Refine(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                      (value) => Number.isSafeInteger(Number(value)),
-                                      () => 'must be a safe integer',
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
                                     ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
@@ -9550,9 +10023,13 @@ export const webhooksHandler = new Hono()
                                 Codec(
                                   Type.Refine(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                      (value) => Number.isSafeInteger(Number(value)),
-                                      () => 'must be a safe integer',
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
                                     ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
@@ -9593,9 +10070,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -9630,9 +10111,13 @@ export const webhooksHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                  (value) => Number.isSafeInteger(Number(value)),
-                                  () => 'must be a safe integer',
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
                                 ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
@@ -9669,9 +10154,13 @@ export const webhooksHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
                           ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
@@ -9704,9 +10193,13 @@ export const webhooksHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
                           ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
@@ -9747,9 +10240,13 @@ export const webhooksHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
                           ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
@@ -9768,9 +10265,13 @@ export const webhooksHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
                               ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
@@ -9793,9 +10294,13 @@ export const webhooksHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
                               ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
@@ -9841,9 +10346,13 @@ export const webhooksHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
                               ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
@@ -9881,9 +10390,13 @@ export const webhooksHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
                           ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
@@ -9918,9 +10431,13 @@ export const webhooksHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
                           ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
@@ -10035,6 +10552,7 @@ export const webhooksHandler = new Hono()
                             Type.Union([
                               Codec(
                                 Type.String({
+                                  description: 'Whether the emoji is animated',
                                   pattern:
                                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
@@ -10090,6 +10608,7 @@ export const webhooksHandler = new Hono()
                                 Type.Union([
                                   Codec(
                                     Type.String({
+                                      description: 'Whether the emoji is animated',
                                       pattern:
                                         '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
@@ -10118,6 +10637,7 @@ export const webhooksHandler = new Hono()
                 Type.Union([
                   Codec(
                     Type.String({
+                      description: 'Whether a user can select multiple answers',
                       pattern:
                         '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                     }),
@@ -10138,7 +10658,11 @@ export const webhooksHandler = new Hono()
                     Type.Refine(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.String({
+                            description:
+                              'Number of hours the poll should be open for, up to 32 days. Defaults to 24',
+                            pattern: '^-?(?:0|[1-9]\\d*)$',
+                          }),
                           (value) => Number.isSafeInteger(Number(value)),
                           () => 'must be a safe integer',
                         ),

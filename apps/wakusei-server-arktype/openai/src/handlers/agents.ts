@@ -173,11 +173,25 @@ export const postAgentsAutomationsAutomationId = os
         .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
         .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters')),
       'target?': AutomationTargetParamSchema,
-      'metadata?': type({
-        '[string]': type('string')
-          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-          .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-      }).describe('Replaces all metadata; omit to leave unchanged.'),
+      'metadata?': type({})
+        .narrow((data) => Object.keys(data).length >= 0)
+        .narrow((data) => Object.keys(data).length <= 16)
+        .narrow(
+          (data) =>
+            Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(data).every((key) => Array.from(key).length <= 64),
+        )
+        .narrow((data) =>
+          Object.values(data).every((value) =>
+            type('string')
+              .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+              .narrow(
+                (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+              )
+              .allows(value),
+          ),
+        )
+        .describe('Replaces all metadata; omit to leave unchanged.'),
       'expression?': type('string')
         .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
         .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
@@ -895,11 +909,24 @@ export const postAgentsAgentId = os
         .or('null')
         .describe('Context compaction settings.'),
       'metadata?': type(
-        type({
-          '[string]': type('string')
-            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-        }),
+        type({})
+          .narrow((data) => Object.keys(data).length >= 0)
+          .narrow((data) => Object.keys(data).length <= 16)
+          .narrow(
+            (data) =>
+              Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(data).every((key) => Array.from(key).length <= 64),
+          )
+          .narrow((data) =>
+            Object.values(data).every((value) =>
+              type('string')
+                .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+                .narrow(
+                  (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                )
+                .allows(value),
+            ),
+          ),
       )
         .or('null')
         .describe(
@@ -1056,14 +1083,25 @@ export const postAgentsEnvironmentsTemplatesEnvironmentTemplateId = os
         .or('null')
         .describe('Replacement desktop configuration, or null to disable the desktop.'),
       'env?': type(
-        type({
-          '[string]': type('string')
-            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-            .narrow(
-              (data, ctx) =>
-                [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+        type({})
+          .narrow((data) => Object.keys(data).length >= 0)
+          .narrow((data) => Object.keys(data).length <= 1024)
+          .narrow(
+            (data) =>
+              Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(data).every((key) => Array.from(key).length <= 256),
+          )
+          .narrow((data) =>
+            Object.values(data).every((value) =>
+              type('string')
+                .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+                .narrow(
+                  (data, ctx) =>
+                    [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+                )
+                .allows(value),
             ),
-        }),
+          ),
       )
         .or('null')
         .describe('Replacement confidential environment values.'),
@@ -1162,11 +1200,24 @@ export const getAgentsSessions = os
           }, {})
           return Object.keys(out).length > 0 ? out : data
         },
-        type({
-          '[string]': type('string')
-            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-        }),
+        type({})
+          .narrow((data) => Object.keys(data).length >= 0)
+          .narrow((data) => Object.keys(data).length <= 16)
+          .narrow(
+            (data) =>
+              Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(data).every((key) => Array.from(key).length <= 64),
+          )
+          .narrow((data) =>
+            Object.values(data).every((value) =>
+              type('string')
+                .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+                .narrow(
+                  (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                )
+                .allows(value),
+            ),
+          ),
       ),
     }),
   )
@@ -1259,11 +1310,24 @@ export const postAgentsSessionsSessionId = os
         ),
       'agent?': UpdateSessionAgentParamSchema,
       'metadata?': type(
-        type({
-          '[string]': type('string')
-            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-        }),
+        type({})
+          .narrow((data) => Object.keys(data).length >= 0)
+          .narrow((data) => Object.keys(data).length <= 16)
+          .narrow(
+            (data) =>
+              Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(data).every((key) => Array.from(key).length <= 64),
+          )
+          .narrow((data) =>
+            Object.values(data).every((value) =>
+              type('string')
+                .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+                .narrow(
+                  (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                )
+                .allows(value),
+            ),
+          ),
       )
         .or('null')
         .describe(
@@ -1281,7 +1345,7 @@ export const deleteAgentsSessionsSessionId = os
     tags: ['Agents'],
     summary: 'Delete an agent session',
     description:
-      'Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Running execution must be cancelled first. Physical cleanup may continue asynchronously. See [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).',
+      'Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Deletion may stop an active turn. If an active turn prevents deletion, cancel it or wait for it to finish, then retry. Physical cleanup may continue asynchronously. See [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).',
     successDescription: 'The deleted session.',
   })
   .input(

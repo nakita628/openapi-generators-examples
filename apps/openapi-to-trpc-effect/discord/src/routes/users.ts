@@ -80,15 +80,25 @@ export const usersRouter = t.router({
           ),
           metadata: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.String.check(
-                  Schema.makeFilter((input) => [...input].length >= 1, {
-                    expected: 'a string of at least 1 character',
-                  }),
-                  Schema.makeFilter((input) => [...input].length <= 100, {
-                    expected: 'a string of at most 100 characters',
-                  }),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length <= 5),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length >= 1, {
+                            expected: 'a string of at least 1 character',
+                          }),
+                          Schema.makeFilter((input) => [...input].length <= 100, {
+                            expected: 'a string of at most 100 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
                 ),
               ),
             ),

@@ -17,6 +17,16 @@ export const searchHandler = new Hono().get(
       type: v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            title: 'Item type',
+            description:
+              'A comma-separated list of item types to search across. Search results include hits\nfrom all the specified item types. For example: `q=abacab&type=album,track` returns\nboth albums and tracks matching "abacab".\n',
+            items: {
+              type: 'string',
+              enum: ['album', 'artist', 'playlist', 'track', 'show', 'episode', 'audiobook'],
+            },
+            type: 'array',
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(
             v.picklist(['album', 'artist', 'playlist', 'track', 'show', 'episode', 'audiobook']),
@@ -40,7 +50,13 @@ export const searchHandler = new Hono().get(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 10 }),
+            v.metadata({
+              type: 'integer',
+              minimum: 1,
+              maximum: 10,
+              description: 'The maximum number of results to return in each item type.\n',
+              examples: [10],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -57,7 +73,14 @@ export const searchHandler = new Hono().get(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 0, maximum: 1000 }),
+            v.metadata({
+              type: 'integer',
+              minimum: 0,
+              maximum: 1000,
+              description:
+                'The index of the first result to return. Use\nwith limit to get the next page of search results.\n',
+              examples: [5],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),

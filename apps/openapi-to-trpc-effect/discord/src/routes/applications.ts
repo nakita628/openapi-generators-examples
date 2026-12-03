@@ -144,9 +144,20 @@ export const applicationsRouter = t.router({
           ),
           integration_types_config: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.Union([Schema.Null, ApplicationIntegrationTypeConfigurationSchema]),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length >= 1),
+                Schema.makeFilter((input) => Object.keys(input).length <= 2),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.Union([Schema.Null, ApplicationIntegrationTypeConfigurationSchema]),
+                      ),
+                    )(value),
+                  ),
+                ),
               ),
             ),
           ),
@@ -243,15 +254,25 @@ export const applicationsRouter = t.router({
           ),
           name_localizations: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.String.check(
-                  Schema.makeFilter((input) => [...input].length >= 1, {
-                    expected: 'a string of at least 1 character',
-                  }),
-                  Schema.makeFilter((input) => [...input].length <= 32, {
-                    expected: 'a string of at most 32 characters',
-                  }),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length <= 34),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length >= 1, {
+                            expected: 'a string of at least 1 character',
+                          }),
+                          Schema.makeFilter((input) => [...input].length <= 32, {
+                            expected: 'a string of at most 32 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
                 ),
               ),
             ),
@@ -267,15 +288,25 @@ export const applicationsRouter = t.router({
           ),
           description_localizations: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.String.check(
-                  Schema.makeFilter((input) => [...input].length >= 1, {
-                    expected: 'a string of at least 1 character',
-                  }),
-                  Schema.makeFilter((input) => [...input].length <= 100, {
-                    expected: 'a string of at most 100 characters',
-                  }),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length <= 34),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length >= 1, {
+                            expected: 'a string of at least 1 character',
+                          }),
+                          Schema.makeFilter((input) => [...input].length <= 100, {
+                            expected: 'a string of at most 100 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
                 ),
               ),
             ),
@@ -376,15 +407,25 @@ export const applicationsRouter = t.router({
           ),
           name_localizations: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.String.check(
-                  Schema.makeFilter((input) => [...input].length >= 1, {
-                    expected: 'a string of at least 1 character',
-                  }),
-                  Schema.makeFilter((input) => [...input].length <= 32, {
-                    expected: 'a string of at most 32 characters',
-                  }),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length <= 34),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length >= 1, {
+                            expected: 'a string of at least 1 character',
+                          }),
+                          Schema.makeFilter((input) => [...input].length <= 32, {
+                            expected: 'a string of at most 32 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
                 ),
               ),
             ),
@@ -400,15 +441,25 @@ export const applicationsRouter = t.router({
           ),
           description_localizations: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.String.check(
-                  Schema.makeFilter((input) => [...input].length >= 1, {
-                    expected: 'a string of at least 1 character',
-                  }),
-                  Schema.makeFilter((input) => [...input].length <= 100, {
-                    expected: 'a string of at most 100 characters',
-                  }),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length <= 34),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length >= 1, {
+                            expected: 'a string of at least 1 character',
+                          }),
+                          Schema.makeFilter((input) => [...input].length <= 100, {
+                            expected: 'a string of at most 100 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
                 ),
               ),
             ),
@@ -674,15 +725,25 @@ export const applicationsRouter = t.router({
           ),
           name_localizations: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.String.check(
-                  Schema.makeFilter((input) => [...input].length >= 1, {
-                    expected: 'a string of at least 1 character',
-                  }),
-                  Schema.makeFilter((input) => [...input].length <= 32, {
-                    expected: 'a string of at most 32 characters',
-                  }),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length <= 34),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length >= 1, {
+                            expected: 'a string of at least 1 character',
+                          }),
+                          Schema.makeFilter((input) => [...input].length <= 32, {
+                            expected: 'a string of at most 32 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
                 ),
               ),
             ),
@@ -698,15 +759,25 @@ export const applicationsRouter = t.router({
           ),
           description_localizations: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.String.check(
-                  Schema.makeFilter((input) => [...input].length >= 1, {
-                    expected: 'a string of at least 1 character',
-                  }),
-                  Schema.makeFilter((input) => [...input].length <= 100, {
-                    expected: 'a string of at most 100 characters',
-                  }),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length <= 34),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length >= 1, {
+                            expected: 'a string of at least 1 character',
+                          }),
+                          Schema.makeFilter((input) => [...input].length <= 100, {
+                            expected: 'a string of at most 100 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
                 ),
               ),
             ),
@@ -826,15 +897,25 @@ export const applicationsRouter = t.router({
           ),
           name_localizations: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.String.check(
-                  Schema.makeFilter((input) => [...input].length >= 1, {
-                    expected: 'a string of at least 1 character',
-                  }),
-                  Schema.makeFilter((input) => [...input].length <= 32, {
-                    expected: 'a string of at most 32 characters',
-                  }),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length <= 34),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length >= 1, {
+                            expected: 'a string of at least 1 character',
+                          }),
+                          Schema.makeFilter((input) => [...input].length <= 32, {
+                            expected: 'a string of at most 32 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
                 ),
               ),
             ),
@@ -850,15 +931,25 @@ export const applicationsRouter = t.router({
           ),
           description_localizations: Schema.optionalKey(
             Schema.NullOr(
-              Schema.Record(
-                Schema.String,
-                Schema.String.check(
-                  Schema.makeFilter((input) => [...input].length >= 1, {
-                    expected: 'a string of at least 1 character',
-                  }),
-                  Schema.makeFilter((input) => [...input].length <= 100, {
-                    expected: 'a string of at most 100 characters',
-                  }),
+              Schema.StructWithRest(Schema.Struct({}), [
+                Schema.Record(Schema.String, Schema.Unknown),
+              ]).check(
+                Schema.makeFilter((input) => Object.keys(input).length <= 34),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length >= 1, {
+                            expected: 'a string of at least 1 character',
+                          }),
+                          Schema.makeFilter((input) => [...input].length <= 100, {
+                            expected: 'a string of at most 100 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
                 ),
               ),
             ),

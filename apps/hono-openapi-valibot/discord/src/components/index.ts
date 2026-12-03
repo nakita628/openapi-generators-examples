@@ -1407,12 +1407,34 @@ export const ApplicationCommandAttachmentOptionSchema = v.pipe(
     type: ApplicationCommandOptionTypeSchema,
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
     name_localizations: v.optional(
-      v.nullable(v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)))),
+      v.nullable(
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                  .success,
+            ),
+          ),
+        ),
+      ),
     ),
     description: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)),
     description_localizations: v.optional(
       v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
     ),
     required: v.optional(v.nullable(v.boolean())),
@@ -1479,7 +1501,17 @@ export const ApplicationCommandOptionIntegerChoiceSchema = v.pipe(
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)),
     name_localizations: v.optional(
       v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
     ),
     value: Int53TypeSchema,
@@ -1514,7 +1546,17 @@ export const ApplicationCommandOptionNumberChoiceSchema = v.pipe(
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)),
     name_localizations: v.optional(
       v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
     ),
     value: v.number(),
@@ -1549,7 +1591,17 @@ export const ApplicationCommandOptionStringChoiceSchema = v.pipe(
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)),
     name_localizations: v.optional(
       v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
     ),
     value: v.pipe(v.string(), v.maxCodePoints(6000)),
@@ -1600,12 +1652,34 @@ export const ApplicationCommandBooleanOptionSchema = v.pipe(
     type: ApplicationCommandOptionTypeSchema,
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
     name_localizations: v.optional(
-      v.nullable(v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)))),
+      v.nullable(
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                  .success,
+            ),
+          ),
+        ),
+      ),
     ),
     description: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)),
     description_localizations: v.optional(
       v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
     ),
     required: v.optional(v.nullable(v.boolean())),
@@ -1640,12 +1714,34 @@ export const ApplicationCommandChannelOptionSchema = v.pipe(
     type: ApplicationCommandOptionTypeSchema,
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
     name_localizations: v.optional(
-      v.nullable(v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)))),
+      v.nullable(
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                  .success,
+            ),
+          ),
+        ),
+      ),
     ),
     description: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)),
     description_localizations: v.optional(
       v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
     ),
     required: v.optional(v.nullable(v.boolean())),
@@ -1694,12 +1790,34 @@ export const ApplicationCommandIntegerOptionSchema = v.pipe(
     type: ApplicationCommandOptionTypeSchema,
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
     name_localizations: v.optional(
-      v.nullable(v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)))),
+      v.nullable(
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                  .success,
+            ),
+          ),
+        ),
+      ),
     ),
     description: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)),
     description_localizations: v.optional(
       v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
     ),
     required: v.optional(v.nullable(v.boolean())),
@@ -1722,12 +1840,34 @@ export const ApplicationCommandMentionableOptionSchema = v.pipe(
     type: ApplicationCommandOptionTypeSchema,
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
     name_localizations: v.optional(
-      v.nullable(v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)))),
+      v.nullable(
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                  .success,
+            ),
+          ),
+        ),
+      ),
     ),
     description: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)),
     description_localizations: v.optional(
       v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
     ),
     required: v.optional(v.nullable(v.boolean())),
@@ -1744,12 +1884,34 @@ export const ApplicationCommandNumberOptionSchema = v.pipe(
     type: ApplicationCommandOptionTypeSchema,
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
     name_localizations: v.optional(
-      v.nullable(v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)))),
+      v.nullable(
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                  .success,
+            ),
+          ),
+        ),
+      ),
     ),
     description: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)),
     description_localizations: v.optional(
       v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
     ),
     required: v.optional(v.nullable(v.boolean())),
@@ -1772,12 +1934,34 @@ export const ApplicationCommandRoleOptionSchema = v.pipe(
     type: ApplicationCommandOptionTypeSchema,
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
     name_localizations: v.optional(
-      v.nullable(v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)))),
+      v.nullable(
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                  .success,
+            ),
+          ),
+        ),
+      ),
     ),
     description: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)),
     description_localizations: v.optional(
       v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
     ),
     required: v.optional(v.nullable(v.boolean())),
@@ -1792,12 +1976,34 @@ export const ApplicationCommandStringOptionSchema = v.pipe(
     type: ApplicationCommandOptionTypeSchema,
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
     name_localizations: v.optional(
-      v.nullable(v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)))),
+      v.nullable(
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                  .success,
+            ),
+          ),
+        ),
+      ),
     ),
     description: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)),
     description_localizations: v.optional(
       v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
     ),
     required: v.optional(v.nullable(v.boolean())),
@@ -1824,12 +2030,34 @@ export const ApplicationCommandUserOptionSchema = v.pipe(
     type: ApplicationCommandOptionTypeSchema,
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
     name_localizations: v.optional(
-      v.nullable(v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)))),
+      v.nullable(
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                  .success,
+            ),
+          ),
+        ),
+      ),
     ),
     description: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)),
     description_localizations: v.optional(
       v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
     ),
     required: v.optional(v.nullable(v.boolean())),
@@ -1844,12 +2072,34 @@ export const ApplicationCommandSubcommandOptionSchema = v.pipe(
     type: ApplicationCommandOptionTypeSchema,
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
     name_localizations: v.optional(
-      v.nullable(v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)))),
+      v.nullable(
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                  .success,
+            ),
+          ),
+        ),
+      ),
     ),
     description: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)),
     description_localizations: v.optional(
       v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
     ),
     required: v.optional(v.nullable(v.boolean())),
@@ -1886,12 +2136,34 @@ export const ApplicationCommandSubcommandGroupOptionSchema = v.pipe(
     type: ApplicationCommandOptionTypeSchema,
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
     name_localizations: v.optional(
-      v.nullable(v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)))),
+      v.nullable(
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                  .success,
+            ),
+          ),
+        ),
+      ),
     ),
     description: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)),
     description_localizations: v.optional(
       v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
     ),
     required: v.optional(v.nullable(v.boolean())),
@@ -1981,12 +2253,34 @@ export const ApplicationCommandCreateRequestSchema = v.pipe(
   v.object({
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
     name_localizations: v.optional(
-      v.nullable(v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)))),
+      v.nullable(
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                  .success,
+            ),
+          ),
+        ),
+      ),
     ),
     description: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(100)))),
     description_localizations: v.optional(
       v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
     ),
     options: v.optional(
@@ -2207,11 +2501,31 @@ export const ApplicationCommandPatchRequestPartialSchema = v.pipe(
     v.object({
       name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
       name_localizations: v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
       description: v.nullable(v.pipe(v.string(), v.maxCodePoints(100))),
       description_localizations: v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
       options: v.nullable(
         v.pipe(
@@ -2469,12 +2783,34 @@ export const ApplicationCommandUpdateRequestSchema = v.pipe(
   v.object({
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
     name_localizations: v.optional(
-      v.nullable(v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)))),
+      v.nullable(
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                  .success,
+            ),
+          ),
+        ),
+      ),
     ),
     description: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(100)))),
     description_localizations: v.optional(
       v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 34),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
     ),
     options: v.optional(
@@ -2718,18 +3054,36 @@ export const ApplicationRoleConnectionsMetadataItemRequestSchema = v.pipe(
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)),
     name_localizations: v.optional(
       v.nullable(
-        v.record(
-          v.string(),
-          v.nullable(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 1521),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(
+                  v.nullable(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+                  value,
+                ).success,
+            ),
+          ),
         ),
       ),
     ),
     description: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(200)),
     description_localizations: v.optional(
       v.nullable(
-        v.record(
-          v.string(),
-          v.nullable(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(200))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 1521),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(
+                  v.nullable(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(200))),
+                  value,
+                ).success,
+            ),
+          ),
         ),
       ),
     ),
@@ -2797,7 +3151,20 @@ export const ApplicationUpdateFormPartialSchema = v.pipe(
         v.pipe(v.string(), v.url(), v.maxCodePoints(2048)),
       ),
       integration_types_config: v.nullable(
-        v.record(v.string(), v.union([v.null(), ApplicationIntegrationTypeConfigurationSchema])),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 1),
+          v.check((input) => Object.keys(input).length <= 2),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(
+                  v.union([v.null(), ApplicationIntegrationTypeConfigurationSchema]),
+                  value,
+                ).success,
+            ),
+          ),
+        ),
       ),
       event_webhooks_status: v.union([v.null(), ApplicationEventWebhooksStatusSchema]),
       event_webhooks_url: v.pipe(
@@ -5252,7 +5619,17 @@ export const BulkLobbyMemberRequestSchema = v.pipe(
   v.object({
     id: SnowflakeTypeSchema,
     metadata: v.optional(
-      v.nullable(v.record(v.string(), v.pipe(v.string(), v.maxCodePoints(1024)))),
+      v.nullable(
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 25),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) => v.safeParse(v.pipe(v.string(), v.maxCodePoints(1024)), value).success,
+            ),
+          ),
+        ),
+      ),
     ),
     flags: v.optional(v.union([v.null(), v.literal(1)])),
     additional_name: v.optional(
@@ -5999,7 +6376,16 @@ export const CreatePrivateChannelRequestSchema = v.pipe(
         ),
       ),
       nicks: v.nullable(
-        v.record(v.string(), v.nullable(v.pipe(v.string(), v.maxCodePoints(152133)))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 1521),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.nullable(v.pipe(v.string(), v.maxCodePoints(152133))), value).success,
+            ),
+          ),
+        ),
       ),
     }),
   ),
@@ -10080,7 +10466,17 @@ export const LobbyMemberRequestSchema = v.pipe(
   v.object({
     id: SnowflakeTypeSchema,
     metadata: v.optional(
-      v.nullable(v.record(v.string(), v.pipe(v.string(), v.maxCodePoints(1024)))),
+      v.nullable(
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 25),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) => v.safeParse(v.pipe(v.string(), v.maxCodePoints(1024)), value).success,
+            ),
+          ),
+        ),
+      ),
     ),
     flags: v.optional(v.union([v.null(), v.literal(1)])),
     additional_name: v.optional(
@@ -11521,7 +11917,17 @@ export const UpdateApplicationUserRoleConnectionRequestSchema = v.pipe(
       platform_name: v.nullable(v.pipe(v.string(), v.maxCodePoints(50))),
       platform_username: v.nullable(v.pipe(v.string(), v.maxCodePoints(100))),
       metadata: v.nullable(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 5),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                  .success,
+            ),
+          ),
+        ),
       ),
     }),
   ),

@@ -54,11 +54,15 @@ export const invoicesHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         invoice_number: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255))),
         subject: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255))),
@@ -129,13 +133,20 @@ export const invoicesHandler = new Hono()
             v.maxValue(2147483647),
           ),
         ),
-        sales_management_origin: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        sales_management_origin: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
       }),
     ),
@@ -216,11 +227,15 @@ export const invoicesHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -283,11 +298,15 @@ export const invoicesHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),

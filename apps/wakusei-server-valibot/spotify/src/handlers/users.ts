@@ -55,7 +55,14 @@ export const getUsersUserIdPlaylists = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
+              v.metadata({
+                type: 'integer',
+                minimum: 1,
+                maximum: 50,
+                description:
+                  'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                examples: [10],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -76,7 +83,12 @@ export const getUsersUserIdPlaylists = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({
+                type: 'integer',
+                description:
+                  'The index of the first playlist to return. Default:\n0 (the first object). Maximum offset: 100.000\\. Use with `limit` to get the\nnext set of playlists.\n',
+                examples: [5],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),

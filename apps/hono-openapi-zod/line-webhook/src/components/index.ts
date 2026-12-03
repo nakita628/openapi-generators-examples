@@ -84,7 +84,7 @@ export const UserSourceSchema = z
       .looseObject({
         userId: z.string().meta({ description: 'ID of the source user' }).exactOptional(),
       })
-      .refine((val) => ['type'].every((key) => key in val)),
+      .refine((val) => ['type'].every((key) => Object.hasOwn(val, key))),
   )
   .meta({ ref: 'UserSource' })
 
@@ -104,7 +104,7 @@ export const GroupSourceSchema = z
           })
           .exactOptional(),
       })
-      .refine((val) => ['type'].every((key) => key in val)),
+      .refine((val) => ['type'].every((key) => Object.hasOwn(val, key))),
   )
   .meta({ ref: 'GroupSource' })
 
@@ -124,7 +124,7 @@ export const RoomSourceSchema = z
           .exactOptional(),
         roomId: z.string().meta({ description: 'Room ID of the source multi-person chat' }),
       })
-      .refine((val) => ['type'].every((key) => key in val))
+      .refine((val) => ['type'].every((key) => Object.hasOwn(val, key)))
       .meta({ description: 'Source multi-person chat' }),
   )
   .meta({ ref: 'RoomSource' })
@@ -148,7 +148,7 @@ export const MessageEventSchema = z
     EventSchema,
     z
       .looseObject({ replyToken: z.string().exactOptional(), message: MessageContentSchema })
-      .refine((val) => ['type'].every((key) => key in val)),
+      .refine((val) => ['type'].every((key) => Object.hasOwn(val, key))),
   )
   .meta({
     description: 'Webhook event object which contains the sent message.',
@@ -815,7 +815,7 @@ export type AccountLinkEvent = z.infer<typeof AccountLinkEventSchema>
 
 export const MembershipContentSchema = z
   .looseObject({ type: z.string().meta({ description: 'Type of membership event.' }) })
-  .refine((val) => ['membershipId'].every((key) => key in val))
+  .refine((val) => ['membershipId'].every((key) => Object.hasOwn(val, key)))
   .meta({
     description: 'Content of the membership event.',
     externalDocs: {
@@ -1058,7 +1058,7 @@ export const MessageEditedEventSchema = z
     EventSchema,
     z
       .looseObject({ replyToken: z.string().exactOptional(), message: MessageContentSchema })
-      .refine((val) => ['type'].every((key) => key in val)),
+      .refine((val) => ['type'].every((key) => Object.hasOwn(val, key))),
   )
   .meta({
     description:

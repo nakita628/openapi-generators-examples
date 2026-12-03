@@ -190,7 +190,7 @@ export const contract = {
     .input(
       z.intersection(
         z.intersection(WithCompanyIdSchema, BusinessRequestBaseSchema),
-        z.strictObject({}).refine((val) => ['name'].every((key) => key in val)),
+        z.strictObject({}).refine((val) => ['name'].every((key) => Object.hasOwn(val, key))),
       ),
     )
     .output(BusinessMinimalResponseSchema),
@@ -915,7 +915,7 @@ export const contract = {
                 'payment_method_type',
                 'payment_partner_id',
                 'lines',
-              ].every((key) => key in val),
+              ].every((key) => Object.hasOwn(val, key)),
             ),
         ),
         PurchaseOrderRequestBaseSchema,
@@ -1163,7 +1163,9 @@ export const contract = {
           WithCompanyIdSchema,
           z
             .strictObject({})
-            .refine((val) => ['quotation_date', 'customer_id', 'lines'].every((key) => key in val)),
+            .refine((val) =>
+              ['quotation_date', 'customer_id', 'lines'].every((key) => Object.hasOwn(val, key)),
+            ),
         ),
         QuotationRequestBaseSchema,
       ),
@@ -1369,7 +1371,7 @@ export const contract = {
               'collecting_partner_id',
               'collection_method_type',
               'lines',
-            ].every((key) => key in val),
+            ].every((key) => Object.hasOwn(val, key)),
           ),
       ),
     )
@@ -1583,7 +1585,7 @@ export const contract = {
                 'collecting_partner_id',
                 'collection_method_type',
                 'lines',
-              ].every((key) => key in val),
+              ].every((key) => Object.hasOwn(val, key)),
             ),
         ),
         DeliveryRequestBaseSchema,
@@ -1848,7 +1850,7 @@ export const contract = {
                 'collecting_partner_id',
                 'collection_method_type',
                 'lines',
-              ].every((key) => key in val),
+              ].every((key) => Object.hasOwn(val, key)),
             ),
         ),
         SaleRequestBaseSchema,
@@ -2111,7 +2113,7 @@ export const contract = {
                 'collecting_partner_id',
                 'collection_method_type',
                 'lines',
-              ].every((key) => key in val),
+              ].every((key) => Object.hasOwn(val, key)),
             ),
         ),
         PeriodicSaleRequestBaseSchema,
@@ -2810,7 +2812,7 @@ export const contract = {
                 'payment_method_type',
                 'payment_partner_id',
                 'lines',
-              ].every((key) => key in val),
+              ].every((key) => Object.hasOwn(val, key)),
             ),
         ),
         ProcurementRequestBaseSchema,
@@ -3053,7 +3055,7 @@ export const contract = {
                 'collects_on',
                 'customer_id',
                 'lines',
-              ].every((key) => key in val),
+              ].every((key) => Object.hasOwn(val, key)),
             ),
         ),
         AdvanceReceiptRequestBaseSchema,

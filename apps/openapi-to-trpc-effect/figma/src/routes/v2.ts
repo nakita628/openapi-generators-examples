@@ -234,7 +234,9 @@ export const v2Router = t.router({
             ),
           }),
           [Schema.Record(Schema.String, Schema.Unknown)],
-        ).check(Schema.makeFilter((input) => ['team_id'].every((key) => key in input))),
+        ).check(
+          Schema.makeFilter((input) => ['team_id'].every((key) => Object.hasOwn(input, key))),
+        ),
       ),
     )
     .output(Schema.toStandardSchemaV1(WebhookV2Schema))

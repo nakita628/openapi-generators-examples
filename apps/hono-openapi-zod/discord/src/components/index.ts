@@ -1130,10 +1130,21 @@ export const ApplicationCommandAttachmentOptionSchema = z
   .object({
     type: ApplicationCommandOptionTypeSchema,
     name: z.string().min(1).max(32),
-    name_localizations: z.record(z.string(), z.string().min(1).max(32)).nullable().exactOptional(),
+    name_localizations: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     description: z.string().min(1).max(100),
     description_localizations: z
-      .record(z.string(), z.string().min(1).max(100))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
       .nullable()
       .exactOptional(),
     required: z.boolean().nullable().exactOptional(),
@@ -1190,7 +1201,14 @@ export type InteractionCallbackTypes = z.infer<typeof InteractionCallbackTypesSc
 export const ApplicationCommandOptionIntegerChoiceSchema = z
   .object({
     name: z.string().min(1).max(100),
-    name_localizations: z.record(z.string(), z.string().min(1).max(100)).nullable().exactOptional(),
+    name_localizations: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     value: Int53TypeSchema,
   })
   .meta({ ref: 'ApplicationCommandOptionIntegerChoice' })
@@ -1216,7 +1234,14 @@ export type InteractionApplicationCommandAutocompleteCallbackIntegerData = z.inf
 export const ApplicationCommandOptionNumberChoiceSchema = z
   .object({
     name: z.string().min(1).max(100),
-    name_localizations: z.record(z.string(), z.string().min(1).max(100)).nullable().exactOptional(),
+    name_localizations: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     value: z.number(),
   })
   .meta({ ref: 'ApplicationCommandOptionNumberChoice' })
@@ -1242,7 +1267,14 @@ export type InteractionApplicationCommandAutocompleteCallbackNumberData = z.infe
 export const ApplicationCommandOptionStringChoiceSchema = z
   .object({
     name: z.string().min(1).max(100),
-    name_localizations: z.record(z.string(), z.string().min(1).max(100)).nullable().exactOptional(),
+    name_localizations: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     value: z.string().max(6000),
   })
   .meta({ ref: 'ApplicationCommandOptionStringChoice' })
@@ -1284,10 +1316,21 @@ export const ApplicationCommandBooleanOptionSchema = z
   .object({
     type: ApplicationCommandOptionTypeSchema,
     name: z.string().min(1).max(32),
-    name_localizations: z.record(z.string(), z.string().min(1).max(32)).nullable().exactOptional(),
+    name_localizations: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     description: z.string().min(1).max(100),
     description_localizations: z
-      .record(z.string(), z.string().min(1).max(100))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
       .nullable()
       .exactOptional(),
     required: z.boolean().nullable().exactOptional(),
@@ -1317,10 +1360,21 @@ export const ApplicationCommandChannelOptionSchema = z
   .object({
     type: ApplicationCommandOptionTypeSchema,
     name: z.string().min(1).max(32),
-    name_localizations: z.record(z.string(), z.string().min(1).max(32)).nullable().exactOptional(),
+    name_localizations: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     description: z.string().min(1).max(100),
     description_localizations: z
-      .record(z.string(), z.string().min(1).max(100))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
       .nullable()
       .exactOptional(),
     required: z.boolean().nullable().exactOptional(),
@@ -1359,10 +1413,21 @@ export const ApplicationCommandIntegerOptionSchema = z
   .object({
     type: ApplicationCommandOptionTypeSchema,
     name: z.string().min(1).max(32),
-    name_localizations: z.record(z.string(), z.string().min(1).max(32)).nullable().exactOptional(),
+    name_localizations: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     description: z.string().min(1).max(100),
     description_localizations: z
-      .record(z.string(), z.string().min(1).max(100))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
       .nullable()
       .exactOptional(),
     required: z.boolean().nullable().exactOptional(),
@@ -1383,10 +1448,21 @@ export const ApplicationCommandMentionableOptionSchema = z
   .object({
     type: ApplicationCommandOptionTypeSchema,
     name: z.string().min(1).max(32),
-    name_localizations: z.record(z.string(), z.string().min(1).max(32)).nullable().exactOptional(),
+    name_localizations: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     description: z.string().min(1).max(100),
     description_localizations: z
-      .record(z.string(), z.string().min(1).max(100))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
       .nullable()
       .exactOptional(),
     required: z.boolean().nullable().exactOptional(),
@@ -1401,10 +1477,21 @@ export const ApplicationCommandNumberOptionSchema = z
   .object({
     type: ApplicationCommandOptionTypeSchema,
     name: z.string().min(1).max(32),
-    name_localizations: z.record(z.string(), z.string().min(1).max(32)).nullable().exactOptional(),
+    name_localizations: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     description: z.string().min(1).max(100),
     description_localizations: z
-      .record(z.string(), z.string().min(1).max(100))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
       .nullable()
       .exactOptional(),
     required: z.boolean().nullable().exactOptional(),
@@ -1421,10 +1508,21 @@ export const ApplicationCommandRoleOptionSchema = z
   .object({
     type: ApplicationCommandOptionTypeSchema,
     name: z.string().min(1).max(32),
-    name_localizations: z.record(z.string(), z.string().min(1).max(32)).nullable().exactOptional(),
+    name_localizations: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     description: z.string().min(1).max(100),
     description_localizations: z
-      .record(z.string(), z.string().min(1).max(100))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
       .nullable()
       .exactOptional(),
     required: z.boolean().nullable().exactOptional(),
@@ -1437,10 +1535,21 @@ export const ApplicationCommandStringOptionSchema = z
   .object({
     type: ApplicationCommandOptionTypeSchema,
     name: z.string().min(1).max(32),
-    name_localizations: z.record(z.string(), z.string().min(1).max(32)).nullable().exactOptional(),
+    name_localizations: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     description: z.string().min(1).max(100),
     description_localizations: z
-      .record(z.string(), z.string().min(1).max(100))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
       .nullable()
       .exactOptional(),
     required: z.boolean().nullable().exactOptional(),
@@ -1457,10 +1566,21 @@ export const ApplicationCommandUserOptionSchema = z
   .object({
     type: ApplicationCommandOptionTypeSchema,
     name: z.string().min(1).max(32),
-    name_localizations: z.record(z.string(), z.string().min(1).max(32)).nullable().exactOptional(),
+    name_localizations: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     description: z.string().min(1).max(100),
     description_localizations: z
-      .record(z.string(), z.string().min(1).max(100))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
       .nullable()
       .exactOptional(),
     required: z.boolean().nullable().exactOptional(),
@@ -1473,10 +1593,21 @@ export const ApplicationCommandSubcommandOptionSchema = z
   .object({
     type: ApplicationCommandOptionTypeSchema,
     name: z.string().min(1).max(32),
-    name_localizations: z.record(z.string(), z.string().min(1).max(32)).nullable().exactOptional(),
+    name_localizations: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     description: z.string().min(1).max(100),
     description_localizations: z
-      .record(z.string(), z.string().min(1).max(100))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
       .nullable()
       .exactOptional(),
     required: z.boolean().nullable().exactOptional(),
@@ -1508,10 +1639,21 @@ export const ApplicationCommandSubcommandGroupOptionSchema = z
   .object({
     type: ApplicationCommandOptionTypeSchema,
     name: z.string().min(1).max(32),
-    name_localizations: z.record(z.string(), z.string().min(1).max(32)).nullable().exactOptional(),
+    name_localizations: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     description: z.string().min(1).max(100),
     description_localizations: z
-      .record(z.string(), z.string().min(1).max(100))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
       .nullable()
       .exactOptional(),
     required: z.boolean().nullable().exactOptional(),
@@ -1593,10 +1735,21 @@ export type ApplicationCommandType = z.infer<typeof ApplicationCommandTypeSchema
 export const ApplicationCommandCreateRequestSchema = z
   .object({
     name: z.string().min(1).max(32),
-    name_localizations: z.record(z.string(), z.string().min(1).max(32)).nullable().exactOptional(),
+    name_localizations: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     description: z.string().max(100).nullable().exactOptional(),
     description_localizations: z
-      .record(z.string(), z.string().min(1).max(100))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
       .nullable()
       .exactOptional(),
     options: z
@@ -1794,10 +1947,21 @@ export type ApplicationCommandOptionStringChoiceResponse = z.infer<
 export const ApplicationCommandPatchRequestPartialSchema = z
   .object({
     name: z.string().min(1).max(32).exactOptional(),
-    name_localizations: z.record(z.string(), z.string().min(1).max(32)).nullable().exactOptional(),
+    name_localizations: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     description: z.string().max(100).nullable().exactOptional(),
     description_localizations: z
-      .record(z.string(), z.string().min(1).max(100))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
       .nullable()
       .exactOptional(),
     options: z
@@ -2028,10 +2192,21 @@ export type ApplicationCommandResponse = z.infer<typeof ApplicationCommandRespon
 export const ApplicationCommandUpdateRequestSchema = z
   .object({
     name: z.string().min(1).max(32),
-    name_localizations: z.record(z.string(), z.string().min(1).max(32)).nullable().exactOptional(),
+    name_localizations: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     description: z.string().max(100).nullable().exactOptional(),
     description_localizations: z
-      .record(z.string(), z.string().min(1).max(100))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 34)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
       .nullable()
       .exactOptional(),
     options: z
@@ -2242,12 +2417,24 @@ export const ApplicationRoleConnectionsMetadataItemRequestSchema = z
     key: z.string().min(1).max(50),
     name: z.string().min(1).max(100),
     name_localizations: z
-      .record(z.string(), z.string().min(1).max(100).nullable())
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 1521)
+      .refine((val) =>
+        Object.values(val).every(
+          (value) => z.string().min(1).max(100).nullable().safeParse(value).success,
+        ),
+      )
       .nullable()
       .exactOptional(),
     description: z.string().min(1).max(200),
     description_localizations: z
-      .record(z.string(), z.string().min(1).max(200).nullable())
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 1521)
+      .refine((val) =>
+        Object.values(val).every(
+          (value) => z.string().min(1).max(200).nullable().safeParse(value).success,
+        ),
+      )
       .nullable()
       .exactOptional(),
   })
@@ -2301,7 +2488,16 @@ export const ApplicationUpdateFormPartialSchema = z
     install_params: z.xor([z.null(), ApplicationOAuth2InstallParamsSchema]).exactOptional(),
     role_connections_verification_url: z.url().max(2048).nullable().exactOptional(),
     integration_types_config: z
-      .record(z.string(), z.xor([z.null(), ApplicationIntegrationTypeConfigurationSchema]))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 1)
+      .refine((val) => Object.keys(val).length <= 2)
+      .refine((val) =>
+        Object.values(val).every(
+          (value) =>
+            z.xor([z.null(), ApplicationIntegrationTypeConfigurationSchema]).safeParse(value)
+              .success,
+        ),
+      )
       .nullable()
       .exactOptional(),
     event_webhooks_status: z.xor([z.null(), ApplicationEventWebhooksStatusSchema]).exactOptional(),
@@ -4190,7 +4386,14 @@ export type BulkBanUsersResponse = z.infer<typeof BulkBanUsersResponseSchema>
 export const BulkLobbyMemberRequestSchema = z
   .object({
     id: SnowflakeTypeSchema,
-    metadata: z.record(z.string(), z.string().max(1024)).nullable().exactOptional(),
+    metadata: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 25)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().max(1024).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     flags: z.xor([z.null(), z.literal(1)]).exactOptional(),
     additional_name: z.string().min(1).max(80).nullable().exactOptional(),
     remove_member: z.boolean().nullable().exactOptional(),
@@ -4753,7 +4956,16 @@ export const CreatePrivateChannelRequestSchema = z
       .refine((val) => new Set(val).size === val.length)
       .nullable()
       .exactOptional(),
-    nicks: z.record(z.string(), z.string().max(152133).nullable()).nullable().exactOptional(),
+    nicks: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 1521)
+      .refine((val) =>
+        Object.values(val).every(
+          (value) => z.string().max(152133).nullable().safeParse(value).success,
+        ),
+      )
+      .nullable()
+      .exactOptional(),
   })
   .meta({ ref: 'CreatePrivateChannelRequest' })
 
@@ -7728,7 +7940,14 @@ export type LobbyGuildInviteResponse = z.infer<typeof LobbyGuildInviteResponseSc
 export const LobbyMemberRequestSchema = z
   .object({
     id: SnowflakeTypeSchema,
-    metadata: z.record(z.string(), z.string().max(1024)).nullable().exactOptional(),
+    metadata: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 25)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().max(1024).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
     flags: z.xor([z.null(), z.literal(1)]).exactOptional(),
     additional_name: z.string().min(1).max(80).nullable().exactOptional(),
   })
@@ -8830,7 +9049,14 @@ export const UpdateApplicationUserRoleConnectionRequestSchema = z
   .object({
     platform_name: z.string().max(50).nullable().exactOptional(),
     platform_username: z.string().max(100).nullable().exactOptional(),
-    metadata: z.record(z.string(), z.string().min(1).max(100)).nullable().exactOptional(),
+    metadata: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 5)
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+      )
+      .nullable()
+      .exactOptional(),
   })
   .meta({ ref: 'UpdateApplicationUserRoleConnectionRequest' })
 

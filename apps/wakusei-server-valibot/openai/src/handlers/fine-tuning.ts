@@ -152,6 +152,7 @@ export const getFineTuningJobs = os
       metadata: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: ['object', 'null'], additionalProperties: { type: 'string' } }),
           v.transform((input) => {
             if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
             const out = Object.entries(input).reduce<{ [k: string]: unknown }>(

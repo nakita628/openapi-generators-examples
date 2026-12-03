@@ -2236,7 +2236,7 @@ export const APIEntitiesMergeRequestBasicSchema = type({
   'prepared_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
   ).describe(
-    'Timestamp of when the merge request was prepared. Set one time, after the diff is created, pipeline creation and the mergeability check are started, Git LFS objects are linked, and notifications are sent. Not updated when more changes are added.',
+    'Timestamp of when the merge request was prepared. Set one time, after the diff is created and Git LFS objects are linked. Pipeline creation, the mergeability check, and notifications can still be running in the background when it is set. To check pipeline creation and mergeability, use `detailed_merge_status`, and `head_pipeline` when retrieving a single merge request. Not updated when more changes are added.',
   ),
   'allow_collaboration?': type('boolean').describe(
     'If `true`, the fork allows commits from members who can merge to the target branch. Returned only for merge requests from forks.',
@@ -2883,486 +2883,498 @@ export const StorageShardEntitySchema = type({ 'name?': 'string' })
 export type StorageShardEntitySchema = typeof StorageShardEntitySchema.infer
 
 export const APIEntitiesGeoSiteStatusSchema = type({
-  'geo_node_id?': 'string',
-  'projects_count?': 'string',
-  'container_repositories_replication_enabled?': 'string',
-  'abuse_report_uploads_count?': 'string',
-  'abuse_report_uploads_checksum_total_count?': 'string',
-  'abuse_report_uploads_checksummed_count?': 'string',
-  'abuse_report_uploads_checksum_failed_count?': 'string',
-  'abuse_report_uploads_synced_count?': 'string',
-  'abuse_report_uploads_failed_count?': 'string',
-  'abuse_report_uploads_registry_count?': 'string',
-  'abuse_report_uploads_verification_total_count?': 'string',
-  'abuse_report_uploads_verified_count?': 'string',
-  'abuse_report_uploads_verification_failed_count?': 'string',
-  'abuse_report_uploads_oldest_unsynced_time?': 'string',
-  'achievement_uploads_count?': 'string',
-  'achievement_uploads_checksum_total_count?': 'string',
-  'achievement_uploads_checksummed_count?': 'string',
-  'achievement_uploads_checksum_failed_count?': 'string',
-  'achievement_uploads_synced_count?': 'string',
-  'achievement_uploads_failed_count?': 'string',
-  'achievement_uploads_registry_count?': 'string',
-  'achievement_uploads_verification_total_count?': 'string',
-  'achievement_uploads_verified_count?': 'string',
-  'achievement_uploads_verification_failed_count?': 'string',
-  'achievement_uploads_oldest_unsynced_time?': 'string',
-  'alert_management_metric_image_uploads_count?': 'string',
-  'alert_management_metric_image_uploads_checksum_total_count?': 'string',
-  'alert_management_metric_image_uploads_checksummed_count?': 'string',
-  'alert_management_metric_image_uploads_checksum_failed_count?': 'string',
-  'alert_management_metric_image_uploads_synced_count?': 'string',
-  'alert_management_metric_image_uploads_failed_count?': 'string',
-  'alert_management_metric_image_uploads_registry_count?': 'string',
-  'alert_management_metric_image_uploads_verification_total_count?': 'string',
-  'alert_management_metric_image_uploads_verified_count?': 'string',
-  'alert_management_metric_image_uploads_verification_failed_count?': 'string',
-  'alert_management_metric_image_uploads_oldest_unsynced_time?': 'string',
-  'appearance_uploads_count?': 'string',
-  'appearance_uploads_checksum_total_count?': 'string',
-  'appearance_uploads_checksummed_count?': 'string',
-  'appearance_uploads_checksum_failed_count?': 'string',
-  'appearance_uploads_synced_count?': 'string',
-  'appearance_uploads_failed_count?': 'string',
-  'appearance_uploads_registry_count?': 'string',
-  'appearance_uploads_verification_total_count?': 'string',
-  'appearance_uploads_verified_count?': 'string',
-  'appearance_uploads_verification_failed_count?': 'string',
-  'appearance_uploads_oldest_unsynced_time?': 'string',
-  'bulk_import_export_upload_uploads_count?': 'string',
-  'bulk_import_export_upload_uploads_checksum_total_count?': 'string',
-  'bulk_import_export_upload_uploads_checksummed_count?': 'string',
-  'bulk_import_export_upload_uploads_checksum_failed_count?': 'string',
-  'bulk_import_export_upload_uploads_synced_count?': 'string',
-  'bulk_import_export_upload_uploads_failed_count?': 'string',
-  'bulk_import_export_upload_uploads_registry_count?': 'string',
-  'bulk_import_export_upload_uploads_verification_total_count?': 'string',
-  'bulk_import_export_upload_uploads_verified_count?': 'string',
-  'bulk_import_export_upload_uploads_verification_failed_count?': 'string',
-  'bulk_import_export_upload_uploads_oldest_unsynced_time?': 'string',
-  'ci_secure_files_count?': 'string',
-  'ci_secure_files_checksum_total_count?': 'string',
-  'ci_secure_files_checksummed_count?': 'string',
-  'ci_secure_files_checksum_failed_count?': 'string',
-  'ci_secure_files_synced_count?': 'string',
-  'ci_secure_files_failed_count?': 'string',
-  'ci_secure_files_registry_count?': 'string',
-  'ci_secure_files_verification_total_count?': 'string',
-  'ci_secure_files_verified_count?': 'string',
-  'ci_secure_files_verification_failed_count?': 'string',
-  'ci_secure_files_oldest_unsynced_time?': 'string',
-  'container_repositories_count?': 'string',
-  'container_repositories_checksum_total_count?': 'string',
-  'container_repositories_checksummed_count?': 'string',
-  'container_repositories_checksum_failed_count?': 'string',
-  'container_repositories_synced_count?': 'string',
-  'container_repositories_failed_count?': 'string',
-  'container_repositories_registry_count?': 'string',
-  'container_repositories_verification_total_count?': 'string',
-  'container_repositories_verified_count?': 'string',
-  'container_repositories_verification_failed_count?': 'string',
-  'container_repositories_oldest_unsynced_time?': 'string',
-  'dependency_list_export_part_uploads_count?': 'string',
-  'dependency_list_export_part_uploads_checksum_total_count?': 'string',
-  'dependency_list_export_part_uploads_checksummed_count?': 'string',
-  'dependency_list_export_part_uploads_checksum_failed_count?': 'string',
-  'dependency_list_export_part_uploads_synced_count?': 'string',
-  'dependency_list_export_part_uploads_failed_count?': 'string',
-  'dependency_list_export_part_uploads_registry_count?': 'string',
-  'dependency_list_export_part_uploads_verification_total_count?': 'string',
-  'dependency_list_export_part_uploads_verified_count?': 'string',
-  'dependency_list_export_part_uploads_verification_failed_count?': 'string',
-  'dependency_list_export_part_uploads_oldest_unsynced_time?': 'string',
-  'dependency_list_export_uploads_count?': 'string',
-  'dependency_list_export_uploads_checksum_total_count?': 'string',
-  'dependency_list_export_uploads_checksummed_count?': 'string',
-  'dependency_list_export_uploads_checksum_failed_count?': 'string',
-  'dependency_list_export_uploads_synced_count?': 'string',
-  'dependency_list_export_uploads_failed_count?': 'string',
-  'dependency_list_export_uploads_registry_count?': 'string',
-  'dependency_list_export_uploads_verification_total_count?': 'string',
-  'dependency_list_export_uploads_verified_count?': 'string',
-  'dependency_list_export_uploads_verification_failed_count?': 'string',
-  'dependency_list_export_uploads_oldest_unsynced_time?': 'string',
-  'dependency_proxy_blobs_count?': 'string',
-  'dependency_proxy_blobs_checksum_total_count?': 'string',
-  'dependency_proxy_blobs_checksummed_count?': 'string',
-  'dependency_proxy_blobs_checksum_failed_count?': 'string',
-  'dependency_proxy_blobs_synced_count?': 'string',
-  'dependency_proxy_blobs_failed_count?': 'string',
-  'dependency_proxy_blobs_registry_count?': 'string',
-  'dependency_proxy_blobs_verification_total_count?': 'string',
-  'dependency_proxy_blobs_verified_count?': 'string',
-  'dependency_proxy_blobs_verification_failed_count?': 'string',
-  'dependency_proxy_blobs_oldest_unsynced_time?': 'string',
-  'dependency_proxy_manifests_count?': 'string',
-  'dependency_proxy_manifests_checksum_total_count?': 'string',
-  'dependency_proxy_manifests_checksummed_count?': 'string',
-  'dependency_proxy_manifests_checksum_failed_count?': 'string',
-  'dependency_proxy_manifests_synced_count?': 'string',
-  'dependency_proxy_manifests_failed_count?': 'string',
-  'dependency_proxy_manifests_registry_count?': 'string',
-  'dependency_proxy_manifests_verification_total_count?': 'string',
-  'dependency_proxy_manifests_verified_count?': 'string',
-  'dependency_proxy_manifests_verification_failed_count?': 'string',
-  'dependency_proxy_manifests_oldest_unsynced_time?': 'string',
-  'design_management_action_uploads_count?': 'string',
-  'design_management_action_uploads_checksum_total_count?': 'string',
-  'design_management_action_uploads_checksummed_count?': 'string',
-  'design_management_action_uploads_checksum_failed_count?': 'string',
-  'design_management_action_uploads_synced_count?': 'string',
-  'design_management_action_uploads_failed_count?': 'string',
-  'design_management_action_uploads_registry_count?': 'string',
-  'design_management_action_uploads_verification_total_count?': 'string',
-  'design_management_action_uploads_verified_count?': 'string',
-  'design_management_action_uploads_verification_failed_count?': 'string',
-  'design_management_action_uploads_oldest_unsynced_time?': 'string',
-  'design_management_repositories_count?': 'string',
-  'design_management_repositories_checksum_total_count?': 'string',
-  'design_management_repositories_checksummed_count?': 'string',
-  'design_management_repositories_checksum_failed_count?': 'string',
-  'design_management_repositories_synced_count?': 'string',
-  'design_management_repositories_failed_count?': 'string',
-  'design_management_repositories_registry_count?': 'string',
-  'design_management_repositories_verification_total_count?': 'string',
-  'design_management_repositories_verified_count?': 'string',
-  'design_management_repositories_verification_failed_count?': 'string',
-  'design_management_repositories_oldest_unsynced_time?': 'string',
-  'group_uploads_count?': 'string',
-  'group_uploads_checksum_total_count?': 'string',
-  'group_uploads_checksummed_count?': 'string',
-  'group_uploads_checksum_failed_count?': 'string',
-  'group_uploads_synced_count?': 'string',
-  'group_uploads_failed_count?': 'string',
-  'group_uploads_registry_count?': 'string',
-  'group_uploads_verification_total_count?': 'string',
-  'group_uploads_verified_count?': 'string',
-  'group_uploads_verification_failed_count?': 'string',
-  'group_uploads_oldest_unsynced_time?': 'string',
-  'group_wiki_repositories_count?': 'string',
-  'group_wiki_repositories_checksum_total_count?': 'string',
-  'group_wiki_repositories_checksummed_count?': 'string',
-  'group_wiki_repositories_checksum_failed_count?': 'string',
-  'group_wiki_repositories_synced_count?': 'string',
-  'group_wiki_repositories_failed_count?': 'string',
-  'group_wiki_repositories_registry_count?': 'string',
-  'group_wiki_repositories_verification_total_count?': 'string',
-  'group_wiki_repositories_verified_count?': 'string',
-  'group_wiki_repositories_verification_failed_count?': 'string',
-  'group_wiki_repositories_oldest_unsynced_time?': 'string',
-  'import_export_upload_uploads_count?': 'string',
-  'import_export_upload_uploads_checksum_total_count?': 'string',
-  'import_export_upload_uploads_checksummed_count?': 'string',
-  'import_export_upload_uploads_checksum_failed_count?': 'string',
-  'import_export_upload_uploads_synced_count?': 'string',
-  'import_export_upload_uploads_failed_count?': 'string',
-  'import_export_upload_uploads_registry_count?': 'string',
-  'import_export_upload_uploads_verification_total_count?': 'string',
-  'import_export_upload_uploads_verified_count?': 'string',
-  'import_export_upload_uploads_verification_failed_count?': 'string',
-  'import_export_upload_uploads_oldest_unsynced_time?': 'string',
-  'issuable_metric_image_uploads_count?': 'string',
-  'issuable_metric_image_uploads_checksum_total_count?': 'string',
-  'issuable_metric_image_uploads_checksummed_count?': 'string',
-  'issuable_metric_image_uploads_checksum_failed_count?': 'string',
-  'issuable_metric_image_uploads_synced_count?': 'string',
-  'issuable_metric_image_uploads_failed_count?': 'string',
-  'issuable_metric_image_uploads_registry_count?': 'string',
-  'issuable_metric_image_uploads_verification_total_count?': 'string',
-  'issuable_metric_image_uploads_verified_count?': 'string',
-  'issuable_metric_image_uploads_verification_failed_count?': 'string',
-  'issuable_metric_image_uploads_oldest_unsynced_time?': 'string',
-  'job_artifacts_count?': 'string',
-  'job_artifacts_checksum_total_count?': 'string',
-  'job_artifacts_checksummed_count?': 'string',
-  'job_artifacts_checksum_failed_count?': 'string',
-  'job_artifacts_synced_count?': 'string',
-  'job_artifacts_failed_count?': 'string',
-  'job_artifacts_registry_count?': 'string',
-  'job_artifacts_verification_total_count?': 'string',
-  'job_artifacts_verified_count?': 'string',
-  'job_artifacts_verification_failed_count?': 'string',
-  'job_artifacts_oldest_unsynced_time?': 'string',
-  'lfs_objects_count?': 'string',
-  'lfs_objects_checksum_total_count?': 'string',
-  'lfs_objects_checksummed_count?': 'string',
-  'lfs_objects_checksum_failed_count?': 'string',
-  'lfs_objects_synced_count?': 'string',
-  'lfs_objects_failed_count?': 'string',
-  'lfs_objects_registry_count?': 'string',
-  'lfs_objects_verification_total_count?': 'string',
-  'lfs_objects_verified_count?': 'string',
-  'lfs_objects_verification_failed_count?': 'string',
-  'lfs_objects_oldest_unsynced_time?': 'string',
-  'merge_request_diffs_count?': 'string',
-  'merge_request_diffs_checksum_total_count?': 'string',
-  'merge_request_diffs_checksummed_count?': 'string',
-  'merge_request_diffs_checksum_failed_count?': 'string',
-  'merge_request_diffs_synced_count?': 'string',
-  'merge_request_diffs_failed_count?': 'string',
-  'merge_request_diffs_registry_count?': 'string',
-  'merge_request_diffs_verification_total_count?': 'string',
-  'merge_request_diffs_verified_count?': 'string',
-  'merge_request_diffs_verification_failed_count?': 'string',
-  'merge_request_diffs_oldest_unsynced_time?': 'string',
-  'organization_detail_uploads_count?': 'string',
-  'organization_detail_uploads_checksum_total_count?': 'string',
-  'organization_detail_uploads_checksummed_count?': 'string',
-  'organization_detail_uploads_checksum_failed_count?': 'string',
-  'organization_detail_uploads_synced_count?': 'string',
-  'organization_detail_uploads_failed_count?': 'string',
-  'organization_detail_uploads_registry_count?': 'string',
-  'organization_detail_uploads_verification_total_count?': 'string',
-  'organization_detail_uploads_verified_count?': 'string',
-  'organization_detail_uploads_verification_failed_count?': 'string',
-  'organization_detail_uploads_oldest_unsynced_time?': 'string',
-  'package_files_count?': 'string',
-  'package_files_checksum_total_count?': 'string',
-  'package_files_checksummed_count?': 'string',
-  'package_files_checksum_failed_count?': 'string',
-  'package_files_synced_count?': 'string',
-  'package_files_failed_count?': 'string',
-  'package_files_registry_count?': 'string',
-  'package_files_verification_total_count?': 'string',
-  'package_files_verified_count?': 'string',
-  'package_files_verification_failed_count?': 'string',
-  'package_files_oldest_unsynced_time?': 'string',
-  'packages_debian_project_component_files_count?': 'string',
-  'packages_debian_project_component_files_checksum_total_count?': 'string',
-  'packages_debian_project_component_files_checksummed_count?': 'string',
-  'packages_debian_project_component_files_checksum_failed_count?': 'string',
-  'packages_debian_project_component_files_synced_count?': 'string',
-  'packages_debian_project_component_files_failed_count?': 'string',
-  'packages_debian_project_component_files_registry_count?': 'string',
-  'packages_debian_project_component_files_verification_total_count?': 'string',
-  'packages_debian_project_component_files_verified_count?': 'string',
-  'packages_debian_project_component_files_verification_failed_count?': 'string',
-  'packages_debian_project_component_files_oldest_unsynced_time?': 'string',
-  'packages_helm_metadata_caches_count?': 'string',
-  'packages_helm_metadata_caches_checksum_total_count?': 'string',
-  'packages_helm_metadata_caches_checksummed_count?': 'string',
-  'packages_helm_metadata_caches_checksum_failed_count?': 'string',
-  'packages_helm_metadata_caches_synced_count?': 'string',
-  'packages_helm_metadata_caches_failed_count?': 'string',
-  'packages_helm_metadata_caches_registry_count?': 'string',
-  'packages_helm_metadata_caches_verification_total_count?': 'string',
-  'packages_helm_metadata_caches_verified_count?': 'string',
-  'packages_helm_metadata_caches_verification_failed_count?': 'string',
-  'packages_helm_metadata_caches_oldest_unsynced_time?': 'string',
-  'packages_nuget_symbols_count?': 'string',
-  'packages_nuget_symbols_checksum_total_count?': 'string',
-  'packages_nuget_symbols_checksummed_count?': 'string',
-  'packages_nuget_symbols_checksum_failed_count?': 'string',
-  'packages_nuget_symbols_synced_count?': 'string',
-  'packages_nuget_symbols_failed_count?': 'string',
-  'packages_nuget_symbols_registry_count?': 'string',
-  'packages_nuget_symbols_verification_total_count?': 'string',
-  'packages_nuget_symbols_verified_count?': 'string',
-  'packages_nuget_symbols_verification_failed_count?': 'string',
-  'packages_nuget_symbols_oldest_unsynced_time?': 'string',
-  'pages_deployments_count?': 'string',
-  'pages_deployments_checksum_total_count?': 'string',
-  'pages_deployments_checksummed_count?': 'string',
-  'pages_deployments_checksum_failed_count?': 'string',
-  'pages_deployments_synced_count?': 'string',
-  'pages_deployments_failed_count?': 'string',
-  'pages_deployments_registry_count?': 'string',
-  'pages_deployments_verification_total_count?': 'string',
-  'pages_deployments_verified_count?': 'string',
-  'pages_deployments_verification_failed_count?': 'string',
-  'pages_deployments_oldest_unsynced_time?': 'string',
-  'personal_snippet_uploads_count?': 'string',
-  'personal_snippet_uploads_checksum_total_count?': 'string',
-  'personal_snippet_uploads_checksummed_count?': 'string',
-  'personal_snippet_uploads_checksum_failed_count?': 'string',
-  'personal_snippet_uploads_synced_count?': 'string',
-  'personal_snippet_uploads_failed_count?': 'string',
-  'personal_snippet_uploads_registry_count?': 'string',
-  'personal_snippet_uploads_verification_total_count?': 'string',
-  'personal_snippet_uploads_verified_count?': 'string',
-  'personal_snippet_uploads_verification_failed_count?': 'string',
-  'personal_snippet_uploads_oldest_unsynced_time?': 'string',
-  'pipeline_artifacts_count?': 'string',
-  'pipeline_artifacts_checksum_total_count?': 'string',
-  'pipeline_artifacts_checksummed_count?': 'string',
-  'pipeline_artifacts_checksum_failed_count?': 'string',
-  'pipeline_artifacts_synced_count?': 'string',
-  'pipeline_artifacts_failed_count?': 'string',
-  'pipeline_artifacts_registry_count?': 'string',
-  'pipeline_artifacts_verification_total_count?': 'string',
-  'pipeline_artifacts_verified_count?': 'string',
-  'pipeline_artifacts_verification_failed_count?': 'string',
-  'pipeline_artifacts_oldest_unsynced_time?': 'string',
-  'project_import_export_relation_export_upload_uploads_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_checksum_total_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_checksummed_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_checksum_failed_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_synced_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_failed_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_registry_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_verification_total_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_verified_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_verification_failed_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_oldest_unsynced_time?': 'string',
-  'project_repositories_count?': 'string',
-  'project_repositories_checksum_total_count?': 'string',
-  'project_repositories_checksummed_count?': 'string',
-  'project_repositories_checksum_failed_count?': 'string',
-  'project_repositories_synced_count?': 'string',
-  'project_repositories_failed_count?': 'string',
-  'project_repositories_registry_count?': 'string',
-  'project_repositories_verification_total_count?': 'string',
-  'project_repositories_verified_count?': 'string',
-  'project_repositories_verification_failed_count?': 'string',
-  'project_repositories_oldest_unsynced_time?': 'string',
-  'project_topic_uploads_count?': 'string',
-  'project_topic_uploads_checksum_total_count?': 'string',
-  'project_topic_uploads_checksummed_count?': 'string',
-  'project_topic_uploads_checksum_failed_count?': 'string',
-  'project_topic_uploads_synced_count?': 'string',
-  'project_topic_uploads_failed_count?': 'string',
-  'project_topic_uploads_registry_count?': 'string',
-  'project_topic_uploads_verification_total_count?': 'string',
-  'project_topic_uploads_verified_count?': 'string',
-  'project_topic_uploads_verification_failed_count?': 'string',
-  'project_topic_uploads_oldest_unsynced_time?': 'string',
-  'project_uploads_count?': 'string',
-  'project_uploads_checksum_total_count?': 'string',
-  'project_uploads_checksummed_count?': 'string',
-  'project_uploads_checksum_failed_count?': 'string',
-  'project_uploads_synced_count?': 'string',
-  'project_uploads_failed_count?': 'string',
-  'project_uploads_registry_count?': 'string',
-  'project_uploads_verification_total_count?': 'string',
-  'project_uploads_verified_count?': 'string',
-  'project_uploads_verification_failed_count?': 'string',
-  'project_uploads_oldest_unsynced_time?': 'string',
-  'project_wiki_repositories_count?': 'string',
-  'project_wiki_repositories_checksum_total_count?': 'string',
-  'project_wiki_repositories_checksummed_count?': 'string',
-  'project_wiki_repositories_checksum_failed_count?': 'string',
-  'project_wiki_repositories_synced_count?': 'string',
-  'project_wiki_repositories_failed_count?': 'string',
-  'project_wiki_repositories_registry_count?': 'string',
-  'project_wiki_repositories_verification_total_count?': 'string',
-  'project_wiki_repositories_verified_count?': 'string',
-  'project_wiki_repositories_verification_failed_count?': 'string',
-  'project_wiki_repositories_oldest_unsynced_time?': 'string',
-  'snippet_repositories_count?': 'string',
-  'snippet_repositories_checksum_total_count?': 'string',
-  'snippet_repositories_checksummed_count?': 'string',
-  'snippet_repositories_checksum_failed_count?': 'string',
-  'snippet_repositories_synced_count?': 'string',
-  'snippet_repositories_failed_count?': 'string',
-  'snippet_repositories_registry_count?': 'string',
-  'snippet_repositories_verification_total_count?': 'string',
-  'snippet_repositories_verified_count?': 'string',
-  'snippet_repositories_verification_failed_count?': 'string',
-  'snippet_repositories_oldest_unsynced_time?': 'string',
-  'supply_chain_attestations_count?': 'string',
-  'supply_chain_attestations_checksum_total_count?': 'string',
-  'supply_chain_attestations_checksummed_count?': 'string',
-  'supply_chain_attestations_checksum_failed_count?': 'string',
-  'supply_chain_attestations_synced_count?': 'string',
-  'supply_chain_attestations_failed_count?': 'string',
-  'supply_chain_attestations_registry_count?': 'string',
-  'supply_chain_attestations_verification_total_count?': 'string',
-  'supply_chain_attestations_verified_count?': 'string',
-  'supply_chain_attestations_verification_failed_count?': 'string',
-  'supply_chain_attestations_oldest_unsynced_time?': 'string',
-  'terraform_state_versions_count?': 'string',
-  'terraform_state_versions_checksum_total_count?': 'string',
-  'terraform_state_versions_checksummed_count?': 'string',
-  'terraform_state_versions_checksum_failed_count?': 'string',
-  'terraform_state_versions_synced_count?': 'string',
-  'terraform_state_versions_failed_count?': 'string',
-  'terraform_state_versions_registry_count?': 'string',
-  'terraform_state_versions_verification_total_count?': 'string',
-  'terraform_state_versions_verified_count?': 'string',
-  'terraform_state_versions_verification_failed_count?': 'string',
-  'terraform_state_versions_oldest_unsynced_time?': 'string',
-  'uploads_count?': 'string',
-  'uploads_checksum_total_count?': 'string',
-  'uploads_checksummed_count?': 'string',
-  'uploads_checksum_failed_count?': 'string',
-  'uploads_synced_count?': 'string',
-  'uploads_failed_count?': 'string',
-  'uploads_registry_count?': 'string',
-  'uploads_verification_total_count?': 'string',
-  'uploads_verified_count?': 'string',
-  'uploads_verification_failed_count?': 'string',
-  'uploads_oldest_unsynced_time?': 'string',
-  'user_permission_export_upload_uploads_count?': 'string',
-  'user_permission_export_upload_uploads_checksum_total_count?': 'string',
-  'user_permission_export_upload_uploads_checksummed_count?': 'string',
-  'user_permission_export_upload_uploads_checksum_failed_count?': 'string',
-  'user_permission_export_upload_uploads_synced_count?': 'string',
-  'user_permission_export_upload_uploads_failed_count?': 'string',
-  'user_permission_export_upload_uploads_registry_count?': 'string',
-  'user_permission_export_upload_uploads_verification_total_count?': 'string',
-  'user_permission_export_upload_uploads_verified_count?': 'string',
-  'user_permission_export_upload_uploads_verification_failed_count?': 'string',
-  'user_permission_export_upload_uploads_oldest_unsynced_time?': 'string',
-  'user_uploads_count?': 'string',
-  'user_uploads_checksum_total_count?': 'string',
-  'user_uploads_checksummed_count?': 'string',
-  'user_uploads_checksum_failed_count?': 'string',
-  'user_uploads_synced_count?': 'string',
-  'user_uploads_failed_count?': 'string',
-  'user_uploads_registry_count?': 'string',
-  'user_uploads_verification_total_count?': 'string',
-  'user_uploads_verified_count?': 'string',
-  'user_uploads_verification_failed_count?': 'string',
-  'user_uploads_oldest_unsynced_time?': 'string',
-  'vulnerability_archive_export_uploads_count?': 'string',
-  'vulnerability_archive_export_uploads_checksum_total_count?': 'string',
-  'vulnerability_archive_export_uploads_checksummed_count?': 'string',
-  'vulnerability_archive_export_uploads_checksum_failed_count?': 'string',
-  'vulnerability_archive_export_uploads_synced_count?': 'string',
-  'vulnerability_archive_export_uploads_failed_count?': 'string',
-  'vulnerability_archive_export_uploads_registry_count?': 'string',
-  'vulnerability_archive_export_uploads_verification_total_count?': 'string',
-  'vulnerability_archive_export_uploads_verified_count?': 'string',
-  'vulnerability_archive_export_uploads_verification_failed_count?': 'string',
-  'vulnerability_archive_export_uploads_oldest_unsynced_time?': 'string',
-  'vulnerability_export_part_uploads_count?': 'string',
-  'vulnerability_export_part_uploads_checksum_total_count?': 'string',
-  'vulnerability_export_part_uploads_checksummed_count?': 'string',
-  'vulnerability_export_part_uploads_checksum_failed_count?': 'string',
-  'vulnerability_export_part_uploads_synced_count?': 'string',
-  'vulnerability_export_part_uploads_failed_count?': 'string',
-  'vulnerability_export_part_uploads_registry_count?': 'string',
-  'vulnerability_export_part_uploads_verification_total_count?': 'string',
-  'vulnerability_export_part_uploads_verified_count?': 'string',
-  'vulnerability_export_part_uploads_verification_failed_count?': 'string',
-  'vulnerability_export_part_uploads_oldest_unsynced_time?': 'string',
-  'vulnerability_export_uploads_count?': 'string',
-  'vulnerability_export_uploads_checksum_total_count?': 'string',
-  'vulnerability_export_uploads_checksummed_count?': 'string',
-  'vulnerability_export_uploads_checksum_failed_count?': 'string',
-  'vulnerability_export_uploads_synced_count?': 'string',
-  'vulnerability_export_uploads_failed_count?': 'string',
-  'vulnerability_export_uploads_registry_count?': 'string',
-  'vulnerability_export_uploads_verification_total_count?': 'string',
-  'vulnerability_export_uploads_verified_count?': 'string',
-  'vulnerability_export_uploads_verification_failed_count?': 'string',
-  'vulnerability_export_uploads_oldest_unsynced_time?': 'string',
-  'vulnerability_remediation_uploads_count?': 'string',
-  'vulnerability_remediation_uploads_checksum_total_count?': 'string',
-  'vulnerability_remediation_uploads_checksummed_count?': 'string',
-  'vulnerability_remediation_uploads_checksum_failed_count?': 'string',
-  'vulnerability_remediation_uploads_synced_count?': 'string',
-  'vulnerability_remediation_uploads_failed_count?': 'string',
-  'vulnerability_remediation_uploads_registry_count?': 'string',
-  'vulnerability_remediation_uploads_verification_total_count?': 'string',
-  'vulnerability_remediation_uploads_verified_count?': 'string',
-  'vulnerability_remediation_uploads_verification_failed_count?': 'string',
-  'vulnerability_remediation_uploads_oldest_unsynced_time?': 'string',
-  'git_fetch_event_count_weekly?': 'string',
-  'git_push_event_count_weekly?': 'string',
-  'proxy_remote_requests_event_count_weekly?': 'string',
-  'proxy_local_requests_event_count_weekly?': 'string',
+  'geo_node_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  'projects_count?': 'number.integer | null',
+  'container_repositories_replication_enabled?': 'boolean | null',
+  'abuse_report_uploads_count?': 'number.integer | null',
+  'abuse_report_uploads_checksum_total_count?': 'number.integer | null',
+  'abuse_report_uploads_checksummed_count?': 'number.integer | null',
+  'abuse_report_uploads_checksum_failed_count?': 'number.integer | null',
+  'abuse_report_uploads_synced_count?': 'number.integer | null',
+  'abuse_report_uploads_failed_count?': 'number.integer | null',
+  'abuse_report_uploads_registry_count?': 'number.integer | null',
+  'abuse_report_uploads_verification_total_count?': 'number.integer | null',
+  'abuse_report_uploads_verified_count?': 'number.integer | null',
+  'abuse_report_uploads_verification_failed_count?': 'number.integer | null',
+  'abuse_report_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'achievement_uploads_count?': 'number.integer | null',
+  'achievement_uploads_checksum_total_count?': 'number.integer | null',
+  'achievement_uploads_checksummed_count?': 'number.integer | null',
+  'achievement_uploads_checksum_failed_count?': 'number.integer | null',
+  'achievement_uploads_synced_count?': 'number.integer | null',
+  'achievement_uploads_failed_count?': 'number.integer | null',
+  'achievement_uploads_registry_count?': 'number.integer | null',
+  'achievement_uploads_verification_total_count?': 'number.integer | null',
+  'achievement_uploads_verified_count?': 'number.integer | null',
+  'achievement_uploads_verification_failed_count?': 'number.integer | null',
+  'achievement_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'alert_management_metric_image_uploads_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_checksum_total_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_checksummed_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_checksum_failed_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_synced_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_failed_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_registry_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_verification_total_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_verified_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_verification_failed_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'appearance_uploads_count?': 'number.integer | null',
+  'appearance_uploads_checksum_total_count?': 'number.integer | null',
+  'appearance_uploads_checksummed_count?': 'number.integer | null',
+  'appearance_uploads_checksum_failed_count?': 'number.integer | null',
+  'appearance_uploads_synced_count?': 'number.integer | null',
+  'appearance_uploads_failed_count?': 'number.integer | null',
+  'appearance_uploads_registry_count?': 'number.integer | null',
+  'appearance_uploads_verification_total_count?': 'number.integer | null',
+  'appearance_uploads_verified_count?': 'number.integer | null',
+  'appearance_uploads_verification_failed_count?': 'number.integer | null',
+  'appearance_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_checksum_total_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_checksummed_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_checksum_failed_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_synced_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_failed_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_registry_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_verification_total_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_verified_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_verification_failed_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'ci_secure_files_count?': 'number.integer | null',
+  'ci_secure_files_checksum_total_count?': 'number.integer | null',
+  'ci_secure_files_checksummed_count?': 'number.integer | null',
+  'ci_secure_files_checksum_failed_count?': 'number.integer | null',
+  'ci_secure_files_synced_count?': 'number.integer | null',
+  'ci_secure_files_failed_count?': 'number.integer | null',
+  'ci_secure_files_registry_count?': 'number.integer | null',
+  'ci_secure_files_verification_total_count?': 'number.integer | null',
+  'ci_secure_files_verified_count?': 'number.integer | null',
+  'ci_secure_files_verification_failed_count?': 'number.integer | null',
+  'ci_secure_files_oldest_unsynced_time?': 'number.integer | null',
+  'container_repositories_count?': 'number.integer | null',
+  'container_repositories_checksum_total_count?': 'number.integer | null',
+  'container_repositories_checksummed_count?': 'number.integer | null',
+  'container_repositories_checksum_failed_count?': 'number.integer | null',
+  'container_repositories_synced_count?': 'number.integer | null',
+  'container_repositories_failed_count?': 'number.integer | null',
+  'container_repositories_registry_count?': 'number.integer | null',
+  'container_repositories_verification_total_count?': 'number.integer | null',
+  'container_repositories_verified_count?': 'number.integer | null',
+  'container_repositories_verification_failed_count?': 'number.integer | null',
+  'container_repositories_oldest_unsynced_time?': 'number.integer | null',
+  'dependency_list_export_part_uploads_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_checksum_total_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_checksummed_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_checksum_failed_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_synced_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_failed_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_registry_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_verification_total_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_verified_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_verification_failed_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'dependency_list_export_uploads_count?': 'number.integer | null',
+  'dependency_list_export_uploads_checksum_total_count?': 'number.integer | null',
+  'dependency_list_export_uploads_checksummed_count?': 'number.integer | null',
+  'dependency_list_export_uploads_checksum_failed_count?': 'number.integer | null',
+  'dependency_list_export_uploads_synced_count?': 'number.integer | null',
+  'dependency_list_export_uploads_failed_count?': 'number.integer | null',
+  'dependency_list_export_uploads_registry_count?': 'number.integer | null',
+  'dependency_list_export_uploads_verification_total_count?': 'number.integer | null',
+  'dependency_list_export_uploads_verified_count?': 'number.integer | null',
+  'dependency_list_export_uploads_verification_failed_count?': 'number.integer | null',
+  'dependency_list_export_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'dependency_proxy_blobs_count?': 'number.integer | null',
+  'dependency_proxy_blobs_checksum_total_count?': 'number.integer | null',
+  'dependency_proxy_blobs_checksummed_count?': 'number.integer | null',
+  'dependency_proxy_blobs_checksum_failed_count?': 'number.integer | null',
+  'dependency_proxy_blobs_synced_count?': 'number.integer | null',
+  'dependency_proxy_blobs_failed_count?': 'number.integer | null',
+  'dependency_proxy_blobs_registry_count?': 'number.integer | null',
+  'dependency_proxy_blobs_verification_total_count?': 'number.integer | null',
+  'dependency_proxy_blobs_verified_count?': 'number.integer | null',
+  'dependency_proxy_blobs_verification_failed_count?': 'number.integer | null',
+  'dependency_proxy_blobs_oldest_unsynced_time?': 'number.integer | null',
+  'dependency_proxy_manifests_count?': 'number.integer | null',
+  'dependency_proxy_manifests_checksum_total_count?': 'number.integer | null',
+  'dependency_proxy_manifests_checksummed_count?': 'number.integer | null',
+  'dependency_proxy_manifests_checksum_failed_count?': 'number.integer | null',
+  'dependency_proxy_manifests_synced_count?': 'number.integer | null',
+  'dependency_proxy_manifests_failed_count?': 'number.integer | null',
+  'dependency_proxy_manifests_registry_count?': 'number.integer | null',
+  'dependency_proxy_manifests_verification_total_count?': 'number.integer | null',
+  'dependency_proxy_manifests_verified_count?': 'number.integer | null',
+  'dependency_proxy_manifests_verification_failed_count?': 'number.integer | null',
+  'dependency_proxy_manifests_oldest_unsynced_time?': 'number.integer | null',
+  'design_management_action_uploads_count?': 'number.integer | null',
+  'design_management_action_uploads_checksum_total_count?': 'number.integer | null',
+  'design_management_action_uploads_checksummed_count?': 'number.integer | null',
+  'design_management_action_uploads_checksum_failed_count?': 'number.integer | null',
+  'design_management_action_uploads_synced_count?': 'number.integer | null',
+  'design_management_action_uploads_failed_count?': 'number.integer | null',
+  'design_management_action_uploads_registry_count?': 'number.integer | null',
+  'design_management_action_uploads_verification_total_count?': 'number.integer | null',
+  'design_management_action_uploads_verified_count?': 'number.integer | null',
+  'design_management_action_uploads_verification_failed_count?': 'number.integer | null',
+  'design_management_action_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'design_management_repositories_count?': 'number.integer | null',
+  'design_management_repositories_checksum_total_count?': 'number.integer | null',
+  'design_management_repositories_checksummed_count?': 'number.integer | null',
+  'design_management_repositories_checksum_failed_count?': 'number.integer | null',
+  'design_management_repositories_synced_count?': 'number.integer | null',
+  'design_management_repositories_failed_count?': 'number.integer | null',
+  'design_management_repositories_registry_count?': 'number.integer | null',
+  'design_management_repositories_verification_total_count?': 'number.integer | null',
+  'design_management_repositories_verified_count?': 'number.integer | null',
+  'design_management_repositories_verification_failed_count?': 'number.integer | null',
+  'design_management_repositories_oldest_unsynced_time?': 'number.integer | null',
+  'group_uploads_count?': 'number.integer | null',
+  'group_uploads_checksum_total_count?': 'number.integer | null',
+  'group_uploads_checksummed_count?': 'number.integer | null',
+  'group_uploads_checksum_failed_count?': 'number.integer | null',
+  'group_uploads_synced_count?': 'number.integer | null',
+  'group_uploads_failed_count?': 'number.integer | null',
+  'group_uploads_registry_count?': 'number.integer | null',
+  'group_uploads_verification_total_count?': 'number.integer | null',
+  'group_uploads_verified_count?': 'number.integer | null',
+  'group_uploads_verification_failed_count?': 'number.integer | null',
+  'group_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'group_wiki_repositories_count?': 'number.integer | null',
+  'group_wiki_repositories_checksum_total_count?': 'number.integer | null',
+  'group_wiki_repositories_checksummed_count?': 'number.integer | null',
+  'group_wiki_repositories_checksum_failed_count?': 'number.integer | null',
+  'group_wiki_repositories_synced_count?': 'number.integer | null',
+  'group_wiki_repositories_failed_count?': 'number.integer | null',
+  'group_wiki_repositories_registry_count?': 'number.integer | null',
+  'group_wiki_repositories_verification_total_count?': 'number.integer | null',
+  'group_wiki_repositories_verified_count?': 'number.integer | null',
+  'group_wiki_repositories_verification_failed_count?': 'number.integer | null',
+  'group_wiki_repositories_oldest_unsynced_time?': 'number.integer | null',
+  'import_export_upload_uploads_count?': 'number.integer | null',
+  'import_export_upload_uploads_checksum_total_count?': 'number.integer | null',
+  'import_export_upload_uploads_checksummed_count?': 'number.integer | null',
+  'import_export_upload_uploads_checksum_failed_count?': 'number.integer | null',
+  'import_export_upload_uploads_synced_count?': 'number.integer | null',
+  'import_export_upload_uploads_failed_count?': 'number.integer | null',
+  'import_export_upload_uploads_registry_count?': 'number.integer | null',
+  'import_export_upload_uploads_verification_total_count?': 'number.integer | null',
+  'import_export_upload_uploads_verified_count?': 'number.integer | null',
+  'import_export_upload_uploads_verification_failed_count?': 'number.integer | null',
+  'import_export_upload_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'issuable_metric_image_uploads_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_checksum_total_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_checksummed_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_checksum_failed_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_synced_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_failed_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_registry_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_verification_total_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_verified_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_verification_failed_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'job_artifacts_count?': 'number.integer | null',
+  'job_artifacts_checksum_total_count?': 'number.integer | null',
+  'job_artifacts_checksummed_count?': 'number.integer | null',
+  'job_artifacts_checksum_failed_count?': 'number.integer | null',
+  'job_artifacts_synced_count?': 'number.integer | null',
+  'job_artifacts_failed_count?': 'number.integer | null',
+  'job_artifacts_registry_count?': 'number.integer | null',
+  'job_artifacts_verification_total_count?': 'number.integer | null',
+  'job_artifacts_verified_count?': 'number.integer | null',
+  'job_artifacts_verification_failed_count?': 'number.integer | null',
+  'job_artifacts_oldest_unsynced_time?': 'number.integer | null',
+  'lfs_objects_count?': 'number.integer | null',
+  'lfs_objects_checksum_total_count?': 'number.integer | null',
+  'lfs_objects_checksummed_count?': 'number.integer | null',
+  'lfs_objects_checksum_failed_count?': 'number.integer | null',
+  'lfs_objects_synced_count?': 'number.integer | null',
+  'lfs_objects_failed_count?': 'number.integer | null',
+  'lfs_objects_registry_count?': 'number.integer | null',
+  'lfs_objects_verification_total_count?': 'number.integer | null',
+  'lfs_objects_verified_count?': 'number.integer | null',
+  'lfs_objects_verification_failed_count?': 'number.integer | null',
+  'lfs_objects_oldest_unsynced_time?': 'number.integer | null',
+  'merge_request_diffs_count?': 'number.integer | null',
+  'merge_request_diffs_checksum_total_count?': 'number.integer | null',
+  'merge_request_diffs_checksummed_count?': 'number.integer | null',
+  'merge_request_diffs_checksum_failed_count?': 'number.integer | null',
+  'merge_request_diffs_synced_count?': 'number.integer | null',
+  'merge_request_diffs_failed_count?': 'number.integer | null',
+  'merge_request_diffs_registry_count?': 'number.integer | null',
+  'merge_request_diffs_verification_total_count?': 'number.integer | null',
+  'merge_request_diffs_verified_count?': 'number.integer | null',
+  'merge_request_diffs_verification_failed_count?': 'number.integer | null',
+  'merge_request_diffs_oldest_unsynced_time?': 'number.integer | null',
+  'organization_detail_uploads_count?': 'number.integer | null',
+  'organization_detail_uploads_checksum_total_count?': 'number.integer | null',
+  'organization_detail_uploads_checksummed_count?': 'number.integer | null',
+  'organization_detail_uploads_checksum_failed_count?': 'number.integer | null',
+  'organization_detail_uploads_synced_count?': 'number.integer | null',
+  'organization_detail_uploads_failed_count?': 'number.integer | null',
+  'organization_detail_uploads_registry_count?': 'number.integer | null',
+  'organization_detail_uploads_verification_total_count?': 'number.integer | null',
+  'organization_detail_uploads_verified_count?': 'number.integer | null',
+  'organization_detail_uploads_verification_failed_count?': 'number.integer | null',
+  'organization_detail_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'package_files_count?': 'number.integer | null',
+  'package_files_checksum_total_count?': 'number.integer | null',
+  'package_files_checksummed_count?': 'number.integer | null',
+  'package_files_checksum_failed_count?': 'number.integer | null',
+  'package_files_synced_count?': 'number.integer | null',
+  'package_files_failed_count?': 'number.integer | null',
+  'package_files_registry_count?': 'number.integer | null',
+  'package_files_verification_total_count?': 'number.integer | null',
+  'package_files_verified_count?': 'number.integer | null',
+  'package_files_verification_failed_count?': 'number.integer | null',
+  'package_files_oldest_unsynced_time?': 'number.integer | null',
+  'packages_debian_project_component_files_count?': 'number.integer | null',
+  'packages_debian_project_component_files_checksum_total_count?': 'number.integer | null',
+  'packages_debian_project_component_files_checksummed_count?': 'number.integer | null',
+  'packages_debian_project_component_files_checksum_failed_count?': 'number.integer | null',
+  'packages_debian_project_component_files_synced_count?': 'number.integer | null',
+  'packages_debian_project_component_files_failed_count?': 'number.integer | null',
+  'packages_debian_project_component_files_registry_count?': 'number.integer | null',
+  'packages_debian_project_component_files_verification_total_count?': 'number.integer | null',
+  'packages_debian_project_component_files_verified_count?': 'number.integer | null',
+  'packages_debian_project_component_files_verification_failed_count?': 'number.integer | null',
+  'packages_debian_project_component_files_oldest_unsynced_time?': 'number.integer | null',
+  'packages_helm_metadata_caches_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_checksum_total_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_checksummed_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_checksum_failed_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_synced_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_failed_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_registry_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_verification_total_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_verified_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_verification_failed_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_oldest_unsynced_time?': 'number.integer | null',
+  'packages_nuget_symbols_count?': 'number.integer | null',
+  'packages_nuget_symbols_checksum_total_count?': 'number.integer | null',
+  'packages_nuget_symbols_checksummed_count?': 'number.integer | null',
+  'packages_nuget_symbols_checksum_failed_count?': 'number.integer | null',
+  'packages_nuget_symbols_synced_count?': 'number.integer | null',
+  'packages_nuget_symbols_failed_count?': 'number.integer | null',
+  'packages_nuget_symbols_registry_count?': 'number.integer | null',
+  'packages_nuget_symbols_verification_total_count?': 'number.integer | null',
+  'packages_nuget_symbols_verified_count?': 'number.integer | null',
+  'packages_nuget_symbols_verification_failed_count?': 'number.integer | null',
+  'packages_nuget_symbols_oldest_unsynced_time?': 'number.integer | null',
+  'pages_deployments_count?': 'number.integer | null',
+  'pages_deployments_checksum_total_count?': 'number.integer | null',
+  'pages_deployments_checksummed_count?': 'number.integer | null',
+  'pages_deployments_checksum_failed_count?': 'number.integer | null',
+  'pages_deployments_synced_count?': 'number.integer | null',
+  'pages_deployments_failed_count?': 'number.integer | null',
+  'pages_deployments_registry_count?': 'number.integer | null',
+  'pages_deployments_verification_total_count?': 'number.integer | null',
+  'pages_deployments_verified_count?': 'number.integer | null',
+  'pages_deployments_verification_failed_count?': 'number.integer | null',
+  'pages_deployments_oldest_unsynced_time?': 'number.integer | null',
+  'personal_snippet_uploads_count?': 'number.integer | null',
+  'personal_snippet_uploads_checksum_total_count?': 'number.integer | null',
+  'personal_snippet_uploads_checksummed_count?': 'number.integer | null',
+  'personal_snippet_uploads_checksum_failed_count?': 'number.integer | null',
+  'personal_snippet_uploads_synced_count?': 'number.integer | null',
+  'personal_snippet_uploads_failed_count?': 'number.integer | null',
+  'personal_snippet_uploads_registry_count?': 'number.integer | null',
+  'personal_snippet_uploads_verification_total_count?': 'number.integer | null',
+  'personal_snippet_uploads_verified_count?': 'number.integer | null',
+  'personal_snippet_uploads_verification_failed_count?': 'number.integer | null',
+  'personal_snippet_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'pipeline_artifacts_count?': 'number.integer | null',
+  'pipeline_artifacts_checksum_total_count?': 'number.integer | null',
+  'pipeline_artifacts_checksummed_count?': 'number.integer | null',
+  'pipeline_artifacts_checksum_failed_count?': 'number.integer | null',
+  'pipeline_artifacts_synced_count?': 'number.integer | null',
+  'pipeline_artifacts_failed_count?': 'number.integer | null',
+  'pipeline_artifacts_registry_count?': 'number.integer | null',
+  'pipeline_artifacts_verification_total_count?': 'number.integer | null',
+  'pipeline_artifacts_verified_count?': 'number.integer | null',
+  'pipeline_artifacts_verification_failed_count?': 'number.integer | null',
+  'pipeline_artifacts_oldest_unsynced_time?': 'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_count?': 'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_checksum_total_count?':
+    'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_checksummed_count?':
+    'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_checksum_failed_count?':
+    'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_synced_count?': 'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_failed_count?': 'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_registry_count?': 'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_verification_total_count?':
+    'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_verified_count?': 'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_verification_failed_count?':
+    'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_oldest_unsynced_time?':
+    'number.integer | null',
+  'project_repositories_count?': 'number.integer | null',
+  'project_repositories_checksum_total_count?': 'number.integer | null',
+  'project_repositories_checksummed_count?': 'number.integer | null',
+  'project_repositories_checksum_failed_count?': 'number.integer | null',
+  'project_repositories_synced_count?': 'number.integer | null',
+  'project_repositories_failed_count?': 'number.integer | null',
+  'project_repositories_registry_count?': 'number.integer | null',
+  'project_repositories_verification_total_count?': 'number.integer | null',
+  'project_repositories_verified_count?': 'number.integer | null',
+  'project_repositories_verification_failed_count?': 'number.integer | null',
+  'project_repositories_oldest_unsynced_time?': 'number.integer | null',
+  'project_topic_uploads_count?': 'number.integer | null',
+  'project_topic_uploads_checksum_total_count?': 'number.integer | null',
+  'project_topic_uploads_checksummed_count?': 'number.integer | null',
+  'project_topic_uploads_checksum_failed_count?': 'number.integer | null',
+  'project_topic_uploads_synced_count?': 'number.integer | null',
+  'project_topic_uploads_failed_count?': 'number.integer | null',
+  'project_topic_uploads_registry_count?': 'number.integer | null',
+  'project_topic_uploads_verification_total_count?': 'number.integer | null',
+  'project_topic_uploads_verified_count?': 'number.integer | null',
+  'project_topic_uploads_verification_failed_count?': 'number.integer | null',
+  'project_topic_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'project_uploads_count?': 'number.integer | null',
+  'project_uploads_checksum_total_count?': 'number.integer | null',
+  'project_uploads_checksummed_count?': 'number.integer | null',
+  'project_uploads_checksum_failed_count?': 'number.integer | null',
+  'project_uploads_synced_count?': 'number.integer | null',
+  'project_uploads_failed_count?': 'number.integer | null',
+  'project_uploads_registry_count?': 'number.integer | null',
+  'project_uploads_verification_total_count?': 'number.integer | null',
+  'project_uploads_verified_count?': 'number.integer | null',
+  'project_uploads_verification_failed_count?': 'number.integer | null',
+  'project_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'project_wiki_repositories_count?': 'number.integer | null',
+  'project_wiki_repositories_checksum_total_count?': 'number.integer | null',
+  'project_wiki_repositories_checksummed_count?': 'number.integer | null',
+  'project_wiki_repositories_checksum_failed_count?': 'number.integer | null',
+  'project_wiki_repositories_synced_count?': 'number.integer | null',
+  'project_wiki_repositories_failed_count?': 'number.integer | null',
+  'project_wiki_repositories_registry_count?': 'number.integer | null',
+  'project_wiki_repositories_verification_total_count?': 'number.integer | null',
+  'project_wiki_repositories_verified_count?': 'number.integer | null',
+  'project_wiki_repositories_verification_failed_count?': 'number.integer | null',
+  'project_wiki_repositories_oldest_unsynced_time?': 'number.integer | null',
+  'snippet_repositories_count?': 'number.integer | null',
+  'snippet_repositories_checksum_total_count?': 'number.integer | null',
+  'snippet_repositories_checksummed_count?': 'number.integer | null',
+  'snippet_repositories_checksum_failed_count?': 'number.integer | null',
+  'snippet_repositories_synced_count?': 'number.integer | null',
+  'snippet_repositories_failed_count?': 'number.integer | null',
+  'snippet_repositories_registry_count?': 'number.integer | null',
+  'snippet_repositories_verification_total_count?': 'number.integer | null',
+  'snippet_repositories_verified_count?': 'number.integer | null',
+  'snippet_repositories_verification_failed_count?': 'number.integer | null',
+  'snippet_repositories_oldest_unsynced_time?': 'number.integer | null',
+  'supply_chain_attestations_count?': 'number.integer | null',
+  'supply_chain_attestations_checksum_total_count?': 'number.integer | null',
+  'supply_chain_attestations_checksummed_count?': 'number.integer | null',
+  'supply_chain_attestations_checksum_failed_count?': 'number.integer | null',
+  'supply_chain_attestations_synced_count?': 'number.integer | null',
+  'supply_chain_attestations_failed_count?': 'number.integer | null',
+  'supply_chain_attestations_registry_count?': 'number.integer | null',
+  'supply_chain_attestations_verification_total_count?': 'number.integer | null',
+  'supply_chain_attestations_verified_count?': 'number.integer | null',
+  'supply_chain_attestations_verification_failed_count?': 'number.integer | null',
+  'supply_chain_attestations_oldest_unsynced_time?': 'number.integer | null',
+  'terraform_state_versions_count?': 'number.integer | null',
+  'terraform_state_versions_checksum_total_count?': 'number.integer | null',
+  'terraform_state_versions_checksummed_count?': 'number.integer | null',
+  'terraform_state_versions_checksum_failed_count?': 'number.integer | null',
+  'terraform_state_versions_synced_count?': 'number.integer | null',
+  'terraform_state_versions_failed_count?': 'number.integer | null',
+  'terraform_state_versions_registry_count?': 'number.integer | null',
+  'terraform_state_versions_verification_total_count?': 'number.integer | null',
+  'terraform_state_versions_verified_count?': 'number.integer | null',
+  'terraform_state_versions_verification_failed_count?': 'number.integer | null',
+  'terraform_state_versions_oldest_unsynced_time?': 'number.integer | null',
+  'uploads_count?': 'number.integer | null',
+  'uploads_checksum_total_count?': 'number.integer | null',
+  'uploads_checksummed_count?': 'number.integer | null',
+  'uploads_checksum_failed_count?': 'number.integer | null',
+  'uploads_synced_count?': 'number.integer | null',
+  'uploads_failed_count?': 'number.integer | null',
+  'uploads_registry_count?': 'number.integer | null',
+  'uploads_verification_total_count?': 'number.integer | null',
+  'uploads_verified_count?': 'number.integer | null',
+  'uploads_verification_failed_count?': 'number.integer | null',
+  'uploads_oldest_unsynced_time?': 'number.integer | null',
+  'user_permission_export_upload_uploads_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_checksum_total_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_checksummed_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_checksum_failed_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_synced_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_failed_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_registry_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_verification_total_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_verified_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_verification_failed_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'user_uploads_count?': 'number.integer | null',
+  'user_uploads_checksum_total_count?': 'number.integer | null',
+  'user_uploads_checksummed_count?': 'number.integer | null',
+  'user_uploads_checksum_failed_count?': 'number.integer | null',
+  'user_uploads_synced_count?': 'number.integer | null',
+  'user_uploads_failed_count?': 'number.integer | null',
+  'user_uploads_registry_count?': 'number.integer | null',
+  'user_uploads_verification_total_count?': 'number.integer | null',
+  'user_uploads_verified_count?': 'number.integer | null',
+  'user_uploads_verification_failed_count?': 'number.integer | null',
+  'user_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_checksum_total_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_checksummed_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_checksum_failed_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_synced_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_failed_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_registry_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_verification_total_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_verified_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_verification_failed_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'vulnerability_export_part_uploads_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_checksum_total_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_checksummed_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_checksum_failed_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_synced_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_failed_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_registry_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_verification_total_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_verified_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_verification_failed_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'vulnerability_export_uploads_count?': 'number.integer | null',
+  'vulnerability_export_uploads_checksum_total_count?': 'number.integer | null',
+  'vulnerability_export_uploads_checksummed_count?': 'number.integer | null',
+  'vulnerability_export_uploads_checksum_failed_count?': 'number.integer | null',
+  'vulnerability_export_uploads_synced_count?': 'number.integer | null',
+  'vulnerability_export_uploads_failed_count?': 'number.integer | null',
+  'vulnerability_export_uploads_registry_count?': 'number.integer | null',
+  'vulnerability_export_uploads_verification_total_count?': 'number.integer | null',
+  'vulnerability_export_uploads_verified_count?': 'number.integer | null',
+  'vulnerability_export_uploads_verification_failed_count?': 'number.integer | null',
+  'vulnerability_export_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'vulnerability_remediation_uploads_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_checksum_total_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_checksummed_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_checksum_failed_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_synced_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_failed_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_registry_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_verification_total_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_verified_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_verification_failed_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'git_fetch_event_count_weekly?': 'number.integer | null',
+  'git_push_event_count_weekly?': 'number.integer | null',
+  'proxy_remote_requests_event_count_weekly?': 'number.integer | null',
+  'proxy_local_requests_event_count_weekly?': 'number.integer | null',
   'repositories_checked_in_percentage?': 'string',
   'replication_slots_used_in_percentage?': 'string',
   'abuse_report_uploads_synced_in_percentage?': 'string',
@@ -3464,29 +3476,45 @@ export const APIEntitiesGeoSiteStatusSchema = type({
   'ai_vectorizable_file_uploads_oldest_unsynced_time?': 'number.integer | null',
   'ai_vectorizable_file_uploads_synced_in_percentage?': 'string',
   'ai_vectorizable_file_uploads_verified_in_percentage?': 'string',
-  'repositories_count?': 'string',
-  'replication_slots_count?': 'string',
-  'replication_slots_used_count?': 'string',
-  'healthy?': 'string',
+  'repositories_count?': 'number.integer',
+  'replication_slots_count?': 'number.integer | null',
+  'replication_slots_used_count?': 'number.integer | null',
+  'healthy?': 'boolean',
   'health?': 'string',
   'health_status?': 'string',
-  'missing_oauth_application?': 'string',
-  'db_replication_lag_seconds?': 'string',
-  'replication_slots_max_retained_wal_bytes?': 'string',
-  'repositories_checked_count?': 'string',
-  'repositories_checked_failed_count?': 'string',
-  'last_event_id?': 'string',
-  'last_event_timestamp?': 'string',
-  'cursor_last_event_id?': 'string',
-  'cursor_last_event_timestamp?': 'string',
-  'last_successful_status_check_timestamp?': 'string',
+  'missing_oauth_application?': 'boolean',
+  'db_replication_lag_seconds?': 'number.integer | null',
+  'replication_slots_max_retained_wal_bytes?': 'number.integer | null',
+  'repositories_checked_count?': 'number.integer | null',
+  'repositories_checked_failed_count?': 'number.integer | null',
+  'last_event_id?': type(
+    type('bigint | number.integer')
+      .or(/^-?\d+$/)
+      .pipe((data) => BigInt(data))
+      .narrow(
+        (data, ctx) =>
+          (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+      ),
+  ).or('null'),
+  'last_event_timestamp?': 'number.integer | null',
+  'cursor_last_event_id?': type(
+    type('bigint | number.integer')
+      .or(/^-?\d+$/)
+      .pipe((data) => BigInt(data))
+      .narrow(
+        (data, ctx) =>
+          (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+      ),
+  ).or('null'),
+  'cursor_last_event_timestamp?': 'number.integer | null',
+  'last_successful_status_check_timestamp?': 'number.integer | null',
   'version?': 'string',
   'revision?': 'string',
   'selective_sync_type?': 'string',
   'namespaces?': type(APIEntitiesNamespaceBasicSchema).array(),
   'updated_at?': 'string',
   'storage_shards?': type(StorageShardEntitySchema).array(),
-  'storage_shards_match?': 'string',
+  'storage_shards_match?': 'boolean',
   '_links?': type({ 'self?': 'string', 'site?': 'string' }),
 })
 
@@ -3527,486 +3555,498 @@ export const APIEntitiesGeoNodeSchema = type({
 export type APIEntitiesGeoNodeSchema = typeof APIEntitiesGeoNodeSchema.infer
 
 export const APIEntitiesGeoNodeStatusSchema = type({
-  'geo_node_id?': 'string',
-  'projects_count?': 'string',
-  'container_repositories_replication_enabled?': 'string',
-  'abuse_report_uploads_count?': 'string',
-  'abuse_report_uploads_checksum_total_count?': 'string',
-  'abuse_report_uploads_checksummed_count?': 'string',
-  'abuse_report_uploads_checksum_failed_count?': 'string',
-  'abuse_report_uploads_synced_count?': 'string',
-  'abuse_report_uploads_failed_count?': 'string',
-  'abuse_report_uploads_registry_count?': 'string',
-  'abuse_report_uploads_verification_total_count?': 'string',
-  'abuse_report_uploads_verified_count?': 'string',
-  'abuse_report_uploads_verification_failed_count?': 'string',
-  'abuse_report_uploads_oldest_unsynced_time?': 'string',
-  'achievement_uploads_count?': 'string',
-  'achievement_uploads_checksum_total_count?': 'string',
-  'achievement_uploads_checksummed_count?': 'string',
-  'achievement_uploads_checksum_failed_count?': 'string',
-  'achievement_uploads_synced_count?': 'string',
-  'achievement_uploads_failed_count?': 'string',
-  'achievement_uploads_registry_count?': 'string',
-  'achievement_uploads_verification_total_count?': 'string',
-  'achievement_uploads_verified_count?': 'string',
-  'achievement_uploads_verification_failed_count?': 'string',
-  'achievement_uploads_oldest_unsynced_time?': 'string',
-  'alert_management_metric_image_uploads_count?': 'string',
-  'alert_management_metric_image_uploads_checksum_total_count?': 'string',
-  'alert_management_metric_image_uploads_checksummed_count?': 'string',
-  'alert_management_metric_image_uploads_checksum_failed_count?': 'string',
-  'alert_management_metric_image_uploads_synced_count?': 'string',
-  'alert_management_metric_image_uploads_failed_count?': 'string',
-  'alert_management_metric_image_uploads_registry_count?': 'string',
-  'alert_management_metric_image_uploads_verification_total_count?': 'string',
-  'alert_management_metric_image_uploads_verified_count?': 'string',
-  'alert_management_metric_image_uploads_verification_failed_count?': 'string',
-  'alert_management_metric_image_uploads_oldest_unsynced_time?': 'string',
-  'appearance_uploads_count?': 'string',
-  'appearance_uploads_checksum_total_count?': 'string',
-  'appearance_uploads_checksummed_count?': 'string',
-  'appearance_uploads_checksum_failed_count?': 'string',
-  'appearance_uploads_synced_count?': 'string',
-  'appearance_uploads_failed_count?': 'string',
-  'appearance_uploads_registry_count?': 'string',
-  'appearance_uploads_verification_total_count?': 'string',
-  'appearance_uploads_verified_count?': 'string',
-  'appearance_uploads_verification_failed_count?': 'string',
-  'appearance_uploads_oldest_unsynced_time?': 'string',
-  'bulk_import_export_upload_uploads_count?': 'string',
-  'bulk_import_export_upload_uploads_checksum_total_count?': 'string',
-  'bulk_import_export_upload_uploads_checksummed_count?': 'string',
-  'bulk_import_export_upload_uploads_checksum_failed_count?': 'string',
-  'bulk_import_export_upload_uploads_synced_count?': 'string',
-  'bulk_import_export_upload_uploads_failed_count?': 'string',
-  'bulk_import_export_upload_uploads_registry_count?': 'string',
-  'bulk_import_export_upload_uploads_verification_total_count?': 'string',
-  'bulk_import_export_upload_uploads_verified_count?': 'string',
-  'bulk_import_export_upload_uploads_verification_failed_count?': 'string',
-  'bulk_import_export_upload_uploads_oldest_unsynced_time?': 'string',
-  'ci_secure_files_count?': 'string',
-  'ci_secure_files_checksum_total_count?': 'string',
-  'ci_secure_files_checksummed_count?': 'string',
-  'ci_secure_files_checksum_failed_count?': 'string',
-  'ci_secure_files_synced_count?': 'string',
-  'ci_secure_files_failed_count?': 'string',
-  'ci_secure_files_registry_count?': 'string',
-  'ci_secure_files_verification_total_count?': 'string',
-  'ci_secure_files_verified_count?': 'string',
-  'ci_secure_files_verification_failed_count?': 'string',
-  'ci_secure_files_oldest_unsynced_time?': 'string',
-  'container_repositories_count?': 'string',
-  'container_repositories_checksum_total_count?': 'string',
-  'container_repositories_checksummed_count?': 'string',
-  'container_repositories_checksum_failed_count?': 'string',
-  'container_repositories_synced_count?': 'string',
-  'container_repositories_failed_count?': 'string',
-  'container_repositories_registry_count?': 'string',
-  'container_repositories_verification_total_count?': 'string',
-  'container_repositories_verified_count?': 'string',
-  'container_repositories_verification_failed_count?': 'string',
-  'container_repositories_oldest_unsynced_time?': 'string',
-  'dependency_list_export_part_uploads_count?': 'string',
-  'dependency_list_export_part_uploads_checksum_total_count?': 'string',
-  'dependency_list_export_part_uploads_checksummed_count?': 'string',
-  'dependency_list_export_part_uploads_checksum_failed_count?': 'string',
-  'dependency_list_export_part_uploads_synced_count?': 'string',
-  'dependency_list_export_part_uploads_failed_count?': 'string',
-  'dependency_list_export_part_uploads_registry_count?': 'string',
-  'dependency_list_export_part_uploads_verification_total_count?': 'string',
-  'dependency_list_export_part_uploads_verified_count?': 'string',
-  'dependency_list_export_part_uploads_verification_failed_count?': 'string',
-  'dependency_list_export_part_uploads_oldest_unsynced_time?': 'string',
-  'dependency_list_export_uploads_count?': 'string',
-  'dependency_list_export_uploads_checksum_total_count?': 'string',
-  'dependency_list_export_uploads_checksummed_count?': 'string',
-  'dependency_list_export_uploads_checksum_failed_count?': 'string',
-  'dependency_list_export_uploads_synced_count?': 'string',
-  'dependency_list_export_uploads_failed_count?': 'string',
-  'dependency_list_export_uploads_registry_count?': 'string',
-  'dependency_list_export_uploads_verification_total_count?': 'string',
-  'dependency_list_export_uploads_verified_count?': 'string',
-  'dependency_list_export_uploads_verification_failed_count?': 'string',
-  'dependency_list_export_uploads_oldest_unsynced_time?': 'string',
-  'dependency_proxy_blobs_count?': 'string',
-  'dependency_proxy_blobs_checksum_total_count?': 'string',
-  'dependency_proxy_blobs_checksummed_count?': 'string',
-  'dependency_proxy_blobs_checksum_failed_count?': 'string',
-  'dependency_proxy_blobs_synced_count?': 'string',
-  'dependency_proxy_blobs_failed_count?': 'string',
-  'dependency_proxy_blobs_registry_count?': 'string',
-  'dependency_proxy_blobs_verification_total_count?': 'string',
-  'dependency_proxy_blobs_verified_count?': 'string',
-  'dependency_proxy_blobs_verification_failed_count?': 'string',
-  'dependency_proxy_blobs_oldest_unsynced_time?': 'string',
-  'dependency_proxy_manifests_count?': 'string',
-  'dependency_proxy_manifests_checksum_total_count?': 'string',
-  'dependency_proxy_manifests_checksummed_count?': 'string',
-  'dependency_proxy_manifests_checksum_failed_count?': 'string',
-  'dependency_proxy_manifests_synced_count?': 'string',
-  'dependency_proxy_manifests_failed_count?': 'string',
-  'dependency_proxy_manifests_registry_count?': 'string',
-  'dependency_proxy_manifests_verification_total_count?': 'string',
-  'dependency_proxy_manifests_verified_count?': 'string',
-  'dependency_proxy_manifests_verification_failed_count?': 'string',
-  'dependency_proxy_manifests_oldest_unsynced_time?': 'string',
-  'design_management_action_uploads_count?': 'string',
-  'design_management_action_uploads_checksum_total_count?': 'string',
-  'design_management_action_uploads_checksummed_count?': 'string',
-  'design_management_action_uploads_checksum_failed_count?': 'string',
-  'design_management_action_uploads_synced_count?': 'string',
-  'design_management_action_uploads_failed_count?': 'string',
-  'design_management_action_uploads_registry_count?': 'string',
-  'design_management_action_uploads_verification_total_count?': 'string',
-  'design_management_action_uploads_verified_count?': 'string',
-  'design_management_action_uploads_verification_failed_count?': 'string',
-  'design_management_action_uploads_oldest_unsynced_time?': 'string',
-  'design_management_repositories_count?': 'string',
-  'design_management_repositories_checksum_total_count?': 'string',
-  'design_management_repositories_checksummed_count?': 'string',
-  'design_management_repositories_checksum_failed_count?': 'string',
-  'design_management_repositories_synced_count?': 'string',
-  'design_management_repositories_failed_count?': 'string',
-  'design_management_repositories_registry_count?': 'string',
-  'design_management_repositories_verification_total_count?': 'string',
-  'design_management_repositories_verified_count?': 'string',
-  'design_management_repositories_verification_failed_count?': 'string',
-  'design_management_repositories_oldest_unsynced_time?': 'string',
-  'group_uploads_count?': 'string',
-  'group_uploads_checksum_total_count?': 'string',
-  'group_uploads_checksummed_count?': 'string',
-  'group_uploads_checksum_failed_count?': 'string',
-  'group_uploads_synced_count?': 'string',
-  'group_uploads_failed_count?': 'string',
-  'group_uploads_registry_count?': 'string',
-  'group_uploads_verification_total_count?': 'string',
-  'group_uploads_verified_count?': 'string',
-  'group_uploads_verification_failed_count?': 'string',
-  'group_uploads_oldest_unsynced_time?': 'string',
-  'group_wiki_repositories_count?': 'string',
-  'group_wiki_repositories_checksum_total_count?': 'string',
-  'group_wiki_repositories_checksummed_count?': 'string',
-  'group_wiki_repositories_checksum_failed_count?': 'string',
-  'group_wiki_repositories_synced_count?': 'string',
-  'group_wiki_repositories_failed_count?': 'string',
-  'group_wiki_repositories_registry_count?': 'string',
-  'group_wiki_repositories_verification_total_count?': 'string',
-  'group_wiki_repositories_verified_count?': 'string',
-  'group_wiki_repositories_verification_failed_count?': 'string',
-  'group_wiki_repositories_oldest_unsynced_time?': 'string',
-  'import_export_upload_uploads_count?': 'string',
-  'import_export_upload_uploads_checksum_total_count?': 'string',
-  'import_export_upload_uploads_checksummed_count?': 'string',
-  'import_export_upload_uploads_checksum_failed_count?': 'string',
-  'import_export_upload_uploads_synced_count?': 'string',
-  'import_export_upload_uploads_failed_count?': 'string',
-  'import_export_upload_uploads_registry_count?': 'string',
-  'import_export_upload_uploads_verification_total_count?': 'string',
-  'import_export_upload_uploads_verified_count?': 'string',
-  'import_export_upload_uploads_verification_failed_count?': 'string',
-  'import_export_upload_uploads_oldest_unsynced_time?': 'string',
-  'issuable_metric_image_uploads_count?': 'string',
-  'issuable_metric_image_uploads_checksum_total_count?': 'string',
-  'issuable_metric_image_uploads_checksummed_count?': 'string',
-  'issuable_metric_image_uploads_checksum_failed_count?': 'string',
-  'issuable_metric_image_uploads_synced_count?': 'string',
-  'issuable_metric_image_uploads_failed_count?': 'string',
-  'issuable_metric_image_uploads_registry_count?': 'string',
-  'issuable_metric_image_uploads_verification_total_count?': 'string',
-  'issuable_metric_image_uploads_verified_count?': 'string',
-  'issuable_metric_image_uploads_verification_failed_count?': 'string',
-  'issuable_metric_image_uploads_oldest_unsynced_time?': 'string',
-  'job_artifacts_count?': 'string',
-  'job_artifacts_checksum_total_count?': 'string',
-  'job_artifacts_checksummed_count?': 'string',
-  'job_artifacts_checksum_failed_count?': 'string',
-  'job_artifacts_synced_count?': 'string',
-  'job_artifacts_failed_count?': 'string',
-  'job_artifacts_registry_count?': 'string',
-  'job_artifacts_verification_total_count?': 'string',
-  'job_artifacts_verified_count?': 'string',
-  'job_artifacts_verification_failed_count?': 'string',
-  'job_artifacts_oldest_unsynced_time?': 'string',
-  'lfs_objects_count?': 'string',
-  'lfs_objects_checksum_total_count?': 'string',
-  'lfs_objects_checksummed_count?': 'string',
-  'lfs_objects_checksum_failed_count?': 'string',
-  'lfs_objects_synced_count?': 'string',
-  'lfs_objects_failed_count?': 'string',
-  'lfs_objects_registry_count?': 'string',
-  'lfs_objects_verification_total_count?': 'string',
-  'lfs_objects_verified_count?': 'string',
-  'lfs_objects_verification_failed_count?': 'string',
-  'lfs_objects_oldest_unsynced_time?': 'string',
-  'merge_request_diffs_count?': 'string',
-  'merge_request_diffs_checksum_total_count?': 'string',
-  'merge_request_diffs_checksummed_count?': 'string',
-  'merge_request_diffs_checksum_failed_count?': 'string',
-  'merge_request_diffs_synced_count?': 'string',
-  'merge_request_diffs_failed_count?': 'string',
-  'merge_request_diffs_registry_count?': 'string',
-  'merge_request_diffs_verification_total_count?': 'string',
-  'merge_request_diffs_verified_count?': 'string',
-  'merge_request_diffs_verification_failed_count?': 'string',
-  'merge_request_diffs_oldest_unsynced_time?': 'string',
-  'organization_detail_uploads_count?': 'string',
-  'organization_detail_uploads_checksum_total_count?': 'string',
-  'organization_detail_uploads_checksummed_count?': 'string',
-  'organization_detail_uploads_checksum_failed_count?': 'string',
-  'organization_detail_uploads_synced_count?': 'string',
-  'organization_detail_uploads_failed_count?': 'string',
-  'organization_detail_uploads_registry_count?': 'string',
-  'organization_detail_uploads_verification_total_count?': 'string',
-  'organization_detail_uploads_verified_count?': 'string',
-  'organization_detail_uploads_verification_failed_count?': 'string',
-  'organization_detail_uploads_oldest_unsynced_time?': 'string',
-  'package_files_count?': 'string',
-  'package_files_checksum_total_count?': 'string',
-  'package_files_checksummed_count?': 'string',
-  'package_files_checksum_failed_count?': 'string',
-  'package_files_synced_count?': 'string',
-  'package_files_failed_count?': 'string',
-  'package_files_registry_count?': 'string',
-  'package_files_verification_total_count?': 'string',
-  'package_files_verified_count?': 'string',
-  'package_files_verification_failed_count?': 'string',
-  'package_files_oldest_unsynced_time?': 'string',
-  'packages_debian_project_component_files_count?': 'string',
-  'packages_debian_project_component_files_checksum_total_count?': 'string',
-  'packages_debian_project_component_files_checksummed_count?': 'string',
-  'packages_debian_project_component_files_checksum_failed_count?': 'string',
-  'packages_debian_project_component_files_synced_count?': 'string',
-  'packages_debian_project_component_files_failed_count?': 'string',
-  'packages_debian_project_component_files_registry_count?': 'string',
-  'packages_debian_project_component_files_verification_total_count?': 'string',
-  'packages_debian_project_component_files_verified_count?': 'string',
-  'packages_debian_project_component_files_verification_failed_count?': 'string',
-  'packages_debian_project_component_files_oldest_unsynced_time?': 'string',
-  'packages_helm_metadata_caches_count?': 'string',
-  'packages_helm_metadata_caches_checksum_total_count?': 'string',
-  'packages_helm_metadata_caches_checksummed_count?': 'string',
-  'packages_helm_metadata_caches_checksum_failed_count?': 'string',
-  'packages_helm_metadata_caches_synced_count?': 'string',
-  'packages_helm_metadata_caches_failed_count?': 'string',
-  'packages_helm_metadata_caches_registry_count?': 'string',
-  'packages_helm_metadata_caches_verification_total_count?': 'string',
-  'packages_helm_metadata_caches_verified_count?': 'string',
-  'packages_helm_metadata_caches_verification_failed_count?': 'string',
-  'packages_helm_metadata_caches_oldest_unsynced_time?': 'string',
-  'packages_nuget_symbols_count?': 'string',
-  'packages_nuget_symbols_checksum_total_count?': 'string',
-  'packages_nuget_symbols_checksummed_count?': 'string',
-  'packages_nuget_symbols_checksum_failed_count?': 'string',
-  'packages_nuget_symbols_synced_count?': 'string',
-  'packages_nuget_symbols_failed_count?': 'string',
-  'packages_nuget_symbols_registry_count?': 'string',
-  'packages_nuget_symbols_verification_total_count?': 'string',
-  'packages_nuget_symbols_verified_count?': 'string',
-  'packages_nuget_symbols_verification_failed_count?': 'string',
-  'packages_nuget_symbols_oldest_unsynced_time?': 'string',
-  'pages_deployments_count?': 'string',
-  'pages_deployments_checksum_total_count?': 'string',
-  'pages_deployments_checksummed_count?': 'string',
-  'pages_deployments_checksum_failed_count?': 'string',
-  'pages_deployments_synced_count?': 'string',
-  'pages_deployments_failed_count?': 'string',
-  'pages_deployments_registry_count?': 'string',
-  'pages_deployments_verification_total_count?': 'string',
-  'pages_deployments_verified_count?': 'string',
-  'pages_deployments_verification_failed_count?': 'string',
-  'pages_deployments_oldest_unsynced_time?': 'string',
-  'personal_snippet_uploads_count?': 'string',
-  'personal_snippet_uploads_checksum_total_count?': 'string',
-  'personal_snippet_uploads_checksummed_count?': 'string',
-  'personal_snippet_uploads_checksum_failed_count?': 'string',
-  'personal_snippet_uploads_synced_count?': 'string',
-  'personal_snippet_uploads_failed_count?': 'string',
-  'personal_snippet_uploads_registry_count?': 'string',
-  'personal_snippet_uploads_verification_total_count?': 'string',
-  'personal_snippet_uploads_verified_count?': 'string',
-  'personal_snippet_uploads_verification_failed_count?': 'string',
-  'personal_snippet_uploads_oldest_unsynced_time?': 'string',
-  'pipeline_artifacts_count?': 'string',
-  'pipeline_artifacts_checksum_total_count?': 'string',
-  'pipeline_artifacts_checksummed_count?': 'string',
-  'pipeline_artifacts_checksum_failed_count?': 'string',
-  'pipeline_artifacts_synced_count?': 'string',
-  'pipeline_artifacts_failed_count?': 'string',
-  'pipeline_artifacts_registry_count?': 'string',
-  'pipeline_artifacts_verification_total_count?': 'string',
-  'pipeline_artifacts_verified_count?': 'string',
-  'pipeline_artifacts_verification_failed_count?': 'string',
-  'pipeline_artifacts_oldest_unsynced_time?': 'string',
-  'project_import_export_relation_export_upload_uploads_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_checksum_total_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_checksummed_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_checksum_failed_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_synced_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_failed_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_registry_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_verification_total_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_verified_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_verification_failed_count?': 'string',
-  'project_import_export_relation_export_upload_uploads_oldest_unsynced_time?': 'string',
-  'project_repositories_count?': 'string',
-  'project_repositories_checksum_total_count?': 'string',
-  'project_repositories_checksummed_count?': 'string',
-  'project_repositories_checksum_failed_count?': 'string',
-  'project_repositories_synced_count?': 'string',
-  'project_repositories_failed_count?': 'string',
-  'project_repositories_registry_count?': 'string',
-  'project_repositories_verification_total_count?': 'string',
-  'project_repositories_verified_count?': 'string',
-  'project_repositories_verification_failed_count?': 'string',
-  'project_repositories_oldest_unsynced_time?': 'string',
-  'project_topic_uploads_count?': 'string',
-  'project_topic_uploads_checksum_total_count?': 'string',
-  'project_topic_uploads_checksummed_count?': 'string',
-  'project_topic_uploads_checksum_failed_count?': 'string',
-  'project_topic_uploads_synced_count?': 'string',
-  'project_topic_uploads_failed_count?': 'string',
-  'project_topic_uploads_registry_count?': 'string',
-  'project_topic_uploads_verification_total_count?': 'string',
-  'project_topic_uploads_verified_count?': 'string',
-  'project_topic_uploads_verification_failed_count?': 'string',
-  'project_topic_uploads_oldest_unsynced_time?': 'string',
-  'project_uploads_count?': 'string',
-  'project_uploads_checksum_total_count?': 'string',
-  'project_uploads_checksummed_count?': 'string',
-  'project_uploads_checksum_failed_count?': 'string',
-  'project_uploads_synced_count?': 'string',
-  'project_uploads_failed_count?': 'string',
-  'project_uploads_registry_count?': 'string',
-  'project_uploads_verification_total_count?': 'string',
-  'project_uploads_verified_count?': 'string',
-  'project_uploads_verification_failed_count?': 'string',
-  'project_uploads_oldest_unsynced_time?': 'string',
-  'project_wiki_repositories_count?': 'string',
-  'project_wiki_repositories_checksum_total_count?': 'string',
-  'project_wiki_repositories_checksummed_count?': 'string',
-  'project_wiki_repositories_checksum_failed_count?': 'string',
-  'project_wiki_repositories_synced_count?': 'string',
-  'project_wiki_repositories_failed_count?': 'string',
-  'project_wiki_repositories_registry_count?': 'string',
-  'project_wiki_repositories_verification_total_count?': 'string',
-  'project_wiki_repositories_verified_count?': 'string',
-  'project_wiki_repositories_verification_failed_count?': 'string',
-  'project_wiki_repositories_oldest_unsynced_time?': 'string',
-  'snippet_repositories_count?': 'string',
-  'snippet_repositories_checksum_total_count?': 'string',
-  'snippet_repositories_checksummed_count?': 'string',
-  'snippet_repositories_checksum_failed_count?': 'string',
-  'snippet_repositories_synced_count?': 'string',
-  'snippet_repositories_failed_count?': 'string',
-  'snippet_repositories_registry_count?': 'string',
-  'snippet_repositories_verification_total_count?': 'string',
-  'snippet_repositories_verified_count?': 'string',
-  'snippet_repositories_verification_failed_count?': 'string',
-  'snippet_repositories_oldest_unsynced_time?': 'string',
-  'supply_chain_attestations_count?': 'string',
-  'supply_chain_attestations_checksum_total_count?': 'string',
-  'supply_chain_attestations_checksummed_count?': 'string',
-  'supply_chain_attestations_checksum_failed_count?': 'string',
-  'supply_chain_attestations_synced_count?': 'string',
-  'supply_chain_attestations_failed_count?': 'string',
-  'supply_chain_attestations_registry_count?': 'string',
-  'supply_chain_attestations_verification_total_count?': 'string',
-  'supply_chain_attestations_verified_count?': 'string',
-  'supply_chain_attestations_verification_failed_count?': 'string',
-  'supply_chain_attestations_oldest_unsynced_time?': 'string',
-  'terraform_state_versions_count?': 'string',
-  'terraform_state_versions_checksum_total_count?': 'string',
-  'terraform_state_versions_checksummed_count?': 'string',
-  'terraform_state_versions_checksum_failed_count?': 'string',
-  'terraform_state_versions_synced_count?': 'string',
-  'terraform_state_versions_failed_count?': 'string',
-  'terraform_state_versions_registry_count?': 'string',
-  'terraform_state_versions_verification_total_count?': 'string',
-  'terraform_state_versions_verified_count?': 'string',
-  'terraform_state_versions_verification_failed_count?': 'string',
-  'terraform_state_versions_oldest_unsynced_time?': 'string',
-  'uploads_count?': 'string',
-  'uploads_checksum_total_count?': 'string',
-  'uploads_checksummed_count?': 'string',
-  'uploads_checksum_failed_count?': 'string',
-  'uploads_synced_count?': 'string',
-  'uploads_failed_count?': 'string',
-  'uploads_registry_count?': 'string',
-  'uploads_verification_total_count?': 'string',
-  'uploads_verified_count?': 'string',
-  'uploads_verification_failed_count?': 'string',
-  'uploads_oldest_unsynced_time?': 'string',
-  'user_permission_export_upload_uploads_count?': 'string',
-  'user_permission_export_upload_uploads_checksum_total_count?': 'string',
-  'user_permission_export_upload_uploads_checksummed_count?': 'string',
-  'user_permission_export_upload_uploads_checksum_failed_count?': 'string',
-  'user_permission_export_upload_uploads_synced_count?': 'string',
-  'user_permission_export_upload_uploads_failed_count?': 'string',
-  'user_permission_export_upload_uploads_registry_count?': 'string',
-  'user_permission_export_upload_uploads_verification_total_count?': 'string',
-  'user_permission_export_upload_uploads_verified_count?': 'string',
-  'user_permission_export_upload_uploads_verification_failed_count?': 'string',
-  'user_permission_export_upload_uploads_oldest_unsynced_time?': 'string',
-  'user_uploads_count?': 'string',
-  'user_uploads_checksum_total_count?': 'string',
-  'user_uploads_checksummed_count?': 'string',
-  'user_uploads_checksum_failed_count?': 'string',
-  'user_uploads_synced_count?': 'string',
-  'user_uploads_failed_count?': 'string',
-  'user_uploads_registry_count?': 'string',
-  'user_uploads_verification_total_count?': 'string',
-  'user_uploads_verified_count?': 'string',
-  'user_uploads_verification_failed_count?': 'string',
-  'user_uploads_oldest_unsynced_time?': 'string',
-  'vulnerability_archive_export_uploads_count?': 'string',
-  'vulnerability_archive_export_uploads_checksum_total_count?': 'string',
-  'vulnerability_archive_export_uploads_checksummed_count?': 'string',
-  'vulnerability_archive_export_uploads_checksum_failed_count?': 'string',
-  'vulnerability_archive_export_uploads_synced_count?': 'string',
-  'vulnerability_archive_export_uploads_failed_count?': 'string',
-  'vulnerability_archive_export_uploads_registry_count?': 'string',
-  'vulnerability_archive_export_uploads_verification_total_count?': 'string',
-  'vulnerability_archive_export_uploads_verified_count?': 'string',
-  'vulnerability_archive_export_uploads_verification_failed_count?': 'string',
-  'vulnerability_archive_export_uploads_oldest_unsynced_time?': 'string',
-  'vulnerability_export_part_uploads_count?': 'string',
-  'vulnerability_export_part_uploads_checksum_total_count?': 'string',
-  'vulnerability_export_part_uploads_checksummed_count?': 'string',
-  'vulnerability_export_part_uploads_checksum_failed_count?': 'string',
-  'vulnerability_export_part_uploads_synced_count?': 'string',
-  'vulnerability_export_part_uploads_failed_count?': 'string',
-  'vulnerability_export_part_uploads_registry_count?': 'string',
-  'vulnerability_export_part_uploads_verification_total_count?': 'string',
-  'vulnerability_export_part_uploads_verified_count?': 'string',
-  'vulnerability_export_part_uploads_verification_failed_count?': 'string',
-  'vulnerability_export_part_uploads_oldest_unsynced_time?': 'string',
-  'vulnerability_export_uploads_count?': 'string',
-  'vulnerability_export_uploads_checksum_total_count?': 'string',
-  'vulnerability_export_uploads_checksummed_count?': 'string',
-  'vulnerability_export_uploads_checksum_failed_count?': 'string',
-  'vulnerability_export_uploads_synced_count?': 'string',
-  'vulnerability_export_uploads_failed_count?': 'string',
-  'vulnerability_export_uploads_registry_count?': 'string',
-  'vulnerability_export_uploads_verification_total_count?': 'string',
-  'vulnerability_export_uploads_verified_count?': 'string',
-  'vulnerability_export_uploads_verification_failed_count?': 'string',
-  'vulnerability_export_uploads_oldest_unsynced_time?': 'string',
-  'vulnerability_remediation_uploads_count?': 'string',
-  'vulnerability_remediation_uploads_checksum_total_count?': 'string',
-  'vulnerability_remediation_uploads_checksummed_count?': 'string',
-  'vulnerability_remediation_uploads_checksum_failed_count?': 'string',
-  'vulnerability_remediation_uploads_synced_count?': 'string',
-  'vulnerability_remediation_uploads_failed_count?': 'string',
-  'vulnerability_remediation_uploads_registry_count?': 'string',
-  'vulnerability_remediation_uploads_verification_total_count?': 'string',
-  'vulnerability_remediation_uploads_verified_count?': 'string',
-  'vulnerability_remediation_uploads_verification_failed_count?': 'string',
-  'vulnerability_remediation_uploads_oldest_unsynced_time?': 'string',
-  'git_fetch_event_count_weekly?': 'string',
-  'git_push_event_count_weekly?': 'string',
-  'proxy_remote_requests_event_count_weekly?': 'string',
-  'proxy_local_requests_event_count_weekly?': 'string',
+  'geo_node_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  'projects_count?': 'number.integer | null',
+  'container_repositories_replication_enabled?': 'boolean | null',
+  'abuse_report_uploads_count?': 'number.integer | null',
+  'abuse_report_uploads_checksum_total_count?': 'number.integer | null',
+  'abuse_report_uploads_checksummed_count?': 'number.integer | null',
+  'abuse_report_uploads_checksum_failed_count?': 'number.integer | null',
+  'abuse_report_uploads_synced_count?': 'number.integer | null',
+  'abuse_report_uploads_failed_count?': 'number.integer | null',
+  'abuse_report_uploads_registry_count?': 'number.integer | null',
+  'abuse_report_uploads_verification_total_count?': 'number.integer | null',
+  'abuse_report_uploads_verified_count?': 'number.integer | null',
+  'abuse_report_uploads_verification_failed_count?': 'number.integer | null',
+  'abuse_report_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'achievement_uploads_count?': 'number.integer | null',
+  'achievement_uploads_checksum_total_count?': 'number.integer | null',
+  'achievement_uploads_checksummed_count?': 'number.integer | null',
+  'achievement_uploads_checksum_failed_count?': 'number.integer | null',
+  'achievement_uploads_synced_count?': 'number.integer | null',
+  'achievement_uploads_failed_count?': 'number.integer | null',
+  'achievement_uploads_registry_count?': 'number.integer | null',
+  'achievement_uploads_verification_total_count?': 'number.integer | null',
+  'achievement_uploads_verified_count?': 'number.integer | null',
+  'achievement_uploads_verification_failed_count?': 'number.integer | null',
+  'achievement_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'alert_management_metric_image_uploads_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_checksum_total_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_checksummed_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_checksum_failed_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_synced_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_failed_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_registry_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_verification_total_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_verified_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_verification_failed_count?': 'number.integer | null',
+  'alert_management_metric_image_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'appearance_uploads_count?': 'number.integer | null',
+  'appearance_uploads_checksum_total_count?': 'number.integer | null',
+  'appearance_uploads_checksummed_count?': 'number.integer | null',
+  'appearance_uploads_checksum_failed_count?': 'number.integer | null',
+  'appearance_uploads_synced_count?': 'number.integer | null',
+  'appearance_uploads_failed_count?': 'number.integer | null',
+  'appearance_uploads_registry_count?': 'number.integer | null',
+  'appearance_uploads_verification_total_count?': 'number.integer | null',
+  'appearance_uploads_verified_count?': 'number.integer | null',
+  'appearance_uploads_verification_failed_count?': 'number.integer | null',
+  'appearance_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_checksum_total_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_checksummed_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_checksum_failed_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_synced_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_failed_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_registry_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_verification_total_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_verified_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_verification_failed_count?': 'number.integer | null',
+  'bulk_import_export_upload_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'ci_secure_files_count?': 'number.integer | null',
+  'ci_secure_files_checksum_total_count?': 'number.integer | null',
+  'ci_secure_files_checksummed_count?': 'number.integer | null',
+  'ci_secure_files_checksum_failed_count?': 'number.integer | null',
+  'ci_secure_files_synced_count?': 'number.integer | null',
+  'ci_secure_files_failed_count?': 'number.integer | null',
+  'ci_secure_files_registry_count?': 'number.integer | null',
+  'ci_secure_files_verification_total_count?': 'number.integer | null',
+  'ci_secure_files_verified_count?': 'number.integer | null',
+  'ci_secure_files_verification_failed_count?': 'number.integer | null',
+  'ci_secure_files_oldest_unsynced_time?': 'number.integer | null',
+  'container_repositories_count?': 'number.integer | null',
+  'container_repositories_checksum_total_count?': 'number.integer | null',
+  'container_repositories_checksummed_count?': 'number.integer | null',
+  'container_repositories_checksum_failed_count?': 'number.integer | null',
+  'container_repositories_synced_count?': 'number.integer | null',
+  'container_repositories_failed_count?': 'number.integer | null',
+  'container_repositories_registry_count?': 'number.integer | null',
+  'container_repositories_verification_total_count?': 'number.integer | null',
+  'container_repositories_verified_count?': 'number.integer | null',
+  'container_repositories_verification_failed_count?': 'number.integer | null',
+  'container_repositories_oldest_unsynced_time?': 'number.integer | null',
+  'dependency_list_export_part_uploads_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_checksum_total_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_checksummed_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_checksum_failed_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_synced_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_failed_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_registry_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_verification_total_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_verified_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_verification_failed_count?': 'number.integer | null',
+  'dependency_list_export_part_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'dependency_list_export_uploads_count?': 'number.integer | null',
+  'dependency_list_export_uploads_checksum_total_count?': 'number.integer | null',
+  'dependency_list_export_uploads_checksummed_count?': 'number.integer | null',
+  'dependency_list_export_uploads_checksum_failed_count?': 'number.integer | null',
+  'dependency_list_export_uploads_synced_count?': 'number.integer | null',
+  'dependency_list_export_uploads_failed_count?': 'number.integer | null',
+  'dependency_list_export_uploads_registry_count?': 'number.integer | null',
+  'dependency_list_export_uploads_verification_total_count?': 'number.integer | null',
+  'dependency_list_export_uploads_verified_count?': 'number.integer | null',
+  'dependency_list_export_uploads_verification_failed_count?': 'number.integer | null',
+  'dependency_list_export_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'dependency_proxy_blobs_count?': 'number.integer | null',
+  'dependency_proxy_blobs_checksum_total_count?': 'number.integer | null',
+  'dependency_proxy_blobs_checksummed_count?': 'number.integer | null',
+  'dependency_proxy_blobs_checksum_failed_count?': 'number.integer | null',
+  'dependency_proxy_blobs_synced_count?': 'number.integer | null',
+  'dependency_proxy_blobs_failed_count?': 'number.integer | null',
+  'dependency_proxy_blobs_registry_count?': 'number.integer | null',
+  'dependency_proxy_blobs_verification_total_count?': 'number.integer | null',
+  'dependency_proxy_blobs_verified_count?': 'number.integer | null',
+  'dependency_proxy_blobs_verification_failed_count?': 'number.integer | null',
+  'dependency_proxy_blobs_oldest_unsynced_time?': 'number.integer | null',
+  'dependency_proxy_manifests_count?': 'number.integer | null',
+  'dependency_proxy_manifests_checksum_total_count?': 'number.integer | null',
+  'dependency_proxy_manifests_checksummed_count?': 'number.integer | null',
+  'dependency_proxy_manifests_checksum_failed_count?': 'number.integer | null',
+  'dependency_proxy_manifests_synced_count?': 'number.integer | null',
+  'dependency_proxy_manifests_failed_count?': 'number.integer | null',
+  'dependency_proxy_manifests_registry_count?': 'number.integer | null',
+  'dependency_proxy_manifests_verification_total_count?': 'number.integer | null',
+  'dependency_proxy_manifests_verified_count?': 'number.integer | null',
+  'dependency_proxy_manifests_verification_failed_count?': 'number.integer | null',
+  'dependency_proxy_manifests_oldest_unsynced_time?': 'number.integer | null',
+  'design_management_action_uploads_count?': 'number.integer | null',
+  'design_management_action_uploads_checksum_total_count?': 'number.integer | null',
+  'design_management_action_uploads_checksummed_count?': 'number.integer | null',
+  'design_management_action_uploads_checksum_failed_count?': 'number.integer | null',
+  'design_management_action_uploads_synced_count?': 'number.integer | null',
+  'design_management_action_uploads_failed_count?': 'number.integer | null',
+  'design_management_action_uploads_registry_count?': 'number.integer | null',
+  'design_management_action_uploads_verification_total_count?': 'number.integer | null',
+  'design_management_action_uploads_verified_count?': 'number.integer | null',
+  'design_management_action_uploads_verification_failed_count?': 'number.integer | null',
+  'design_management_action_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'design_management_repositories_count?': 'number.integer | null',
+  'design_management_repositories_checksum_total_count?': 'number.integer | null',
+  'design_management_repositories_checksummed_count?': 'number.integer | null',
+  'design_management_repositories_checksum_failed_count?': 'number.integer | null',
+  'design_management_repositories_synced_count?': 'number.integer | null',
+  'design_management_repositories_failed_count?': 'number.integer | null',
+  'design_management_repositories_registry_count?': 'number.integer | null',
+  'design_management_repositories_verification_total_count?': 'number.integer | null',
+  'design_management_repositories_verified_count?': 'number.integer | null',
+  'design_management_repositories_verification_failed_count?': 'number.integer | null',
+  'design_management_repositories_oldest_unsynced_time?': 'number.integer | null',
+  'group_uploads_count?': 'number.integer | null',
+  'group_uploads_checksum_total_count?': 'number.integer | null',
+  'group_uploads_checksummed_count?': 'number.integer | null',
+  'group_uploads_checksum_failed_count?': 'number.integer | null',
+  'group_uploads_synced_count?': 'number.integer | null',
+  'group_uploads_failed_count?': 'number.integer | null',
+  'group_uploads_registry_count?': 'number.integer | null',
+  'group_uploads_verification_total_count?': 'number.integer | null',
+  'group_uploads_verified_count?': 'number.integer | null',
+  'group_uploads_verification_failed_count?': 'number.integer | null',
+  'group_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'group_wiki_repositories_count?': 'number.integer | null',
+  'group_wiki_repositories_checksum_total_count?': 'number.integer | null',
+  'group_wiki_repositories_checksummed_count?': 'number.integer | null',
+  'group_wiki_repositories_checksum_failed_count?': 'number.integer | null',
+  'group_wiki_repositories_synced_count?': 'number.integer | null',
+  'group_wiki_repositories_failed_count?': 'number.integer | null',
+  'group_wiki_repositories_registry_count?': 'number.integer | null',
+  'group_wiki_repositories_verification_total_count?': 'number.integer | null',
+  'group_wiki_repositories_verified_count?': 'number.integer | null',
+  'group_wiki_repositories_verification_failed_count?': 'number.integer | null',
+  'group_wiki_repositories_oldest_unsynced_time?': 'number.integer | null',
+  'import_export_upload_uploads_count?': 'number.integer | null',
+  'import_export_upload_uploads_checksum_total_count?': 'number.integer | null',
+  'import_export_upload_uploads_checksummed_count?': 'number.integer | null',
+  'import_export_upload_uploads_checksum_failed_count?': 'number.integer | null',
+  'import_export_upload_uploads_synced_count?': 'number.integer | null',
+  'import_export_upload_uploads_failed_count?': 'number.integer | null',
+  'import_export_upload_uploads_registry_count?': 'number.integer | null',
+  'import_export_upload_uploads_verification_total_count?': 'number.integer | null',
+  'import_export_upload_uploads_verified_count?': 'number.integer | null',
+  'import_export_upload_uploads_verification_failed_count?': 'number.integer | null',
+  'import_export_upload_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'issuable_metric_image_uploads_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_checksum_total_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_checksummed_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_checksum_failed_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_synced_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_failed_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_registry_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_verification_total_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_verified_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_verification_failed_count?': 'number.integer | null',
+  'issuable_metric_image_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'job_artifacts_count?': 'number.integer | null',
+  'job_artifacts_checksum_total_count?': 'number.integer | null',
+  'job_artifacts_checksummed_count?': 'number.integer | null',
+  'job_artifacts_checksum_failed_count?': 'number.integer | null',
+  'job_artifacts_synced_count?': 'number.integer | null',
+  'job_artifacts_failed_count?': 'number.integer | null',
+  'job_artifacts_registry_count?': 'number.integer | null',
+  'job_artifacts_verification_total_count?': 'number.integer | null',
+  'job_artifacts_verified_count?': 'number.integer | null',
+  'job_artifacts_verification_failed_count?': 'number.integer | null',
+  'job_artifacts_oldest_unsynced_time?': 'number.integer | null',
+  'lfs_objects_count?': 'number.integer | null',
+  'lfs_objects_checksum_total_count?': 'number.integer | null',
+  'lfs_objects_checksummed_count?': 'number.integer | null',
+  'lfs_objects_checksum_failed_count?': 'number.integer | null',
+  'lfs_objects_synced_count?': 'number.integer | null',
+  'lfs_objects_failed_count?': 'number.integer | null',
+  'lfs_objects_registry_count?': 'number.integer | null',
+  'lfs_objects_verification_total_count?': 'number.integer | null',
+  'lfs_objects_verified_count?': 'number.integer | null',
+  'lfs_objects_verification_failed_count?': 'number.integer | null',
+  'lfs_objects_oldest_unsynced_time?': 'number.integer | null',
+  'merge_request_diffs_count?': 'number.integer | null',
+  'merge_request_diffs_checksum_total_count?': 'number.integer | null',
+  'merge_request_diffs_checksummed_count?': 'number.integer | null',
+  'merge_request_diffs_checksum_failed_count?': 'number.integer | null',
+  'merge_request_diffs_synced_count?': 'number.integer | null',
+  'merge_request_diffs_failed_count?': 'number.integer | null',
+  'merge_request_diffs_registry_count?': 'number.integer | null',
+  'merge_request_diffs_verification_total_count?': 'number.integer | null',
+  'merge_request_diffs_verified_count?': 'number.integer | null',
+  'merge_request_diffs_verification_failed_count?': 'number.integer | null',
+  'merge_request_diffs_oldest_unsynced_time?': 'number.integer | null',
+  'organization_detail_uploads_count?': 'number.integer | null',
+  'organization_detail_uploads_checksum_total_count?': 'number.integer | null',
+  'organization_detail_uploads_checksummed_count?': 'number.integer | null',
+  'organization_detail_uploads_checksum_failed_count?': 'number.integer | null',
+  'organization_detail_uploads_synced_count?': 'number.integer | null',
+  'organization_detail_uploads_failed_count?': 'number.integer | null',
+  'organization_detail_uploads_registry_count?': 'number.integer | null',
+  'organization_detail_uploads_verification_total_count?': 'number.integer | null',
+  'organization_detail_uploads_verified_count?': 'number.integer | null',
+  'organization_detail_uploads_verification_failed_count?': 'number.integer | null',
+  'organization_detail_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'package_files_count?': 'number.integer | null',
+  'package_files_checksum_total_count?': 'number.integer | null',
+  'package_files_checksummed_count?': 'number.integer | null',
+  'package_files_checksum_failed_count?': 'number.integer | null',
+  'package_files_synced_count?': 'number.integer | null',
+  'package_files_failed_count?': 'number.integer | null',
+  'package_files_registry_count?': 'number.integer | null',
+  'package_files_verification_total_count?': 'number.integer | null',
+  'package_files_verified_count?': 'number.integer | null',
+  'package_files_verification_failed_count?': 'number.integer | null',
+  'package_files_oldest_unsynced_time?': 'number.integer | null',
+  'packages_debian_project_component_files_count?': 'number.integer | null',
+  'packages_debian_project_component_files_checksum_total_count?': 'number.integer | null',
+  'packages_debian_project_component_files_checksummed_count?': 'number.integer | null',
+  'packages_debian_project_component_files_checksum_failed_count?': 'number.integer | null',
+  'packages_debian_project_component_files_synced_count?': 'number.integer | null',
+  'packages_debian_project_component_files_failed_count?': 'number.integer | null',
+  'packages_debian_project_component_files_registry_count?': 'number.integer | null',
+  'packages_debian_project_component_files_verification_total_count?': 'number.integer | null',
+  'packages_debian_project_component_files_verified_count?': 'number.integer | null',
+  'packages_debian_project_component_files_verification_failed_count?': 'number.integer | null',
+  'packages_debian_project_component_files_oldest_unsynced_time?': 'number.integer | null',
+  'packages_helm_metadata_caches_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_checksum_total_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_checksummed_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_checksum_failed_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_synced_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_failed_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_registry_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_verification_total_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_verified_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_verification_failed_count?': 'number.integer | null',
+  'packages_helm_metadata_caches_oldest_unsynced_time?': 'number.integer | null',
+  'packages_nuget_symbols_count?': 'number.integer | null',
+  'packages_nuget_symbols_checksum_total_count?': 'number.integer | null',
+  'packages_nuget_symbols_checksummed_count?': 'number.integer | null',
+  'packages_nuget_symbols_checksum_failed_count?': 'number.integer | null',
+  'packages_nuget_symbols_synced_count?': 'number.integer | null',
+  'packages_nuget_symbols_failed_count?': 'number.integer | null',
+  'packages_nuget_symbols_registry_count?': 'number.integer | null',
+  'packages_nuget_symbols_verification_total_count?': 'number.integer | null',
+  'packages_nuget_symbols_verified_count?': 'number.integer | null',
+  'packages_nuget_symbols_verification_failed_count?': 'number.integer | null',
+  'packages_nuget_symbols_oldest_unsynced_time?': 'number.integer | null',
+  'pages_deployments_count?': 'number.integer | null',
+  'pages_deployments_checksum_total_count?': 'number.integer | null',
+  'pages_deployments_checksummed_count?': 'number.integer | null',
+  'pages_deployments_checksum_failed_count?': 'number.integer | null',
+  'pages_deployments_synced_count?': 'number.integer | null',
+  'pages_deployments_failed_count?': 'number.integer | null',
+  'pages_deployments_registry_count?': 'number.integer | null',
+  'pages_deployments_verification_total_count?': 'number.integer | null',
+  'pages_deployments_verified_count?': 'number.integer | null',
+  'pages_deployments_verification_failed_count?': 'number.integer | null',
+  'pages_deployments_oldest_unsynced_time?': 'number.integer | null',
+  'personal_snippet_uploads_count?': 'number.integer | null',
+  'personal_snippet_uploads_checksum_total_count?': 'number.integer | null',
+  'personal_snippet_uploads_checksummed_count?': 'number.integer | null',
+  'personal_snippet_uploads_checksum_failed_count?': 'number.integer | null',
+  'personal_snippet_uploads_synced_count?': 'number.integer | null',
+  'personal_snippet_uploads_failed_count?': 'number.integer | null',
+  'personal_snippet_uploads_registry_count?': 'number.integer | null',
+  'personal_snippet_uploads_verification_total_count?': 'number.integer | null',
+  'personal_snippet_uploads_verified_count?': 'number.integer | null',
+  'personal_snippet_uploads_verification_failed_count?': 'number.integer | null',
+  'personal_snippet_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'pipeline_artifacts_count?': 'number.integer | null',
+  'pipeline_artifacts_checksum_total_count?': 'number.integer | null',
+  'pipeline_artifacts_checksummed_count?': 'number.integer | null',
+  'pipeline_artifacts_checksum_failed_count?': 'number.integer | null',
+  'pipeline_artifacts_synced_count?': 'number.integer | null',
+  'pipeline_artifacts_failed_count?': 'number.integer | null',
+  'pipeline_artifacts_registry_count?': 'number.integer | null',
+  'pipeline_artifacts_verification_total_count?': 'number.integer | null',
+  'pipeline_artifacts_verified_count?': 'number.integer | null',
+  'pipeline_artifacts_verification_failed_count?': 'number.integer | null',
+  'pipeline_artifacts_oldest_unsynced_time?': 'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_count?': 'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_checksum_total_count?':
+    'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_checksummed_count?':
+    'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_checksum_failed_count?':
+    'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_synced_count?': 'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_failed_count?': 'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_registry_count?': 'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_verification_total_count?':
+    'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_verified_count?': 'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_verification_failed_count?':
+    'number.integer | null',
+  'project_import_export_relation_export_upload_uploads_oldest_unsynced_time?':
+    'number.integer | null',
+  'project_repositories_count?': 'number.integer | null',
+  'project_repositories_checksum_total_count?': 'number.integer | null',
+  'project_repositories_checksummed_count?': 'number.integer | null',
+  'project_repositories_checksum_failed_count?': 'number.integer | null',
+  'project_repositories_synced_count?': 'number.integer | null',
+  'project_repositories_failed_count?': 'number.integer | null',
+  'project_repositories_registry_count?': 'number.integer | null',
+  'project_repositories_verification_total_count?': 'number.integer | null',
+  'project_repositories_verified_count?': 'number.integer | null',
+  'project_repositories_verification_failed_count?': 'number.integer | null',
+  'project_repositories_oldest_unsynced_time?': 'number.integer | null',
+  'project_topic_uploads_count?': 'number.integer | null',
+  'project_topic_uploads_checksum_total_count?': 'number.integer | null',
+  'project_topic_uploads_checksummed_count?': 'number.integer | null',
+  'project_topic_uploads_checksum_failed_count?': 'number.integer | null',
+  'project_topic_uploads_synced_count?': 'number.integer | null',
+  'project_topic_uploads_failed_count?': 'number.integer | null',
+  'project_topic_uploads_registry_count?': 'number.integer | null',
+  'project_topic_uploads_verification_total_count?': 'number.integer | null',
+  'project_topic_uploads_verified_count?': 'number.integer | null',
+  'project_topic_uploads_verification_failed_count?': 'number.integer | null',
+  'project_topic_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'project_uploads_count?': 'number.integer | null',
+  'project_uploads_checksum_total_count?': 'number.integer | null',
+  'project_uploads_checksummed_count?': 'number.integer | null',
+  'project_uploads_checksum_failed_count?': 'number.integer | null',
+  'project_uploads_synced_count?': 'number.integer | null',
+  'project_uploads_failed_count?': 'number.integer | null',
+  'project_uploads_registry_count?': 'number.integer | null',
+  'project_uploads_verification_total_count?': 'number.integer | null',
+  'project_uploads_verified_count?': 'number.integer | null',
+  'project_uploads_verification_failed_count?': 'number.integer | null',
+  'project_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'project_wiki_repositories_count?': 'number.integer | null',
+  'project_wiki_repositories_checksum_total_count?': 'number.integer | null',
+  'project_wiki_repositories_checksummed_count?': 'number.integer | null',
+  'project_wiki_repositories_checksum_failed_count?': 'number.integer | null',
+  'project_wiki_repositories_synced_count?': 'number.integer | null',
+  'project_wiki_repositories_failed_count?': 'number.integer | null',
+  'project_wiki_repositories_registry_count?': 'number.integer | null',
+  'project_wiki_repositories_verification_total_count?': 'number.integer | null',
+  'project_wiki_repositories_verified_count?': 'number.integer | null',
+  'project_wiki_repositories_verification_failed_count?': 'number.integer | null',
+  'project_wiki_repositories_oldest_unsynced_time?': 'number.integer | null',
+  'snippet_repositories_count?': 'number.integer | null',
+  'snippet_repositories_checksum_total_count?': 'number.integer | null',
+  'snippet_repositories_checksummed_count?': 'number.integer | null',
+  'snippet_repositories_checksum_failed_count?': 'number.integer | null',
+  'snippet_repositories_synced_count?': 'number.integer | null',
+  'snippet_repositories_failed_count?': 'number.integer | null',
+  'snippet_repositories_registry_count?': 'number.integer | null',
+  'snippet_repositories_verification_total_count?': 'number.integer | null',
+  'snippet_repositories_verified_count?': 'number.integer | null',
+  'snippet_repositories_verification_failed_count?': 'number.integer | null',
+  'snippet_repositories_oldest_unsynced_time?': 'number.integer | null',
+  'supply_chain_attestations_count?': 'number.integer | null',
+  'supply_chain_attestations_checksum_total_count?': 'number.integer | null',
+  'supply_chain_attestations_checksummed_count?': 'number.integer | null',
+  'supply_chain_attestations_checksum_failed_count?': 'number.integer | null',
+  'supply_chain_attestations_synced_count?': 'number.integer | null',
+  'supply_chain_attestations_failed_count?': 'number.integer | null',
+  'supply_chain_attestations_registry_count?': 'number.integer | null',
+  'supply_chain_attestations_verification_total_count?': 'number.integer | null',
+  'supply_chain_attestations_verified_count?': 'number.integer | null',
+  'supply_chain_attestations_verification_failed_count?': 'number.integer | null',
+  'supply_chain_attestations_oldest_unsynced_time?': 'number.integer | null',
+  'terraform_state_versions_count?': 'number.integer | null',
+  'terraform_state_versions_checksum_total_count?': 'number.integer | null',
+  'terraform_state_versions_checksummed_count?': 'number.integer | null',
+  'terraform_state_versions_checksum_failed_count?': 'number.integer | null',
+  'terraform_state_versions_synced_count?': 'number.integer | null',
+  'terraform_state_versions_failed_count?': 'number.integer | null',
+  'terraform_state_versions_registry_count?': 'number.integer | null',
+  'terraform_state_versions_verification_total_count?': 'number.integer | null',
+  'terraform_state_versions_verified_count?': 'number.integer | null',
+  'terraform_state_versions_verification_failed_count?': 'number.integer | null',
+  'terraform_state_versions_oldest_unsynced_time?': 'number.integer | null',
+  'uploads_count?': 'number.integer | null',
+  'uploads_checksum_total_count?': 'number.integer | null',
+  'uploads_checksummed_count?': 'number.integer | null',
+  'uploads_checksum_failed_count?': 'number.integer | null',
+  'uploads_synced_count?': 'number.integer | null',
+  'uploads_failed_count?': 'number.integer | null',
+  'uploads_registry_count?': 'number.integer | null',
+  'uploads_verification_total_count?': 'number.integer | null',
+  'uploads_verified_count?': 'number.integer | null',
+  'uploads_verification_failed_count?': 'number.integer | null',
+  'uploads_oldest_unsynced_time?': 'number.integer | null',
+  'user_permission_export_upload_uploads_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_checksum_total_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_checksummed_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_checksum_failed_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_synced_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_failed_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_registry_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_verification_total_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_verified_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_verification_failed_count?': 'number.integer | null',
+  'user_permission_export_upload_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'user_uploads_count?': 'number.integer | null',
+  'user_uploads_checksum_total_count?': 'number.integer | null',
+  'user_uploads_checksummed_count?': 'number.integer | null',
+  'user_uploads_checksum_failed_count?': 'number.integer | null',
+  'user_uploads_synced_count?': 'number.integer | null',
+  'user_uploads_failed_count?': 'number.integer | null',
+  'user_uploads_registry_count?': 'number.integer | null',
+  'user_uploads_verification_total_count?': 'number.integer | null',
+  'user_uploads_verified_count?': 'number.integer | null',
+  'user_uploads_verification_failed_count?': 'number.integer | null',
+  'user_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_checksum_total_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_checksummed_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_checksum_failed_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_synced_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_failed_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_registry_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_verification_total_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_verified_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_verification_failed_count?': 'number.integer | null',
+  'vulnerability_archive_export_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'vulnerability_export_part_uploads_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_checksum_total_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_checksummed_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_checksum_failed_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_synced_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_failed_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_registry_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_verification_total_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_verified_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_verification_failed_count?': 'number.integer | null',
+  'vulnerability_export_part_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'vulnerability_export_uploads_count?': 'number.integer | null',
+  'vulnerability_export_uploads_checksum_total_count?': 'number.integer | null',
+  'vulnerability_export_uploads_checksummed_count?': 'number.integer | null',
+  'vulnerability_export_uploads_checksum_failed_count?': 'number.integer | null',
+  'vulnerability_export_uploads_synced_count?': 'number.integer | null',
+  'vulnerability_export_uploads_failed_count?': 'number.integer | null',
+  'vulnerability_export_uploads_registry_count?': 'number.integer | null',
+  'vulnerability_export_uploads_verification_total_count?': 'number.integer | null',
+  'vulnerability_export_uploads_verified_count?': 'number.integer | null',
+  'vulnerability_export_uploads_verification_failed_count?': 'number.integer | null',
+  'vulnerability_export_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'vulnerability_remediation_uploads_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_checksum_total_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_checksummed_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_checksum_failed_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_synced_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_failed_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_registry_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_verification_total_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_verified_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_verification_failed_count?': 'number.integer | null',
+  'vulnerability_remediation_uploads_oldest_unsynced_time?': 'number.integer | null',
+  'git_fetch_event_count_weekly?': 'number.integer | null',
+  'git_push_event_count_weekly?': 'number.integer | null',
+  'proxy_remote_requests_event_count_weekly?': 'number.integer | null',
+  'proxy_local_requests_event_count_weekly?': 'number.integer | null',
   'repositories_checked_in_percentage?': 'string',
   'replication_slots_used_in_percentage?': 'string',
   'abuse_report_uploads_synced_in_percentage?': 'string',
@@ -4108,29 +4148,45 @@ export const APIEntitiesGeoNodeStatusSchema = type({
   'ai_vectorizable_file_uploads_oldest_unsynced_time?': 'number.integer | null',
   'ai_vectorizable_file_uploads_synced_in_percentage?': 'string',
   'ai_vectorizable_file_uploads_verified_in_percentage?': 'string',
-  'repositories_count?': 'string',
-  'replication_slots_count?': 'string',
-  'replication_slots_used_count?': 'string',
-  'healthy?': 'string',
+  'repositories_count?': 'number.integer',
+  'replication_slots_count?': 'number.integer | null',
+  'replication_slots_used_count?': 'number.integer | null',
+  'healthy?': 'boolean',
   'health?': 'string',
   'health_status?': 'string',
-  'missing_oauth_application?': 'string',
-  'db_replication_lag_seconds?': 'string',
-  'replication_slots_max_retained_wal_bytes?': 'string',
-  'repositories_checked_count?': 'string',
-  'repositories_checked_failed_count?': 'string',
-  'last_event_id?': 'string',
-  'last_event_timestamp?': 'string',
-  'cursor_last_event_id?': 'string',
-  'cursor_last_event_timestamp?': 'string',
-  'last_successful_status_check_timestamp?': 'string',
+  'missing_oauth_application?': 'boolean',
+  'db_replication_lag_seconds?': 'number.integer | null',
+  'replication_slots_max_retained_wal_bytes?': 'number.integer | null',
+  'repositories_checked_count?': 'number.integer | null',
+  'repositories_checked_failed_count?': 'number.integer | null',
+  'last_event_id?': type(
+    type('bigint | number.integer')
+      .or(/^-?\d+$/)
+      .pipe((data) => BigInt(data))
+      .narrow(
+        (data, ctx) =>
+          (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+      ),
+  ).or('null'),
+  'last_event_timestamp?': 'number.integer | null',
+  'cursor_last_event_id?': type(
+    type('bigint | number.integer')
+      .or(/^-?\d+$/)
+      .pipe((data) => BigInt(data))
+      .narrow(
+        (data, ctx) =>
+          (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+      ),
+  ).or('null'),
+  'cursor_last_event_timestamp?': 'number.integer | null',
+  'last_successful_status_check_timestamp?': 'number.integer | null',
   'version?': 'string',
   'revision?': 'string',
   'selective_sync_type?': 'string',
   'namespaces?': type(APIEntitiesNamespaceBasicSchema).array(),
   'updated_at?': 'string',
   'storage_shards?': type(StorageShardEntitySchema).array(),
-  'storage_shards_match?': 'string',
+  'storage_shards_match?': 'boolean',
   '_links?': type({ 'self?': 'string', 'node?': 'string' }),
 })
 
@@ -4398,6 +4454,19 @@ export const APIEntitiesRelatedEpicLinkSchema = type({
 })
 
 export type APIEntitiesRelatedEpicLinkSchema = typeof APIEntitiesRelatedEpicLinkSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesFeatureFlagSchema = type({
+  'id?': type('number.integer').describe('ID of the feature flag, unique across the instance.'),
+  'name?': type('string').describe('Name of the feature flag.'),
+  'active?': type('boolean').describe('Whether the feature flag is active.'),
+  'path?': type('string').describe('Relative path to the edit page of the feature flag.'),
+  'reference?': type('string').describe(
+    "Reference to the feature flag, using its internal ID. Includes the project path when the feature flag's project differs from the work item's namespace.",
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesFeatureFlagSchema =
+  typeof APIEntitiesWorkItemsFeaturesFeatureFlagSchema.infer
 
 export const APIEntitiesLabelBasicSchema = type({
   'id?': type('bigint | number.integer')
@@ -4704,22 +4773,24 @@ export const APIEntitiesExternalStatusCheckSchema = type({
 export type APIEntitiesExternalStatusCheckSchema = typeof APIEntitiesExternalStatusCheckSchema.infer
 
 export const DetailedStatusEntitySchema = type({
-  'icon?': 'string',
-  'text?': 'string',
-  'label?': 'string',
-  'group?': 'string',
-  'tooltip?': 'string',
-  'has_details?': 'boolean',
-  'details_path?': 'string',
-  'illustration?': type({}),
-  'favicon?': 'string',
+  'icon?': type('string').describe('Name of the status icon.'),
+  'text?': type('string').describe('Status text.'),
+  'label?': type('string').describe('Status label.'),
+  'group?': type('string').describe('Status group.'),
+  'tooltip?': type('string').describe('Status tooltip text.'),
+  'has_details?': type('boolean').describe('If `true`, a detailed view is available.'),
+  'details_path?': type('string').describe('Path to the detailed view.'),
+  'illustration?': type({}).describe(
+    'Illustration for the status, with `image`, `size`, `title` and `content`.',
+  ),
+  'favicon?': type('string').describe('Path to the status favicon.'),
   'action?': type({
-    'icon?': 'string',
-    'title?': 'string',
-    'path?': 'string',
-    'method?': 'string',
-    'button_title?': 'string',
-    'confirmation_message?': 'string',
+    'icon?': type('string').describe('Icon of the action.'),
+    'title?': type('string').describe('Title of the action.'),
+    'path?': type('string').describe('Path of the action.'),
+    'method?': type('string').describe('HTTP method of the action.'),
+    'button_title?': type('string').describe('Button title of the action.'),
+    'confirmation_message?': type('string').describe('Confirmation message of the action.'),
   }),
 })
 
@@ -4920,7 +4991,7 @@ export const APIEntitiesMergeRequestSchema = type({
   'prepared_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
   ).describe(
-    'Timestamp of when the merge request was prepared. Set one time, after the diff is created, pipeline creation and the mergeability check are started, Git LFS objects are linked, and notifications are sent. Not updated when more changes are added.',
+    'Timestamp of when the merge request was prepared. Set one time, after the diff is created and Git LFS objects are linked. Pipeline creation, the mergeability check, and notifications can still be running in the background when it is set. To check pipeline creation and mergeability, use `detailed_merge_status`, and `head_pipeline` when retrieving a single merge request. Not updated when more changes are added.',
   ),
   'allow_collaboration?': type('boolean').describe(
     'If `true`, the fork allows commits from members who can merge to the target branch. Returned only for merge requests from forks.',
@@ -7110,6 +7181,7 @@ export const APIEntitiesApplicationSettingSchema = type({
   'merge_request_diffs_page_request_limit?': 'string',
   'merge_request_diff_resources_request_limit?': 'string',
   'graphql_participant_fields_request_limit?': 'string',
+  'participant_walk_seconds_limit?': 'string',
   'work_item_hierarchy_add_children_limit?': 'string',
   'work_item_move_limit?': 'string',
   'work_item_update_limit?': 'string',
@@ -7837,6 +7909,906 @@ export const APIEntitiesWikiAttachmentSchema = type({
 })
 
 export type APIEntitiesWikiAttachmentSchema = typeof APIEntitiesWikiAttachmentSchema.infer
+
+export const APIEntitiesWorkItemsEmailParticipantSchema = type({
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('ID of the email participant.'),
+  'email?': type('string').describe(
+    "Email address of the participant. Obfuscated unless the current user has at least the Reporter role in the work item's project. Always obfuscated for work items in groups.",
+  ),
+  'created_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Time the email participant was added to the work item.'),
+  'updated_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Time the email participant was last updated.'),
+})
+
+export type APIEntitiesWorkItemsEmailParticipantSchema =
+  typeof APIEntitiesWorkItemsEmailParticipantSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesRelatedBranchSchema = type({
+  'name?': type('string').describe(
+    'Name of the branch. Starts with the work item IID followed by a hyphen.',
+  ),
+  'compare_path?': type('string').describe(
+    "Path to compare the branch with the project's default branch.",
+  ),
+  'pipeline_status?': DetailedStatusEntitySchema.describe(
+    'Status of the latest pipeline for the branch. Null if the branch has no pipeline or the current user cannot view it. A fine-grained token without Pipeline: Read on the project gets the status an anonymous user would see.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesRelatedBranchSchema =
+  typeof APIEntitiesWorkItemsFeaturesRelatedBranchSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema = type({
+  'id?': type('number.integer').describe(
+    'ID of the link between the work item and the closing merge request. Not the merge request ID.',
+  ),
+  'from_mr_description?': type('boolean').describe(
+    'Whether the link comes from a closing pattern, such as `Closes #1`, in the merge request description. False if a user linked the merge request manually.',
+  ),
+  'merge_request?': APIEntitiesMergeRequestBasicSchema.describe(
+    'Merge request that closes the work item when merged.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema =
+  typeof APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema.infer
+
+export const APIEntitiesAwardEmojiSchema = type({
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  'name?': 'string',
+  'user?': APIEntitiesUserBasicSchema,
+  'created_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ),
+  'updated_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ),
+  'awardable_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  'awardable_type?': 'string',
+  'url?': 'string',
+})
+
+export type APIEntitiesAwardEmojiSchema = typeof APIEntitiesAwardEmojiSchema.infer
+
+export const APIEntitiesWorkItemsLinkedResourceSchema = type({
+  'url?': type('string').describe('URL of a Zoom meeting linked to the work item.'),
+})
+
+export type APIEntitiesWorkItemsLinkedResourceSchema =
+  typeof APIEntitiesWorkItemsLinkedResourceSchema.infer
+
+export const APIEntitiesWorkItemsAuthorSchema = type({
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('ID of the user.'),
+  'username?': type('string').describe('Username of the user.'),
+  'public_email?': type('string').describe('Public email address of the user.'),
+  'name?': type('string').describe(
+    "Name of the user. For a bot user, `****` if the current user cannot read the bot's project or group.",
+  ),
+  'state?': type('string').describe(
+    'State of the user account. Possible values: `active`, `blocked`, `ldap_blocked`, `blocked_pending_approval`, `banned`, or `deactivated`.',
+  ),
+  'locked?': type('boolean').describe(
+    'If `true`, the user account is locked, and the user cannot sign in until the lock expires or an administrator unlocks the account.',
+  ),
+  'avatar_url?': type('string').describe("URL of the user's avatar."),
+  'avatar_path?': 'string',
+  'custom_attributes?': type(APIEntitiesCustomAttributeSchema).array(),
+  'web_url?': type('string').describe("URL of the user's profile."),
+  'web_path?': type('string').describe("Path of the user's profile, without the GitLab host."),
+})
+
+export type APIEntitiesWorkItemsAuthorSchema = typeof APIEntitiesWorkItemsAuthorSchema.infer
+
+export const APIEntitiesWorkItemsTypeSchema = type({
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('ID of the work item type.'),
+  'name?': type('string').describe('Name of the work item type, for example `Issue`.'),
+  'icon_name?': type('string').describe('Name of the icon for the work item type.'),
+})
+
+export type APIEntitiesWorkItemsTypeSchema = typeof APIEntitiesWorkItemsTypeSchema.infer
+
+export const APIEntitiesWorkItemsPermissionsSchema = type({
+  'read_work_item?': type('boolean').describe('Whether the current user can view the work item.'),
+  'update_work_item?': type('boolean').describe(
+    'Whether the current user can edit the work item, for example its title and description.',
+  ),
+  'delete_work_item?': type('boolean').describe(
+    'Whether the current user can delete the work item.',
+  ),
+  'admin_work_item?': type('boolean').describe(
+    'Whether the current user can manage the work item, for example set its weight, iteration, health status, or severity.',
+  ),
+  'admin_parent_link?': type('boolean').describe(
+    'Whether the current user can add or remove the parent and child items of the work item.',
+  ),
+  'set_work_item_metadata?': type('boolean').describe(
+    'Whether the current user can set metadata on the work item, for example assignees, start and due dates, and status.',
+  ),
+  'create_note?': type('boolean').describe(
+    'Whether the current user can comment on the work item.',
+  ),
+  'admin_work_item_link?': type('boolean').describe(
+    'Whether the current user can add or remove links between the work item and related items.',
+  ),
+  'mark_note_as_internal?': type('boolean').describe(
+    'Whether the current user can make comments on the work item internal.',
+  ),
+  'report_spam?': type('boolean').describe(
+    'Whether the current user can report the work item as spam to Akismet. True only for administrators, when Akismet is enabled and the work item has user agent details that were not submitted yet.',
+  ),
+  'move_work_item?': type('boolean').describe(
+    'Whether the current user can move the work item to another project, or to another group for group work items. False for work item types other than issue, incident, ticket, test case, and epic.',
+  ),
+  'clone_work_item?': type('boolean').describe(
+    'Whether the current user can copy the work item to another project, or to another group for group work items. False for work item types other than issue, incident, ticket, test case, and epic.',
+  ),
+  'summarize_comments?': type('boolean').describe(
+    'Whether the current user can generate an AI summary of the comments on the work item.',
+  ),
+})
+
+export type APIEntitiesWorkItemsPermissionsSchema =
+  typeof APIEntitiesWorkItemsPermissionsSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesDescriptionSchema = type({
+  'description?': type('string').describe(
+    'Description of the work item in Markdown. Null or empty if the work item has no description.',
+  ),
+  'description_html?': type('string').describe(
+    'Description of the work item rendered as HTML. Empty if the work item has no description.',
+  ),
+  'edited?': type('boolean').describe(
+    'Whether the description was edited since the work item was created.',
+  ),
+  'last_edited_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Time the description was last edited. Null if it was never edited.'),
+  'last_edited_by?': APIEntitiesUserBasicSchema.describe(
+    'User who last edited the description. Null if the description was not edited. A ghost user if the editor was deleted.',
+  ),
+  'task_completion_status?': APIEntitiesTaskCompletionStatusSchema.describe(
+    'Number of task list items in the description, and how many of them are completed.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesDescriptionSchema =
+  typeof APIEntitiesWorkItemsFeaturesDescriptionSchema.infer
+
+export const APIEntitiesWorkItemsLabelSchema = type({
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('ID of the label.'),
+  'title?': type('string').describe('Title of the label.'),
+  'description?': type('string').describe(
+    'Description of the label. Null or empty if the label has no description.',
+  ),
+  'color?': type('string').describe(
+    'Background color of the label, as a hex code. Defaults to `#6699cc` if no color is set.',
+  ),
+  'text_color?': type('string').describe(
+    'Text color that contrasts with the label color: `#1F1E24` for a light color, `#FFFFFF` for a dark color.',
+  ),
+})
+
+export type APIEntitiesWorkItemsLabelSchema = typeof APIEntitiesWorkItemsLabelSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesLabelsSchema = type({
+  'allows_scoped_labels?': type('boolean').describe(
+    'Whether scoped labels are available in the project or group. With scoped labels, a work item can have only one label per key, such as one `priority::` label.',
+  ),
+  'labels?': type(APIEntitiesWorkItemsLabelSchema)
+    .array()
+    .describe('Labels applied to the work item. Empty if it has no labels.'),
+})
+
+export type APIEntitiesWorkItemsFeaturesLabelsSchema =
+  typeof APIEntitiesWorkItemsFeaturesLabelsSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema = type({
+  'id?': type('number.integer').describe('ID of the work item, unique across the instance.'),
+  'global_id?': type('string').describe('Global ID of the work item, as used by the GraphQL API.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the work item, unique within its project or group. Used in work item URLs.',
+  ),
+  'title?': type('string').describe('Title of the work item.'),
+  'title_html?': type('string').describe('Title of the work item rendered as HTML.'),
+  'state?': type('string').describe('State of the work item: `opened` or `closed`.'),
+  'confidential?': type('boolean').describe(
+    'Whether the work item is confidential. Confidential work items are visible only to the author, assignees, and members with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role.',
+  ),
+  'work_item_type?': APIEntitiesWorkItemsTypeSchema.describe(
+    'Type of the work item, for example issue, task, or epic.',
+  ),
+  'reference?': type('string').describe(
+    'Full reference of the work item, including the path of its project or group.',
+  ),
+  'web_url?': type('string').describe('URL of the work item.'),
+  'web_path?': type('string').describe('Path of the work item, without the GitLab host.'),
+})
+
+export type APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema =
+  typeof APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesStartAndDueDateSchema = type({
+  'start_date?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe(
+    'Start date of the work item. When `roll_up` is `true` and the dates are not fixed, this is the earliest start date of its child items and their milestones. Null if no start date is set.',
+  ),
+  'due_date?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe(
+    'Due date of the work item. When `roll_up` is `true` and the dates are not fixed, this is the latest due date of its child items and their milestones. Null if no due date is set.',
+  ),
+  'roll_up?': type('boolean').describe(
+    'Whether the start and due dates can be inherited from child items and their milestones. True if the work item type can have child items and date roll-up is available.',
+  ),
+  'is_fixed?': type('boolean').describe(
+    'Whether the dates are set on the work item itself instead of rolled up from its child work items and their milestones. Always `true` for work item types that cannot have children.',
+  ),
+  'start_date_sourcing_work_item?': APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema.describe(
+    'Child work item whose start date is used as the rolled-up start date. Null if the dates are fixed, the start date does not come from a child work item, or the current user cannot view the work item.',
+  ),
+  'start_date_sourcing_milestone?': APIEntitiesMilestoneSchema.describe(
+    'Milestone of a child work item whose start date is used as the rolled-up start date. Null if the dates are fixed, the start date does not come from a milestone, or the current user cannot view the milestone.',
+  ),
+  'due_date_sourcing_work_item?': APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema.describe(
+    'Child work item whose due date is used as the rolled-up due date. Null if the dates are fixed, the due date does not come from a child work item, or the current user cannot view the work item.',
+  ),
+  'due_date_sourcing_milestone?': APIEntitiesMilestoneSchema.describe(
+    'Milestone of a child work item whose due date is used as the rolled-up due date. Null if the dates are fixed, the due date does not come from a milestone, or the current user cannot view the milestone.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesStartAndDueDateSchema =
+  typeof APIEntitiesWorkItemsFeaturesStartAndDueDateSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesDesignsDesignCollectionSchema = type({
+  'copy_state?': type("'ready' | 'in_progress' | 'error'").describe(
+    'State of copying designs into this work item after it was moved or cloned: `ready` if no copy is running, `in_progress` while designs are being copied, or `error` if the copy failed.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesDesignsDesignCollectionSchema =
+  typeof APIEntitiesWorkItemsFeaturesDesignsDesignCollectionSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesDesignsSchema = type({
+  'design_collection?': APIEntitiesWorkItemsFeaturesDesignsDesignCollectionSchema.describe(
+    'Design collection of the work item.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesDesignsSchema =
+  typeof APIEntitiesWorkItemsFeaturesDesignsSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesTimeTrackingHumanReadableAttributesSchema = type({
+  'time_estimate?': type('string').describe(
+    'Time estimate in human-readable format, such as `3h 30m`. Null if the estimate is 0.',
+  ),
+  'total_time_spent?': type('string').describe(
+    'Total time spent in human-readable format, such as `1h 15m`. Null if the total is 0.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesTimeTrackingHumanReadableAttributesSchema =
+  typeof APIEntitiesWorkItemsFeaturesTimeTrackingHumanReadableAttributesSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesTimeTrackingTimelogSchema = type({
+  'id?': type('number.integer').describe('ID of the time log.'),
+  'spent_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe(
+    'When the time was spent. Defaults to when the time log was created if no date was given.',
+  ),
+  'time_spent?': type('number.integer').describe(
+    'Time logged, in seconds. Negative if the log subtracts time.',
+  ),
+  'user?': APIEntitiesUserBasicSchema.describe('User who logged the time.'),
+  'summary?': type('string').describe('Summary of the time log. Null if none was given.'),
+})
+
+export type APIEntitiesWorkItemsFeaturesTimeTrackingTimelogSchema =
+  typeof APIEntitiesWorkItemsFeaturesTimeTrackingTimelogSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesTimeTrackingSchema = type({
+  'time_estimate?': type('number.integer').describe(
+    'Time estimate, in seconds. 0 if no estimate is set.',
+  ),
+  'total_time_spent?': type('number.integer').describe(
+    'Total time spent, in seconds: the sum of `time_spent` across all `timelogs`.',
+  ),
+  'human_readable_attributes?':
+    APIEntitiesWorkItemsFeaturesTimeTrackingHumanReadableAttributesSchema.describe(
+      'Time estimate and total time spent in human-readable format. A day is 8 hours and a month is 20 days. Only hours are used if the instance limits time tracking units to hours.',
+    ),
+  'timelogs?': type(APIEntitiesWorkItemsFeaturesTimeTrackingTimelogSchema)
+    .array()
+    .describe(
+      'All time logs of the work item, in no guaranteed order. Empty if no time is logged.',
+    ),
+})
+
+export type APIEntitiesWorkItemsFeaturesTimeTrackingSchema =
+  typeof APIEntitiesWorkItemsFeaturesTimeTrackingSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesErrorTrackingSchema = type({
+  'identifier?': type('number.integer').describe(
+    'ID of the Sentry issue (error) linked to the work item. Null if the work item is not linked to a Sentry error.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesErrorTrackingSchema =
+  typeof APIEntitiesWorkItemsFeaturesErrorTrackingSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesHierarchyParentSchema = type({
+  'id?': type('number.integer').describe('ID of the work item, unique across the instance.'),
+  'global_id?': type('string').describe('Global ID of the work item, as used by the GraphQL API.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the work item, unique within its project or group. Used in work item URLs.',
+  ),
+  'title?': type('string').describe('Title of the work item.'),
+  'title_html?': type('string').describe('Title of the work item rendered as HTML.'),
+  'state?': type('string').describe('State of the work item: `opened` or `closed`.'),
+  'confidential?': type('boolean').describe(
+    'Whether the work item is confidential. Confidential work items are visible only to the author, assignees, and members with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role.',
+  ),
+  'work_item_type?': APIEntitiesWorkItemsTypeSchema.describe(
+    'Type of the work item, for example issue, task, or epic.',
+  ),
+  'reference?': type('string').describe(
+    'Full reference of the work item, including the path of its project or group.',
+  ),
+  'web_url?': type('string').describe('URL of the work item.'),
+  'web_path?': type('string').describe('Path of the work item, without the GitLab host.'),
+  'namespace?': APIEntitiesNamespaceBasicSchema.describe(
+    'Project or group namespace the parent work item belongs to.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesHierarchyParentSchema =
+  typeof APIEntitiesWorkItemsFeaturesHierarchyParentSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesHierarchySchema = type({
+  'parent?': APIEntitiesWorkItemsFeaturesHierarchyParentSchema.describe(
+    'Parent of the work item. Null if the work item has no parent, or if the current user cannot view the parent.',
+  ),
+  'has_parent?': type('boolean').describe(
+    'Whether the work item has a parent. Can be `true` even if the current user cannot view the parent.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesHierarchySchema =
+  typeof APIEntitiesWorkItemsFeaturesHierarchySchema.infer
+
+export const APIEntitiesWorkItemsFeaturesAwardEmojiSchema = type({
+  'upvotes?': type('number.integer').describe(
+    'Number of upvotes (thumbs up emoji reactions) on the work item.',
+  ),
+  'downvotes?': type('number.integer').describe(
+    'Number of downvotes (thumbs down emoji reactions) on the work item.',
+  ),
+  'new_custom_emoji_path?': type('string').describe(
+    "Path to the page for adding a custom emoji to the work item's group. Null if the work item is not in a group or the current user cannot create custom emoji there.",
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesAwardEmojiSchema =
+  typeof APIEntitiesWorkItemsFeaturesAwardEmojiSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesDevelopmentSchema = type({
+  'closing_merge_requests_count?': type('number.integer').describe(
+    'Number of merge requests, in any state, that close the work item when merged. Excludes merge requests in projects where merge requests are disabled or private, unless the current user has at least the Reporter role there.',
+  ),
+  'will_auto_close_by_merge_request?': type('boolean').describe(
+    'Whether merging an open merge request closes the work item. True if the work item is open, belongs to a project that closes referenced issues automatically, and has at least one open closing merge request, even one the current user cannot see. Can be `true` when `closing_merge_requests_count` is 0.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesDevelopmentSchema =
+  typeof APIEntitiesWorkItemsFeaturesDevelopmentSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesNotificationsSchema = type({
+  'subscribed?': type('boolean').describe(
+    'Whether the current user gets notifications about the work item. An explicit subscribe or unsubscribe takes priority. Otherwise, `true` for the author and assignees. When one work item is returned, also `true` if the user commented, was mentioned, or reacted with an emoji. False if unauthenticated.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesNotificationsSchema =
+  typeof APIEntitiesWorkItemsFeaturesNotificationsSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesColorSchema = type({
+  'color?': type('string').describe(
+    'Color of the work item as a hex code. Defaults to `#1068bf` if no color is set.',
+  ),
+  'text_color?': type("'#1F1E24' | '#FFFFFF'").describe(
+    'Text color that contrasts with `color`: `#1F1E24` for a light color, `#FFFFFF` for a dark color.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesColorSchema =
+  typeof APIEntitiesWorkItemsFeaturesColorSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesProgressSchema = type({
+  'progress?': type('number.integer').describe(
+    "Progress as a percentage from 0 to 100, calculated from where `current_value` lies between `start_value` and `end_value`. When a child work item's progress changes, it is set to the average progress of all child work items, counting children without progress as 0. Null if progress was never set.",
+  ),
+  'updated_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Time the progress or its values were last changed. Null if progress was never set.'),
+  'current_value?': type('number.integer').describe(
+    'Current value. If it is outside the range from `start_value` to `end_value`, progress is capped at 0 or 100. Null if progress was never set.',
+  ),
+  'start_value?': type('number.integer').describe(
+    'Value at which progress is 0. Defaults to 0. Null if progress was never set.',
+  ),
+  'end_value?': type('number.integer').describe(
+    'Value at which progress is 100. Defaults to 100. Null if progress was never set.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesProgressSchema =
+  typeof APIEntitiesWorkItemsFeaturesProgressSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesIterationSchema = type({
+  'iteration?': APIEntitiesIterationSchema.describe(
+    'Iteration the work item is assigned to. Null if none is assigned or the current user cannot view it.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesIterationSchema =
+  typeof APIEntitiesWorkItemsFeaturesIterationSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesHealthStatusSchema = type({
+  'health_status?': type("'on_track' | 'needs_attention' | 'at_risk'").describe(
+    'Health status of the work item: `on_track`, `needs_attention`, or `at_risk`. Null if not set.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesHealthStatusSchema =
+  typeof APIEntitiesWorkItemsFeaturesHealthStatusSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesWeightSchema = type({
+  'weight?': type('number.integer').describe('Weight of the work item. Null if not set.'),
+  'rolled_up_weight?': type('number.integer').describe(
+    'Total weight of the child work items, open and closed. A child that has its own rolled-up weight counts with that instead of its own weight. Null if no child has a weight or the rollup has not been calculated.',
+  ),
+  'rolled_up_completed_weight?': type('number.integer').describe(
+    'Part of `rolled_up_weight` that is completed. A closed child counts with its rolled-up weight, or its own weight if it has none. An open child counts with its own `rolled_up_completed_weight`. 0 if nothing is completed. Null if the rollup has not been calculated.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesWeightSchema =
+  typeof APIEntitiesWorkItemsFeaturesWeightSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesRequirementLegacySchema = type({
+  'legacy_iid?': type('number.integer').describe(
+    'Internal ID of the legacy requirement linked to the work item. Null if none is linked.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesRequirementLegacySchema =
+  typeof APIEntitiesWorkItemsFeaturesRequirementLegacySchema.infer
+
+export const APIEntitiesWorkItemsFeaturesStatusStatusObjectSchema = type({
+  'id?': type('string').describe(
+    'Global ID of the status. Shows whether the status is a default or a custom status.',
+  ),
+  'name?': type('string').describe('Name of the status.'),
+  'icon_name?': type(
+    "'status-neutral' | 'status-waiting' | 'status-running' | 'status-success' | 'status-cancelled'",
+  ).describe('Name of the icon for the status, set by its category.'),
+  'color?': type('string').describe('Color of the status as a hex code.'),
+  'position?': type('number.integer').describe(
+    'Position of the status in its category. Always 0 for custom statuses.',
+  ),
+  'description?': type('string').describe(
+    'Description of the status. Always null for default statuses.',
+  ),
+  'category?': type("'triage' | 'to_do' | 'in_progress' | 'done' | 'canceled'").describe(
+    'Category of the status. Open categories are `triage`, `to_do`, and `in_progress`. Closed categories are `done` and `canceled`.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesStatusStatusObjectSchema =
+  typeof APIEntitiesWorkItemsFeaturesStatusStatusObjectSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesStatusSchema = type({
+  'status?': APIEntitiesWorkItemsFeaturesStatusStatusObjectSchema.describe(
+    "Current status of the work item. If none is set, the lifecycle's open or closed default status, depending on the work item's state. Null if the work item type has no status lifecycle.",
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesStatusSchema =
+  typeof APIEntitiesWorkItemsFeaturesStatusSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesVerificationStatusSchema = type({
+  'verification_status?': type("'satisfied' | 'failed' | 'unverified'").describe(
+    "Result of the requirement's latest test report: `satisfied` if it passed, `failed` if it failed, or `unverified` if there is no test report.",
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesVerificationStatusSchema =
+  typeof APIEntitiesWorkItemsFeaturesVerificationStatusSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesLinkedItemsSchema = type({
+  'blocking_count?': type('number.integer').describe('Number of work items this work item blocks.'),
+  'blocked_by_count?': type('number.integer').describe(
+    'Number of work items that block this work item.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesLinkedItemsSchema =
+  typeof APIEntitiesWorkItemsFeaturesLinkedItemsSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesAgentPlanSchema = type({
+  'ai_planning_enabled?': 'boolean',
+  'has_content?': 'boolean',
+  'readiness_score?': type('number.integer').describe(
+    'Readiness score of the agent plan, from 0 to 100. Requires the `workplan` feature flag for the root namespace.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesAgentPlanSchema =
+  typeof APIEntitiesWorkItemsFeaturesAgentPlanSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema = type({
+  'id?': type('number.integer').describe('ID of the select option.'),
+  'value?': type('string').describe('Text of the select option.'),
+})
+
+export type APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema =
+  typeof APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldSchema = type({
+  'id?': type('number.integer').describe('ID of the custom field.'),
+  'name?': type('string').describe('Name of the custom field.'),
+  'field_type?': type("'single_select' | 'multi_select' | 'number' | 'text' | 'date'").describe(
+    'Type of the custom field. Select fields return their value in `selected_options`, other types in `value`.',
+  ),
+  'active?': type('boolean').describe(
+    'Whether the custom field is active, that is, not archived. Always `true` in work item responses, which list only active fields.',
+  ),
+  'created_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Time the custom field was created.'),
+  'updated_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Time the custom field was last updated.'),
+  'created_by?': APIEntitiesUserBasicSchema.describe(
+    'User who created the custom field. Null if unknown.',
+  ),
+  'updated_by?': APIEntitiesUserBasicSchema.describe(
+    'User who last updated the custom field. Null if it was never updated or the user is unknown.',
+  ),
+  'select_options?': type(APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema)
+    .array()
+    .describe('Options of a select field, in display order. Omitted for other field types.'),
+  'work_item_types?': type(APIEntitiesWorkItemsTypeSchema)
+    .array()
+    .describe('Work item types the custom field is available for, sorted by name.'),
+})
+
+export type APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldSchema =
+  typeof APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValueSchema = type({
+  'custom_field?': APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldSchema.describe(
+    'Custom field the value is for.',
+  ),
+  'value?': type('string').describe(
+    'Value of a number, text, or date field: a number, a string, or a date in `YYYY-MM-DD` format. Null if not set. Omitted for select fields.',
+  ),
+  'selected_options?': type(APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema)
+    .array()
+    .describe(
+      'Selected options of a `single_select` or `multi_select` field, in display order. Null if no option is selected. Omitted for other field types.',
+    ),
+})
+
+export type APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValueSchema =
+  typeof APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValueSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesCustomFieldsSchema = type({
+  'custom_field_values?': type(APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValueSchema)
+    .array()
+    .describe(
+      "Active custom fields of the top-level group that are available for the work item's type, each with its value on this work item. Includes fields that have no value.",
+    ),
+})
+
+export type APIEntitiesWorkItemsFeaturesCustomFieldsSchema =
+  typeof APIEntitiesWorkItemsFeaturesCustomFieldsSchema.infer
+
+export const APIEntitiesWorkItemsFeaturesEntitySchema = type({
+  'description?': APIEntitiesWorkItemsFeaturesDescriptionSchema.describe(
+    'Description of the work item, its edit history, and task list progress.',
+  ),
+  'assignees?': type(APIEntitiesUserBasicSchema)
+    .array()
+    .describe('Users assigned to the work item. Empty if no one is assigned.'),
+  'labels?': APIEntitiesWorkItemsFeaturesLabelsSchema.describe(
+    'Labels applied to the work item, and whether scoped labels are available.',
+  ),
+  'milestone?': APIEntitiesMilestoneSchema.describe(
+    'Milestone the work item belongs to. Null if no milestone is set.',
+  ),
+  'start_and_due_date?': APIEntitiesWorkItemsFeaturesStartAndDueDateSchema.describe(
+    'Start and due dates of the work item, and whether they roll up from child items.',
+  ),
+  'designs?': APIEntitiesWorkItemsFeaturesDesignsSchema.describe(
+    'State of the design collection attached to the work item.',
+  ),
+  'time_tracking?': APIEntitiesWorkItemsFeaturesTimeTrackingSchema.describe(
+    'Time estimate, total time spent, and time logs of the work item.',
+  ),
+  'error_tracking?': APIEntitiesWorkItemsFeaturesErrorTrackingSchema.describe(
+    'Sentry error linked to the work item.',
+  ),
+  'hierarchy?': APIEntitiesWorkItemsFeaturesHierarchySchema.describe(
+    'Parent of the work item and whether it has a parent.',
+  ),
+  'award_emoji?': APIEntitiesWorkItemsFeaturesAwardEmojiSchema.describe(
+    'Number of upvotes and downvotes on the work item.',
+  ),
+  'development?': APIEntitiesWorkItemsFeaturesDevelopmentSchema.describe(
+    'Number of merge requests that close the work item, and whether merging one closes it.',
+  ),
+  'notifications?': APIEntitiesWorkItemsFeaturesNotificationsSchema.describe(
+    'Whether the current user receives notifications for the work item.',
+  ),
+  'color?': APIEntitiesWorkItemsFeaturesColorSchema.describe(
+    'Display color of the work item. Premium and Ultimate only.',
+  ),
+  'progress?': APIEntitiesWorkItemsFeaturesProgressSchema.describe(
+    'Progress of the work item toward a target value. Ultimate only.',
+  ),
+  'iteration?': APIEntitiesWorkItemsFeaturesIterationSchema.describe(
+    'Iteration the work item is assigned to. Premium and Ultimate only.',
+  ),
+  'health_status?': APIEntitiesWorkItemsFeaturesHealthStatusSchema.describe(
+    'Health status of the work item. Ultimate only.',
+  ),
+  'weight?': APIEntitiesWorkItemsFeaturesWeightSchema.describe(
+    'Weight of the work item and the weight rolled up from its child work items. Premium and Ultimate only.',
+  ),
+  'requirement_legacy?': APIEntitiesWorkItemsFeaturesRequirementLegacySchema.describe(
+    'Legacy requirement linked to the requirement work item. Ultimate only.',
+  ),
+  'status?': APIEntitiesWorkItemsFeaturesStatusSchema.describe(
+    'Status of the work item. Premium and Ultimate only.',
+  ),
+  'verification_status?': APIEntitiesWorkItemsFeaturesVerificationStatusSchema.describe(
+    'Verification status of the requirement, from its latest test report. Ultimate only.',
+  ),
+  'linked_items?': APIEntitiesWorkItemsFeaturesLinkedItemsSchema.describe(
+    'Counts of blocking links. Blocking links are available in Premium and Ultimate only. To list the linked items, use the `linked_items` endpoint.',
+  ),
+  'agent_plan?': APIEntitiesWorkItemsFeaturesAgentPlanSchema,
+  'custom_fields?': APIEntitiesWorkItemsFeaturesCustomFieldsSchema.describe(
+    'Custom fields available for the work item type and their values on this work item. Premium and Ultimate only.',
+  ),
+})
+
+export type APIEntitiesWorkItemsFeaturesEntitySchema =
+  typeof APIEntitiesWorkItemsFeaturesEntitySchema.infer
+
+export const APIEntitiesWorkItemsLinkedWorkItemSchema = type({
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('ID of the work item, unique across the instance.'),
+  'global_id?': type('string').describe('Global ID of the work item, as used by the GraphQL API.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the work item, unique within its project or group. Used in work item URLs.',
+  ),
+  'title?': 'string',
+  'state?': type('string').describe('State of the work item: `opened` or `closed`.'),
+  'confidential?': type('boolean').describe(
+    'Whether the work item is confidential. Confidential work items are visible only to the author, assignees, and members with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role.',
+  ),
+  'imported?': type('boolean').describe('Whether the work item was created by an import.'),
+  'hidden?': type('boolean').describe(
+    'Whether the work item is hidden because its author is banned.',
+  ),
+  'lock_version?': type('number.integer').describe(
+    'Lock version of the work item. Incremented each time the work item is updated.',
+  ),
+  'created_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ),
+  'updated_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ),
+  'closed_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Time the work item was closed. Null if the work item is open.'),
+  'title_html?': type('string').describe('Title of the work item rendered as HTML.'),
+  'author?': APIEntitiesWorkItemsAuthorSchema,
+  'external_author?': type('string').describe(
+    'Email address of the non-GitLab user who created the work item through Service Desk. Obfuscated for users without at least the Reporter role. Null if not created through Service Desk.',
+  ),
+  'closed_by?': APIEntitiesWorkItemsAuthorSchema.describe(
+    'User who closed the work item. Null if the work item is open or the user is unknown.',
+  ),
+  'work_item_type?': APIEntitiesWorkItemsTypeSchema.describe(
+    'Type of the work item, for example issue, task, or epic.',
+  ),
+  'namespace?': APIEntitiesNamespaceBasicSchema.describe(
+    'Project or group namespace the work item belongs to.',
+  ),
+  'create_note_email?': type('string').describe(
+    'Email address the current user can send email to, in order to add a comment to the work item. Null if adding comments by email is not available, for example for work items in groups, when the token does not have the `api` scope, for CI/CD job tokens, or when a fine-grained personal access token cannot add comments to work items in the project.',
+  ),
+  'duplicated_to_work_item_url?': type('string').describe(
+    'URL of the work item this work item was marked as a duplicate of. Null if it is not a duplicate, or if the current user cannot view that work item.',
+  ),
+  'moved_to_work_item_url?': type('string').describe(
+    'URL of the work item this work item was moved to. Null if it was not moved, or if the current user cannot view that work item.',
+  ),
+  'moved_to_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  'reference?': type('string').describe(
+    'Full reference of the work item, including the path of its project or group.',
+  ),
+  'web_url?': type('string').describe('URL of the work item.'),
+  'web_path?': type('string').describe('Path of the work item, without the GitLab host.'),
+  'user_permissions?': APIEntitiesWorkItemsPermissionsSchema.describe(
+    "Actions the current user can perform on the work item. Does not take the token's scopes or permissions into account. For example, a token with only the `read_api` scope can show `update_work_item: true`, but cannot update the work item.",
+  ),
+  'user_discussions_count?': type('number.integer').describe(
+    'Number of discussions on the work item, not counting system notes.',
+  ),
+  'has_children?': type('boolean').describe(
+    'Whether the work item has child items. Can be `true` when the current user cannot view any of the children.',
+  ),
+  'features?': APIEntitiesWorkItemsFeaturesEntitySchema,
+  'link_id?': type('number.integer').describe('ID of the link between the two work items.'),
+  'link_type?': type("'relates_to' | 'blocks' | 'is_blocked_by'").describe(
+    'Type of link, from the side of the work item in the request. For example, `blocks` means the requested work item blocks this linked item.',
+  ),
+  'link_created_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Time the link was created.'),
+  'link_updated_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Time the link was last updated.'),
+})
+
+export type APIEntitiesWorkItemsLinkedWorkItemSchema =
+  typeof APIEntitiesWorkItemsLinkedWorkItemSchema.infer
+
+export const APIEntitiesWorkItemBasicSchema = type({
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('ID of the work item, unique across the instance.'),
+  'global_id?': type('string').describe('Global ID of the work item, as used by the GraphQL API.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the work item, unique within its project or group. Used in work item URLs.',
+  ),
+  'title?': 'string',
+  'state?': type('string').describe('State of the work item: `opened` or `closed`.'),
+  'confidential?': type('boolean').describe(
+    'Whether the work item is confidential. Confidential work items are visible only to the author, assignees, and members with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role.',
+  ),
+  'imported?': type('boolean').describe('Whether the work item was created by an import.'),
+  'hidden?': type('boolean').describe(
+    'Whether the work item is hidden because its author is banned.',
+  ),
+  'lock_version?': type('number.integer').describe(
+    'Lock version of the work item. Incremented each time the work item is updated.',
+  ),
+  'created_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ),
+  'updated_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ),
+  'closed_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Time the work item was closed. Null if the work item is open.'),
+  'title_html?': type('string').describe('Title of the work item rendered as HTML.'),
+  'author?': APIEntitiesWorkItemsAuthorSchema,
+  'external_author?': type('string').describe(
+    'Email address of the non-GitLab user who created the work item through Service Desk. Obfuscated for users without at least the Reporter role. Null if not created through Service Desk.',
+  ),
+  'closed_by?': APIEntitiesWorkItemsAuthorSchema.describe(
+    'User who closed the work item. Null if the work item is open or the user is unknown.',
+  ),
+  'work_item_type?': APIEntitiesWorkItemsTypeSchema.describe(
+    'Type of the work item, for example issue, task, or epic.',
+  ),
+  'namespace?': APIEntitiesNamespaceBasicSchema.describe(
+    'Project or group namespace the work item belongs to.',
+  ),
+  'create_note_email?': type('string').describe(
+    'Email address the current user can send email to, in order to add a comment to the work item. Null if adding comments by email is not available, for example for work items in groups, when the token does not have the `api` scope, for CI/CD job tokens, or when a fine-grained personal access token cannot add comments to work items in the project.',
+  ),
+  'duplicated_to_work_item_url?': type('string').describe(
+    'URL of the work item this work item was marked as a duplicate of. Null if it is not a duplicate, or if the current user cannot view that work item.',
+  ),
+  'moved_to_work_item_url?': type('string').describe(
+    'URL of the work item this work item was moved to. Null if it was not moved, or if the current user cannot view that work item.',
+  ),
+  'moved_to_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  'reference?': type('string').describe(
+    'Full reference of the work item, including the path of its project or group.',
+  ),
+  'web_url?': type('string').describe('URL of the work item.'),
+  'web_path?': type('string').describe('Path of the work item, without the GitLab host.'),
+  'user_permissions?': APIEntitiesWorkItemsPermissionsSchema.describe(
+    "Actions the current user can perform on the work item. Does not take the token's scopes or permissions into account. For example, a token with only the `read_api` scope can show `update_work_item: true`, but cannot update the work item.",
+  ),
+  'user_discussions_count?': type('number.integer').describe(
+    'Number of discussions on the work item, not counting system notes.',
+  ),
+  'has_children?': type('boolean').describe(
+    'Whether the work item has child items. Can be `true` when the current user cannot view any of the children.',
+  ),
+  'features?': APIEntitiesWorkItemsFeaturesEntitySchema,
+})
+
+export type APIEntitiesWorkItemBasicSchema = typeof APIEntitiesWorkItemBasicSchema.infer
 
 export const APIEntitiesCiRunnerRegistrationDetailsSchema = type({
   'id?': type('bigint | number.integer')
@@ -12696,7 +13668,7 @@ export const APIEntitiesMergeRequestChangesSchema = type({
   'prepared_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
   ).describe(
-    'Timestamp of when the merge request was prepared. Set one time, after the diff is created, pipeline creation and the mergeability check are started, Git LFS objects are linked, and notifications are sent. Not updated when more changes are added.',
+    'Timestamp of when the merge request was prepared. Set one time, after the diff is created and Git LFS objects are linked. Pipeline creation, the mergeability check, and notifications can still be running in the background when it is set. To check pipeline creation and mergeability, use `detailed_merge_status`, and `head_pipeline` when retrieving a single merge request. Not updated when more changes are added.',
   ),
   'allow_collaboration?': type('boolean').describe(
     'If `true`, the fork allows commits from members who can merge to the target branch. Returned only for merge requests from forks.',
@@ -15071,6 +16043,9 @@ export const APIEntitiesCiJobRequestResponseSchema = type({
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
     ),
   'token?': 'string',
+  'job_scoped_runner_token?': type('string').describe(
+    'Token issued for this job. Absent unless the runner supports `job_scoped_runner_token` and the `ci_job_scoped_runner_token` feature flag is enabled for the runner.',
+  ),
   'allow_git_fetch?': 'boolean',
   'job_info?': APIEntitiesCiJobRequestJobInfoSchema,
   'git_info?': APIEntitiesCiJobRequestGitInfoSchema,
@@ -15612,35 +16587,6 @@ export const APIEntitiesBasicBadgeDetailsSchema = type({
 })
 
 export type APIEntitiesBasicBadgeDetailsSchema = typeof APIEntitiesBasicBadgeDetailsSchema.infer
-
-export const APIEntitiesAwardEmojiSchema = type({
-  'id?': type('bigint | number.integer')
-    .or(/^-?\d+$/)
-    .pipe((data) => BigInt(data))
-    .narrow(
-      (data, ctx) =>
-        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
-  'name?': 'string',
-  'user?': APIEntitiesUserBasicSchema,
-  'created_at?': type(
-    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
-  'updated_at?': type(
-    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
-  'awardable_id?': type('bigint | number.integer')
-    .or(/^-?\d+$/)
-    .pipe((data) => BigInt(data))
-    .narrow(
-      (data, ctx) =>
-        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
-  'awardable_type?': 'string',
-  'url?': 'string',
-})
-
-export type APIEntitiesAwardEmojiSchema = typeof APIEntitiesAwardEmojiSchema.infer
 
 export const APIEntitiesAppearanceSchema = type({
   'title?': 'string',
@@ -16516,6 +17462,9 @@ export const PostApiV4AiDuoWorkflowsWorkflowsIdCheckpointsRequestSchema = type({
     'Hint used to group blobs by thread during checkpoint reconstruction.',
   ),
   'channel_keys?': type('string[] | null').describe('Live channel membership of the checkpoint.'),
+  'consumed_message_ids?': type('string[] | null').describe(
+    'The `correlation_id` values of the mailbox messages that this checkpoint contains, at most 100. The checkpoint is stored only if each one is a `queued` or `consumed` mailbox message of the workflow.',
+  ),
   'channel_blobs?': type(
     type(
       type({
@@ -19293,8 +20242,11 @@ export type PutApiV4AdminActiveContextCollectionsIdRequestSchema =
   typeof PutApiV4AdminActiveContextCollectionsIdRequestSchema.infer
 
 export const PostApiV4AdminActiveContextDeadQueueReplayRequestSchema = type({
-  queue: type('string | null').describe(
-    'Name of the target queue, for example `retry_queue`, `second_retry_queue`, `code`, or `code_backfill`.',
+  source_queue: type("'dead_queue' | 'retry_queue'").describe(
+    'Name of the source queue to take the items from: `dead_queue` or `retry_queue`.',
+  ),
+  target_queue: type('string | null').describe(
+    'Name of the target queue that receives the items, for example `retry_queue`, `second_retry_queue`, `code`, or `code_backfill`.',
   ),
 })
 
@@ -20494,6 +21446,9 @@ export const PutApiV4ApplicationSettingsRequestSchema = type({
   'pages_domain_verify_limit?': type('number.integer | null').describe(
     'Maximum number of Pages custom domain verification requests per minute for each user. Default: `5`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268633) in GitLab 19.6.',
   ),
+  'participant_walk_seconds_limit?': type('number.integer | null').describe(
+    'Maximum number of seconds per minute that each user, or each IP address for unauthenticated requests, can spend finding the participants of issues and work items in REST API requests. Default: `60`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276027) in GitLab 19.7.',
+  ),
   'password_authentication_enabled?': type('boolean | null').describe(
     'Flag indicating if password authentication is enabled for the web interface. Mutually exclusive with `password_authentication_enabled_for_web`, `signin_enabled`.',
   ),
@@ -21367,7 +22322,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = type({
     'Maximum number of requests per minute per runner token for requests to the `/jobs/request` runner jobs API endpoint. Default: `2000`. To disable throttling, set to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/206712) in GitLab 18.5.',
   ),
   'runner_manager_creation_limit?': type('string | null').describe(
-    'Maximum number of runner managers each runner can create every 10 minutes. Applies only when the `log_runner_manager_creation_limit` or `enforce_runner_manager_creation_limit` feature flag is enabled. Default: `1000`. To disable the limit, set to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267108) in GitLab 19.6.',
+    'Maximum number of runner managers each runner can create every 10 minutes. Default: `1000`. To disable the limit, set to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267108) in GitLab 19.6.',
   ),
   'search_rate_limit?': type('string | null').describe(
     'Maximum number of requests per minute for performing a search while authenticated. Default: `30`. To disable throttling, set to `0`.',
@@ -23732,6 +24687,1694 @@ export const PostApiV4ProjectsIdWikisAttachmentsRequestSchema = type({
 
 export type PostApiV4ProjectsIdWikisAttachmentsRequestSchema =
   typeof PostApiV4ProjectsIdWikisAttachmentsRequestSchema.infer
+
+export const PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  type({
+    body: type('string | null').describe('The content of a note'),
+    'created_at?': type('string | null').describe('The creation date of the note'),
+  })
+
+export type PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  typeof PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema.infer
+
+export const PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  type({
+    'body?': type('string | null').describe(
+      'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+    ),
+    'resolved?': type('boolean').describe(
+      'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+    ),
+  })
+
+export type PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  typeof PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema.infer
+
+export const PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  type({
+    body: type('string | null').describe('The content of a note'),
+    'created_at?': type('string | null').describe('The creation date of the note'),
+  })
+
+export type PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  typeof PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema.infer
+
+export const PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  type({
+    'body?': type('string | null').describe(
+      'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+    ),
+    'resolved?': type('boolean').describe(
+      'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+    ),
+  })
+
+export type PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  typeof PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema.infer
+
+export const PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  type({
+    body: type('string | null').describe('The content of a note'),
+    'created_at?': type('string | null').describe('The creation date of the note'),
+  })
+
+export type PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  typeof PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema.infer
+
+export const PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  type({
+    'body?': type('string | null').describe(
+      'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+    ),
+    'resolved?': type('boolean').describe(
+      'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+    ),
+  })
+
+export type PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  typeof PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema.infer
+
+export const PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = type({
+  body: type('string | null').describe('The content of a note'),
+  'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+  'created_at?': type('string | null').describe('The creation date of the note'),
+})
+
+export type PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequestSchema =
+  typeof PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequestSchema.infer
+
+export const PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  type({ resolved: type('boolean | null').describe('Mark discussion resolved/unresolved') })
+
+export type PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  typeof PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema.infer
+
+export const PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = type({
+  body: type('string | null').describe('The content of a note'),
+  'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+  'created_at?': type('string | null').describe('The creation date of the note'),
+})
+
+export type PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema =
+  typeof PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema.infer
+
+export const PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema = type({
+  resolved: type('boolean | null').describe('Mark discussion resolved/unresolved'),
+})
+
+export type PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  typeof PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema.infer
+
+export const PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = type({
+  body: type('string | null').describe('The content of a note'),
+  'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+  'created_at?': type('string | null').describe('The creation date of the note'),
+})
+
+export type PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema =
+  typeof PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema.infer
+
+export const PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema = type({
+  resolved: type('boolean | null').describe('Mark discussion resolved/unresolved'),
+})
+
+export type PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  typeof PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema.infer
+
+export const PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequestSchema = type({
+  body: type('string | null').describe('The content of a note'),
+  'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+  'created_at?': type('string | null').describe('The creation date of the note'),
+})
+
+export type PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequestSchema =
+  typeof PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequestSchema.infer
+
+export const PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = type({
+  body: type('string')
+    .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+    .describe('The content of a note'),
+})
+
+export type PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema =
+  typeof PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema.infer
+
+export const PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequestSchema = type({
+  body: type('string | null').describe('The content of a note'),
+  'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+  'created_at?': type('string | null').describe('The creation date of the note'),
+})
+
+export type PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequestSchema =
+  typeof PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequestSchema.infer
+
+export const PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = type({
+  body: type('string')
+    .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+    .describe('The content of a note'),
+})
+
+export type PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema =
+  typeof PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema.infer
+
+export const PostApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequestSchema = type({
+  body: type('string | null').describe('The content of a note'),
+  'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+  'created_at?': type('string | null').describe('The creation date of the note'),
+})
+
+export type PostApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequestSchema =
+  typeof PostApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequestSchema.infer
+
+export const PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = type({
+  body: type('string')
+    .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+    .describe('The content of a note'),
+})
+
+export type PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema =
+  typeof PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema.infer
+
+export const PutApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema = type({
+  'move_before_id?': type('number.integer | null').describe(
+    'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+  ),
+  'move_after_id?': type('number.integer | null').describe(
+    'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+  ),
+})
+
+export type PutApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema =
+  typeof PutApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema.infer
+
+export const PutApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema = type({
+  'move_before_id?': type('number.integer | null').describe(
+    'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+  ),
+  'move_after_id?': type('number.integer | null').describe(
+    'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+  ),
+})
+
+export type PutApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema =
+  typeof PutApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema.infer
+
+export const PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema = type({
+  'move_before_id?': type('number.integer | null').describe(
+    'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+  ),
+  'move_after_id?': type('number.integer | null').describe(
+    'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+  ),
+})
+
+export type PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema =
+  typeof PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema.infer
+
+export const PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequestSchema = type({
+  'title?': type('string | null').describe('Title of the work item.'),
+  'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+  'state_event?': type("'close' | 'reopen' | null").describe(
+    'Close or reopen the work item. Supported values: close, reopen.',
+  ),
+  'lock_version?': type('number.integer >= 0 & number.integer <= 2147483647').describe(
+    'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+  ),
+  'features?': type(
+    type({
+      'description?': type(
+        type({
+          description: type('string | null').describe('Description text for the work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for description feature.'),
+      'assignees?': type(
+        type({
+          assignee_ids: type('number.integer[] | null').describe(
+            'IDs of users to assign to the work item. Maximum 30.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for assignees feature.'),
+      'labels?': type(
+        type({
+          'add_label_ids?': type('number.integer[] | null').describe(
+            'IDs of labels to add to the work item. Maximum 30.',
+          ),
+          'remove_label_ids?': type('number.integer[] | null').describe(
+            'IDs of labels to remove from the work item. Maximum 30.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for labels feature.'),
+      'milestone?': type(
+        type({
+          'milestone_id?': type('number.integer | null').describe(
+            'ID of the milestone to assign. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for milestone feature.'),
+      'hierarchy?': type(
+        type({
+          'parent_id?': type('number.integer | null').describe(
+            'ID of the parent work item. Null to remove the association.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for hierarchy feature.'),
+      'start_and_due_date?': type(
+        type({
+          'start_date?': type(
+            type(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          )
+            .or('null')
+            .describe('Start date for the work item.'),
+          'due_date?': type(
+            type(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          )
+            .or('null')
+            .describe('Due date for the work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for start and due date feature.'),
+      'crm_contacts?': type(
+        type({
+          contact_ids: type('number.integer[] | null').describe(
+            'IDs of CRM contacts to set on the work item.',
+          ),
+          'operation_mode?': type("'REPLACE' | 'APPEND' | 'REMOVE' | null").describe(
+            'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for CRM contacts feature.'),
+      'notes?': type(
+        type({
+          discussion_locked: type('boolean | null').describe(
+            'Whether discussion is locked on the work item.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for notes feature.'),
+      'notifications?': type(
+        type({ subscribed: type('boolean | null').describe('Desired state of the subscription.') }),
+      )
+        .or('null')
+        .describe('Input for notifications feature.'),
+      'current_user_todos?': type(
+        type({
+          action: type("'mark_as_done' | 'add'").describe(
+            'Action for the to-do update. Supported values: mark_as_done, add.',
+          ),
+          'todo_id?': type('number.integer | null').describe(
+            'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for current user todos feature.'),
+      'award_emoji?': type(
+        type({
+          action: type("'add' | 'remove' | 'toggle'").describe(
+            'Action for the award emoji update. Supported values: add, remove, toggle.',
+          ),
+          name: type('string | null').describe('Name of the emoji.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for award emoji feature.'),
+      'time_tracking?': type(
+        type({
+          'time_estimate?': type('string | null').describe(
+            'Time estimate in human readable format. For example: 1h 30m.',
+          ),
+          'timelog?': type(
+            type({
+              time_spent: type('string | null').describe(
+                'Amount of time spent in human readable format. For example: 1h 30m.',
+              ),
+              'spent_at?': type(
+                type(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              )
+                .or('null')
+                .describe('Timestamp of when the time was spent. Defaults to current timestamp.'),
+              'summary?': type('string | null').describe('Summary of how the time was spent.'),
+            }),
+          )
+            .or('null')
+            .describe('Timelog entry for time spent.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for time tracking feature.'),
+      'color?': type(
+        type({
+          color: type('string | null').describe(
+            'Color of the work item as a hex code (for example, "#e24329").',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for color feature. Premium and Ultimate only.'),
+      'health_status?': type(
+        type({
+          'health_status?': type("'on_track' | 'needs_attention' | 'at_risk' | null").describe(
+            'Health status. Values: on_track, needs_attention, or at_risk.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for health status feature. Ultimate only.'),
+      'iteration?': type(
+        type({
+          'iteration_id?': type('number.integer | null').describe(
+            'ID of the iteration to assign to the work item. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for iteration feature. Premium and Ultimate only.'),
+      'weight?': type(
+        type({
+          'weight?': type('number.integer | null').describe(
+            'Weight of the work item. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for weight feature. Premium and Ultimate only.'),
+      'progress?': type(
+        type({
+          current_value: type('number.integer | null').describe(
+            'Current progress value of the work item.',
+          ),
+          'start_value?': type('number.integer | null').describe('Start value of the work item.'),
+          'end_value?': type('number.integer | null').describe('End value of the work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for progress feature. Ultimate only.'),
+      'verification_status?': type(
+        type({
+          verification_status: type("'passed' | 'failed'").describe(
+            'Verification status of the work item.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for verification status feature. Ultimate only.'),
+      'status?': type(
+        type({
+          'status_id?': type('number.integer | null').describe(
+            'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for status feature. Premium and Ultimate only.'),
+      'agent_plan?': type(
+        type({
+          'content?': type(
+            type('string').narrow(
+              (data, ctx) => [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+            ),
+          )
+            .or('null')
+            .describe('Content of the agent plan.'),
+          'readiness_score?': type('number.integer | null').describe(
+            'Readiness score of the agent plan (0-100).',
+          ),
+          'readiness_score_feedback?': type(
+            type('string').narrow(
+              (data, ctx) => [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+            ),
+          )
+            .or('null')
+            .describe('Markdown feedback explaining the readiness score.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for agent plan feature.'),
+      'custom_fields?': type(
+        type(
+          type({
+            'custom_field_id?': type('number.integer | null').describe(
+              'Numeric ID of the custom field.',
+            ),
+            'text_value?': type('string | null').describe(
+              'Value for custom fields with text type.',
+            ),
+            'number_value?': type('number | null').describe(
+              'Value for custom fields with number type.',
+            ),
+            'date_value?': type(
+              type(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            )
+              .or('null')
+              .describe('Value for custom fields with date type.'),
+            'selected_option_ids?': type('number.integer[] | null').describe(
+              'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+            ),
+          }),
+        ).array(),
+      )
+        .or('null')
+        .describe(
+          'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+        ),
+    }),
+  )
+    .or('null')
+    .describe(
+      'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+    ),
+  'fields?': type('string | null').describe(
+    'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+  ),
+})
+
+export type PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequestSchema =
+  typeof PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequestSchema.infer
+
+export const PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequestSchema = type({
+  'title?': type('string | null').describe('Title of the work item.'),
+  'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+  'state_event?': type("'close' | 'reopen' | null").describe(
+    'Close or reopen the work item. Supported values: close, reopen.',
+  ),
+  'lock_version?': type('number.integer >= 0 & number.integer <= 2147483647').describe(
+    'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+  ),
+  'features?': type(
+    type({
+      'description?': type(
+        type({
+          description: type('string | null').describe('Description text for the work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for description feature.'),
+      'assignees?': type(
+        type({
+          assignee_ids: type('number.integer[] | null').describe(
+            'IDs of users to assign to the work item. Maximum 30.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for assignees feature.'),
+      'labels?': type(
+        type({
+          'add_label_ids?': type('number.integer[] | null').describe(
+            'IDs of labels to add to the work item. Maximum 30.',
+          ),
+          'remove_label_ids?': type('number.integer[] | null').describe(
+            'IDs of labels to remove from the work item. Maximum 30.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for labels feature.'),
+      'milestone?': type(
+        type({
+          'milestone_id?': type('number.integer | null').describe(
+            'ID of the milestone to assign. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for milestone feature.'),
+      'hierarchy?': type(
+        type({
+          'parent_id?': type('number.integer | null').describe(
+            'ID of the parent work item. Null to remove the association.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for hierarchy feature.'),
+      'start_and_due_date?': type(
+        type({
+          'start_date?': type(
+            type(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          )
+            .or('null')
+            .describe('Start date for the work item.'),
+          'due_date?': type(
+            type(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          )
+            .or('null')
+            .describe('Due date for the work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for start and due date feature.'),
+      'crm_contacts?': type(
+        type({
+          contact_ids: type('number.integer[] | null').describe(
+            'IDs of CRM contacts to set on the work item.',
+          ),
+          'operation_mode?': type("'REPLACE' | 'APPEND' | 'REMOVE' | null").describe(
+            'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for CRM contacts feature.'),
+      'notes?': type(
+        type({
+          discussion_locked: type('boolean | null').describe(
+            'Whether discussion is locked on the work item.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for notes feature.'),
+      'notifications?': type(
+        type({ subscribed: type('boolean | null').describe('Desired state of the subscription.') }),
+      )
+        .or('null')
+        .describe('Input for notifications feature.'),
+      'current_user_todos?': type(
+        type({
+          action: type("'mark_as_done' | 'add'").describe(
+            'Action for the to-do update. Supported values: mark_as_done, add.',
+          ),
+          'todo_id?': type('number.integer | null').describe(
+            'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for current user todos feature.'),
+      'award_emoji?': type(
+        type({
+          action: type("'add' | 'remove' | 'toggle'").describe(
+            'Action for the award emoji update. Supported values: add, remove, toggle.',
+          ),
+          name: type('string | null').describe('Name of the emoji.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for award emoji feature.'),
+      'time_tracking?': type(
+        type({
+          'time_estimate?': type('string | null').describe(
+            'Time estimate in human readable format. For example: 1h 30m.',
+          ),
+          'timelog?': type(
+            type({
+              time_spent: type('string | null').describe(
+                'Amount of time spent in human readable format. For example: 1h 30m.',
+              ),
+              'spent_at?': type(
+                type(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              )
+                .or('null')
+                .describe('Timestamp of when the time was spent. Defaults to current timestamp.'),
+              'summary?': type('string | null').describe('Summary of how the time was spent.'),
+            }),
+          )
+            .or('null')
+            .describe('Timelog entry for time spent.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for time tracking feature.'),
+      'color?': type(
+        type({
+          color: type('string | null').describe(
+            'Color of the work item as a hex code (for example, "#e24329").',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for color feature. Premium and Ultimate only.'),
+      'health_status?': type(
+        type({
+          'health_status?': type("'on_track' | 'needs_attention' | 'at_risk' | null").describe(
+            'Health status. Values: on_track, needs_attention, or at_risk.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for health status feature. Ultimate only.'),
+      'iteration?': type(
+        type({
+          'iteration_id?': type('number.integer | null').describe(
+            'ID of the iteration to assign to the work item. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for iteration feature. Premium and Ultimate only.'),
+      'weight?': type(
+        type({
+          'weight?': type('number.integer | null').describe(
+            'Weight of the work item. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for weight feature. Premium and Ultimate only.'),
+      'progress?': type(
+        type({
+          current_value: type('number.integer | null').describe(
+            'Current progress value of the work item.',
+          ),
+          'start_value?': type('number.integer | null').describe('Start value of the work item.'),
+          'end_value?': type('number.integer | null').describe('End value of the work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for progress feature. Ultimate only.'),
+      'verification_status?': type(
+        type({
+          verification_status: type("'passed' | 'failed'").describe(
+            'Verification status of the work item.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for verification status feature. Ultimate only.'),
+      'status?': type(
+        type({
+          'status_id?': type('number.integer | null').describe(
+            'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for status feature. Premium and Ultimate only.'),
+      'agent_plan?': type(
+        type({
+          'content?': type(
+            type('string').narrow(
+              (data, ctx) => [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+            ),
+          )
+            .or('null')
+            .describe('Content of the agent plan.'),
+          'readiness_score?': type('number.integer | null').describe(
+            'Readiness score of the agent plan (0-100).',
+          ),
+          'readiness_score_feedback?': type(
+            type('string').narrow(
+              (data, ctx) => [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+            ),
+          )
+            .or('null')
+            .describe('Markdown feedback explaining the readiness score.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for agent plan feature.'),
+      'custom_fields?': type(
+        type(
+          type({
+            'custom_field_id?': type('number.integer | null').describe(
+              'Numeric ID of the custom field.',
+            ),
+            'text_value?': type('string | null').describe(
+              'Value for custom fields with text type.',
+            ),
+            'number_value?': type('number | null').describe(
+              'Value for custom fields with number type.',
+            ),
+            'date_value?': type(
+              type(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            )
+              .or('null')
+              .describe('Value for custom fields with date type.'),
+            'selected_option_ids?': type('number.integer[] | null').describe(
+              'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+            ),
+          }),
+        ).array(),
+      )
+        .or('null')
+        .describe(
+          'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+        ),
+    }),
+  )
+    .or('null')
+    .describe(
+      'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+    ),
+  'fields?': type('string | null').describe(
+    'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+  ),
+})
+
+export type PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequestSchema =
+  typeof PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequestSchema.infer
+
+export const PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestSchema = type({
+  'title?': type('string | null').describe('Title of the work item.'),
+  'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+  'state_event?': type("'close' | 'reopen' | null").describe(
+    'Close or reopen the work item. Supported values: close, reopen.',
+  ),
+  'lock_version?': type('number.integer >= 0 & number.integer <= 2147483647').describe(
+    'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+  ),
+  'features?': type(
+    type({
+      'description?': type(
+        type({
+          description: type('string | null').describe('Description text for the work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for description feature.'),
+      'assignees?': type(
+        type({
+          assignee_ids: type('number.integer[] | null').describe(
+            'IDs of users to assign to the work item. Maximum 30.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for assignees feature.'),
+      'labels?': type(
+        type({
+          'add_label_ids?': type('number.integer[] | null').describe(
+            'IDs of labels to add to the work item. Maximum 30.',
+          ),
+          'remove_label_ids?': type('number.integer[] | null').describe(
+            'IDs of labels to remove from the work item. Maximum 30.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for labels feature.'),
+      'milestone?': type(
+        type({
+          'milestone_id?': type('number.integer | null').describe(
+            'ID of the milestone to assign. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for milestone feature.'),
+      'hierarchy?': type(
+        type({
+          'parent_id?': type('number.integer | null').describe(
+            'ID of the parent work item. Null to remove the association.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for hierarchy feature.'),
+      'start_and_due_date?': type(
+        type({
+          'start_date?': type(
+            type(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          )
+            .or('null')
+            .describe('Start date for the work item.'),
+          'due_date?': type(
+            type(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          )
+            .or('null')
+            .describe('Due date for the work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for start and due date feature.'),
+      'crm_contacts?': type(
+        type({
+          contact_ids: type('number.integer[] | null').describe(
+            'IDs of CRM contacts to set on the work item.',
+          ),
+          'operation_mode?': type("'REPLACE' | 'APPEND' | 'REMOVE' | null").describe(
+            'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for CRM contacts feature.'),
+      'notes?': type(
+        type({
+          discussion_locked: type('boolean | null').describe(
+            'Whether discussion is locked on the work item.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for notes feature.'),
+      'notifications?': type(
+        type({ subscribed: type('boolean | null').describe('Desired state of the subscription.') }),
+      )
+        .or('null')
+        .describe('Input for notifications feature.'),
+      'current_user_todos?': type(
+        type({
+          action: type("'mark_as_done' | 'add'").describe(
+            'Action for the to-do update. Supported values: mark_as_done, add.',
+          ),
+          'todo_id?': type('number.integer | null').describe(
+            'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for current user todos feature.'),
+      'award_emoji?': type(
+        type({
+          action: type("'add' | 'remove' | 'toggle'").describe(
+            'Action for the award emoji update. Supported values: add, remove, toggle.',
+          ),
+          name: type('string | null').describe('Name of the emoji.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for award emoji feature.'),
+      'time_tracking?': type(
+        type({
+          'time_estimate?': type('string | null').describe(
+            'Time estimate in human readable format. For example: 1h 30m.',
+          ),
+          'timelog?': type(
+            type({
+              time_spent: type('string | null').describe(
+                'Amount of time spent in human readable format. For example: 1h 30m.',
+              ),
+              'spent_at?': type(
+                type(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              )
+                .or('null')
+                .describe('Timestamp of when the time was spent. Defaults to current timestamp.'),
+              'summary?': type('string | null').describe('Summary of how the time was spent.'),
+            }),
+          )
+            .or('null')
+            .describe('Timelog entry for time spent.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for time tracking feature.'),
+      'color?': type(
+        type({
+          color: type('string | null').describe(
+            'Color of the work item as a hex code (for example, "#e24329").',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for color feature. Premium and Ultimate only.'),
+      'health_status?': type(
+        type({
+          'health_status?': type("'on_track' | 'needs_attention' | 'at_risk' | null").describe(
+            'Health status. Values: on_track, needs_attention, or at_risk.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for health status feature. Ultimate only.'),
+      'iteration?': type(
+        type({
+          'iteration_id?': type('number.integer | null').describe(
+            'ID of the iteration to assign to the work item. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for iteration feature. Premium and Ultimate only.'),
+      'weight?': type(
+        type({
+          'weight?': type('number.integer | null').describe(
+            'Weight of the work item. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for weight feature. Premium and Ultimate only.'),
+      'progress?': type(
+        type({
+          current_value: type('number.integer | null').describe(
+            'Current progress value of the work item.',
+          ),
+          'start_value?': type('number.integer | null').describe('Start value of the work item.'),
+          'end_value?': type('number.integer | null').describe('End value of the work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for progress feature. Ultimate only.'),
+      'verification_status?': type(
+        type({
+          verification_status: type("'passed' | 'failed'").describe(
+            'Verification status of the work item.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for verification status feature. Ultimate only.'),
+      'status?': type(
+        type({
+          'status_id?': type('number.integer | null').describe(
+            'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for status feature. Premium and Ultimate only.'),
+      'agent_plan?': type(
+        type({
+          'content?': type(
+            type('string').narrow(
+              (data, ctx) => [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+            ),
+          )
+            .or('null')
+            .describe('Content of the agent plan.'),
+          'readiness_score?': type('number.integer | null').describe(
+            'Readiness score of the agent plan (0-100).',
+          ),
+          'readiness_score_feedback?': type(
+            type('string').narrow(
+              (data, ctx) => [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+            ),
+          )
+            .or('null')
+            .describe('Markdown feedback explaining the readiness score.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for agent plan feature.'),
+      'custom_fields?': type(
+        type(
+          type({
+            'custom_field_id?': type('number.integer | null').describe(
+              'Numeric ID of the custom field.',
+            ),
+            'text_value?': type('string | null').describe(
+              'Value for custom fields with text type.',
+            ),
+            'number_value?': type('number | null').describe(
+              'Value for custom fields with number type.',
+            ),
+            'date_value?': type(
+              type(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            )
+              .or('null')
+              .describe('Value for custom fields with date type.'),
+            'selected_option_ids?': type('number.integer[] | null').describe(
+              'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+            ),
+          }),
+        ).array(),
+      )
+        .or('null')
+        .describe(
+          'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+        ),
+    }),
+  )
+    .or('null')
+    .describe(
+      'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+    ),
+  'fields?': type('string | null').describe(
+    'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+  ),
+})
+
+export type PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestSchema =
+  typeof PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestSchema.infer
+
+export const PostApiV4NamespacesIdDashWorkItemsRequestSchema = type({
+  title: type('string | null').describe('Title of the work item.'),
+  'work_item_type_name?': type(
+    "'issue' | 'incident' | 'test_case' | 'requirement' | 'task' | 'objective' | 'key_result' | 'epic' | 'ticket' | null",
+  ).describe(
+    'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+  ),
+  'work_item_type_id?': type('number.integer | null').describe(
+    'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+  ),
+  'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+  'created_at?': type(
+    type(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  )
+    .or('null')
+    .describe('Timestamp for the creation. Available only for admins and project owners.'),
+  'features?': type(
+    type({
+      'description?': type(
+        type({
+          description: type('string | null').describe('Description text for the work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for description feature.'),
+      'assignees?': type(
+        type({
+          assignee_ids: type('number.integer[] | null').describe(
+            'IDs of users to assign to the work item. Maximum 30.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for assignees feature.'),
+      'labels?': type(
+        type({
+          label_ids: type('number.integer[] | null').describe(
+            'IDs of labels to add to the work item. Maximum 30.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for labels feature.'),
+      'milestone?': type(
+        type({
+          'milestone_id?': type('number.integer | null').describe(
+            'ID of the milestone to assign. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for milestone feature.'),
+      'hierarchy?': type(
+        type({
+          'parent_id?': type('number.integer | null').describe('ID of the parent work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for hierarchy feature.'),
+      'start_and_due_date?': type(
+        type({
+          'start_date?': type(
+            type(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          )
+            .or('null')
+            .describe('Start date for the work item.'),
+          'due_date?': type(
+            type(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          )
+            .or('null')
+            .describe('Due date for the work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for start and due date feature.'),
+      'linked_items?': type(
+        type({
+          work_items_ids: type('number.integer[] | null').describe(
+            'IDs of work items to link. Maximum 30.',
+          ),
+          'link_type?': type("'relates_to' | null").describe(
+            'Type of link. Supported values: relates_to.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for linked items feature.'),
+      'crm_contacts?': type(
+        type({
+          contact_ids: type('number.integer[] | null').describe(
+            'IDs of CRM contacts to set on the work item.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for CRM contacts feature.'),
+      'color?': type(
+        type({
+          color: type('string | null').describe(
+            'Color of the work item as a hex code (for example, "#e24329").',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for color feature. Premium and Ultimate only.'),
+      'health_status?': type(
+        type({
+          'health_status?': type("'on_track' | 'needs_attention' | 'at_risk' | null").describe(
+            'Health status. Values: on_track, needs_attention, or at_risk.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for health status feature. Ultimate only.'),
+      'iteration?': type(
+        type({
+          'iteration_id?': type('number.integer | null').describe(
+            'ID of the iteration to assign to the work item. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for iteration feature. Premium and Ultimate only.'),
+      'weight?': type(
+        type({
+          'weight?': type('number.integer | null').describe(
+            'Weight of the work item. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for weight feature. Premium and Ultimate only.'),
+      'status?': type(
+        type({
+          'status_id?': type('number.integer | null').describe(
+            'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for status feature. Premium and Ultimate only.'),
+      'agent_plan?': type(
+        type({
+          'content?': type(
+            type('string').narrow(
+              (data, ctx) => [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+            ),
+          )
+            .or('null')
+            .describe('Content of the agent plan.'),
+          'readiness_score?': type('number.integer | null').describe(
+            'Readiness score of the agent plan (0-100).',
+          ),
+          'readiness_score_feedback?': type(
+            type('string').narrow(
+              (data, ctx) => [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+            ),
+          )
+            .or('null')
+            .describe('Markdown feedback explaining the readiness score.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for agent plan feature.'),
+      'custom_fields?': type(
+        type(
+          type({
+            'custom_field_id?': type('number.integer | null').describe(
+              'Numeric ID of the custom field.',
+            ),
+            'text_value?': type('string | null').describe(
+              'Value for custom fields with text type.',
+            ),
+            'number_value?': type('number | null').describe(
+              'Value for custom fields with number type.',
+            ),
+            'date_value?': type(
+              type(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            )
+              .or('null')
+              .describe('Value for custom fields with date type.'),
+            'selected_option_ids?': type('number.integer[] | null').describe(
+              'Numeric IDs of the selected options for custom fields with select type.',
+            ),
+          }),
+        ).array(),
+      )
+        .or('null')
+        .describe(
+          'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+        ),
+    }),
+  )
+    .or('null')
+    .describe(
+      'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+    ),
+  'fields?': type('string | null').describe(
+    'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+  ),
+})
+
+export type PostApiV4NamespacesIdDashWorkItemsRequestSchema =
+  typeof PostApiV4NamespacesIdDashWorkItemsRequestSchema.infer
+
+export const PostApiV4ProjectsIdDashWorkItemsRequestSchema = type({
+  title: type('string | null').describe('Title of the work item.'),
+  'work_item_type_name?': type(
+    "'issue' | 'incident' | 'test_case' | 'requirement' | 'task' | 'objective' | 'key_result' | 'epic' | 'ticket' | null",
+  ).describe(
+    'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+  ),
+  'work_item_type_id?': type('number.integer | null').describe(
+    'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+  ),
+  'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+  'created_at?': type(
+    type(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  )
+    .or('null')
+    .describe('Timestamp for the creation. Available only for admins and project owners.'),
+  'features?': type(
+    type({
+      'description?': type(
+        type({
+          description: type('string | null').describe('Description text for the work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for description feature.'),
+      'assignees?': type(
+        type({
+          assignee_ids: type('number.integer[] | null').describe(
+            'IDs of users to assign to the work item. Maximum 30.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for assignees feature.'),
+      'labels?': type(
+        type({
+          label_ids: type('number.integer[] | null').describe(
+            'IDs of labels to add to the work item. Maximum 30.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for labels feature.'),
+      'milestone?': type(
+        type({
+          'milestone_id?': type('number.integer | null').describe(
+            'ID of the milestone to assign. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for milestone feature.'),
+      'hierarchy?': type(
+        type({
+          'parent_id?': type('number.integer | null').describe('ID of the parent work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for hierarchy feature.'),
+      'start_and_due_date?': type(
+        type({
+          'start_date?': type(
+            type(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          )
+            .or('null')
+            .describe('Start date for the work item.'),
+          'due_date?': type(
+            type(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          )
+            .or('null')
+            .describe('Due date for the work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for start and due date feature.'),
+      'linked_items?': type(
+        type({
+          work_items_ids: type('number.integer[] | null').describe(
+            'IDs of work items to link. Maximum 30.',
+          ),
+          'link_type?': type("'relates_to' | null").describe(
+            'Type of link. Supported values: relates_to.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for linked items feature.'),
+      'crm_contacts?': type(
+        type({
+          contact_ids: type('number.integer[] | null').describe(
+            'IDs of CRM contacts to set on the work item.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for CRM contacts feature.'),
+      'color?': type(
+        type({
+          color: type('string | null').describe(
+            'Color of the work item as a hex code (for example, "#e24329").',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for color feature. Premium and Ultimate only.'),
+      'health_status?': type(
+        type({
+          'health_status?': type("'on_track' | 'needs_attention' | 'at_risk' | null").describe(
+            'Health status. Values: on_track, needs_attention, or at_risk.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for health status feature. Ultimate only.'),
+      'iteration?': type(
+        type({
+          'iteration_id?': type('number.integer | null').describe(
+            'ID of the iteration to assign to the work item. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for iteration feature. Premium and Ultimate only.'),
+      'weight?': type(
+        type({
+          'weight?': type('number.integer | null').describe(
+            'Weight of the work item. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for weight feature. Premium and Ultimate only.'),
+      'status?': type(
+        type({
+          'status_id?': type('number.integer | null').describe(
+            'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for status feature. Premium and Ultimate only.'),
+      'agent_plan?': type(
+        type({
+          'content?': type(
+            type('string').narrow(
+              (data, ctx) => [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+            ),
+          )
+            .or('null')
+            .describe('Content of the agent plan.'),
+          'readiness_score?': type('number.integer | null').describe(
+            'Readiness score of the agent plan (0-100).',
+          ),
+          'readiness_score_feedback?': type(
+            type('string').narrow(
+              (data, ctx) => [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+            ),
+          )
+            .or('null')
+            .describe('Markdown feedback explaining the readiness score.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for agent plan feature.'),
+      'custom_fields?': type(
+        type(
+          type({
+            'custom_field_id?': type('number.integer | null').describe(
+              'Numeric ID of the custom field.',
+            ),
+            'text_value?': type('string | null').describe(
+              'Value for custom fields with text type.',
+            ),
+            'number_value?': type('number | null').describe(
+              'Value for custom fields with number type.',
+            ),
+            'date_value?': type(
+              type(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            )
+              .or('null')
+              .describe('Value for custom fields with date type.'),
+            'selected_option_ids?': type('number.integer[] | null').describe(
+              'Numeric IDs of the selected options for custom fields with select type.',
+            ),
+          }),
+        ).array(),
+      )
+        .or('null')
+        .describe(
+          'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+        ),
+    }),
+  )
+    .or('null')
+    .describe(
+      'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+    ),
+  'fields?': type('string | null').describe(
+    'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+  ),
+})
+
+export type PostApiV4ProjectsIdDashWorkItemsRequestSchema =
+  typeof PostApiV4ProjectsIdDashWorkItemsRequestSchema.infer
+
+export const PostApiV4GroupsIdDashWorkItemsRequestSchema = type({
+  title: type('string | null').describe('Title of the work item.'),
+  'work_item_type_name?': type(
+    "'issue' | 'incident' | 'test_case' | 'requirement' | 'task' | 'objective' | 'key_result' | 'epic' | 'ticket' | null",
+  ).describe(
+    'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+  ),
+  'work_item_type_id?': type('number.integer | null').describe(
+    'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+  ),
+  'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+  'created_at?': type(
+    type(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  )
+    .or('null')
+    .describe('Timestamp for the creation. Available only for admins and project owners.'),
+  'features?': type(
+    type({
+      'description?': type(
+        type({
+          description: type('string | null').describe('Description text for the work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for description feature.'),
+      'assignees?': type(
+        type({
+          assignee_ids: type('number.integer[] | null').describe(
+            'IDs of users to assign to the work item. Maximum 30.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for assignees feature.'),
+      'labels?': type(
+        type({
+          label_ids: type('number.integer[] | null').describe(
+            'IDs of labels to add to the work item. Maximum 30.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for labels feature.'),
+      'milestone?': type(
+        type({
+          'milestone_id?': type('number.integer | null').describe(
+            'ID of the milestone to assign. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for milestone feature.'),
+      'hierarchy?': type(
+        type({
+          'parent_id?': type('number.integer | null').describe('ID of the parent work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for hierarchy feature.'),
+      'start_and_due_date?': type(
+        type({
+          'start_date?': type(
+            type(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          )
+            .or('null')
+            .describe('Start date for the work item.'),
+          'due_date?': type(
+            type(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          )
+            .or('null')
+            .describe('Due date for the work item.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for start and due date feature.'),
+      'linked_items?': type(
+        type({
+          work_items_ids: type('number.integer[] | null').describe(
+            'IDs of work items to link. Maximum 30.',
+          ),
+          'link_type?': type("'relates_to' | null").describe(
+            'Type of link. Supported values: relates_to.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for linked items feature.'),
+      'crm_contacts?': type(
+        type({
+          contact_ids: type('number.integer[] | null').describe(
+            'IDs of CRM contacts to set on the work item.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for CRM contacts feature.'),
+      'color?': type(
+        type({
+          color: type('string | null').describe(
+            'Color of the work item as a hex code (for example, "#e24329").',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for color feature. Premium and Ultimate only.'),
+      'health_status?': type(
+        type({
+          'health_status?': type("'on_track' | 'needs_attention' | 'at_risk' | null").describe(
+            'Health status. Values: on_track, needs_attention, or at_risk.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for health status feature. Ultimate only.'),
+      'iteration?': type(
+        type({
+          'iteration_id?': type('number.integer | null').describe(
+            'ID of the iteration to assign to the work item. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for iteration feature. Premium and Ultimate only.'),
+      'weight?': type(
+        type({
+          'weight?': type('number.integer | null').describe(
+            'Weight of the work item. Null to unset.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for weight feature. Premium and Ultimate only.'),
+      'status?': type(
+        type({
+          'status_id?': type('number.integer | null').describe(
+            'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+          ),
+        }),
+      )
+        .or('null')
+        .describe('Input for status feature. Premium and Ultimate only.'),
+      'agent_plan?': type(
+        type({
+          'content?': type(
+            type('string').narrow(
+              (data, ctx) => [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+            ),
+          )
+            .or('null')
+            .describe('Content of the agent plan.'),
+          'readiness_score?': type('number.integer | null').describe(
+            'Readiness score of the agent plan (0-100).',
+          ),
+          'readiness_score_feedback?': type(
+            type('string').narrow(
+              (data, ctx) => [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+            ),
+          )
+            .or('null')
+            .describe('Markdown feedback explaining the readiness score.'),
+        }),
+      )
+        .or('null')
+        .describe('Input for agent plan feature.'),
+      'custom_fields?': type(
+        type(
+          type({
+            'custom_field_id?': type('number.integer | null').describe(
+              'Numeric ID of the custom field.',
+            ),
+            'text_value?': type('string | null').describe(
+              'Value for custom fields with text type.',
+            ),
+            'number_value?': type('number | null').describe(
+              'Value for custom fields with number type.',
+            ),
+            'date_value?': type(
+              type(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            )
+              .or('null')
+              .describe('Value for custom fields with date type.'),
+            'selected_option_ids?': type('number.integer[] | null').describe(
+              'Numeric IDs of the selected options for custom fields with select type.',
+            ),
+          }),
+        ).array(),
+      )
+        .or('null')
+        .describe(
+          'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+        ),
+    }),
+  )
+    .or('null')
+    .describe(
+      'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+    ),
+  'fields?': type('string | null').describe(
+    'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+  ),
+})
+
+export type PostApiV4GroupsIdDashWorkItemsRequestSchema =
+  typeof PostApiV4GroupsIdDashWorkItemsRequestSchema.infer
 
 export const PostApiV4UserRunnersRequestSchema = type({
   runner_type: type("'instance_type' | 'group_type' | 'project_type'").describe(
@@ -29329,19 +31972,19 @@ export const PutApiV4ProjectsIdServicesJiraRequestSchema = type({
     'When set to `true`, opens a prefilled form on the Jira instancewhen creating a Jira issue from a vulnerability.',
   ),
   'jira_check_enabled?': type('boolean | null').describe(
-    'Verify Jira issues referenced in commit messages exist before allowing the push.',
+    'Check commits against the selected rules before allowing the push.',
   ),
   'jira_exists_check_enabled?': type('boolean | null').describe(
-    'Verify the Jira issues referenced in commit messages exist in Jira.',
+    'Require every commit message to reference a Jira issue that exists in Jira.',
   ),
   'jira_assignee_check_enabled?': type('boolean | null').describe(
-    'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+    'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
   ),
   'jira_status_check_enabled?': type('boolean | null').describe(
-    'Verify the status of Jira issues referenced in commit messages.',
+    'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
   ),
   'jira_allowed_statuses_as_string?': type('string | null').describe(
-    'Comma-separated list of allowed Jira issue statuses.',
+    'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
   ),
   'comment_on_event_enabled?': type('boolean | null').describe(
     'Enable comments inside Jira issues on each GitLab event (commit / merge request)',
@@ -29958,6 +32601,9 @@ export const PutApiV4ProjectsIdServicesTelegramRequestSchema = type({
   ),
   'branches_to_be_notified?': type('string | null').describe(
     'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
+  ),
+  'disable_link_previews?': type('boolean | null').describe(
+    'Send notifications without link previews.',
   ),
   'push_events?': type('boolean | null').describe('Trigger event for pushes to the repository.'),
   'issues_events?': type('boolean | null').describe(
@@ -30878,19 +33524,19 @@ export const PutApiV4ProjectsIdIntegrationsJiraRequestSchema = type({
     'When set to `true`, opens a prefilled form on the Jira instancewhen creating a Jira issue from a vulnerability.',
   ),
   'jira_check_enabled?': type('boolean | null').describe(
-    'Verify Jira issues referenced in commit messages exist before allowing the push.',
+    'Check commits against the selected rules before allowing the push.',
   ),
   'jira_exists_check_enabled?': type('boolean | null').describe(
-    'Verify the Jira issues referenced in commit messages exist in Jira.',
+    'Require every commit message to reference a Jira issue that exists in Jira.',
   ),
   'jira_assignee_check_enabled?': type('boolean | null').describe(
-    'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+    'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
   ),
   'jira_status_check_enabled?': type('boolean | null').describe(
-    'Verify the status of Jira issues referenced in commit messages.',
+    'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
   ),
   'jira_allowed_statuses_as_string?': type('string | null').describe(
-    'Comma-separated list of allowed Jira issue statuses.',
+    'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
   ),
   'comment_on_event_enabled?': type('boolean | null').describe(
     'Enable comments inside Jira issues on each GitLab event (commit / merge request)',
@@ -31507,6 +34153,9 @@ export const PutApiV4ProjectsIdIntegrationsTelegramRequestSchema = type({
   ),
   'branches_to_be_notified?': type('string | null').describe(
     'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
+  ),
+  'disable_link_previews?': type('boolean | null').describe(
+    'Send notifications without link previews.',
   ),
   'push_events?': type('boolean | null').describe('Trigger event for pushes to the repository.'),
   'issues_events?': type('boolean | null').describe(
@@ -32427,19 +35076,19 @@ export const PutApiV4GroupsIdIntegrationsJiraRequestSchema = type({
     'When set to `true`, opens a prefilled form on the Jira instancewhen creating a Jira issue from a vulnerability.',
   ),
   'jira_check_enabled?': type('boolean | null').describe(
-    'Verify Jira issues referenced in commit messages exist before allowing the push.',
+    'Check commits against the selected rules before allowing the push.',
   ),
   'jira_exists_check_enabled?': type('boolean | null').describe(
-    'Verify the Jira issues referenced in commit messages exist in Jira.',
+    'Require every commit message to reference a Jira issue that exists in Jira.',
   ),
   'jira_assignee_check_enabled?': type('boolean | null').describe(
-    'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+    'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
   ),
   'jira_status_check_enabled?': type('boolean | null').describe(
-    'Verify the status of Jira issues referenced in commit messages.',
+    'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
   ),
   'jira_allowed_statuses_as_string?': type('string | null').describe(
-    'Comma-separated list of allowed Jira issue statuses.',
+    'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
   ),
   'comment_on_event_enabled?': type('boolean | null').describe(
     'Enable comments inside Jira issues on each GitLab event (commit / merge request)',
@@ -33056,6 +35705,9 @@ export const PutApiV4GroupsIdIntegrationsTelegramRequestSchema = type({
   ),
   'branches_to_be_notified?': type('string | null').describe(
     'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
+  ),
+  'disable_link_previews?': type('boolean | null').describe(
+    'Send notifications without link previews.',
   ),
   'push_events?': type('boolean | null').describe('Trigger event for pushes to the repository.'),
   'issues_events?': type('boolean | null').describe(

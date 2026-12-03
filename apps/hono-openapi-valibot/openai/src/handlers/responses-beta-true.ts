@@ -45,6 +45,10 @@ export const responsesBetaTrueHandler = new Hono().post(
       v.object({
         'openai-beta': v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', enum: ['responses_multi_agent=v1'] },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.literal('responses_multi_agent=v1')),
         ),

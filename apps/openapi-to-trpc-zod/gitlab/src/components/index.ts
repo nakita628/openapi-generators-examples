@@ -3368,7 +3368,7 @@ export const APIEntitiesMergeRequestBasicSchema = z.object({
     .datetime({ offset: true })
     .meta({
       description:
-        'Timestamp of when the merge request was prepared. Set one time, after the diff is created, pipeline creation and the mergeability check are started, Git LFS objects are linked, and notifications are sent. Not updated when more changes are added.',
+        'Timestamp of when the merge request was prepared. Set one time, after the diff is created and Git LFS objects are linked. Pipeline creation, the mergeability check, and notifications can still be running in the background when it is set. To check pipeline creation and mergeability, use `detailed_merge_status`, and `head_pipeline` when retrieving a single merge request. Not updated when more changes are added.',
       examples: ['2022-01-31T15:10:45.080Z'],
     })
     .exactOptional(),
@@ -4460,498 +4460,541 @@ export const StorageShardEntitySchema = z.object({ name: z.string().exactOptiona
 export type StorageShardEntitySchema = z.infer<typeof StorageShardEntitySchema>
 
 export const APIEntitiesGeoSiteStatusSchema = z.object({
-  geo_node_id: z.string().exactOptional(),
-  projects_count: z.string().exactOptional(),
-  container_repositories_replication_enabled: z.string().exactOptional(),
-  abuse_report_uploads_count: z.string().exactOptional(),
-  abuse_report_uploads_checksum_total_count: z.string().exactOptional(),
-  abuse_report_uploads_checksummed_count: z.string().exactOptional(),
-  abuse_report_uploads_checksum_failed_count: z.string().exactOptional(),
-  abuse_report_uploads_synced_count: z.string().exactOptional(),
-  abuse_report_uploads_failed_count: z.string().exactOptional(),
-  abuse_report_uploads_registry_count: z.string().exactOptional(),
-  abuse_report_uploads_verification_total_count: z.string().exactOptional(),
-  abuse_report_uploads_verified_count: z.string().exactOptional(),
-  abuse_report_uploads_verification_failed_count: z.string().exactOptional(),
-  abuse_report_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  achievement_uploads_count: z.string().exactOptional(),
-  achievement_uploads_checksum_total_count: z.string().exactOptional(),
-  achievement_uploads_checksummed_count: z.string().exactOptional(),
-  achievement_uploads_checksum_failed_count: z.string().exactOptional(),
-  achievement_uploads_synced_count: z.string().exactOptional(),
-  achievement_uploads_failed_count: z.string().exactOptional(),
-  achievement_uploads_registry_count: z.string().exactOptional(),
-  achievement_uploads_verification_total_count: z.string().exactOptional(),
-  achievement_uploads_verified_count: z.string().exactOptional(),
-  achievement_uploads_verification_failed_count: z.string().exactOptional(),
-  achievement_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  alert_management_metric_image_uploads_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_checksum_total_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_checksummed_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_checksum_failed_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_synced_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_failed_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_registry_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_verification_total_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_verified_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_verification_failed_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  appearance_uploads_count: z.string().exactOptional(),
-  appearance_uploads_checksum_total_count: z.string().exactOptional(),
-  appearance_uploads_checksummed_count: z.string().exactOptional(),
-  appearance_uploads_checksum_failed_count: z.string().exactOptional(),
-  appearance_uploads_synced_count: z.string().exactOptional(),
-  appearance_uploads_failed_count: z.string().exactOptional(),
-  appearance_uploads_registry_count: z.string().exactOptional(),
-  appearance_uploads_verification_total_count: z.string().exactOptional(),
-  appearance_uploads_verified_count: z.string().exactOptional(),
-  appearance_uploads_verification_failed_count: z.string().exactOptional(),
-  appearance_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_checksum_total_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_checksummed_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_checksum_failed_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_synced_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_failed_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_registry_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_verification_total_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_verified_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_verification_failed_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  ci_secure_files_count: z.string().exactOptional(),
-  ci_secure_files_checksum_total_count: z.string().exactOptional(),
-  ci_secure_files_checksummed_count: z.string().exactOptional(),
-  ci_secure_files_checksum_failed_count: z.string().exactOptional(),
-  ci_secure_files_synced_count: z.string().exactOptional(),
-  ci_secure_files_failed_count: z.string().exactOptional(),
-  ci_secure_files_registry_count: z.string().exactOptional(),
-  ci_secure_files_verification_total_count: z.string().exactOptional(),
-  ci_secure_files_verified_count: z.string().exactOptional(),
-  ci_secure_files_verification_failed_count: z.string().exactOptional(),
-  ci_secure_files_oldest_unsynced_time: z.string().exactOptional(),
-  container_repositories_count: z.string().exactOptional(),
-  container_repositories_checksum_total_count: z.string().exactOptional(),
-  container_repositories_checksummed_count: z.string().exactOptional(),
-  container_repositories_checksum_failed_count: z.string().exactOptional(),
-  container_repositories_synced_count: z.string().exactOptional(),
-  container_repositories_failed_count: z.string().exactOptional(),
-  container_repositories_registry_count: z.string().exactOptional(),
-  container_repositories_verification_total_count: z.string().exactOptional(),
-  container_repositories_verified_count: z.string().exactOptional(),
-  container_repositories_verification_failed_count: z.string().exactOptional(),
-  container_repositories_oldest_unsynced_time: z.string().exactOptional(),
-  dependency_list_export_part_uploads_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_checksum_total_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_checksummed_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_checksum_failed_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_synced_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_failed_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_registry_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_verification_total_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_verified_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_verification_failed_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  dependency_list_export_uploads_count: z.string().exactOptional(),
-  dependency_list_export_uploads_checksum_total_count: z.string().exactOptional(),
-  dependency_list_export_uploads_checksummed_count: z.string().exactOptional(),
-  dependency_list_export_uploads_checksum_failed_count: z.string().exactOptional(),
-  dependency_list_export_uploads_synced_count: z.string().exactOptional(),
-  dependency_list_export_uploads_failed_count: z.string().exactOptional(),
-  dependency_list_export_uploads_registry_count: z.string().exactOptional(),
-  dependency_list_export_uploads_verification_total_count: z.string().exactOptional(),
-  dependency_list_export_uploads_verified_count: z.string().exactOptional(),
-  dependency_list_export_uploads_verification_failed_count: z.string().exactOptional(),
-  dependency_list_export_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  dependency_proxy_blobs_count: z.string().exactOptional(),
-  dependency_proxy_blobs_checksum_total_count: z.string().exactOptional(),
-  dependency_proxy_blobs_checksummed_count: z.string().exactOptional(),
-  dependency_proxy_blobs_checksum_failed_count: z.string().exactOptional(),
-  dependency_proxy_blobs_synced_count: z.string().exactOptional(),
-  dependency_proxy_blobs_failed_count: z.string().exactOptional(),
-  dependency_proxy_blobs_registry_count: z.string().exactOptional(),
-  dependency_proxy_blobs_verification_total_count: z.string().exactOptional(),
-  dependency_proxy_blobs_verified_count: z.string().exactOptional(),
-  dependency_proxy_blobs_verification_failed_count: z.string().exactOptional(),
-  dependency_proxy_blobs_oldest_unsynced_time: z.string().exactOptional(),
-  dependency_proxy_manifests_count: z.string().exactOptional(),
-  dependency_proxy_manifests_checksum_total_count: z.string().exactOptional(),
-  dependency_proxy_manifests_checksummed_count: z.string().exactOptional(),
-  dependency_proxy_manifests_checksum_failed_count: z.string().exactOptional(),
-  dependency_proxy_manifests_synced_count: z.string().exactOptional(),
-  dependency_proxy_manifests_failed_count: z.string().exactOptional(),
-  dependency_proxy_manifests_registry_count: z.string().exactOptional(),
-  dependency_proxy_manifests_verification_total_count: z.string().exactOptional(),
-  dependency_proxy_manifests_verified_count: z.string().exactOptional(),
-  dependency_proxy_manifests_verification_failed_count: z.string().exactOptional(),
-  dependency_proxy_manifests_oldest_unsynced_time: z.string().exactOptional(),
-  design_management_action_uploads_count: z.string().exactOptional(),
-  design_management_action_uploads_checksum_total_count: z.string().exactOptional(),
-  design_management_action_uploads_checksummed_count: z.string().exactOptional(),
-  design_management_action_uploads_checksum_failed_count: z.string().exactOptional(),
-  design_management_action_uploads_synced_count: z.string().exactOptional(),
-  design_management_action_uploads_failed_count: z.string().exactOptional(),
-  design_management_action_uploads_registry_count: z.string().exactOptional(),
-  design_management_action_uploads_verification_total_count: z.string().exactOptional(),
-  design_management_action_uploads_verified_count: z.string().exactOptional(),
-  design_management_action_uploads_verification_failed_count: z.string().exactOptional(),
-  design_management_action_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  design_management_repositories_count: z.string().exactOptional(),
-  design_management_repositories_checksum_total_count: z.string().exactOptional(),
-  design_management_repositories_checksummed_count: z.string().exactOptional(),
-  design_management_repositories_checksum_failed_count: z.string().exactOptional(),
-  design_management_repositories_synced_count: z.string().exactOptional(),
-  design_management_repositories_failed_count: z.string().exactOptional(),
-  design_management_repositories_registry_count: z.string().exactOptional(),
-  design_management_repositories_verification_total_count: z.string().exactOptional(),
-  design_management_repositories_verified_count: z.string().exactOptional(),
-  design_management_repositories_verification_failed_count: z.string().exactOptional(),
-  design_management_repositories_oldest_unsynced_time: z.string().exactOptional(),
-  group_uploads_count: z.string().exactOptional(),
-  group_uploads_checksum_total_count: z.string().exactOptional(),
-  group_uploads_checksummed_count: z.string().exactOptional(),
-  group_uploads_checksum_failed_count: z.string().exactOptional(),
-  group_uploads_synced_count: z.string().exactOptional(),
-  group_uploads_failed_count: z.string().exactOptional(),
-  group_uploads_registry_count: z.string().exactOptional(),
-  group_uploads_verification_total_count: z.string().exactOptional(),
-  group_uploads_verified_count: z.string().exactOptional(),
-  group_uploads_verification_failed_count: z.string().exactOptional(),
-  group_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  group_wiki_repositories_count: z.string().exactOptional(),
-  group_wiki_repositories_checksum_total_count: z.string().exactOptional(),
-  group_wiki_repositories_checksummed_count: z.string().exactOptional(),
-  group_wiki_repositories_checksum_failed_count: z.string().exactOptional(),
-  group_wiki_repositories_synced_count: z.string().exactOptional(),
-  group_wiki_repositories_failed_count: z.string().exactOptional(),
-  group_wiki_repositories_registry_count: z.string().exactOptional(),
-  group_wiki_repositories_verification_total_count: z.string().exactOptional(),
-  group_wiki_repositories_verified_count: z.string().exactOptional(),
-  group_wiki_repositories_verification_failed_count: z.string().exactOptional(),
-  group_wiki_repositories_oldest_unsynced_time: z.string().exactOptional(),
-  import_export_upload_uploads_count: z.string().exactOptional(),
-  import_export_upload_uploads_checksum_total_count: z.string().exactOptional(),
-  import_export_upload_uploads_checksummed_count: z.string().exactOptional(),
-  import_export_upload_uploads_checksum_failed_count: z.string().exactOptional(),
-  import_export_upload_uploads_synced_count: z.string().exactOptional(),
-  import_export_upload_uploads_failed_count: z.string().exactOptional(),
-  import_export_upload_uploads_registry_count: z.string().exactOptional(),
-  import_export_upload_uploads_verification_total_count: z.string().exactOptional(),
-  import_export_upload_uploads_verified_count: z.string().exactOptional(),
-  import_export_upload_uploads_verification_failed_count: z.string().exactOptional(),
-  import_export_upload_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  issuable_metric_image_uploads_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_checksum_total_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_checksummed_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_checksum_failed_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_synced_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_failed_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_registry_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_verification_total_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_verified_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_verification_failed_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  job_artifacts_count: z.string().exactOptional(),
-  job_artifacts_checksum_total_count: z.string().exactOptional(),
-  job_artifacts_checksummed_count: z.string().exactOptional(),
-  job_artifacts_checksum_failed_count: z.string().exactOptional(),
-  job_artifacts_synced_count: z.string().exactOptional(),
-  job_artifacts_failed_count: z.string().exactOptional(),
-  job_artifacts_registry_count: z.string().exactOptional(),
-  job_artifacts_verification_total_count: z.string().exactOptional(),
-  job_artifacts_verified_count: z.string().exactOptional(),
-  job_artifacts_verification_failed_count: z.string().exactOptional(),
-  job_artifacts_oldest_unsynced_time: z.string().exactOptional(),
-  lfs_objects_count: z.string().exactOptional(),
-  lfs_objects_checksum_total_count: z.string().exactOptional(),
-  lfs_objects_checksummed_count: z.string().exactOptional(),
-  lfs_objects_checksum_failed_count: z.string().exactOptional(),
-  lfs_objects_synced_count: z.string().exactOptional(),
-  lfs_objects_failed_count: z.string().exactOptional(),
-  lfs_objects_registry_count: z.string().exactOptional(),
-  lfs_objects_verification_total_count: z.string().exactOptional(),
-  lfs_objects_verified_count: z.string().exactOptional(),
-  lfs_objects_verification_failed_count: z.string().exactOptional(),
-  lfs_objects_oldest_unsynced_time: z.string().exactOptional(),
-  merge_request_diffs_count: z.string().exactOptional(),
-  merge_request_diffs_checksum_total_count: z.string().exactOptional(),
-  merge_request_diffs_checksummed_count: z.string().exactOptional(),
-  merge_request_diffs_checksum_failed_count: z.string().exactOptional(),
-  merge_request_diffs_synced_count: z.string().exactOptional(),
-  merge_request_diffs_failed_count: z.string().exactOptional(),
-  merge_request_diffs_registry_count: z.string().exactOptional(),
-  merge_request_diffs_verification_total_count: z.string().exactOptional(),
-  merge_request_diffs_verified_count: z.string().exactOptional(),
-  merge_request_diffs_verification_failed_count: z.string().exactOptional(),
-  merge_request_diffs_oldest_unsynced_time: z.string().exactOptional(),
-  organization_detail_uploads_count: z.string().exactOptional(),
-  organization_detail_uploads_checksum_total_count: z.string().exactOptional(),
-  organization_detail_uploads_checksummed_count: z.string().exactOptional(),
-  organization_detail_uploads_checksum_failed_count: z.string().exactOptional(),
-  organization_detail_uploads_synced_count: z.string().exactOptional(),
-  organization_detail_uploads_failed_count: z.string().exactOptional(),
-  organization_detail_uploads_registry_count: z.string().exactOptional(),
-  organization_detail_uploads_verification_total_count: z.string().exactOptional(),
-  organization_detail_uploads_verified_count: z.string().exactOptional(),
-  organization_detail_uploads_verification_failed_count: z.string().exactOptional(),
-  organization_detail_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  package_files_count: z.string().exactOptional(),
-  package_files_checksum_total_count: z.string().exactOptional(),
-  package_files_checksummed_count: z.string().exactOptional(),
-  package_files_checksum_failed_count: z.string().exactOptional(),
-  package_files_synced_count: z.string().exactOptional(),
-  package_files_failed_count: z.string().exactOptional(),
-  package_files_registry_count: z.string().exactOptional(),
-  package_files_verification_total_count: z.string().exactOptional(),
-  package_files_verified_count: z.string().exactOptional(),
-  package_files_verification_failed_count: z.string().exactOptional(),
-  package_files_oldest_unsynced_time: z.string().exactOptional(),
-  packages_debian_project_component_files_count: z.string().exactOptional(),
-  packages_debian_project_component_files_checksum_total_count: z.string().exactOptional(),
-  packages_debian_project_component_files_checksummed_count: z.string().exactOptional(),
-  packages_debian_project_component_files_checksum_failed_count: z.string().exactOptional(),
-  packages_debian_project_component_files_synced_count: z.string().exactOptional(),
-  packages_debian_project_component_files_failed_count: z.string().exactOptional(),
-  packages_debian_project_component_files_registry_count: z.string().exactOptional(),
-  packages_debian_project_component_files_verification_total_count: z.string().exactOptional(),
-  packages_debian_project_component_files_verified_count: z.string().exactOptional(),
-  packages_debian_project_component_files_verification_failed_count: z.string().exactOptional(),
-  packages_debian_project_component_files_oldest_unsynced_time: z.string().exactOptional(),
-  packages_helm_metadata_caches_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_checksum_total_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_checksummed_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_checksum_failed_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_synced_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_failed_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_registry_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_verification_total_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_verified_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_verification_failed_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_oldest_unsynced_time: z.string().exactOptional(),
-  packages_nuget_symbols_count: z.string().exactOptional(),
-  packages_nuget_symbols_checksum_total_count: z.string().exactOptional(),
-  packages_nuget_symbols_checksummed_count: z.string().exactOptional(),
-  packages_nuget_symbols_checksum_failed_count: z.string().exactOptional(),
-  packages_nuget_symbols_synced_count: z.string().exactOptional(),
-  packages_nuget_symbols_failed_count: z.string().exactOptional(),
-  packages_nuget_symbols_registry_count: z.string().exactOptional(),
-  packages_nuget_symbols_verification_total_count: z.string().exactOptional(),
-  packages_nuget_symbols_verified_count: z.string().exactOptional(),
-  packages_nuget_symbols_verification_failed_count: z.string().exactOptional(),
-  packages_nuget_symbols_oldest_unsynced_time: z.string().exactOptional(),
-  pages_deployments_count: z.string().exactOptional(),
-  pages_deployments_checksum_total_count: z.string().exactOptional(),
-  pages_deployments_checksummed_count: z.string().exactOptional(),
-  pages_deployments_checksum_failed_count: z.string().exactOptional(),
-  pages_deployments_synced_count: z.string().exactOptional(),
-  pages_deployments_failed_count: z.string().exactOptional(),
-  pages_deployments_registry_count: z.string().exactOptional(),
-  pages_deployments_verification_total_count: z.string().exactOptional(),
-  pages_deployments_verified_count: z.string().exactOptional(),
-  pages_deployments_verification_failed_count: z.string().exactOptional(),
-  pages_deployments_oldest_unsynced_time: z.string().exactOptional(),
-  personal_snippet_uploads_count: z.string().exactOptional(),
-  personal_snippet_uploads_checksum_total_count: z.string().exactOptional(),
-  personal_snippet_uploads_checksummed_count: z.string().exactOptional(),
-  personal_snippet_uploads_checksum_failed_count: z.string().exactOptional(),
-  personal_snippet_uploads_synced_count: z.string().exactOptional(),
-  personal_snippet_uploads_failed_count: z.string().exactOptional(),
-  personal_snippet_uploads_registry_count: z.string().exactOptional(),
-  personal_snippet_uploads_verification_total_count: z.string().exactOptional(),
-  personal_snippet_uploads_verified_count: z.string().exactOptional(),
-  personal_snippet_uploads_verification_failed_count: z.string().exactOptional(),
-  personal_snippet_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  pipeline_artifacts_count: z.string().exactOptional(),
-  pipeline_artifacts_checksum_total_count: z.string().exactOptional(),
-  pipeline_artifacts_checksummed_count: z.string().exactOptional(),
-  pipeline_artifacts_checksum_failed_count: z.string().exactOptional(),
-  pipeline_artifacts_synced_count: z.string().exactOptional(),
-  pipeline_artifacts_failed_count: z.string().exactOptional(),
-  pipeline_artifacts_registry_count: z.string().exactOptional(),
-  pipeline_artifacts_verification_total_count: z.string().exactOptional(),
-  pipeline_artifacts_verified_count: z.string().exactOptional(),
-  pipeline_artifacts_verification_failed_count: z.string().exactOptional(),
-  pipeline_artifacts_oldest_unsynced_time: z.string().exactOptional(),
-  project_import_export_relation_export_upload_uploads_count: z.string().exactOptional(),
+  geo_node_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  projects_count: z.int().nullable().exactOptional(),
+  container_repositories_replication_enabled: z.boolean().nullable().exactOptional(),
+  abuse_report_uploads_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_synced_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_failed_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_registry_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_verified_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  achievement_uploads_count: z.int().nullable().exactOptional(),
+  achievement_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  achievement_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  achievement_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  achievement_uploads_synced_count: z.int().nullable().exactOptional(),
+  achievement_uploads_failed_count: z.int().nullable().exactOptional(),
+  achievement_uploads_registry_count: z.int().nullable().exactOptional(),
+  achievement_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  achievement_uploads_verified_count: z.int().nullable().exactOptional(),
+  achievement_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  achievement_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_count: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_synced_count: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_failed_count: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_registry_count: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_verification_total_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  alert_management_metric_image_uploads_verified_count: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_verification_failed_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  alert_management_metric_image_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  appearance_uploads_count: z.int().nullable().exactOptional(),
+  appearance_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  appearance_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  appearance_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  appearance_uploads_synced_count: z.int().nullable().exactOptional(),
+  appearance_uploads_failed_count: z.int().nullable().exactOptional(),
+  appearance_uploads_registry_count: z.int().nullable().exactOptional(),
+  appearance_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  appearance_uploads_verified_count: z.int().nullable().exactOptional(),
+  appearance_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  appearance_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_synced_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_failed_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_registry_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_verified_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  ci_secure_files_count: z.int().nullable().exactOptional(),
+  ci_secure_files_checksum_total_count: z.int().nullable().exactOptional(),
+  ci_secure_files_checksummed_count: z.int().nullable().exactOptional(),
+  ci_secure_files_checksum_failed_count: z.int().nullable().exactOptional(),
+  ci_secure_files_synced_count: z.int().nullable().exactOptional(),
+  ci_secure_files_failed_count: z.int().nullable().exactOptional(),
+  ci_secure_files_registry_count: z.int().nullable().exactOptional(),
+  ci_secure_files_verification_total_count: z.int().nullable().exactOptional(),
+  ci_secure_files_verified_count: z.int().nullable().exactOptional(),
+  ci_secure_files_verification_failed_count: z.int().nullable().exactOptional(),
+  ci_secure_files_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  container_repositories_count: z.int().nullable().exactOptional(),
+  container_repositories_checksum_total_count: z.int().nullable().exactOptional(),
+  container_repositories_checksummed_count: z.int().nullable().exactOptional(),
+  container_repositories_checksum_failed_count: z.int().nullable().exactOptional(),
+  container_repositories_synced_count: z.int().nullable().exactOptional(),
+  container_repositories_failed_count: z.int().nullable().exactOptional(),
+  container_repositories_registry_count: z.int().nullable().exactOptional(),
+  container_repositories_verification_total_count: z.int().nullable().exactOptional(),
+  container_repositories_verified_count: z.int().nullable().exactOptional(),
+  container_repositories_verification_failed_count: z.int().nullable().exactOptional(),
+  container_repositories_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_synced_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_failed_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_registry_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_verified_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_synced_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_failed_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_registry_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_verified_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_checksum_total_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_checksummed_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_checksum_failed_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_synced_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_failed_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_registry_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_verification_total_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_verified_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_verification_failed_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_checksum_total_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_checksummed_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_checksum_failed_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_synced_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_failed_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_registry_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_verification_total_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_verified_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_verification_failed_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  design_management_action_uploads_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_synced_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_failed_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_registry_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_verified_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  design_management_repositories_count: z.int().nullable().exactOptional(),
+  design_management_repositories_checksum_total_count: z.int().nullable().exactOptional(),
+  design_management_repositories_checksummed_count: z.int().nullable().exactOptional(),
+  design_management_repositories_checksum_failed_count: z.int().nullable().exactOptional(),
+  design_management_repositories_synced_count: z.int().nullable().exactOptional(),
+  design_management_repositories_failed_count: z.int().nullable().exactOptional(),
+  design_management_repositories_registry_count: z.int().nullable().exactOptional(),
+  design_management_repositories_verification_total_count: z.int().nullable().exactOptional(),
+  design_management_repositories_verified_count: z.int().nullable().exactOptional(),
+  design_management_repositories_verification_failed_count: z.int().nullable().exactOptional(),
+  design_management_repositories_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  group_uploads_count: z.int().nullable().exactOptional(),
+  group_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  group_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  group_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  group_uploads_synced_count: z.int().nullable().exactOptional(),
+  group_uploads_failed_count: z.int().nullable().exactOptional(),
+  group_uploads_registry_count: z.int().nullable().exactOptional(),
+  group_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  group_uploads_verified_count: z.int().nullable().exactOptional(),
+  group_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  group_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  group_wiki_repositories_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_checksum_total_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_checksummed_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_checksum_failed_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_synced_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_failed_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_registry_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_verification_total_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_verified_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_verification_failed_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_synced_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_failed_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_registry_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_verified_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_synced_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_failed_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_registry_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_verified_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  job_artifacts_count: z.int().nullable().exactOptional(),
+  job_artifacts_checksum_total_count: z.int().nullable().exactOptional(),
+  job_artifacts_checksummed_count: z.int().nullable().exactOptional(),
+  job_artifacts_checksum_failed_count: z.int().nullable().exactOptional(),
+  job_artifacts_synced_count: z.int().nullable().exactOptional(),
+  job_artifacts_failed_count: z.int().nullable().exactOptional(),
+  job_artifacts_registry_count: z.int().nullable().exactOptional(),
+  job_artifacts_verification_total_count: z.int().nullable().exactOptional(),
+  job_artifacts_verified_count: z.int().nullable().exactOptional(),
+  job_artifacts_verification_failed_count: z.int().nullable().exactOptional(),
+  job_artifacts_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  lfs_objects_count: z.int().nullable().exactOptional(),
+  lfs_objects_checksum_total_count: z.int().nullable().exactOptional(),
+  lfs_objects_checksummed_count: z.int().nullable().exactOptional(),
+  lfs_objects_checksum_failed_count: z.int().nullable().exactOptional(),
+  lfs_objects_synced_count: z.int().nullable().exactOptional(),
+  lfs_objects_failed_count: z.int().nullable().exactOptional(),
+  lfs_objects_registry_count: z.int().nullable().exactOptional(),
+  lfs_objects_verification_total_count: z.int().nullable().exactOptional(),
+  lfs_objects_verified_count: z.int().nullable().exactOptional(),
+  lfs_objects_verification_failed_count: z.int().nullable().exactOptional(),
+  lfs_objects_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  merge_request_diffs_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_checksum_total_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_checksummed_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_checksum_failed_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_synced_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_failed_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_registry_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_verification_total_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_verified_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_verification_failed_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  organization_detail_uploads_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_synced_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_failed_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_registry_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_verified_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  package_files_count: z.int().nullable().exactOptional(),
+  package_files_checksum_total_count: z.int().nullable().exactOptional(),
+  package_files_checksummed_count: z.int().nullable().exactOptional(),
+  package_files_checksum_failed_count: z.int().nullable().exactOptional(),
+  package_files_synced_count: z.int().nullable().exactOptional(),
+  package_files_failed_count: z.int().nullable().exactOptional(),
+  package_files_registry_count: z.int().nullable().exactOptional(),
+  package_files_verification_total_count: z.int().nullable().exactOptional(),
+  package_files_verified_count: z.int().nullable().exactOptional(),
+  package_files_verification_failed_count: z.int().nullable().exactOptional(),
+  package_files_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_count: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_checksum_total_count: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_checksummed_count: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_checksum_failed_count: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_synced_count: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_failed_count: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_registry_count: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_verification_total_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  packages_debian_project_component_files_verified_count: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_verification_failed_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  packages_debian_project_component_files_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_checksum_total_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_checksummed_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_checksum_failed_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_synced_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_failed_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_registry_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_verification_total_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_verified_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_verification_failed_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_checksum_total_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_checksummed_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_checksum_failed_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_synced_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_failed_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_registry_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_verification_total_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_verified_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_verification_failed_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  pages_deployments_count: z.int().nullable().exactOptional(),
+  pages_deployments_checksum_total_count: z.int().nullable().exactOptional(),
+  pages_deployments_checksummed_count: z.int().nullable().exactOptional(),
+  pages_deployments_checksum_failed_count: z.int().nullable().exactOptional(),
+  pages_deployments_synced_count: z.int().nullable().exactOptional(),
+  pages_deployments_failed_count: z.int().nullable().exactOptional(),
+  pages_deployments_registry_count: z.int().nullable().exactOptional(),
+  pages_deployments_verification_total_count: z.int().nullable().exactOptional(),
+  pages_deployments_verified_count: z.int().nullable().exactOptional(),
+  pages_deployments_verification_failed_count: z.int().nullable().exactOptional(),
+  pages_deployments_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_synced_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_failed_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_registry_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_verified_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  pipeline_artifacts_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_checksum_total_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_checksummed_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_checksum_failed_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_synced_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_failed_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_registry_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_verification_total_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_verified_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_verification_failed_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  project_import_export_relation_export_upload_uploads_count: z.int().nullable().exactOptional(),
   project_import_export_relation_export_upload_uploads_checksum_total_count: z
-    .string()
+    .int()
+    .nullable()
     .exactOptional(),
   project_import_export_relation_export_upload_uploads_checksummed_count: z
-    .string()
+    .int()
+    .nullable()
     .exactOptional(),
   project_import_export_relation_export_upload_uploads_checksum_failed_count: z
-    .string()
+    .int()
+    .nullable()
     .exactOptional(),
-  project_import_export_relation_export_upload_uploads_synced_count: z.string().exactOptional(),
-  project_import_export_relation_export_upload_uploads_failed_count: z.string().exactOptional(),
-  project_import_export_relation_export_upload_uploads_registry_count: z.string().exactOptional(),
+  project_import_export_relation_export_upload_uploads_synced_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  project_import_export_relation_export_upload_uploads_failed_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  project_import_export_relation_export_upload_uploads_registry_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
   project_import_export_relation_export_upload_uploads_verification_total_count: z
-    .string()
+    .int()
+    .nullable()
     .exactOptional(),
-  project_import_export_relation_export_upload_uploads_verified_count: z.string().exactOptional(),
+  project_import_export_relation_export_upload_uploads_verified_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
   project_import_export_relation_export_upload_uploads_verification_failed_count: z
-    .string()
+    .int()
+    .nullable()
     .exactOptional(),
   project_import_export_relation_export_upload_uploads_oldest_unsynced_time: z
-    .string()
+    .int()
+    .nullable()
     .exactOptional(),
-  project_repositories_count: z.string().exactOptional(),
-  project_repositories_checksum_total_count: z.string().exactOptional(),
-  project_repositories_checksummed_count: z.string().exactOptional(),
-  project_repositories_checksum_failed_count: z.string().exactOptional(),
-  project_repositories_synced_count: z.string().exactOptional(),
-  project_repositories_failed_count: z.string().exactOptional(),
-  project_repositories_registry_count: z.string().exactOptional(),
-  project_repositories_verification_total_count: z.string().exactOptional(),
-  project_repositories_verified_count: z.string().exactOptional(),
-  project_repositories_verification_failed_count: z.string().exactOptional(),
-  project_repositories_oldest_unsynced_time: z.string().exactOptional(),
-  project_topic_uploads_count: z.string().exactOptional(),
-  project_topic_uploads_checksum_total_count: z.string().exactOptional(),
-  project_topic_uploads_checksummed_count: z.string().exactOptional(),
-  project_topic_uploads_checksum_failed_count: z.string().exactOptional(),
-  project_topic_uploads_synced_count: z.string().exactOptional(),
-  project_topic_uploads_failed_count: z.string().exactOptional(),
-  project_topic_uploads_registry_count: z.string().exactOptional(),
-  project_topic_uploads_verification_total_count: z.string().exactOptional(),
-  project_topic_uploads_verified_count: z.string().exactOptional(),
-  project_topic_uploads_verification_failed_count: z.string().exactOptional(),
-  project_topic_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  project_uploads_count: z.string().exactOptional(),
-  project_uploads_checksum_total_count: z.string().exactOptional(),
-  project_uploads_checksummed_count: z.string().exactOptional(),
-  project_uploads_checksum_failed_count: z.string().exactOptional(),
-  project_uploads_synced_count: z.string().exactOptional(),
-  project_uploads_failed_count: z.string().exactOptional(),
-  project_uploads_registry_count: z.string().exactOptional(),
-  project_uploads_verification_total_count: z.string().exactOptional(),
-  project_uploads_verified_count: z.string().exactOptional(),
-  project_uploads_verification_failed_count: z.string().exactOptional(),
-  project_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  project_wiki_repositories_count: z.string().exactOptional(),
-  project_wiki_repositories_checksum_total_count: z.string().exactOptional(),
-  project_wiki_repositories_checksummed_count: z.string().exactOptional(),
-  project_wiki_repositories_checksum_failed_count: z.string().exactOptional(),
-  project_wiki_repositories_synced_count: z.string().exactOptional(),
-  project_wiki_repositories_failed_count: z.string().exactOptional(),
-  project_wiki_repositories_registry_count: z.string().exactOptional(),
-  project_wiki_repositories_verification_total_count: z.string().exactOptional(),
-  project_wiki_repositories_verified_count: z.string().exactOptional(),
-  project_wiki_repositories_verification_failed_count: z.string().exactOptional(),
-  project_wiki_repositories_oldest_unsynced_time: z.string().exactOptional(),
-  snippet_repositories_count: z.string().exactOptional(),
-  snippet_repositories_checksum_total_count: z.string().exactOptional(),
-  snippet_repositories_checksummed_count: z.string().exactOptional(),
-  snippet_repositories_checksum_failed_count: z.string().exactOptional(),
-  snippet_repositories_synced_count: z.string().exactOptional(),
-  snippet_repositories_failed_count: z.string().exactOptional(),
-  snippet_repositories_registry_count: z.string().exactOptional(),
-  snippet_repositories_verification_total_count: z.string().exactOptional(),
-  snippet_repositories_verified_count: z.string().exactOptional(),
-  snippet_repositories_verification_failed_count: z.string().exactOptional(),
-  snippet_repositories_oldest_unsynced_time: z.string().exactOptional(),
-  supply_chain_attestations_count: z.string().exactOptional(),
-  supply_chain_attestations_checksum_total_count: z.string().exactOptional(),
-  supply_chain_attestations_checksummed_count: z.string().exactOptional(),
-  supply_chain_attestations_checksum_failed_count: z.string().exactOptional(),
-  supply_chain_attestations_synced_count: z.string().exactOptional(),
-  supply_chain_attestations_failed_count: z.string().exactOptional(),
-  supply_chain_attestations_registry_count: z.string().exactOptional(),
-  supply_chain_attestations_verification_total_count: z.string().exactOptional(),
-  supply_chain_attestations_verified_count: z.string().exactOptional(),
-  supply_chain_attestations_verification_failed_count: z.string().exactOptional(),
-  supply_chain_attestations_oldest_unsynced_time: z.string().exactOptional(),
-  terraform_state_versions_count: z.string().exactOptional(),
-  terraform_state_versions_checksum_total_count: z.string().exactOptional(),
-  terraform_state_versions_checksummed_count: z.string().exactOptional(),
-  terraform_state_versions_checksum_failed_count: z.string().exactOptional(),
-  terraform_state_versions_synced_count: z.string().exactOptional(),
-  terraform_state_versions_failed_count: z.string().exactOptional(),
-  terraform_state_versions_registry_count: z.string().exactOptional(),
-  terraform_state_versions_verification_total_count: z.string().exactOptional(),
-  terraform_state_versions_verified_count: z.string().exactOptional(),
-  terraform_state_versions_verification_failed_count: z.string().exactOptional(),
-  terraform_state_versions_oldest_unsynced_time: z.string().exactOptional(),
-  uploads_count: z.string().exactOptional(),
-  uploads_checksum_total_count: z.string().exactOptional(),
-  uploads_checksummed_count: z.string().exactOptional(),
-  uploads_checksum_failed_count: z.string().exactOptional(),
-  uploads_synced_count: z.string().exactOptional(),
-  uploads_failed_count: z.string().exactOptional(),
-  uploads_registry_count: z.string().exactOptional(),
-  uploads_verification_total_count: z.string().exactOptional(),
-  uploads_verified_count: z.string().exactOptional(),
-  uploads_verification_failed_count: z.string().exactOptional(),
-  uploads_oldest_unsynced_time: z.string().exactOptional(),
-  user_permission_export_upload_uploads_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_checksum_total_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_checksummed_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_checksum_failed_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_synced_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_failed_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_registry_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_verification_total_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_verified_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_verification_failed_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  user_uploads_count: z.string().exactOptional(),
-  user_uploads_checksum_total_count: z.string().exactOptional(),
-  user_uploads_checksummed_count: z.string().exactOptional(),
-  user_uploads_checksum_failed_count: z.string().exactOptional(),
-  user_uploads_synced_count: z.string().exactOptional(),
-  user_uploads_failed_count: z.string().exactOptional(),
-  user_uploads_registry_count: z.string().exactOptional(),
-  user_uploads_verification_total_count: z.string().exactOptional(),
-  user_uploads_verified_count: z.string().exactOptional(),
-  user_uploads_verification_failed_count: z.string().exactOptional(),
-  user_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_checksum_total_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_checksummed_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_checksum_failed_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_synced_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_failed_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_registry_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_verification_total_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_verified_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_verification_failed_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  vulnerability_export_part_uploads_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_checksum_total_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_checksummed_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_checksum_failed_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_synced_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_failed_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_registry_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_verification_total_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_verified_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_verification_failed_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  vulnerability_export_uploads_count: z.string().exactOptional(),
-  vulnerability_export_uploads_checksum_total_count: z.string().exactOptional(),
-  vulnerability_export_uploads_checksummed_count: z.string().exactOptional(),
-  vulnerability_export_uploads_checksum_failed_count: z.string().exactOptional(),
-  vulnerability_export_uploads_synced_count: z.string().exactOptional(),
-  vulnerability_export_uploads_failed_count: z.string().exactOptional(),
-  vulnerability_export_uploads_registry_count: z.string().exactOptional(),
-  vulnerability_export_uploads_verification_total_count: z.string().exactOptional(),
-  vulnerability_export_uploads_verified_count: z.string().exactOptional(),
-  vulnerability_export_uploads_verification_failed_count: z.string().exactOptional(),
-  vulnerability_export_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  vulnerability_remediation_uploads_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_checksum_total_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_checksummed_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_checksum_failed_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_synced_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_failed_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_registry_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_verification_total_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_verified_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_verification_failed_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  git_fetch_event_count_weekly: z.string().exactOptional(),
-  git_push_event_count_weekly: z.string().exactOptional(),
-  proxy_remote_requests_event_count_weekly: z.string().exactOptional(),
-  proxy_local_requests_event_count_weekly: z.string().exactOptional(),
+  project_repositories_count: z.int().nullable().exactOptional(),
+  project_repositories_checksum_total_count: z.int().nullable().exactOptional(),
+  project_repositories_checksummed_count: z.int().nullable().exactOptional(),
+  project_repositories_checksum_failed_count: z.int().nullable().exactOptional(),
+  project_repositories_synced_count: z.int().nullable().exactOptional(),
+  project_repositories_failed_count: z.int().nullable().exactOptional(),
+  project_repositories_registry_count: z.int().nullable().exactOptional(),
+  project_repositories_verification_total_count: z.int().nullable().exactOptional(),
+  project_repositories_verified_count: z.int().nullable().exactOptional(),
+  project_repositories_verification_failed_count: z.int().nullable().exactOptional(),
+  project_repositories_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  project_topic_uploads_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_synced_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_failed_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_registry_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_verified_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  project_uploads_count: z.int().nullable().exactOptional(),
+  project_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  project_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  project_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  project_uploads_synced_count: z.int().nullable().exactOptional(),
+  project_uploads_failed_count: z.int().nullable().exactOptional(),
+  project_uploads_registry_count: z.int().nullable().exactOptional(),
+  project_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  project_uploads_verified_count: z.int().nullable().exactOptional(),
+  project_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  project_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  project_wiki_repositories_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_checksum_total_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_checksummed_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_checksum_failed_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_synced_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_failed_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_registry_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_verification_total_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_verified_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_verification_failed_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  snippet_repositories_count: z.int().nullable().exactOptional(),
+  snippet_repositories_checksum_total_count: z.int().nullable().exactOptional(),
+  snippet_repositories_checksummed_count: z.int().nullable().exactOptional(),
+  snippet_repositories_checksum_failed_count: z.int().nullable().exactOptional(),
+  snippet_repositories_synced_count: z.int().nullable().exactOptional(),
+  snippet_repositories_failed_count: z.int().nullable().exactOptional(),
+  snippet_repositories_registry_count: z.int().nullable().exactOptional(),
+  snippet_repositories_verification_total_count: z.int().nullable().exactOptional(),
+  snippet_repositories_verified_count: z.int().nullable().exactOptional(),
+  snippet_repositories_verification_failed_count: z.int().nullable().exactOptional(),
+  snippet_repositories_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  supply_chain_attestations_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_checksum_total_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_checksummed_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_checksum_failed_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_synced_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_failed_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_registry_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_verification_total_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_verified_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_verification_failed_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  terraform_state_versions_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_checksum_total_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_checksummed_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_checksum_failed_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_synced_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_failed_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_registry_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_verification_total_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_verified_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_verification_failed_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  uploads_count: z.int().nullable().exactOptional(),
+  uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  uploads_checksummed_count: z.int().nullable().exactOptional(),
+  uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  uploads_synced_count: z.int().nullable().exactOptional(),
+  uploads_failed_count: z.int().nullable().exactOptional(),
+  uploads_registry_count: z.int().nullable().exactOptional(),
+  uploads_verification_total_count: z.int().nullable().exactOptional(),
+  uploads_verified_count: z.int().nullable().exactOptional(),
+  uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_count: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_synced_count: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_failed_count: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_registry_count: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_verification_total_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  user_permission_export_upload_uploads_verified_count: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_verification_failed_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  user_permission_export_upload_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  user_uploads_count: z.int().nullable().exactOptional(),
+  user_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  user_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  user_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  user_uploads_synced_count: z.int().nullable().exactOptional(),
+  user_uploads_failed_count: z.int().nullable().exactOptional(),
+  user_uploads_registry_count: z.int().nullable().exactOptional(),
+  user_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  user_uploads_verified_count: z.int().nullable().exactOptional(),
+  user_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  user_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_synced_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_registry_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_verified_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_verification_failed_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  vulnerability_archive_export_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_synced_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_registry_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_verified_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_synced_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_registry_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_verified_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_synced_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_registry_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_verified_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  git_fetch_event_count_weekly: z.int().nullable().exactOptional(),
+  git_push_event_count_weekly: z.int().nullable().exactOptional(),
+  proxy_remote_requests_event_count_weekly: z.int().nullable().exactOptional(),
+  proxy_local_requests_event_count_weekly: z.int().nullable().exactOptional(),
   repositories_checked_in_percentage: z.string().exactOptional(),
   replication_slots_used_in_percentage: z.string().exactOptional(),
   abuse_report_uploads_synced_in_percentage: z.string().exactOptional(),
@@ -5063,29 +5106,39 @@ export const APIEntitiesGeoSiteStatusSchema = z.object({
     .string()
     .meta({ examples: ['0.00%'] })
     .exactOptional(),
-  repositories_count: z.string().exactOptional(),
-  replication_slots_count: z.string().exactOptional(),
-  replication_slots_used_count: z.string().exactOptional(),
-  healthy: z.string().exactOptional(),
+  repositories_count: z.int().exactOptional(),
+  replication_slots_count: z.int().nullable().exactOptional(),
+  replication_slots_used_count: z.int().nullable().exactOptional(),
+  healthy: z.boolean().exactOptional(),
   health: z.string().exactOptional(),
   health_status: z.string().exactOptional(),
-  missing_oauth_application: z.string().exactOptional(),
-  db_replication_lag_seconds: z.string().exactOptional(),
-  replication_slots_max_retained_wal_bytes: z.string().exactOptional(),
-  repositories_checked_count: z.string().exactOptional(),
-  repositories_checked_failed_count: z.string().exactOptional(),
-  last_event_id: z.string().exactOptional(),
-  last_event_timestamp: z.string().exactOptional(),
-  cursor_last_event_id: z.string().exactOptional(),
-  cursor_last_event_timestamp: z.string().exactOptional(),
-  last_successful_status_check_timestamp: z.string().exactOptional(),
+  missing_oauth_application: z.boolean().exactOptional(),
+  db_replication_lag_seconds: z.int().nullable().exactOptional(),
+  replication_slots_max_retained_wal_bytes: z.int().nullable().exactOptional(),
+  repositories_checked_count: z.int().nullable().exactOptional(),
+  repositories_checked_failed_count: z.int().nullable().exactOptional(),
+  last_event_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .nullable()
+    .exactOptional(),
+  last_event_timestamp: z.int().nullable().exactOptional(),
+  cursor_last_event_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .nullable()
+    .exactOptional(),
+  cursor_last_event_timestamp: z.int().nullable().exactOptional(),
+  last_successful_status_check_timestamp: z.int().nullable().exactOptional(),
   version: z.string().exactOptional(),
   revision: z.string().exactOptional(),
   selective_sync_type: z.string().exactOptional(),
   namespaces: z.array(APIEntitiesNamespaceBasicSchema).exactOptional(),
   updated_at: z.string().exactOptional(),
   storage_shards: z.array(StorageShardEntitySchema).exactOptional(),
-  storage_shards_match: z.string().exactOptional(),
+  storage_shards_match: z.boolean().exactOptional(),
   _links: z
     .object({ self: z.string().exactOptional(), site: z.string().exactOptional() })
     .exactOptional(),
@@ -5132,498 +5185,541 @@ export const APIEntitiesGeoNodeSchema = z.object({
 export type APIEntitiesGeoNodeSchema = z.infer<typeof APIEntitiesGeoNodeSchema>
 
 export const APIEntitiesGeoNodeStatusSchema = z.object({
-  geo_node_id: z.string().exactOptional(),
-  projects_count: z.string().exactOptional(),
-  container_repositories_replication_enabled: z.string().exactOptional(),
-  abuse_report_uploads_count: z.string().exactOptional(),
-  abuse_report_uploads_checksum_total_count: z.string().exactOptional(),
-  abuse_report_uploads_checksummed_count: z.string().exactOptional(),
-  abuse_report_uploads_checksum_failed_count: z.string().exactOptional(),
-  abuse_report_uploads_synced_count: z.string().exactOptional(),
-  abuse_report_uploads_failed_count: z.string().exactOptional(),
-  abuse_report_uploads_registry_count: z.string().exactOptional(),
-  abuse_report_uploads_verification_total_count: z.string().exactOptional(),
-  abuse_report_uploads_verified_count: z.string().exactOptional(),
-  abuse_report_uploads_verification_failed_count: z.string().exactOptional(),
-  abuse_report_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  achievement_uploads_count: z.string().exactOptional(),
-  achievement_uploads_checksum_total_count: z.string().exactOptional(),
-  achievement_uploads_checksummed_count: z.string().exactOptional(),
-  achievement_uploads_checksum_failed_count: z.string().exactOptional(),
-  achievement_uploads_synced_count: z.string().exactOptional(),
-  achievement_uploads_failed_count: z.string().exactOptional(),
-  achievement_uploads_registry_count: z.string().exactOptional(),
-  achievement_uploads_verification_total_count: z.string().exactOptional(),
-  achievement_uploads_verified_count: z.string().exactOptional(),
-  achievement_uploads_verification_failed_count: z.string().exactOptional(),
-  achievement_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  alert_management_metric_image_uploads_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_checksum_total_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_checksummed_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_checksum_failed_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_synced_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_failed_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_registry_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_verification_total_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_verified_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_verification_failed_count: z.string().exactOptional(),
-  alert_management_metric_image_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  appearance_uploads_count: z.string().exactOptional(),
-  appearance_uploads_checksum_total_count: z.string().exactOptional(),
-  appearance_uploads_checksummed_count: z.string().exactOptional(),
-  appearance_uploads_checksum_failed_count: z.string().exactOptional(),
-  appearance_uploads_synced_count: z.string().exactOptional(),
-  appearance_uploads_failed_count: z.string().exactOptional(),
-  appearance_uploads_registry_count: z.string().exactOptional(),
-  appearance_uploads_verification_total_count: z.string().exactOptional(),
-  appearance_uploads_verified_count: z.string().exactOptional(),
-  appearance_uploads_verification_failed_count: z.string().exactOptional(),
-  appearance_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_checksum_total_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_checksummed_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_checksum_failed_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_synced_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_failed_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_registry_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_verification_total_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_verified_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_verification_failed_count: z.string().exactOptional(),
-  bulk_import_export_upload_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  ci_secure_files_count: z.string().exactOptional(),
-  ci_secure_files_checksum_total_count: z.string().exactOptional(),
-  ci_secure_files_checksummed_count: z.string().exactOptional(),
-  ci_secure_files_checksum_failed_count: z.string().exactOptional(),
-  ci_secure_files_synced_count: z.string().exactOptional(),
-  ci_secure_files_failed_count: z.string().exactOptional(),
-  ci_secure_files_registry_count: z.string().exactOptional(),
-  ci_secure_files_verification_total_count: z.string().exactOptional(),
-  ci_secure_files_verified_count: z.string().exactOptional(),
-  ci_secure_files_verification_failed_count: z.string().exactOptional(),
-  ci_secure_files_oldest_unsynced_time: z.string().exactOptional(),
-  container_repositories_count: z.string().exactOptional(),
-  container_repositories_checksum_total_count: z.string().exactOptional(),
-  container_repositories_checksummed_count: z.string().exactOptional(),
-  container_repositories_checksum_failed_count: z.string().exactOptional(),
-  container_repositories_synced_count: z.string().exactOptional(),
-  container_repositories_failed_count: z.string().exactOptional(),
-  container_repositories_registry_count: z.string().exactOptional(),
-  container_repositories_verification_total_count: z.string().exactOptional(),
-  container_repositories_verified_count: z.string().exactOptional(),
-  container_repositories_verification_failed_count: z.string().exactOptional(),
-  container_repositories_oldest_unsynced_time: z.string().exactOptional(),
-  dependency_list_export_part_uploads_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_checksum_total_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_checksummed_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_checksum_failed_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_synced_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_failed_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_registry_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_verification_total_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_verified_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_verification_failed_count: z.string().exactOptional(),
-  dependency_list_export_part_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  dependency_list_export_uploads_count: z.string().exactOptional(),
-  dependency_list_export_uploads_checksum_total_count: z.string().exactOptional(),
-  dependency_list_export_uploads_checksummed_count: z.string().exactOptional(),
-  dependency_list_export_uploads_checksum_failed_count: z.string().exactOptional(),
-  dependency_list_export_uploads_synced_count: z.string().exactOptional(),
-  dependency_list_export_uploads_failed_count: z.string().exactOptional(),
-  dependency_list_export_uploads_registry_count: z.string().exactOptional(),
-  dependency_list_export_uploads_verification_total_count: z.string().exactOptional(),
-  dependency_list_export_uploads_verified_count: z.string().exactOptional(),
-  dependency_list_export_uploads_verification_failed_count: z.string().exactOptional(),
-  dependency_list_export_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  dependency_proxy_blobs_count: z.string().exactOptional(),
-  dependency_proxy_blobs_checksum_total_count: z.string().exactOptional(),
-  dependency_proxy_blobs_checksummed_count: z.string().exactOptional(),
-  dependency_proxy_blobs_checksum_failed_count: z.string().exactOptional(),
-  dependency_proxy_blobs_synced_count: z.string().exactOptional(),
-  dependency_proxy_blobs_failed_count: z.string().exactOptional(),
-  dependency_proxy_blobs_registry_count: z.string().exactOptional(),
-  dependency_proxy_blobs_verification_total_count: z.string().exactOptional(),
-  dependency_proxy_blobs_verified_count: z.string().exactOptional(),
-  dependency_proxy_blobs_verification_failed_count: z.string().exactOptional(),
-  dependency_proxy_blobs_oldest_unsynced_time: z.string().exactOptional(),
-  dependency_proxy_manifests_count: z.string().exactOptional(),
-  dependency_proxy_manifests_checksum_total_count: z.string().exactOptional(),
-  dependency_proxy_manifests_checksummed_count: z.string().exactOptional(),
-  dependency_proxy_manifests_checksum_failed_count: z.string().exactOptional(),
-  dependency_proxy_manifests_synced_count: z.string().exactOptional(),
-  dependency_proxy_manifests_failed_count: z.string().exactOptional(),
-  dependency_proxy_manifests_registry_count: z.string().exactOptional(),
-  dependency_proxy_manifests_verification_total_count: z.string().exactOptional(),
-  dependency_proxy_manifests_verified_count: z.string().exactOptional(),
-  dependency_proxy_manifests_verification_failed_count: z.string().exactOptional(),
-  dependency_proxy_manifests_oldest_unsynced_time: z.string().exactOptional(),
-  design_management_action_uploads_count: z.string().exactOptional(),
-  design_management_action_uploads_checksum_total_count: z.string().exactOptional(),
-  design_management_action_uploads_checksummed_count: z.string().exactOptional(),
-  design_management_action_uploads_checksum_failed_count: z.string().exactOptional(),
-  design_management_action_uploads_synced_count: z.string().exactOptional(),
-  design_management_action_uploads_failed_count: z.string().exactOptional(),
-  design_management_action_uploads_registry_count: z.string().exactOptional(),
-  design_management_action_uploads_verification_total_count: z.string().exactOptional(),
-  design_management_action_uploads_verified_count: z.string().exactOptional(),
-  design_management_action_uploads_verification_failed_count: z.string().exactOptional(),
-  design_management_action_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  design_management_repositories_count: z.string().exactOptional(),
-  design_management_repositories_checksum_total_count: z.string().exactOptional(),
-  design_management_repositories_checksummed_count: z.string().exactOptional(),
-  design_management_repositories_checksum_failed_count: z.string().exactOptional(),
-  design_management_repositories_synced_count: z.string().exactOptional(),
-  design_management_repositories_failed_count: z.string().exactOptional(),
-  design_management_repositories_registry_count: z.string().exactOptional(),
-  design_management_repositories_verification_total_count: z.string().exactOptional(),
-  design_management_repositories_verified_count: z.string().exactOptional(),
-  design_management_repositories_verification_failed_count: z.string().exactOptional(),
-  design_management_repositories_oldest_unsynced_time: z.string().exactOptional(),
-  group_uploads_count: z.string().exactOptional(),
-  group_uploads_checksum_total_count: z.string().exactOptional(),
-  group_uploads_checksummed_count: z.string().exactOptional(),
-  group_uploads_checksum_failed_count: z.string().exactOptional(),
-  group_uploads_synced_count: z.string().exactOptional(),
-  group_uploads_failed_count: z.string().exactOptional(),
-  group_uploads_registry_count: z.string().exactOptional(),
-  group_uploads_verification_total_count: z.string().exactOptional(),
-  group_uploads_verified_count: z.string().exactOptional(),
-  group_uploads_verification_failed_count: z.string().exactOptional(),
-  group_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  group_wiki_repositories_count: z.string().exactOptional(),
-  group_wiki_repositories_checksum_total_count: z.string().exactOptional(),
-  group_wiki_repositories_checksummed_count: z.string().exactOptional(),
-  group_wiki_repositories_checksum_failed_count: z.string().exactOptional(),
-  group_wiki_repositories_synced_count: z.string().exactOptional(),
-  group_wiki_repositories_failed_count: z.string().exactOptional(),
-  group_wiki_repositories_registry_count: z.string().exactOptional(),
-  group_wiki_repositories_verification_total_count: z.string().exactOptional(),
-  group_wiki_repositories_verified_count: z.string().exactOptional(),
-  group_wiki_repositories_verification_failed_count: z.string().exactOptional(),
-  group_wiki_repositories_oldest_unsynced_time: z.string().exactOptional(),
-  import_export_upload_uploads_count: z.string().exactOptional(),
-  import_export_upload_uploads_checksum_total_count: z.string().exactOptional(),
-  import_export_upload_uploads_checksummed_count: z.string().exactOptional(),
-  import_export_upload_uploads_checksum_failed_count: z.string().exactOptional(),
-  import_export_upload_uploads_synced_count: z.string().exactOptional(),
-  import_export_upload_uploads_failed_count: z.string().exactOptional(),
-  import_export_upload_uploads_registry_count: z.string().exactOptional(),
-  import_export_upload_uploads_verification_total_count: z.string().exactOptional(),
-  import_export_upload_uploads_verified_count: z.string().exactOptional(),
-  import_export_upload_uploads_verification_failed_count: z.string().exactOptional(),
-  import_export_upload_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  issuable_metric_image_uploads_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_checksum_total_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_checksummed_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_checksum_failed_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_synced_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_failed_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_registry_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_verification_total_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_verified_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_verification_failed_count: z.string().exactOptional(),
-  issuable_metric_image_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  job_artifacts_count: z.string().exactOptional(),
-  job_artifacts_checksum_total_count: z.string().exactOptional(),
-  job_artifacts_checksummed_count: z.string().exactOptional(),
-  job_artifacts_checksum_failed_count: z.string().exactOptional(),
-  job_artifacts_synced_count: z.string().exactOptional(),
-  job_artifacts_failed_count: z.string().exactOptional(),
-  job_artifacts_registry_count: z.string().exactOptional(),
-  job_artifacts_verification_total_count: z.string().exactOptional(),
-  job_artifacts_verified_count: z.string().exactOptional(),
-  job_artifacts_verification_failed_count: z.string().exactOptional(),
-  job_artifacts_oldest_unsynced_time: z.string().exactOptional(),
-  lfs_objects_count: z.string().exactOptional(),
-  lfs_objects_checksum_total_count: z.string().exactOptional(),
-  lfs_objects_checksummed_count: z.string().exactOptional(),
-  lfs_objects_checksum_failed_count: z.string().exactOptional(),
-  lfs_objects_synced_count: z.string().exactOptional(),
-  lfs_objects_failed_count: z.string().exactOptional(),
-  lfs_objects_registry_count: z.string().exactOptional(),
-  lfs_objects_verification_total_count: z.string().exactOptional(),
-  lfs_objects_verified_count: z.string().exactOptional(),
-  lfs_objects_verification_failed_count: z.string().exactOptional(),
-  lfs_objects_oldest_unsynced_time: z.string().exactOptional(),
-  merge_request_diffs_count: z.string().exactOptional(),
-  merge_request_diffs_checksum_total_count: z.string().exactOptional(),
-  merge_request_diffs_checksummed_count: z.string().exactOptional(),
-  merge_request_diffs_checksum_failed_count: z.string().exactOptional(),
-  merge_request_diffs_synced_count: z.string().exactOptional(),
-  merge_request_diffs_failed_count: z.string().exactOptional(),
-  merge_request_diffs_registry_count: z.string().exactOptional(),
-  merge_request_diffs_verification_total_count: z.string().exactOptional(),
-  merge_request_diffs_verified_count: z.string().exactOptional(),
-  merge_request_diffs_verification_failed_count: z.string().exactOptional(),
-  merge_request_diffs_oldest_unsynced_time: z.string().exactOptional(),
-  organization_detail_uploads_count: z.string().exactOptional(),
-  organization_detail_uploads_checksum_total_count: z.string().exactOptional(),
-  organization_detail_uploads_checksummed_count: z.string().exactOptional(),
-  organization_detail_uploads_checksum_failed_count: z.string().exactOptional(),
-  organization_detail_uploads_synced_count: z.string().exactOptional(),
-  organization_detail_uploads_failed_count: z.string().exactOptional(),
-  organization_detail_uploads_registry_count: z.string().exactOptional(),
-  organization_detail_uploads_verification_total_count: z.string().exactOptional(),
-  organization_detail_uploads_verified_count: z.string().exactOptional(),
-  organization_detail_uploads_verification_failed_count: z.string().exactOptional(),
-  organization_detail_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  package_files_count: z.string().exactOptional(),
-  package_files_checksum_total_count: z.string().exactOptional(),
-  package_files_checksummed_count: z.string().exactOptional(),
-  package_files_checksum_failed_count: z.string().exactOptional(),
-  package_files_synced_count: z.string().exactOptional(),
-  package_files_failed_count: z.string().exactOptional(),
-  package_files_registry_count: z.string().exactOptional(),
-  package_files_verification_total_count: z.string().exactOptional(),
-  package_files_verified_count: z.string().exactOptional(),
-  package_files_verification_failed_count: z.string().exactOptional(),
-  package_files_oldest_unsynced_time: z.string().exactOptional(),
-  packages_debian_project_component_files_count: z.string().exactOptional(),
-  packages_debian_project_component_files_checksum_total_count: z.string().exactOptional(),
-  packages_debian_project_component_files_checksummed_count: z.string().exactOptional(),
-  packages_debian_project_component_files_checksum_failed_count: z.string().exactOptional(),
-  packages_debian_project_component_files_synced_count: z.string().exactOptional(),
-  packages_debian_project_component_files_failed_count: z.string().exactOptional(),
-  packages_debian_project_component_files_registry_count: z.string().exactOptional(),
-  packages_debian_project_component_files_verification_total_count: z.string().exactOptional(),
-  packages_debian_project_component_files_verified_count: z.string().exactOptional(),
-  packages_debian_project_component_files_verification_failed_count: z.string().exactOptional(),
-  packages_debian_project_component_files_oldest_unsynced_time: z.string().exactOptional(),
-  packages_helm_metadata_caches_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_checksum_total_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_checksummed_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_checksum_failed_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_synced_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_failed_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_registry_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_verification_total_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_verified_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_verification_failed_count: z.string().exactOptional(),
-  packages_helm_metadata_caches_oldest_unsynced_time: z.string().exactOptional(),
-  packages_nuget_symbols_count: z.string().exactOptional(),
-  packages_nuget_symbols_checksum_total_count: z.string().exactOptional(),
-  packages_nuget_symbols_checksummed_count: z.string().exactOptional(),
-  packages_nuget_symbols_checksum_failed_count: z.string().exactOptional(),
-  packages_nuget_symbols_synced_count: z.string().exactOptional(),
-  packages_nuget_symbols_failed_count: z.string().exactOptional(),
-  packages_nuget_symbols_registry_count: z.string().exactOptional(),
-  packages_nuget_symbols_verification_total_count: z.string().exactOptional(),
-  packages_nuget_symbols_verified_count: z.string().exactOptional(),
-  packages_nuget_symbols_verification_failed_count: z.string().exactOptional(),
-  packages_nuget_symbols_oldest_unsynced_time: z.string().exactOptional(),
-  pages_deployments_count: z.string().exactOptional(),
-  pages_deployments_checksum_total_count: z.string().exactOptional(),
-  pages_deployments_checksummed_count: z.string().exactOptional(),
-  pages_deployments_checksum_failed_count: z.string().exactOptional(),
-  pages_deployments_synced_count: z.string().exactOptional(),
-  pages_deployments_failed_count: z.string().exactOptional(),
-  pages_deployments_registry_count: z.string().exactOptional(),
-  pages_deployments_verification_total_count: z.string().exactOptional(),
-  pages_deployments_verified_count: z.string().exactOptional(),
-  pages_deployments_verification_failed_count: z.string().exactOptional(),
-  pages_deployments_oldest_unsynced_time: z.string().exactOptional(),
-  personal_snippet_uploads_count: z.string().exactOptional(),
-  personal_snippet_uploads_checksum_total_count: z.string().exactOptional(),
-  personal_snippet_uploads_checksummed_count: z.string().exactOptional(),
-  personal_snippet_uploads_checksum_failed_count: z.string().exactOptional(),
-  personal_snippet_uploads_synced_count: z.string().exactOptional(),
-  personal_snippet_uploads_failed_count: z.string().exactOptional(),
-  personal_snippet_uploads_registry_count: z.string().exactOptional(),
-  personal_snippet_uploads_verification_total_count: z.string().exactOptional(),
-  personal_snippet_uploads_verified_count: z.string().exactOptional(),
-  personal_snippet_uploads_verification_failed_count: z.string().exactOptional(),
-  personal_snippet_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  pipeline_artifacts_count: z.string().exactOptional(),
-  pipeline_artifacts_checksum_total_count: z.string().exactOptional(),
-  pipeline_artifacts_checksummed_count: z.string().exactOptional(),
-  pipeline_artifacts_checksum_failed_count: z.string().exactOptional(),
-  pipeline_artifacts_synced_count: z.string().exactOptional(),
-  pipeline_artifacts_failed_count: z.string().exactOptional(),
-  pipeline_artifacts_registry_count: z.string().exactOptional(),
-  pipeline_artifacts_verification_total_count: z.string().exactOptional(),
-  pipeline_artifacts_verified_count: z.string().exactOptional(),
-  pipeline_artifacts_verification_failed_count: z.string().exactOptional(),
-  pipeline_artifacts_oldest_unsynced_time: z.string().exactOptional(),
-  project_import_export_relation_export_upload_uploads_count: z.string().exactOptional(),
+  geo_node_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  projects_count: z.int().nullable().exactOptional(),
+  container_repositories_replication_enabled: z.boolean().nullable().exactOptional(),
+  abuse_report_uploads_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_synced_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_failed_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_registry_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_verified_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  abuse_report_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  achievement_uploads_count: z.int().nullable().exactOptional(),
+  achievement_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  achievement_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  achievement_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  achievement_uploads_synced_count: z.int().nullable().exactOptional(),
+  achievement_uploads_failed_count: z.int().nullable().exactOptional(),
+  achievement_uploads_registry_count: z.int().nullable().exactOptional(),
+  achievement_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  achievement_uploads_verified_count: z.int().nullable().exactOptional(),
+  achievement_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  achievement_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_count: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_synced_count: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_failed_count: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_registry_count: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_verification_total_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  alert_management_metric_image_uploads_verified_count: z.int().nullable().exactOptional(),
+  alert_management_metric_image_uploads_verification_failed_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  alert_management_metric_image_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  appearance_uploads_count: z.int().nullable().exactOptional(),
+  appearance_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  appearance_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  appearance_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  appearance_uploads_synced_count: z.int().nullable().exactOptional(),
+  appearance_uploads_failed_count: z.int().nullable().exactOptional(),
+  appearance_uploads_registry_count: z.int().nullable().exactOptional(),
+  appearance_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  appearance_uploads_verified_count: z.int().nullable().exactOptional(),
+  appearance_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  appearance_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_synced_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_failed_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_registry_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_verified_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  bulk_import_export_upload_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  ci_secure_files_count: z.int().nullable().exactOptional(),
+  ci_secure_files_checksum_total_count: z.int().nullable().exactOptional(),
+  ci_secure_files_checksummed_count: z.int().nullable().exactOptional(),
+  ci_secure_files_checksum_failed_count: z.int().nullable().exactOptional(),
+  ci_secure_files_synced_count: z.int().nullable().exactOptional(),
+  ci_secure_files_failed_count: z.int().nullable().exactOptional(),
+  ci_secure_files_registry_count: z.int().nullable().exactOptional(),
+  ci_secure_files_verification_total_count: z.int().nullable().exactOptional(),
+  ci_secure_files_verified_count: z.int().nullable().exactOptional(),
+  ci_secure_files_verification_failed_count: z.int().nullable().exactOptional(),
+  ci_secure_files_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  container_repositories_count: z.int().nullable().exactOptional(),
+  container_repositories_checksum_total_count: z.int().nullable().exactOptional(),
+  container_repositories_checksummed_count: z.int().nullable().exactOptional(),
+  container_repositories_checksum_failed_count: z.int().nullable().exactOptional(),
+  container_repositories_synced_count: z.int().nullable().exactOptional(),
+  container_repositories_failed_count: z.int().nullable().exactOptional(),
+  container_repositories_registry_count: z.int().nullable().exactOptional(),
+  container_repositories_verification_total_count: z.int().nullable().exactOptional(),
+  container_repositories_verified_count: z.int().nullable().exactOptional(),
+  container_repositories_verification_failed_count: z.int().nullable().exactOptional(),
+  container_repositories_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_synced_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_failed_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_registry_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_verified_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  dependency_list_export_part_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_synced_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_failed_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_registry_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_verified_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  dependency_list_export_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_checksum_total_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_checksummed_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_checksum_failed_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_synced_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_failed_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_registry_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_verification_total_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_verified_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_verification_failed_count: z.int().nullable().exactOptional(),
+  dependency_proxy_blobs_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_checksum_total_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_checksummed_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_checksum_failed_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_synced_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_failed_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_registry_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_verification_total_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_verified_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_verification_failed_count: z.int().nullable().exactOptional(),
+  dependency_proxy_manifests_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  design_management_action_uploads_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_synced_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_failed_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_registry_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_verified_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  design_management_action_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  design_management_repositories_count: z.int().nullable().exactOptional(),
+  design_management_repositories_checksum_total_count: z.int().nullable().exactOptional(),
+  design_management_repositories_checksummed_count: z.int().nullable().exactOptional(),
+  design_management_repositories_checksum_failed_count: z.int().nullable().exactOptional(),
+  design_management_repositories_synced_count: z.int().nullable().exactOptional(),
+  design_management_repositories_failed_count: z.int().nullable().exactOptional(),
+  design_management_repositories_registry_count: z.int().nullable().exactOptional(),
+  design_management_repositories_verification_total_count: z.int().nullable().exactOptional(),
+  design_management_repositories_verified_count: z.int().nullable().exactOptional(),
+  design_management_repositories_verification_failed_count: z.int().nullable().exactOptional(),
+  design_management_repositories_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  group_uploads_count: z.int().nullable().exactOptional(),
+  group_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  group_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  group_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  group_uploads_synced_count: z.int().nullable().exactOptional(),
+  group_uploads_failed_count: z.int().nullable().exactOptional(),
+  group_uploads_registry_count: z.int().nullable().exactOptional(),
+  group_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  group_uploads_verified_count: z.int().nullable().exactOptional(),
+  group_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  group_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  group_wiki_repositories_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_checksum_total_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_checksummed_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_checksum_failed_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_synced_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_failed_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_registry_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_verification_total_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_verified_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_verification_failed_count: z.int().nullable().exactOptional(),
+  group_wiki_repositories_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_synced_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_failed_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_registry_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_verified_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  import_export_upload_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_synced_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_failed_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_registry_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_verified_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  issuable_metric_image_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  job_artifacts_count: z.int().nullable().exactOptional(),
+  job_artifacts_checksum_total_count: z.int().nullable().exactOptional(),
+  job_artifacts_checksummed_count: z.int().nullable().exactOptional(),
+  job_artifacts_checksum_failed_count: z.int().nullable().exactOptional(),
+  job_artifacts_synced_count: z.int().nullable().exactOptional(),
+  job_artifacts_failed_count: z.int().nullable().exactOptional(),
+  job_artifacts_registry_count: z.int().nullable().exactOptional(),
+  job_artifacts_verification_total_count: z.int().nullable().exactOptional(),
+  job_artifacts_verified_count: z.int().nullable().exactOptional(),
+  job_artifacts_verification_failed_count: z.int().nullable().exactOptional(),
+  job_artifacts_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  lfs_objects_count: z.int().nullable().exactOptional(),
+  lfs_objects_checksum_total_count: z.int().nullable().exactOptional(),
+  lfs_objects_checksummed_count: z.int().nullable().exactOptional(),
+  lfs_objects_checksum_failed_count: z.int().nullable().exactOptional(),
+  lfs_objects_synced_count: z.int().nullable().exactOptional(),
+  lfs_objects_failed_count: z.int().nullable().exactOptional(),
+  lfs_objects_registry_count: z.int().nullable().exactOptional(),
+  lfs_objects_verification_total_count: z.int().nullable().exactOptional(),
+  lfs_objects_verified_count: z.int().nullable().exactOptional(),
+  lfs_objects_verification_failed_count: z.int().nullable().exactOptional(),
+  lfs_objects_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  merge_request_diffs_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_checksum_total_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_checksummed_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_checksum_failed_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_synced_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_failed_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_registry_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_verification_total_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_verified_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_verification_failed_count: z.int().nullable().exactOptional(),
+  merge_request_diffs_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  organization_detail_uploads_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_synced_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_failed_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_registry_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_verified_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  organization_detail_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  package_files_count: z.int().nullable().exactOptional(),
+  package_files_checksum_total_count: z.int().nullable().exactOptional(),
+  package_files_checksummed_count: z.int().nullable().exactOptional(),
+  package_files_checksum_failed_count: z.int().nullable().exactOptional(),
+  package_files_synced_count: z.int().nullable().exactOptional(),
+  package_files_failed_count: z.int().nullable().exactOptional(),
+  package_files_registry_count: z.int().nullable().exactOptional(),
+  package_files_verification_total_count: z.int().nullable().exactOptional(),
+  package_files_verified_count: z.int().nullable().exactOptional(),
+  package_files_verification_failed_count: z.int().nullable().exactOptional(),
+  package_files_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_count: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_checksum_total_count: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_checksummed_count: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_checksum_failed_count: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_synced_count: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_failed_count: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_registry_count: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_verification_total_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  packages_debian_project_component_files_verified_count: z.int().nullable().exactOptional(),
+  packages_debian_project_component_files_verification_failed_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  packages_debian_project_component_files_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_checksum_total_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_checksummed_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_checksum_failed_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_synced_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_failed_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_registry_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_verification_total_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_verified_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_verification_failed_count: z.int().nullable().exactOptional(),
+  packages_helm_metadata_caches_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_checksum_total_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_checksummed_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_checksum_failed_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_synced_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_failed_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_registry_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_verification_total_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_verified_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_verification_failed_count: z.int().nullable().exactOptional(),
+  packages_nuget_symbols_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  pages_deployments_count: z.int().nullable().exactOptional(),
+  pages_deployments_checksum_total_count: z.int().nullable().exactOptional(),
+  pages_deployments_checksummed_count: z.int().nullable().exactOptional(),
+  pages_deployments_checksum_failed_count: z.int().nullable().exactOptional(),
+  pages_deployments_synced_count: z.int().nullable().exactOptional(),
+  pages_deployments_failed_count: z.int().nullable().exactOptional(),
+  pages_deployments_registry_count: z.int().nullable().exactOptional(),
+  pages_deployments_verification_total_count: z.int().nullable().exactOptional(),
+  pages_deployments_verified_count: z.int().nullable().exactOptional(),
+  pages_deployments_verification_failed_count: z.int().nullable().exactOptional(),
+  pages_deployments_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_synced_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_failed_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_registry_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_verified_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  personal_snippet_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  pipeline_artifacts_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_checksum_total_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_checksummed_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_checksum_failed_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_synced_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_failed_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_registry_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_verification_total_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_verified_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_verification_failed_count: z.int().nullable().exactOptional(),
+  pipeline_artifacts_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  project_import_export_relation_export_upload_uploads_count: z.int().nullable().exactOptional(),
   project_import_export_relation_export_upload_uploads_checksum_total_count: z
-    .string()
+    .int()
+    .nullable()
     .exactOptional(),
   project_import_export_relation_export_upload_uploads_checksummed_count: z
-    .string()
+    .int()
+    .nullable()
     .exactOptional(),
   project_import_export_relation_export_upload_uploads_checksum_failed_count: z
-    .string()
+    .int()
+    .nullable()
     .exactOptional(),
-  project_import_export_relation_export_upload_uploads_synced_count: z.string().exactOptional(),
-  project_import_export_relation_export_upload_uploads_failed_count: z.string().exactOptional(),
-  project_import_export_relation_export_upload_uploads_registry_count: z.string().exactOptional(),
+  project_import_export_relation_export_upload_uploads_synced_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  project_import_export_relation_export_upload_uploads_failed_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  project_import_export_relation_export_upload_uploads_registry_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
   project_import_export_relation_export_upload_uploads_verification_total_count: z
-    .string()
+    .int()
+    .nullable()
     .exactOptional(),
-  project_import_export_relation_export_upload_uploads_verified_count: z.string().exactOptional(),
+  project_import_export_relation_export_upload_uploads_verified_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
   project_import_export_relation_export_upload_uploads_verification_failed_count: z
-    .string()
+    .int()
+    .nullable()
     .exactOptional(),
   project_import_export_relation_export_upload_uploads_oldest_unsynced_time: z
-    .string()
+    .int()
+    .nullable()
     .exactOptional(),
-  project_repositories_count: z.string().exactOptional(),
-  project_repositories_checksum_total_count: z.string().exactOptional(),
-  project_repositories_checksummed_count: z.string().exactOptional(),
-  project_repositories_checksum_failed_count: z.string().exactOptional(),
-  project_repositories_synced_count: z.string().exactOptional(),
-  project_repositories_failed_count: z.string().exactOptional(),
-  project_repositories_registry_count: z.string().exactOptional(),
-  project_repositories_verification_total_count: z.string().exactOptional(),
-  project_repositories_verified_count: z.string().exactOptional(),
-  project_repositories_verification_failed_count: z.string().exactOptional(),
-  project_repositories_oldest_unsynced_time: z.string().exactOptional(),
-  project_topic_uploads_count: z.string().exactOptional(),
-  project_topic_uploads_checksum_total_count: z.string().exactOptional(),
-  project_topic_uploads_checksummed_count: z.string().exactOptional(),
-  project_topic_uploads_checksum_failed_count: z.string().exactOptional(),
-  project_topic_uploads_synced_count: z.string().exactOptional(),
-  project_topic_uploads_failed_count: z.string().exactOptional(),
-  project_topic_uploads_registry_count: z.string().exactOptional(),
-  project_topic_uploads_verification_total_count: z.string().exactOptional(),
-  project_topic_uploads_verified_count: z.string().exactOptional(),
-  project_topic_uploads_verification_failed_count: z.string().exactOptional(),
-  project_topic_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  project_uploads_count: z.string().exactOptional(),
-  project_uploads_checksum_total_count: z.string().exactOptional(),
-  project_uploads_checksummed_count: z.string().exactOptional(),
-  project_uploads_checksum_failed_count: z.string().exactOptional(),
-  project_uploads_synced_count: z.string().exactOptional(),
-  project_uploads_failed_count: z.string().exactOptional(),
-  project_uploads_registry_count: z.string().exactOptional(),
-  project_uploads_verification_total_count: z.string().exactOptional(),
-  project_uploads_verified_count: z.string().exactOptional(),
-  project_uploads_verification_failed_count: z.string().exactOptional(),
-  project_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  project_wiki_repositories_count: z.string().exactOptional(),
-  project_wiki_repositories_checksum_total_count: z.string().exactOptional(),
-  project_wiki_repositories_checksummed_count: z.string().exactOptional(),
-  project_wiki_repositories_checksum_failed_count: z.string().exactOptional(),
-  project_wiki_repositories_synced_count: z.string().exactOptional(),
-  project_wiki_repositories_failed_count: z.string().exactOptional(),
-  project_wiki_repositories_registry_count: z.string().exactOptional(),
-  project_wiki_repositories_verification_total_count: z.string().exactOptional(),
-  project_wiki_repositories_verified_count: z.string().exactOptional(),
-  project_wiki_repositories_verification_failed_count: z.string().exactOptional(),
-  project_wiki_repositories_oldest_unsynced_time: z.string().exactOptional(),
-  snippet_repositories_count: z.string().exactOptional(),
-  snippet_repositories_checksum_total_count: z.string().exactOptional(),
-  snippet_repositories_checksummed_count: z.string().exactOptional(),
-  snippet_repositories_checksum_failed_count: z.string().exactOptional(),
-  snippet_repositories_synced_count: z.string().exactOptional(),
-  snippet_repositories_failed_count: z.string().exactOptional(),
-  snippet_repositories_registry_count: z.string().exactOptional(),
-  snippet_repositories_verification_total_count: z.string().exactOptional(),
-  snippet_repositories_verified_count: z.string().exactOptional(),
-  snippet_repositories_verification_failed_count: z.string().exactOptional(),
-  snippet_repositories_oldest_unsynced_time: z.string().exactOptional(),
-  supply_chain_attestations_count: z.string().exactOptional(),
-  supply_chain_attestations_checksum_total_count: z.string().exactOptional(),
-  supply_chain_attestations_checksummed_count: z.string().exactOptional(),
-  supply_chain_attestations_checksum_failed_count: z.string().exactOptional(),
-  supply_chain_attestations_synced_count: z.string().exactOptional(),
-  supply_chain_attestations_failed_count: z.string().exactOptional(),
-  supply_chain_attestations_registry_count: z.string().exactOptional(),
-  supply_chain_attestations_verification_total_count: z.string().exactOptional(),
-  supply_chain_attestations_verified_count: z.string().exactOptional(),
-  supply_chain_attestations_verification_failed_count: z.string().exactOptional(),
-  supply_chain_attestations_oldest_unsynced_time: z.string().exactOptional(),
-  terraform_state_versions_count: z.string().exactOptional(),
-  terraform_state_versions_checksum_total_count: z.string().exactOptional(),
-  terraform_state_versions_checksummed_count: z.string().exactOptional(),
-  terraform_state_versions_checksum_failed_count: z.string().exactOptional(),
-  terraform_state_versions_synced_count: z.string().exactOptional(),
-  terraform_state_versions_failed_count: z.string().exactOptional(),
-  terraform_state_versions_registry_count: z.string().exactOptional(),
-  terraform_state_versions_verification_total_count: z.string().exactOptional(),
-  terraform_state_versions_verified_count: z.string().exactOptional(),
-  terraform_state_versions_verification_failed_count: z.string().exactOptional(),
-  terraform_state_versions_oldest_unsynced_time: z.string().exactOptional(),
-  uploads_count: z.string().exactOptional(),
-  uploads_checksum_total_count: z.string().exactOptional(),
-  uploads_checksummed_count: z.string().exactOptional(),
-  uploads_checksum_failed_count: z.string().exactOptional(),
-  uploads_synced_count: z.string().exactOptional(),
-  uploads_failed_count: z.string().exactOptional(),
-  uploads_registry_count: z.string().exactOptional(),
-  uploads_verification_total_count: z.string().exactOptional(),
-  uploads_verified_count: z.string().exactOptional(),
-  uploads_verification_failed_count: z.string().exactOptional(),
-  uploads_oldest_unsynced_time: z.string().exactOptional(),
-  user_permission_export_upload_uploads_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_checksum_total_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_checksummed_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_checksum_failed_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_synced_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_failed_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_registry_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_verification_total_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_verified_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_verification_failed_count: z.string().exactOptional(),
-  user_permission_export_upload_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  user_uploads_count: z.string().exactOptional(),
-  user_uploads_checksum_total_count: z.string().exactOptional(),
-  user_uploads_checksummed_count: z.string().exactOptional(),
-  user_uploads_checksum_failed_count: z.string().exactOptional(),
-  user_uploads_synced_count: z.string().exactOptional(),
-  user_uploads_failed_count: z.string().exactOptional(),
-  user_uploads_registry_count: z.string().exactOptional(),
-  user_uploads_verification_total_count: z.string().exactOptional(),
-  user_uploads_verified_count: z.string().exactOptional(),
-  user_uploads_verification_failed_count: z.string().exactOptional(),
-  user_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_checksum_total_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_checksummed_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_checksum_failed_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_synced_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_failed_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_registry_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_verification_total_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_verified_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_verification_failed_count: z.string().exactOptional(),
-  vulnerability_archive_export_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  vulnerability_export_part_uploads_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_checksum_total_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_checksummed_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_checksum_failed_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_synced_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_failed_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_registry_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_verification_total_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_verified_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_verification_failed_count: z.string().exactOptional(),
-  vulnerability_export_part_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  vulnerability_export_uploads_count: z.string().exactOptional(),
-  vulnerability_export_uploads_checksum_total_count: z.string().exactOptional(),
-  vulnerability_export_uploads_checksummed_count: z.string().exactOptional(),
-  vulnerability_export_uploads_checksum_failed_count: z.string().exactOptional(),
-  vulnerability_export_uploads_synced_count: z.string().exactOptional(),
-  vulnerability_export_uploads_failed_count: z.string().exactOptional(),
-  vulnerability_export_uploads_registry_count: z.string().exactOptional(),
-  vulnerability_export_uploads_verification_total_count: z.string().exactOptional(),
-  vulnerability_export_uploads_verified_count: z.string().exactOptional(),
-  vulnerability_export_uploads_verification_failed_count: z.string().exactOptional(),
-  vulnerability_export_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  vulnerability_remediation_uploads_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_checksum_total_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_checksummed_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_checksum_failed_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_synced_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_failed_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_registry_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_verification_total_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_verified_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_verification_failed_count: z.string().exactOptional(),
-  vulnerability_remediation_uploads_oldest_unsynced_time: z.string().exactOptional(),
-  git_fetch_event_count_weekly: z.string().exactOptional(),
-  git_push_event_count_weekly: z.string().exactOptional(),
-  proxy_remote_requests_event_count_weekly: z.string().exactOptional(),
-  proxy_local_requests_event_count_weekly: z.string().exactOptional(),
+  project_repositories_count: z.int().nullable().exactOptional(),
+  project_repositories_checksum_total_count: z.int().nullable().exactOptional(),
+  project_repositories_checksummed_count: z.int().nullable().exactOptional(),
+  project_repositories_checksum_failed_count: z.int().nullable().exactOptional(),
+  project_repositories_synced_count: z.int().nullable().exactOptional(),
+  project_repositories_failed_count: z.int().nullable().exactOptional(),
+  project_repositories_registry_count: z.int().nullable().exactOptional(),
+  project_repositories_verification_total_count: z.int().nullable().exactOptional(),
+  project_repositories_verified_count: z.int().nullable().exactOptional(),
+  project_repositories_verification_failed_count: z.int().nullable().exactOptional(),
+  project_repositories_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  project_topic_uploads_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_synced_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_failed_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_registry_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_verified_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  project_topic_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  project_uploads_count: z.int().nullable().exactOptional(),
+  project_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  project_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  project_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  project_uploads_synced_count: z.int().nullable().exactOptional(),
+  project_uploads_failed_count: z.int().nullable().exactOptional(),
+  project_uploads_registry_count: z.int().nullable().exactOptional(),
+  project_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  project_uploads_verified_count: z.int().nullable().exactOptional(),
+  project_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  project_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  project_wiki_repositories_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_checksum_total_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_checksummed_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_checksum_failed_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_synced_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_failed_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_registry_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_verification_total_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_verified_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_verification_failed_count: z.int().nullable().exactOptional(),
+  project_wiki_repositories_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  snippet_repositories_count: z.int().nullable().exactOptional(),
+  snippet_repositories_checksum_total_count: z.int().nullable().exactOptional(),
+  snippet_repositories_checksummed_count: z.int().nullable().exactOptional(),
+  snippet_repositories_checksum_failed_count: z.int().nullable().exactOptional(),
+  snippet_repositories_synced_count: z.int().nullable().exactOptional(),
+  snippet_repositories_failed_count: z.int().nullable().exactOptional(),
+  snippet_repositories_registry_count: z.int().nullable().exactOptional(),
+  snippet_repositories_verification_total_count: z.int().nullable().exactOptional(),
+  snippet_repositories_verified_count: z.int().nullable().exactOptional(),
+  snippet_repositories_verification_failed_count: z.int().nullable().exactOptional(),
+  snippet_repositories_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  supply_chain_attestations_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_checksum_total_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_checksummed_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_checksum_failed_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_synced_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_failed_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_registry_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_verification_total_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_verified_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_verification_failed_count: z.int().nullable().exactOptional(),
+  supply_chain_attestations_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  terraform_state_versions_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_checksum_total_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_checksummed_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_checksum_failed_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_synced_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_failed_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_registry_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_verification_total_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_verified_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_verification_failed_count: z.int().nullable().exactOptional(),
+  terraform_state_versions_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  uploads_count: z.int().nullable().exactOptional(),
+  uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  uploads_checksummed_count: z.int().nullable().exactOptional(),
+  uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  uploads_synced_count: z.int().nullable().exactOptional(),
+  uploads_failed_count: z.int().nullable().exactOptional(),
+  uploads_registry_count: z.int().nullable().exactOptional(),
+  uploads_verification_total_count: z.int().nullable().exactOptional(),
+  uploads_verified_count: z.int().nullable().exactOptional(),
+  uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_count: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_synced_count: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_failed_count: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_registry_count: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_verification_total_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  user_permission_export_upload_uploads_verified_count: z.int().nullable().exactOptional(),
+  user_permission_export_upload_uploads_verification_failed_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  user_permission_export_upload_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  user_uploads_count: z.int().nullable().exactOptional(),
+  user_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  user_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  user_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  user_uploads_synced_count: z.int().nullable().exactOptional(),
+  user_uploads_failed_count: z.int().nullable().exactOptional(),
+  user_uploads_registry_count: z.int().nullable().exactOptional(),
+  user_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  user_uploads_verified_count: z.int().nullable().exactOptional(),
+  user_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  user_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_synced_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_registry_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_verified_count: z.int().nullable().exactOptional(),
+  vulnerability_archive_export_uploads_verification_failed_count: z
+    .int()
+    .nullable()
+    .exactOptional(),
+  vulnerability_archive_export_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_synced_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_registry_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_verified_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_export_part_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_synced_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_registry_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_verified_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_export_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_synced_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_registry_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_verified_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  vulnerability_remediation_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
+  git_fetch_event_count_weekly: z.int().nullable().exactOptional(),
+  git_push_event_count_weekly: z.int().nullable().exactOptional(),
+  proxy_remote_requests_event_count_weekly: z.int().nullable().exactOptional(),
+  proxy_local_requests_event_count_weekly: z.int().nullable().exactOptional(),
   repositories_checked_in_percentage: z.string().exactOptional(),
   replication_slots_used_in_percentage: z.string().exactOptional(),
   abuse_report_uploads_synced_in_percentage: z.string().exactOptional(),
@@ -5735,29 +5831,39 @@ export const APIEntitiesGeoNodeStatusSchema = z.object({
     .string()
     .meta({ examples: ['0.00%'] })
     .exactOptional(),
-  repositories_count: z.string().exactOptional(),
-  replication_slots_count: z.string().exactOptional(),
-  replication_slots_used_count: z.string().exactOptional(),
-  healthy: z.string().exactOptional(),
+  repositories_count: z.int().exactOptional(),
+  replication_slots_count: z.int().nullable().exactOptional(),
+  replication_slots_used_count: z.int().nullable().exactOptional(),
+  healthy: z.boolean().exactOptional(),
   health: z.string().exactOptional(),
   health_status: z.string().exactOptional(),
-  missing_oauth_application: z.string().exactOptional(),
-  db_replication_lag_seconds: z.string().exactOptional(),
-  replication_slots_max_retained_wal_bytes: z.string().exactOptional(),
-  repositories_checked_count: z.string().exactOptional(),
-  repositories_checked_failed_count: z.string().exactOptional(),
-  last_event_id: z.string().exactOptional(),
-  last_event_timestamp: z.string().exactOptional(),
-  cursor_last_event_id: z.string().exactOptional(),
-  cursor_last_event_timestamp: z.string().exactOptional(),
-  last_successful_status_check_timestamp: z.string().exactOptional(),
+  missing_oauth_application: z.boolean().exactOptional(),
+  db_replication_lag_seconds: z.int().nullable().exactOptional(),
+  replication_slots_max_retained_wal_bytes: z.int().nullable().exactOptional(),
+  repositories_checked_count: z.int().nullable().exactOptional(),
+  repositories_checked_failed_count: z.int().nullable().exactOptional(),
+  last_event_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .nullable()
+    .exactOptional(),
+  last_event_timestamp: z.int().nullable().exactOptional(),
+  cursor_last_event_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .nullable()
+    .exactOptional(),
+  cursor_last_event_timestamp: z.int().nullable().exactOptional(),
+  last_successful_status_check_timestamp: z.int().nullable().exactOptional(),
   version: z.string().exactOptional(),
   revision: z.string().exactOptional(),
   selective_sync_type: z.string().exactOptional(),
   namespaces: z.array(APIEntitiesNamespaceBasicSchema).exactOptional(),
   updated_at: z.string().exactOptional(),
   storage_shards: z.array(StorageShardEntitySchema).exactOptional(),
-  storage_shards_match: z.string().exactOptional(),
+  storage_shards_match: z.boolean().exactOptional(),
   _links: z
     .object({ self: z.string().exactOptional(), node: z.string().exactOptional() })
     .exactOptional(),
@@ -6229,6 +6335,40 @@ export const APIEntitiesRelatedEpicLinkSchema = z.object({
 })
 
 export type APIEntitiesRelatedEpicLinkSchema = z.infer<typeof APIEntitiesRelatedEpicLinkSchema>
+
+export const APIEntitiesWorkItemsFeaturesFeatureFlagSchema = z.object({
+  id: z
+    .int()
+    .meta({ description: 'ID of the feature flag, unique across the instance.', examples: [1] })
+    .exactOptional(),
+  name: z
+    .string()
+    .meta({ description: 'Name of the feature flag.', examples: ['my_feature_flag'] })
+    .exactOptional(),
+  active: z
+    .boolean()
+    .meta({ description: 'Whether the feature flag is active.', examples: [true] })
+    .exactOptional(),
+  path: z
+    .string()
+    .meta({
+      description: 'Relative path to the edit page of the feature flag.',
+      examples: ['/group/project/-/feature_flags/1/edit'],
+    })
+    .exactOptional(),
+  reference: z
+    .string()
+    .meta({
+      description:
+        "Reference to the feature flag, using its internal ID. Includes the project path when the feature flag's project differs from the work item's namespace.",
+      examples: ['[feature_flag:1]'],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesFeatureFlagSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesFeatureFlagSchema
+>
 
 export const APIEntitiesLabelBasicSchema = z.object({
   id: z
@@ -6731,35 +6871,39 @@ export type APIEntitiesExternalStatusCheckSchema = z.infer<
 export const DetailedStatusEntitySchema = z.object({
   icon: z
     .string()
-    .meta({ examples: ['status_success'] })
+    .meta({ description: 'Name of the status icon.', examples: ['status_success'] })
     .exactOptional(),
   text: z
     .string()
-    .meta({ examples: ['passed'] })
+    .meta({ description: 'Status text.', examples: ['passed'] })
     .exactOptional(),
   label: z
     .string()
-    .meta({ examples: ['passed'] })
+    .meta({ description: 'Status label.', examples: ['passed'] })
     .exactOptional(),
   group: z
     .string()
-    .meta({ examples: ['success'] })
+    .meta({ description: 'Status group.', examples: ['success'] })
     .exactOptional(),
   tooltip: z
     .string()
-    .meta({ examples: ['passed'] })
+    .meta({ description: 'Status tooltip text.', examples: ['passed'] })
     .exactOptional(),
   has_details: z
     .boolean()
-    .meta({ examples: [true] })
+    .meta({ description: 'If `true`, a detailed view is available.', examples: [true] })
     .exactOptional(),
   details_path: z
     .string()
-    .meta({ examples: ['/test-group/test-project/-/pipelines/287'] })
+    .meta({
+      description: 'Path to the detailed view.',
+      examples: ['/test-group/test-project/-/pipelines/287'],
+    })
     .exactOptional(),
   illustration: z
     .object({})
     .meta({
+      description: 'Illustration for the status, with `image`, `size`, `title` and `content`.',
       examples: [
         {
           image: 'illustrations/empty-state/empty-job-not-triggered-md.svg',
@@ -6773,33 +6917,39 @@ export const DetailedStatusEntitySchema = z.object({
     .exactOptional(),
   favicon: z
     .string()
-    .meta({ examples: ['/assets/ci_favicons/favicon_status_success.png'] })
+    .meta({
+      description: 'Path to the status favicon.',
+      examples: ['/assets/ci_favicons/favicon_status_success.png'],
+    })
     .exactOptional(),
   action: z
     .object({
       icon: z
         .string()
-        .meta({ examples: ['cancel'] })
+        .meta({ description: 'Icon of the action.', examples: ['cancel'] })
         .exactOptional(),
       title: z
         .string()
-        .meta({ examples: ['Cancel'] })
+        .meta({ description: 'Title of the action.', examples: ['Cancel'] })
         .exactOptional(),
       path: z
         .string()
-        .meta({ examples: ['/namespace1/project1/-/jobs/2/cancel'] })
+        .meta({
+          description: 'Path of the action.',
+          examples: ['/namespace1/project1/-/jobs/2/cancel'],
+        })
         .exactOptional(),
       method: z
         .string()
-        .meta({ examples: ['post'] })
+        .meta({ description: 'HTTP method of the action.', examples: ['post'] })
         .exactOptional(),
       button_title: z
         .string()
-        .meta({ examples: ['Cancel this job'] })
+        .meta({ description: 'Button title of the action.', examples: ['Cancel this job'] })
         .exactOptional(),
       confirmation_message: z
         .string()
-        .meta({ examples: ['Are you sure?'] })
+        .meta({ description: 'Confirmation message of the action.', examples: ['Are you sure?'] })
         .exactOptional(),
     })
     .exactOptional(),
@@ -7165,7 +7315,7 @@ export const APIEntitiesMergeRequestSchema = z.object({
     .datetime({ offset: true })
     .meta({
       description:
-        'Timestamp of when the merge request was prepared. Set one time, after the diff is created, pipeline creation and the mergeability check are started, Git LFS objects are linked, and notifications are sent. Not updated when more changes are added.',
+        'Timestamp of when the merge request was prepared. Set one time, after the diff is created and Git LFS objects are linked. Pipeline creation, the mergeability check, and notifications can still be running in the background when it is set. To check pipeline creation and mergeability, use `detailed_merge_status`, and `head_pipeline` when retrieving a single merge request. Not updated when more changes are added.',
       examples: ['2022-01-31T15:10:45.080Z'],
     })
     .exactOptional(),
@@ -10538,6 +10688,7 @@ export const APIEntitiesApplicationSettingSchema = z.object({
   merge_request_diffs_page_request_limit: z.string().exactOptional(),
   merge_request_diff_resources_request_limit: z.string().exactOptional(),
   graphql_participant_fields_request_limit: z.string().exactOptional(),
+  participant_walk_seconds_limit: z.string().exactOptional(),
   work_item_hierarchy_add_children_limit: z.string().exactOptional(),
   work_item_move_limit: z.string().exactOptional(),
   work_item_update_limit: z.string().exactOptional(),
@@ -11587,6 +11738,1671 @@ export const APIEntitiesWikiAttachmentSchema = z.object({
 })
 
 export type APIEntitiesWikiAttachmentSchema = z.infer<typeof APIEntitiesWikiAttachmentSchema>
+
+export const APIEntitiesWorkItemsEmailParticipantSchema = z.object({
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'ID of the email participant.', examples: [42] })
+    .exactOptional(),
+  email: z
+    .string()
+    .meta({
+      description:
+        "Email address of the participant. Obfuscated unless the current user has at least the Reporter role in the work item's project. Always obfuscated for work items in groups.",
+      examples: ['us**@ex*****.com'],
+    })
+    .exactOptional(),
+  created_at: z.iso
+    .datetime({ offset: true })
+    .meta({
+      description: 'Time the email participant was added to the work item.',
+      examples: ['2024-01-15T10:00:00.000Z'],
+    })
+    .exactOptional(),
+  updated_at: z.iso
+    .datetime({ offset: true })
+    .meta({
+      description: 'Time the email participant was last updated.',
+      examples: ['2024-01-15T10:00:00.000Z'],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsEmailParticipantSchema = z.infer<
+  typeof APIEntitiesWorkItemsEmailParticipantSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesRelatedBranchSchema = z.object({
+  name: z
+    .string()
+    .meta({
+      description: 'Name of the branch. Starts with the work item IID followed by a hyphen.',
+      examples: ['1-my-feature-branch'],
+    })
+    .exactOptional(),
+  compare_path: z
+    .string()
+    .meta({
+      description: "Path to compare the branch with the project's default branch.",
+      examples: ['/group/project/-/compare/master...1-fix'],
+    })
+    .exactOptional(),
+  pipeline_status: DetailedStatusEntitySchema.meta({
+    description:
+      'Status of the latest pipeline for the branch. Null if the branch has no pipeline or the current user cannot view it. A fine-grained token without Pipeline: Read on the project gets the status an anonymous user would see.',
+  }).exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesRelatedBranchSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesRelatedBranchSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema = z.object({
+  id: z
+    .int()
+    .meta({
+      description:
+        'ID of the link between the work item and the closing merge request. Not the merge request ID.',
+      examples: [1],
+    })
+    .exactOptional(),
+  from_mr_description: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the link comes from a closing pattern, such as `Closes #1`, in the merge request description. False if a user linked the merge request manually.',
+      examples: [true],
+    })
+    .exactOptional(),
+  merge_request: APIEntitiesMergeRequestBasicSchema.meta({
+    description: 'Merge request that closes the work item when merged.',
+  }).exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema
+>
+
+export const APIEntitiesAwardEmojiSchema = z.object({
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ examples: [1] })
+    .exactOptional(),
+  name: z
+    .string()
+    .meta({ examples: ['lizard'] })
+    .exactOptional(),
+  user: APIEntitiesUserBasicSchema.exactOptional(),
+  created_at: z.iso
+    .datetime({ offset: true })
+    .meta({ examples: ['2019-01-10T13:39:08Z'] })
+    .exactOptional(),
+  updated_at: z.iso
+    .datetime({ offset: true })
+    .meta({ examples: ['2020-06-28T10:52:04Z'] })
+    .exactOptional(),
+  awardable_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ examples: [42] })
+    .exactOptional(),
+  awardable_type: z
+    .string()
+    .meta({ examples: ['Issue'] })
+    .exactOptional(),
+  url: z
+    .string()
+    .meta({ examples: ['https://example.com/emojis/example.gif'] })
+    .exactOptional(),
+})
+
+export type APIEntitiesAwardEmojiSchema = z.infer<typeof APIEntitiesAwardEmojiSchema>
+
+export const APIEntitiesWorkItemsLinkedResourceSchema = z.object({
+  url: z
+    .string()
+    .meta({
+      description: 'URL of a Zoom meeting linked to the work item.',
+      examples: ['https://example.zoom.us/j/123456789'],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsLinkedResourceSchema = z.infer<
+  typeof APIEntitiesWorkItemsLinkedResourceSchema
+>
+
+export const APIEntitiesWorkItemsAuthorSchema = z.object({
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'ID of the user.', examples: [1] })
+    .exactOptional(),
+  username: z
+    .string()
+    .meta({ description: 'Username of the user.', examples: ['admin'] })
+    .exactOptional(),
+  public_email: z
+    .string()
+    .meta({ description: 'Public email address of the user.', examples: ['john@example.com'] })
+    .exactOptional(),
+  name: z
+    .string()
+    .meta({
+      description:
+        "Name of the user. For a bot user, `****` if the current user cannot read the bot's project or group.",
+      examples: ['Administrator'],
+    })
+    .exactOptional(),
+  state: z
+    .string()
+    .meta({
+      description:
+        'State of the user account. Possible values: `active`, `blocked`, `ldap_blocked`, `blocked_pending_approval`, `banned`, or `deactivated`.',
+      examples: ['active'],
+    })
+    .exactOptional(),
+  locked: z
+    .boolean()
+    .meta({
+      description:
+        'If `true`, the user account is locked, and the user cannot sign in until the lock expires or an administrator unlocks the account.',
+    })
+    .exactOptional(),
+  avatar_url: z
+    .string()
+    .meta({ description: "URL of the user's avatar.", examples: ['https://gravatar.com/avatar/1'] })
+    .exactOptional(),
+  avatar_path: z
+    .string()
+    .meta({ examples: ['/user/avatar/28/The-Big-Lebowski-400-400.png'] })
+    .exactOptional(),
+  custom_attributes: z.array(APIEntitiesCustomAttributeSchema).exactOptional(),
+  web_url: z
+    .string()
+    .meta({
+      description: "URL of the user's profile.",
+      examples: ['https://gitlab.example.com/root'],
+    })
+    .exactOptional(),
+  web_path: z
+    .string()
+    .meta({
+      description: "Path of the user's profile, without the GitLab host.",
+      examples: ['/root'],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsAuthorSchema = z.infer<typeof APIEntitiesWorkItemsAuthorSchema>
+
+export const APIEntitiesWorkItemsTypeSchema = z.object({
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'ID of the work item type.', examples: [1] })
+    .exactOptional(),
+  name: z
+    .string()
+    .meta({ description: 'Name of the work item type, for example `Issue`.', examples: ['Issue'] })
+    .exactOptional(),
+  icon_name: z
+    .string()
+    .meta({
+      description: 'Name of the icon for the work item type.',
+      examples: ['work-item-issue'],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsTypeSchema = z.infer<typeof APIEntitiesWorkItemsTypeSchema>
+
+export const APIEntitiesWorkItemsPermissionsSchema = z.object({
+  read_work_item: z
+    .boolean()
+    .meta({ description: 'Whether the current user can view the work item.', examples: [true] })
+    .exactOptional(),
+  update_work_item: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the current user can edit the work item, for example its title and description.',
+      examples: [true],
+    })
+    .exactOptional(),
+  delete_work_item: z
+    .boolean()
+    .meta({ description: 'Whether the current user can delete the work item.', examples: [true] })
+    .exactOptional(),
+  admin_work_item: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the current user can manage the work item, for example set its weight, iteration, health status, or severity.',
+      examples: [true],
+    })
+    .exactOptional(),
+  admin_parent_link: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the current user can add or remove the parent and child items of the work item.',
+      examples: [true],
+    })
+    .exactOptional(),
+  set_work_item_metadata: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the current user can set metadata on the work item, for example assignees, start and due dates, and status.',
+      examples: [true],
+    })
+    .exactOptional(),
+  create_note: z
+    .boolean()
+    .meta({
+      description: 'Whether the current user can comment on the work item.',
+      examples: [true],
+    })
+    .exactOptional(),
+  admin_work_item_link: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the current user can add or remove links between the work item and related items.',
+      examples: [true],
+    })
+    .exactOptional(),
+  mark_note_as_internal: z
+    .boolean()
+    .meta({
+      description: 'Whether the current user can make comments on the work item internal.',
+      examples: [true],
+    })
+    .exactOptional(),
+  report_spam: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the current user can report the work item as spam to Akismet. True only for administrators, when Akismet is enabled and the work item has user agent details that were not submitted yet.',
+      examples: [true],
+    })
+    .exactOptional(),
+  move_work_item: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the current user can move the work item to another project, or to another group for group work items. False for work item types other than issue, incident, ticket, test case, and epic.',
+      examples: [true],
+    })
+    .exactOptional(),
+  clone_work_item: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the current user can copy the work item to another project, or to another group for group work items. False for work item types other than issue, incident, ticket, test case, and epic.',
+      examples: [true],
+    })
+    .exactOptional(),
+  summarize_comments: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the current user can generate an AI summary of the comments on the work item.',
+      examples: [true],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsPermissionsSchema = z.infer<
+  typeof APIEntitiesWorkItemsPermissionsSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesDescriptionSchema = z.object({
+  description: z
+    .string()
+    .meta({
+      description:
+        'Description of the work item in Markdown. Null or empty if the work item has no description.',
+      examples: ['Repellendus impedit et vel velit dignissimos.'],
+    })
+    .exactOptional(),
+  description_html: z
+    .string()
+    .meta({
+      description:
+        'Description of the work item rendered as HTML. Empty if the work item has no description.',
+      examples: ['<p>Repellendus impedit et vel velit dignissimos.</p>'],
+    })
+    .exactOptional(),
+  edited: z
+    .boolean()
+    .meta({
+      description: 'Whether the description was edited since the work item was created.',
+      examples: [false],
+    })
+    .exactOptional(),
+  last_edited_at: z.iso
+    .datetime({ offset: true })
+    .meta({
+      description: 'Time the description was last edited. Null if it was never edited.',
+      examples: ['2022-11-15T08:30:55.232Z'],
+    })
+    .exactOptional(),
+  last_edited_by: APIEntitiesUserBasicSchema.meta({
+    description:
+      'User who last edited the description. Null if the description was not edited. A ghost user if the editor was deleted.',
+  }).exactOptional(),
+  task_completion_status: APIEntitiesTaskCompletionStatusSchema.meta({
+    description:
+      'Number of task list items in the description, and how many of them are completed.',
+  }).exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesDescriptionSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesDescriptionSchema
+>
+
+export const APIEntitiesWorkItemsLabelSchema = z.object({
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'ID of the label.', examples: [1] })
+    .exactOptional(),
+  title: z
+    .string()
+    .meta({ description: 'Title of the label.', examples: ['bug'] })
+    .exactOptional(),
+  description: z
+    .string()
+    .meta({
+      description: 'Description of the label. Null or empty if the label has no description.',
+      examples: ['Bug reports'],
+    })
+    .exactOptional(),
+  color: z
+    .string()
+    .meta({
+      description:
+        'Background color of the label, as a hex code. Defaults to `#6699cc` if no color is set.',
+      examples: ['#FF0000'],
+    })
+    .exactOptional(),
+  text_color: z
+    .string()
+    .meta({
+      description:
+        'Text color that contrasts with the label color: `#1F1E24` for a light color, `#FFFFFF` for a dark color.',
+      examples: ['#FFFFFF'],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsLabelSchema = z.infer<typeof APIEntitiesWorkItemsLabelSchema>
+
+export const APIEntitiesWorkItemsFeaturesLabelsSchema = z.object({
+  allows_scoped_labels: z
+    .boolean()
+    .meta({
+      description:
+        'Whether scoped labels are available in the project or group. With scoped labels, a work item can have only one label per key, such as one `priority::` label.',
+      examples: [true],
+    })
+    .exactOptional(),
+  labels: z
+    .array(APIEntitiesWorkItemsLabelSchema)
+    .meta({ description: 'Labels applied to the work item. Empty if it has no labels.' })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesLabelsSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesLabelsSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema = z.object({
+  id: z
+    .int()
+    .meta({ description: 'ID of the work item, unique across the instance.', examples: [1] })
+    .exactOptional(),
+  global_id: z
+    .string()
+    .meta({
+      description: 'Global ID of the work item, as used by the GraphQL API.',
+      examples: ['gid://gitlab/WorkItem/1'],
+    })
+    .exactOptional(),
+  iid: z
+    .int()
+    .meta({
+      description:
+        'Internal ID of the work item, unique within its project or group. Used in work item URLs.',
+      examples: [42],
+    })
+    .exactOptional(),
+  title: z
+    .string()
+    .meta({ description: 'Title of the work item.', examples: ['Plan first milestone'] })
+    .exactOptional(),
+  title_html: z
+    .string()
+    .meta({
+      description: 'Title of the work item rendered as HTML.',
+      examples: ['<p>Plan first milestone</p>'],
+    })
+    .exactOptional(),
+  state: z
+    .string()
+    .meta({ description: 'State of the work item: `opened` or `closed`.', examples: ['opened'] })
+    .exactOptional(),
+  confidential: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the work item is confidential. Confidential work items are visible only to the author, assignees, and members with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role.',
+      examples: [false],
+    })
+    .exactOptional(),
+  work_item_type: APIEntitiesWorkItemsTypeSchema.meta({
+    description: 'Type of the work item, for example issue, task, or epic.',
+  }).exactOptional(),
+  reference: z
+    .string()
+    .meta({
+      description: 'Full reference of the work item, including the path of its project or group.',
+      examples: ['gitlab-org/example#42'],
+    })
+    .exactOptional(),
+  web_url: z
+    .string()
+    .meta({
+      description: 'URL of the work item.',
+      examples: ['https://gitlab.example.com/groups/example/-/work_items/42'],
+    })
+    .exactOptional(),
+  web_path: z
+    .string()
+    .meta({
+      description: 'Path of the work item, without the GitLab host.',
+      examples: ['/groups/example/-/work_items/42'],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesStartAndDueDateSchema = z.object({
+  start_date: z.iso
+    .date()
+    .meta({
+      description:
+        'Start date of the work item. When `roll_up` is `true` and the dates are not fixed, this is the earliest start date of its child items and their milestones. Null if no start date is set.',
+      examples: ['2022-08-17'],
+    })
+    .exactOptional(),
+  due_date: z.iso
+    .date()
+    .meta({
+      description:
+        'Due date of the work item. When `roll_up` is `true` and the dates are not fixed, this is the latest due date of its child items and their milestones. Null if no due date is set.',
+      examples: ['2022-08-30'],
+    })
+    .exactOptional(),
+  roll_up: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the start and due dates can be inherited from child items and their milestones. True if the work item type can have child items and date roll-up is available.',
+      examples: [false],
+    })
+    .exactOptional(),
+  is_fixed: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the dates are set on the work item itself instead of rolled up from its child work items and their milestones. Always `true` for work item types that cannot have children.',
+      examples: [true],
+    })
+    .exactOptional(),
+  start_date_sourcing_work_item: APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema.meta({
+    description:
+      'Child work item whose start date is used as the rolled-up start date. Null if the dates are fixed, the start date does not come from a child work item, or the current user cannot view the work item.',
+  }).exactOptional(),
+  start_date_sourcing_milestone: APIEntitiesMilestoneSchema.meta({
+    description:
+      'Milestone of a child work item whose start date is used as the rolled-up start date. Null if the dates are fixed, the start date does not come from a milestone, or the current user cannot view the milestone.',
+  }).exactOptional(),
+  due_date_sourcing_work_item: APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema.meta({
+    description:
+      'Child work item whose due date is used as the rolled-up due date. Null if the dates are fixed, the due date does not come from a child work item, or the current user cannot view the work item.',
+  }).exactOptional(),
+  due_date_sourcing_milestone: APIEntitiesMilestoneSchema.meta({
+    description:
+      'Milestone of a child work item whose due date is used as the rolled-up due date. Null if the dates are fixed, the due date does not come from a milestone, or the current user cannot view the milestone.',
+  }).exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesStartAndDueDateSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesStartAndDueDateSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesDesignsDesignCollectionSchema = z.object({
+  copy_state: z
+    .enum(['ready', 'in_progress', 'error'])
+    .meta({
+      description:
+        'State of copying designs into this work item after it was moved or cloned: `ready` if no copy is running, `in_progress` while designs are being copied, or `error` if the copy failed.',
+      examples: ['ready'],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesDesignsDesignCollectionSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesDesignsDesignCollectionSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesDesignsSchema = z.object({
+  design_collection: APIEntitiesWorkItemsFeaturesDesignsDesignCollectionSchema.meta({
+    description: 'Design collection of the work item.',
+  }).exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesDesignsSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesDesignsSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesTimeTrackingHumanReadableAttributesSchema = z.object({
+  time_estimate: z
+    .string()
+    .meta({
+      description:
+        'Time estimate in human-readable format, such as `3h 30m`. Null if the estimate is 0.',
+      examples: ['3h 30m'],
+    })
+    .exactOptional(),
+  total_time_spent: z
+    .string()
+    .meta({
+      description:
+        'Total time spent in human-readable format, such as `1h 15m`. Null if the total is 0.',
+      examples: ['1h 15m'],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesTimeTrackingHumanReadableAttributesSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesTimeTrackingHumanReadableAttributesSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesTimeTrackingTimelogSchema = z.object({
+  id: z
+    .int()
+    .meta({ description: 'ID of the time log.', examples: [1] })
+    .exactOptional(),
+  spent_at: z.iso
+    .datetime({ offset: true })
+    .meta({
+      description:
+        'When the time was spent. Defaults to when the time log was created if no date was given.',
+      examples: ['2024-01-15T10:00:00.000Z'],
+    })
+    .exactOptional(),
+  time_spent: z
+    .int()
+    .meta({
+      description: 'Time logged, in seconds. Negative if the log subtracts time.',
+      examples: [3600],
+    })
+    .exactOptional(),
+  user: APIEntitiesUserBasicSchema.meta({
+    description: 'User who logged the time.',
+  }).exactOptional(),
+  summary: z
+    .string()
+    .meta({
+      description: 'Summary of the time log. Null if none was given.',
+      examples: ['Reviewed MR'],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesTimeTrackingTimelogSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesTimeTrackingTimelogSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesTimeTrackingSchema = z.object({
+  time_estimate: z
+    .int()
+    .meta({ description: 'Time estimate, in seconds. 0 if no estimate is set.', examples: [12600] })
+    .exactOptional(),
+  total_time_spent: z
+    .int()
+    .meta({
+      description: 'Total time spent, in seconds: the sum of `time_spent` across all `timelogs`.',
+      examples: [4500],
+    })
+    .exactOptional(),
+  human_readable_attributes:
+    APIEntitiesWorkItemsFeaturesTimeTrackingHumanReadableAttributesSchema.meta({
+      description:
+        'Time estimate and total time spent in human-readable format. A day is 8 hours and a month is 20 days. Only hours are used if the instance limits time tracking units to hours.',
+    }).exactOptional(),
+  timelogs: z
+    .array(APIEntitiesWorkItemsFeaturesTimeTrackingTimelogSchema)
+    .meta({
+      description:
+        'All time logs of the work item, in no guaranteed order. Empty if no time is logged.',
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesTimeTrackingSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesTimeTrackingSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesErrorTrackingSchema = z.object({
+  identifier: z
+    .int()
+    .meta({
+      description:
+        'ID of the Sentry issue (error) linked to the work item. Null if the work item is not linked to a Sentry error.',
+      examples: [12345],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesErrorTrackingSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesErrorTrackingSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesHierarchyParentSchema = z.object({
+  id: z
+    .int()
+    .meta({ description: 'ID of the work item, unique across the instance.', examples: [1] })
+    .exactOptional(),
+  global_id: z
+    .string()
+    .meta({
+      description: 'Global ID of the work item, as used by the GraphQL API.',
+      examples: ['gid://gitlab/WorkItem/1'],
+    })
+    .exactOptional(),
+  iid: z
+    .int()
+    .meta({
+      description:
+        'Internal ID of the work item, unique within its project or group. Used in work item URLs.',
+      examples: [42],
+    })
+    .exactOptional(),
+  title: z
+    .string()
+    .meta({ description: 'Title of the work item.', examples: ['Plan first milestone'] })
+    .exactOptional(),
+  title_html: z
+    .string()
+    .meta({
+      description: 'Title of the work item rendered as HTML.',
+      examples: ['<p>Plan first milestone</p>'],
+    })
+    .exactOptional(),
+  state: z
+    .string()
+    .meta({ description: 'State of the work item: `opened` or `closed`.', examples: ['opened'] })
+    .exactOptional(),
+  confidential: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the work item is confidential. Confidential work items are visible only to the author, assignees, and members with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role.',
+      examples: [false],
+    })
+    .exactOptional(),
+  work_item_type: APIEntitiesWorkItemsTypeSchema.meta({
+    description: 'Type of the work item, for example issue, task, or epic.',
+  }).exactOptional(),
+  reference: z
+    .string()
+    .meta({
+      description: 'Full reference of the work item, including the path of its project or group.',
+      examples: ['gitlab-org/example#42'],
+    })
+    .exactOptional(),
+  web_url: z
+    .string()
+    .meta({
+      description: 'URL of the work item.',
+      examples: ['https://gitlab.example.com/groups/example/-/work_items/42'],
+    })
+    .exactOptional(),
+  web_path: z
+    .string()
+    .meta({
+      description: 'Path of the work item, without the GitLab host.',
+      examples: ['/groups/example/-/work_items/42'],
+    })
+    .exactOptional(),
+  namespace: APIEntitiesNamespaceBasicSchema.meta({
+    description: 'Project or group namespace the parent work item belongs to.',
+  }).exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesHierarchyParentSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesHierarchyParentSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesHierarchySchema = z.object({
+  parent: APIEntitiesWorkItemsFeaturesHierarchyParentSchema.meta({
+    description:
+      'Parent of the work item. Null if the work item has no parent, or if the current user cannot view the parent.',
+  }).exactOptional(),
+  has_parent: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the work item has a parent. Can be `true` even if the current user cannot view the parent.',
+      examples: [false],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesHierarchySchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesHierarchySchema
+>
+
+export const APIEntitiesWorkItemsFeaturesAwardEmojiSchema = z.object({
+  upvotes: z
+    .int()
+    .meta({
+      description: 'Number of upvotes (thumbs up emoji reactions) on the work item.',
+      examples: [5],
+    })
+    .exactOptional(),
+  downvotes: z
+    .int()
+    .meta({
+      description: 'Number of downvotes (thumbs down emoji reactions) on the work item.',
+      examples: [1],
+    })
+    .exactOptional(),
+  new_custom_emoji_path: z
+    .string()
+    .meta({
+      description:
+        "Path to the page for adding a custom emoji to the work item's group. Null if the work item is not in a group or the current user cannot create custom emoji there.",
+      examples: ['/groups/gitlab-org/-/custom_emoji/new'],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesAwardEmojiSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesAwardEmojiSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesDevelopmentSchema = z.object({
+  closing_merge_requests_count: z
+    .int()
+    .meta({
+      description:
+        'Number of merge requests, in any state, that close the work item when merged. Excludes merge requests in projects where merge requests are disabled or private, unless the current user has at least the Reporter role there.',
+      examples: [2],
+    })
+    .exactOptional(),
+  will_auto_close_by_merge_request: z
+    .boolean()
+    .meta({
+      description:
+        'Whether merging an open merge request closes the work item. True if the work item is open, belongs to a project that closes referenced issues automatically, and has at least one open closing merge request, even one the current user cannot see. Can be `true` when `closing_merge_requests_count` is 0.',
+      examples: [false],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesDevelopmentSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesDevelopmentSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesNotificationsSchema = z.object({
+  subscribed: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the current user gets notifications about the work item. An explicit subscribe or unsubscribe takes priority. Otherwise, `true` for the author and assignees. When one work item is returned, also `true` if the user commented, was mentioned, or reacted with an emoji. False if unauthenticated.',
+      examples: [true],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesNotificationsSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesNotificationsSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesColorSchema = z.object({
+  color: z
+    .string()
+    .meta({
+      description:
+        'Color of the work item as a hex code. Defaults to `#1068bf` if no color is set.',
+      examples: ['#A8DADC'],
+    })
+    .exactOptional(),
+  text_color: z
+    .enum(['#1F1E24', '#FFFFFF'])
+    .meta({
+      description:
+        'Text color that contrasts with `color`: `#1F1E24` for a light color, `#FFFFFF` for a dark color.',
+      examples: ['#1F1E24'],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesColorSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesColorSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesProgressSchema = z.object({
+  progress: z
+    .int()
+    .meta({
+      description:
+        "Progress as a percentage from 0 to 100, calculated from where `current_value` lies between `start_value` and `end_value`. When a child work item's progress changes, it is set to the average progress of all child work items, counting children without progress as 0. Null if progress was never set.",
+      examples: [65],
+    })
+    .exactOptional(),
+  updated_at: z.iso
+    .datetime({ offset: true })
+    .meta({
+      description:
+        'Time the progress or its values were last changed. Null if progress was never set.',
+      examples: ['2024-02-12T09:45:00Z'],
+    })
+    .exactOptional(),
+  current_value: z
+    .int()
+    .meta({
+      description:
+        'Current value. If it is outside the range from `start_value` to `end_value`, progress is capped at 0 or 100. Null if progress was never set.',
+      examples: [13],
+    })
+    .exactOptional(),
+  start_value: z
+    .int()
+    .meta({
+      description: 'Value at which progress is 0. Defaults to 0. Null if progress was never set.',
+      examples: [0],
+    })
+    .exactOptional(),
+  end_value: z
+    .int()
+    .meta({
+      description:
+        'Value at which progress is 100. Defaults to 100. Null if progress was never set.',
+      examples: [20],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesProgressSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesProgressSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesIterationSchema = z.object({
+  iteration: APIEntitiesIterationSchema.meta({
+    description:
+      'Iteration the work item is assigned to. Null if none is assigned or the current user cannot view it.',
+  }).exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesIterationSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesIterationSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesHealthStatusSchema = z.object({
+  health_status: z
+    .enum(['on_track', 'needs_attention', 'at_risk'])
+    .meta({
+      description:
+        'Health status of the work item: `on_track`, `needs_attention`, or `at_risk`. Null if not set.',
+      examples: ['needs_attention'],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesHealthStatusSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesHealthStatusSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesWeightSchema = z.object({
+  weight: z
+    .int()
+    .meta({ description: 'Weight of the work item. Null if not set.', examples: [3] })
+    .exactOptional(),
+  rolled_up_weight: z
+    .int()
+    .meta({
+      description:
+        'Total weight of the child work items, open and closed. A child that has its own rolled-up weight counts with that instead of its own weight. Null if no child has a weight or the rollup has not been calculated.',
+      examples: [8],
+    })
+    .exactOptional(),
+  rolled_up_completed_weight: z
+    .int()
+    .meta({
+      description:
+        'Part of `rolled_up_weight` that is completed. A closed child counts with its rolled-up weight, or its own weight if it has none. An open child counts with its own `rolled_up_completed_weight`. 0 if nothing is completed. Null if the rollup has not been calculated.',
+      examples: [5],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesWeightSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesWeightSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesRequirementLegacySchema = z.object({
+  legacy_iid: z
+    .int()
+    .meta({
+      description:
+        'Internal ID of the legacy requirement linked to the work item. Null if none is linked.',
+      examples: [1],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesRequirementLegacySchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesRequirementLegacySchema
+>
+
+export const APIEntitiesWorkItemsFeaturesStatusStatusObjectSchema = z.object({
+  id: z
+    .string()
+    .meta({
+      description:
+        'Global ID of the status. Shows whether the status is a default or a custom status.',
+      examples: ['gid://gitlab/WorkItems::Statuses::SystemDefined::Status/1'],
+    })
+    .exactOptional(),
+  name: z
+    .string()
+    .meta({ description: 'Name of the status.', examples: ['To do'] })
+    .exactOptional(),
+  icon_name: z
+    .enum([
+      'status-neutral',
+      'status-waiting',
+      'status-running',
+      'status-success',
+      'status-cancelled',
+    ])
+    .meta({
+      description: 'Name of the icon for the status, set by its category.',
+      examples: ['status-waiting'],
+    })
+    .exactOptional(),
+  color: z
+    .string()
+    .meta({ description: 'Color of the status as a hex code.', examples: ['#737278'] })
+    .exactOptional(),
+  position: z
+    .int()
+    .meta({
+      description: 'Position of the status in its category. Always 0 for custom statuses.',
+      examples: [0],
+    })
+    .exactOptional(),
+  description: z
+    .string()
+    .meta({ description: 'Description of the status. Always null for default statuses.' })
+    .exactOptional(),
+  category: z
+    .enum(['triage', 'to_do', 'in_progress', 'done', 'canceled'])
+    .meta({
+      description:
+        'Category of the status. Open categories are `triage`, `to_do`, and `in_progress`. Closed categories are `done` and `canceled`.',
+      examples: ['to_do'],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesStatusStatusObjectSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesStatusStatusObjectSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesStatusSchema = z.object({
+  status: APIEntitiesWorkItemsFeaturesStatusStatusObjectSchema.meta({
+    description:
+      "Current status of the work item. If none is set, the lifecycle's open or closed default status, depending on the work item's state. Null if the work item type has no status lifecycle.",
+  }).exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesStatusSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesStatusSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesVerificationStatusSchema = z.object({
+  verification_status: z
+    .enum(['satisfied', 'failed', 'unverified'])
+    .meta({
+      description:
+        "Result of the requirement's latest test report: `satisfied` if it passed, `failed` if it failed, or `unverified` if there is no test report.",
+      examples: ['satisfied'],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesVerificationStatusSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesVerificationStatusSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesLinkedItemsSchema = z.object({
+  blocking_count: z
+    .int()
+    .meta({ description: 'Number of work items this work item blocks.', examples: [2] })
+    .exactOptional(),
+  blocked_by_count: z
+    .int()
+    .meta({ description: 'Number of work items that block this work item.', examples: [1] })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesLinkedItemsSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesLinkedItemsSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesAgentPlanSchema = z.object({
+  ai_planning_enabled: z
+    .boolean()
+    .meta({ examples: [true] })
+    .exactOptional(),
+  has_content: z
+    .boolean()
+    .meta({ examples: [true] })
+    .exactOptional(),
+  readiness_score: z
+    .int()
+    .meta({
+      description:
+        'Readiness score of the agent plan, from 0 to 100. Requires the `workplan` feature flag for the root namespace.',
+      examples: [85],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesAgentPlanSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesAgentPlanSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema = z.object({
+  id: z
+    .int()
+    .meta({ description: 'ID of the select option.', examples: [1] })
+    .exactOptional(),
+  value: z
+    .string()
+    .meta({ description: 'Text of the select option.', examples: ['High'] })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldSchema = z.object({
+  id: z
+    .int()
+    .meta({ description: 'ID of the custom field.', examples: [1] })
+    .exactOptional(),
+  name: z
+    .string()
+    .meta({ description: 'Name of the custom field.', examples: ['Priority'] })
+    .exactOptional(),
+  field_type: z
+    .enum(['single_select', 'multi_select', 'number', 'text', 'date'])
+    .meta({
+      description:
+        'Type of the custom field. Select fields return their value in `selected_options`, other types in `value`.',
+      examples: ['single_select'],
+    })
+    .exactOptional(),
+  active: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the custom field is active, that is, not archived. Always `true` in work item responses, which list only active fields.',
+      examples: [true],
+    })
+    .exactOptional(),
+  created_at: z.iso
+    .datetime({ offset: true })
+    .meta({ description: 'Time the custom field was created.', examples: ['2024-02-12T09:45:00Z'] })
+    .exactOptional(),
+  updated_at: z.iso
+    .datetime({ offset: true })
+    .meta({
+      description: 'Time the custom field was last updated.',
+      examples: ['2024-02-12T09:45:00Z'],
+    })
+    .exactOptional(),
+  created_by: APIEntitiesUserBasicSchema.meta({
+    description: 'User who created the custom field. Null if unknown.',
+  }).exactOptional(),
+  updated_by: APIEntitiesUserBasicSchema.meta({
+    description:
+      'User who last updated the custom field. Null if it was never updated or the user is unknown.',
+  }).exactOptional(),
+  select_options: z
+    .array(APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema)
+    .meta({
+      description: 'Options of a select field, in display order. Omitted for other field types.',
+    })
+    .exactOptional(),
+  work_item_types: z
+    .array(APIEntitiesWorkItemsTypeSchema)
+    .meta({ description: 'Work item types the custom field is available for, sorted by name.' })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValueSchema = z.object({
+  custom_field: APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldSchema.meta({
+    description: 'Custom field the value is for.',
+  }).exactOptional(),
+  value: z
+    .string()
+    .meta({
+      description:
+        'Value of a number, text, or date field: a number, a string, or a date in `YYYY-MM-DD` format. Null if not set. Omitted for select fields.',
+      examples: ['In progress'],
+    })
+    .exactOptional(),
+  selected_options: z
+    .array(APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema)
+    .meta({
+      description:
+        'Selected options of a `single_select` or `multi_select` field, in display order. Null if no option is selected. Omitted for other field types.',
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValueSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValueSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesCustomFieldsSchema = z.object({
+  custom_field_values: z
+    .array(APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValueSchema)
+    .meta({
+      description:
+        "Active custom fields of the top-level group that are available for the work item's type, each with its value on this work item. Includes fields that have no value.",
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesCustomFieldsSchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesCustomFieldsSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesEntitySchema = z.object({
+  description: APIEntitiesWorkItemsFeaturesDescriptionSchema.meta({
+    description: 'Description of the work item, its edit history, and task list progress.',
+  }).exactOptional(),
+  assignees: z
+    .array(APIEntitiesUserBasicSchema)
+    .meta({ description: 'Users assigned to the work item. Empty if no one is assigned.' })
+    .exactOptional(),
+  labels: APIEntitiesWorkItemsFeaturesLabelsSchema.meta({
+    description: 'Labels applied to the work item, and whether scoped labels are available.',
+  }).exactOptional(),
+  milestone: APIEntitiesMilestoneSchema.meta({
+    description: 'Milestone the work item belongs to. Null if no milestone is set.',
+  }).exactOptional(),
+  start_and_due_date: APIEntitiesWorkItemsFeaturesStartAndDueDateSchema.meta({
+    description: 'Start and due dates of the work item, and whether they roll up from child items.',
+  }).exactOptional(),
+  designs: APIEntitiesWorkItemsFeaturesDesignsSchema.meta({
+    description: 'State of the design collection attached to the work item.',
+  }).exactOptional(),
+  time_tracking: APIEntitiesWorkItemsFeaturesTimeTrackingSchema.meta({
+    description: 'Time estimate, total time spent, and time logs of the work item.',
+  }).exactOptional(),
+  error_tracking: APIEntitiesWorkItemsFeaturesErrorTrackingSchema.meta({
+    description: 'Sentry error linked to the work item.',
+  }).exactOptional(),
+  hierarchy: APIEntitiesWorkItemsFeaturesHierarchySchema.meta({
+    description: 'Parent of the work item and whether it has a parent.',
+  }).exactOptional(),
+  award_emoji: APIEntitiesWorkItemsFeaturesAwardEmojiSchema.meta({
+    description: 'Number of upvotes and downvotes on the work item.',
+  }).exactOptional(),
+  development: APIEntitiesWorkItemsFeaturesDevelopmentSchema.meta({
+    description:
+      'Number of merge requests that close the work item, and whether merging one closes it.',
+  }).exactOptional(),
+  notifications: APIEntitiesWorkItemsFeaturesNotificationsSchema.meta({
+    description: 'Whether the current user receives notifications for the work item.',
+  }).exactOptional(),
+  color: APIEntitiesWorkItemsFeaturesColorSchema.meta({
+    description: 'Display color of the work item. Premium and Ultimate only.',
+  }).exactOptional(),
+  progress: APIEntitiesWorkItemsFeaturesProgressSchema.meta({
+    description: 'Progress of the work item toward a target value. Ultimate only.',
+  }).exactOptional(),
+  iteration: APIEntitiesWorkItemsFeaturesIterationSchema.meta({
+    description: 'Iteration the work item is assigned to. Premium and Ultimate only.',
+  }).exactOptional(),
+  health_status: APIEntitiesWorkItemsFeaturesHealthStatusSchema.meta({
+    description: 'Health status of the work item. Ultimate only.',
+  }).exactOptional(),
+  weight: APIEntitiesWorkItemsFeaturesWeightSchema.meta({
+    description:
+      'Weight of the work item and the weight rolled up from its child work items. Premium and Ultimate only.',
+  }).exactOptional(),
+  requirement_legacy: APIEntitiesWorkItemsFeaturesRequirementLegacySchema.meta({
+    description: 'Legacy requirement linked to the requirement work item. Ultimate only.',
+  }).exactOptional(),
+  status: APIEntitiesWorkItemsFeaturesStatusSchema.meta({
+    description: 'Status of the work item. Premium and Ultimate only.',
+  }).exactOptional(),
+  verification_status: APIEntitiesWorkItemsFeaturesVerificationStatusSchema.meta({
+    description:
+      'Verification status of the requirement, from its latest test report. Ultimate only.',
+  }).exactOptional(),
+  linked_items: APIEntitiesWorkItemsFeaturesLinkedItemsSchema.meta({
+    description:
+      'Counts of blocking links. Blocking links are available in Premium and Ultimate only. To list the linked items, use the `linked_items` endpoint.',
+  }).exactOptional(),
+  agent_plan: APIEntitiesWorkItemsFeaturesAgentPlanSchema.exactOptional(),
+  custom_fields: APIEntitiesWorkItemsFeaturesCustomFieldsSchema.meta({
+    description:
+      'Custom fields available for the work item type and their values on this work item. Premium and Ultimate only.',
+  }).exactOptional(),
+})
+
+export type APIEntitiesWorkItemsFeaturesEntitySchema = z.infer<
+  typeof APIEntitiesWorkItemsFeaturesEntitySchema
+>
+
+export const APIEntitiesWorkItemsLinkedWorkItemSchema = z.object({
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'ID of the work item, unique across the instance.', examples: [1] })
+    .exactOptional(),
+  global_id: z
+    .string()
+    .meta({
+      description: 'Global ID of the work item, as used by the GraphQL API.',
+      examples: ['gid://gitlab/WorkItem/1'],
+    })
+    .exactOptional(),
+  iid: z
+    .int()
+    .meta({
+      description:
+        'Internal ID of the work item, unique within its project or group. Used in work item URLs.',
+      examples: [1],
+    })
+    .exactOptional(),
+  title: z
+    .string()
+    .meta({ examples: ['Fix the bug'] })
+    .exactOptional(),
+  state: z
+    .string()
+    .meta({ description: 'State of the work item: `opened` or `closed`.', examples: ['opened'] })
+    .exactOptional(),
+  confidential: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the work item is confidential. Confidential work items are visible only to the author, assignees, and members with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role.',
+      examples: [false],
+    })
+    .exactOptional(),
+  imported: z
+    .boolean()
+    .meta({ description: 'Whether the work item was created by an import.', examples: [false] })
+    .exactOptional(),
+  hidden: z
+    .boolean()
+    .meta({
+      description: 'Whether the work item is hidden because its author is banned.',
+      examples: [false],
+    })
+    .exactOptional(),
+  lock_version: z
+    .int()
+    .meta({
+      description: 'Lock version of the work item. Incremented each time the work item is updated.',
+      examples: [0],
+    })
+    .exactOptional(),
+  created_at: z.iso
+    .datetime({ offset: true })
+    .meta({ examples: ['2022-08-17T12:46:35.053Z'] })
+    .exactOptional(),
+  updated_at: z.iso
+    .datetime({ offset: true })
+    .meta({ examples: ['2022-11-14T17:22:01.470Z'] })
+    .exactOptional(),
+  closed_at: z.iso
+    .datetime({ offset: true })
+    .meta({
+      description: 'Time the work item was closed. Null if the work item is open.',
+      examples: ['2022-11-15T08:30:55.232Z'],
+    })
+    .exactOptional(),
+  title_html: z
+    .string()
+    .meta({
+      description: 'Title of the work item rendered as HTML.',
+      examples: ['<p>Fix the bug</p>'],
+    })
+    .exactOptional(),
+  author: APIEntitiesWorkItemsAuthorSchema.exactOptional(),
+  external_author: z
+    .string()
+    .meta({
+      description:
+        'Email address of the non-GitLab user who created the work item through Service Desk. Obfuscated for users without at least the Reporter role. Null if not created through Service Desk.',
+      examples: ['user@example.com'],
+    })
+    .exactOptional(),
+  closed_by: APIEntitiesWorkItemsAuthorSchema.meta({
+    description:
+      'User who closed the work item. Null if the work item is open or the user is unknown.',
+  }).exactOptional(),
+  work_item_type: APIEntitiesWorkItemsTypeSchema.meta({
+    description: 'Type of the work item, for example issue, task, or epic.',
+  }).exactOptional(),
+  namespace: APIEntitiesNamespaceBasicSchema.meta({
+    description: 'Project or group namespace the work item belongs to.',
+  }).exactOptional(),
+  create_note_email: z
+    .string()
+    .meta({
+      description:
+        'Email address the current user can send email to, in order to add a comment to the work item. Null if adding comments by email is not available, for example for work items in groups, when the token does not have the `api` scope, for CI/CD job tokens, or when a fine-grained personal access token cannot add comments to work items in the project.',
+      examples: ['issue-1@example.com'],
+    })
+    .exactOptional(),
+  duplicated_to_work_item_url: z
+    .string()
+    .meta({
+      description:
+        'URL of the work item this work item was marked as a duplicate of. Null if it is not a duplicate, or if the current user cannot view that work item.',
+      examples: ['https://gitlab.example.com/groups/gitlab-org/-/work_items/2'],
+    })
+    .exactOptional(),
+  moved_to_work_item_url: z
+    .string()
+    .meta({
+      description:
+        'URL of the work item this work item was moved to. Null if it was not moved, or if the current user cannot view that work item.',
+      examples: ['https://gitlab.example.com/groups/gitlab-org/-/work_items/3'],
+    })
+    .exactOptional(),
+  moved_to_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ examples: [3] })
+    .exactOptional(),
+  reference: z
+    .string()
+    .meta({
+      description: 'Full reference of the work item, including the path of its project or group.',
+      examples: ['gitlab-org#1'],
+    })
+    .exactOptional(),
+  web_url: z
+    .string()
+    .meta({
+      description: 'URL of the work item.',
+      examples: ['https://gitlab.example.com/groups/gitlab-org/-/work_items/1'],
+    })
+    .exactOptional(),
+  web_path: z
+    .string()
+    .meta({
+      description: 'Path of the work item, without the GitLab host.',
+      examples: ['/groups/gitlab-org/-/work_items/1'],
+    })
+    .exactOptional(),
+  user_permissions: APIEntitiesWorkItemsPermissionsSchema.meta({
+    description:
+      "Actions the current user can perform on the work item. Does not take the token's scopes or permissions into account. For example, a token with only the `read_api` scope can show `update_work_item: true`, but cannot update the work item.",
+  }).exactOptional(),
+  user_discussions_count: z
+    .int()
+    .meta({
+      description: 'Number of discussions on the work item, not counting system notes.',
+      examples: [3],
+    })
+    .exactOptional(),
+  has_children: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the work item has child items. Can be `true` when the current user cannot view any of the children.',
+      examples: [true],
+    })
+    .exactOptional(),
+  features: APIEntitiesWorkItemsFeaturesEntitySchema.exactOptional(),
+  link_id: z
+    .int()
+    .meta({ description: 'ID of the link between the two work items.', examples: [1] })
+    .exactOptional(),
+  link_type: z
+    .enum(['relates_to', 'blocks', 'is_blocked_by'])
+    .meta({
+      description:
+        'Type of link, from the side of the work item in the request. For example, `blocks` means the requested work item blocks this linked item.',
+      examples: ['relates_to'],
+    })
+    .exactOptional(),
+  link_created_at: z.iso
+    .datetime({ offset: true })
+    .meta({ description: 'Time the link was created.', examples: ['2022-01-31T15:10:44.988Z'] })
+    .exactOptional(),
+  link_updated_at: z.iso
+    .datetime({ offset: true })
+    .meta({
+      description: 'Time the link was last updated.',
+      examples: ['2022-01-31T15:10:44.988Z'],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesWorkItemsLinkedWorkItemSchema = z.infer<
+  typeof APIEntitiesWorkItemsLinkedWorkItemSchema
+>
+
+export const APIEntitiesWorkItemBasicSchema = z.object({
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'ID of the work item, unique across the instance.', examples: [1] })
+    .exactOptional(),
+  global_id: z
+    .string()
+    .meta({
+      description: 'Global ID of the work item, as used by the GraphQL API.',
+      examples: ['gid://gitlab/WorkItem/1'],
+    })
+    .exactOptional(),
+  iid: z
+    .int()
+    .meta({
+      description:
+        'Internal ID of the work item, unique within its project or group. Used in work item URLs.',
+      examples: [1],
+    })
+    .exactOptional(),
+  title: z
+    .string()
+    .meta({ examples: ['Fix the bug'] })
+    .exactOptional(),
+  state: z
+    .string()
+    .meta({ description: 'State of the work item: `opened` or `closed`.', examples: ['opened'] })
+    .exactOptional(),
+  confidential: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the work item is confidential. Confidential work items are visible only to the author, assignees, and members with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role.',
+      examples: [false],
+    })
+    .exactOptional(),
+  imported: z
+    .boolean()
+    .meta({ description: 'Whether the work item was created by an import.', examples: [false] })
+    .exactOptional(),
+  hidden: z
+    .boolean()
+    .meta({
+      description: 'Whether the work item is hidden because its author is banned.',
+      examples: [false],
+    })
+    .exactOptional(),
+  lock_version: z
+    .int()
+    .meta({
+      description: 'Lock version of the work item. Incremented each time the work item is updated.',
+      examples: [0],
+    })
+    .exactOptional(),
+  created_at: z.iso
+    .datetime({ offset: true })
+    .meta({ examples: ['2022-08-17T12:46:35.053Z'] })
+    .exactOptional(),
+  updated_at: z.iso
+    .datetime({ offset: true })
+    .meta({ examples: ['2022-11-14T17:22:01.470Z'] })
+    .exactOptional(),
+  closed_at: z.iso
+    .datetime({ offset: true })
+    .meta({
+      description: 'Time the work item was closed. Null if the work item is open.',
+      examples: ['2022-11-15T08:30:55.232Z'],
+    })
+    .exactOptional(),
+  title_html: z
+    .string()
+    .meta({
+      description: 'Title of the work item rendered as HTML.',
+      examples: ['<p>Fix the bug</p>'],
+    })
+    .exactOptional(),
+  author: APIEntitiesWorkItemsAuthorSchema.exactOptional(),
+  external_author: z
+    .string()
+    .meta({
+      description:
+        'Email address of the non-GitLab user who created the work item through Service Desk. Obfuscated for users without at least the Reporter role. Null if not created through Service Desk.',
+      examples: ['user@example.com'],
+    })
+    .exactOptional(),
+  closed_by: APIEntitiesWorkItemsAuthorSchema.meta({
+    description:
+      'User who closed the work item. Null if the work item is open or the user is unknown.',
+  }).exactOptional(),
+  work_item_type: APIEntitiesWorkItemsTypeSchema.meta({
+    description: 'Type of the work item, for example issue, task, or epic.',
+  }).exactOptional(),
+  namespace: APIEntitiesNamespaceBasicSchema.meta({
+    description: 'Project or group namespace the work item belongs to.',
+  }).exactOptional(),
+  create_note_email: z
+    .string()
+    .meta({
+      description:
+        'Email address the current user can send email to, in order to add a comment to the work item. Null if adding comments by email is not available, for example for work items in groups, when the token does not have the `api` scope, for CI/CD job tokens, or when a fine-grained personal access token cannot add comments to work items in the project.',
+      examples: ['issue-1@example.com'],
+    })
+    .exactOptional(),
+  duplicated_to_work_item_url: z
+    .string()
+    .meta({
+      description:
+        'URL of the work item this work item was marked as a duplicate of. Null if it is not a duplicate, or if the current user cannot view that work item.',
+      examples: ['https://gitlab.example.com/groups/gitlab-org/-/work_items/2'],
+    })
+    .exactOptional(),
+  moved_to_work_item_url: z
+    .string()
+    .meta({
+      description:
+        'URL of the work item this work item was moved to. Null if it was not moved, or if the current user cannot view that work item.',
+      examples: ['https://gitlab.example.com/groups/gitlab-org/-/work_items/3'],
+    })
+    .exactOptional(),
+  moved_to_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ examples: [3] })
+    .exactOptional(),
+  reference: z
+    .string()
+    .meta({
+      description: 'Full reference of the work item, including the path of its project or group.',
+      examples: ['gitlab-org#1'],
+    })
+    .exactOptional(),
+  web_url: z
+    .string()
+    .meta({
+      description: 'URL of the work item.',
+      examples: ['https://gitlab.example.com/groups/gitlab-org/-/work_items/1'],
+    })
+    .exactOptional(),
+  web_path: z
+    .string()
+    .meta({
+      description: 'Path of the work item, without the GitLab host.',
+      examples: ['/groups/gitlab-org/-/work_items/1'],
+    })
+    .exactOptional(),
+  user_permissions: APIEntitiesWorkItemsPermissionsSchema.meta({
+    description:
+      "Actions the current user can perform on the work item. Does not take the token's scopes or permissions into account. For example, a token with only the `read_api` scope can show `update_work_item: true`, but cannot update the work item.",
+  }).exactOptional(),
+  user_discussions_count: z
+    .int()
+    .meta({
+      description: 'Number of discussions on the work item, not counting system notes.',
+      examples: [3],
+    })
+    .exactOptional(),
+  has_children: z
+    .boolean()
+    .meta({
+      description:
+        'Whether the work item has child items. Can be `true` when the current user cannot view any of the children.',
+      examples: [true],
+    })
+    .exactOptional(),
+  features: APIEntitiesWorkItemsFeaturesEntitySchema.exactOptional(),
+})
+
+export type APIEntitiesWorkItemBasicSchema = z.infer<typeof APIEntitiesWorkItemBasicSchema>
 
 export const APIEntitiesCiRunnerRegistrationDetailsSchema = z.object({
   id: z
@@ -21536,7 +23352,7 @@ export const APIEntitiesMergeRequestChangesSchema = z.object({
     .datetime({ offset: true })
     .meta({
       description:
-        'Timestamp of when the merge request was prepared. Set one time, after the diff is created, pipeline creation and the mergeability check are started, Git LFS objects are linked, and notifications are sent. Not updated when more changes are added.',
+        'Timestamp of when the merge request was prepared. Set one time, after the diff is created and Git LFS objects are linked. Pipeline creation, the mergeability check, and notifications can still be running in the background when it is set. To check pipeline creation and mergeability, use `detailed_merge_status`, and `head_pipeline` when retrieving a single merge request. Not updated when more changes are added.',
       examples: ['2022-01-31T15:10:45.080Z'],
     })
     .exactOptional(),
@@ -25571,6 +27387,13 @@ export const APIEntitiesCiJobRequestResponseSchema = z.object({
     .pipe(z.int64())
     .exactOptional(),
   token: z.string().exactOptional(),
+  job_scoped_runner_token: z
+    .string()
+    .meta({
+      description:
+        'Token issued for this job. Absent unless the runner supports `job_scoped_runner_token` and the `ci_job_scoped_runner_token` feature flag is enabled for the runner.',
+    })
+    .exactOptional(),
   allow_git_fetch: z.boolean().exactOptional(),
   job_info: APIEntitiesCiJobRequestJobInfoSchema.exactOptional(),
   git_info: APIEntitiesCiJobRequestGitInfoSchema.exactOptional(),
@@ -26455,44 +28278,6 @@ export const APIEntitiesBasicBadgeDetailsSchema = z.object({
 })
 
 export type APIEntitiesBasicBadgeDetailsSchema = z.infer<typeof APIEntitiesBasicBadgeDetailsSchema>
-
-export const APIEntitiesAwardEmojiSchema = z.object({
-  id: z
-    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
-    .transform((val) => BigInt(val))
-    .pipe(z.int64())
-    .meta({ examples: [1] })
-    .exactOptional(),
-  name: z
-    .string()
-    .meta({ examples: ['lizard'] })
-    .exactOptional(),
-  user: APIEntitiesUserBasicSchema.exactOptional(),
-  created_at: z.iso
-    .datetime({ offset: true })
-    .meta({ examples: ['2019-01-10T13:39:08Z'] })
-    .exactOptional(),
-  updated_at: z.iso
-    .datetime({ offset: true })
-    .meta({ examples: ['2020-06-28T10:52:04Z'] })
-    .exactOptional(),
-  awardable_id: z
-    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
-    .transform((val) => BigInt(val))
-    .pipe(z.int64())
-    .meta({ examples: [42] })
-    .exactOptional(),
-  awardable_type: z
-    .string()
-    .meta({ examples: ['Issue'] })
-    .exactOptional(),
-  url: z
-    .string()
-    .meta({ examples: ['https://example.com/emojis/example.gif'] })
-    .exactOptional(),
-})
-
-export type APIEntitiesAwardEmojiSchema = z.infer<typeof APIEntitiesAwardEmojiSchema>
 
 export const APIEntitiesAppearanceSchema = z.object({
   title: z
@@ -27900,6 +29685,14 @@ export const PostApiV4AiDuoWorkflowsWorkflowsIdCheckpointsRequestSchema = z.obje
     .array(z.string())
     .nullable()
     .meta({ description: 'Live channel membership of the checkpoint.' })
+    .exactOptional(),
+  consumed_message_ids: z
+    .array(z.string())
+    .nullable()
+    .meta({
+      description:
+        'The `correlation_id` values of the mailbox messages that this checkpoint contains, at most 100. The checkpoint is stored only if each one is a `queued` or `consumed` mailbox message of the workflow.',
+    })
     .exactOptional(),
   channel_blobs: z
     .array(
@@ -33676,12 +35469,18 @@ export type PutApiV4AdminActiveContextCollectionsIdRequestSchema = z.infer<
 >
 
 export const PostApiV4AdminActiveContextDeadQueueReplayRequestSchema = z.object({
-  queue: z
+  source_queue: z
+    .enum(['dead_queue', 'retry_queue'])
+    .meta({
+      description:
+        'Name of the source queue to take the items from: `dead_queue` or `retry_queue`.',
+    }),
+  target_queue: z
     .string()
     .nullable()
     .meta({
       description:
-        'Name of the target queue, for example `retry_queue`, `second_retry_queue`, `code`, or `code_backfill`.',
+        'Name of the target queue that receives the items, for example `retry_queue`, `second_retry_queue`, `code`, or `code_backfill`.',
     }),
 })
 
@@ -35814,6 +37613,14 @@ export const PutApiV4ApplicationSettingsRequestSchema = z.object({
     .meta({
       description:
         'Maximum number of Pages custom domain verification requests per minute for each user. Default: `5`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268633) in GitLab 19.6.',
+    })
+    .exactOptional(),
+  participant_walk_seconds_limit: z
+    .int()
+    .nullable()
+    .meta({
+      description:
+        'Maximum number of seconds per minute that each user, or each IP address for unauthenticated requests, can spend finding the participants of issues and work items in REST API requests. Default: `60`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276027) in GitLab 19.7.',
     })
     .exactOptional(),
   password_authentication_enabled: z
@@ -38014,7 +39821,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'Maximum number of runner managers each runner can create every 10 minutes. Applies only when the `log_runner_manager_creation_limit` or `enforce_runner_manager_creation_limit` feature flag is enabled. Default: `1000`. To disable the limit, set to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267108) in GitLab 19.6.',
+        'Maximum number of runner managers each runner can create every 10 minutes. Default: `1000`. To disable the limit, set to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267108) in GitLab 19.6.',
     })
     .exactOptional(),
   search_rate_limit: z
@@ -42736,6 +44543,2306 @@ export const PostApiV4ProjectsIdWikisAttachmentsRequestSchema = z.object({
 
 export type PostApiV4ProjectsIdWikisAttachmentsRequestSchema = z.infer<
   typeof PostApiV4ProjectsIdWikisAttachmentsRequestSchema
+>
+
+export const PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  z.object({
+    body: z.string().nullable().meta({ description: 'The content of a note' }),
+    created_at: z
+      .string()
+      .nullable()
+      .meta({ description: 'The creation date of the note' })
+      .exactOptional(),
+  })
+
+export type PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  z.infer<
+    typeof PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema
+  >
+
+export const PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  z.object({
+    body: z
+      .string()
+      .nullable()
+      .meta({
+        description: 'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+      })
+      .exactOptional(),
+    resolved: z
+      .boolean()
+      .meta({
+        description:
+          'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+      })
+      .exactOptional(),
+  })
+
+export type PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  z.infer<
+    typeof PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema
+  >
+
+export const PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  z.object({
+    body: z.string().nullable().meta({ description: 'The content of a note' }),
+    created_at: z
+      .string()
+      .nullable()
+      .meta({ description: 'The creation date of the note' })
+      .exactOptional(),
+  })
+
+export type PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  z.infer<
+    typeof PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema
+  >
+
+export const PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  z.object({
+    body: z
+      .string()
+      .nullable()
+      .meta({
+        description: 'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+      })
+      .exactOptional(),
+    resolved: z
+      .boolean()
+      .meta({
+        description:
+          'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+      })
+      .exactOptional(),
+  })
+
+export type PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  z.infer<
+    typeof PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema
+  >
+
+export const PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  z.object({
+    body: z.string().nullable().meta({ description: 'The content of a note' }),
+    created_at: z
+      .string()
+      .nullable()
+      .meta({ description: 'The creation date of the note' })
+      .exactOptional(),
+  })
+
+export type PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  z.infer<typeof PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema>
+
+export const PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  z.object({
+    body: z
+      .string()
+      .nullable()
+      .meta({
+        description: 'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+      })
+      .exactOptional(),
+    resolved: z
+      .boolean()
+      .meta({
+        description:
+          'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+      })
+      .exactOptional(),
+  })
+
+export type PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  z.infer<
+    typeof PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema
+  >
+
+export const PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = z.object({
+  body: z.string().nullable().meta({ description: 'The content of a note' }),
+  internal: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Internal note flag, default is false' })
+    .exactOptional(),
+  created_at: z
+    .string()
+    .nullable()
+    .meta({ description: 'The creation date of the note' })
+    .exactOptional(),
+})
+
+export type PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = z.infer<
+  typeof PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequestSchema
+>
+
+export const PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  z.object({
+    resolved: z.boolean().nullable().meta({ description: 'Mark discussion resolved/unresolved' }),
+  })
+
+export type PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  z.infer<typeof PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema>
+
+export const PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = z.object({
+  body: z.string().nullable().meta({ description: 'The content of a note' }),
+  internal: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Internal note flag, default is false' })
+    .exactOptional(),
+  created_at: z
+    .string()
+    .nullable()
+    .meta({ description: 'The creation date of the note' })
+    .exactOptional(),
+})
+
+export type PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = z.infer<
+  typeof PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema
+>
+
+export const PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  z.object({
+    resolved: z.boolean().nullable().meta({ description: 'Mark discussion resolved/unresolved' }),
+  })
+
+export type PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  z.infer<typeof PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema>
+
+export const PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = z.object({
+  body: z.string().nullable().meta({ description: 'The content of a note' }),
+  internal: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Internal note flag, default is false' })
+    .exactOptional(),
+  created_at: z
+    .string()
+    .nullable()
+    .meta({ description: 'The creation date of the note' })
+    .exactOptional(),
+})
+
+export type PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = z.infer<
+  typeof PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema
+>
+
+export const PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  z.object({
+    resolved: z.boolean().nullable().meta({ description: 'Mark discussion resolved/unresolved' }),
+  })
+
+export type PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema = z.infer<
+  typeof PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema
+>
+
+export const PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequestSchema = z.object({
+  body: z.string().nullable().meta({ description: 'The content of a note' }),
+  internal: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Internal note flag, default is false' })
+    .exactOptional(),
+  created_at: z
+    .string()
+    .nullable()
+    .meta({ description: 'The creation date of the note' })
+    .exactOptional(),
+})
+
+export type PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequestSchema = z.infer<
+  typeof PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequestSchema
+>
+
+export const PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = z.object({
+  body: z.string().min(1).meta({ description: 'The content of a note' }),
+})
+
+export type PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = z.infer<
+  typeof PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema
+>
+
+export const PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequestSchema = z.object({
+  body: z.string().nullable().meta({ description: 'The content of a note' }),
+  internal: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Internal note flag, default is false' })
+    .exactOptional(),
+  created_at: z
+    .string()
+    .nullable()
+    .meta({ description: 'The creation date of the note' })
+    .exactOptional(),
+})
+
+export type PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequestSchema = z.infer<
+  typeof PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequestSchema
+>
+
+export const PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = z.object({
+  body: z.string().min(1).meta({ description: 'The content of a note' }),
+})
+
+export type PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = z.infer<
+  typeof PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema
+>
+
+export const PostApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequestSchema = z.object({
+  body: z.string().nullable().meta({ description: 'The content of a note' }),
+  internal: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Internal note flag, default is false' })
+    .exactOptional(),
+  created_at: z
+    .string()
+    .nullable()
+    .meta({ description: 'The creation date of the note' })
+    .exactOptional(),
+})
+
+export type PostApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequestSchema = z.infer<
+  typeof PostApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequestSchema
+>
+
+export const PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = z.object({
+  body: z.string().min(1).meta({ description: 'The content of a note' }),
+})
+
+export type PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = z.infer<
+  typeof PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema
+>
+
+export const PutApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema = z.object({
+  move_before_id: z
+    .int()
+    .nullable()
+    .meta({
+      description:
+        'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+    })
+    .exactOptional(),
+  move_after_id: z
+    .int()
+    .nullable()
+    .meta({
+      description:
+        'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+    })
+    .exactOptional(),
+})
+
+export type PutApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema = z.infer<
+  typeof PutApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema
+>
+
+export const PutApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema = z.object({
+  move_before_id: z
+    .int()
+    .nullable()
+    .meta({
+      description:
+        'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+    })
+    .exactOptional(),
+  move_after_id: z
+    .int()
+    .nullable()
+    .meta({
+      description:
+        'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+    })
+    .exactOptional(),
+})
+
+export type PutApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema = z.infer<
+  typeof PutApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema
+>
+
+export const PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema = z.object({
+  move_before_id: z
+    .int()
+    .nullable()
+    .meta({
+      description:
+        'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+    })
+    .exactOptional(),
+  move_after_id: z
+    .int()
+    .nullable()
+    .meta({
+      description:
+        'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+    })
+    .exactOptional(),
+})
+
+export type PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema = z.infer<
+  typeof PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema
+>
+
+export const PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequestSchema = z.object({
+  title: z.string().nullable().meta({ description: 'Title of the work item.' }).exactOptional(),
+  confidential: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Whether the work item is confidential.' })
+    .exactOptional(),
+  state_event: z
+    .enum(['close', 'reopen'])
+    .nullable()
+    .meta({ description: 'Close or reopen the work item. Supported values: close, reopen.' })
+    .exactOptional(),
+  lock_version: z
+    .int()
+    .min(0)
+    .max(2147483647)
+    .meta({
+      description:
+        'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+    })
+    .exactOptional(),
+  features: z
+    .object({
+      description: z
+        .object({
+          description: z
+            .string()
+            .nullable()
+            .meta({ description: 'Description text for the work item.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for description feature.' })
+        .exactOptional(),
+      assignees: z
+        .object({
+          assignee_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for assignees feature.' })
+        .exactOptional(),
+      labels: z
+        .object({
+          add_label_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' })
+            .exactOptional(),
+          remove_label_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of labels to remove from the work item. Maximum 30.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for labels feature.' })
+        .exactOptional(),
+      milestone: z
+        .object({
+          milestone_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for milestone feature.' })
+        .exactOptional(),
+      hierarchy: z
+        .object({
+          parent_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the parent work item. Null to remove the association.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for hierarchy feature.' })
+        .exactOptional(),
+      start_and_due_date: z
+        .object({
+          start_date: z.iso
+            .date()
+            .nullable()
+            .meta({ description: 'Start date for the work item.' })
+            .exactOptional(),
+          due_date: z.iso
+            .date()
+            .nullable()
+            .meta({ description: 'Due date for the work item.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for start and due date feature.' })
+        .exactOptional(),
+      crm_contacts: z
+        .object({
+          contact_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+          operation_mode: z
+            .enum(['REPLACE', 'APPEND', 'REMOVE'])
+            .nullable()
+            .default('REPLACE')
+            .meta({
+              description:
+                'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+            })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for CRM contacts feature.' })
+        .exactOptional(),
+      notes: z
+        .object({
+          discussion_locked: z
+            .boolean()
+            .nullable()
+            .meta({ description: 'Whether discussion is locked on the work item.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for notes feature.' })
+        .exactOptional(),
+      notifications: z
+        .object({
+          subscribed: z
+            .boolean()
+            .nullable()
+            .meta({ description: 'Desired state of the subscription.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for notifications feature.' })
+        .exactOptional(),
+      current_user_todos: z
+        .object({
+          action: z
+            .enum(['mark_as_done', 'add'])
+            .meta({
+              description: 'Action for the to-do update. Supported values: mark_as_done, add.',
+            }),
+          todo_id: z
+            .int()
+            .nullable()
+            .meta({
+              description:
+                'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+            })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for current user todos feature.' })
+        .exactOptional(),
+      award_emoji: z
+        .object({
+          action: z
+            .enum(['add', 'remove', 'toggle'])
+            .meta({
+              description:
+                'Action for the award emoji update. Supported values: add, remove, toggle.',
+            }),
+          name: z.string().nullable().meta({ description: 'Name of the emoji.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for award emoji feature.' })
+        .exactOptional(),
+      time_tracking: z
+        .object({
+          time_estimate: z
+            .string()
+            .nullable()
+            .meta({ description: 'Time estimate in human readable format. For example: 1h 30m.' })
+            .exactOptional(),
+          timelog: z
+            .object({
+              time_spent: z
+                .string()
+                .nullable()
+                .meta({
+                  description:
+                    'Amount of time spent in human readable format. For example: 1h 30m.',
+                }),
+              spent_at: z.iso
+                .datetime({ offset: true })
+                .nullable()
+                .meta({
+                  description:
+                    'Timestamp of when the time was spent. Defaults to current timestamp.',
+                })
+                .exactOptional(),
+              summary: z
+                .string()
+                .nullable()
+                .meta({ description: 'Summary of how the time was spent.' })
+                .exactOptional(),
+            })
+            .nullable()
+            .meta({ description: 'Timelog entry for time spent.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for time tracking feature.' })
+        .exactOptional(),
+      color: z
+        .object({
+          color: z
+            .string()
+            .nullable()
+            .meta({
+              description: 'Color of the work item as a hex code (for example, "#e24329").',
+            }),
+        })
+        .nullable()
+        .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      health_status: z
+        .object({
+          health_status: z
+            .enum(['on_track', 'needs_attention', 'at_risk'])
+            .nullable()
+            .meta({ description: 'Health status. Values: on_track, needs_attention, or at_risk.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for health status feature. Ultimate only.' })
+        .exactOptional(),
+      iteration: z
+        .object({
+          iteration_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the iteration to assign to the work item. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      weight: z
+        .object({
+          weight: z
+            .int()
+            .nullable()
+            .meta({ description: 'Weight of the work item. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      progress: z
+        .object({
+          current_value: z
+            .int()
+            .nullable()
+            .meta({ description: 'Current progress value of the work item.' }),
+          start_value: z
+            .int()
+            .nullable()
+            .meta({ description: 'Start value of the work item.' })
+            .exactOptional(),
+          end_value: z
+            .int()
+            .nullable()
+            .meta({ description: 'End value of the work item.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for progress feature. Ultimate only.' })
+        .exactOptional(),
+      verification_status: z
+        .object({
+          verification_status: z
+            .enum(['passed', 'failed'])
+            .meta({ description: 'Verification status of the work item.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for verification status feature. Ultimate only.' })
+        .exactOptional(),
+      status: z
+        .object({
+          status_id: z
+            .int()
+            .nullable()
+            .meta({
+              description:
+                'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+            })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      agent_plan: z
+        .object({
+          content: z
+            .string()
+            .max(131072)
+            .nullable()
+            .meta({ description: 'Content of the agent plan.' })
+            .exactOptional(),
+          readiness_score: z
+            .int()
+            .nullable()
+            .meta({ description: 'Readiness score of the agent plan (0-100).' })
+            .exactOptional(),
+          readiness_score_feedback: z
+            .string()
+            .max(131072)
+            .nullable()
+            .meta({ description: 'Markdown feedback explaining the readiness score.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for agent plan feature.' })
+        .exactOptional(),
+      custom_fields: z
+        .array(
+          z.object({
+            custom_field_id: z
+              .int()
+              .nullable()
+              .meta({ description: 'Numeric ID of the custom field.' })
+              .exactOptional(),
+            text_value: z
+              .string()
+              .nullable()
+              .meta({ description: 'Value for custom fields with text type.' })
+              .exactOptional(),
+            number_value: z
+              .number()
+              .nullable()
+              .meta({ description: 'Value for custom fields with number type.' })
+              .exactOptional(),
+            date_value: z.iso
+              .date()
+              .nullable()
+              .meta({ description: 'Value for custom fields with date type.' })
+              .exactOptional(),
+            selected_option_ids: z
+              .array(z.int())
+              .nullable()
+              .meta({
+                description:
+                  'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+              })
+              .exactOptional(),
+          }),
+        )
+        .nullable()
+        .meta({
+          description:
+            'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+        })
+        .exactOptional(),
+    })
+    .nullable()
+    .meta({
+      description:
+        'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+    })
+    .exactOptional(),
+  fields: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+    })
+    .exactOptional(),
+})
+
+export type PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequestSchema = z.infer<
+  typeof PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequestSchema
+>
+
+export const PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequestSchema = z.object({
+  title: z.string().nullable().meta({ description: 'Title of the work item.' }).exactOptional(),
+  confidential: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Whether the work item is confidential.' })
+    .exactOptional(),
+  state_event: z
+    .enum(['close', 'reopen'])
+    .nullable()
+    .meta({ description: 'Close or reopen the work item. Supported values: close, reopen.' })
+    .exactOptional(),
+  lock_version: z
+    .int()
+    .min(0)
+    .max(2147483647)
+    .meta({
+      description:
+        'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+    })
+    .exactOptional(),
+  features: z
+    .object({
+      description: z
+        .object({
+          description: z
+            .string()
+            .nullable()
+            .meta({ description: 'Description text for the work item.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for description feature.' })
+        .exactOptional(),
+      assignees: z
+        .object({
+          assignee_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for assignees feature.' })
+        .exactOptional(),
+      labels: z
+        .object({
+          add_label_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' })
+            .exactOptional(),
+          remove_label_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of labels to remove from the work item. Maximum 30.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for labels feature.' })
+        .exactOptional(),
+      milestone: z
+        .object({
+          milestone_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for milestone feature.' })
+        .exactOptional(),
+      hierarchy: z
+        .object({
+          parent_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the parent work item. Null to remove the association.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for hierarchy feature.' })
+        .exactOptional(),
+      start_and_due_date: z
+        .object({
+          start_date: z.iso
+            .date()
+            .nullable()
+            .meta({ description: 'Start date for the work item.' })
+            .exactOptional(),
+          due_date: z.iso
+            .date()
+            .nullable()
+            .meta({ description: 'Due date for the work item.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for start and due date feature.' })
+        .exactOptional(),
+      crm_contacts: z
+        .object({
+          contact_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+          operation_mode: z
+            .enum(['REPLACE', 'APPEND', 'REMOVE'])
+            .nullable()
+            .default('REPLACE')
+            .meta({
+              description:
+                'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+            })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for CRM contacts feature.' })
+        .exactOptional(),
+      notes: z
+        .object({
+          discussion_locked: z
+            .boolean()
+            .nullable()
+            .meta({ description: 'Whether discussion is locked on the work item.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for notes feature.' })
+        .exactOptional(),
+      notifications: z
+        .object({
+          subscribed: z
+            .boolean()
+            .nullable()
+            .meta({ description: 'Desired state of the subscription.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for notifications feature.' })
+        .exactOptional(),
+      current_user_todos: z
+        .object({
+          action: z
+            .enum(['mark_as_done', 'add'])
+            .meta({
+              description: 'Action for the to-do update. Supported values: mark_as_done, add.',
+            }),
+          todo_id: z
+            .int()
+            .nullable()
+            .meta({
+              description:
+                'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+            })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for current user todos feature.' })
+        .exactOptional(),
+      award_emoji: z
+        .object({
+          action: z
+            .enum(['add', 'remove', 'toggle'])
+            .meta({
+              description:
+                'Action for the award emoji update. Supported values: add, remove, toggle.',
+            }),
+          name: z.string().nullable().meta({ description: 'Name of the emoji.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for award emoji feature.' })
+        .exactOptional(),
+      time_tracking: z
+        .object({
+          time_estimate: z
+            .string()
+            .nullable()
+            .meta({ description: 'Time estimate in human readable format. For example: 1h 30m.' })
+            .exactOptional(),
+          timelog: z
+            .object({
+              time_spent: z
+                .string()
+                .nullable()
+                .meta({
+                  description:
+                    'Amount of time spent in human readable format. For example: 1h 30m.',
+                }),
+              spent_at: z.iso
+                .datetime({ offset: true })
+                .nullable()
+                .meta({
+                  description:
+                    'Timestamp of when the time was spent. Defaults to current timestamp.',
+                })
+                .exactOptional(),
+              summary: z
+                .string()
+                .nullable()
+                .meta({ description: 'Summary of how the time was spent.' })
+                .exactOptional(),
+            })
+            .nullable()
+            .meta({ description: 'Timelog entry for time spent.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for time tracking feature.' })
+        .exactOptional(),
+      color: z
+        .object({
+          color: z
+            .string()
+            .nullable()
+            .meta({
+              description: 'Color of the work item as a hex code (for example, "#e24329").',
+            }),
+        })
+        .nullable()
+        .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      health_status: z
+        .object({
+          health_status: z
+            .enum(['on_track', 'needs_attention', 'at_risk'])
+            .nullable()
+            .meta({ description: 'Health status. Values: on_track, needs_attention, or at_risk.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for health status feature. Ultimate only.' })
+        .exactOptional(),
+      iteration: z
+        .object({
+          iteration_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the iteration to assign to the work item. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      weight: z
+        .object({
+          weight: z
+            .int()
+            .nullable()
+            .meta({ description: 'Weight of the work item. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      progress: z
+        .object({
+          current_value: z
+            .int()
+            .nullable()
+            .meta({ description: 'Current progress value of the work item.' }),
+          start_value: z
+            .int()
+            .nullable()
+            .meta({ description: 'Start value of the work item.' })
+            .exactOptional(),
+          end_value: z
+            .int()
+            .nullable()
+            .meta({ description: 'End value of the work item.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for progress feature. Ultimate only.' })
+        .exactOptional(),
+      verification_status: z
+        .object({
+          verification_status: z
+            .enum(['passed', 'failed'])
+            .meta({ description: 'Verification status of the work item.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for verification status feature. Ultimate only.' })
+        .exactOptional(),
+      status: z
+        .object({
+          status_id: z
+            .int()
+            .nullable()
+            .meta({
+              description:
+                'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+            })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      agent_plan: z
+        .object({
+          content: z
+            .string()
+            .max(131072)
+            .nullable()
+            .meta({ description: 'Content of the agent plan.' })
+            .exactOptional(),
+          readiness_score: z
+            .int()
+            .nullable()
+            .meta({ description: 'Readiness score of the agent plan (0-100).' })
+            .exactOptional(),
+          readiness_score_feedback: z
+            .string()
+            .max(131072)
+            .nullable()
+            .meta({ description: 'Markdown feedback explaining the readiness score.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for agent plan feature.' })
+        .exactOptional(),
+      custom_fields: z
+        .array(
+          z.object({
+            custom_field_id: z
+              .int()
+              .nullable()
+              .meta({ description: 'Numeric ID of the custom field.' })
+              .exactOptional(),
+            text_value: z
+              .string()
+              .nullable()
+              .meta({ description: 'Value for custom fields with text type.' })
+              .exactOptional(),
+            number_value: z
+              .number()
+              .nullable()
+              .meta({ description: 'Value for custom fields with number type.' })
+              .exactOptional(),
+            date_value: z.iso
+              .date()
+              .nullable()
+              .meta({ description: 'Value for custom fields with date type.' })
+              .exactOptional(),
+            selected_option_ids: z
+              .array(z.int())
+              .nullable()
+              .meta({
+                description:
+                  'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+              })
+              .exactOptional(),
+          }),
+        )
+        .nullable()
+        .meta({
+          description:
+            'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+        })
+        .exactOptional(),
+    })
+    .nullable()
+    .meta({
+      description:
+        'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+    })
+    .exactOptional(),
+  fields: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+    })
+    .exactOptional(),
+})
+
+export type PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequestSchema = z.infer<
+  typeof PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequestSchema
+>
+
+export const PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestSchema = z.object({
+  title: z.string().nullable().meta({ description: 'Title of the work item.' }).exactOptional(),
+  confidential: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Whether the work item is confidential.' })
+    .exactOptional(),
+  state_event: z
+    .enum(['close', 'reopen'])
+    .nullable()
+    .meta({ description: 'Close or reopen the work item. Supported values: close, reopen.' })
+    .exactOptional(),
+  lock_version: z
+    .int()
+    .min(0)
+    .max(2147483647)
+    .meta({
+      description:
+        'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+    })
+    .exactOptional(),
+  features: z
+    .object({
+      description: z
+        .object({
+          description: z
+            .string()
+            .nullable()
+            .meta({ description: 'Description text for the work item.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for description feature.' })
+        .exactOptional(),
+      assignees: z
+        .object({
+          assignee_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for assignees feature.' })
+        .exactOptional(),
+      labels: z
+        .object({
+          add_label_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' })
+            .exactOptional(),
+          remove_label_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of labels to remove from the work item. Maximum 30.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for labels feature.' })
+        .exactOptional(),
+      milestone: z
+        .object({
+          milestone_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for milestone feature.' })
+        .exactOptional(),
+      hierarchy: z
+        .object({
+          parent_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the parent work item. Null to remove the association.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for hierarchy feature.' })
+        .exactOptional(),
+      start_and_due_date: z
+        .object({
+          start_date: z.iso
+            .date()
+            .nullable()
+            .meta({ description: 'Start date for the work item.' })
+            .exactOptional(),
+          due_date: z.iso
+            .date()
+            .nullable()
+            .meta({ description: 'Due date for the work item.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for start and due date feature.' })
+        .exactOptional(),
+      crm_contacts: z
+        .object({
+          contact_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+          operation_mode: z
+            .enum(['REPLACE', 'APPEND', 'REMOVE'])
+            .nullable()
+            .default('REPLACE')
+            .meta({
+              description:
+                'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+            })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for CRM contacts feature.' })
+        .exactOptional(),
+      notes: z
+        .object({
+          discussion_locked: z
+            .boolean()
+            .nullable()
+            .meta({ description: 'Whether discussion is locked on the work item.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for notes feature.' })
+        .exactOptional(),
+      notifications: z
+        .object({
+          subscribed: z
+            .boolean()
+            .nullable()
+            .meta({ description: 'Desired state of the subscription.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for notifications feature.' })
+        .exactOptional(),
+      current_user_todos: z
+        .object({
+          action: z
+            .enum(['mark_as_done', 'add'])
+            .meta({
+              description: 'Action for the to-do update. Supported values: mark_as_done, add.',
+            }),
+          todo_id: z
+            .int()
+            .nullable()
+            .meta({
+              description:
+                'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+            })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for current user todos feature.' })
+        .exactOptional(),
+      award_emoji: z
+        .object({
+          action: z
+            .enum(['add', 'remove', 'toggle'])
+            .meta({
+              description:
+                'Action for the award emoji update. Supported values: add, remove, toggle.',
+            }),
+          name: z.string().nullable().meta({ description: 'Name of the emoji.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for award emoji feature.' })
+        .exactOptional(),
+      time_tracking: z
+        .object({
+          time_estimate: z
+            .string()
+            .nullable()
+            .meta({ description: 'Time estimate in human readable format. For example: 1h 30m.' })
+            .exactOptional(),
+          timelog: z
+            .object({
+              time_spent: z
+                .string()
+                .nullable()
+                .meta({
+                  description:
+                    'Amount of time spent in human readable format. For example: 1h 30m.',
+                }),
+              spent_at: z.iso
+                .datetime({ offset: true })
+                .nullable()
+                .meta({
+                  description:
+                    'Timestamp of when the time was spent. Defaults to current timestamp.',
+                })
+                .exactOptional(),
+              summary: z
+                .string()
+                .nullable()
+                .meta({ description: 'Summary of how the time was spent.' })
+                .exactOptional(),
+            })
+            .nullable()
+            .meta({ description: 'Timelog entry for time spent.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for time tracking feature.' })
+        .exactOptional(),
+      color: z
+        .object({
+          color: z
+            .string()
+            .nullable()
+            .meta({
+              description: 'Color of the work item as a hex code (for example, "#e24329").',
+            }),
+        })
+        .nullable()
+        .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      health_status: z
+        .object({
+          health_status: z
+            .enum(['on_track', 'needs_attention', 'at_risk'])
+            .nullable()
+            .meta({ description: 'Health status. Values: on_track, needs_attention, or at_risk.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for health status feature. Ultimate only.' })
+        .exactOptional(),
+      iteration: z
+        .object({
+          iteration_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the iteration to assign to the work item. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      weight: z
+        .object({
+          weight: z
+            .int()
+            .nullable()
+            .meta({ description: 'Weight of the work item. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      progress: z
+        .object({
+          current_value: z
+            .int()
+            .nullable()
+            .meta({ description: 'Current progress value of the work item.' }),
+          start_value: z
+            .int()
+            .nullable()
+            .meta({ description: 'Start value of the work item.' })
+            .exactOptional(),
+          end_value: z
+            .int()
+            .nullable()
+            .meta({ description: 'End value of the work item.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for progress feature. Ultimate only.' })
+        .exactOptional(),
+      verification_status: z
+        .object({
+          verification_status: z
+            .enum(['passed', 'failed'])
+            .meta({ description: 'Verification status of the work item.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for verification status feature. Ultimate only.' })
+        .exactOptional(),
+      status: z
+        .object({
+          status_id: z
+            .int()
+            .nullable()
+            .meta({
+              description:
+                'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+            })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      agent_plan: z
+        .object({
+          content: z
+            .string()
+            .max(131072)
+            .nullable()
+            .meta({ description: 'Content of the agent plan.' })
+            .exactOptional(),
+          readiness_score: z
+            .int()
+            .nullable()
+            .meta({ description: 'Readiness score of the agent plan (0-100).' })
+            .exactOptional(),
+          readiness_score_feedback: z
+            .string()
+            .max(131072)
+            .nullable()
+            .meta({ description: 'Markdown feedback explaining the readiness score.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for agent plan feature.' })
+        .exactOptional(),
+      custom_fields: z
+        .array(
+          z.object({
+            custom_field_id: z
+              .int()
+              .nullable()
+              .meta({ description: 'Numeric ID of the custom field.' })
+              .exactOptional(),
+            text_value: z
+              .string()
+              .nullable()
+              .meta({ description: 'Value for custom fields with text type.' })
+              .exactOptional(),
+            number_value: z
+              .number()
+              .nullable()
+              .meta({ description: 'Value for custom fields with number type.' })
+              .exactOptional(),
+            date_value: z.iso
+              .date()
+              .nullable()
+              .meta({ description: 'Value for custom fields with date type.' })
+              .exactOptional(),
+            selected_option_ids: z
+              .array(z.int())
+              .nullable()
+              .meta({
+                description:
+                  'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+              })
+              .exactOptional(),
+          }),
+        )
+        .nullable()
+        .meta({
+          description:
+            'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+        })
+        .exactOptional(),
+    })
+    .nullable()
+    .meta({
+      description:
+        'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+    })
+    .exactOptional(),
+  fields: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+    })
+    .exactOptional(),
+})
+
+export type PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestSchema = z.infer<
+  typeof PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestSchema
+>
+
+export const PostApiV4NamespacesIdDashWorkItemsRequestSchema = z.object({
+  title: z.string().nullable().meta({ description: 'Title of the work item.' }),
+  work_item_type_name: z
+    .enum([
+      'issue',
+      'incident',
+      'test_case',
+      'requirement',
+      'task',
+      'objective',
+      'key_result',
+      'epic',
+      'ticket',
+    ])
+    .nullable()
+    .meta({
+      description:
+        'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+    })
+    .exactOptional(),
+  work_item_type_id: z
+    .int()
+    .nullable()
+    .meta({
+      description:
+        'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+    })
+    .exactOptional(),
+  confidential: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Whether the work item is confidential.' })
+    .exactOptional(),
+  created_at: z.iso
+    .datetime({ offset: true })
+    .nullable()
+    .meta({
+      description: 'Timestamp for the creation. Available only for admins and project owners.',
+    })
+    .exactOptional(),
+  features: z
+    .object({
+      description: z
+        .object({
+          description: z
+            .string()
+            .nullable()
+            .meta({ description: 'Description text for the work item.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for description feature.' })
+        .exactOptional(),
+      assignees: z
+        .object({
+          assignee_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for assignees feature.' })
+        .exactOptional(),
+      labels: z
+        .object({
+          label_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for labels feature.' })
+        .exactOptional(),
+      milestone: z
+        .object({
+          milestone_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for milestone feature.' })
+        .exactOptional(),
+      hierarchy: z
+        .object({
+          parent_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the parent work item.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for hierarchy feature.' })
+        .exactOptional(),
+      start_and_due_date: z
+        .object({
+          start_date: z.iso
+            .date()
+            .nullable()
+            .meta({ description: 'Start date for the work item.' })
+            .exactOptional(),
+          due_date: z.iso
+            .date()
+            .nullable()
+            .meta({ description: 'Due date for the work item.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for start and due date feature.' })
+        .exactOptional(),
+      linked_items: z
+        .object({
+          work_items_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of work items to link. Maximum 30.' }),
+          link_type: z
+            .literal('relates_to')
+            .nullable()
+            .default('relates_to')
+            .meta({ description: 'Type of link. Supported values: relates_to.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for linked items feature.' })
+        .exactOptional(),
+      crm_contacts: z
+        .object({
+          contact_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for CRM contacts feature.' })
+        .exactOptional(),
+      color: z
+        .object({
+          color: z
+            .string()
+            .nullable()
+            .meta({
+              description: 'Color of the work item as a hex code (for example, "#e24329").',
+            }),
+        })
+        .nullable()
+        .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      health_status: z
+        .object({
+          health_status: z
+            .enum(['on_track', 'needs_attention', 'at_risk'])
+            .nullable()
+            .meta({ description: 'Health status. Values: on_track, needs_attention, or at_risk.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for health status feature. Ultimate only.' })
+        .exactOptional(),
+      iteration: z
+        .object({
+          iteration_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the iteration to assign to the work item. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      weight: z
+        .object({
+          weight: z
+            .int()
+            .nullable()
+            .meta({ description: 'Weight of the work item. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      status: z
+        .object({
+          status_id: z
+            .int()
+            .nullable()
+            .meta({
+              description:
+                'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+            })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      agent_plan: z
+        .object({
+          content: z
+            .string()
+            .max(131072)
+            .nullable()
+            .meta({ description: 'Content of the agent plan.' })
+            .exactOptional(),
+          readiness_score: z
+            .int()
+            .nullable()
+            .meta({ description: 'Readiness score of the agent plan (0-100).' })
+            .exactOptional(),
+          readiness_score_feedback: z
+            .string()
+            .max(131072)
+            .nullable()
+            .meta({ description: 'Markdown feedback explaining the readiness score.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for agent plan feature.' })
+        .exactOptional(),
+      custom_fields: z
+        .array(
+          z.object({
+            custom_field_id: z
+              .int()
+              .nullable()
+              .meta({ description: 'Numeric ID of the custom field.' })
+              .exactOptional(),
+            text_value: z
+              .string()
+              .nullable()
+              .meta({ description: 'Value for custom fields with text type.' })
+              .exactOptional(),
+            number_value: z
+              .number()
+              .nullable()
+              .meta({ description: 'Value for custom fields with number type.' })
+              .exactOptional(),
+            date_value: z.iso
+              .date()
+              .nullable()
+              .meta({ description: 'Value for custom fields with date type.' })
+              .exactOptional(),
+            selected_option_ids: z
+              .array(z.int())
+              .nullable()
+              .meta({
+                description:
+                  'Numeric IDs of the selected options for custom fields with select type.',
+              })
+              .exactOptional(),
+          }),
+        )
+        .nullable()
+        .meta({
+          description:
+            'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+        })
+        .exactOptional(),
+    })
+    .nullable()
+    .meta({
+      description:
+        'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+    })
+    .exactOptional(),
+  fields: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+    })
+    .exactOptional(),
+})
+
+export type PostApiV4NamespacesIdDashWorkItemsRequestSchema = z.infer<
+  typeof PostApiV4NamespacesIdDashWorkItemsRequestSchema
+>
+
+export const PostApiV4ProjectsIdDashWorkItemsRequestSchema = z.object({
+  title: z.string().nullable().meta({ description: 'Title of the work item.' }),
+  work_item_type_name: z
+    .enum([
+      'issue',
+      'incident',
+      'test_case',
+      'requirement',
+      'task',
+      'objective',
+      'key_result',
+      'epic',
+      'ticket',
+    ])
+    .nullable()
+    .meta({
+      description:
+        'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+    })
+    .exactOptional(),
+  work_item_type_id: z
+    .int()
+    .nullable()
+    .meta({
+      description:
+        'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+    })
+    .exactOptional(),
+  confidential: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Whether the work item is confidential.' })
+    .exactOptional(),
+  created_at: z.iso
+    .datetime({ offset: true })
+    .nullable()
+    .meta({
+      description: 'Timestamp for the creation. Available only for admins and project owners.',
+    })
+    .exactOptional(),
+  features: z
+    .object({
+      description: z
+        .object({
+          description: z
+            .string()
+            .nullable()
+            .meta({ description: 'Description text for the work item.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for description feature.' })
+        .exactOptional(),
+      assignees: z
+        .object({
+          assignee_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for assignees feature.' })
+        .exactOptional(),
+      labels: z
+        .object({
+          label_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for labels feature.' })
+        .exactOptional(),
+      milestone: z
+        .object({
+          milestone_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for milestone feature.' })
+        .exactOptional(),
+      hierarchy: z
+        .object({
+          parent_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the parent work item.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for hierarchy feature.' })
+        .exactOptional(),
+      start_and_due_date: z
+        .object({
+          start_date: z.iso
+            .date()
+            .nullable()
+            .meta({ description: 'Start date for the work item.' })
+            .exactOptional(),
+          due_date: z.iso
+            .date()
+            .nullable()
+            .meta({ description: 'Due date for the work item.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for start and due date feature.' })
+        .exactOptional(),
+      linked_items: z
+        .object({
+          work_items_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of work items to link. Maximum 30.' }),
+          link_type: z
+            .literal('relates_to')
+            .nullable()
+            .default('relates_to')
+            .meta({ description: 'Type of link. Supported values: relates_to.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for linked items feature.' })
+        .exactOptional(),
+      crm_contacts: z
+        .object({
+          contact_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for CRM contacts feature.' })
+        .exactOptional(),
+      color: z
+        .object({
+          color: z
+            .string()
+            .nullable()
+            .meta({
+              description: 'Color of the work item as a hex code (for example, "#e24329").',
+            }),
+        })
+        .nullable()
+        .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      health_status: z
+        .object({
+          health_status: z
+            .enum(['on_track', 'needs_attention', 'at_risk'])
+            .nullable()
+            .meta({ description: 'Health status. Values: on_track, needs_attention, or at_risk.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for health status feature. Ultimate only.' })
+        .exactOptional(),
+      iteration: z
+        .object({
+          iteration_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the iteration to assign to the work item. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      weight: z
+        .object({
+          weight: z
+            .int()
+            .nullable()
+            .meta({ description: 'Weight of the work item. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      status: z
+        .object({
+          status_id: z
+            .int()
+            .nullable()
+            .meta({
+              description:
+                'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+            })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      agent_plan: z
+        .object({
+          content: z
+            .string()
+            .max(131072)
+            .nullable()
+            .meta({ description: 'Content of the agent plan.' })
+            .exactOptional(),
+          readiness_score: z
+            .int()
+            .nullable()
+            .meta({ description: 'Readiness score of the agent plan (0-100).' })
+            .exactOptional(),
+          readiness_score_feedback: z
+            .string()
+            .max(131072)
+            .nullable()
+            .meta({ description: 'Markdown feedback explaining the readiness score.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for agent plan feature.' })
+        .exactOptional(),
+      custom_fields: z
+        .array(
+          z.object({
+            custom_field_id: z
+              .int()
+              .nullable()
+              .meta({ description: 'Numeric ID of the custom field.' })
+              .exactOptional(),
+            text_value: z
+              .string()
+              .nullable()
+              .meta({ description: 'Value for custom fields with text type.' })
+              .exactOptional(),
+            number_value: z
+              .number()
+              .nullable()
+              .meta({ description: 'Value for custom fields with number type.' })
+              .exactOptional(),
+            date_value: z.iso
+              .date()
+              .nullable()
+              .meta({ description: 'Value for custom fields with date type.' })
+              .exactOptional(),
+            selected_option_ids: z
+              .array(z.int())
+              .nullable()
+              .meta({
+                description:
+                  'Numeric IDs of the selected options for custom fields with select type.',
+              })
+              .exactOptional(),
+          }),
+        )
+        .nullable()
+        .meta({
+          description:
+            'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+        })
+        .exactOptional(),
+    })
+    .nullable()
+    .meta({
+      description:
+        'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+    })
+    .exactOptional(),
+  fields: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+    })
+    .exactOptional(),
+})
+
+export type PostApiV4ProjectsIdDashWorkItemsRequestSchema = z.infer<
+  typeof PostApiV4ProjectsIdDashWorkItemsRequestSchema
+>
+
+export const PostApiV4GroupsIdDashWorkItemsRequestSchema = z.object({
+  title: z.string().nullable().meta({ description: 'Title of the work item.' }),
+  work_item_type_name: z
+    .enum([
+      'issue',
+      'incident',
+      'test_case',
+      'requirement',
+      'task',
+      'objective',
+      'key_result',
+      'epic',
+      'ticket',
+    ])
+    .nullable()
+    .meta({
+      description:
+        'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+    })
+    .exactOptional(),
+  work_item_type_id: z
+    .int()
+    .nullable()
+    .meta({
+      description:
+        'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+    })
+    .exactOptional(),
+  confidential: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Whether the work item is confidential.' })
+    .exactOptional(),
+  created_at: z.iso
+    .datetime({ offset: true })
+    .nullable()
+    .meta({
+      description: 'Timestamp for the creation. Available only for admins and project owners.',
+    })
+    .exactOptional(),
+  features: z
+    .object({
+      description: z
+        .object({
+          description: z
+            .string()
+            .nullable()
+            .meta({ description: 'Description text for the work item.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for description feature.' })
+        .exactOptional(),
+      assignees: z
+        .object({
+          assignee_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for assignees feature.' })
+        .exactOptional(),
+      labels: z
+        .object({
+          label_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for labels feature.' })
+        .exactOptional(),
+      milestone: z
+        .object({
+          milestone_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for milestone feature.' })
+        .exactOptional(),
+      hierarchy: z
+        .object({
+          parent_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the parent work item.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for hierarchy feature.' })
+        .exactOptional(),
+      start_and_due_date: z
+        .object({
+          start_date: z.iso
+            .date()
+            .nullable()
+            .meta({ description: 'Start date for the work item.' })
+            .exactOptional(),
+          due_date: z.iso
+            .date()
+            .nullable()
+            .meta({ description: 'Due date for the work item.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for start and due date feature.' })
+        .exactOptional(),
+      linked_items: z
+        .object({
+          work_items_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of work items to link. Maximum 30.' }),
+          link_type: z
+            .literal('relates_to')
+            .nullable()
+            .default('relates_to')
+            .meta({ description: 'Type of link. Supported values: relates_to.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for linked items feature.' })
+        .exactOptional(),
+      crm_contacts: z
+        .object({
+          contact_ids: z
+            .array(z.int())
+            .nullable()
+            .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+        })
+        .nullable()
+        .meta({ description: 'Input for CRM contacts feature.' })
+        .exactOptional(),
+      color: z
+        .object({
+          color: z
+            .string()
+            .nullable()
+            .meta({
+              description: 'Color of the work item as a hex code (for example, "#e24329").',
+            }),
+        })
+        .nullable()
+        .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      health_status: z
+        .object({
+          health_status: z
+            .enum(['on_track', 'needs_attention', 'at_risk'])
+            .nullable()
+            .meta({ description: 'Health status. Values: on_track, needs_attention, or at_risk.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for health status feature. Ultimate only.' })
+        .exactOptional(),
+      iteration: z
+        .object({
+          iteration_id: z
+            .int()
+            .nullable()
+            .meta({ description: 'ID of the iteration to assign to the work item. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      weight: z
+        .object({
+          weight: z
+            .int()
+            .nullable()
+            .meta({ description: 'Weight of the work item. Null to unset.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      status: z
+        .object({
+          status_id: z
+            .int()
+            .nullable()
+            .meta({
+              description:
+                'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+            })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+        .exactOptional(),
+      agent_plan: z
+        .object({
+          content: z
+            .string()
+            .max(131072)
+            .nullable()
+            .meta({ description: 'Content of the agent plan.' })
+            .exactOptional(),
+          readiness_score: z
+            .int()
+            .nullable()
+            .meta({ description: 'Readiness score of the agent plan (0-100).' })
+            .exactOptional(),
+          readiness_score_feedback: z
+            .string()
+            .max(131072)
+            .nullable()
+            .meta({ description: 'Markdown feedback explaining the readiness score.' })
+            .exactOptional(),
+        })
+        .nullable()
+        .meta({ description: 'Input for agent plan feature.' })
+        .exactOptional(),
+      custom_fields: z
+        .array(
+          z.object({
+            custom_field_id: z
+              .int()
+              .nullable()
+              .meta({ description: 'Numeric ID of the custom field.' })
+              .exactOptional(),
+            text_value: z
+              .string()
+              .nullable()
+              .meta({ description: 'Value for custom fields with text type.' })
+              .exactOptional(),
+            number_value: z
+              .number()
+              .nullable()
+              .meta({ description: 'Value for custom fields with number type.' })
+              .exactOptional(),
+            date_value: z.iso
+              .date()
+              .nullable()
+              .meta({ description: 'Value for custom fields with date type.' })
+              .exactOptional(),
+            selected_option_ids: z
+              .array(z.int())
+              .nullable()
+              .meta({
+                description:
+                  'Numeric IDs of the selected options for custom fields with select type.',
+              })
+              .exactOptional(),
+          }),
+        )
+        .nullable()
+        .meta({
+          description:
+            'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+        })
+        .exactOptional(),
+    })
+    .nullable()
+    .meta({
+      description:
+        'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+    })
+    .exactOptional(),
+  fields: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+    })
+    .exactOptional(),
+})
+
+export type PostApiV4GroupsIdDashWorkItemsRequestSchema = z.infer<
+  typeof PostApiV4GroupsIdDashWorkItemsRequestSchema
 >
 
 export const PostApiV4UserRunnersRequestSchema = z.object({
@@ -53124,33 +57231,38 @@ export const PutApiV4ProjectsIdServicesJiraRequestSchema = z.object({
   jira_check_enabled: z
     .boolean()
     .nullable()
-    .meta({
-      description:
-        'Verify Jira issues referenced in commit messages exist before allowing the push.',
-    })
+    .meta({ description: 'Check commits against the selected rules before allowing the push.' })
     .exactOptional(),
   jira_exists_check_enabled: z
     .boolean()
     .nullable()
-    .meta({ description: 'Verify the Jira issues referenced in commit messages exist in Jira.' })
+    .meta({
+      description: 'Require every commit message to reference a Jira issue that exists in Jira.',
+    })
     .exactOptional(),
   jira_assignee_check_enabled: z
     .boolean()
     .nullable()
     .meta({
       description:
-        'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+        'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
     })
     .exactOptional(),
   jira_status_check_enabled: z
     .boolean()
     .nullable()
-    .meta({ description: 'Verify the status of Jira issues referenced in commit messages.' })
+    .meta({
+      description:
+        'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+    })
     .exactOptional(),
   jira_allowed_statuses_as_string: z
     .string()
     .nullable()
-    .meta({ description: 'Comma-separated list of allowed Jira issue statuses.' })
+    .meta({
+      description:
+        'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+    })
     .exactOptional(),
   comment_on_event_enabled: z
     .boolean()
@@ -54318,6 +58430,11 @@ export const PutApiV4ProjectsIdServicesTelegramRequestSchema = z.object({
       description:
         'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
     })
+    .exactOptional(),
+  disable_link_previews: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Send notifications without link previews.' })
     .exactOptional(),
   push_events: z
     .boolean()
@@ -56043,33 +60160,38 @@ export const PutApiV4ProjectsIdIntegrationsJiraRequestSchema = z.object({
   jira_check_enabled: z
     .boolean()
     .nullable()
-    .meta({
-      description:
-        'Verify Jira issues referenced in commit messages exist before allowing the push.',
-    })
+    .meta({ description: 'Check commits against the selected rules before allowing the push.' })
     .exactOptional(),
   jira_exists_check_enabled: z
     .boolean()
     .nullable()
-    .meta({ description: 'Verify the Jira issues referenced in commit messages exist in Jira.' })
+    .meta({
+      description: 'Require every commit message to reference a Jira issue that exists in Jira.',
+    })
     .exactOptional(),
   jira_assignee_check_enabled: z
     .boolean()
     .nullable()
     .meta({
       description:
-        'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+        'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
     })
     .exactOptional(),
   jira_status_check_enabled: z
     .boolean()
     .nullable()
-    .meta({ description: 'Verify the status of Jira issues referenced in commit messages.' })
+    .meta({
+      description:
+        'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+    })
     .exactOptional(),
   jira_allowed_statuses_as_string: z
     .string()
     .nullable()
-    .meta({ description: 'Comma-separated list of allowed Jira issue statuses.' })
+    .meta({
+      description:
+        'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+    })
     .exactOptional(),
   comment_on_event_enabled: z
     .boolean()
@@ -57237,6 +61359,11 @@ export const PutApiV4ProjectsIdIntegrationsTelegramRequestSchema = z.object({
       description:
         'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
     })
+    .exactOptional(),
+  disable_link_previews: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Send notifications without link previews.' })
     .exactOptional(),
   push_events: z
     .boolean()
@@ -58962,33 +63089,38 @@ export const PutApiV4GroupsIdIntegrationsJiraRequestSchema = z.object({
   jira_check_enabled: z
     .boolean()
     .nullable()
-    .meta({
-      description:
-        'Verify Jira issues referenced in commit messages exist before allowing the push.',
-    })
+    .meta({ description: 'Check commits against the selected rules before allowing the push.' })
     .exactOptional(),
   jira_exists_check_enabled: z
     .boolean()
     .nullable()
-    .meta({ description: 'Verify the Jira issues referenced in commit messages exist in Jira.' })
+    .meta({
+      description: 'Require every commit message to reference a Jira issue that exists in Jira.',
+    })
     .exactOptional(),
   jira_assignee_check_enabled: z
     .boolean()
     .nullable()
     .meta({
       description:
-        'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+        'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
     })
     .exactOptional(),
   jira_status_check_enabled: z
     .boolean()
     .nullable()
-    .meta({ description: 'Verify the status of Jira issues referenced in commit messages.' })
+    .meta({
+      description:
+        'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+    })
     .exactOptional(),
   jira_allowed_statuses_as_string: z
     .string()
     .nullable()
-    .meta({ description: 'Comma-separated list of allowed Jira issue statuses.' })
+    .meta({
+      description:
+        'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+    })
     .exactOptional(),
   comment_on_event_enabled: z
     .boolean()
@@ -60156,6 +64288,11 @@ export const PutApiV4GroupsIdIntegrationsTelegramRequestSchema = z.object({
       description:
         'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
     })
+    .exactOptional(),
+  disable_link_previews: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Send notifications without link previews.' })
     .exactOptional(),
   push_events: z
     .boolean()

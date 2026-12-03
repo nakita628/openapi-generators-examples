@@ -84,12 +84,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -134,6 +144,15 @@ export const contract = {
         'sales_progression_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                maxLength: 26,
+                minLength: 26,
+                examples: ['01K35WX4YTCRD5KG58GGWEV8JT'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -146,6 +165,15 @@ export const contract = {
         'business_phase_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                maxLength: 26,
+                minLength: 26,
+                examples: ['01K35WX4YTCRD5KG58GGWEV8JT'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -158,17 +186,37 @@ export const contract = {
         'charge_employee_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [1001],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [1001] }),
               ),
@@ -178,6 +226,15 @@ export const contract = {
         'charge_member_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                maxLength: 26,
+                minLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -190,17 +247,37 @@ export const contract = {
         'customer_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [12345],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [12345] }),
               ),
@@ -209,13 +286,20 @@ export const contract = {
         ),
         code: v.optional(v.pipe(v.string(), v.metadata({ examples: ['B-0000000003'] }))),
         canceled: v.optional(
-          v.optional(
-            v.pipe(
-              v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.metadata({ type: 'boolean' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
+              ),
+              'false',
             ),
-            'false',
+            v.metadata({ default: false }),
           ),
         ),
         limit: v.optional(
@@ -224,7 +308,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -244,7 +328,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -280,7 +364,7 @@ export const contract = {
         BusinessRequestBaseSchema,
         v.pipe(
           v.strictObject({}),
-          v.check((input) => ['name'].every((key) => key in input)),
+          v.check((input) => ['name'].every((key) => Object.hasOwn(input, key))),
         ),
       ]),
     )
@@ -304,12 +388,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -452,12 +546,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -471,12 +575,22 @@ export const contract = {
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(-999999999999n),
-              v.maxValue(999999999999n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                maximum: 999999999999,
+                minimum: -999999999999,
+                examples: [100],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(-999999999999n),
+                v.maxValue(999999999999n),
+              ),
             ),
             v.metadata({ examples: [100] }),
           ),
@@ -485,12 +599,22 @@ export const contract = {
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(-999999999999n),
-              v.maxValue(999999999999n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                maximum: 999999999999,
+                minimum: -999999999999,
+                examples: [1000],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(-999999999999n),
+                v.maxValue(999999999999n),
+              ),
             ),
             v.metadata({ examples: [1000] }),
           ),
@@ -520,6 +644,15 @@ export const contract = {
         'master_item_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                minLength: 26,
+                maxLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -533,12 +666,22 @@ export const contract = {
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(-99999999n),
-              v.maxValue(99999999n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                maximum: 99999999,
+                minimum: -99999999,
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(-99999999n),
+                v.maxValue(99999999n),
+              ),
             ),
             v.metadata({ examples: [1] }),
           ),
@@ -547,12 +690,22 @@ export const contract = {
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(-99999999n),
-              v.maxValue(99999999n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                maximum: 99999999,
+                minimum: -99999999,
+                examples: [100],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(-99999999n),
+                v.maxValue(99999999n),
+              ),
             ),
             v.metadata({ examples: [100] }),
           ),
@@ -561,12 +714,22 @@ export const contract = {
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(-999999999999n),
-              v.maxValue(999999999999n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                maximum: 999999999999,
+                minimum: -999999999999,
+                examples: [100],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(-999999999999n),
+                v.maxValue(999999999999n),
+              ),
             ),
             v.metadata({ examples: [100] }),
           ),
@@ -575,12 +738,22 @@ export const contract = {
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(-999999999999n),
-              v.maxValue(999999999999n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                maximum: 999999999999,
+                minimum: -999999999999,
+                examples: [10000],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(-999999999999n),
+                v.maxValue(999999999999n),
+              ),
             ),
             v.metadata({ examples: [10000] }),
           ),
@@ -588,17 +761,37 @@ export const contract = {
         'charge_employee_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [1001],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [1001] }),
               ),
@@ -608,6 +801,15 @@ export const contract = {
         'charge_member_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                maxLength: 26,
+                minLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -621,17 +823,37 @@ export const contract = {
         'supplier_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [1001],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [1001] }),
               ),
@@ -641,17 +863,37 @@ export const contract = {
         'payment_partner_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1002],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [1002],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [1002] }),
               ),
@@ -662,17 +904,37 @@ export const contract = {
         'item_tag_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [2001],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [2001],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [2001] }),
               ),
@@ -682,17 +944,37 @@ export const contract = {
         'segment_tag_1_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [12345],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [12345] }),
               ),
@@ -702,17 +984,37 @@ export const contract = {
         'segment_tag_2_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [12345],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [12345] }),
               ),
@@ -722,17 +1024,37 @@ export const contract = {
         'segment_tag_3_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [12345],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [12345] }),
               ),
@@ -742,6 +1064,15 @@ export const contract = {
         'business_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                minLength: 26,
+                maxLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -775,13 +1106,20 @@ export const contract = {
           ),
         ),
         canceled: v.optional(
-          v.optional(
-            v.pipe(
-              v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.metadata({ type: 'boolean' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
+              ),
+              'false',
             ),
-            'false',
+            v.metadata({ default: false }),
           ),
         ),
         limit: v.optional(
@@ -790,7 +1128,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -810,7 +1148,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -860,12 +1198,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -940,12 +1288,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -967,12 +1325,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -994,12 +1362,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -1009,7 +1387,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1029,7 +1407,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 500 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 500 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1062,12 +1440,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -1090,12 +1478,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -1105,7 +1503,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1125,7 +1523,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 500 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 500 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1157,12 +1555,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -1172,7 +1580,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1192,7 +1600,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 500 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 500 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1224,12 +1632,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -1251,12 +1669,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -1329,17 +1757,37 @@ export const contract = {
         'charge_employee_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [1001],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [1001] }),
               ),
@@ -1349,6 +1797,15 @@ export const contract = {
         'charge_member_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                maxLength: 26,
+                minLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -1361,17 +1818,37 @@ export const contract = {
         'supplier_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [1001],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [1001] }),
               ),
@@ -1381,6 +1858,15 @@ export const contract = {
         'business_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                minLength: 26,
+                maxLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -1402,8 +1888,12 @@ export const contract = {
         issued: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         procurement_status: v.optional(
@@ -1413,13 +1903,20 @@ export const contract = {
           ),
         ),
         canceled: v.optional(
-          v.optional(
-            v.pipe(
-              v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.metadata({ type: 'boolean' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
+              ),
+              'false',
             ),
-            'false',
+            v.metadata({ default: false }),
           ),
         ),
         limit: v.optional(
@@ -1428,7 +1925,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1448,7 +1945,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1493,7 +1990,7 @@ export const contract = {
               'payment_method_type',
               'payment_partner_id',
               'lines',
-            ].every((key) => key in input),
+            ].every((key) => Object.hasOwn(input, key)),
           ),
         ),
         PurchaseOrderRequestBaseSchema,
@@ -1519,12 +2016,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -1600,12 +2107,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -1678,17 +2195,37 @@ export const contract = {
         'charge_employee_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [1001],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [1001] }),
               ),
@@ -1698,6 +2235,15 @@ export const contract = {
         'charge_member_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                maxLength: 26,
+                minLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -1710,17 +2256,37 @@ export const contract = {
         'customer_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [12345],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [12345] }),
               ),
@@ -1730,6 +2296,15 @@ export const contract = {
         'business_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                minLength: 26,
+                maxLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -1745,7 +2320,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: -999999999999, maximum: 999999999999 }),
+              v.metadata({
+                type: 'number',
+                format: 'double',
+                minimum: -999999999999,
+                maximum: 999999999999,
+                examples: [10000],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -1760,7 +2341,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: -999999999999, maximum: 999999999999 }),
+              v.metadata({
+                type: 'number',
+                format: 'double',
+                minimum: -999999999999,
+                maximum: 999999999999,
+                examples: [500000],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -1775,7 +2362,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: -99999.999, maximum: 99999.999 }),
+              v.metadata({
+                type: 'number',
+                format: 'double',
+                minimum: -99999.999,
+                maximum: 99999.999,
+                examples: [10],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -1790,7 +2383,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: -99999.999, maximum: 99999.999 }),
+              v.metadata({
+                type: 'number',
+                format: 'double',
+                minimum: -99999.999,
+                maximum: 99999.999,
+                examples: [50],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -1813,13 +2412,20 @@ export const contract = {
           ),
         ),
         canceled: v.optional(
-          v.optional(
-            v.pipe(
-              v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.metadata({ type: 'boolean' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
+              ),
+              'false',
             ),
-            'false',
+            v.metadata({ default: false }),
           ),
         ),
         limit: v.optional(
@@ -1828,7 +2434,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1848,7 +2454,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1884,7 +2490,7 @@ export const contract = {
         v.pipe(
           v.strictObject({}),
           v.check((input) =>
-            ['quotation_date', 'customer_id', 'lines'].every((key) => key in input),
+            ['quotation_date', 'customer_id', 'lines'].every((key) => Object.hasOwn(input, key)),
           ),
         ),
         QuotationRequestBaseSchema,
@@ -1910,12 +2516,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -2009,12 +2625,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -2065,17 +2691,37 @@ export const contract = {
         'charge_employee_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [1001],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [1001] }),
               ),
@@ -2085,6 +2731,15 @@ export const contract = {
         'charge_member_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                maxLength: 26,
+                minLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -2097,17 +2752,37 @@ export const contract = {
         'customer_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [12345],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [12345] }),
               ),
@@ -2116,13 +2791,20 @@ export const contract = {
         ),
         sales_order_no: v.optional(v.pipe(v.string(), v.metadata({ examples: ['SO-2024-0001'] }))),
         canceled: v.optional(
-          v.optional(
-            v.pipe(
-              v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.metadata({ type: 'boolean' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
+              ),
+              'false',
             ),
-            'false',
+            v.metadata({ default: false }),
           ),
         ),
         limit: v.optional(
@@ -2131,7 +2813,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2151,7 +2833,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2196,7 +2878,7 @@ export const contract = {
               'collecting_partner_id',
               'collection_method_type',
               'lines',
-            ].every((key) => key in input),
+            ].every((key) => Object.hasOwn(input, key)),
           ),
         ),
       ]),
@@ -2221,12 +2903,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -2301,12 +2993,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -2401,17 +3103,37 @@ export const contract = {
         'charge_employee_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [1001],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [1001] }),
               ),
@@ -2421,6 +3143,15 @@ export const contract = {
         'charge_member_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                maxLength: 26,
+                minLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -2433,17 +3164,37 @@ export const contract = {
         'customer_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [12345],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [12345] }),
               ),
@@ -2458,13 +3209,20 @@ export const contract = {
           ),
         ),
         canceled: v.optional(
-          v.optional(
-            v.pipe(
-              v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.metadata({ type: 'boolean' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
+              ),
+              'false',
             ),
-            'false',
+            v.metadata({ default: false }),
           ),
         ),
         limit: v.optional(
@@ -2473,7 +3231,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2493,7 +3251,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2545,7 +3303,7 @@ export const contract = {
               'collecting_partner_id',
               'collection_method_type',
               'lines',
-            ].every((key) => key in input),
+            ].every((key) => Object.hasOwn(input, key)),
           ),
         ),
         DeliveryRequestBaseSchema,
@@ -2571,12 +3329,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -2689,12 +3457,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -2767,17 +3545,37 @@ export const contract = {
         'charge_employee_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [1001],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [1001] }),
               ),
@@ -2787,6 +3585,15 @@ export const contract = {
         'charge_member_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                maxLength: 26,
+                minLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -2799,17 +3606,37 @@ export const contract = {
         'customer_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [12345],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [12345] }),
               ),
@@ -2819,6 +3646,15 @@ export const contract = {
         'business_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                minLength: 26,
+                maxLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -2842,13 +3678,20 @@ export const contract = {
           ),
         ),
         canceled: v.optional(
-          v.optional(
-            v.pipe(
-              v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.metadata({ type: 'boolean' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
+              ),
+              'false',
             ),
-            'false',
+            v.metadata({ default: false }),
           ),
         ),
         limit: v.optional(
@@ -2857,7 +3700,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2877,7 +3720,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2934,7 +3777,7 @@ export const contract = {
               'collecting_partner_id',
               'collection_method_type',
               'lines',
-            ].every((key) => key in input),
+            ].every((key) => Object.hasOwn(input, key)),
           ),
         ),
         SaleRequestBaseSchema,
@@ -2960,12 +3803,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -3059,23 +3912,40 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
         canceled: v.optional(
-          v.optional(
-            v.pipe(
-              v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.metadata({ type: 'boolean' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
+              ),
+              'false',
             ),
-            'false',
+            v.metadata({ default: false }),
           ),
         ),
         start_recurrence_period: v.optional(
@@ -3105,7 +3975,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+              v.metadata({
+                type: 'integer',
+                format: 'int32',
+                minimum: 0,
+                maximum: 2147483647,
+                examples: [0],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3122,7 +3998,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+              v.metadata({
+                type: 'integer',
+                format: 'int32',
+                minimum: 0,
+                maximum: 2147483647,
+                examples: [12],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3139,7 +4021,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+              v.metadata({
+                type: 'integer',
+                format: 'int32',
+                minimum: 0,
+                maximum: 2147483647,
+                examples: [0],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3156,7 +4044,13 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+              v.metadata({
+                type: 'integer',
+                format: 'int32',
+                minimum: 0,
+                maximum: 2147483647,
+                examples: [12],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3215,17 +4109,37 @@ export const contract = {
         'customer_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [12345],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [12345] }),
               ),
@@ -3235,17 +4149,37 @@ export const contract = {
         'charge_employee_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [1001],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [1001] }),
               ),
@@ -3255,6 +4189,15 @@ export const contract = {
         'charge_member_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                maxLength: 26,
+                minLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -3268,6 +4211,15 @@ export const contract = {
         'business_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                minLength: 26,
+                maxLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -3286,7 +4238,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -3306,7 +4258,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -3353,7 +4305,7 @@ export const contract = {
               'collecting_partner_id',
               'collection_method_type',
               'lines',
-            ].every((key) => key in input),
+            ].every((key) => Object.hasOwn(input, key)),
           ),
         ),
         PeriodicSaleRequestBaseSchema,
@@ -3378,12 +4330,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -3477,12 +4439,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -3492,7 +4464,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -3512,7 +4484,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -3580,12 +4552,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -3620,17 +4602,37 @@ export const contract = {
         'customer_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [12345],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [12345] }),
               ),
@@ -3684,17 +4686,37 @@ export const contract = {
         'charge_employee_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [1001],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [1001] }),
               ),
@@ -3704,6 +4726,15 @@ export const contract = {
         'charge_member_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                maxLength: 26,
+                minLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -3717,6 +4748,15 @@ export const contract = {
         'business_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                minLength: 26,
+                maxLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -3754,7 +4794,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -3774,7 +4814,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -3815,12 +4855,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -3845,12 +4895,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -3926,40 +4986,77 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
         start_amount_excluding_tax: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(-999999999999n),
-            v.maxValue(999999999999n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              maximum: 999999999999,
+              minimum: -999999999999,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(-999999999999n),
+              v.maxValue(999999999999n),
+            ),
           ),
         ),
         end_amount_excluding_tax: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(-999999999999n),
-            v.maxValue(999999999999n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              maximum: 999999999999,
+              minimum: -999999999999,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(-999999999999n),
+              v.maxValue(999999999999n),
+            ),
           ),
         ),
         'business_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                minLength: 26,
+                maxLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -3971,13 +5068,20 @@ export const contract = {
         ),
         other_cost_no: v.optional(v.pipe(v.string(), v.metadata({ examples: ['OC-2024-0001'] }))),
         canceled: v.optional(
-          v.optional(
-            v.pipe(
-              v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.metadata({ type: 'boolean' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
+              ),
+              'false',
             ),
-            'false',
+            v.metadata({ default: false }),
           ),
         ),
         start_last_updated_date: v.optional(
@@ -4030,7 +5134,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -4050,7 +5154,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -4146,12 +5250,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -4260,12 +5374,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -4338,17 +5462,37 @@ export const contract = {
         'charge_employee_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [1001],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [1001] }),
               ),
@@ -4358,6 +5502,15 @@ export const contract = {
         'charge_member_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                maxLength: 26,
+                minLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -4370,17 +5523,37 @@ export const contract = {
         'supplier_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [1001],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [1001] }),
               ),
@@ -4390,6 +5563,15 @@ export const contract = {
         'business_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                minLength: 26,
+                maxLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -4407,13 +5589,20 @@ export const contract = {
           ),
         ),
         canceled: v.optional(
-          v.optional(
-            v.pipe(
-              v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.metadata({ type: 'boolean' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
+              ),
+              'false',
             ),
-            'false',
+            v.metadata({ default: false }),
           ),
         ),
         limit: v.optional(
@@ -4422,7 +5611,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -4442,7 +5631,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -4488,7 +5677,7 @@ export const contract = {
               'payment_method_type',
               'payment_partner_id',
               'lines',
-            ].every((key) => key in input),
+            ].every((key) => Object.hasOwn(input, key)),
           ),
         ),
         ProcurementRequestBaseSchema,
@@ -4514,12 +5703,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -4614,12 +5813,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -4698,17 +5907,37 @@ export const contract = {
         'customer_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [12345],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [12345] }),
               ),
@@ -4718,17 +5947,37 @@ export const contract = {
         'charge_employee_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [1001],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [1001] }),
               ),
@@ -4738,6 +5987,15 @@ export const contract = {
         'charge_member_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                maxLength: 26,
+                minLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -4750,6 +6008,15 @@ export const contract = {
         'business_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                minLength: 26,
+                maxLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -4772,13 +6039,20 @@ export const contract = {
           ),
         ),
         canceled: v.optional(
-          v.optional(
-            v.pipe(
-              v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.metadata({ type: 'boolean' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
+              ),
+              'false',
             ),
-            'false',
+            v.metadata({ default: false }),
           ),
         ),
         limit: v.optional(
@@ -4787,7 +6061,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -4807,7 +6081,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+                v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -4857,7 +6131,7 @@ export const contract = {
               'collects_on',
               'customer_id',
               'lines',
-            ].every((key) => key in input),
+            ].every((key) => Object.hasOwn(input, key)),
           ),
         ),
         AdvanceReceiptRequestBaseSchema,
@@ -4883,12 +6157,22 @@ export const contract = {
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),

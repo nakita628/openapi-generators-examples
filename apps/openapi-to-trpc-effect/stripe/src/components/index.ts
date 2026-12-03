@@ -15047,7 +15047,7 @@ export const PaymentIntentNextActionSchema = Schema.Struct({
     PaymentIntentNextActionUpiHandleRedirectOrDisplayQrCodeSchema,
   ),
   use_stripe_sdk: Schema.optionalKey(
-    Schema.Unknown.annotate({
+    Schema.Record(Schema.String, Schema.Unknown).annotate({
       description:
         'When confirming a PaymentIntent with Stripe.js, Stripe.js depends on the contents of this dictionary to invoke authentication flows. The shape of the contents is subject to change and is only intended to be used by Stripe.js.',
     }),
@@ -19711,7 +19711,7 @@ export const SetupIntentNextActionSchema = Schema.Struct({
     PaymentIntentNextActionUpiHandleRedirectOrDisplayQrCodeSchema,
   ),
   use_stripe_sdk: Schema.optionalKey(
-    Schema.Unknown.annotate({
+    Schema.Record(Schema.String, Schema.Unknown).annotate({
       description:
         'When confirming a SetupIntent with Stripe.js, Stripe.js depends on the contents of this dictionary to invoke authentication flows. The shape of the contents is subject to change and is only intended to be used by Stripe.js.',
     }),
@@ -48767,12 +48767,12 @@ export const ErrorSchema = Schema.Struct({ error: ApiErrorsSchema }).annotate({
 export type ErrorSchema = Schema.Schema.Type<typeof ErrorSchema>
 
 export const NotificationEventDataSchema = Schema.Struct({
-  object: Schema.Unknown.annotate({
+  object: Schema.Record(Schema.String, Schema.Unknown).annotate({
     description:
       'Object containing the API resource relevant to the event. For example, an `invoice.created` event will have a full [invoice object](https://docs.stripe.com/api#invoice_object) as the value of the object key.',
   }),
   previous_attributes: Schema.optionalKey(
-    Schema.Unknown.annotate({
+    Schema.Record(Schema.String, Schema.Unknown).annotate({
       description:
         'Object containing the names of the updated attributes and their values prior to the event (only included in events of type `*.updated`). If an array attribute has any updated elements, this object contains the entire array. In Stripe API versions 2017-04-06 or earlier, an updated array attribute in this object includes only the updated array elements.',
     }),

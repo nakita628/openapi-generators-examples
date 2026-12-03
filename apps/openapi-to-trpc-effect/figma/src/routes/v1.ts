@@ -1302,7 +1302,9 @@ export const v1Router = t.router({
             ),
           }),
           [Schema.Record(Schema.String, Schema.Unknown)],
-        ).check(Schema.makeFilter((input) => ['links_created'].every((key) => key in input))),
+        ).check(
+          Schema.makeFilter((input) => ['links_created'].every((key) => Object.hasOwn(input, key))),
+        ),
       ),
     )
     .mutation(() => {

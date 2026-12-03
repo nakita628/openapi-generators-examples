@@ -42,10 +42,30 @@ export const lobbiesRouter = t.router({
           ),
         ),
         lobby_metadata: v.optional(
-          v.nullable(v.record(v.string(), v.pipe(v.string(), v.maxCodePoints(1024)))),
+          v.nullable(
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length <= 25),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) => v.safeParse(v.pipe(v.string(), v.maxCodePoints(1024)), value).success,
+                ),
+              ),
+            ),
+          ),
         ),
         member_metadata: v.optional(
-          v.nullable(v.record(v.string(), v.pipe(v.string(), v.maxCodePoints(1024)))),
+          v.nullable(
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length <= 25),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) => v.safeParse(v.pipe(v.string(), v.maxCodePoints(1024)), value).success,
+                ),
+              ),
+            ),
+          ),
         ),
         secret: v.pipe(v.string(), v.maxCodePoints(250)),
         flags: v.optional(v.union([v.null(), v.literal(1)])),
@@ -71,7 +91,17 @@ export const lobbiesRouter = t.router({
             ),
           ),
           members: v.nullable(v.pipe(v.array(LobbyMemberRequestSchema), v.maxLength(25))),
-          metadata: v.nullable(v.record(v.string(), v.pipe(v.string(), v.maxCodePoints(1024)))),
+          metadata: v.nullable(
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length <= 25),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) => v.safeParse(v.pipe(v.string(), v.maxCodePoints(1024)), value).success,
+                ),
+              ),
+            ),
+          ),
           flags: v.union([v.null(), v.literal(1)]),
           override_event_webhooks_url: v.nullable(
             v.pipe(v.string(), v.url(), v.maxCodePoints(512)),
@@ -112,7 +142,17 @@ export const lobbiesRouter = t.router({
           ),
         ),
         metadata: v.optional(
-          v.nullable(v.record(v.string(), v.pipe(v.string(), v.maxCodePoints(1024)))),
+          v.nullable(
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length <= 25),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) => v.safeParse(v.pipe(v.string(), v.maxCodePoints(1024)), value).success,
+                ),
+              ),
+            ),
+          ),
         ),
         members: v.optional(v.nullable(v.pipe(v.array(LobbyMemberRequestSchema), v.maxLength(25)))),
         flags: v.optional(v.union([v.null(), v.literal(1)])),
@@ -167,7 +207,17 @@ export const lobbiesRouter = t.router({
         lobby_id: SnowflakeTypeSchema,
         user_id: SnowflakeTypeSchema,
         metadata: v.optional(
-          v.nullable(v.record(v.string(), v.pipe(v.string(), v.maxCodePoints(1024)))),
+          v.nullable(
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length <= 25),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) => v.safeParse(v.pipe(v.string(), v.maxCodePoints(1024)), value).success,
+                ),
+              ),
+            ),
+          ),
         ),
         flags: v.optional(v.union([v.null(), v.literal(1)])),
         additional_name: v.optional(
@@ -266,7 +316,15 @@ export const lobbiesRouter = t.router({
         lobby_id: SnowflakeTypeSchema,
         message_id: SnowflakeTypeSchema,
         body: v.pipe(
-          v.record(v.string(), v.pipe(v.string(), v.maxCodePoints(2000))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length <= 5),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) => v.safeParse(v.pipe(v.string(), v.maxCodePoints(2000)), value).success,
+              ),
+            ),
+          ),
           v.description('The moderation metadata attached to the message'),
         ),
       }),

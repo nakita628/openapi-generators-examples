@@ -1211,7 +1211,7 @@ export const v1Router = t.router({
             ),
           ),
         }),
-        v.check((input) => ['links_created'].every((key) => key in input)),
+        v.check((input) => ['links_created'].every((key) => Object.hasOwn(input, key))),
       ),
     )
     .mutation(() => {

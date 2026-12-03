@@ -361,7 +361,14 @@ import {
   APIEntitiesWikiAttachmentSchema,
   APIEntitiesWikiPageBasicSchema,
   APIEntitiesWikiPageSchema,
+  APIEntitiesWorkItemBasicSchema,
   APIEntitiesWorkItemSchema,
+  APIEntitiesWorkItemsEmailParticipantSchema,
+  APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema,
+  APIEntitiesWorkItemsFeaturesFeatureFlagSchema,
+  APIEntitiesWorkItemsFeaturesRelatedBranchSchema,
+  APIEntitiesWorkItemsLinkedResourceSchema,
+  APIEntitiesWorkItemsLinkedWorkItemSchema,
   APIVsCodeSettingsEntitiesVsCodeManifestSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingReferenceSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingSchema,
@@ -1561,6 +1568,14 @@ export const contract = {
           .nullable()
           .meta({ description: 'Live channel membership of the checkpoint.' })
           .exactOptional(),
+        consumed_message_ids: z
+          .array(z.string())
+          .nullable()
+          .meta({
+            description:
+              'The `correlation_id` values of the mailbox messages that this checkpoint contains, at most 100. The checkpoint is stored only if each one is a `queued` or `consumed` mailbox message of the workflow.',
+          })
+          .exactOptional(),
         channel_blobs: z
           .array(
             z.object({
@@ -1813,7 +1828,7 @@ export const contract = {
       tags: ['GitLab Duo workflows'],
       summary: 'Create a flow',
       description:
-        "Creates and starts a flow. Returns `403 Forbidden` if the user must complete identity verification before using GitLab Duo Agent Platform. If `start_workflow` is `true` and the project has an empty repository, returns `422 Unprocessable entity` with `reason` set to `repository_empty`. If `start_workflow` is `true`, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request's composite identity. This requirement is behind a feature flag named `enforce_composite_identity_for_api_started_workflows`, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns `409 Conflict` with `reason` set to `resolution_in_progress` or `resolution_merge_request_open`. This check is behind a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`, disabled by default.",
+        "Creates and starts a flow. Returns `403 Forbidden` if the user must complete identity verification before using GitLab Duo Agent Platform. If `start_workflow` is `true` and the project has an empty repository, returns `422 Unprocessable entity` with `reason` set to `repository_empty`. If `start_workflow` is `true`, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request's composite identity. This requirement is behind a feature flag named `enforce_composite_identity_for_api_started_workflows`, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns `409 Conflict` with `reason` set to `resolution_in_progress` or `resolution_merge_request_open`. This check is behind a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`, enabled by default.",
       successStatus: 201,
     })
     .input(PostApiV4AiDuoWorkflowsWorkflowsRequestSchema)
@@ -1967,8 +1982,9 @@ export const contract = {
       method: 'POST',
       path: '/api/v4/ai/duo_workflows/workflows/{workflow_id}/resume',
       tags: ['GitLab Duo workflows'],
-      summary: 'Resume a paused workflow',
-      description: 'Resumes execution of a previously paused workflow.',
+      summary: 'Resume a paused or idle workflow',
+      description:
+        'Resumes execution of a previously paused workflow. If the workflow is idle, a `human_message` starts its next turn. If a turn is still running, the endpoint returns `409 Conflict`.',
       successStatus: 201,
     })
     .input(
@@ -10035,6 +10051,126 @@ export const contract = {
         path: z.string(),
       }),
     ),
+  getApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlags: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/feature_flags',
+      tags: ['Work items'],
+      summary: 'List feature flags of a work item.',
+      description:
+        'This feature was introduced in GitLab 19.3. Get a paginated list of feature flags associated with a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesFeatureFlagSchema)),
+  getApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlags: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/feature_flags',
+      tags: ['Work items'],
+      summary: 'List feature flags of a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.3. Get a paginated list of feature flags associated with a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesFeatureFlagSchema)),
+  getApiV4GroupsIdWorkItemsWorkItemIidFeatureFlags: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/feature_flags',
+      tags: ['Work items'],
+      summary: 'List feature flags of a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.3. Get a paginated list of feature flags associated with a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesFeatureFlagSchema)),
   getApiV4GroupsIdEpicBoards: oc
     .route({
       method: 'GET',
@@ -13380,9 +13516,9 @@ export const contract = {
       method: 'POST',
       path: '/api/v4/admin/active_context/dead_queue/replay',
       tags: ['Active context'],
-      summary: 'Replay items from the dead queue into another queue',
+      summary: 'Replay items from a queue into another queue',
       description:
-        'Enqueues a background task that replays dead queue items into the specified target queue.',
+        'Enqueues a background task that replays items of the source queue into the target queue.',
       successStatus: 201,
     })
     .input(PostApiV4AdminActiveContextDeadQueueReplayRequestSchema),
@@ -24494,6 +24630,7319 @@ export const contract = {
       }),
     )
     .output(APIEntitiesWikiAttachmentSchema),
+  getApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipants: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/email_participants',
+      tags: ['Work items'],
+      summary: 'List email participants of a work item.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of email participants for a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        fields: z.string().nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsEmailParticipantSchema)),
+  getApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipants: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/email_participants',
+      tags: ['Work items'],
+      summary: 'List email participants of a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of email participants for a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        fields: z.string().nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsEmailParticipantSchema)),
+  getApiV4GroupsIdWorkItemsWorkItemIidEmailParticipants: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/email_participants',
+      tags: ['Work items'],
+      summary: 'List email participants of a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of email participants for a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        fields: z.string().nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsEmailParticipantSchema)),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+      tags: ['Work items'],
+      summary: 'List notes in a discussion on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.5. Get a paginated list of notes in a single discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesNoteSchema)),
+  postApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: oc
+    .route({
+      method: 'POST',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+      tags: ['Work items'],
+      summary: 'Create a note in a discussion on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.5. Adds a reply to an existing discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+      successStatus: 201,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Get a note in a discussion on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.5. Get a single note from a discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  putApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: oc
+    .route({
+      method: 'PUT',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Update a note in a discussion on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.5. Edit the body of a note or resolve/unresolve a single note in a discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        body: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+          })
+          .exactOptional(),
+        resolved: z
+          .boolean()
+          .meta({
+            description:
+              'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: oc
+    .route({
+      method: 'DELETE',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Delete a note from a discussion on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.5. Deletes a single note from a discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+      successStatus: 204,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+      tags: ['Work items'],
+      summary: 'List notes in a discussion on a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.5. Get a paginated list of notes in a single discussion thread on a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesNoteSchema)),
+  postApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: oc
+    .route({
+      method: 'POST',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+      tags: ['Work items'],
+      summary: 'Create a note in a discussion on a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.5. Adds a reply to an existing discussion thread on a work item in a project.',
+      successStatus: 201,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Get a note in a discussion on a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.5. Get a single note from a discussion thread on a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  putApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: oc
+    .route({
+      method: 'PUT',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Update a note in a discussion on a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.5. Edit the body of a note or resolve/unresolve a single note in a discussion thread on a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        body: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+          })
+          .exactOptional(),
+        resolved: z
+          .boolean()
+          .meta({
+            description:
+              'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: oc
+    .route({
+      method: 'DELETE',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Delete a note from a discussion on a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.5. Deletes a single note from a discussion thread on a work item in a project.',
+      successStatus: 204,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+      tags: ['Work items'],
+      summary: 'List notes in a discussion on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.5. Get a paginated list of notes in a single discussion thread on a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesNoteSchema)),
+  postApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: oc
+    .route({
+      method: 'POST',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+      tags: ['Work items'],
+      summary: 'Create a note in a discussion on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.5. Adds a reply to an existing discussion thread on a work item in a group.',
+      successStatus: 201,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Get a note in a discussion on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.5. Get a single note from a discussion thread on a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  putApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: oc
+    .route({
+      method: 'PUT',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Update a note in a discussion on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.5. Edit the body of a note or resolve/unresolve a single note in a discussion thread on a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        body: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+          })
+          .exactOptional(),
+        resolved: z
+          .boolean()
+          .meta({
+            description:
+              'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  deleteApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: oc
+    .route({
+      method: 'DELETE',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Delete a note from a discussion on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.5. Deletes a single note from a discussion thread on a work item in a group.',
+      successStatus: 204,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussions: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions',
+      tags: ['Work items'],
+      summary: 'List discussions on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.2. Get a paginated list of discussions for a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        sort: z.enum(['asc', 'desc']).nullable().default('asc').exactOptional(),
+        activity_filter: z
+          .enum(['all_notes', 'only_comments', 'only_activity'])
+          .nullable()
+          .default('all_notes')
+          .exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesDiscussionSchema)),
+  postApiV4NamespacesIdWorkItemsWorkItemIidDiscussions: oc
+    .route({
+      method: 'POST',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions',
+      tags: ['Work items'],
+      summary: 'Create a discussion on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.5. Create a new discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+      successStatus: 201,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        internal: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Internal note flag, default is false' })
+          .exactOptional(),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+      tags: ['Work items'],
+      summary: 'Get a discussion on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.4. Get a single discussion (thread of notes) for a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema),
+  putApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId: oc
+    .route({
+      method: 'PUT',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+      tags: ['Work items'],
+      summary: 'Resolve or unresolve a discussion on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.5. Resolves or unresolves all resolvable notes in a discussion on a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        resolved: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Mark discussion resolved/unresolved' }),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussions: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions',
+      tags: ['Work items'],
+      summary: 'List discussions on a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.2. Get a paginated list of discussions for a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        sort: z.enum(['asc', 'desc']).nullable().default('asc').exactOptional(),
+        activity_filter: z
+          .enum(['all_notes', 'only_comments', 'only_activity'])
+          .nullable()
+          .default('all_notes')
+          .exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesDiscussionSchema)),
+  postApiV4ProjectsIdWorkItemsWorkItemIidDiscussions: oc
+    .route({
+      method: 'POST',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions',
+      tags: ['Work items'],
+      summary: 'Create a discussion on a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.5. Create a new discussion thread on a work item in a project.',
+      successStatus: 201,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        internal: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Internal note flag, default is false' })
+          .exactOptional(),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+      tags: ['Work items'],
+      summary: 'Get a discussion on a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.4. Get a single discussion (thread of notes) for a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema),
+  putApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId: oc
+    .route({
+      method: 'PUT',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+      tags: ['Work items'],
+      summary: 'Resolve or unresolve a discussion on a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.5. Resolves or unresolves all resolvable notes in a discussion on a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        resolved: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Mark discussion resolved/unresolved' }),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussions: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions',
+      tags: ['Work items'],
+      summary: 'List discussions on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.2. Get a paginated list of discussions for a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        sort: z.enum(['asc', 'desc']).nullable().default('asc').exactOptional(),
+        activity_filter: z
+          .enum(['all_notes', 'only_comments', 'only_activity'])
+          .nullable()
+          .default('all_notes')
+          .exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesDiscussionSchema)),
+  postApiV4GroupsIdWorkItemsWorkItemIidDiscussions: oc
+    .route({
+      method: 'POST',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions',
+      tags: ['Work items'],
+      summary: 'Create a discussion on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.5. Create a new discussion thread on a work item in a group.',
+      successStatus: 201,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        internal: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Internal note flag, default is false' })
+          .exactOptional(),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+      tags: ['Work items'],
+      summary: 'Get a discussion on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.4. Get a single discussion (thread of notes) for a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema),
+  putApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId: oc
+    .route({
+      method: 'PUT',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+      tags: ['Work items'],
+      summary: 'Resolve or unresolve a discussion on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.5. Resolves or unresolves all resolvable notes in a discussion on a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        discussion_id: z.string(),
+        resolved: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Mark discussion resolved/unresolved' }),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema),
+  getApiV4NamespacesIdWorkItemsWorkItemIidNotes: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes',
+      tags: ['Work items'],
+      summary: 'List notes on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of notes for a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        order_by: z
+          .enum(['created_at', 'updated_at'])
+          .nullable()
+          .default('created_at')
+          .exactOptional(),
+        sort: z.enum(['asc', 'desc']).nullable().default('asc').exactOptional(),
+        activity_filter: z
+          .enum(['all_notes', 'only_comments', 'only_activity'])
+          .nullable()
+          .default('all_notes')
+          .exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesNoteSchema)),
+  postApiV4NamespacesIdWorkItemsWorkItemIidNotes: oc
+    .route({
+      method: 'POST',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes',
+      tags: ['Work items'],
+      summary: 'Create a note on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.4. Create a new note on a work item in a namespace. Project and group namespaces are supported.',
+      successStatus: 201,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        internal: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Internal note flag, default is false' })
+          .exactOptional(),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  getApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Get a note on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.4. Get a single note for a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  putApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId: oc
+    .route({
+      method: 'PUT',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Update a note on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.6. Update an existing note on a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        body: z.string().min(1).meta({ description: 'The content of a note' }),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId: oc
+    .route({
+      method: 'DELETE',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Delete a note on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.6. Delete a note from a work item in a namespace. Project and group namespaces are supported.',
+      successStatus: 204,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+  getApiV4ProjectsIdWorkItemsWorkItemIidNotes: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes',
+      tags: ['Work items'],
+      summary: 'List notes on a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of notes for a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        order_by: z
+          .enum(['created_at', 'updated_at'])
+          .nullable()
+          .default('created_at')
+          .exactOptional(),
+        sort: z.enum(['asc', 'desc']).nullable().default('asc').exactOptional(),
+        activity_filter: z
+          .enum(['all_notes', 'only_comments', 'only_activity'])
+          .nullable()
+          .default('all_notes')
+          .exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesNoteSchema)),
+  postApiV4ProjectsIdWorkItemsWorkItemIidNotes: oc
+    .route({
+      method: 'POST',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes',
+      tags: ['Work items'],
+      summary: 'Create a note on a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.4. Create a new note on a work item in a project.',
+      successStatus: 201,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        internal: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Internal note flag, default is false' })
+          .exactOptional(),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  getApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Get a note on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.4. Get a single note for a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  putApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId: oc
+    .route({
+      method: 'PUT',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Update a note on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.6. Update an existing note on a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        body: z.string().min(1).meta({ description: 'The content of a note' }),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId: oc
+    .route({
+      method: 'DELETE',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Delete a note on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.6. Delete a note from a work item in a project.',
+      successStatus: 204,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+  getApiV4GroupsIdWorkItemsWorkItemIidNotes: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes',
+      tags: ['Work items'],
+      summary: 'List notes on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of notes for a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        order_by: z
+          .enum(['created_at', 'updated_at'])
+          .nullable()
+          .default('created_at')
+          .exactOptional(),
+        sort: z.enum(['asc', 'desc']).nullable().default('asc').exactOptional(),
+        activity_filter: z
+          .enum(['all_notes', 'only_comments', 'only_activity'])
+          .nullable()
+          .default('all_notes')
+          .exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesNoteSchema)),
+  postApiV4GroupsIdWorkItemsWorkItemIidNotes: oc
+    .route({
+      method: 'POST',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes',
+      tags: ['Work items'],
+      summary: 'Create a note on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.4. Create a new note on a work item in a group.',
+      successStatus: 201,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        body: z.string().nullable().meta({ description: 'The content of a note' }),
+        internal: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Internal note flag, default is false' })
+          .exactOptional(),
+        created_at: z
+          .string()
+          .nullable()
+          .meta({ description: 'The creation date of the note' })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  getApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Get a note on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.4. Get a single note for a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  putApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId: oc
+    .route({
+      method: 'PUT',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Update a note on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.6. Update an existing note on a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        body: z.string().min(1).meta({ description: 'The content of a note' }),
+      }),
+    )
+    .output(APIEntitiesNoteSchema),
+  deleteApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId: oc
+    .route({
+      method: 'DELETE',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+      tags: ['Work items'],
+      summary: 'Delete a note on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.6. Delete a note from a work item in a group.',
+      successStatus: 204,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        note_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+  getApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodos: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/current_user_todos',
+      tags: ['Work items'],
+      summary: 'List current user to-do items on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.2. Get a paginated list of the current user to-do items for a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        state: z.enum(['pending', 'done']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesTodoSchema)),
+  getApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodos: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/current_user_todos',
+      tags: ['Work items'],
+      summary: 'List current user to-do items on a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.2. Get a paginated list of the current user to-do items for a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        state: z.enum(['pending', 'done']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesTodoSchema)),
+  getApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodos: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/current_user_todos',
+      tags: ['Work items'],
+      summary: 'List current user to-do items on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.2. Get a paginated list of the current user to-do items for a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        state: z.enum(['pending', 'done']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesTodoSchema)),
+  getApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequests: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_merge_requests',
+      tags: ['Work items'],
+      summary: 'List related merge requests of a work item.',
+      description:
+        'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests related to a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesMergeRequestBasicSchema)),
+  getApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequests: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_merge_requests',
+      tags: ['Work items'],
+      summary: 'List related merge requests of a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests related to a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesMergeRequestBasicSchema)),
+  getApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequests: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/related_merge_requests',
+      tags: ['Work items'],
+      summary: 'List related merge requests of a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests related to a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesMergeRequestBasicSchema)),
+  getApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranches: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_branches',
+      tags: ['Work items'],
+      summary: 'List related branches of a work item.',
+      description:
+        'This feature was introduced in GitLab 19.4. Get a paginated list of branches that reference a work item in a namespace. Project and group namespaces are supported. Group-level work items have no repository to search, so they always return an empty list.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesRelatedBranchSchema)),
+  getApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranches: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_branches',
+      tags: ['Work items'],
+      summary: 'List related branches of a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.4. Get a paginated list of branches that reference a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesRelatedBranchSchema)),
+  getApiV4GroupsIdWorkItemsWorkItemIidRelatedBranches: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/related_branches',
+      tags: ['Work items'],
+      summary: 'List related branches of a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.4. Get a paginated list of branches that reference a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesRelatedBranchSchema)),
+  getApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequests: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/closing_merge_requests',
+      tags: ['Work items'],
+      summary: 'List closing merge requests of a work item.',
+      description:
+        'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests that close a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema)),
+  getApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequests: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/closing_merge_requests',
+      tags: ['Work items'],
+      summary: 'List closing merge requests of a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests that close a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema)),
+  getApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequests: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/closing_merge_requests',
+      tags: ['Work items'],
+      summary: 'List closing merge requests of a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests that close a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema)),
+  getApiV4NamespacesIdWorkItemsWorkItemIidAwardEmoji: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/award_emoji',
+      tags: ['Work items'],
+      summary: 'List emoji reactions on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of emoji reactions for a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesAwardEmojiSchema)),
+  getApiV4ProjectsIdWorkItemsWorkItemIidAwardEmoji: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/award_emoji',
+      tags: ['Work items'],
+      summary: 'List emoji reactions on a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of emoji reactions for a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesAwardEmojiSchema)),
+  getApiV4GroupsIdWorkItemsWorkItemIidAwardEmoji: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/award_emoji',
+      tags: ['Work items'],
+      summary: 'List emoji reactions on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of emoji reactions for a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesAwardEmojiSchema)),
+  getApiV4NamespacesIdWorkItemsWorkItemIidLinkedResources: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_resources',
+      tags: ['Work items'],
+      summary: 'List linked resources of a work item.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of resources linked to a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsLinkedResourceSchema)),
+  getApiV4ProjectsIdWorkItemsWorkItemIidLinkedResources: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/linked_resources',
+      tags: ['Work items'],
+      summary: 'List linked resources of a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of resources linked to a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsLinkedResourceSchema)),
+  getApiV4GroupsIdWorkItemsWorkItemIidLinkedResources: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/linked_resources',
+      tags: ['Work items'],
+      summary: 'List linked resources of a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of resources linked to a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsLinkedResourceSchema)),
+  getApiV4NamespacesIdWorkItemsWorkItemIidLinkedItems: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_items',
+      tags: ['Work items'],
+      summary: 'List linked items of a work item.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of items linked to a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+        state: z.enum(['opened', 'closed']).nullable().exactOptional(),
+        link_type: z.enum(['relates_to', 'blocks', 'is_blocked_by']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsLinkedWorkItemSchema)),
+  getApiV4ProjectsIdWorkItemsWorkItemIidLinkedItems: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/linked_items',
+      tags: ['Work items'],
+      summary: 'List linked items of a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of items linked to a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+        state: z.enum(['opened', 'closed']).nullable().exactOptional(),
+        link_type: z.enum(['relates_to', 'blocks', 'is_blocked_by']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsLinkedWorkItemSchema)),
+  getApiV4GroupsIdWorkItemsWorkItemIidLinkedItems: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/linked_items',
+      tags: ['Work items'],
+      summary: 'List linked items of a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of items linked to a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+        state: z.enum(['opened', 'closed']).nullable().exactOptional(),
+        link_type: z.enum(['relates_to', 'blocks', 'is_blocked_by']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemsLinkedWorkItemSchema)),
+  getApiV4NamespacesIdWorkItemsWorkItemIidChildren: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children',
+      tags: ['Work items'],
+      summary: 'List child work items of a work item.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of child work items for a work item in a namespace. Project and group namespaces are supported. Opened child work items are listed before closed child work items, each in the order set on the parent work item.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+        state: z.enum(['opened', 'closed']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemBasicSchema)),
+  postApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId: oc
+    .route({
+      method: 'POST',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+      tags: ['Work items'],
+      summary: 'Attach a child work item.',
+      description:
+        'This feature was introduced in GitLab 19.3. Attach an existing work item as a child work item of a work item in a namespace. Project and group namespaces are supported. The child work item is placed first. A work item that already has a different parent work item is moved to this parent work item. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. If the parent work item is an epic in a group, only the child work item needs that membership.',
+      successStatus: 201,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        child_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema),
+  putApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId: oc
+    .route({
+      method: 'PUT',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+      tags: ['Work items'],
+      summary: 'Reorder a child work item.',
+      description:
+        'This feature was introduced in GitLab 19.4. Reorder a child work item in the list of child work items of its parent work item in a namespace. Project and group namespaces are supported. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. The work item in `move_before_id` or `move_after_id` must be another child work item of the same parent work item that the current user can view.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        child_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        move_before_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+          })
+          .exactOptional(),
+        move_after_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId: oc
+    .route({
+      method: 'DELETE',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+      tags: ['Work items'],
+      summary: 'Detach a child work item.',
+      description:
+        'This feature was introduced in GitLab 19.4. Remove a child work item from its parent work item in a namespace. Project and group namespaces are supported. The child work item is not deleted. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found.',
+      successStatus: 204,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        child_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+  getApiV4ProjectsIdWorkItemsWorkItemIidChildren: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/children',
+      tags: ['Work items'],
+      summary: 'List child work items of a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of child work items for a work item in a project. Opened child work items are listed before closed child work items, each in the order set on the parent work item.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+        state: z.enum(['opened', 'closed']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemBasicSchema)),
+  postApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId: oc
+    .route({
+      method: 'POST',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+      tags: ['Work items'],
+      summary: 'Attach a child work item to a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.3. Attach an existing work item as a child work item of a work item in a project. The child work item is placed first. A work item that already has a different parent work item is moved to this parent work item. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. If the parent work item is an epic in a group, only the child work item needs that membership.',
+      successStatus: 201,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        child_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema),
+  putApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId: oc
+    .route({
+      method: 'PUT',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+      tags: ['Work items'],
+      summary: 'Reorder a child work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.4. Reorder a child work item in the list of child work items of its parent work item in a project. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. The work item in `move_before_id` or `move_after_id` must be another child work item of the same parent work item that the current user can view.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        child_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        move_before_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+          })
+          .exactOptional(),
+        move_after_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId: oc
+    .route({
+      method: 'DELETE',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+      tags: ['Work items'],
+      summary: 'Detach a child work item from a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 19.4. Remove a child work item from its parent work item in a project. The child work item is not deleted. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found.',
+      successStatus: 204,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        child_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+  getApiV4GroupsIdWorkItemsWorkItemIidChildren: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/children',
+      tags: ['Work items'],
+      summary: 'List child work items of a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of child work items for a work item in a group. Opened child work items are listed before closed child work items, each in the order set on the parent work item.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+        state: z.enum(['opened', 'closed']).nullable().exactOptional(),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemBasicSchema)),
+  postApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId: oc
+    .route({
+      method: 'POST',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+      tags: ['Work items'],
+      summary: 'Attach a child work item to a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.3. Attach an existing work item as a child work item of a work item in a group. The child work item is placed first. A work item that already has a different parent work item is moved to this parent work item. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. If the parent work item is an epic in a group, only the child work item needs that membership.',
+      successStatus: 201,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        child_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema),
+  putApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId: oc
+    .route({
+      method: 'PUT',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+      tags: ['Work items'],
+      summary: 'Reorder a child work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.4. Reorder a child work item in the list of child work items of its parent work item in a group. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. The work item in `move_before_id` or `move_after_id` must be another child work item of the same parent work item that the current user can view.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        child_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        move_before_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+          })
+          .exactOptional(),
+        move_after_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema),
+  deleteApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId: oc
+    .route({
+      method: 'DELETE',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+      tags: ['Work items'],
+      summary: 'Detach a child work item from a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.4. Remove a child work item from its parent work item in a group. The child work item is not deleted. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found.',
+      successStatus: 204,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        child_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+  getApiV4NamespacesIdWorkItemsWorkItemIid: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}',
+      tags: ['Work items'],
+      summary: 'Get a work item.',
+      description:
+        'This feature was introduced in GitLab 18.10. Get a single work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIid: oc
+    .route({
+      method: 'DELETE',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}',
+      tags: ['Work items'],
+      summary: 'Delete a work item.',
+      description:
+        'This feature was introduced in GitLab 18.11. Delete a work item in a namespace. Project and group namespaces are supported. Requires administrator access or the Planner or Owner role. Authors who are members of the project or group can also delete their own work items. Only administrators and users with the Owner role can delete incidents.',
+      successStatus: 204,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+  patchApiV4NamespacesIdWorkItemsWorkItemIid: oc
+    .route({
+      method: 'PATCH',
+      path: '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}',
+      tags: ['Work items'],
+      summary: 'Update a work item.',
+      description:
+        'This feature was introduced in GitLab 19.0. Update a work item in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        title: z
+          .string()
+          .nullable()
+          .meta({ description: 'Title of the work item.' })
+          .exactOptional(),
+        confidential: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Whether the work item is confidential.' })
+          .exactOptional(),
+        state_event: z
+          .enum(['close', 'reopen'])
+          .nullable()
+          .meta({ description: 'Close or reopen the work item. Supported values: close, reopen.' })
+          .exactOptional(),
+        lock_version: z
+          .int()
+          .min(0)
+          .max(2147483647)
+          .meta({
+            description:
+              'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+          })
+          .exactOptional(),
+        features: z
+          .object({
+            description: z
+              .object({
+                description: z
+                  .string()
+                  .nullable()
+                  .meta({ description: 'Description text for the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for description feature.' })
+              .exactOptional(),
+            assignees: z
+              .object({
+                assignee_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for assignees feature.' })
+              .exactOptional(),
+            labels: z
+              .object({
+                add_label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' })
+                  .exactOptional(),
+                remove_label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to remove from the work item. Maximum 30.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for labels feature.' })
+              .exactOptional(),
+            milestone: z
+              .object({
+                milestone_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for milestone feature.' })
+              .exactOptional(),
+            hierarchy: z
+              .object({
+                parent_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the parent work item. Null to remove the association.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for hierarchy feature.' })
+              .exactOptional(),
+            start_and_due_date: z
+              .object({
+                start_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Start date for the work item.' })
+                  .exactOptional(),
+                due_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Due date for the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for start and due date feature.' })
+              .exactOptional(),
+            crm_contacts: z
+              .object({
+                contact_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+                operation_mode: z
+                  .enum(['REPLACE', 'APPEND', 'REMOVE'])
+                  .nullable()
+                  .default('REPLACE')
+                  .meta({
+                    description:
+                      'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for CRM contacts feature.' })
+              .exactOptional(),
+            notes: z
+              .object({
+                discussion_locked: z
+                  .boolean()
+                  .nullable()
+                  .meta({ description: 'Whether discussion is locked on the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for notes feature.' })
+              .exactOptional(),
+            notifications: z
+              .object({
+                subscribed: z
+                  .boolean()
+                  .nullable()
+                  .meta({ description: 'Desired state of the subscription.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for notifications feature.' })
+              .exactOptional(),
+            current_user_todos: z
+              .object({
+                action: z
+                  .enum(['mark_as_done', 'add'])
+                  .meta({
+                    description:
+                      'Action for the to-do update. Supported values: mark_as_done, add.',
+                  }),
+                todo_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for current user todos feature.' })
+              .exactOptional(),
+            award_emoji: z
+              .object({
+                action: z
+                  .enum(['add', 'remove', 'toggle'])
+                  .meta({
+                    description:
+                      'Action for the award emoji update. Supported values: add, remove, toggle.',
+                  }),
+                name: z.string().nullable().meta({ description: 'Name of the emoji.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for award emoji feature.' })
+              .exactOptional(),
+            time_tracking: z
+              .object({
+                time_estimate: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Time estimate in human readable format. For example: 1h 30m.',
+                  })
+                  .exactOptional(),
+                timelog: z
+                  .object({
+                    time_spent: z
+                      .string()
+                      .nullable()
+                      .meta({
+                        description:
+                          'Amount of time spent in human readable format. For example: 1h 30m.',
+                      }),
+                    spent_at: z.iso
+                      .datetime({ offset: true })
+                      .nullable()
+                      .meta({
+                        description:
+                          'Timestamp of when the time was spent. Defaults to current timestamp.',
+                      })
+                      .exactOptional(),
+                    summary: z
+                      .string()
+                      .nullable()
+                      .meta({ description: 'Summary of how the time was spent.' })
+                      .exactOptional(),
+                  })
+                  .nullable()
+                  .meta({ description: 'Timelog entry for time spent.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for time tracking feature.' })
+              .exactOptional(),
+            color: z
+              .object({
+                color: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Color of the work item as a hex code (for example, "#e24329").',
+                  }),
+              })
+              .nullable()
+              .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            health_status: z
+              .object({
+                health_status: z
+                  .enum(['on_track', 'needs_attention', 'at_risk'])
+                  .nullable()
+                  .meta({
+                    description: 'Health status. Values: on_track, needs_attention, or at_risk.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for health status feature. Ultimate only.' })
+              .exactOptional(),
+            iteration: z
+              .object({
+                iteration_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the iteration to assign to the work item. Null to unset.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            weight: z
+              .object({
+                weight: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Weight of the work item. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            progress: z
+              .object({
+                current_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Current progress value of the work item.' }),
+                start_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Start value of the work item.' })
+                  .exactOptional(),
+                end_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'End value of the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for progress feature. Ultimate only.' })
+              .exactOptional(),
+            verification_status: z
+              .object({
+                verification_status: z
+                  .enum(['passed', 'failed'])
+                  .meta({ description: 'Verification status of the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for verification status feature. Ultimate only.' })
+              .exactOptional(),
+            status: z
+              .object({
+                status_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            agent_plan: z
+              .object({
+                content: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Content of the agent plan.' })
+                  .exactOptional(),
+                readiness_score: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Readiness score of the agent plan (0-100).' })
+                  .exactOptional(),
+                readiness_score_feedback: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Markdown feedback explaining the readiness score.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for agent plan feature.' })
+              .exactOptional(),
+            custom_fields: z
+              .array(
+                z.object({
+                  custom_field_id: z
+                    .int()
+                    .nullable()
+                    .meta({ description: 'Numeric ID of the custom field.' })
+                    .exactOptional(),
+                  text_value: z
+                    .string()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with text type.' })
+                    .exactOptional(),
+                  number_value: z
+                    .number()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with number type.' })
+                    .exactOptional(),
+                  date_value: z.iso
+                    .date()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with date type.' })
+                    .exactOptional(),
+                  selected_option_ids: z
+                    .array(z.int())
+                    .nullable()
+                    .meta({
+                      description:
+                        'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                    })
+                    .exactOptional(),
+                }),
+              )
+              .nullable()
+              .meta({
+                description:
+                  'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              })
+              .exactOptional(),
+          })
+          .nullable()
+          .meta({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          })
+          .exactOptional(),
+        fields: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema),
+  getApiV4ProjectsIdWorkItemsWorkItemIid: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}',
+      tags: ['Work items'],
+      summary: 'Get a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 18.10. Get a single work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIid: oc
+    .route({
+      method: 'DELETE',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}',
+      tags: ['Work items'],
+      summary: 'Delete a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 18.11. Delete a work item in a project. Requires administrator access or the Planner or Owner role. Authors who are members of the project or group can also delete their own work items. Only administrators and users with the Owner role can delete incidents.',
+      successStatus: 204,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+  patchApiV4ProjectsIdWorkItemsWorkItemIid: oc
+    .route({
+      method: 'PATCH',
+      path: '/api/v4/projects/{id}/-/work_items/{work_item_iid}',
+      tags: ['Work items'],
+      summary: 'Update a work item in a project.',
+      description: 'This feature was introduced in GitLab 19.0. Update a work item in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        title: z
+          .string()
+          .nullable()
+          .meta({ description: 'Title of the work item.' })
+          .exactOptional(),
+        confidential: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Whether the work item is confidential.' })
+          .exactOptional(),
+        state_event: z
+          .enum(['close', 'reopen'])
+          .nullable()
+          .meta({ description: 'Close or reopen the work item. Supported values: close, reopen.' })
+          .exactOptional(),
+        lock_version: z
+          .int()
+          .min(0)
+          .max(2147483647)
+          .meta({
+            description:
+              'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+          })
+          .exactOptional(),
+        features: z
+          .object({
+            description: z
+              .object({
+                description: z
+                  .string()
+                  .nullable()
+                  .meta({ description: 'Description text for the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for description feature.' })
+              .exactOptional(),
+            assignees: z
+              .object({
+                assignee_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for assignees feature.' })
+              .exactOptional(),
+            labels: z
+              .object({
+                add_label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' })
+                  .exactOptional(),
+                remove_label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to remove from the work item. Maximum 30.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for labels feature.' })
+              .exactOptional(),
+            milestone: z
+              .object({
+                milestone_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for milestone feature.' })
+              .exactOptional(),
+            hierarchy: z
+              .object({
+                parent_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the parent work item. Null to remove the association.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for hierarchy feature.' })
+              .exactOptional(),
+            start_and_due_date: z
+              .object({
+                start_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Start date for the work item.' })
+                  .exactOptional(),
+                due_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Due date for the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for start and due date feature.' })
+              .exactOptional(),
+            crm_contacts: z
+              .object({
+                contact_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+                operation_mode: z
+                  .enum(['REPLACE', 'APPEND', 'REMOVE'])
+                  .nullable()
+                  .default('REPLACE')
+                  .meta({
+                    description:
+                      'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for CRM contacts feature.' })
+              .exactOptional(),
+            notes: z
+              .object({
+                discussion_locked: z
+                  .boolean()
+                  .nullable()
+                  .meta({ description: 'Whether discussion is locked on the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for notes feature.' })
+              .exactOptional(),
+            notifications: z
+              .object({
+                subscribed: z
+                  .boolean()
+                  .nullable()
+                  .meta({ description: 'Desired state of the subscription.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for notifications feature.' })
+              .exactOptional(),
+            current_user_todos: z
+              .object({
+                action: z
+                  .enum(['mark_as_done', 'add'])
+                  .meta({
+                    description:
+                      'Action for the to-do update. Supported values: mark_as_done, add.',
+                  }),
+                todo_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for current user todos feature.' })
+              .exactOptional(),
+            award_emoji: z
+              .object({
+                action: z
+                  .enum(['add', 'remove', 'toggle'])
+                  .meta({
+                    description:
+                      'Action for the award emoji update. Supported values: add, remove, toggle.',
+                  }),
+                name: z.string().nullable().meta({ description: 'Name of the emoji.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for award emoji feature.' })
+              .exactOptional(),
+            time_tracking: z
+              .object({
+                time_estimate: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Time estimate in human readable format. For example: 1h 30m.',
+                  })
+                  .exactOptional(),
+                timelog: z
+                  .object({
+                    time_spent: z
+                      .string()
+                      .nullable()
+                      .meta({
+                        description:
+                          'Amount of time spent in human readable format. For example: 1h 30m.',
+                      }),
+                    spent_at: z.iso
+                      .datetime({ offset: true })
+                      .nullable()
+                      .meta({
+                        description:
+                          'Timestamp of when the time was spent. Defaults to current timestamp.',
+                      })
+                      .exactOptional(),
+                    summary: z
+                      .string()
+                      .nullable()
+                      .meta({ description: 'Summary of how the time was spent.' })
+                      .exactOptional(),
+                  })
+                  .nullable()
+                  .meta({ description: 'Timelog entry for time spent.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for time tracking feature.' })
+              .exactOptional(),
+            color: z
+              .object({
+                color: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Color of the work item as a hex code (for example, "#e24329").',
+                  }),
+              })
+              .nullable()
+              .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            health_status: z
+              .object({
+                health_status: z
+                  .enum(['on_track', 'needs_attention', 'at_risk'])
+                  .nullable()
+                  .meta({
+                    description: 'Health status. Values: on_track, needs_attention, or at_risk.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for health status feature. Ultimate only.' })
+              .exactOptional(),
+            iteration: z
+              .object({
+                iteration_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the iteration to assign to the work item. Null to unset.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            weight: z
+              .object({
+                weight: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Weight of the work item. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            progress: z
+              .object({
+                current_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Current progress value of the work item.' }),
+                start_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Start value of the work item.' })
+                  .exactOptional(),
+                end_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'End value of the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for progress feature. Ultimate only.' })
+              .exactOptional(),
+            verification_status: z
+              .object({
+                verification_status: z
+                  .enum(['passed', 'failed'])
+                  .meta({ description: 'Verification status of the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for verification status feature. Ultimate only.' })
+              .exactOptional(),
+            status: z
+              .object({
+                status_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            agent_plan: z
+              .object({
+                content: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Content of the agent plan.' })
+                  .exactOptional(),
+                readiness_score: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Readiness score of the agent plan (0-100).' })
+                  .exactOptional(),
+                readiness_score_feedback: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Markdown feedback explaining the readiness score.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for agent plan feature.' })
+              .exactOptional(),
+            custom_fields: z
+              .array(
+                z.object({
+                  custom_field_id: z
+                    .int()
+                    .nullable()
+                    .meta({ description: 'Numeric ID of the custom field.' })
+                    .exactOptional(),
+                  text_value: z
+                    .string()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with text type.' })
+                    .exactOptional(),
+                  number_value: z
+                    .number()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with number type.' })
+                    .exactOptional(),
+                  date_value: z.iso
+                    .date()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with date type.' })
+                    .exactOptional(),
+                  selected_option_ids: z
+                    .array(z.int())
+                    .nullable()
+                    .meta({
+                      description:
+                        'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                    })
+                    .exactOptional(),
+                }),
+              )
+              .nullable()
+              .meta({
+                description:
+                  'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              })
+              .exactOptional(),
+          })
+          .nullable()
+          .meta({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          })
+          .exactOptional(),
+        fields: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema),
+  getApiV4GroupsIdWorkItemsWorkItemIid: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}',
+      tags: ['Work items'],
+      summary: 'Get a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 18.10. Get a single work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema),
+  deleteApiV4GroupsIdWorkItemsWorkItemIid: oc
+    .route({
+      method: 'DELETE',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}',
+      tags: ['Work items'],
+      summary: 'Delete a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 18.11. Delete a work item in a group. Requires administrator access or the Planner or Owner role. Authors who are members of the project or group can also delete their own work items. Only administrators and users with the Owner role can delete incidents.',
+      successStatus: 204,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+  patchApiV4GroupsIdWorkItemsWorkItemIid: oc
+    .route({
+      method: 'PATCH',
+      path: '/api/v4/groups/{id}/-/work_items/{work_item_iid}',
+      tags: ['Work items'],
+      summary: 'Update a work item in a group.',
+      description: 'This feature was introduced in GitLab 19.0. Update a work item in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        work_item_iid: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        title: z
+          .string()
+          .nullable()
+          .meta({ description: 'Title of the work item.' })
+          .exactOptional(),
+        confidential: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Whether the work item is confidential.' })
+          .exactOptional(),
+        state_event: z
+          .enum(['close', 'reopen'])
+          .nullable()
+          .meta({ description: 'Close or reopen the work item. Supported values: close, reopen.' })
+          .exactOptional(),
+        lock_version: z
+          .int()
+          .min(0)
+          .max(2147483647)
+          .meta({
+            description:
+              'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+          })
+          .exactOptional(),
+        features: z
+          .object({
+            description: z
+              .object({
+                description: z
+                  .string()
+                  .nullable()
+                  .meta({ description: 'Description text for the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for description feature.' })
+              .exactOptional(),
+            assignees: z
+              .object({
+                assignee_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for assignees feature.' })
+              .exactOptional(),
+            labels: z
+              .object({
+                add_label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' })
+                  .exactOptional(),
+                remove_label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to remove from the work item. Maximum 30.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for labels feature.' })
+              .exactOptional(),
+            milestone: z
+              .object({
+                milestone_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for milestone feature.' })
+              .exactOptional(),
+            hierarchy: z
+              .object({
+                parent_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the parent work item. Null to remove the association.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for hierarchy feature.' })
+              .exactOptional(),
+            start_and_due_date: z
+              .object({
+                start_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Start date for the work item.' })
+                  .exactOptional(),
+                due_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Due date for the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for start and due date feature.' })
+              .exactOptional(),
+            crm_contacts: z
+              .object({
+                contact_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+                operation_mode: z
+                  .enum(['REPLACE', 'APPEND', 'REMOVE'])
+                  .nullable()
+                  .default('REPLACE')
+                  .meta({
+                    description:
+                      'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for CRM contacts feature.' })
+              .exactOptional(),
+            notes: z
+              .object({
+                discussion_locked: z
+                  .boolean()
+                  .nullable()
+                  .meta({ description: 'Whether discussion is locked on the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for notes feature.' })
+              .exactOptional(),
+            notifications: z
+              .object({
+                subscribed: z
+                  .boolean()
+                  .nullable()
+                  .meta({ description: 'Desired state of the subscription.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for notifications feature.' })
+              .exactOptional(),
+            current_user_todos: z
+              .object({
+                action: z
+                  .enum(['mark_as_done', 'add'])
+                  .meta({
+                    description:
+                      'Action for the to-do update. Supported values: mark_as_done, add.',
+                  }),
+                todo_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for current user todos feature.' })
+              .exactOptional(),
+            award_emoji: z
+              .object({
+                action: z
+                  .enum(['add', 'remove', 'toggle'])
+                  .meta({
+                    description:
+                      'Action for the award emoji update. Supported values: add, remove, toggle.',
+                  }),
+                name: z.string().nullable().meta({ description: 'Name of the emoji.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for award emoji feature.' })
+              .exactOptional(),
+            time_tracking: z
+              .object({
+                time_estimate: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Time estimate in human readable format. For example: 1h 30m.',
+                  })
+                  .exactOptional(),
+                timelog: z
+                  .object({
+                    time_spent: z
+                      .string()
+                      .nullable()
+                      .meta({
+                        description:
+                          'Amount of time spent in human readable format. For example: 1h 30m.',
+                      }),
+                    spent_at: z.iso
+                      .datetime({ offset: true })
+                      .nullable()
+                      .meta({
+                        description:
+                          'Timestamp of when the time was spent. Defaults to current timestamp.',
+                      })
+                      .exactOptional(),
+                    summary: z
+                      .string()
+                      .nullable()
+                      .meta({ description: 'Summary of how the time was spent.' })
+                      .exactOptional(),
+                  })
+                  .nullable()
+                  .meta({ description: 'Timelog entry for time spent.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for time tracking feature.' })
+              .exactOptional(),
+            color: z
+              .object({
+                color: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Color of the work item as a hex code (for example, "#e24329").',
+                  }),
+              })
+              .nullable()
+              .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            health_status: z
+              .object({
+                health_status: z
+                  .enum(['on_track', 'needs_attention', 'at_risk'])
+                  .nullable()
+                  .meta({
+                    description: 'Health status. Values: on_track, needs_attention, or at_risk.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for health status feature. Ultimate only.' })
+              .exactOptional(),
+            iteration: z
+              .object({
+                iteration_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the iteration to assign to the work item. Null to unset.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            weight: z
+              .object({
+                weight: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Weight of the work item. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            progress: z
+              .object({
+                current_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Current progress value of the work item.' }),
+                start_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Start value of the work item.' })
+                  .exactOptional(),
+                end_value: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'End value of the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for progress feature. Ultimate only.' })
+              .exactOptional(),
+            verification_status: z
+              .object({
+                verification_status: z
+                  .enum(['passed', 'failed'])
+                  .meta({ description: 'Verification status of the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for verification status feature. Ultimate only.' })
+              .exactOptional(),
+            status: z
+              .object({
+                status_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            agent_plan: z
+              .object({
+                content: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Content of the agent plan.' })
+                  .exactOptional(),
+                readiness_score: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Readiness score of the agent plan (0-100).' })
+                  .exactOptional(),
+                readiness_score_feedback: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Markdown feedback explaining the readiness score.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for agent plan feature.' })
+              .exactOptional(),
+            custom_fields: z
+              .array(
+                z.object({
+                  custom_field_id: z
+                    .int()
+                    .nullable()
+                    .meta({ description: 'Numeric ID of the custom field.' })
+                    .exactOptional(),
+                  text_value: z
+                    .string()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with text type.' })
+                    .exactOptional(),
+                  number_value: z
+                    .number()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with number type.' })
+                    .exactOptional(),
+                  date_value: z.iso
+                    .date()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with date type.' })
+                    .exactOptional(),
+                  selected_option_ids: z
+                    .array(z.int())
+                    .nullable()
+                    .meta({
+                      description:
+                        'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                    })
+                    .exactOptional(),
+                }),
+              )
+              .nullable()
+              .meta({
+                description:
+                  'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              })
+              .exactOptional(),
+          })
+          .nullable()
+          .meta({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          })
+          .exactOptional(),
+        fields: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema),
+  getApiV4NamespacesIdWorkItems: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/namespaces/{id}/-/work_items',
+      tags: ['Work items'],
+      summary: 'List work items.',
+      description:
+        'This feature was introduced in GitLab 18.10. Get a list of work items in a namespace. Project and group namespaces are supported.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+        ids: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(
+                    z.preprocess(
+                      (val) =>
+                        typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val)
+                          ? Number(val)
+                          : val,
+                      z.number().int(),
+                    ),
+                  ),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        iids: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.string()),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        state: z.enum(['opened', 'closed', 'all']).nullable().exactOptional(),
+        work_item_type_ids: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(
+                    z.preprocess(
+                      (val) =>
+                        typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val)
+                          ? Number(val)
+                          : val,
+                      z.number().int(),
+                    ),
+                  ),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        work_item_type_names: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.string()),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        author_username: z.string().nullable().exactOptional(),
+        assignee_usernames: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.string()),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        assignee_wildcard_id: z.enum(['None', 'Any', 'Me']).nullable().exactOptional(),
+        label_name: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.string()),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        milestone_title: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        milestone_wildcard_id: z
+          .enum(['None', 'Any', 'Upcoming', 'Started'])
+          .nullable()
+          .exactOptional(),
+        my_reaction_emoji: z.string().nullable().exactOptional(),
+        created_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        created_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        updated_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        updated_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        closed_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        closed_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        due_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        due_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        relative_date_filters: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[created_after]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[created_after][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[created_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[created_before]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[created_before][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[created_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_after]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[updated_after][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[updated_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_before]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[updated_before][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[updated_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_after]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[closed_after][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[closed_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_before]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[closed_before][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[closed_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_after]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[due_after][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[due_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_before]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[due_before][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[due_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        search: z.string().nullable().exactOptional(),
+        in: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.enum(['title', 'description'])),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        timeframe: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'timeframe[start]': z.iso.date().nullable().exactOptional(),
+        'timeframe[end]': z.iso.date().nullable().exactOptional(),
+        confidential: z
+          .preprocess((val) => (val === 'null' ? null : val), z.stringbool().nullable())
+          .exactOptional(),
+        subscribed: z
+          .enum(['explicitly_subscribed', 'explicitly_unsubscribed'])
+          .nullable()
+          .exactOptional(),
+        parent_ids: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(
+                    z.preprocess(
+                      (val) =>
+                        typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val)
+                          ? Number(val)
+                          : val,
+                      z.number().int(),
+                    ),
+                  ),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        parent_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        include_descendant_work_items: z
+          .preprocess((val) => (val === 'null' ? null : val), z.stringbool().nullable())
+          .exactOptional(),
+        release_tag: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.string()),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        release_tag_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        crm_contact_id: z.string().nullable().exactOptional(),
+        crm_organization_id: z.string().nullable().exactOptional(),
+        not: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'not[assignee_usernames]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[author_username]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[label_name]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[milestone_title]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[milestone_wildcard_id]': z.enum(['Started', 'Upcoming']).nullable().exactOptional(),
+        'not[my_reaction_emoji]': z.string().nullable().exactOptional(),
+        'not[parent_ids]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(
+                  z.preprocess(
+                    (val) =>
+                      typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                    z.number().int(),
+                  ),
+                ),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[release_tag]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[work_item_type_ids]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(
+                  z.preprocess(
+                    (val) =>
+                      typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                    z.number().int(),
+                  ),
+                ),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[work_item_type_names]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[iteration_id]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int(),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[iteration_wildcard_id]': z.enum(['None', 'Any', 'Current']).nullable().exactOptional(),
+        'not[health_status_filter]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.enum(['on_track', 'needs_attention', 'at_risk'])),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[weight]': z.string().nullable().exactOptional(),
+        or: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'or[assignee_usernames]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'or[author_usernames]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'or[label_names]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        iteration_id: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int(),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        iteration_wildcard_id: z.enum(['None', 'Any', 'Current']).nullable().exactOptional(),
+        iteration_cadence_id: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(
+                    z.preprocess(
+                      (val) =>
+                        typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val)
+                          ? Number(val)
+                          : val,
+                      z.number().int(),
+                    ),
+                  ),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        health_status_filter: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.enum(['none', 'any', 'on_track', 'needs_attention', 'at_risk'])),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        weight: z.string().nullable().exactOptional(),
+        weight_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        custom_field: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.any()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'custom_field[custom_field_id]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int(),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'custom_field[custom_field_name]': z.string().nullable().exactOptional(),
+        'custom_field[selected_option_ids]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(
+                  z.preprocess(
+                    (val) =>
+                      typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                    z.number().int(),
+                  ),
+                ),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'custom_field[selected_option_values]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        status: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'status[id]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int(),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'status[name]': z.string().nullable().exactOptional(),
+        verification_status_widget: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'verification_status_widget[verification_status]': z
+          .enum(['passed', 'failed', 'missing'])
+          .nullable()
+          .exactOptional(),
+        progress_widget: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'progress_widget[greater_than_or_equal_to]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(0).max(100),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'progress_widget[less_than_or_equal_to]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(0).max(100),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        order_by: z
+          .enum([
+            'closed_at',
+            'escalation_status',
+            'popularity',
+            'priority',
+            'relative_position',
+            'severity',
+            'updated_at',
+            'created_at',
+            'title',
+            'health_status',
+            'label_priority',
+            'blocking_issues',
+            'milestone_due',
+            'start_date',
+            'due_date',
+            'weight',
+            'status',
+          ])
+          .nullable()
+          .default('created_at')
+          .exactOptional(),
+        sort: z.enum(['asc', 'desc']).nullable().default('desc').exactOptional(),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+        include_ancestors: z
+          .preprocess((val) => (val === 'null' ? null : val), z.stringbool().nullable())
+          .exactOptional(),
+        include_descendants: z
+          .preprocess((val) => (val === 'null' ? null : val), z.stringbool().nullable())
+          .exactOptional(),
+        include_archived: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z.stringbool().nullable().default(false),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemBasicSchema)),
+  postApiV4NamespacesIdWorkItems: oc
+    .route({
+      method: 'POST',
+      path: '/api/v4/namespaces/{id}/-/work_items',
+      tags: ['Work items'],
+      summary: 'Create a work item.',
+      description:
+        'This feature was introduced in GitLab 18.11. Create a work item in a namespace. Project and group namespaces are supported.',
+      successStatus: 201,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        title: z.string().nullable().meta({ description: 'Title of the work item.' }),
+        work_item_type_name: z
+          .enum([
+            'issue',
+            'incident',
+            'test_case',
+            'requirement',
+            'task',
+            'objective',
+            'key_result',
+            'epic',
+            'ticket',
+          ])
+          .nullable()
+          .meta({
+            description:
+              'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+          })
+          .exactOptional(),
+        work_item_type_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+          })
+          .exactOptional(),
+        confidential: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Whether the work item is confidential.' })
+          .exactOptional(),
+        created_at: z.iso
+          .datetime({ offset: true })
+          .nullable()
+          .meta({
+            description:
+              'Timestamp for the creation. Available only for admins and project owners.',
+          })
+          .exactOptional(),
+        features: z
+          .object({
+            description: z
+              .object({
+                description: z
+                  .string()
+                  .nullable()
+                  .meta({ description: 'Description text for the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for description feature.' })
+              .exactOptional(),
+            assignees: z
+              .object({
+                assignee_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for assignees feature.' })
+              .exactOptional(),
+            labels: z
+              .object({
+                label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for labels feature.' })
+              .exactOptional(),
+            milestone: z
+              .object({
+                milestone_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for milestone feature.' })
+              .exactOptional(),
+            hierarchy: z
+              .object({
+                parent_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the parent work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for hierarchy feature.' })
+              .exactOptional(),
+            start_and_due_date: z
+              .object({
+                start_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Start date for the work item.' })
+                  .exactOptional(),
+                due_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Due date for the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for start and due date feature.' })
+              .exactOptional(),
+            linked_items: z
+              .object({
+                work_items_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of work items to link. Maximum 30.' }),
+                link_type: z
+                  .literal('relates_to')
+                  .nullable()
+                  .default('relates_to')
+                  .meta({ description: 'Type of link. Supported values: relates_to.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for linked items feature.' })
+              .exactOptional(),
+            crm_contacts: z
+              .object({
+                contact_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for CRM contacts feature.' })
+              .exactOptional(),
+            color: z
+              .object({
+                color: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Color of the work item as a hex code (for example, "#e24329").',
+                  }),
+              })
+              .nullable()
+              .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            health_status: z
+              .object({
+                health_status: z
+                  .enum(['on_track', 'needs_attention', 'at_risk'])
+                  .nullable()
+                  .meta({
+                    description: 'Health status. Values: on_track, needs_attention, or at_risk.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for health status feature. Ultimate only.' })
+              .exactOptional(),
+            iteration: z
+              .object({
+                iteration_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the iteration to assign to the work item. Null to unset.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            weight: z
+              .object({
+                weight: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Weight of the work item. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            status: z
+              .object({
+                status_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            agent_plan: z
+              .object({
+                content: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Content of the agent plan.' })
+                  .exactOptional(),
+                readiness_score: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Readiness score of the agent plan (0-100).' })
+                  .exactOptional(),
+                readiness_score_feedback: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Markdown feedback explaining the readiness score.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for agent plan feature.' })
+              .exactOptional(),
+            custom_fields: z
+              .array(
+                z.object({
+                  custom_field_id: z
+                    .int()
+                    .nullable()
+                    .meta({ description: 'Numeric ID of the custom field.' })
+                    .exactOptional(),
+                  text_value: z
+                    .string()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with text type.' })
+                    .exactOptional(),
+                  number_value: z
+                    .number()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with number type.' })
+                    .exactOptional(),
+                  date_value: z.iso
+                    .date()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with date type.' })
+                    .exactOptional(),
+                  selected_option_ids: z
+                    .array(z.int())
+                    .nullable()
+                    .meta({
+                      description:
+                        'Numeric IDs of the selected options for custom fields with select type.',
+                    })
+                    .exactOptional(),
+                }),
+              )
+              .nullable()
+              .meta({
+                description:
+                  'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              })
+              .exactOptional(),
+          })
+          .nullable()
+          .meta({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          })
+          .exactOptional(),
+        fields: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema),
+  getApiV4ProjectsIdWorkItems: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/-/work_items',
+      tags: ['Work items'],
+      summary: 'List work items in a project.',
+      description:
+        'This feature was introduced in GitLab 18.10. Get a list of work items in a project.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+        ids: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(
+                    z.preprocess(
+                      (val) =>
+                        typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val)
+                          ? Number(val)
+                          : val,
+                      z.number().int(),
+                    ),
+                  ),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        iids: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.string()),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        state: z.enum(['opened', 'closed', 'all']).nullable().exactOptional(),
+        work_item_type_ids: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(
+                    z.preprocess(
+                      (val) =>
+                        typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val)
+                          ? Number(val)
+                          : val,
+                      z.number().int(),
+                    ),
+                  ),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        work_item_type_names: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.string()),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        author_username: z.string().nullable().exactOptional(),
+        assignee_usernames: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.string()),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        assignee_wildcard_id: z.enum(['None', 'Any', 'Me']).nullable().exactOptional(),
+        label_name: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.string()),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        milestone_title: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        milestone_wildcard_id: z
+          .enum(['None', 'Any', 'Upcoming', 'Started'])
+          .nullable()
+          .exactOptional(),
+        my_reaction_emoji: z.string().nullable().exactOptional(),
+        created_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        created_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        updated_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        updated_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        closed_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        closed_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        due_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        due_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        relative_date_filters: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[created_after]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[created_after][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[created_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[created_before]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[created_before][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[created_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_after]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[updated_after][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[updated_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_before]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[updated_before][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[updated_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_after]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[closed_after][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[closed_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_before]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[closed_before][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[closed_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_after]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[due_after][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[due_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_before]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[due_before][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[due_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        search: z.string().nullable().exactOptional(),
+        in: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.enum(['title', 'description'])),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        timeframe: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'timeframe[start]': z.iso.date().nullable().exactOptional(),
+        'timeframe[end]': z.iso.date().nullable().exactOptional(),
+        confidential: z
+          .preprocess((val) => (val === 'null' ? null : val), z.stringbool().nullable())
+          .exactOptional(),
+        subscribed: z
+          .enum(['explicitly_subscribed', 'explicitly_unsubscribed'])
+          .nullable()
+          .exactOptional(),
+        parent_ids: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(
+                    z.preprocess(
+                      (val) =>
+                        typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val)
+                          ? Number(val)
+                          : val,
+                      z.number().int(),
+                    ),
+                  ),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        parent_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        include_descendant_work_items: z
+          .preprocess((val) => (val === 'null' ? null : val), z.stringbool().nullable())
+          .exactOptional(),
+        release_tag: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.string()),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        release_tag_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        crm_contact_id: z.string().nullable().exactOptional(),
+        crm_organization_id: z.string().nullable().exactOptional(),
+        not: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'not[assignee_usernames]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[author_username]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[label_name]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[milestone_title]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[milestone_wildcard_id]': z.enum(['Started', 'Upcoming']).nullable().exactOptional(),
+        'not[my_reaction_emoji]': z.string().nullable().exactOptional(),
+        'not[parent_ids]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(
+                  z.preprocess(
+                    (val) =>
+                      typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                    z.number().int(),
+                  ),
+                ),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[release_tag]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[work_item_type_ids]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(
+                  z.preprocess(
+                    (val) =>
+                      typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                    z.number().int(),
+                  ),
+                ),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[work_item_type_names]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[iteration_id]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int(),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[iteration_wildcard_id]': z.enum(['None', 'Any', 'Current']).nullable().exactOptional(),
+        'not[health_status_filter]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.enum(['on_track', 'needs_attention', 'at_risk'])),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[weight]': z.string().nullable().exactOptional(),
+        or: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'or[assignee_usernames]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'or[author_usernames]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'or[label_names]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        iteration_id: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int(),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        iteration_wildcard_id: z.enum(['None', 'Any', 'Current']).nullable().exactOptional(),
+        iteration_cadence_id: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(
+                    z.preprocess(
+                      (val) =>
+                        typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val)
+                          ? Number(val)
+                          : val,
+                      z.number().int(),
+                    ),
+                  ),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        health_status_filter: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.enum(['none', 'any', 'on_track', 'needs_attention', 'at_risk'])),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        weight: z.string().nullable().exactOptional(),
+        weight_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        custom_field: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.any()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'custom_field[custom_field_id]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int(),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'custom_field[custom_field_name]': z.string().nullable().exactOptional(),
+        'custom_field[selected_option_ids]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(
+                  z.preprocess(
+                    (val) =>
+                      typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                    z.number().int(),
+                  ),
+                ),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'custom_field[selected_option_values]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        status: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'status[id]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int(),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'status[name]': z.string().nullable().exactOptional(),
+        verification_status_widget: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'verification_status_widget[verification_status]': z
+          .enum(['passed', 'failed', 'missing'])
+          .nullable()
+          .exactOptional(),
+        progress_widget: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'progress_widget[greater_than_or_equal_to]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(0).max(100),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'progress_widget[less_than_or_equal_to]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(0).max(100),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        order_by: z
+          .enum([
+            'closed_at',
+            'escalation_status',
+            'popularity',
+            'priority',
+            'relative_position',
+            'severity',
+            'updated_at',
+            'created_at',
+            'title',
+            'health_status',
+            'label_priority',
+            'blocking_issues',
+            'milestone_due',
+            'start_date',
+            'due_date',
+            'weight',
+            'status',
+          ])
+          .nullable()
+          .default('created_at')
+          .exactOptional(),
+        sort: z.enum(['asc', 'desc']).nullable().default('desc').exactOptional(),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemBasicSchema)),
+  postApiV4ProjectsIdWorkItems: oc
+    .route({
+      method: 'POST',
+      path: '/api/v4/projects/{id}/-/work_items',
+      tags: ['Work items'],
+      summary: 'Create a work item in a project.',
+      description: 'This feature was introduced in GitLab 18.11. Create a work item in a project.',
+      successStatus: 201,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        title: z.string().nullable().meta({ description: 'Title of the work item.' }),
+        work_item_type_name: z
+          .enum([
+            'issue',
+            'incident',
+            'test_case',
+            'requirement',
+            'task',
+            'objective',
+            'key_result',
+            'epic',
+            'ticket',
+          ])
+          .nullable()
+          .meta({
+            description:
+              'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+          })
+          .exactOptional(),
+        work_item_type_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+          })
+          .exactOptional(),
+        confidential: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Whether the work item is confidential.' })
+          .exactOptional(),
+        created_at: z.iso
+          .datetime({ offset: true })
+          .nullable()
+          .meta({
+            description:
+              'Timestamp for the creation. Available only for admins and project owners.',
+          })
+          .exactOptional(),
+        features: z
+          .object({
+            description: z
+              .object({
+                description: z
+                  .string()
+                  .nullable()
+                  .meta({ description: 'Description text for the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for description feature.' })
+              .exactOptional(),
+            assignees: z
+              .object({
+                assignee_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for assignees feature.' })
+              .exactOptional(),
+            labels: z
+              .object({
+                label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for labels feature.' })
+              .exactOptional(),
+            milestone: z
+              .object({
+                milestone_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for milestone feature.' })
+              .exactOptional(),
+            hierarchy: z
+              .object({
+                parent_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the parent work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for hierarchy feature.' })
+              .exactOptional(),
+            start_and_due_date: z
+              .object({
+                start_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Start date for the work item.' })
+                  .exactOptional(),
+                due_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Due date for the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for start and due date feature.' })
+              .exactOptional(),
+            linked_items: z
+              .object({
+                work_items_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of work items to link. Maximum 30.' }),
+                link_type: z
+                  .literal('relates_to')
+                  .nullable()
+                  .default('relates_to')
+                  .meta({ description: 'Type of link. Supported values: relates_to.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for linked items feature.' })
+              .exactOptional(),
+            crm_contacts: z
+              .object({
+                contact_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for CRM contacts feature.' })
+              .exactOptional(),
+            color: z
+              .object({
+                color: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Color of the work item as a hex code (for example, "#e24329").',
+                  }),
+              })
+              .nullable()
+              .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            health_status: z
+              .object({
+                health_status: z
+                  .enum(['on_track', 'needs_attention', 'at_risk'])
+                  .nullable()
+                  .meta({
+                    description: 'Health status. Values: on_track, needs_attention, or at_risk.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for health status feature. Ultimate only.' })
+              .exactOptional(),
+            iteration: z
+              .object({
+                iteration_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the iteration to assign to the work item. Null to unset.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            weight: z
+              .object({
+                weight: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Weight of the work item. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            status: z
+              .object({
+                status_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            agent_plan: z
+              .object({
+                content: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Content of the agent plan.' })
+                  .exactOptional(),
+                readiness_score: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Readiness score of the agent plan (0-100).' })
+                  .exactOptional(),
+                readiness_score_feedback: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Markdown feedback explaining the readiness score.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for agent plan feature.' })
+              .exactOptional(),
+            custom_fields: z
+              .array(
+                z.object({
+                  custom_field_id: z
+                    .int()
+                    .nullable()
+                    .meta({ description: 'Numeric ID of the custom field.' })
+                    .exactOptional(),
+                  text_value: z
+                    .string()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with text type.' })
+                    .exactOptional(),
+                  number_value: z
+                    .number()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with number type.' })
+                    .exactOptional(),
+                  date_value: z.iso
+                    .date()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with date type.' })
+                    .exactOptional(),
+                  selected_option_ids: z
+                    .array(z.int())
+                    .nullable()
+                    .meta({
+                      description:
+                        'Numeric IDs of the selected options for custom fields with select type.',
+                    })
+                    .exactOptional(),
+                }),
+              )
+              .nullable()
+              .meta({
+                description:
+                  'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              })
+              .exactOptional(),
+          })
+          .nullable()
+          .meta({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          })
+          .exactOptional(),
+        fields: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema),
+  getApiV4GroupsIdWorkItems: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/groups/{id}/-/work_items',
+      tags: ['Work items'],
+      summary: 'List work items in a group.',
+      description:
+        'This feature was introduced in GitLab 18.10. Get a list of work items in a group.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        cursor: z.string().max(1024).nullable().exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(1).max(100),
+              )
+              .nullable()
+              .default(20),
+          )
+          .exactOptional(),
+        ids: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(
+                    z.preprocess(
+                      (val) =>
+                        typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val)
+                          ? Number(val)
+                          : val,
+                      z.number().int(),
+                    ),
+                  ),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        iids: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.string()),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        state: z.enum(['opened', 'closed', 'all']).nullable().exactOptional(),
+        work_item_type_ids: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(
+                    z.preprocess(
+                      (val) =>
+                        typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val)
+                          ? Number(val)
+                          : val,
+                      z.number().int(),
+                    ),
+                  ),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        work_item_type_names: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.string()),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        author_username: z.string().nullable().exactOptional(),
+        assignee_usernames: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.string()),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        assignee_wildcard_id: z.enum(['None', 'Any', 'Me']).nullable().exactOptional(),
+        label_name: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.string()),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        milestone_title: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        milestone_wildcard_id: z
+          .enum(['None', 'Any', 'Upcoming', 'Started'])
+          .nullable()
+          .exactOptional(),
+        my_reaction_emoji: z.string().nullable().exactOptional(),
+        created_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        created_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        updated_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        updated_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        closed_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        closed_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        due_before: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        due_after: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+        relative_date_filters: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[created_after]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[created_after][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[created_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[created_before]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[created_before][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[created_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_after]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[updated_after][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[updated_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_before]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[updated_before][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[updated_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_after]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[closed_after][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[closed_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_before]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[closed_before][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[closed_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_after]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[due_after][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[due_after][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_before]': z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'relative_date_filters[due_before][amount]': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(-9999).max(9999),
+        ),
+        'relative_date_filters[due_before][unit]': z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        search: z.string().nullable().exactOptional(),
+        in: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.enum(['title', 'description'])),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        timeframe: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'timeframe[start]': z.iso.date().nullable().exactOptional(),
+        'timeframe[end]': z.iso.date().nullable().exactOptional(),
+        confidential: z
+          .preprocess((val) => (val === 'null' ? null : val), z.stringbool().nullable())
+          .exactOptional(),
+        subscribed: z
+          .enum(['explicitly_subscribed', 'explicitly_unsubscribed'])
+          .nullable()
+          .exactOptional(),
+        parent_ids: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(
+                    z.preprocess(
+                      (val) =>
+                        typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val)
+                          ? Number(val)
+                          : val,
+                      z.number().int(),
+                    ),
+                  ),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        parent_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        include_descendant_work_items: z
+          .preprocess((val) => (val === 'null' ? null : val), z.stringbool().nullable())
+          .exactOptional(),
+        release_tag: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.string()),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        release_tag_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        crm_contact_id: z.string().nullable().exactOptional(),
+        crm_organization_id: z.string().nullable().exactOptional(),
+        not: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'not[assignee_usernames]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[author_username]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[label_name]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[milestone_title]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[milestone_wildcard_id]': z.enum(['Started', 'Upcoming']).nullable().exactOptional(),
+        'not[my_reaction_emoji]': z.string().nullable().exactOptional(),
+        'not[parent_ids]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(
+                  z.preprocess(
+                    (val) =>
+                      typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                    z.number().int(),
+                  ),
+                ),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[release_tag]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[work_item_type_ids]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(
+                  z.preprocess(
+                    (val) =>
+                      typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                    z.number().int(),
+                  ),
+                ),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[work_item_type_names]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[iteration_id]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int(),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[iteration_wildcard_id]': z.enum(['None', 'Any', 'Current']).nullable().exactOptional(),
+        'not[health_status_filter]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.enum(['on_track', 'needs_attention', 'at_risk'])),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'not[weight]': z.string().nullable().exactOptional(),
+        or: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'or[assignee_usernames]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'or[author_usernames]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'or[label_names]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        iteration_id: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int(),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        iteration_wildcard_id: z.enum(['None', 'Any', 'Current']).nullable().exactOptional(),
+        iteration_cadence_id: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(
+                    z.preprocess(
+                      (val) =>
+                        typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val)
+                          ? Number(val)
+                          : val,
+                      z.number().int(),
+                    ),
+                  ),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        health_status_filter: z
+          .preprocess(
+            (val) => {
+              if (typeof val !== 'string') return val
+              const text = val
+              return text === '' ? [] : text.split(',')
+            },
+            z.preprocess(
+              (val) => (val === 'null' ? null : val),
+              z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.enum(['none', 'any', 'on_track', 'needs_attention', 'at_risk'])),
+                )
+                .nullable(),
+            ),
+          )
+          .exactOptional(),
+        weight: z.string().nullable().exactOptional(),
+        weight_wildcard_id: z.enum(['None', 'Any']).nullable().exactOptional(),
+        custom_field: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.any()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'custom_field[custom_field_id]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int(),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'custom_field[custom_field_name]': z.string().nullable().exactOptional(),
+        'custom_field[selected_option_ids]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(
+                  z.preprocess(
+                    (val) =>
+                      typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                    z.number().int(),
+                  ),
+                ),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'custom_field[selected_option_values]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                z.array(z.string()),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        status: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'status[id]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int(),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'status[name]': z.string().nullable().exactOptional(),
+        verification_status_widget: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'verification_status_widget[verification_status]': z
+          .enum(['passed', 'failed', 'missing'])
+          .nullable()
+          .exactOptional(),
+        progress_widget: z
+          .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+          .exactOptional(),
+        'progress_widget[greater_than_or_equal_to]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(0).max(100),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        'progress_widget[less_than_or_equal_to]': z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.number().int().min(0).max(100),
+              )
+              .nullable(),
+          )
+          .exactOptional(),
+        order_by: z
+          .enum([
+            'closed_at',
+            'escalation_status',
+            'popularity',
+            'priority',
+            'relative_position',
+            'severity',
+            'updated_at',
+            'created_at',
+            'title',
+            'health_status',
+            'label_priority',
+            'blocking_issues',
+            'milestone_due',
+            'start_date',
+            'due_date',
+            'weight',
+            'status',
+          ])
+          .nullable()
+          .default('created_at')
+          .exactOptional(),
+        sort: z.enum(['asc', 'desc']).nullable().default('desc').exactOptional(),
+        fields: z.string().nullable().exactOptional(),
+        features: z.string().nullable().exactOptional(),
+        include_ancestors: z
+          .preprocess((val) => (val === 'null' ? null : val), z.stringbool().nullable())
+          .exactOptional(),
+        include_descendants: z
+          .preprocess((val) => (val === 'null' ? null : val), z.stringbool().nullable())
+          .exactOptional(),
+        include_archived: z
+          .preprocess(
+            (val) => (val === 'null' ? null : val),
+            z.stringbool().nullable().default(false),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesWorkItemBasicSchema)),
+  postApiV4GroupsIdWorkItems: oc
+    .route({
+      method: 'POST',
+      path: '/api/v4/groups/{id}/-/work_items',
+      tags: ['Work items'],
+      summary: 'Create a work item in a group.',
+      description: 'This feature was introduced in GitLab 18.11. Create a work item in a group.',
+      successStatus: 201,
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        title: z.string().nullable().meta({ description: 'Title of the work item.' }),
+        work_item_type_name: z
+          .enum([
+            'issue',
+            'incident',
+            'test_case',
+            'requirement',
+            'task',
+            'objective',
+            'key_result',
+            'epic',
+            'ticket',
+          ])
+          .nullable()
+          .meta({
+            description:
+              'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+          })
+          .exactOptional(),
+        work_item_type_id: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+          })
+          .exactOptional(),
+        confidential: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Whether the work item is confidential.' })
+          .exactOptional(),
+        created_at: z.iso
+          .datetime({ offset: true })
+          .nullable()
+          .meta({
+            description:
+              'Timestamp for the creation. Available only for admins and project owners.',
+          })
+          .exactOptional(),
+        features: z
+          .object({
+            description: z
+              .object({
+                description: z
+                  .string()
+                  .nullable()
+                  .meta({ description: 'Description text for the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for description feature.' })
+              .exactOptional(),
+            assignees: z
+              .object({
+                assignee_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of users to assign to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for assignees feature.' })
+              .exactOptional(),
+            labels: z
+              .object({
+                label_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of labels to add to the work item. Maximum 30.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for labels feature.' })
+              .exactOptional(),
+            milestone: z
+              .object({
+                milestone_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the milestone to assign. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for milestone feature.' })
+              .exactOptional(),
+            hierarchy: z
+              .object({
+                parent_id: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'ID of the parent work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for hierarchy feature.' })
+              .exactOptional(),
+            start_and_due_date: z
+              .object({
+                start_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Start date for the work item.' })
+                  .exactOptional(),
+                due_date: z.iso
+                  .date()
+                  .nullable()
+                  .meta({ description: 'Due date for the work item.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for start and due date feature.' })
+              .exactOptional(),
+            linked_items: z
+              .object({
+                work_items_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of work items to link. Maximum 30.' }),
+                link_type: z
+                  .literal('relates_to')
+                  .nullable()
+                  .default('relates_to')
+                  .meta({ description: 'Type of link. Supported values: relates_to.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for linked items feature.' })
+              .exactOptional(),
+            crm_contacts: z
+              .object({
+                contact_ids: z
+                  .array(z.int())
+                  .nullable()
+                  .meta({ description: 'IDs of CRM contacts to set on the work item.' }),
+              })
+              .nullable()
+              .meta({ description: 'Input for CRM contacts feature.' })
+              .exactOptional(),
+            color: z
+              .object({
+                color: z
+                  .string()
+                  .nullable()
+                  .meta({
+                    description: 'Color of the work item as a hex code (for example, "#e24329").',
+                  }),
+              })
+              .nullable()
+              .meta({ description: 'Input for color feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            health_status: z
+              .object({
+                health_status: z
+                  .enum(['on_track', 'needs_attention', 'at_risk'])
+                  .nullable()
+                  .meta({
+                    description: 'Health status. Values: on_track, needs_attention, or at_risk.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for health status feature. Ultimate only.' })
+              .exactOptional(),
+            iteration: z
+              .object({
+                iteration_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description: 'ID of the iteration to assign to the work item. Null to unset.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for iteration feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            weight: z
+              .object({
+                weight: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Weight of the work item. Null to unset.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for weight feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            status: z
+              .object({
+                status_id: z
+                  .int()
+                  .nullable()
+                  .meta({
+                    description:
+                      'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                  })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for status feature. Premium and Ultimate only.' })
+              .exactOptional(),
+            agent_plan: z
+              .object({
+                content: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Content of the agent plan.' })
+                  .exactOptional(),
+                readiness_score: z
+                  .int()
+                  .nullable()
+                  .meta({ description: 'Readiness score of the agent plan (0-100).' })
+                  .exactOptional(),
+                readiness_score_feedback: z
+                  .string()
+                  .max(131072)
+                  .nullable()
+                  .meta({ description: 'Markdown feedback explaining the readiness score.' })
+                  .exactOptional(),
+              })
+              .nullable()
+              .meta({ description: 'Input for agent plan feature.' })
+              .exactOptional(),
+            custom_fields: z
+              .array(
+                z.object({
+                  custom_field_id: z
+                    .int()
+                    .nullable()
+                    .meta({ description: 'Numeric ID of the custom field.' })
+                    .exactOptional(),
+                  text_value: z
+                    .string()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with text type.' })
+                    .exactOptional(),
+                  number_value: z
+                    .number()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with number type.' })
+                    .exactOptional(),
+                  date_value: z.iso
+                    .date()
+                    .nullable()
+                    .meta({ description: 'Value for custom fields with date type.' })
+                    .exactOptional(),
+                  selected_option_ids: z
+                    .array(z.int())
+                    .nullable()
+                    .meta({
+                      description:
+                        'Numeric IDs of the selected options for custom fields with select type.',
+                    })
+                    .exactOptional(),
+                }),
+              )
+              .nullable()
+              .meta({
+                description:
+                  'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              })
+              .exactOptional(),
+          })
+          .nullable()
+          .meta({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          })
+          .exactOptional(),
+        fields: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema),
   getApiV4WebCommitsPublicKey: oc.route({
     method: 'GET',
     path: '/api/v4/web_commits/public_key',
@@ -27745,7 +35194,7 @@ export const contract = {
       tags: ['Repositories'],
       summary: 'Compare branches, tags, or commits',
       description:
-        'Compares branches, tags, or commits. Retrieves the differences between two branches, tags, or commits in a specified project. This endpoint can be accessed without authentication if the repository is publicly accessible. When `compare_timeout` is `true`, the comparison exceeded size limits: the `commits` array is still complete, but the `diffs` array might be incomplete, and individual diff objects might have empty `diff` strings. This endpoint is rate-limited for each authenticated user, and for each IP address for unauthenticated requests. On GitLab Self-Managed and GitLab Dedicated, an administrator can change these limits in the application settings.',
+        'Compares branches, tags, or commits. Retrieves the differences between two branches, tags, or commits in a specified project. This endpoint can be accessed without authentication if the repository is publicly accessible. For unauthenticated requests, the `commits` array contains at most the 100 most recent commits in the range. Authenticate to retrieve all commits. This commit limit is behind a feature flag named `compare_api_anonymous_commits_limit`, disabled by default. When `compare_timeout` is `true`, the comparison exceeded size limits: the `commits` array is still complete, but the `diffs` array might be incomplete, and individual diff objects might have empty `diff` strings. If computing the diff times out in Gitaly, the endpoint returns `503 Service Unavailable` with a `Retry-After` header. Requests for the same comparison return `503` without recomputing the diff until the `Retry-After` period has passed. This behavior is behind a feature flag named `compare_api_diff_timeout_cache`, disabled by default. This endpoint is rate-limited for each authenticated user, and for each IP address for unauthenticated requests. On GitLab Self-Managed and GitLab Dedicated, an administrator can change these limits in the application settings. On GitLab.com, each user can make 5,000 requests every minute, and unauthenticated requests are limited to 100 requests every minute for each IP address. On GitLab Self-Managed and GitLab Dedicated, the limits are off by default. These rate limits are behind a feature flag named `compare_api_rate_limit`, disabled by default. On GitLab.com, requests also count toward the general limit of 2,000 requests every minute for each user, which applies whether or not the flag is enabled.',
     })
     .input(
       z.object({
@@ -29491,7 +36940,7 @@ export const contract = {
       tags: ['Protected branches'],
       summary: 'Protect repository branches',
       description:
-        'Protects a specified repository branch or several project repository branches using a wildcard protected branch. You can set multiple access levels for `allowed_to_push` and `allowed_to_merge`. The most permissive access level determines who can perform the action. Do not include `id` in the `allowed_to_push`, `allowed_to_merge`, or `allowed_to_unprotect` arrays. An `id` that does not match an existing record returns `404 Not Found`. Unlike the UI, the API does not clear other access levels when an element sets `access_level` to `0` (No access).',
+        "Protects a specified repository branch or several project repository branches using a wildcard protected branch. By default, GitLab protects a project's default branch when the branch is created, based on the initial default branch protection settings. To change an existing protection, update the protected branch instead. You can set multiple access levels for `allowed_to_push` and `allowed_to_merge`. The most permissive access level determines who can perform the action. Do not include `id` in the `allowed_to_push`, `allowed_to_merge`, or `allowed_to_unprotect` arrays. An `id` that does not match an existing record returns `404 Not Found`. Unlike the UI, the API does not clear other access levels when an element sets `access_level` to `0` (No access).",
       successStatus: 201,
     })
     .input(
@@ -38046,7 +45495,8 @@ export const contract = {
       path: '/api/v4/projects/{id}/merge_requests/{merge_request_iid}/versions/{version_id}',
       tags: ['Merge requests'],
       summary: 'Retrieve a merge request diff version',
-      description: 'Retrieves a merge request diff version.',
+      description:
+        'Retrieves a merge request diff version. Requests count toward the merge request diff read rate limit. By default, the limit is 300 requests every minute for each user or IP address, set by the `merge_requests_read_diffs_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_read_diffs_rate_limit_enforce`, disabled by default.',
     })
     .input(
       z.object({
@@ -38142,7 +45592,7 @@ export const contract = {
       tags: ['Merge request approvals'],
       summary: 'Approve merge request',
       description:
-        'Approves a specified merge request. The currently authenticated user must be an eligible approver. The `sha` parameter ensures you are approving the current version of the merge request. If defined, the value must match the merge request’s HEAD commit SHA, and the diff must not have changed since a version with that SHA, for example after a target branch change. Otherwise returns a `409 Conflict` response. An approval sent immediately after the merge request is created can come before its commit is processed, and a new commit can then reset the approval. To avoid this, wait until `detailed_merge_status` is not `checking` or `approvals_syncing` and the merge request diff has a `patch_id_sha`, or send `sha`. With `sha`, GitLab records the approved version even before a diff exists, so a later push does not reset the approval. The response has the same attributes as retrieving the approval state, which depend on the edition.',
+        'Approves a specified merge request. The currently authenticated user must be an eligible approver. The `sha` parameter ensures you are approving the current version of the merge request. If defined, the value must match the merge request’s HEAD commit SHA, and the diff must not have changed since a version with that SHA, for example after a target branch change. Otherwise returns a `409 Conflict` response. If the diff changed since a version with that SHA, wait for the next commit to the source branch, or review the current diff and approve without `sha`. An approval sent immediately after the merge request is created can come before its commit is processed, and a new commit can then reset the approval. To avoid this, wait until `detailed_merge_status` is not `checking` or `approvals_syncing` and the merge request diff has a `patch_id_sha`, or send `sha`. With `sha`, GitLab records the approved version even before a diff exists, so a later push does not reset the approval. The response has the same attributes as retrieving the approval state, which depend on the edition.',
       successStatus: 201,
     })
     .input(
@@ -39590,7 +47040,8 @@ export const contract = {
       path: '/api/v4/projects/{id}/merge_requests/{merge_request_iid}',
       tags: ['Merge requests'],
       summary: 'Update a merge request',
-      description: 'Updates a merge request for a specified project.',
+      description:
+        'Updates a merge request for a specified project. By default, this endpoint has a rate limit of 600 requests every minute for each user, set by the `merge_requests_update_limit` application setting. The limit is shared with other ways of updating merge requests, like GraphQL and the UI. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_update_rate_limit`, disabled by default. The `lock_version` check covers only the title and description. Changes to other attributes, like labels or reviewers, do not cause a conflict. When a request returns `409 Conflict`, label and state changes in the same request might already be applied. Retrieve the merge request again and retry with the new `lock_version`.',
     })
     .input(
       z.object({
@@ -39995,7 +47446,7 @@ export const contract = {
       tags: ['Merge requests'],
       summary: 'Retrieve merge request changes',
       description:
-        'Retrieves changes for a specified merge request. The diffs have the same size limits as other diffs returned by the API or shown in the UI. When the limits affect the results, the `overflow` field is `true`. Deprecated in GitLab 15.7 and scheduled for removal in API v5. Use GET /projects/:id/merge_requests/:merge_request_iid/diffs instead.',
+        'Retrieves changes for a specified merge request. The diffs have the same size limits as other diffs returned by the API or shown in the UI. When the limits affect the results, the `overflow` field is `true`. Requests count toward the merge request diff read rate limit. By default, the limit is 300 requests every minute for each user or IP address, set by the `merge_requests_read_diffs_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_read_diffs_rate_limit_enforce`, disabled by default. Deprecated in GitLab 15.7 and scheduled for removal in API v5. Use GET /projects/:id/merge_requests/:merge_request_iid/diffs instead.',
       deprecated: true,
     })
     .input(
@@ -40028,7 +47479,7 @@ export const contract = {
       tags: ['Merge requests'],
       summary: 'List all merge request diffs',
       description:
-        'Lists all merge request diffs. This endpoint is subject to merge request diff limits. Merge requests that exceed the diff limits return limited results.',
+        'Lists all merge request diffs. This endpoint is subject to merge request diff limits. Merge requests that exceed the diff limits return limited results. Requests count toward the merge request diff read rate limit. By default, the limit is 300 requests every minute for each user or IP address, set by the `merge_requests_read_diffs_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_read_diffs_rate_limit_enforce`, disabled by default.',
     })
     .input(
       z.object({
@@ -40085,7 +47536,8 @@ export const contract = {
       path: '/api/v4/projects/{id}/merge_requests/{merge_request_iid}/raw_diffs',
       tags: ['Merge requests'],
       summary: 'Retrieve merge request raw diffs',
-      description: 'Retrieves the raw diffs of the files changed in a merge request.',
+      description:
+        'Retrieves the raw diffs of the files changed in a merge request. Requests count toward the merge request diff read rate limit. By default, the limit is 300 requests every minute for each user or IP address, set by the `merge_requests_read_diffs_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_read_diffs_rate_limit_enforce`, disabled by default.',
     })
     .input(
       z.object({
@@ -40327,7 +47779,7 @@ export const contract = {
       tags: ['Merge requests'],
       summary: 'Rebase a merge request',
       description:
-        'Rebases a merge request. Automatically rebases the `source_branch` of the merge request against its `target_branch`. The rebase runs asynchronously. To check its status, poll the retrieve merge request endpoint with `include_rebase_in_progress` set to `true`. While the rebase runs, `rebase_in_progress` is `true`. When it ends, `rebase_in_progress` is `false`, and `merge_error` holds the error if the rebase failed.',
+        'Rebases a merge request. Automatically rebases the `source_branch` of the merge request against its `target_branch`. The rebase runs asynchronously. To check its status, poll the retrieve merge request endpoint with `include_rebase_in_progress` set to `true`. While the rebase runs, `rebase_in_progress` is `true`. When it ends, `rebase_in_progress` is `false`, and `merge_error` holds the error if the rebase failed. By default, this endpoint has a rate limit of 30 requests every minute for each user, set by the `merge_requests_rebase_limit` application setting. Rebases from the UI and the `/rebase` quick action count toward the same limit. Set the limit to `0` to turn it off. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_rebase_rate_limit`, disabled by default.',
       successStatus: 202,
       successDescription: 'Accepted',
     })
@@ -46981,15 +54433,15 @@ export const contract = {
           .boolean()
           .nullable()
           .meta({
-            description:
-              'Verify Jira issues referenced in commit messages exist before allowing the push.',
+            description: 'Check commits against the selected rules before allowing the push.',
           })
           .exactOptional(),
         jira_exists_check_enabled: z
           .boolean()
           .nullable()
           .meta({
-            description: 'Verify the Jira issues referenced in commit messages exist in Jira.',
+            description:
+              'Require every commit message to reference a Jira issue that exists in Jira.',
           })
           .exactOptional(),
         jira_assignee_check_enabled: z
@@ -46997,18 +54449,24 @@ export const contract = {
           .nullable()
           .meta({
             description:
-              'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+              'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
           })
           .exactOptional(),
         jira_status_check_enabled: z
           .boolean()
           .nullable()
-          .meta({ description: 'Verify the status of Jira issues referenced in commit messages.' })
+          .meta({
+            description:
+              'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+          })
           .exactOptional(),
         jira_allowed_statuses_as_string: z
           .string()
           .nullable()
-          .meta({ description: 'Comma-separated list of allowed Jira issue statuses.' })
+          .meta({
+            description:
+              'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+          })
           .exactOptional(),
         comment_on_event_enabled: z
           .boolean()
@@ -48488,6 +55946,11 @@ export const contract = {
             description:
               'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
           })
+          .exactOptional(),
+        disable_link_previews: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Send notifications without link previews.' })
           .exactOptional(),
         push_events: z
           .boolean()
@@ -50943,15 +58406,15 @@ export const contract = {
           .boolean()
           .nullable()
           .meta({
-            description:
-              'Verify Jira issues referenced in commit messages exist before allowing the push.',
+            description: 'Check commits against the selected rules before allowing the push.',
           })
           .exactOptional(),
         jira_exists_check_enabled: z
           .boolean()
           .nullable()
           .meta({
-            description: 'Verify the Jira issues referenced in commit messages exist in Jira.',
+            description:
+              'Require every commit message to reference a Jira issue that exists in Jira.',
           })
           .exactOptional(),
         jira_assignee_check_enabled: z
@@ -50959,18 +58422,24 @@ export const contract = {
           .nullable()
           .meta({
             description:
-              'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+              'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
           })
           .exactOptional(),
         jira_status_check_enabled: z
           .boolean()
           .nullable()
-          .meta({ description: 'Verify the status of Jira issues referenced in commit messages.' })
+          .meta({
+            description:
+              'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+          })
           .exactOptional(),
         jira_allowed_statuses_as_string: z
           .string()
           .nullable()
-          .meta({ description: 'Comma-separated list of allowed Jira issue statuses.' })
+          .meta({
+            description:
+              'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+          })
           .exactOptional(),
         comment_on_event_enabled: z
           .boolean()
@@ -52450,6 +59919,11 @@ export const contract = {
             description:
               'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
           })
+          .exactOptional(),
+        disable_link_previews: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Send notifications without link previews.' })
           .exactOptional(),
         push_events: z
           .boolean()
@@ -54905,15 +62379,15 @@ export const contract = {
           .boolean()
           .nullable()
           .meta({
-            description:
-              'Verify Jira issues referenced in commit messages exist before allowing the push.',
+            description: 'Check commits against the selected rules before allowing the push.',
           })
           .exactOptional(),
         jira_exists_check_enabled: z
           .boolean()
           .nullable()
           .meta({
-            description: 'Verify the Jira issues referenced in commit messages exist in Jira.',
+            description:
+              'Require every commit message to reference a Jira issue that exists in Jira.',
           })
           .exactOptional(),
         jira_assignee_check_enabled: z
@@ -54921,18 +62395,24 @@ export const contract = {
           .nullable()
           .meta({
             description:
-              'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+              'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
           })
           .exactOptional(),
         jira_status_check_enabled: z
           .boolean()
           .nullable()
-          .meta({ description: 'Verify the status of Jira issues referenced in commit messages.' })
+          .meta({
+            description:
+              'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+          })
           .exactOptional(),
         jira_allowed_statuses_as_string: z
           .string()
           .nullable()
-          .meta({ description: 'Comma-separated list of allowed Jira issue statuses.' })
+          .meta({
+            description:
+              'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+          })
           .exactOptional(),
         comment_on_event_enabled: z
           .boolean()
@@ -56412,6 +63892,11 @@ export const contract = {
             description:
               'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
           })
+          .exactOptional(),
+        disable_link_previews: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Send notifications without link previews.' })
           .exactOptional(),
         push_events: z
           .boolean()
@@ -59297,7 +66782,7 @@ export const contract = {
       tags: ['Files'],
       summary: 'Retrieve file blame history from a repository',
       description:
-        'Retrieves blame history for a specified file in a repository. Each blame range contains lines and their corresponding commit information. This endpoint is rate-limited for each authenticated user for a given project, and for each IP address for unauthenticated requests. On GitLab Self-Managed and GitLab Dedicated, an administrator can change these limits in the application settings. The default limits are 400 requests every minute for each user and project, set by `project_repositories_blame_limit`, and 400 requests every minute for each IP address, set by `project_repositories_blame_unauthenticated_limit`. A limit of `0` disables it. `HEAD` requests do not count toward these limits. The GraphQL `blame` field on `RepositoryBlob` shares these limits.',
+        'Retrieves blame history for a specified file in a repository. Each blame range contains lines and their corresponding commit information. For files larger than 300 MiB, this endpoint does not return the `X-Gitlab-Content-Sha256` header. This size limit is behind a feature flag named `files_api_content_sha_size_cap`, disabled by default. This endpoint is rate-limited for each authenticated user for a given project, and for each IP address for unauthenticated requests. On GitLab Self-Managed and GitLab Dedicated, an administrator can change these limits in the application settings. The default limits are 400 requests every minute for each user and project, set by `project_repositories_blame_limit`, and 400 requests every minute for each IP address, set by `project_repositories_blame_unauthenticated_limit`. A limit of `0` disables it. `HEAD` requests do not count toward these limits. The GraphQL `blame` field on `RepositoryBlob` shares these limits.',
     })
     .input(
       z.object({
@@ -64663,7 +72148,8 @@ export const contract = {
       path: '/api/v4/projects/{id}/repository/commits',
       tags: ['Commits'],
       summary: 'List all repository commits',
-      description: 'Lists all commits for a specified project repository.',
+      description:
+        'Lists all commits for a specified project repository. Requests that use the `with_stats` or `all` parameter are rate-limited for each user, or for each IP address for unauthenticated requests. A request with `with_stats` counts as the number of commits returned, and a request that uses `all` counts as `3` more. The default limit is 5,000 every minute, set by the `project_repository_commits_api_limit` application setting. A limit of `0` disables it. This rate limit is behind a feature flag named `rate_limit_project_repository_commits_api`, disabled by default.',
     })
     .input(
       z.object({
@@ -65087,7 +72573,8 @@ export const contract = {
       path: '/api/v4/projects/{id}/repository/commits/{sha}/merge_requests',
       tags: ['Commits'],
       summary: 'List all merge requests associated with a commit',
-      description: 'Lists all merge requests associated with a specified commit.',
+      description:
+        'Lists all merge requests associated with a specified commit. A merge request is associated with a commit when the commit is in the latest diff version of the merge request, when the commit is the merge commit or squash commit of the merge request, or when GitLab created the commit by rebasing the merge request before the merge. The response can include more than one merge request and does not identify which one first introduced the commit. To return only merged merge requests, set `state` to `merged`.',
     })
     .input(
       z.object({
@@ -71240,7 +78727,7 @@ export const contract = {
       tags: ['Branches'],
       summary: 'Delete all merged branches',
       description:
-        'Deletes all branches that are merged into the default branch for a project. Protected branches are not deleted.',
+        'Deletes all branches that are merged into the default branch for a project. Protected branches are not deleted. This endpoint is rate-limited for each user. On GitLab.com, each user can make 60 requests every minute. The limit is shared with deleting merged branches in the UI. An administrator can change the limit with the `delete_merged_branches_limit` application setting. This rate limit is behind a feature flag named `delete_merged_branches_rate_limit`, disabled by default.',
       successStatus: 202,
       successDescription: '202 Accepted',
     })

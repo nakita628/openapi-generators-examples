@@ -2445,7 +2445,7 @@ export const ProcurementCostBudgetCreateRequestSchema = (() => {
   ]).check(
     Schema.makeFilter((input) =>
       ['period_from_date', 'period_to_date', 'quantity', 'unit_price', 'deal_line_type_id'].every(
-        (key) => key in input,
+        (key) => Object.hasOwn(input, key),
       ),
     ),
     Schema.makeFilter((input) => Object.keys(input).every((key) => ['type'].includes(key))),
@@ -2528,7 +2528,9 @@ export const BasicCostBudgetCreateRequestSchema = (() => {
     [Schema.Record(Schema.String, Schema.Unknown)],
   ).check(
     Schema.makeFilter((input) =>
-      ['period_from_date', 'period_to_date', 'amount_excluding_tax'].every((key) => key in input),
+      ['period_from_date', 'period_to_date', 'amount_excluding_tax'].every((key) =>
+        Object.hasOwn(input, key),
+      ),
     ),
   )
   const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type & typeof M2.Type =>

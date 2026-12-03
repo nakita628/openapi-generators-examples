@@ -141,10 +141,10 @@ export const AssignedRoleDetailsSchema = z
       .union([z.string(), z.null()])
       .meta({ description: 'Identifier of the actor who created the role.' }),
     created_by_user_obj: z
-      .union([z.any(), z.null()])
+      .union([z.looseObject({}), z.null()])
       .meta({ description: 'User details for the actor that created the role, when available.' }),
     metadata: z
-      .union([z.any(), z.null()])
+      .union([z.looseObject({}), z.null()])
       .meta({ description: 'Arbitrary metadata stored on the role.' }),
     assignment_sources: z
       .union([
@@ -222,7 +222,7 @@ export const AssistantToolsFileSearchSchema = z.object({
 export type AssistantToolsFileSearchSchema = z.infer<typeof AssistantToolsFileSearchSchema>
 
 export const FunctionParametersSchema = z
-  .any()
+  .looseObject({})
   .meta({
     description:
       'The parameters the functions accepts, described as a JSON Schema object. See the [guide](https://developers.openai.com/api/docs/guides/function-calling) for examples, and the [JSON Schema reference](https://json-schema.org/understanding-json-schema/) for documentation about the format.\n\nOmitting `parameters` defines a function with an empty parameter list.',
@@ -304,7 +304,7 @@ export const ResponseFormatJsonObjectSchema = z
 export type ResponseFormatJsonObjectSchema = z.infer<typeof ResponseFormatJsonObjectSchema>
 
 export const ResponseFormatJsonSchemaSchemaSchema = z
-  .any()
+  .looseObject({})
   .meta({
     description:
       'The schema for the response format, described as a JSON Schema object.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
@@ -2500,22 +2500,13 @@ export type OciExternalStorageProviderResponseSchema = z.infer<
 >
 
 export const ProviderSchema = z.xor([
-  z.intersection(
-    AwsExternalStorageProviderResponseSchema,
-    z.object({ type: z.literal('AwsExternalStorageProviderResponse') }),
-  ),
+  z.intersection(AwsExternalStorageProviderResponseSchema, z.object({ type: z.literal('aws') })),
   z.intersection(
     AzureExternalStorageProviderResponseSchema,
-    z.object({ type: z.literal('AzureExternalStorageProviderResponse') }),
+    z.object({ type: z.literal('azure') }),
   ),
-  z.intersection(
-    GcpExternalStorageProviderResponseSchema,
-    z.object({ type: z.literal('GcpExternalStorageProviderResponse') }),
-  ),
-  z.intersection(
-    OciExternalStorageProviderResponseSchema,
-    z.object({ type: z.literal('OciExternalStorageProviderResponse') }),
-  ),
+  z.intersection(GcpExternalStorageProviderResponseSchema, z.object({ type: z.literal('gcp') })),
+  z.intersection(OciExternalStorageProviderResponseSchema, z.object({ type: z.literal('oci') })),
 ])
 
 export type ProviderSchema = z.infer<typeof ProviderSchema>
@@ -3711,7 +3702,7 @@ export const ChatCompletionAllowedToolsSchema = z
     tools: z
       .array(
         z
-          .any()
+          .looseObject({})
           .meta({ description: 'A tool definition that the model should be allowed to call.\n' }),
       )
       .meta({
@@ -3826,11 +3817,11 @@ export const ChatCompletionMessageToolCallsSchema = z
     z.xor([
       z.intersection(
         ChatCompletionMessageToolCallSchema,
-        z.object({ type: z.literal('ChatCompletionMessageToolCall') }),
+        z.object({ type: z.literal('function') }),
       ),
       z.intersection(
         ChatCompletionMessageCustomToolCallSchema,
-        z.object({ type: z.literal('ChatCompletionMessageCustomToolCall') }),
+        z.object({ type: z.literal('custom') }),
       ),
     ]),
   )
@@ -4146,24 +4137,18 @@ export const ChatCompletionModerationSchema = z
       .xor([
         z.intersection(
           ChatCompletionModerationResultsSchema,
-          z.object({ type: z.literal('ChatCompletionModerationResults') }),
+          z.object({ type: z.literal('moderation_results') }),
         ),
-        z.intersection(
-          ChatCompletionModerationErrorSchema,
-          z.object({ type: z.literal('ChatCompletionModerationError') }),
-        ),
+        z.intersection(ChatCompletionModerationErrorSchema, z.object({ type: z.literal('error') })),
       ])
       .meta({ description: 'Moderation for the request input.' }),
     output: z
       .xor([
         z.intersection(
           ChatCompletionModerationResultsSchema,
-          z.object({ type: z.literal('ChatCompletionModerationResults') }),
+          z.object({ type: z.literal('moderation_results') }),
         ),
-        z.intersection(
-          ChatCompletionModerationErrorSchema,
-          z.object({ type: z.literal('ChatCompletionModerationError') }),
-        ),
+        z.intersection(ChatCompletionModerationErrorSchema, z.object({ type: z.literal('error') })),
       ])
       .meta({ description: 'Moderation for the generated output.' }),
   })
@@ -4460,11 +4445,11 @@ export type ChatCompletionRequestMessageContentPartRefusalSchema = z.infer<
 export const ChatCompletionRequestAssistantMessageContentPartSchema = z.xor([
   z.intersection(
     ChatCompletionRequestMessageContentPartTextSchema,
-    z.object({ type: z.literal('ChatCompletionRequestMessageContentPartText') }),
+    z.object({ type: z.literal('text') }),
   ),
   z.intersection(
     ChatCompletionRequestMessageContentPartRefusalSchema,
-    z.object({ type: z.literal('ChatCompletionRequestMessageContentPartRefusal') }),
+    z.object({ type: z.literal('refusal') }),
   ),
 ])
 
@@ -4810,27 +4795,18 @@ export type ChatCompletionRequestToolMessageSchema = z.infer<
 export const ChatCompletionRequestMessageSchema = z.xor([
   z.intersection(
     ChatCompletionRequestDeveloperMessageSchema,
-    z.object({ role: z.literal('ChatCompletionRequestDeveloperMessage') }),
+    z.object({ role: z.literal('developer') }),
   ),
-  z.intersection(
-    ChatCompletionRequestSystemMessageSchema,
-    z.object({ role: z.literal('ChatCompletionRequestSystemMessage') }),
-  ),
-  z.intersection(
-    ChatCompletionRequestUserMessageSchema,
-    z.object({ role: z.literal('ChatCompletionRequestUserMessage') }),
-  ),
+  z.intersection(ChatCompletionRequestSystemMessageSchema, z.object({ role: z.literal('system') })),
+  z.intersection(ChatCompletionRequestUserMessageSchema, z.object({ role: z.literal('user') })),
   z.intersection(
     ChatCompletionRequestAssistantMessageSchema,
-    z.object({ role: z.literal('ChatCompletionRequestAssistantMessage') }),
+    z.object({ role: z.literal('assistant') }),
   ),
-  z.intersection(
-    ChatCompletionRequestToolMessageSchema,
-    z.object({ role: z.literal('ChatCompletionRequestToolMessage') }),
-  ),
+  z.intersection(ChatCompletionRequestToolMessageSchema, z.object({ role: z.literal('tool') })),
   z.intersection(
     ChatCompletionRequestFunctionMessageSchema,
-    z.object({ role: z.literal('ChatCompletionRequestFunctionMessage') }),
+    z.object({ role: z.literal('function') }),
   ),
 ])
 
@@ -5007,13 +4983,10 @@ export type StaticChunkingStrategyRequestParamSchema = z.infer<
 
 export const ChunkingStrategyRequestParamSchema = z
   .xor([
-    z.intersection(
-      AutoChunkingStrategyRequestParamSchema,
-      z.object({ type: z.literal('AutoChunkingStrategyRequestParam') }),
-    ),
+    z.intersection(AutoChunkingStrategyRequestParamSchema, z.object({ type: z.literal('auto') })),
     z.intersection(
       StaticChunkingStrategyRequestParamSchema,
-      z.object({ type: z.literal('StaticChunkingStrategyRequestParam') }),
+      z.object({ type: z.literal('static') }),
     ),
   ])
   .meta({
@@ -5121,11 +5094,11 @@ export const AutoCodeInterpreterToolParamSchema = z
       .xor([
         z.intersection(
           ContainerNetworkPolicyDisabledParamSchema,
-          z.object({ type: z.literal('ContainerNetworkPolicyDisabledParam') }),
+          z.object({ type: z.literal('disabled') }),
         ),
         z.intersection(
           ContainerNetworkPolicyAllowlistParamSchema,
-          z.object({ type: z.literal('ContainerNetworkPolicyAllowlistParam') }),
+          z.object({ type: z.literal('allowlist') }),
         ),
       ])
       .meta({ description: 'Network access policy for the container.' })
@@ -5221,13 +5194,10 @@ export const CodeInterpreterToolCallSchema = z
       z
         .array(
           z.xor([
-            z.intersection(
-              CodeInterpreterOutputLogsSchema,
-              z.object({ type: z.literal('CodeInterpreterOutputLogs') }),
-            ),
+            z.intersection(CodeInterpreterOutputLogsSchema, z.object({ type: z.literal('logs') })),
             z.intersection(
               CodeInterpreterOutputImageSchema,
-              z.object({ type: z.literal('CodeInterpreterOutputImage') }),
+              z.object({ type: z.literal('image') }),
             ),
           ]),
         )
@@ -5290,10 +5260,13 @@ export const CompoundFilterSchema: z.ZodType<CompoundFilterType> = z
     filters: z
       .array(
         z.xor([
-          z.intersection(ComparisonFilterSchema, z.object({ type: z.literal('ComparisonFilter') })),
+          z.intersection(
+            ComparisonFilterSchema,
+            z.object({ type: z.enum(['eq', 'ne', 'gt', 'gte', 'lt', 'lte', 'in', 'nin']) }),
+          ),
           z.intersection(
             z.lazy(() => CompoundFilterSchema),
-            z.object({ type: z.literal('CompoundFilter') }),
+            z.object({ type: z.enum(['and', 'or']) }),
           ),
         ]),
       )
@@ -5503,15 +5476,15 @@ export const WaitParamSchema = z
 export type WaitParamSchema = z.infer<typeof WaitParamSchema>
 
 export const ComputerActionSchema = z.xor([
-  z.intersection(ClickParamSchema, z.object({ type: z.literal('ClickParam') })),
-  z.intersection(DoubleClickActionSchema, z.object({ type: z.literal('DoubleClickAction') })),
-  z.intersection(DragParamSchema, z.object({ type: z.literal('DragParam') })),
-  z.intersection(KeyPressActionSchema, z.object({ type: z.literal('KeyPressAction') })),
-  z.intersection(MoveParamSchema, z.object({ type: z.literal('MoveParam') })),
-  z.intersection(ScreenshotParamSchema, z.object({ type: z.literal('ScreenshotParam') })),
-  z.intersection(ScrollParamSchema, z.object({ type: z.literal('ScrollParam') })),
-  z.intersection(TypeParamSchema, z.object({ type: z.literal('TypeParam') })),
-  z.intersection(WaitParamSchema, z.object({ type: z.literal('WaitParam') })),
+  z.intersection(ClickParamSchema, z.object({ type: z.literal('click') })),
+  z.intersection(DoubleClickActionSchema, z.object({ type: z.literal('double_click') })),
+  z.intersection(DragParamSchema, z.object({ type: z.literal('drag') })),
+  z.intersection(KeyPressActionSchema, z.object({ type: z.literal('keypress') })),
+  z.intersection(MoveParamSchema, z.object({ type: z.literal('move') })),
+  z.intersection(ScreenshotParamSchema, z.object({ type: z.literal('screenshot') })),
+  z.intersection(ScrollParamSchema, z.object({ type: z.literal('scroll') })),
+  z.intersection(TypeParamSchema, z.object({ type: z.literal('type') })),
+  z.intersection(WaitParamSchema, z.object({ type: z.literal('wait') })),
 ])
 
 export type ComputerActionSchema = z.infer<typeof ComputerActionSchema>
@@ -5642,7 +5615,7 @@ export const ComputerToolCallOutputResourceSchema = z.intersection(
         .meta({ description: 'The identifier of the actor that created the item.\n' })
         .exactOptional(),
     })
-    .refine((val) => ['id'].every((key) => key in val)),
+    .refine((val) => ['id'].every((key) => Object.hasOwn(val, key))),
 )
 
 export type ComputerToolCallOutputResourceSchema = z.infer<
@@ -5843,9 +5816,9 @@ export const InputFileContentSchema = z
 export type InputFileContentSchema = z.infer<typeof InputFileContentSchema>
 
 export const InputContentSchema = z.xor([
-  z.intersection(InputTextContentSchema, z.object({ type: z.literal('InputTextContent') })),
-  z.intersection(InputImageContentSchema, z.object({ type: z.literal('InputImageContent') })),
-  z.intersection(InputFileContentSchema, z.object({ type: z.literal('InputFileContent') })),
+  z.intersection(InputTextContentSchema, z.object({ type: z.literal('input_text') })),
+  z.intersection(InputImageContentSchema, z.object({ type: z.literal('input_image') })),
+  z.intersection(InputFileContentSchema, z.object({ type: z.literal('input_file') })),
 ])
 
 export type InputContentSchema = z.infer<typeof InputContentSchema>
@@ -5929,13 +5902,13 @@ export type FilePathSchema = z.infer<typeof FilePathSchema>
 
 export const AnnotationSchema = z
   .xor([
-    z.intersection(FileCitationBodySchema, z.object({ type: z.literal('FileCitationBody') })),
-    z.intersection(UrlCitationBodySchema, z.object({ type: z.literal('UrlCitationBody') })),
+    z.intersection(FileCitationBodySchema, z.object({ type: z.literal('file_citation') })),
+    z.intersection(UrlCitationBodySchema, z.object({ type: z.literal('url_citation') })),
     z.intersection(
       ContainerFileCitationBodySchema,
-      z.object({ type: z.literal('ContainerFileCitationBody') }),
+      z.object({ type: z.literal('container_file_citation') }),
     ),
-    z.intersection(FilePathSchema, z.object({ type: z.literal('FilePath') })),
+    z.intersection(FilePathSchema, z.object({ type: z.literal('file_path') })),
   ])
   .meta({ description: 'An annotation that applies to a span of output text.' })
 
@@ -5999,9 +5972,9 @@ export const ReasoningTextContentSchema = z
 export type ReasoningTextContentSchema = z.infer<typeof ReasoningTextContentSchema>
 
 export const OutputContentSchema = z.xor([
-  z.intersection(OutputTextContentSchema, z.object({ type: z.literal('OutputTextContent') })),
-  z.intersection(RefusalContentSchema, z.object({ type: z.literal('RefusalContent') })),
-  z.intersection(ReasoningTextContentSchema, z.object({ type: z.literal('ReasoningTextContent') })),
+  z.intersection(OutputTextContentSchema, z.object({ type: z.literal('output_text') })),
+  z.intersection(RefusalContentSchema, z.object({ type: z.literal('refusal') })),
+  z.intersection(ReasoningTextContentSchema, z.object({ type: z.literal('reasoning_text') })),
 ])
 
 export type OutputContentSchema = z.infer<typeof OutputContentSchema>
@@ -6101,36 +6074,21 @@ export const MessageSchema = z
       .array(
         z
           .xor([
-            z.intersection(
-              InputTextContentSchema,
-              z.object({ type: z.literal('InputTextContent') }),
-            ),
-            z.intersection(
-              OutputTextContentSchema,
-              z.object({ type: z.literal('OutputTextContent') }),
-            ),
-            z.intersection(TextContentSchema, z.object({ type: z.literal('TextContent') })),
-            z.intersection(
-              SummaryTextContentSchema,
-              z.object({ type: z.literal('SummaryTextContent') }),
-            ),
+            z.intersection(InputTextContentSchema, z.object({ type: z.literal('input_text') })),
+            z.intersection(OutputTextContentSchema, z.object({ type: z.literal('output_text') })),
+            z.intersection(TextContentSchema, z.object({ type: z.literal('text') })),
+            z.intersection(SummaryTextContentSchema, z.object({ type: z.literal('summary_text') })),
             z.intersection(
               ReasoningTextContentSchema,
-              z.object({ type: z.literal('ReasoningTextContent') }),
+              z.object({ type: z.literal('reasoning_text') }),
             ),
-            z.intersection(RefusalContentSchema, z.object({ type: z.literal('RefusalContent') })),
-            z.intersection(
-              InputImageContentSchema,
-              z.object({ type: z.literal('InputImageContent') }),
-            ),
+            z.intersection(RefusalContentSchema, z.object({ type: z.literal('refusal') })),
+            z.intersection(InputImageContentSchema, z.object({ type: z.literal('input_image') })),
             z.intersection(
               ComputerScreenshotContentSchema,
-              z.object({ type: z.literal('ComputerScreenshotContent') }),
+              z.object({ type: z.literal('computer_screenshot') }),
             ),
-            z.intersection(
-              InputFileContentSchema,
-              z.object({ type: z.literal('InputFileContent') }),
-            ),
+            z.intersection(InputFileContentSchema, z.object({ type: z.literal('input_file') })),
           ])
           .meta({ description: 'A content part that makes up an input or output item.' }),
       )
@@ -6164,14 +6122,8 @@ export type ProgramToolCallCallerSchema = z.infer<typeof ProgramToolCallCallerSc
 
 export const ToolCallCallerSchema = z
   .xor([
-    z.intersection(
-      DirectToolCallCallerSchema,
-      z.object({ type: z.literal('DirectToolCallCaller') }),
-    ),
-    z.intersection(
-      ProgramToolCallCallerSchema,
-      z.object({ type: z.literal('ProgramToolCallCaller') }),
-    ),
+    z.intersection(DirectToolCallCallerSchema, z.object({ type: z.literal('direct') })),
+    z.intersection(ProgramToolCallCallerSchema, z.object({ type: z.literal('program') })),
   ])
   .meta({ description: 'The execution context that produced this tool call.' })
 
@@ -6263,23 +6215,17 @@ export type ProgramToolCallCallerParamSchema = z.infer<typeof ProgramToolCallCal
 
 export const ToolCallCallerParamSchema = z
   .xor([
-    z.intersection(
-      DirectToolCallCallerParamSchema,
-      z.object({ type: z.literal('DirectToolCallCallerParam') }),
-    ),
-    z.intersection(
-      ProgramToolCallCallerParamSchema,
-      z.object({ type: z.literal('ProgramToolCallCallerParam') }),
-    ),
+    z.intersection(DirectToolCallCallerParamSchema, z.object({ type: z.literal('direct') })),
+    z.intersection(ProgramToolCallCallerParamSchema, z.object({ type: z.literal('program') })),
   ])
   .meta({ description: 'The execution context that produced this tool call.' })
 
 export type ToolCallCallerParamSchema = z.infer<typeof ToolCallCallerParamSchema>
 
 export const FunctionAndCustomToolCallOutputSchema = z.xor([
-  z.intersection(InputTextContentSchema, z.object({ type: z.literal('InputTextContent') })),
-  z.intersection(InputImageContentSchema, z.object({ type: z.literal('InputImageContent') })),
-  z.intersection(InputFileContentSchema, z.object({ type: z.literal('InputFileContent') })),
+  z.intersection(InputTextContentSchema, z.object({ type: z.literal('input_text') })),
+  z.intersection(InputImageContentSchema, z.object({ type: z.literal('input_image') })),
+  z.intersection(InputFileContentSchema, z.object({ type: z.literal('input_file') })),
 ])
 
 export type FunctionAndCustomToolCallOutputSchema = z.infer<
@@ -6361,7 +6307,14 @@ export type FunctionToolCallOutputResourceSchema = z.infer<
 
 export const VectorStoreFileAttributesSchema = z.union([
   z
-    .record(z.string(), z.xor([z.string().max(512), z.number(), z.boolean()]))
+    .looseObject({})
+    .refine((val) => Object.keys(val).length <= 16)
+    .refine((val) => Object.keys(val).every((key) => Array.from(key).length <= 64))
+    .refine((val) =>
+      Object.values(val).every(
+        (value) => z.xor([z.string().max(512), z.number(), z.boolean()]).safeParse(value).success,
+      ),
+    )
     .meta({
       description:
         'Set of 16 key-value pairs that can be attached to an object. This can be\nuseful for storing additional information about the object in a structured\nformat, and querying for objects via API or the dashboard. Keys are strings\nwith a maximum length of 64 characters. Values are strings with a maximum\nlength of 512 characters, booleans, or numbers.\n',
@@ -6496,18 +6449,9 @@ export const WebSearchToolCallSchema = z
     }),
     action: z
       .xor([
-        z.intersection(
-          WebSearchActionSearchSchema,
-          z.object({ type: z.literal('WebSearchActionSearch') }),
-        ),
-        z.intersection(
-          WebSearchActionOpenPageSchema,
-          z.object({ type: z.literal('WebSearchActionOpenPage') }),
-        ),
-        z.intersection(
-          WebSearchActionFindSchema,
-          z.object({ type: z.literal('WebSearchActionFind') }),
-        ),
+        z.intersection(WebSearchActionSearchSchema, z.object({ type: z.literal('search') })),
+        z.intersection(WebSearchActionOpenPageSchema, z.object({ type: z.literal('open_page') })),
+        z.intersection(WebSearchActionFindSchema, z.object({ type: z.literal('find_in_page') })),
       ])
       .meta({
         description:
@@ -7369,11 +7313,11 @@ export const ContainerAutoParamSchema = z.object({
     .xor([
       z.intersection(
         ContainerNetworkPolicyDisabledParamSchema,
-        z.object({ type: z.literal('ContainerNetworkPolicyDisabledParam') }),
+        z.object({ type: z.literal('disabled') }),
       ),
       z.intersection(
         ContainerNetworkPolicyAllowlistParamSchema,
-        z.object({ type: z.literal('ContainerNetworkPolicyAllowlistParam') }),
+        z.object({ type: z.literal('allowlist') }),
       ),
     ])
     .meta({ description: 'Network access policy for the container.' })
@@ -7381,11 +7325,8 @@ export const ContainerAutoParamSchema = z.object({
   skills: z
     .array(
       z.xor([
-        z.intersection(
-          SkillReferenceParamSchema,
-          z.object({ type: z.literal('SkillReferenceParam') }),
-        ),
-        z.intersection(InlineSkillParamSchema, z.object({ type: z.literal('InlineSkillParam') })),
+        z.intersection(SkillReferenceParamSchema, z.object({ type: z.literal('skill_reference') })),
+        z.intersection(InlineSkillParamSchema, z.object({ type: z.literal('inline') })),
       ]),
     )
     .max(200)
@@ -7441,17 +7382,11 @@ export const FunctionShellToolParamSchema = z
     environment: z
       .union([
         z.xor([
-          z.intersection(
-            ContainerAutoParamSchema,
-            z.object({ type: z.literal('ContainerAutoParam') }),
-          ),
-          z.intersection(
-            LocalEnvironmentParamSchema,
-            z.object({ type: z.literal('LocalEnvironmentParam') }),
-          ),
+          z.intersection(ContainerAutoParamSchema, z.object({ type: z.literal('container_auto') })),
+          z.intersection(LocalEnvironmentParamSchema, z.object({ type: z.literal('local') })),
           z.intersection(
             ContainerReferenceParamSchema,
-            z.object({ type: z.literal('ContainerReferenceParam') }),
+            z.object({ type: z.literal('container_reference') }),
           ),
         ]),
         z.null(),
@@ -7525,14 +7460,8 @@ export const CustomToolParamSchema = z
       .exactOptional(),
     format: z
       .xor([
-        z.intersection(
-          CustomTextFormatParamSchema,
-          z.object({ type: z.literal('CustomTextFormatParam') }),
-        ),
-        z.intersection(
-          CustomGrammarFormatParamSchema,
-          z.object({ type: z.literal('CustomGrammarFormatParam') }),
-        ),
+        z.intersection(CustomTextFormatParamSchema, z.object({ type: z.literal('text') })),
+        z.intersection(CustomGrammarFormatParamSchema, z.object({ type: z.literal('grammar') })),
       ])
       .meta({ description: 'The input format for the custom tool. Default is unconstrained text.' })
       .exactOptional(),
@@ -7635,11 +7564,8 @@ export const NamespaceToolParamSchema = z
       .array(
         z
           .xor([
-            z.intersection(
-              FunctionToolParamSchema,
-              z.object({ type: z.literal('FunctionToolParam') }),
-            ),
-            z.intersection(CustomToolParamSchema, z.object({ type: z.literal('CustomToolParam') })),
+            z.intersection(FunctionToolParamSchema, z.object({ type: z.literal('function') })),
+            z.intersection(CustomToolParamSchema, z.object({ type: z.literal('custom') })),
           ])
           .meta({ description: 'A function or custom tool that belongs to a namespace.' }),
       )
@@ -7792,34 +7718,34 @@ export type ApplyPatchToolParamSchema = z.infer<typeof ApplyPatchToolParamSchema
 
 export const ToolSchema = z
   .xor([
-    z.intersection(FunctionToolSchema, z.object({ type: z.literal('FunctionTool') })),
-    z.intersection(FileSearchToolSchema, z.object({ type: z.literal('FileSearchTool') })),
-    z.intersection(ComputerToolSchema, z.object({ type: z.literal('ComputerTool') })),
+    z.intersection(FunctionToolSchema, z.object({ type: z.literal('function') })),
+    z.intersection(FileSearchToolSchema, z.object({ type: z.literal('file_search') })),
+    z.intersection(ComputerToolSchema, z.object({ type: z.literal('computer') })),
     z.intersection(
       ComputerUsePreviewToolSchema,
-      z.object({ type: z.literal('ComputerUsePreviewTool') }),
+      z.object({ type: z.literal('computer_use_preview') }),
     ),
-    z.intersection(WebSearchToolSchema, z.object({ type: z.literal('WebSearchTool') })),
-    z.intersection(MCPToolSchema, z.object({ type: z.literal('MCPTool') })),
-    z.intersection(CodeInterpreterToolSchema, z.object({ type: z.literal('CodeInterpreterTool') })),
+    z.intersection(
+      WebSearchToolSchema,
+      z.object({ type: z.enum(['web_search', 'web_search_2025_08_26']) }),
+    ),
+    z.intersection(MCPToolSchema, z.object({ type: z.literal('mcp') })),
+    z.intersection(CodeInterpreterToolSchema, z.object({ type: z.literal('code_interpreter') })),
     z.intersection(
       ProgrammaticToolCallingParamSchema,
-      z.object({ type: z.literal('ProgrammaticToolCallingParam') }),
+      z.object({ type: z.literal('programmatic_tool_calling') }),
     ),
-    z.intersection(ImageGenToolSchema, z.object({ type: z.literal('ImageGenTool') })),
-    z.intersection(LocalShellToolParamSchema, z.object({ type: z.literal('LocalShellToolParam') })),
-    z.intersection(
-      FunctionShellToolParamSchema,
-      z.object({ type: z.literal('FunctionShellToolParam') }),
-    ),
-    z.intersection(CustomToolParamSchema, z.object({ type: z.literal('CustomToolParam') })),
-    z.intersection(NamespaceToolParamSchema, z.object({ type: z.literal('NamespaceToolParam') })),
-    z.intersection(ToolSearchToolParamSchema, z.object({ type: z.literal('ToolSearchToolParam') })),
+    z.intersection(ImageGenToolSchema, z.object({ type: z.literal('image_generation') })),
+    z.intersection(LocalShellToolParamSchema, z.object({ type: z.literal('local_shell') })),
+    z.intersection(FunctionShellToolParamSchema, z.object({ type: z.literal('shell') })),
+    z.intersection(CustomToolParamSchema, z.object({ type: z.literal('custom') })),
+    z.intersection(NamespaceToolParamSchema, z.object({ type: z.literal('namespace') })),
+    z.intersection(ToolSearchToolParamSchema, z.object({ type: z.literal('tool_search') })),
     z.intersection(
       WebSearchPreviewToolSchema,
-      z.object({ type: z.literal('WebSearchPreviewTool') }),
+      z.object({ type: z.enum(['web_search_preview', 'web_search_preview_2025_03_11']) }),
     ),
-    z.intersection(ApplyPatchToolParamSchema, z.object({ type: z.literal('ApplyPatchToolParam') })),
+    z.intersection(ApplyPatchToolParamSchema, z.object({ type: z.literal('apply_patch') })),
   ])
   .meta({ description: 'A tool that can be used to generate a response.\n' })
 
@@ -7945,13 +7871,10 @@ export const ResponseConfigurationUpdateSchema = z
       .object({
         format: z
           .xor([
-            z.intersection(
-              ResponseFormatTextSchema,
-              z.object({ type: z.literal('ResponseFormatText') }),
-            ),
+            z.intersection(ResponseFormatTextSchema, z.object({ type: z.literal('text') })),
             z.intersection(
               TextResponseFormatJsonSchemaSchema,
-              z.object({ type: z.literal('TextResponseFormatJsonSchema') }),
+              z.object({ type: z.literal('json_schema') }),
             ),
           ])
           .meta({
@@ -8143,7 +8066,7 @@ export const LocalShellToolCallOutputSchema = z
       ])
       .exactOptional(),
   })
-  .refine((val) => ['call_id'].every((key) => key in val))
+  .refine((val) => ['call_id'].every((key) => Object.hasOwn(val, key)))
   .meta({ description: 'The output of a local shell tool call.\n' })
 
 export type LocalShellToolCallOutputSchema = z.infer<typeof LocalShellToolCallOutputSchema>
@@ -8227,13 +8150,10 @@ export const FunctionShellCallSchema = z
     }),
     environment: z.union([
       z.xor([
-        z.intersection(
-          LocalEnvironmentResourceSchema,
-          z.object({ type: z.literal('LocalEnvironmentResource') }),
-        ),
+        z.intersection(LocalEnvironmentResourceSchema, z.object({ type: z.literal('local') })),
         z.intersection(
           ContainerReferenceResourceSchema,
-          z.object({ type: z.literal('ContainerReferenceResource') }),
+          z.object({ type: z.literal('container_reference') }),
         ),
       ]),
       z.null(),
@@ -8294,11 +8214,11 @@ export const FunctionShellCallOutputContentSchema = z
       .xor([
         z.intersection(
           FunctionShellCallOutputTimeoutOutcomeSchema,
-          z.object({ type: z.literal('FunctionShellCallOutputTimeoutOutcome') }),
+          z.object({ type: z.literal('timeout') }),
         ),
         z.intersection(
           FunctionShellCallOutputExitOutcomeSchema,
-          z.object({ type: z.literal('FunctionShellCallOutputExitOutcome') }),
+          z.object({ type: z.literal('exit') }),
         ),
       ])
       .meta({
@@ -8442,15 +8362,15 @@ export const ApplyPatchToolCallSchema = z
       .xor([
         z.intersection(
           ApplyPatchCreateFileOperationSchema,
-          z.object({ type: z.literal('ApplyPatchCreateFileOperation') }),
+          z.object({ type: z.literal('create_file') }),
         ),
         z.intersection(
           ApplyPatchDeleteFileOperationSchema,
-          z.object({ type: z.literal('ApplyPatchDeleteFileOperation') }),
+          z.object({ type: z.literal('delete_file') }),
         ),
         z.intersection(
           ApplyPatchUpdateFileOperationSchema,
-          z.object({ type: z.literal('ApplyPatchUpdateFileOperation') }),
+          z.object({ type: z.literal('update_file') }),
         ),
       ])
       .meta({
@@ -8587,7 +8507,7 @@ export const MCPApprovalResponseResourceSchema = z
       .union([z.string().meta({ description: 'Optional reason for the decision.\n' }), z.null()])
       .exactOptional(),
   })
-  .refine((val) => ['request_id'].every((key) => key in val))
+  .refine((val) => ['request_id'].every((key) => Object.hasOwn(val, key)))
   .meta({ description: 'A response to an MCP approval request.\n' })
 
 export type MCPApprovalResponseResourceSchema = z.infer<typeof MCPApprovalResponseResourceSchema>
@@ -8616,12 +8536,12 @@ export const HTTPErrorSchema = z.object({
 export type HTTPErrorSchema = z.infer<typeof HTTPErrorSchema>
 
 export const MCPToolCallErrorSchema = z.xor([
-  z.intersection(MCPProtocolErrorSchema, z.object({ type: z.literal('MCPProtocolError') })),
+  z.intersection(MCPProtocolErrorSchema, z.object({ type: z.literal('mcp_protocol_error') })),
   z.intersection(
     MCPToolExecutionErrorSchema,
-    z.object({ type: z.literal('MCPToolExecutionError') }),
+    z.object({ type: z.literal('mcp_tool_execution_error') }),
   ),
-  z.intersection(HTTPErrorSchema, z.object({ type: z.literal('HTTPError') })),
+  z.intersection(HTTPErrorSchema, z.object({ type: z.literal('http_error') })),
 ])
 
 export type MCPToolCallErrorSchema = z.infer<typeof MCPToolCallErrorSchema>
@@ -8746,7 +8666,7 @@ export type CustomToolCallOutputSchema = z.infer<typeof CustomToolCallOutputSche
 
 export const ConversationItemSchema = z
   .xor([
-    z.intersection(MessageSchema, z.object({ type: z.literal('Message') })),
+    z.intersection(MessageSchema, z.object({ type: z.literal('message') })),
     z.intersection(
       FunctionToolCallResourceSchema,
       z.object({ type: z.literal('FunctionToolCallResource') }),
@@ -8755,55 +8675,55 @@ export const ConversationItemSchema = z
       FunctionToolCallOutputResourceSchema,
       z.object({ type: z.literal('FunctionToolCallOutputResource') }),
     ),
-    z.intersection(FileSearchToolCallSchema, z.object({ type: z.literal('FileSearchToolCall') })),
-    z.intersection(WebSearchToolCallSchema, z.object({ type: z.literal('WebSearchToolCall') })),
-    z.intersection(ImageGenToolCallSchema, z.object({ type: z.literal('ImageGenToolCall') })),
-    z.intersection(ComputerToolCallSchema, z.object({ type: z.literal('ComputerToolCall') })),
+    z.intersection(FileSearchToolCallSchema, z.object({ type: z.literal('file_search_call') })),
+    z.intersection(WebSearchToolCallSchema, z.object({ type: z.literal('web_search_call') })),
+    z.intersection(ImageGenToolCallSchema, z.object({ type: z.literal('image_generation_call') })),
+    z.intersection(ComputerToolCallSchema, z.object({ type: z.literal('computer_call') })),
     z.intersection(
       ComputerToolCallOutputResourceSchema,
       z.object({ type: z.literal('ComputerToolCallOutputResource') }),
     ),
-    z.intersection(ToolSearchCallSchema, z.object({ type: z.literal('ToolSearchCall') })),
-    z.intersection(ToolSearchOutputSchema, z.object({ type: z.literal('ToolSearchOutput') })),
-    z.intersection(AdditionalToolsSchema, z.object({ type: z.literal('AdditionalTools') })),
+    z.intersection(ToolSearchCallSchema, z.object({ type: z.literal('tool_search_call') })),
+    z.intersection(ToolSearchOutputSchema, z.object({ type: z.literal('tool_search_output') })),
+    z.intersection(AdditionalToolsSchema, z.object({ type: z.literal('additional_tools') })),
     z.intersection(
       ResponseConfigurationUpdateSchema,
-      z.object({ type: z.literal('ResponseConfigurationUpdate') }),
+      z.object({ type: z.literal('configuration_update') }),
     ),
-    z.intersection(ReasoningItemSchema, z.object({ type: z.literal('ReasoningItem') })),
-    z.intersection(ProgramSchema, z.object({ type: z.literal('Program') })),
-    z.intersection(ProgramOutputSchema, z.object({ type: z.literal('ProgramOutput') })),
-    z.intersection(CompactionBodySchema, z.object({ type: z.literal('CompactionBody') })),
+    z.intersection(ReasoningItemSchema, z.object({ type: z.literal('reasoning') })),
+    z.intersection(ProgramSchema, z.object({ type: z.literal('program') })),
+    z.intersection(ProgramOutputSchema, z.object({ type: z.literal('program_output') })),
+    z.intersection(CompactionBodySchema, z.object({ type: z.literal('compaction') })),
     z.intersection(
       CodeInterpreterToolCallSchema,
-      z.object({ type: z.literal('CodeInterpreterToolCall') }),
+      z.object({ type: z.literal('code_interpreter_call') }),
     ),
-    z.intersection(LocalShellToolCallSchema, z.object({ type: z.literal('LocalShellToolCall') })),
+    z.intersection(LocalShellToolCallSchema, z.object({ type: z.literal('local_shell_call') })),
     z.intersection(
       LocalShellToolCallOutputSchema,
-      z.object({ type: z.literal('LocalShellToolCallOutput') }),
+      z.object({ type: z.literal('local_shell_call_output') }),
     ),
-    z.intersection(FunctionShellCallSchema, z.object({ type: z.literal('FunctionShellCall') })),
+    z.intersection(FunctionShellCallSchema, z.object({ type: z.literal('shell_call') })),
     z.intersection(
       FunctionShellCallOutputSchema,
-      z.object({ type: z.literal('FunctionShellCallOutput') }),
+      z.object({ type: z.literal('shell_call_output') }),
     ),
-    z.intersection(ApplyPatchToolCallSchema, z.object({ type: z.literal('ApplyPatchToolCall') })),
+    z.intersection(ApplyPatchToolCallSchema, z.object({ type: z.literal('apply_patch_call') })),
     z.intersection(
       ApplyPatchToolCallOutputSchema,
-      z.object({ type: z.literal('ApplyPatchToolCallOutput') }),
+      z.object({ type: z.literal('apply_patch_call_output') }),
     ),
-    z.intersection(MCPListToolsSchema, z.object({ type: z.literal('MCPListTools') })),
-    z.intersection(MCPApprovalRequestSchema, z.object({ type: z.literal('MCPApprovalRequest') })),
+    z.intersection(MCPListToolsSchema, z.object({ type: z.literal('mcp_list_tools') })),
+    z.intersection(MCPApprovalRequestSchema, z.object({ type: z.literal('mcp_approval_request') })),
     z.intersection(
       MCPApprovalResponseResourceSchema,
-      z.object({ type: z.literal('MCPApprovalResponseResource') }),
+      z.object({ type: z.literal('mcp_approval_response') }),
     ),
-    z.intersection(MCPToolCallSchema, z.object({ type: z.literal('MCPToolCall') })),
-    z.intersection(CustomToolCallSchema, z.object({ type: z.literal('CustomToolCall') })),
+    z.intersection(MCPToolCallSchema, z.object({ type: z.literal('mcp_call') })),
+    z.intersection(CustomToolCallSchema, z.object({ type: z.literal('custom_tool_call') })),
     z.intersection(
       CustomToolCallOutputSchema,
-      z.object({ type: z.literal('CustomToolCallOutput') }),
+      z.object({ type: z.literal('custom_tool_call_output') }),
     ),
   ])
   .meta({
@@ -9693,17 +9613,14 @@ export const CreateChatCompletionRequestSchema = z.intersection(
       .exactOptional(),
     response_format: z
       .xor([
-        z.intersection(
-          ResponseFormatTextSchema,
-          z.object({ type: z.literal('ResponseFormatText') }),
-        ),
+        z.intersection(ResponseFormatTextSchema, z.object({ type: z.literal('text') })),
         z.intersection(
           ResponseFormatJsonSchemaSchema,
-          z.object({ type: z.literal('ResponseFormatJsonSchema') }),
+          z.object({ type: z.literal('json_schema') }),
         ),
         z.intersection(
           ResponseFormatJsonObjectSchema,
-          z.object({ type: z.literal('ResponseFormatJsonObject') }),
+          z.object({ type: z.literal('json_object') }),
         ),
       ])
       .meta({
@@ -10227,11 +10144,8 @@ export const CreateContainerBodySchema = z.object({
   skills: z
     .array(
       z.xor([
-        z.intersection(
-          SkillReferenceParamSchema,
-          z.object({ type: z.literal('SkillReferenceParam') }),
-        ),
-        z.intersection(InlineSkillParamSchema, z.object({ type: z.literal('InlineSkillParam') })),
+        z.intersection(SkillReferenceParamSchema, z.object({ type: z.literal('skill_reference') })),
+        z.intersection(InlineSkillParamSchema, z.object({ type: z.literal('inline') })),
       ]),
     )
     .meta({ description: 'An optional list of skills referenced by id or inline data.' })
@@ -10244,11 +10158,11 @@ export const CreateContainerBodySchema = z.object({
     .xor([
       z.intersection(
         ContainerNetworkPolicyDisabledParamSchema,
-        z.object({ type: z.literal('ContainerNetworkPolicyDisabledParam') }),
+        z.object({ type: z.literal('disabled') }),
       ),
       z.intersection(
         ContainerNetworkPolicyAllowlistParamSchema,
-        z.object({ type: z.literal('ContainerNetworkPolicyAllowlistParam') }),
+        z.object({ type: z.literal('allowlist') }),
       ),
     ])
     .meta({ description: 'Network access policy for the container.' })
@@ -10545,7 +10459,7 @@ export const EvalJsonlFileContentSourceSchema = z.object({
     .default('file_content')
     .meta({ description: 'The type of jsonl source. Always `file_content`.' }),
   content: z
-    .array(z.object({ item: z.any(), sample: z.any().exactOptional() }))
+    .array(z.object({ item: z.looseObject({}), sample: z.looseObject({}).exactOptional() }))
     .meta({ description: 'The content of the jsonl file.' }),
 })
 
@@ -10721,7 +10635,7 @@ export const CreateEvalCustomDataSourceConfigSchema = z
       .default('custom')
       .meta({ description: 'The type of data source. Always `custom`.' }),
     item_schema: z
-      .any()
+      .looseObject({})
       .meta({
         description: 'The json schema for each row in the data source.',
         examples: [
@@ -10820,7 +10734,7 @@ export const CreateEvalLogsDataSourceConfigSchema = z
       .default('logs')
       .meta({ description: 'The type of data source. Always `logs`.' }),
     metadata: z
-      .any()
+      .looseObject({})
       .meta({
         description: 'Metadata filters for the logs data source.',
         examples: ['{\n  "use_case": "customer_support_agent"\n}\n'],
@@ -10843,7 +10757,7 @@ export const CreateEvalStoredCompletionsDataSourceConfigSchema = z
       .default('stored_completions')
       .meta({ description: 'The type of data source. Always `stored_completions`.' }),
     metadata: z
-      .any()
+      .looseObject({})
       .meta({
         description: 'Metadata filters for the stored completions data source.',
         examples: ['{\n  "use_case": "customer_support_agent"\n}\n'],
@@ -11072,15 +10986,12 @@ export type CreateEvalRequestSchema = z.infer<typeof CreateEvalRequestSchema>
 
 export const TextResponseFormatConfigurationSchema = z
   .xor([
-    z.intersection(ResponseFormatTextSchema, z.object({ type: z.literal('ResponseFormatText') })),
+    z.intersection(ResponseFormatTextSchema, z.object({ type: z.literal('text') })),
     z.intersection(
       TextResponseFormatJsonSchemaSchema,
-      z.object({ type: z.literal('TextResponseFormatJsonSchema') }),
+      z.object({ type: z.literal('json_schema') }),
     ),
-    z.intersection(
-      ResponseFormatJsonObjectSchema,
-      z.object({ type: z.literal('ResponseFormatJsonObject') }),
-    ),
+    z.intersection(ResponseFormatJsonObjectSchema, z.object({ type: z.literal('json_object') })),
   ])
   .meta({
     description:
@@ -11502,19 +11413,35 @@ export const GraderMultiSchema = z
       .default('multi')
       .meta({ description: 'The object type, which is always `multi`.' }),
     name: z.string().meta({ description: 'The name of the grader.' }),
-    graders: z.record(
-      z.string(),
-      z.xor([
-        z.intersection(GraderStringCheckSchema, z.object({ type: z.literal('string_check') })),
-        z.intersection(
-          GraderTextSimilaritySchema,
-          z.object({ type: z.literal('text_similarity') }),
+    graders: z
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 1)
+      .refine((val) =>
+        Object.values(val).every(
+          (value) =>
+            z
+              .xor([
+                z.intersection(
+                  GraderStringCheckSchema,
+                  z.object({ type: z.literal('string_check') }),
+                ),
+                z.intersection(
+                  GraderTextSimilaritySchema,
+                  z.object({ type: z.literal('text_similarity') }),
+                ),
+                z.intersection(GraderPythonSchema, z.object({ type: z.literal('python') })),
+                z.intersection(
+                  GraderScoreModelSchema,
+                  z.object({ type: z.literal('score_model') }),
+                ),
+                z.intersection(
+                  GraderLabelModelSchema,
+                  z.object({ type: z.literal('label_model') }),
+                ),
+              ])
+              .safeParse(value).success,
         ),
-        z.intersection(GraderPythonSchema, z.object({ type: z.literal('python') })),
-        z.intersection(GraderScoreModelSchema, z.object({ type: z.literal('score_model') })),
-        z.intersection(GraderLabelModelSchema, z.object({ type: z.literal('label_model') })),
-      ]),
-    ),
+      ),
     calculate_output: z
       .string()
       .meta({ description: 'A formula to calculate the output based on grader results.' }),
@@ -12693,7 +12620,7 @@ export const ToolChoiceAllowedSchema = z
     tools: z
       .array(
         z
-          .any()
+          .looseObject({})
           .meta({ description: 'A tool definition that the model should be allowed to call.\n' }),
       )
       .meta({
@@ -13073,8 +13000,8 @@ export const InputMessageSchema = z
 export type InputMessageSchema = z.infer<typeof InputMessageSchema>
 
 export const OutputMessageContentSchema = z.xor([
-  z.intersection(OutputTextContentSchema, z.object({ type: z.literal('OutputTextContent') })),
-  z.intersection(RefusalContentSchema, z.object({ type: z.literal('RefusalContent') })),
+  z.intersection(OutputTextContentSchema, z.object({ type: z.literal('output_text') })),
+  z.intersection(RefusalContentSchema, z.object({ type: z.literal('refusal') })),
 ])
 
 export type OutputMessageContentSchema = z.infer<typeof OutputMessageContentSchema>
@@ -13314,15 +13241,15 @@ export const FunctionCallOutputItemParamSchema = z
               .xor([
                 z.intersection(
                   InputTextContentParamSchema,
-                  z.object({ type: z.literal('InputTextContentParam') }),
+                  z.object({ type: z.literal('input_text') }),
                 ),
                 z.intersection(
                   InputImageContentParamAutoParamSchema,
-                  z.object({ type: z.literal('InputImageContentParamAutoParam') }),
+                  z.object({ type: z.literal('input_image') }),
                 ),
                 z.intersection(
                   InputFileContentParamSchema,
-                  z.object({ type: z.literal('InputFileContentParam') }),
+                  z.object({ type: z.literal('input_file') }),
                 ),
               ])
               .meta({
@@ -13496,9 +13423,9 @@ export const ToolSearchOutputNamespaceToolParamSchema = z
           .xor([
             z.intersection(
               ToolSearchOutputFunctionToolParamSchema,
-              z.object({ type: z.literal('ToolSearchOutputFunctionToolParam') }),
+              z.object({ type: z.literal('function') }),
             ),
-            z.intersection(CustomToolParamSchema, z.object({ type: z.literal('CustomToolParam') })),
+            z.intersection(CustomToolParamSchema, z.object({ type: z.literal('custom') })),
           ])
           .meta({
             description: 'A function or custom tool loaded into a namespace by tool search.',
@@ -13515,37 +13442,37 @@ export type ToolSearchOutputNamespaceToolParamSchema = z.infer<
 
 export const ToolSearchOutputToolSchema = z
   .xor([
-    z.intersection(FunctionToolSchema, z.object({ type: z.literal('FunctionTool') })),
-    z.intersection(FileSearchToolSchema, z.object({ type: z.literal('FileSearchTool') })),
-    z.intersection(ComputerToolSchema, z.object({ type: z.literal('ComputerTool') })),
+    z.intersection(FunctionToolSchema, z.object({ type: z.literal('function') })),
+    z.intersection(FileSearchToolSchema, z.object({ type: z.literal('file_search') })),
+    z.intersection(ComputerToolSchema, z.object({ type: z.literal('computer') })),
     z.intersection(
       ComputerUsePreviewToolSchema,
-      z.object({ type: z.literal('ComputerUsePreviewTool') }),
+      z.object({ type: z.literal('computer_use_preview') }),
     ),
-    z.intersection(WebSearchToolSchema, z.object({ type: z.literal('WebSearchTool') })),
-    z.intersection(MCPToolSchema, z.object({ type: z.literal('MCPTool') })),
-    z.intersection(CodeInterpreterToolSchema, z.object({ type: z.literal('CodeInterpreterTool') })),
+    z.intersection(
+      WebSearchToolSchema,
+      z.object({ type: z.enum(['web_search', 'web_search_2025_08_26']) }),
+    ),
+    z.intersection(MCPToolSchema, z.object({ type: z.literal('mcp') })),
+    z.intersection(CodeInterpreterToolSchema, z.object({ type: z.literal('code_interpreter') })),
     z.intersection(
       ProgrammaticToolCallingParamSchema,
-      z.object({ type: z.literal('ProgrammaticToolCallingParam') }),
+      z.object({ type: z.literal('programmatic_tool_calling') }),
     ),
-    z.intersection(ImageGenToolSchema, z.object({ type: z.literal('ImageGenTool') })),
-    z.intersection(LocalShellToolParamSchema, z.object({ type: z.literal('LocalShellToolParam') })),
-    z.intersection(
-      FunctionShellToolParamSchema,
-      z.object({ type: z.literal('FunctionShellToolParam') }),
-    ),
-    z.intersection(CustomToolParamSchema, z.object({ type: z.literal('CustomToolParam') })),
+    z.intersection(ImageGenToolSchema, z.object({ type: z.literal('image_generation') })),
+    z.intersection(LocalShellToolParamSchema, z.object({ type: z.literal('local_shell') })),
+    z.intersection(FunctionShellToolParamSchema, z.object({ type: z.literal('shell') })),
+    z.intersection(CustomToolParamSchema, z.object({ type: z.literal('custom') })),
     z.intersection(
       ToolSearchOutputNamespaceToolParamSchema,
-      z.object({ type: z.literal('ToolSearchOutputNamespaceToolParam') }),
+      z.object({ type: z.literal('namespace') }),
     ),
-    z.intersection(ToolSearchToolParamSchema, z.object({ type: z.literal('ToolSearchToolParam') })),
+    z.intersection(ToolSearchToolParamSchema, z.object({ type: z.literal('tool_search') })),
     z.intersection(
       WebSearchPreviewToolSchema,
-      z.object({ type: z.literal('WebSearchPreviewTool') }),
+      z.object({ type: z.enum(['web_search_preview', 'web_search_preview_2025_03_11']) }),
     ),
-    z.intersection(ApplyPatchToolParamSchema, z.object({ type: z.literal('ApplyPatchToolParam') })),
+    z.intersection(ApplyPatchToolParamSchema, z.object({ type: z.literal('apply_patch') })),
   ])
   .meta({ description: 'A tool definition returned by a tool search output.\n' })
 
@@ -13649,13 +13576,10 @@ export const ResponseConfigurationUpdateItemParamSchema = z
       .object({
         format: z
           .xor([
-            z.intersection(
-              ResponseFormatTextSchema,
-              z.object({ type: z.literal('ResponseFormatText') }),
-            ),
+            z.intersection(ResponseFormatTextSchema, z.object({ type: z.literal('text') })),
             z.intersection(
               TextResponseFormatJsonSchemaSchema,
-              z.object({ type: z.literal('TextResponseFormatJsonSchema') }),
+              z.object({ type: z.literal('json_schema') }),
             ),
           ])
           .meta({
@@ -13783,13 +13707,10 @@ export const FunctionShellCallItemParamSchema = z
       .union([
         z
           .xor([
-            z.intersection(
-              LocalEnvironmentParamSchema,
-              z.object({ type: z.literal('LocalEnvironmentParam') }),
-            ),
+            z.intersection(LocalEnvironmentParamSchema, z.object({ type: z.literal('local') })),
             z.intersection(
               ContainerReferenceParamSchema,
-              z.object({ type: z.literal('ContainerReferenceParam') }),
+              z.object({ type: z.literal('container_reference') }),
             ),
           ])
           .meta({ description: 'The environment to execute the shell commands in.' }),
@@ -13832,11 +13753,11 @@ export const FunctionShellCallOutputOutcomeParamSchema = z
   .xor([
     z.intersection(
       FunctionShellCallOutputTimeoutOutcomeParamSchema,
-      z.object({ type: z.literal('FunctionShellCallOutputTimeoutOutcomeParam') }),
+      z.object({ type: z.literal('timeout') }),
     ),
     z.intersection(
       FunctionShellCallOutputExitOutcomeParamSchema,
-      z.object({ type: z.literal('FunctionShellCallOutputExitOutcomeParam') }),
+      z.object({ type: z.literal('exit') }),
     ),
   ])
   .meta({ description: 'The exit or timeout outcome associated with this shell call.' })
@@ -13997,15 +13918,15 @@ export const ApplyPatchOperationParamSchema = z
   .xor([
     z.intersection(
       ApplyPatchCreateFileOperationParamSchema,
-      z.object({ type: z.literal('ApplyPatchCreateFileOperationParam') }),
+      z.object({ type: z.literal('create_file') }),
     ),
     z.intersection(
       ApplyPatchDeleteFileOperationParamSchema,
-      z.object({ type: z.literal('ApplyPatchDeleteFileOperationParam') }),
+      z.object({ type: z.literal('delete_file') }),
     ),
     z.intersection(
       ApplyPatchUpdateFileOperationParamSchema,
-      z.object({ type: z.literal('ApplyPatchUpdateFileOperationParam') }),
+      z.object({ type: z.literal('update_file') }),
     ),
   ])
   .meta({
@@ -14142,7 +14063,7 @@ export const MCPApprovalResponseSchema = z
       .union([z.string().meta({ description: 'Optional reason for the decision.\n' }), z.null()])
       .exactOptional(),
   })
-  .refine((val) => ['request_id'].every((key) => key in val))
+  .refine((val) => ['request_id'].every((key) => Object.hasOwn(val, key)))
   .meta({ description: 'A response to an MCP approval request.\n' })
 
 export type MCPApprovalResponseSchema = z.infer<typeof MCPApprovalResponseSchema>
@@ -14151,74 +14072,71 @@ export const ItemSchema = z
   .xor([
     z.intersection(InputMessageSchema, z.object({ type: z.literal('InputMessage') })),
     z.intersection(OutputMessageSchema, z.object({ type: z.literal('OutputMessage') })),
-    z.intersection(FileSearchToolCallSchema, z.object({ type: z.literal('FileSearchToolCall') })),
-    z.intersection(ComputerToolCallSchema, z.object({ type: z.literal('ComputerToolCall') })),
+    z.intersection(FileSearchToolCallSchema, z.object({ type: z.literal('file_search_call') })),
+    z.intersection(ComputerToolCallSchema, z.object({ type: z.literal('computer_call') })),
     z.intersection(
       ComputerCallOutputItemParamSchema,
-      z.object({ type: z.literal('ComputerCallOutputItemParam') }),
+      z.object({ type: z.literal('computer_call_output') }),
     ),
-    z.intersection(WebSearchToolCallSchema, z.object({ type: z.literal('WebSearchToolCall') })),
-    z.intersection(FunctionToolCallSchema, z.object({ type: z.literal('FunctionToolCall') })),
+    z.intersection(WebSearchToolCallSchema, z.object({ type: z.literal('web_search_call') })),
+    z.intersection(FunctionToolCallSchema, z.object({ type: z.literal('function_call') })),
     z.intersection(
       FunctionCallOutputItemParamSchema,
-      z.object({ type: z.literal('FunctionCallOutputItemParam') }),
+      z.object({ type: z.literal('function_call_output') }),
     ),
     z.intersection(
       ToolSearchCallItemParamSchema,
-      z.object({ type: z.literal('ToolSearchCallItemParam') }),
+      z.object({ type: z.literal('tool_search_call') }),
     ),
     z.intersection(
       ToolSearchOutputItemParamSchema,
-      z.object({ type: z.literal('ToolSearchOutputItemParam') }),
+      z.object({ type: z.literal('tool_search_output') }),
     ),
     z.intersection(
       AdditionalToolsItemParamSchema,
-      z.object({ type: z.literal('AdditionalToolsItemParam') }),
+      z.object({ type: z.literal('additional_tools') }),
     ),
     z.intersection(
       ResponseConfigurationUpdateItemParamSchema,
-      z.object({ type: z.literal('ResponseConfigurationUpdateItemParam') }),
+      z.object({ type: z.literal('configuration_update') }),
     ),
-    z.intersection(ReasoningItemSchema, z.object({ type: z.literal('ReasoningItem') })),
-    z.intersection(
-      CompactionSummaryItemParamSchema,
-      z.object({ type: z.literal('CompactionSummaryItemParam') }),
-    ),
-    z.intersection(ImageGenToolCallSchema, z.object({ type: z.literal('ImageGenToolCall') })),
+    z.intersection(ReasoningItemSchema, z.object({ type: z.literal('reasoning') })),
+    z.intersection(CompactionSummaryItemParamSchema, z.object({ type: z.literal('compaction') })),
+    z.intersection(ImageGenToolCallSchema, z.object({ type: z.literal('image_generation_call') })),
     z.intersection(
       CodeInterpreterToolCallSchema,
-      z.object({ type: z.literal('CodeInterpreterToolCall') }),
+      z.object({ type: z.literal('code_interpreter_call') }),
     ),
-    z.intersection(LocalShellToolCallSchema, z.object({ type: z.literal('LocalShellToolCall') })),
+    z.intersection(LocalShellToolCallSchema, z.object({ type: z.literal('local_shell_call') })),
     z.intersection(
       LocalShellToolCallOutputSchema,
-      z.object({ type: z.literal('LocalShellToolCallOutput') }),
+      z.object({ type: z.literal('local_shell_call_output') }),
     ),
-    z.intersection(
-      FunctionShellCallItemParamSchema,
-      z.object({ type: z.literal('FunctionShellCallItemParam') }),
-    ),
+    z.intersection(FunctionShellCallItemParamSchema, z.object({ type: z.literal('shell_call') })),
     z.intersection(
       FunctionShellCallOutputItemParamSchema,
-      z.object({ type: z.literal('FunctionShellCallOutputItemParam') }),
+      z.object({ type: z.literal('shell_call_output') }),
     ),
     z.intersection(
       ApplyPatchToolCallItemParamSchema,
-      z.object({ type: z.literal('ApplyPatchToolCallItemParam') }),
+      z.object({ type: z.literal('apply_patch_call') }),
     ),
     z.intersection(
       ApplyPatchToolCallOutputItemParamSchema,
-      z.object({ type: z.literal('ApplyPatchToolCallOutputItemParam') }),
+      z.object({ type: z.literal('apply_patch_call_output') }),
     ),
-    z.intersection(MCPListToolsSchema, z.object({ type: z.literal('MCPListTools') })),
-    z.intersection(MCPApprovalRequestSchema, z.object({ type: z.literal('MCPApprovalRequest') })),
-    z.intersection(MCPApprovalResponseSchema, z.object({ type: z.literal('MCPApprovalResponse') })),
-    z.intersection(MCPToolCallSchema, z.object({ type: z.literal('MCPToolCall') })),
+    z.intersection(MCPListToolsSchema, z.object({ type: z.literal('mcp_list_tools') })),
+    z.intersection(MCPApprovalRequestSchema, z.object({ type: z.literal('mcp_approval_request') })),
+    z.intersection(
+      MCPApprovalResponseSchema,
+      z.object({ type: z.literal('mcp_approval_response') }),
+    ),
+    z.intersection(MCPToolCallSchema, z.object({ type: z.literal('mcp_call') })),
     z.intersection(
       CustomToolCallOutputSchema,
-      z.object({ type: z.literal('CustomToolCallOutput') }),
+      z.object({ type: z.literal('custom_tool_call_output') }),
     ),
-    z.intersection(CustomToolCallSchema, z.object({ type: z.literal('CustomToolCall') })),
+    z.intersection(CustomToolCallSchema, z.object({ type: z.literal('custom_tool_call') })),
   ])
   .meta({ description: 'Content item used to generate a response.\n' })
 
@@ -14311,7 +14229,7 @@ export const ProgramOutputItemParamSchema = z.object({
 export type ProgramOutputItemParamSchema = z.infer<typeof ProgramOutputItemParamSchema>
 
 export const InputItemSchema = z.xor([
-  z.intersection(EasyInputMessageSchema, z.object({ type: z.literal('EasyInputMessage') })),
+  z.intersection(EasyInputMessageSchema, z.object({ type: z.literal('message') })),
   z.intersection(
     ItemSchema.meta({
       description:
@@ -14321,14 +14239,11 @@ export const InputItemSchema = z.xor([
   ),
   z.intersection(
     CompactionTriggerItemParamSchema,
-    z.object({ type: z.literal('CompactionTriggerItemParam') }),
+    z.object({ type: z.literal('compaction_trigger') }),
   ),
   z.intersection(ItemReferenceParamSchema, z.object({ type: z.literal('ItemReferenceParam') })),
-  z.intersection(ProgramItemParamSchema, z.object({ type: z.literal('ProgramItemParam') })),
-  z.intersection(
-    ProgramOutputItemParamSchema,
-    z.object({ type: z.literal('ProgramOutputItemParam') }),
-  ),
+  z.intersection(ProgramItemParamSchema, z.object({ type: z.literal('program') })),
+  z.intersection(ProgramOutputItemParamSchema, z.object({ type: z.literal('program_output') })),
 ])
 
 export type InputItemSchema = z.infer<typeof InputItemSchema>
@@ -15273,13 +15188,10 @@ export const CreateTranscriptionResponseDiarizedJsonSchema = z
       }),
     usage: z
       .xor([
-        z.intersection(
-          TranscriptTextUsageTokensSchema,
-          z.object({ type: z.literal('TranscriptTextUsageTokens') }),
-        ),
+        z.intersection(TranscriptTextUsageTokensSchema, z.object({ type: z.literal('tokens') })),
         z.intersection(
           TranscriptTextUsageDurationSchema,
-          z.object({ type: z.literal('TranscriptTextUsageDuration') }),
+          z.object({ type: z.literal('duration') }),
         ),
       ])
       .meta({ description: 'Token or duration usage statistics for the request.' })
@@ -15623,7 +15535,32 @@ export const CreateVectorStoreFileRequestSchema = z.strictObject({
 
 export type CreateVectorStoreFileRequestSchema = z.infer<typeof CreateVectorStoreFileRequestSchema>
 
-export const CreateVectorStoreFileBatchRequestSchema = z.union([z.any(), z.any()])
+export const CreateVectorStoreFileBatchRequestSchema = z.intersection(
+  z.union([z.any(), z.any()]),
+  z.union([
+    z.any().refine((val) => typeof val !== 'object' || val === null || Array.isArray(val)),
+    (() => {
+      const Schema = z.object({})
+      return z
+        .unknown()
+        .check((ctx) => {
+          const o = ctx.value
+          if (typeof o !== 'object' || o === null || Array.isArray(o)) return
+          for (const [k, v] of Object.entries(o)) {
+            if (!['file_ids', 'files', 'chunking_strategy', 'attributes'].includes(k)) {
+              ctx.issues.push({
+                code: 'custom',
+                input: o,
+                path: [k],
+                message: `Unrecognized key: "${k}"`,
+              })
+            }
+          }
+        })
+        .pipe(Schema)
+    })(),
+  ]),
+)
 
 export type CreateVectorStoreFileBatchRequestSchema = z.infer<
   typeof CreateVectorStoreFileBatchRequestSchema
@@ -15918,7 +15855,32 @@ export type DeletedRoleAssignmentResourceSchema = z.infer<
 >
 
 export const ImageRefParamSchema = z
-  .union([z.any(), z.any()])
+  .intersection(
+    z.union([z.any(), z.any()]),
+    z.union([
+      z.any().refine((val) => typeof val !== 'object' || val === null || Array.isArray(val)),
+      (() => {
+        const Schema = z.object({})
+        return z
+          .unknown()
+          .check((ctx) => {
+            const o = ctx.value
+            if (typeof o !== 'object' || o === null || Array.isArray(o)) return
+            for (const [k, v] of Object.entries(o)) {
+              if (!['image_url', 'file_id'].includes(k)) {
+                ctx.issues.push({
+                  code: 'custom',
+                  input: o,
+                  path: [k],
+                  message: `Unrecognized key: "${k}"`,
+                })
+              }
+            }
+          })
+          .pipe(Schema)
+      })(),
+    ]),
+  )
   .meta({
     description:
       'Reference an input image by either URL or uploaded file ID.\nProvide exactly one of `image_url` or `file_id`.\n',
@@ -16085,7 +16047,7 @@ export const EvalCustomDataSourceConfigSchema = z
       .default('custom')
       .meta({ description: 'The type of data source. Always `custom`.' }),
     schema: z
-      .any()
+      .looseObject({})
       .meta({
         description:
           'The json schema for the run data source items.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
@@ -16119,7 +16081,7 @@ export const EvalLogsDataSourceConfigSchema = z
       .meta({ description: 'The type of data source. Always `logs`.' }),
     metadata: MetadataSchema.exactOptional(),
     schema: z
-      .any()
+      .looseObject({})
       .meta({
         description:
           'The json schema for the run data source items.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
@@ -16140,7 +16102,7 @@ export const EvalStoredCompletionsDataSourceConfigSchema = z
       .meta({ description: 'The type of data source. Always `stored_completions`.' }),
     metadata: MetadataSchema.exactOptional(),
     schema: z
-      .any()
+      .looseObject({})
       .meta({
         description:
           'The json schema for the run data source items.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
@@ -16328,7 +16290,7 @@ export const EvalRunOutputItemResultSchema = z
     score: z.number().meta({ description: 'The numeric score produced by the grader.' }),
     passed: z.boolean().meta({ description: 'Whether the grader considered the output a pass.' }),
     sample: z
-      .union([z.any(), z.null()])
+      .union([z.looseObject({}), z.null()])
       .meta({ description: 'Optional sample or intermediate data produced by the grader.' })
       .exactOptional(),
   })
@@ -16354,7 +16316,9 @@ export const EvalRunOutputItemSchema = z
       .meta({ description: 'Unix timestamp (in seconds) when the evaluation run was created.' }),
     status: z.string().meta({ description: 'The status of the evaluation run.' }),
     datasource_item_id: z.int().meta({ description: 'The identifier for the data source item.' }),
-    datasource_item: z.any().meta({ description: 'Details of the input data source item.' }),
+    datasource_item: z
+      .looseObject({})
+      .meta({ description: 'Details of the input data source item.' }),
     results: z
       .array(EvalRunOutputItemResultSchema)
       .meta({ description: 'A list of grader results for this output item.' }),
@@ -16569,7 +16533,7 @@ export const FineTuningJobSchema = z
             'For fine-tuning jobs that have `failed`, this will contain more information on the cause of the failure.',
         }),
       z.null(),
-      z.object({}),
+      z.looseObject({}).refine((val) => Object.keys(val).length <= 0),
     ]),
     fine_tuned_model: z.union([
       z
@@ -17288,7 +17252,7 @@ export const InputMessageResourceSchema = z.intersection(
   InputMessageSchema,
   z
     .looseObject({ id: z.string().meta({ description: 'The unique ID of the message input.\n' }) })
-    .refine((val) => ['type'].every((key) => key in val)),
+    .refine((val) => ['type'].every((key) => Object.hasOwn(val, key))),
 )
 
 export type InputMessageResourceSchema = z.infer<typeof InputMessageResourceSchema>
@@ -17399,14 +17363,14 @@ export const ItemResourceSchema = z
       InputMessageResourceSchema,
       z.object({ type: z.literal('InputMessageResource') }),
     ),
-    z.intersection(OutputMessageSchema, z.object({ type: z.literal('OutputMessage') })),
-    z.intersection(FileSearchToolCallSchema, z.object({ type: z.literal('FileSearchToolCall') })),
-    z.intersection(ComputerToolCallSchema, z.object({ type: z.literal('ComputerToolCall') })),
+    z.intersection(OutputMessageSchema, z.object({ type: z.literal('message') })),
+    z.intersection(FileSearchToolCallSchema, z.object({ type: z.literal('file_search_call') })),
+    z.intersection(ComputerToolCallSchema, z.object({ type: z.literal('computer_call') })),
     z.intersection(
       ComputerToolCallOutputResourceSchema,
       z.object({ type: z.literal('ComputerToolCallOutputResource') }),
     ),
-    z.intersection(WebSearchToolCallSchema, z.object({ type: z.literal('WebSearchToolCall') })),
+    z.intersection(WebSearchToolCallSchema, z.object({ type: z.literal('web_search_call') })),
     z.intersection(
       FunctionToolCallResourceSchema,
       z.object({ type: z.literal('FunctionToolCallResource') }),
@@ -17415,44 +17379,44 @@ export const ItemResourceSchema = z
       FunctionToolCallOutputResourceSchema,
       z.object({ type: z.literal('FunctionToolCallOutputResource') }),
     ),
-    z.intersection(ToolSearchCallSchema, z.object({ type: z.literal('ToolSearchCall') })),
-    z.intersection(ToolSearchOutputSchema, z.object({ type: z.literal('ToolSearchOutput') })),
-    z.intersection(AdditionalToolsSchema, z.object({ type: z.literal('AdditionalTools') })),
+    z.intersection(ToolSearchCallSchema, z.object({ type: z.literal('tool_search_call') })),
+    z.intersection(ToolSearchOutputSchema, z.object({ type: z.literal('tool_search_output') })),
+    z.intersection(AdditionalToolsSchema, z.object({ type: z.literal('additional_tools') })),
     z.intersection(
       ResponseConfigurationUpdateSchema,
-      z.object({ type: z.literal('ResponseConfigurationUpdate') }),
+      z.object({ type: z.literal('configuration_update') }),
     ),
-    z.intersection(ReasoningItemSchema, z.object({ type: z.literal('ReasoningItem') })),
-    z.intersection(ProgramSchema, z.object({ type: z.literal('Program') })),
-    z.intersection(ProgramOutputSchema, z.object({ type: z.literal('ProgramOutput') })),
-    z.intersection(CompactionBodySchema, z.object({ type: z.literal('CompactionBody') })),
-    z.intersection(ImageGenToolCallSchema, z.object({ type: z.literal('ImageGenToolCall') })),
+    z.intersection(ReasoningItemSchema, z.object({ type: z.literal('reasoning') })),
+    z.intersection(ProgramSchema, z.object({ type: z.literal('program') })),
+    z.intersection(ProgramOutputSchema, z.object({ type: z.literal('program_output') })),
+    z.intersection(CompactionBodySchema, z.object({ type: z.literal('compaction') })),
+    z.intersection(ImageGenToolCallSchema, z.object({ type: z.literal('image_generation_call') })),
     z.intersection(
       CodeInterpreterToolCallSchema,
-      z.object({ type: z.literal('CodeInterpreterToolCall') }),
+      z.object({ type: z.literal('code_interpreter_call') }),
     ),
-    z.intersection(LocalShellToolCallSchema, z.object({ type: z.literal('LocalShellToolCall') })),
+    z.intersection(LocalShellToolCallSchema, z.object({ type: z.literal('local_shell_call') })),
     z.intersection(
       LocalShellToolCallOutputSchema,
-      z.object({ type: z.literal('LocalShellToolCallOutput') }),
+      z.object({ type: z.literal('local_shell_call_output') }),
     ),
-    z.intersection(FunctionShellCallSchema, z.object({ type: z.literal('FunctionShellCall') })),
+    z.intersection(FunctionShellCallSchema, z.object({ type: z.literal('shell_call') })),
     z.intersection(
       FunctionShellCallOutputSchema,
-      z.object({ type: z.literal('FunctionShellCallOutput') }),
+      z.object({ type: z.literal('shell_call_output') }),
     ),
-    z.intersection(ApplyPatchToolCallSchema, z.object({ type: z.literal('ApplyPatchToolCall') })),
+    z.intersection(ApplyPatchToolCallSchema, z.object({ type: z.literal('apply_patch_call') })),
     z.intersection(
       ApplyPatchToolCallOutputSchema,
-      z.object({ type: z.literal('ApplyPatchToolCallOutput') }),
+      z.object({ type: z.literal('apply_patch_call_output') }),
     ),
-    z.intersection(MCPListToolsSchema, z.object({ type: z.literal('MCPListTools') })),
-    z.intersection(MCPApprovalRequestSchema, z.object({ type: z.literal('MCPApprovalRequest') })),
+    z.intersection(MCPListToolsSchema, z.object({ type: z.literal('mcp_list_tools') })),
+    z.intersection(MCPApprovalRequestSchema, z.object({ type: z.literal('mcp_approval_request') })),
     z.intersection(
       MCPApprovalResponseResourceSchema,
-      z.object({ type: z.literal('MCPApprovalResponseResource') }),
+      z.object({ type: z.literal('mcp_approval_response') }),
     ),
-    z.intersection(MCPToolCallSchema, z.object({ type: z.literal('MCPToolCall') })),
+    z.intersection(MCPToolCallSchema, z.object({ type: z.literal('mcp_call') })),
     z.intersection(
       CustomToolCallResourceSchema,
       z.object({ type: z.literal('CustomToolCallResource') }),
@@ -18333,11 +18297,11 @@ export const LiveHostedShellContainerAutoParamSchema = z.object({
         .xor([
           z.intersection(
             LiveContainerNetworkPolicyDisabledParamSchema,
-            z.object({ type: z.literal('LiveContainerNetworkPolicyDisabledParam') }),
+            z.object({ type: z.literal('disabled') }),
           ),
           z.intersection(
             LiveHostedShellNetworkPolicyAllowlistParamSchema,
-            z.object({ type: z.literal('LiveHostedShellNetworkPolicyAllowlistParam') }),
+            z.object({ type: z.literal('allowlist') }),
           ),
         ])
         .meta({ description: 'Network access policy for the container.' }),
@@ -18351,12 +18315,9 @@ export const LiveHostedShellContainerAutoParamSchema = z.object({
           z.xor([
             z.intersection(
               LiveSkillReferenceParamSchema,
-              z.object({ type: z.literal('LiveSkillReferenceParam') }),
+              z.object({ type: z.literal('skill_reference') }),
             ),
-            z.intersection(
-              LiveInlineSkillParamSchema,
-              z.object({ type: z.literal('LiveInlineSkillParam') }),
-            ),
+            z.intersection(LiveInlineSkillParamSchema, z.object({ type: z.literal('inline') })),
           ]),
         )
         .max(200)
@@ -18417,16 +18378,13 @@ export const LiveHostedShellToolInputParamSchema = z
         z.xor([
           z.intersection(
             LiveHostedShellContainerAutoParamSchema,
-            z.object({ type: z.literal('LiveHostedShellContainerAutoParam') }),
+            z.object({ type: z.literal('container_auto') }),
           ),
           z.intersection(
             LiveContainerReferenceParamSchema,
-            z.object({ type: z.literal('LiveContainerReferenceParam') }),
+            z.object({ type: z.literal('container_reference') }),
           ),
-          z.intersection(
-            LiveLocalEnvironmentParamSchema,
-            z.object({ type: z.literal('LiveLocalEnvironmentParam') }),
-          ),
+          z.intersection(LiveLocalEnvironmentParamSchema, z.object({ type: z.literal('local') })),
         ]),
         z.null(),
       ])
@@ -18803,51 +18761,42 @@ export const LiveAllowedToolsChoiceParamSchema = z.object({
       z.xor([
         z.intersection(
           LiveFunctionToolChoiceParamSchema,
-          z.object({ type: z.literal('LiveFunctionToolChoiceParam') }),
+          z.object({ type: z.literal('function') }),
         ),
-        z.intersection(
-          LiveMCPToolChoiceParamSchema,
-          z.object({ type: z.literal('LiveMCPToolChoiceParam') }),
-        ),
+        z.intersection(LiveMCPToolChoiceParamSchema, z.object({ type: z.literal('mcp') })),
         z.intersection(
           LiveSpecificFileSearchParamSchema,
-          z.object({ type: z.literal('LiveSpecificFileSearchParam') }),
+          z.object({ type: z.literal('file_search') }),
         ),
         z.intersection(
           LiveSpecificWebSearchParamSchema,
-          z.object({ type: z.literal('LiveSpecificWebSearchParam') }),
+          z.object({ type: z.literal('web_search') }),
         ),
         z.intersection(
           LiveSpecificWebSearchPreviewParamSchema,
-          z.object({ type: z.literal('LiveSpecificWebSearchPreviewParam') }),
+          z.object({ type: z.literal('web_search_preview') }),
         ),
         z.intersection(
           LiveSpecificImageGenParamSchema,
-          z.object({ type: z.literal('LiveSpecificImageGenParam') }),
+          z.object({ type: z.literal('image_generation') }),
         ),
-        z.intersection(
-          LiveSpecificComputerParamSchema,
-          z.object({ type: z.literal('LiveSpecificComputerParam') }),
-        ),
+        z.intersection(LiveSpecificComputerParamSchema, z.object({ type: z.literal('computer') })),
         z.intersection(
           LiveSpecificCodeInterpreterParamSchema,
-          z.object({ type: z.literal('LiveSpecificCodeInterpreterParam') }),
+          z.object({ type: z.literal('code_interpreter') }),
         ),
         z.intersection(
           LiveSpecificProgrammaticToolCallingParamSchema,
-          z.object({ type: z.literal('LiveSpecificProgrammaticToolCallingParam') }),
+          z.object({ type: z.literal('programmatic_tool_calling') }),
         ),
         z.intersection(
           LiveSpecificFunctionShellParamSchema,
-          z.object({ type: z.literal('LiveSpecificFunctionShellParam') }),
+          z.object({ type: z.literal('shell') }),
         ),
-        z.intersection(
-          LiveSpecificCustomToolParamSchema,
-          z.object({ type: z.literal('LiveSpecificCustomToolParam') }),
-        ),
+        z.intersection(LiveSpecificCustomToolParamSchema, z.object({ type: z.literal('custom') })),
         z.intersection(
           LiveSpecificApplyPatchParamSchema,
-          z.object({ type: z.literal('LiveSpecificApplyPatchParam') }),
+          z.object({ type: z.literal('apply_patch') }),
         ),
       ]),
     )
@@ -18920,55 +18869,49 @@ export const LiveResponsesDelegationSettingsInputParamSchema = z
         z.xor([
           z.intersection(
             LiveFunctionToolInputParamSchema,
-            z.object({ type: z.literal('LiveFunctionToolInputParam') }),
+            z.object({ type: z.literal('function') }),
           ),
           z.intersection(
             LiveWebSearchToolInputParamSchema,
-            z.object({ type: z.literal('LiveWebSearchToolInputParam') }),
+            z.object({ type: z.literal('web_search') }),
           ),
           z.intersection(
             LiveFileSearchToolInputParamSchema,
-            z.object({ type: z.literal('LiveFileSearchToolInputParam') }),
+            z.object({ type: z.literal('file_search') }),
           ),
           z.intersection(
             LiveCodeInterpreterToolInputParamSchema,
-            z.object({ type: z.literal('LiveCodeInterpreterToolInputParam') }),
+            z.object({ type: z.literal('code_interpreter') }),
           ),
           z.intersection(
             LiveHostedShellToolInputParamSchema,
-            z.object({ type: z.literal('LiveHostedShellToolInputParam') }),
+            z.object({ type: z.literal('shell') }),
           ),
           z.intersection(
             LiveImageGenerationToolInputParamSchema,
-            z.object({ type: z.literal('LiveImageGenerationToolInputParam') }),
+            z.object({ type: z.literal('image_generation') }),
           ),
-          z.intersection(
-            LiveMCPToolInputParamSchema,
-            z.object({ type: z.literal('LiveMCPToolInputParam') }),
-          ),
-          z.intersection(
-            LiveCustomToolInputParamSchema,
-            z.object({ type: z.literal('LiveCustomToolInputParam') }),
-          ),
+          z.intersection(LiveMCPToolInputParamSchema, z.object({ type: z.literal('mcp') })),
+          z.intersection(LiveCustomToolInputParamSchema, z.object({ type: z.literal('custom') })),
           z.intersection(
             LiveNamespaceToolInputParamSchema,
-            z.object({ type: z.literal('LiveNamespaceToolInputParam') }),
+            z.object({ type: z.literal('namespace') }),
           ),
           z.intersection(
             LiveToolSearchToolInputParamSchema,
-            z.object({ type: z.literal('LiveToolSearchToolInputParam') }),
+            z.object({ type: z.literal('tool_search') }),
           ),
           z.intersection(
             LiveProgrammaticToolInputParamSchema,
-            z.object({ type: z.literal('LiveProgrammaticToolInputParam') }),
+            z.object({ type: z.literal('programmatic_tool_calling') }),
           ),
           z.intersection(
             LiveComputerToolInputParamSchema,
-            z.object({ type: z.literal('LiveComputerToolInputParam') }),
+            z.object({ type: z.literal('computer') }),
           ),
           z.intersection(
             LiveApplyPatchToolInputParamSchema,
-            z.object({ type: z.literal('LiveApplyPatchToolInputParam') }),
+            z.object({ type: z.literal('apply_patch') }),
           ),
         ]),
       )
@@ -18983,51 +18926,48 @@ export const LiveResponsesDelegationSettingsInputParamSchema = z
         z.xor([
           z.intersection(
             LiveFunctionToolChoiceParamSchema,
-            z.object({ type: z.literal('LiveFunctionToolChoiceParam') }),
+            z.object({ type: z.literal('function') }),
           ),
-          z.intersection(
-            LiveMCPToolChoiceParamSchema,
-            z.object({ type: z.literal('LiveMCPToolChoiceParam') }),
-          ),
+          z.intersection(LiveMCPToolChoiceParamSchema, z.object({ type: z.literal('mcp') })),
           z.intersection(
             LiveSpecificFileSearchParamSchema,
-            z.object({ type: z.literal('LiveSpecificFileSearchParam') }),
+            z.object({ type: z.literal('file_search') }),
           ),
           z.intersection(
             LiveSpecificWebSearchParamSchema,
-            z.object({ type: z.literal('LiveSpecificWebSearchParam') }),
+            z.object({ type: z.literal('web_search') }),
           ),
           z.intersection(
             LiveSpecificWebSearchPreviewParamSchema,
-            z.object({ type: z.literal('LiveSpecificWebSearchPreviewParam') }),
+            z.object({ type: z.literal('web_search_preview') }),
           ),
           z.intersection(
             LiveSpecificImageGenParamSchema,
-            z.object({ type: z.literal('LiveSpecificImageGenParam') }),
+            z.object({ type: z.literal('image_generation') }),
           ),
           z.intersection(
             LiveSpecificComputerParamSchema,
-            z.object({ type: z.literal('LiveSpecificComputerParam') }),
+            z.object({ type: z.literal('computer') }),
           ),
           z.intersection(
             LiveSpecificCodeInterpreterParamSchema,
-            z.object({ type: z.literal('LiveSpecificCodeInterpreterParam') }),
+            z.object({ type: z.literal('code_interpreter') }),
           ),
           z.intersection(
             LiveSpecificProgrammaticToolCallingParamSchema,
-            z.object({ type: z.literal('LiveSpecificProgrammaticToolCallingParam') }),
+            z.object({ type: z.literal('programmatic_tool_calling') }),
           ),
           z.intersection(
             LiveSpecificFunctionShellParamSchema,
-            z.object({ type: z.literal('LiveSpecificFunctionShellParam') }),
+            z.object({ type: z.literal('shell') }),
           ),
           z.intersection(
             LiveSpecificCustomToolParamSchema,
-            z.object({ type: z.literal('LiveSpecificCustomToolParam') }),
+            z.object({ type: z.literal('custom') }),
           ),
           z.intersection(
             LiveSpecificApplyPatchParamSchema,
-            z.object({ type: z.literal('LiveSpecificApplyPatchParam') }),
+            z.object({ type: z.literal('apply_patch') }),
           ),
         ]),
         LiveAllowedToolsChoiceParamSchema,
@@ -19118,7 +19058,7 @@ export const LiveDecisionInputImageParamSchema = z.object({
 
 export type LiveDecisionInputImageParamSchema = z.infer<typeof LiveDecisionInputImageParamSchema>
 
-export const LiveDecisionJsonObjectSchema = z.any()
+export const LiveDecisionJsonObjectSchema = z.looseObject({})
 
 export type LiveDecisionJsonObjectSchema = z.infer<typeof LiveDecisionJsonObjectSchema>
 
@@ -19146,15 +19086,15 @@ export const LiveDecisionChoiceQuestionParamSchema = z.object({
         z.xor([
           z.intersection(
             LiveDecisionInputTextParamSchema,
-            z.object({ type: z.literal('LiveDecisionInputTextParam') }),
+            z.object({ type: z.literal('input_text') }),
           ),
           z.intersection(
             LiveDecisionInputImageParamSchema,
-            z.object({ type: z.literal('LiveDecisionInputImageParam') }),
+            z.object({ type: z.literal('input_image') }),
           ),
           z.intersection(
             LiveDecisionInputJsonParamSchema,
-            z.object({ type: z.literal('LiveDecisionInputJsonParam') }),
+            z.object({ type: z.literal('input_json') }),
           ),
         ]),
       )
@@ -19177,15 +19117,15 @@ export const LiveDecisionPredicateQuestionParamSchema = z.object({
         z.xor([
           z.intersection(
             LiveDecisionInputTextParamSchema,
-            z.object({ type: z.literal('LiveDecisionInputTextParam') }),
+            z.object({ type: z.literal('input_text') }),
           ),
           z.intersection(
             LiveDecisionInputImageParamSchema,
-            z.object({ type: z.literal('LiveDecisionInputImageParam') }),
+            z.object({ type: z.literal('input_image') }),
           ),
           z.intersection(
             LiveDecisionInputJsonParamSchema,
-            z.object({ type: z.literal('LiveDecisionInputJsonParam') }),
+            z.object({ type: z.literal('input_json') }),
           ),
         ]),
       )
@@ -19214,15 +19154,15 @@ export const LiveDecisionScoreQuestionParamSchema = z.object({
         z.xor([
           z.intersection(
             LiveDecisionInputTextParamSchema,
-            z.object({ type: z.literal('LiveDecisionInputTextParam') }),
+            z.object({ type: z.literal('input_text') }),
           ),
           z.intersection(
             LiveDecisionInputImageParamSchema,
-            z.object({ type: z.literal('LiveDecisionInputImageParam') }),
+            z.object({ type: z.literal('input_image') }),
           ),
           z.intersection(
             LiveDecisionInputJsonParamSchema,
-            z.object({ type: z.literal('LiveDecisionInputJsonParam') }),
+            z.object({ type: z.literal('input_json') }),
           ),
         ]),
       )
@@ -19236,18 +19176,12 @@ export type LiveDecisionScoreQuestionParamSchema = z.infer<
 >
 
 export const LiveDecisionQuestionSchema = z.xor([
-  z.intersection(
-    LiveDecisionChoiceQuestionParamSchema,
-    z.object({ type: z.literal('LiveDecisionChoiceQuestionParam') }),
-  ),
+  z.intersection(LiveDecisionChoiceQuestionParamSchema, z.object({ type: z.literal('choice') })),
   z.intersection(
     LiveDecisionPredicateQuestionParamSchema,
-    z.object({ type: z.literal('LiveDecisionPredicateQuestionParam') }),
+    z.object({ type: z.literal('predicate') }),
   ),
-  z.intersection(
-    LiveDecisionScoreQuestionParamSchema,
-    z.object({ type: z.literal('LiveDecisionScoreQuestionParam') }),
-  ),
+  z.intersection(LiveDecisionScoreQuestionParamSchema, z.object({ type: z.literal('score') })),
 ])
 
 export type LiveDecisionQuestionSchema = z.infer<typeof LiveDecisionQuestionSchema>
@@ -19284,17 +19218,14 @@ export type LiveDecisionsDelegationParamSchema = z.infer<typeof LiveDecisionsDel
 export const DelegationSchema = z.union([
   z
     .xor([
-      z.intersection(
-        LiveClientDelegationParamSchema,
-        z.object({ type: z.literal('LiveClientDelegationParam') }),
-      ),
+      z.intersection(LiveClientDelegationParamSchema, z.object({ type: z.literal('client') })),
       z.intersection(
         LiveResponsesDelegationParamSchema,
-        z.object({ type: z.literal('LiveResponsesDelegationParam') }),
+        z.object({ type: z.literal('responses') }),
       ),
       z.intersection(
         LiveDecisionsDelegationParamSchema,
-        z.object({ type: z.literal('LiveDecisionsDelegationParam') }),
+        z.object({ type: z.literal('decisions') }),
       ),
     ])
     .meta({
@@ -19553,11 +19484,11 @@ export const LiveInitialAssistantMessageItemParamSchema = z
         z.xor([
           z.intersection(
             LiveInitialTextContentPartParamSchema,
-            z.object({ type: z.literal('LiveInitialTextContentPartParam') }),
+            z.object({ type: z.literal('text') }),
           ),
           z.intersection(
             LiveInitialOutputTextContentPartParamSchema,
-            z.object({ type: z.literal('LiveInitialOutputTextContentPartParam') }),
+            z.object({ type: z.literal('output_text') }),
           ),
         ]),
       )
@@ -19579,15 +19510,12 @@ export const LiveInitialItemSchema = z
   .xor([
     z.intersection(
       LiveInitialDeveloperMessageItemParamSchema,
-      z.object({ role: z.literal('LiveInitialDeveloperMessageItemParam') }),
+      z.object({ role: z.literal('developer') }),
     ),
-    z.intersection(
-      LiveInitialUserMessageItemParamSchema,
-      z.object({ role: z.literal('LiveInitialUserMessageItemParam') }),
-    ),
+    z.intersection(LiveInitialUserMessageItemParamSchema, z.object({ role: z.literal('user') })),
     z.intersection(
       LiveInitialAssistantMessageItemParamSchema,
-      z.object({ role: z.literal('LiveInitialAssistantMessageItemParam') }),
+      z.object({ role: z.literal('assistant') }),
     ),
   ])
   .meta({
@@ -19740,15 +19668,15 @@ export const LiveAudioFormatSchema = z
   .xor([
     z.intersection(
       LiveSessionAudioFormatPCMParamSchema,
-      z.object({ type: z.literal('LiveSessionAudioFormatPCMParam') }),
+      z.object({ type: z.literal('audio/pcm') }),
     ),
     z.intersection(
       LiveSessionAudioFormatPCMUParamSchema,
-      z.object({ type: z.literal('LiveSessionAudioFormatPCMUParam') }),
+      z.object({ type: z.literal('audio/pcmu') }),
     ),
     z.intersection(
       LiveSessionAudioFormatPCMAParamSchema,
-      z.object({ type: z.literal('LiveSessionAudioFormatPCMAParam') }),
+      z.object({ type: z.literal('audio/pcma') }),
     ),
   ])
   .meta({
@@ -19897,15 +19825,15 @@ export const LiveSessionCreateParamsSchema = z
           .xor([
             z.intersection(
               LiveClientDelegationParamSchema,
-              z.object({ type: z.literal('LiveClientDelegationParam') }),
+              z.object({ type: z.literal('client') }),
             ),
             z.intersection(
               LiveResponsesDelegationParamSchema,
-              z.object({ type: z.literal('LiveResponsesDelegationParam') }),
+              z.object({ type: z.literal('responses') }),
             ),
             z.intersection(
               LiveDecisionsDelegationParamSchema,
-              z.object({ type: z.literal('LiveDecisionsDelegationParam') }),
+              z.object({ type: z.literal('decisions') }),
             ),
           ])
           .meta({
@@ -20043,55 +19971,49 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = z
         z.xor([
           z.intersection(
             LiveFunctionToolInputParamSchema,
-            z.object({ type: z.literal('LiveFunctionToolInputParam') }),
+            z.object({ type: z.literal('function') }),
           ),
           z.intersection(
             LiveWebSearchToolInputParamSchema,
-            z.object({ type: z.literal('LiveWebSearchToolInputParam') }),
+            z.object({ type: z.literal('web_search') }),
           ),
           z.intersection(
             LiveFileSearchToolInputParamSchema,
-            z.object({ type: z.literal('LiveFileSearchToolInputParam') }),
+            z.object({ type: z.literal('file_search') }),
           ),
           z.intersection(
             LiveCodeInterpreterToolInputParamSchema,
-            z.object({ type: z.literal('LiveCodeInterpreterToolInputParam') }),
+            z.object({ type: z.literal('code_interpreter') }),
           ),
           z.intersection(
             LiveHostedShellToolInputParamSchema,
-            z.object({ type: z.literal('LiveHostedShellToolInputParam') }),
+            z.object({ type: z.literal('shell') }),
           ),
           z.intersection(
             LiveImageGenerationToolInputParamSchema,
-            z.object({ type: z.literal('LiveImageGenerationToolInputParam') }),
+            z.object({ type: z.literal('image_generation') }),
           ),
-          z.intersection(
-            LiveMCPToolInputParamSchema,
-            z.object({ type: z.literal('LiveMCPToolInputParam') }),
-          ),
-          z.intersection(
-            LiveCustomToolInputParamSchema,
-            z.object({ type: z.literal('LiveCustomToolInputParam') }),
-          ),
+          z.intersection(LiveMCPToolInputParamSchema, z.object({ type: z.literal('mcp') })),
+          z.intersection(LiveCustomToolInputParamSchema, z.object({ type: z.literal('custom') })),
           z.intersection(
             LiveNamespaceToolInputParamSchema,
-            z.object({ type: z.literal('LiveNamespaceToolInputParam') }),
+            z.object({ type: z.literal('namespace') }),
           ),
           z.intersection(
             LiveToolSearchToolInputParamSchema,
-            z.object({ type: z.literal('LiveToolSearchToolInputParam') }),
+            z.object({ type: z.literal('tool_search') }),
           ),
           z.intersection(
             LiveProgrammaticToolInputParamSchema,
-            z.object({ type: z.literal('LiveProgrammaticToolInputParam') }),
+            z.object({ type: z.literal('programmatic_tool_calling') }),
           ),
           z.intersection(
             LiveComputerToolInputParamSchema,
-            z.object({ type: z.literal('LiveComputerToolInputParam') }),
+            z.object({ type: z.literal('computer') }),
           ),
           z.intersection(
             LiveApplyPatchToolInputParamSchema,
-            z.object({ type: z.literal('LiveApplyPatchToolInputParam') }),
+            z.object({ type: z.literal('apply_patch') }),
           ),
         ]),
       )
@@ -20106,51 +20028,48 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = z
         z.xor([
           z.intersection(
             LiveFunctionToolChoiceParamSchema,
-            z.object({ type: z.literal('LiveFunctionToolChoiceParam') }),
+            z.object({ type: z.literal('function') }),
           ),
-          z.intersection(
-            LiveMCPToolChoiceParamSchema,
-            z.object({ type: z.literal('LiveMCPToolChoiceParam') }),
-          ),
+          z.intersection(LiveMCPToolChoiceParamSchema, z.object({ type: z.literal('mcp') })),
           z.intersection(
             LiveSpecificFileSearchParamSchema,
-            z.object({ type: z.literal('LiveSpecificFileSearchParam') }),
+            z.object({ type: z.literal('file_search') }),
           ),
           z.intersection(
             LiveSpecificWebSearchParamSchema,
-            z.object({ type: z.literal('LiveSpecificWebSearchParam') }),
+            z.object({ type: z.literal('web_search') }),
           ),
           z.intersection(
             LiveSpecificWebSearchPreviewParamSchema,
-            z.object({ type: z.literal('LiveSpecificWebSearchPreviewParam') }),
+            z.object({ type: z.literal('web_search_preview') }),
           ),
           z.intersection(
             LiveSpecificImageGenParamSchema,
-            z.object({ type: z.literal('LiveSpecificImageGenParam') }),
+            z.object({ type: z.literal('image_generation') }),
           ),
           z.intersection(
             LiveSpecificComputerParamSchema,
-            z.object({ type: z.literal('LiveSpecificComputerParam') }),
+            z.object({ type: z.literal('computer') }),
           ),
           z.intersection(
             LiveSpecificCodeInterpreterParamSchema,
-            z.object({ type: z.literal('LiveSpecificCodeInterpreterParam') }),
+            z.object({ type: z.literal('code_interpreter') }),
           ),
           z.intersection(
             LiveSpecificProgrammaticToolCallingParamSchema,
-            z.object({ type: z.literal('LiveSpecificProgrammaticToolCallingParam') }),
+            z.object({ type: z.literal('programmatic_tool_calling') }),
           ),
           z.intersection(
             LiveSpecificFunctionShellParamSchema,
-            z.object({ type: z.literal('LiveSpecificFunctionShellParam') }),
+            z.object({ type: z.literal('shell') }),
           ),
           z.intersection(
             LiveSpecificCustomToolParamSchema,
-            z.object({ type: z.literal('LiveSpecificCustomToolParam') }),
+            z.object({ type: z.literal('custom') }),
           ),
           z.intersection(
             LiveSpecificApplyPatchParamSchema,
-            z.object({ type: z.literal('LiveSpecificApplyPatchParam') }),
+            z.object({ type: z.literal('apply_patch') }),
           ),
         ]),
         LiveAllowedToolsChoiceParamSchema,
@@ -20253,15 +20172,15 @@ export const LiveSessionUpdateParamsSchema = z
           .xor([
             z.intersection(
               LiveClientDelegationParamSchema,
-              z.object({ type: z.literal('LiveClientDelegationParam') }),
+              z.object({ type: z.literal('client') }),
             ),
             z.intersection(
               LiveResponsesDelegationUpdateParamSchema,
-              z.object({ type: z.literal('LiveResponsesDelegationUpdateParam') }),
+              z.object({ type: z.literal('responses') }),
             ),
             z.intersection(
               LiveDecisionsDelegationUpdateParamSchema,
-              z.object({ type: z.literal('LiveDecisionsDelegationUpdateParam') }),
+              z.object({ type: z.literal('decisions') }),
             ),
           ])
           .meta({
@@ -20665,15 +20584,15 @@ export const LiveDecisionUserMessageParamSchema = z.object({
       z.xor([
         z.intersection(
           LiveDecisionUserInputTextParamSchema,
-          z.object({ type: z.literal('LiveDecisionUserInputTextParam') }),
+          z.object({ type: z.literal('input_text') }),
         ),
         z.intersection(
           LiveDecisionUserInputImageParamSchema,
-          z.object({ type: z.literal('LiveDecisionUserInputImageParam') }),
+          z.object({ type: z.literal('input_image') }),
         ),
         z.intersection(
           LiveDecisionInputJsonParamSchema,
-          z.object({ type: z.literal('LiveDecisionInputJsonParam') }),
+          z.object({ type: z.literal('input_json') }),
         ),
       ]),
     ),
@@ -20744,12 +20663,9 @@ export const LiveDecisionAssistantMessageParamSchema = z.object({
       z.xor([
         z.intersection(
           LiveDecisionOutputTextParamSchema,
-          z.object({ type: z.literal('LiveDecisionOutputTextParam') }),
+          z.object({ type: z.literal('output_text') }),
         ),
-        z.intersection(
-          LiveDecisionRefusalParamSchema,
-          z.object({ type: z.literal('LiveDecisionRefusalParam') }),
-        ),
+        z.intersection(LiveDecisionRefusalParamSchema, z.object({ type: z.literal('refusal') })),
       ]),
     ),
   ]),
@@ -20831,11 +20747,11 @@ export const LiveDecisionFunctionCallOutputParamSchema = z.object({
       z.xor([
         z.intersection(
           LiveDecisionInputTextParamSchema,
-          z.object({ type: z.literal('LiveDecisionInputTextParam') }),
+          z.object({ type: z.literal('input_text') }),
         ),
         z.intersection(
           LiveDecisionInputImageParamSchema,
-          z.object({ type: z.literal('LiveDecisionInputImageParam') }),
+          z.object({ type: z.literal('input_image') }),
         ),
       ]),
     ),
@@ -20901,11 +20817,11 @@ export const LiveDecisionCustomToolCallOutputParamSchema = z.object({
       z.xor([
         z.intersection(
           LiveDecisionInputTextParamSchema,
-          z.object({ type: z.literal('LiveDecisionInputTextParam') }),
+          z.object({ type: z.literal('input_text') }),
         ),
         z.intersection(
           LiveDecisionInputImageParamSchema,
-          z.object({ type: z.literal('LiveDecisionInputImageParam') }),
+          z.object({ type: z.literal('input_image') }),
         ),
       ]),
     ),
@@ -20918,38 +20834,32 @@ export type LiveDecisionCustomToolCallOutputParamSchema = z.infer<
 
 export const LiveDecisionInputItemParamSchema = z.xor([
   z.xor([
-    z.intersection(
-      LiveDecisionUserMessageParamSchema,
-      z.object({ role: z.literal('LiveDecisionUserMessageParam') }),
-    ),
+    z.intersection(LiveDecisionUserMessageParamSchema, z.object({ role: z.literal('user') })),
     z.intersection(
       LiveDecisionDeveloperMessageParamSchema,
-      z.object({ role: z.literal('LiveDecisionDeveloperMessageParam') }),
+      z.object({ role: z.literal('developer') }),
     ),
-    z.intersection(
-      LiveDecisionSystemMessageParamSchema,
-      z.object({ role: z.literal('LiveDecisionSystemMessageParam') }),
-    ),
+    z.intersection(LiveDecisionSystemMessageParamSchema, z.object({ role: z.literal('system') })),
     z.intersection(
       LiveDecisionAssistantMessageParamSchema,
-      z.object({ role: z.literal('LiveDecisionAssistantMessageParam') }),
+      z.object({ role: z.literal('assistant') }),
     ),
   ]),
   z.intersection(
     LiveDecisionFunctionCallParamSchema,
-    z.object({ type: z.literal('LiveDecisionFunctionCallParam') }),
+    z.object({ type: z.literal('function_call') }),
   ),
   z.intersection(
     LiveDecisionFunctionCallOutputParamSchema,
-    z.object({ type: z.literal('LiveDecisionFunctionCallOutputParam') }),
+    z.object({ type: z.literal('function_call_output') }),
   ),
   z.intersection(
     LiveDecisionCustomToolCallParamSchema,
-    z.object({ type: z.literal('LiveDecisionCustomToolCallParam') }),
+    z.object({ type: z.literal('custom_tool_call') }),
   ),
   z.intersection(
     LiveDecisionCustomToolCallOutputParamSchema,
-    z.object({ type: z.literal('LiveDecisionCustomToolCallOutputParam') }),
+    z.object({ type: z.literal('custom_tool_call_output') }),
   ),
 ])
 
@@ -21114,66 +21024,51 @@ export type LiveSessionCloseParamSchema = z.infer<typeof LiveSessionCloseParamSc
 
 export const LiveClientEventSchema = z
   .xor([
-    z.intersection(
-      LiveSessionStartEventSchema,
-      z.object({ type: z.literal('LiveSessionStartEvent') }),
-    ),
-    z.intersection(
-      LiveSessionUpdateParamSchema,
-      z.object({ type: z.literal('LiveSessionUpdateParam') }),
-    ),
+    z.intersection(LiveSessionStartEventSchema, z.object({ type: z.literal('session.start') })),
+    z.intersection(LiveSessionUpdateParamSchema, z.object({ type: z.literal('session.update') })),
     z.intersection(
       LiveInputAudioAppendEventSchema,
-      z.object({ type: z.literal('LiveInputAudioAppendEvent') }),
+      z.object({ type: z.literal('session.input_audio.append') }),
     ),
     z.intersection(
       LiveInputAudioMuteParamSchema,
-      z.object({ type: z.literal('LiveInputAudioMuteParam') }),
+      z.object({ type: z.literal('session.input_audio.mute') }),
     ),
     z.intersection(
       LiveInputAudioUnmuteParamSchema,
-      z.object({ type: z.literal('LiveInputAudioUnmuteParam') }),
+      z.object({ type: z.literal('session.input_audio.unmute') }),
     ),
     z.intersection(
       LiveOutputAudioFixturePlayParamSchema,
-      z.object({ type: z.literal('LiveOutputAudioFixturePlayParam') }),
+      z.object({ type: z.literal('session.output_audio.fixture.play') }),
     ),
     z.intersection(
       LiveInstructionsAppendParamSchema,
-      z.object({ type: z.literal('LiveInstructionsAppendParam') }),
+      z.object({ type: z.literal('session.instructions.append') }),
     ),
     z.intersection(
       LiveThinkingAppendParamSchema,
-      z.object({ type: z.literal('LiveThinkingAppendParam') }),
+      z.object({ type: z.literal('session.thinking.append') }),
     ),
     z.intersection(
       LiveCommentaryAppendParamSchema,
-      z.object({ type: z.literal('LiveCommentaryAppendParam') }),
+      z.object({ type: z.literal('session.commentary.append') }),
     ),
-    z.intersection(
-      LiveDecisionCreateParamSchema,
-      z.object({ type: z.literal('LiveDecisionCreateParam') }),
-    ),
+    z.intersection(LiveDecisionCreateParamSchema, z.object({ type: z.literal('decision.create') })),
     z.intersection(
       LiveDecisionItemCreateParamSchema,
-      z.object({ type: z.literal('LiveDecisionItemCreateParam') }),
+      z.object({ type: z.literal('decision.item.create') }),
     ),
     z.intersection(
       LiveDecisionItemDeleteParamSchema,
-      z.object({ type: z.literal('LiveDecisionItemDeleteParam') }),
+      z.object({ type: z.literal('decision.item.delete') }),
     ),
     z.intersection(
       LiveResponseItemCreateParamSchema,
-      z.object({ type: z.literal('LiveResponseItemCreateParam') }),
+      z.object({ type: z.literal('response.item.create') }),
     ),
-    z.intersection(
-      LiveResponseCreateParamSchema,
-      z.object({ type: z.literal('LiveResponseCreateParam') }),
-    ),
-    z.intersection(
-      LiveSessionCloseParamSchema,
-      z.object({ type: z.literal('LiveSessionCloseParam') }),
-    ),
+    z.intersection(LiveResponseCreateParamSchema, z.object({ type: z.literal('response.create') })),
+    z.intersection(LiveSessionCloseParamSchema, z.object({ type: z.literal('session.close') })),
   ])
   .meta({
     description:
@@ -21379,66 +21274,51 @@ export type LiveForkSessionStartEventSchema = z.infer<typeof LiveForkSessionStar
 
 export const LiveForkClientEventSchema = z
   .xor([
-    z.intersection(
-      LiveForkSessionStartEventSchema,
-      z.object({ type: z.literal('LiveForkSessionStartEvent') }),
-    ),
-    z.intersection(
-      LiveSessionUpdateParamSchema,
-      z.object({ type: z.literal('LiveSessionUpdateParam') }),
-    ),
+    z.intersection(LiveForkSessionStartEventSchema, z.object({ type: z.literal('session.start') })),
+    z.intersection(LiveSessionUpdateParamSchema, z.object({ type: z.literal('session.update') })),
     z.intersection(
       LiveInputAudioAppendEventSchema,
-      z.object({ type: z.literal('LiveInputAudioAppendEvent') }),
+      z.object({ type: z.literal('session.input_audio.append') }),
     ),
     z.intersection(
       LiveInputAudioMuteParamSchema,
-      z.object({ type: z.literal('LiveInputAudioMuteParam') }),
+      z.object({ type: z.literal('session.input_audio.mute') }),
     ),
     z.intersection(
       LiveInputAudioUnmuteParamSchema,
-      z.object({ type: z.literal('LiveInputAudioUnmuteParam') }),
+      z.object({ type: z.literal('session.input_audio.unmute') }),
     ),
     z.intersection(
       LiveOutputAudioFixturePlayParamSchema,
-      z.object({ type: z.literal('LiveOutputAudioFixturePlayParam') }),
+      z.object({ type: z.literal('session.output_audio.fixture.play') }),
     ),
     z.intersection(
       LiveInstructionsAppendParamSchema,
-      z.object({ type: z.literal('LiveInstructionsAppendParam') }),
+      z.object({ type: z.literal('session.instructions.append') }),
     ),
     z.intersection(
       LiveThinkingAppendParamSchema,
-      z.object({ type: z.literal('LiveThinkingAppendParam') }),
+      z.object({ type: z.literal('session.thinking.append') }),
     ),
     z.intersection(
       LiveCommentaryAppendParamSchema,
-      z.object({ type: z.literal('LiveCommentaryAppendParam') }),
+      z.object({ type: z.literal('session.commentary.append') }),
     ),
-    z.intersection(
-      LiveDecisionCreateParamSchema,
-      z.object({ type: z.literal('LiveDecisionCreateParam') }),
-    ),
+    z.intersection(LiveDecisionCreateParamSchema, z.object({ type: z.literal('decision.create') })),
     z.intersection(
       LiveDecisionItemCreateParamSchema,
-      z.object({ type: z.literal('LiveDecisionItemCreateParam') }),
+      z.object({ type: z.literal('decision.item.create') }),
     ),
     z.intersection(
       LiveDecisionItemDeleteParamSchema,
-      z.object({ type: z.literal('LiveDecisionItemDeleteParam') }),
+      z.object({ type: z.literal('decision.item.delete') }),
     ),
     z.intersection(
       LiveResponseItemCreateParamSchema,
-      z.object({ type: z.literal('LiveResponseItemCreateParam') }),
+      z.object({ type: z.literal('response.item.create') }),
     ),
-    z.intersection(
-      LiveResponseCreateParamSchema,
-      z.object({ type: z.literal('LiveResponseCreateParam') }),
-    ),
-    z.intersection(
-      LiveSessionCloseParamSchema,
-      z.object({ type: z.literal('LiveSessionCloseParam') }),
-    ),
+    z.intersection(LiveResponseCreateParamSchema, z.object({ type: z.literal('response.create') })),
+    z.intersection(LiveSessionCloseParamSchema, z.object({ type: z.literal('session.close') })),
   ])
   .meta({
     description:
@@ -21542,15 +21422,15 @@ export const LiveSessionResourceParamSchema = z
           .xor([
             z.intersection(
               LiveClientDelegationParamSchema,
-              z.object({ type: z.literal('LiveClientDelegationParam') }),
+              z.object({ type: z.literal('client') }),
             ),
             z.intersection(
               LiveResponsesDelegationParamSchema,
-              z.object({ type: z.literal('LiveResponsesDelegationParam') }),
+              z.object({ type: z.literal('responses') }),
             ),
             z.intersection(
               LiveDecisionsDelegationParamSchema,
-              z.object({ type: z.literal('LiveDecisionsDelegationParam') }),
+              z.object({ type: z.literal('decisions') }),
             ),
           ])
           .meta({
@@ -22447,15 +22327,15 @@ export const LiveDecisionStoredUserMessageParamSchema = z.object({
       z.xor([
         z.intersection(
           LiveDecisionUserInputTextParamSchema,
-          z.object({ type: z.literal('LiveDecisionUserInputTextParam') }),
+          z.object({ type: z.literal('input_text') }),
         ),
         z.intersection(
           LiveDecisionUserInputImageParamSchema,
-          z.object({ type: z.literal('LiveDecisionUserInputImageParam') }),
+          z.object({ type: z.literal('input_image') }),
         ),
         z.intersection(
           LiveDecisionInputJsonParamSchema,
-          z.object({ type: z.literal('LiveDecisionInputJsonParam') }),
+          z.object({ type: z.literal('input_json') }),
         ),
       ]),
     ),
@@ -22504,12 +22384,9 @@ export const LiveDecisionStoredAssistantMessageParamSchema = z.object({
       z.xor([
         z.intersection(
           LiveDecisionOutputTextParamSchema,
-          z.object({ type: z.literal('LiveDecisionOutputTextParam') }),
+          z.object({ type: z.literal('output_text') }),
         ),
-        z.intersection(
-          LiveDecisionRefusalParamSchema,
-          z.object({ type: z.literal('LiveDecisionRefusalParam') }),
-        ),
+        z.intersection(LiveDecisionRefusalParamSchema, z.object({ type: z.literal('refusal') })),
       ]),
     ),
   ]),
@@ -22583,11 +22460,11 @@ export const LiveDecisionStoredFunctionCallOutputParamSchema = z.object({
       z.xor([
         z.intersection(
           LiveDecisionInputTextParamSchema,
-          z.object({ type: z.literal('LiveDecisionInputTextParam') }),
+          z.object({ type: z.literal('input_text') }),
         ),
         z.intersection(
           LiveDecisionInputImageParamSchema,
-          z.object({ type: z.literal('LiveDecisionInputImageParam') }),
+          z.object({ type: z.literal('input_image') }),
         ),
       ]),
     ),
@@ -22649,11 +22526,11 @@ export const LiveDecisionStoredCustomToolCallOutputParamSchema = z.object({
       z.xor([
         z.intersection(
           LiveDecisionInputTextParamSchema,
-          z.object({ type: z.literal('LiveDecisionInputTextParam') }),
+          z.object({ type: z.literal('input_text') }),
         ),
         z.intersection(
           LiveDecisionInputImageParamSchema,
-          z.object({ type: z.literal('LiveDecisionInputImageParam') }),
+          z.object({ type: z.literal('input_image') }),
         ),
       ]),
     ),
@@ -22666,38 +22543,35 @@ export type LiveDecisionStoredCustomToolCallOutputParamSchema = z.infer<
 
 export const LiveDecisionStoredInputItemParamSchema = z.xor([
   z.xor([
-    z.intersection(
-      LiveDecisionStoredUserMessageParamSchema,
-      z.object({ role: z.literal('LiveDecisionStoredUserMessageParam') }),
-    ),
+    z.intersection(LiveDecisionStoredUserMessageParamSchema, z.object({ role: z.literal('user') })),
     z.intersection(
       LiveDecisionStoredDeveloperMessageParamSchema,
-      z.object({ role: z.literal('LiveDecisionStoredDeveloperMessageParam') }),
+      z.object({ role: z.literal('developer') }),
     ),
     z.intersection(
       LiveDecisionStoredSystemMessageParamSchema,
-      z.object({ role: z.literal('LiveDecisionStoredSystemMessageParam') }),
+      z.object({ role: z.literal('system') }),
     ),
     z.intersection(
       LiveDecisionStoredAssistantMessageParamSchema,
-      z.object({ role: z.literal('LiveDecisionStoredAssistantMessageParam') }),
+      z.object({ role: z.literal('assistant') }),
     ),
   ]),
   z.intersection(
     LiveDecisionStoredFunctionCallParamSchema,
-    z.object({ type: z.literal('LiveDecisionStoredFunctionCallParam') }),
+    z.object({ type: z.literal('function_call') }),
   ),
   z.intersection(
     LiveDecisionStoredFunctionCallOutputParamSchema,
-    z.object({ type: z.literal('LiveDecisionStoredFunctionCallOutputParam') }),
+    z.object({ type: z.literal('function_call_output') }),
   ),
   z.intersection(
     LiveDecisionStoredCustomToolCallParamSchema,
-    z.object({ type: z.literal('LiveDecisionStoredCustomToolCallParam') }),
+    z.object({ type: z.literal('custom_tool_call') }),
   ),
   z.intersection(
     LiveDecisionStoredCustomToolCallOutputParamSchema,
-    z.object({ type: z.literal('LiveDecisionStoredCustomToolCallOutputParam') }),
+    z.object({ type: z.literal('custom_tool_call_output') }),
   ),
 ])
 
@@ -23176,89 +23050,89 @@ export type LiveTransportFailedSchema = z.infer<typeof LiveTransportFailedSchema
 
 export const LiveServerEvent2Schema = z
   .xor([
-    z.intersection(LiveSessionStartedSchema, z.object({ type: z.literal('LiveSessionStarted') })),
-    z.intersection(LiveSessionUpdatedSchema, z.object({ type: z.literal('LiveSessionUpdated') })),
-    z.intersection(LiveSessionResumedSchema, z.object({ type: z.literal('LiveSessionResumed') })),
-    z.intersection(LiveSessionPausedSchema, z.object({ type: z.literal('LiveSessionPaused') })),
-    z.intersection(LiveInputAudioMutedSchema, z.object({ type: z.literal('LiveInputAudioMuted') })),
+    z.intersection(LiveSessionStartedSchema, z.object({ type: z.literal('session.started') })),
+    z.intersection(LiveSessionUpdatedSchema, z.object({ type: z.literal('session.updated') })),
+    z.intersection(LiveSessionResumedSchema, z.object({ type: z.literal('session.resumed') })),
+    z.intersection(LiveSessionPausedSchema, z.object({ type: z.literal('session.paused') })),
+    z.intersection(
+      LiveInputAudioMutedSchema,
+      z.object({ type: z.literal('session.input_audio.muted') }),
+    ),
     z.intersection(
       LiveInputAudioUnmutedSchema,
-      z.object({ type: z.literal('LiveInputAudioUnmuted') }),
+      z.object({ type: z.literal('session.input_audio.unmuted') }),
     ),
     z.intersection(
       LiveOutputAudioFixturePlayingSchema,
-      z.object({ type: z.literal('LiveOutputAudioFixturePlaying') }),
+      z.object({ type: z.literal('session.output_audio.fixture.playing') }),
     ),
     z.intersection(
       LiveOutputAudioFixturePlayedSchema,
-      z.object({ type: z.literal('LiveOutputAudioFixturePlayed') }),
+      z.object({ type: z.literal('session.output_audio.fixture.played') }),
     ),
     z.intersection(
       LiveInstructionsAppendedSchema,
-      z.object({ type: z.literal('LiveInstructionsAppended') }),
+      z.object({ type: z.literal('session.instructions.appended') }),
     ),
     z.intersection(
       LiveThinkingAppendedSchema,
-      z.object({ type: z.literal('LiveThinkingAppended') }),
+      z.object({ type: z.literal('session.thinking.appended') }),
     ),
     z.intersection(
       LiveCommentaryAppendedSchema,
-      z.object({ type: z.literal('LiveCommentaryAppended') }),
+      z.object({ type: z.literal('session.commentary.appended') }),
     ),
     z.intersection(
       LiveInputAudioAppendSchema,
-      z.object({ type: z.literal('LiveInputAudioAppend') }),
+      z.object({ type: z.literal('session.input_audio.append') }),
     ),
     z.intersection(
       LiveOutputAudioDeltaSchema,
-      z.object({ type: z.literal('LiveOutputAudioDelta') }),
+      z.object({ type: z.literal('session.output_audio.delta') }),
     ),
     z.intersection(
       LiveInputTranscriptDeltaSchema,
-      z.object({ type: z.literal('LiveInputTranscriptDelta') }),
+      z.object({ type: z.literal('session.input_transcript.delta') }),
     ),
     z.intersection(
       LiveOutputTranscriptDeltaSchema,
-      z.object({ type: z.literal('LiveOutputTranscriptDelta') }),
+      z.object({ type: z.literal('session.output_transcript.delta') }),
     ),
     z.intersection(
       LiveDelegationCreatedSchema,
-      z.object({ type: z.literal('LiveDelegationCreated') }),
+      z.object({ type: z.literal('session.delegation.created') }),
     ),
-    z.intersection(LiveDecisionEventSchema, z.object({ type: z.literal('LiveDecisionEvent') })),
+    z.intersection(LiveDecisionEventSchema, z.object({ type: z.literal('decision.event') })),
     z.intersection(
       LiveDecisionItemCreatedSchema,
-      z.object({ type: z.literal('LiveDecisionItemCreated') }),
+      z.object({ type: z.literal('decision.item.created') }),
     ),
     z.intersection(
       LiveDecisionItemDeletedSchema,
-      z.object({ type: z.literal('LiveDecisionItemDeleted') }),
+      z.object({ type: z.literal('decision.item.deleted') }),
     ),
-    z.intersection(LiveResponseEventSchema, z.object({ type: z.literal('LiveResponseEvent') })),
+    z.intersection(LiveResponseEventSchema, z.object({ type: z.literal('response.event') })),
     z.intersection(
       LiveSessionUsageUpdatedSchema,
-      z.object({ type: z.literal('LiveSessionUsageUpdated') }),
+      z.object({ type: z.literal('session.usage.updated') }),
     ),
-    z.intersection(LiveSessionClosedSchema, z.object({ type: z.literal('LiveSessionClosed') })),
-    z.intersection(LiveErrorEventSchema, z.object({ type: z.literal('LiveErrorEvent') })),
-    z.intersection(LiveInfoEventSchema, z.object({ type: z.literal('LiveInfoEvent') })),
+    z.intersection(LiveSessionClosedSchema, z.object({ type: z.literal('session.closed') })),
+    z.intersection(LiveErrorEventSchema, z.object({ type: z.literal('error') })),
+    z.intersection(LiveInfoEventSchema, z.object({ type: z.literal('info') })),
     z.intersection(
       LiveTransportDTMFReceivedSchema,
-      z.object({ type: z.literal('LiveTransportDTMFReceived') }),
+      z.object({ type: z.literal('transport.dtmf.received') }),
     ),
     z.intersection(
       LiveTransportDTMFSentSchema,
-      z.object({ type: z.literal('LiveTransportDTMFSent') }),
+      z.object({ type: z.literal('transport.dtmf.sent') }),
     ),
-    z.intersection(
-      LiveTransportRingingSchema,
-      z.object({ type: z.literal('LiveTransportRinging') }),
-    ),
+    z.intersection(LiveTransportRingingSchema, z.object({ type: z.literal('transport.ringing') })),
     z.intersection(
       LiveTransportAnsweredSchema,
-      z.object({ type: z.literal('LiveTransportAnswered') }),
+      z.object({ type: z.literal('transport.answered') }),
     ),
-    z.intersection(LiveTransportFailedSchema, z.object({ type: z.literal('LiveTransportFailed') })),
+    z.intersection(LiveTransportFailedSchema, z.object({ type: z.literal('transport.failed') })),
   ])
   .meta({
     description: 'An event sent by the Live API on a primary WebSocket or sideband connection.',
@@ -23375,11 +23249,8 @@ export const LiveSessionCreateRequestSchema = z
     }),
     transport: z
       .xor([
-        z.intersection(
-          LiveWebRTCTransportSchema,
-          z.object({ type: z.literal('LiveWebRTCTransport') }),
-        ),
-        z.intersection(LiveSIPTransportSchema, z.object({ type: z.literal('LiveSIPTransport') })),
+        z.intersection(LiveWebRTCTransportSchema, z.object({ type: z.literal('webrtc') })),
+        z.intersection(LiveSIPTransportSchema, z.object({ type: z.literal('sip') })),
       ])
       .meta({
         description:
@@ -23414,10 +23285,7 @@ export const LiveSessionCreateResponseSchema = z
     session: SessionSchema,
     transport: z
       .xor([
-        z.intersection(
-          LiveWebRTCTransportSchema,
-          z.object({ type: z.literal('LiveWebRTCTransport') }),
-        ),
+        z.intersection(LiveWebRTCTransportSchema, z.object({ type: z.literal('webrtc') })),
         z
           .object({
             type: z
@@ -23469,62 +23337,50 @@ export type LiveTransportDTMFSendParamSchema = z.infer<typeof LiveTransportDTMFS
 
 export const LiveSidebandClientEventSchema = z
   .xor([
-    z.intersection(
-      LiveSessionUpdateParamSchema,
-      z.object({ type: z.literal('LiveSessionUpdateParam') }),
-    ),
+    z.intersection(LiveSessionUpdateParamSchema, z.object({ type: z.literal('session.update') })),
     z.intersection(
       LiveInputAudioMuteParamSchema,
-      z.object({ type: z.literal('LiveInputAudioMuteParam') }),
+      z.object({ type: z.literal('session.input_audio.mute') }),
     ),
     z.intersection(
       LiveInputAudioUnmuteParamSchema,
-      z.object({ type: z.literal('LiveInputAudioUnmuteParam') }),
+      z.object({ type: z.literal('session.input_audio.unmute') }),
     ),
     z.intersection(
       LiveOutputAudioFixturePlayParamSchema,
-      z.object({ type: z.literal('LiveOutputAudioFixturePlayParam') }),
+      z.object({ type: z.literal('session.output_audio.fixture.play') }),
     ),
     z.intersection(
       LiveTransportDTMFSendParamSchema,
-      z.object({ type: z.literal('LiveTransportDTMFSendParam') }),
+      z.object({ type: z.literal('transport.dtmf.send') }),
     ),
     z.intersection(
       LiveInstructionsAppendParamSchema,
-      z.object({ type: z.literal('LiveInstructionsAppendParam') }),
+      z.object({ type: z.literal('session.instructions.append') }),
     ),
     z.intersection(
       LiveThinkingAppendParamSchema,
-      z.object({ type: z.literal('LiveThinkingAppendParam') }),
+      z.object({ type: z.literal('session.thinking.append') }),
     ),
     z.intersection(
       LiveCommentaryAppendParamSchema,
-      z.object({ type: z.literal('LiveCommentaryAppendParam') }),
+      z.object({ type: z.literal('session.commentary.append') }),
     ),
-    z.intersection(
-      LiveDecisionCreateParamSchema,
-      z.object({ type: z.literal('LiveDecisionCreateParam') }),
-    ),
+    z.intersection(LiveDecisionCreateParamSchema, z.object({ type: z.literal('decision.create') })),
     z.intersection(
       LiveDecisionItemCreateParamSchema,
-      z.object({ type: z.literal('LiveDecisionItemCreateParam') }),
+      z.object({ type: z.literal('decision.item.create') }),
     ),
     z.intersection(
       LiveDecisionItemDeleteParamSchema,
-      z.object({ type: z.literal('LiveDecisionItemDeleteParam') }),
+      z.object({ type: z.literal('decision.item.delete') }),
     ),
     z.intersection(
       LiveResponseItemCreateParamSchema,
-      z.object({ type: z.literal('LiveResponseItemCreateParam') }),
+      z.object({ type: z.literal('response.item.create') }),
     ),
-    z.intersection(
-      LiveResponseCreateParamSchema,
-      z.object({ type: z.literal('LiveResponseCreateParam') }),
-    ),
-    z.intersection(
-      LiveSessionCloseParamSchema,
-      z.object({ type: z.literal('LiveSessionCloseParam') }),
-    ),
+    z.intersection(LiveResponseCreateParamSchema, z.object({ type: z.literal('response.create') })),
+    z.intersection(LiveSessionCloseParamSchema, z.object({ type: z.literal('session.close') })),
   ])
   .meta({
     description:
@@ -23564,81 +23420,81 @@ export type LiveSidebandPathParamsSchema = z.infer<typeof LiveSidebandPathParams
 
 export const LiveSidebandServerEventSchema = z
   .xor([
-    z.intersection(
-      LiveTransportRingingSchema,
-      z.object({ type: z.literal('LiveTransportRinging') }),
-    ),
+    z.intersection(LiveTransportRingingSchema, z.object({ type: z.literal('transport.ringing') })),
     z.intersection(
       LiveTransportAnsweredSchema,
-      z.object({ type: z.literal('LiveTransportAnswered') }),
+      z.object({ type: z.literal('transport.answered') }),
     ),
-    z.intersection(LiveTransportFailedSchema, z.object({ type: z.literal('LiveTransportFailed') })),
+    z.intersection(LiveTransportFailedSchema, z.object({ type: z.literal('transport.failed') })),
     z.intersection(
       LiveTransportDTMFReceivedSchema,
-      z.object({ type: z.literal('LiveTransportDTMFReceived') }),
+      z.object({ type: z.literal('transport.dtmf.received') }),
     ),
     z.intersection(
       LiveTransportDTMFSentSchema,
-      z.object({ type: z.literal('LiveTransportDTMFSent') }),
+      z.object({ type: z.literal('transport.dtmf.sent') }),
     ),
-    z.intersection(LiveSessionStartedSchema, z.object({ type: z.literal('LiveSessionStarted') })),
-    z.intersection(LiveSessionUpdatedSchema, z.object({ type: z.literal('LiveSessionUpdated') })),
-    z.intersection(LiveSessionResumedSchema, z.object({ type: z.literal('LiveSessionResumed') })),
-    z.intersection(LiveSessionPausedSchema, z.object({ type: z.literal('LiveSessionPaused') })),
-    z.intersection(LiveInputAudioMutedSchema, z.object({ type: z.literal('LiveInputAudioMuted') })),
+    z.intersection(LiveSessionStartedSchema, z.object({ type: z.literal('session.started') })),
+    z.intersection(LiveSessionUpdatedSchema, z.object({ type: z.literal('session.updated') })),
+    z.intersection(LiveSessionResumedSchema, z.object({ type: z.literal('session.resumed') })),
+    z.intersection(LiveSessionPausedSchema, z.object({ type: z.literal('session.paused') })),
+    z.intersection(
+      LiveInputAudioMutedSchema,
+      z.object({ type: z.literal('session.input_audio.muted') }),
+    ),
     z.intersection(
       LiveInputAudioUnmutedSchema,
-      z.object({ type: z.literal('LiveInputAudioUnmuted') }),
+      z.object({ type: z.literal('session.input_audio.unmuted') }),
     ),
     z.intersection(
       LiveOutputAudioFixturePlayingSchema,
-      z.object({ type: z.literal('LiveOutputAudioFixturePlaying') }),
+      z.object({ type: z.literal('session.output_audio.fixture.playing') }),
     ),
     z.intersection(
       LiveOutputAudioFixturePlayedSchema,
-      z.object({ type: z.literal('LiveOutputAudioFixturePlayed') }),
+      z.object({ type: z.literal('session.output_audio.fixture.played') }),
     ),
     z.intersection(
       LiveInstructionsAppendedSchema,
-      z.object({ type: z.literal('LiveInstructionsAppended') }),
+      z.object({ type: z.literal('session.instructions.appended') }),
     ),
     z.intersection(
       LiveThinkingAppendedSchema,
-      z.object({ type: z.literal('LiveThinkingAppended') }),
+      z.object({ type: z.literal('session.thinking.appended') }),
     ),
     z.intersection(
       LiveCommentaryAppendedSchema,
-      z.object({ type: z.literal('LiveCommentaryAppended') }),
+      z.object({ type: z.literal('session.commentary.appended') }),
     ),
     z.intersection(
       LiveInputTranscriptDeltaSchema,
-      z.object({ type: z.literal('LiveInputTranscriptDelta') }),
+      z.object({ type: z.literal('session.input_transcript.delta') }),
     ),
     z.intersection(
       LiveOutputTranscriptDeltaSchema,
-      z.object({ type: z.literal('LiveOutputTranscriptDelta') }),
+      z.object({ type: z.literal('session.output_transcript.delta') }),
     ),
     z.intersection(
       LiveDelegationCreatedSchema,
-      z.object({ type: z.literal('LiveDelegationCreated') }),
+      z.object({ type: z.literal('session.delegation.created') }),
     ),
-    z.intersection(LiveDecisionEventSchema, z.object({ type: z.literal('LiveDecisionEvent') })),
+    z.intersection(LiveDecisionEventSchema, z.object({ type: z.literal('decision.event') })),
     z.intersection(
       LiveDecisionItemCreatedSchema,
-      z.object({ type: z.literal('LiveDecisionItemCreated') }),
+      z.object({ type: z.literal('decision.item.created') }),
     ),
     z.intersection(
       LiveDecisionItemDeletedSchema,
-      z.object({ type: z.literal('LiveDecisionItemDeleted') }),
+      z.object({ type: z.literal('decision.item.deleted') }),
     ),
-    z.intersection(LiveResponseEventSchema, z.object({ type: z.literal('LiveResponseEvent') })),
+    z.intersection(LiveResponseEventSchema, z.object({ type: z.literal('response.event') })),
     z.intersection(
       LiveSessionUsageUpdatedSchema,
-      z.object({ type: z.literal('LiveSessionUsageUpdated') }),
+      z.object({ type: z.literal('session.usage.updated') }),
     ),
-    z.intersection(LiveSessionClosedSchema, z.object({ type: z.literal('LiveSessionClosed') })),
-    z.intersection(LiveErrorEventSchema, z.object({ type: z.literal('LiveErrorEvent') })),
-    z.intersection(LiveInfoEventSchema, z.object({ type: z.literal('LiveInfoEvent') })),
+    z.intersection(LiveSessionClosedSchema, z.object({ type: z.literal('session.closed') })),
+    z.intersection(LiveErrorEventSchema, z.object({ type: z.literal('error') })),
+    z.intersection(LiveInfoEventSchema, z.object({ type: z.literal('info') })),
   ])
   .meta({
     description:
@@ -24007,54 +23863,51 @@ export const OutputAudioSchema = z
 export type OutputAudioSchema = z.infer<typeof OutputAudioSchema>
 
 export const OutputItemSchema = z.xor([
-  z.intersection(OutputMessageSchema, z.object({ type: z.literal('OutputMessage') })),
-  z.intersection(FileSearchToolCallSchema, z.object({ type: z.literal('FileSearchToolCall') })),
-  z.intersection(FunctionToolCallSchema, z.object({ type: z.literal('FunctionToolCall') })),
+  z.intersection(OutputMessageSchema, z.object({ type: z.literal('message') })),
+  z.intersection(FileSearchToolCallSchema, z.object({ type: z.literal('file_search_call') })),
+  z.intersection(FunctionToolCallSchema, z.object({ type: z.literal('function_call') })),
   z.intersection(
     FunctionToolCallOutputResourceSchema,
     z.object({ type: z.literal('FunctionToolCallOutputResource') }),
   ),
-  z.intersection(WebSearchToolCallSchema, z.object({ type: z.literal('WebSearchToolCall') })),
-  z.intersection(ComputerToolCallSchema, z.object({ type: z.literal('ComputerToolCall') })),
+  z.intersection(WebSearchToolCallSchema, z.object({ type: z.literal('web_search_call') })),
+  z.intersection(ComputerToolCallSchema, z.object({ type: z.literal('computer_call') })),
   z.intersection(
     ComputerToolCallOutputResourceSchema,
     z.object({ type: z.literal('ComputerToolCallOutputResource') }),
   ),
-  z.intersection(ReasoningItemSchema, z.object({ type: z.literal('ReasoningItem') })),
-  z.intersection(ProgramSchema, z.object({ type: z.literal('Program') })),
-  z.intersection(ProgramOutputSchema, z.object({ type: z.literal('ProgramOutput') })),
-  z.intersection(ToolSearchCallSchema, z.object({ type: z.literal('ToolSearchCall') })),
-  z.intersection(ToolSearchOutputSchema, z.object({ type: z.literal('ToolSearchOutput') })),
-  z.intersection(AdditionalToolsSchema, z.object({ type: z.literal('AdditionalTools') })),
-  z.intersection(CompactionBodySchema, z.object({ type: z.literal('CompactionBody') })),
-  z.intersection(ImageGenToolCallSchema, z.object({ type: z.literal('ImageGenToolCall') })),
+  z.intersection(ReasoningItemSchema, z.object({ type: z.literal('reasoning') })),
+  z.intersection(ProgramSchema, z.object({ type: z.literal('program') })),
+  z.intersection(ProgramOutputSchema, z.object({ type: z.literal('program_output') })),
+  z.intersection(ToolSearchCallSchema, z.object({ type: z.literal('tool_search_call') })),
+  z.intersection(ToolSearchOutputSchema, z.object({ type: z.literal('tool_search_output') })),
+  z.intersection(AdditionalToolsSchema, z.object({ type: z.literal('additional_tools') })),
+  z.intersection(CompactionBodySchema, z.object({ type: z.literal('compaction') })),
+  z.intersection(ImageGenToolCallSchema, z.object({ type: z.literal('image_generation_call') })),
   z.intersection(
     CodeInterpreterToolCallSchema,
-    z.object({ type: z.literal('CodeInterpreterToolCall') }),
+    z.object({ type: z.literal('code_interpreter_call') }),
   ),
-  z.intersection(LocalShellToolCallSchema, z.object({ type: z.literal('LocalShellToolCall') })),
+  z.intersection(LocalShellToolCallSchema, z.object({ type: z.literal('local_shell_call') })),
   z.intersection(
     LocalShellToolCallOutputSchema,
-    z.object({ type: z.literal('LocalShellToolCallOutput') }),
+    z.object({ type: z.literal('local_shell_call_output') }),
   ),
-  z.intersection(FunctionShellCallSchema, z.object({ type: z.literal('FunctionShellCall') })),
-  z.intersection(
-    FunctionShellCallOutputSchema,
-    z.object({ type: z.literal('FunctionShellCallOutput') }),
-  ),
-  z.intersection(ApplyPatchToolCallSchema, z.object({ type: z.literal('ApplyPatchToolCall') })),
+  z.intersection(FunctionShellCallSchema, z.object({ type: z.literal('shell_call') })),
+  z.intersection(FunctionShellCallOutputSchema, z.object({ type: z.literal('shell_call_output') })),
+  z.intersection(ApplyPatchToolCallSchema, z.object({ type: z.literal('apply_patch_call') })),
   z.intersection(
     ApplyPatchToolCallOutputSchema,
-    z.object({ type: z.literal('ApplyPatchToolCallOutput') }),
+    z.object({ type: z.literal('apply_patch_call_output') }),
   ),
-  z.intersection(MCPToolCallSchema, z.object({ type: z.literal('MCPToolCall') })),
-  z.intersection(MCPListToolsSchema, z.object({ type: z.literal('MCPListTools') })),
-  z.intersection(MCPApprovalRequestSchema, z.object({ type: z.literal('MCPApprovalRequest') })),
+  z.intersection(MCPToolCallSchema, z.object({ type: z.literal('mcp_call') })),
+  z.intersection(MCPListToolsSchema, z.object({ type: z.literal('mcp_list_tools') })),
+  z.intersection(MCPApprovalRequestSchema, z.object({ type: z.literal('mcp_approval_request') })),
   z.intersection(
     MCPApprovalResponseResourceSchema,
-    z.object({ type: z.literal('MCPApprovalResponseResource') }),
+    z.object({ type: z.literal('mcp_approval_response') }),
   ),
-  z.intersection(CustomToolCallSchema, z.object({ type: z.literal('CustomToolCall') })),
+  z.intersection(CustomToolCallSchema, z.object({ type: z.literal('custom_tool_call') })),
   z.intersection(
     CustomToolCallOutputResourceSchema,
     z.object({ type: z.literal('CustomToolCallOutputResource') }),
@@ -24136,6 +23989,74 @@ export const ProjectSchema = z
 
 export type ProjectSchema = z.infer<typeof ProjectSchema>
 
+export const ApiKeySpendLimitEnforcementStatusSchema = z.enum(['inactive', 'enforcing'])
+
+export type ApiKeySpendLimitEnforcementStatusSchema = z.infer<
+  typeof ApiKeySpendLimitEnforcementStatusSchema
+>
+
+export const ApiKeySpendLimitEnforcementBodySchema = z.object({
+  status: ApiKeySpendLimitEnforcementStatusSchema.meta({
+    description:
+      'The status is `enforcing` while the spend limit is blocking requests made with this API key, and `inactive` otherwise.',
+  }),
+})
+
+export type ApiKeySpendLimitEnforcementBodySchema = z.infer<
+  typeof ApiKeySpendLimitEnforcementBodySchema
+>
+
+export const ApiKeySpendLimitBodySchema = z
+  .object({
+    threshold_amount: z
+      .int()
+      .meta({ description: 'The monthly hard spend limit amount, in USD cents.' }),
+    currency: z
+      .literal('USD')
+      .default('USD')
+      .meta({
+        description: 'The currency for the threshold amount. Currently, only `USD` is supported.',
+      }),
+    interval: z
+      .literal('month')
+      .default('month')
+      .meta({
+        description:
+          'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+      }),
+    enforcement: ApiKeySpendLimitEnforcementBodySchema.meta({
+      description: 'The current enforcement state of the hard spend limit.',
+    }),
+  })
+  .meta({ description: 'Represents a hard spend limit configured for a project API key.' })
+
+export type ApiKeySpendLimitBodySchema = z.infer<typeof ApiKeySpendLimitBodySchema>
+
+export const SpendLimitSchema = z.union([
+  ApiKeySpendLimitBodySchema.meta({
+    description: 'The hard spend limit for this API key, or null if no limit is configured.',
+  }),
+  z.null(),
+])
+
+export type SpendLimitSchema = z.infer<typeof SpendLimitSchema>
+
+export const ProjectApiKeyStatusSchema = z.enum(['active', 'inactive'])
+
+export type ProjectApiKeyStatusSchema = z.infer<typeof ProjectApiKeyStatusSchema>
+
+export const DeletedAtSchema = z.union([
+  z
+    .int()
+    .meta({
+      description:
+        'The Unix timestamp (in seconds) when the key was revoked, or null if unavailable.',
+    }),
+  z.null(),
+])
+
+export type DeletedAtSchema = z.infer<typeof DeletedAtSchema>
+
 export const ProjectApiKeyOwnerUserSchema = z
   .object({
     id: z
@@ -24173,6 +24094,7 @@ export type ProjectApiKeyOwnerServiceAccountSchema = z.infer<
 
 export const ProjectApiKeySchema = z
   .object({
+    spend_limit: SpendLimitSchema.exactOptional(),
     object: z
       .literal('organization.project.api_key')
       .meta({ description: 'The object type, which is always `organization.project.api_key`' }),
@@ -24181,6 +24103,8 @@ export const ProjectApiKeySchema = z
     created_at: z
       .int()
       .meta({ description: 'The Unix timestamp (in seconds) of when the API key was created' }),
+    status: ProjectApiKeyStatusSchema,
+    deleted_at: DeletedAtSchema.exactOptional(),
     expires_at: z
       .union([z.int(), z.null()])
       .meta({
@@ -24528,6 +24452,7 @@ export const ProjectServiceAccountSchema = z
 export type ProjectServiceAccountSchema = z.infer<typeof ProjectServiceAccountSchema>
 
 export const ProjectServiceAccountApiKeySchema = z.object({
+  spend_limit: SpendLimitSchema.exactOptional(),
   object: z
     .literal('organization.project.service_account.api_key')
     .meta({
@@ -24549,7 +24474,42 @@ export const ProjectServiceAccountApiKeySchema = z.object({
 
 export type ProjectServiceAccountApiKeySchema = z.infer<typeof ProjectServiceAccountApiKeySchema>
 
+export const CreateSpendLimitParamsSchema = z
+  .object({
+    threshold_amount: z
+      .int()
+      .min(1)
+      .meta({ description: 'The monthly hard spend limit amount, in USD cents.' }),
+    currency: z
+      .literal('USD')
+      .default('USD')
+      .meta({
+        description: 'The currency for the threshold amount. Currently, only `USD` is supported.',
+      }),
+    interval: z
+      .literal('month')
+      .default('month')
+      .meta({
+        description:
+          'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+      }),
+  })
+  .meta({ description: 'The monthly hard spend limit to set on the API key.' })
+
+export type CreateSpendLimitParamsSchema = z.infer<typeof CreateSpendLimitParamsSchema>
+
+export const PropertiesSpendLimitSchema = z.union([
+  CreateSpendLimitParamsSchema.meta({
+    description:
+      'The monthly hard spend limit for the initial API key. You cannot set a spend limit when `create_service_account_only` is `true`.',
+  }),
+  z.null(),
+])
+
+export type PropertiesSpendLimitSchema = z.infer<typeof PropertiesSpendLimitSchema>
+
 export const ProjectServiceAccountCreateRequestSchema = z.object({
+  spend_limit: PropertiesSpendLimitSchema.exactOptional(),
   name: z.string().meta({ description: 'The name of the service account being created.' }),
   create_service_account_only: z
     .union([
@@ -31212,19 +31172,16 @@ export const PromptCacheDiagnosticsSchema = z
   .xor([
     z.intersection(
       PromptCacheMissDiagnosticsBodySchema,
-      z.object({ type: z.literal('PromptCacheMissDiagnosticsBody') }),
+      z.object({ type: z.literal('cache_miss') }),
     ),
-    z.intersection(
-      PromptCacheHitDiagnosticsBodySchema,
-      z.object({ type: z.literal('PromptCacheHitDiagnosticsBody') }),
-    ),
+    z.intersection(PromptCacheHitDiagnosticsBodySchema, z.object({ type: z.literal('cache_hit') })),
     z.intersection(
       PromptCacheComparisonResponseNotFoundDiagnosticsBodySchema,
-      z.object({ type: z.literal('PromptCacheComparisonResponseNotFoundDiagnosticsBody') }),
+      z.object({ type: z.literal('comparison_response_not_found') }),
     ),
     z.intersection(
       PromptCacheUnavailableDiagnosticsBodySchema,
-      z.object({ type: z.literal('PromptCacheUnavailableDiagnosticsBody') }),
+      z.object({ type: z.literal('unavailable') }),
     ),
   ])
   .meta({ description: 'Prompt cache diagnostics requested for this response.' })
@@ -31252,24 +31209,18 @@ export const ModerationSchema = z
       .xor([
         z.intersection(
           ModerationResultBodySchema,
-          z.object({ type: z.literal('ModerationResultBody') }),
+          z.object({ type: z.literal('moderation_result') }),
         ),
-        z.intersection(
-          ModerationErrorBodySchema,
-          z.object({ type: z.literal('ModerationErrorBody') }),
-        ),
+        z.intersection(ModerationErrorBodySchema, z.object({ type: z.literal('error') })),
       ])
       .meta({ description: 'Moderation for the response input.' }),
     output: z
       .xor([
         z.intersection(
           ModerationResultBodySchema,
-          z.object({ type: z.literal('ModerationResultBody') }),
+          z.object({ type: z.literal('moderation_result') }),
         ),
-        z.intersection(
-          ModerationErrorBodySchema,
-          z.object({ type: z.literal('ModerationErrorBody') }),
-        ),
+        z.intersection(ModerationErrorBodySchema, z.object({ type: z.literal('error') })),
       ])
       .meta({ description: 'Moderation for the response output.' }),
   })
@@ -31432,8 +31383,8 @@ export const ResponseSchema = z
           .exactOptional(),
       })
       .refine((val) =>
-        ['model', 'tools', 'metadata', 'tool_choice', 'temperature', 'top_p'].every(
-          (key) => key in val,
+        ['model', 'tools', 'metadata', 'tool_choice', 'temperature', 'top_p'].every((key) =>
+          Object.hasOwn(val, key),
         ),
       ),
   )
@@ -31523,7 +31474,7 @@ export const ResponseAudioDoneEventSchema = z
       .meta({ description: 'The type of the event. Always `response.audio.done`.\n' }),
     sequence_number: z.int().meta({ description: 'The sequence number of the delta.\n' }),
   })
-  .refine((val) => ['response_id'].every((key) => key in val))
+  .refine((val) => ['response_id'].every((key) => Object.hasOwn(val, key)))
   .meta({ description: 'Emitted when the audio response is complete.' })
 
 export type ResponseAudioDoneEventSchema = z.infer<typeof ResponseAudioDoneEventSchema>
@@ -31536,7 +31487,7 @@ export const ResponseAudioTranscriptDeltaEventSchema = z
     delta: z.string().meta({ description: 'The partial transcript of the audio response.\n' }),
     sequence_number: z.int().meta({ description: 'The sequence number of this event.' }),
   })
-  .refine((val) => ['response_id'].every((key) => key in val))
+  .refine((val) => ['response_id'].every((key) => Object.hasOwn(val, key)))
   .meta({ description: 'Emitted when there is a partial transcript of audio.' })
 
 export type ResponseAudioTranscriptDeltaEventSchema = z.infer<
@@ -31550,7 +31501,7 @@ export const ResponseAudioTranscriptDoneEventSchema = z
       .meta({ description: 'The type of the event. Always `response.audio.transcript.done`.\n' }),
     sequence_number: z.int().meta({ description: 'The sequence number of this event.' }),
   })
-  .refine((val) => ['response_id'].every((key) => key in val))
+  .refine((val) => ['response_id'].every((key) => Object.hasOwn(val, key)))
   .meta({ description: 'Emitted when the full audio transcript is completed.' })
 
 export type ResponseAudioTranscriptDoneEventSchema = z.infer<
@@ -32702,15 +32653,15 @@ export const UserMessageItemParamSchema = z.object({
           .xor([
             z.intersection(
               InputTextContentParamSchema,
-              z.object({ type: z.literal('InputTextContentParam') }),
+              z.object({ type: z.literal('input_text') }),
             ),
             z.intersection(
               InputImageContentParamAutoParamSchema,
-              z.object({ type: z.literal('InputImageContentParamAutoParam') }),
+              z.object({ type: z.literal('input_image') }),
             ),
             z.intersection(
               InputFileContentParamSchema,
-              z.object({ type: z.literal('InputFileContentParam') }),
+              z.object({ type: z.literal('input_file') }),
             ),
           ])
           .meta({ description: 'A piece of message content, such as text, an image, or a file.' }),
@@ -35232,42 +35183,48 @@ export const UsageTimeBucketSchema = z.object({
     z.xor([
       z.intersection(
         UsageCompletionsResultSchema,
-        z.object({ object: z.literal('UsageCompletionsResult') }),
+        z.object({ object: z.literal('organization.usage.completions.result') }),
       ),
       z.intersection(
         UsageEmbeddingsResultSchema,
-        z.object({ object: z.literal('UsageEmbeddingsResult') }),
+        z.object({ object: z.literal('organization.usage.embeddings.result') }),
       ),
       z.intersection(
         UsageModerationsResultSchema,
-        z.object({ object: z.literal('UsageModerationsResult') }),
+        z.object({ object: z.literal('organization.usage.moderations.result') }),
       ),
-      z.intersection(UsageImagesResultSchema, z.object({ object: z.literal('UsageImagesResult') })),
+      z.intersection(
+        UsageImagesResultSchema,
+        z.object({ object: z.literal('organization.usage.images.result') }),
+      ),
       z.intersection(
         UsageAudioSpeechesResultSchema,
-        z.object({ object: z.literal('UsageAudioSpeechesResult') }),
+        z.object({ object: z.literal('organization.usage.audio_speeches.result') }),
       ),
       z.intersection(
         UsageAudioTranscriptionsResultSchema,
-        z.object({ object: z.literal('UsageAudioTranscriptionsResult') }),
+        z.object({ object: z.literal('organization.usage.audio_transcriptions.result') }),
       ),
       z.intersection(
         UsageVectorStoresResultSchema,
-        z.object({ object: z.literal('UsageVectorStoresResult') }),
+        z.object({ object: z.literal('organization.usage.vector_stores.result') }),
       ),
       z.intersection(
         UsageCodeInterpreterSessionsResultSchema,
-        z.object({ object: z.literal('UsageCodeInterpreterSessionsResult') }),
+        z.object({ object: z.literal('organization.usage.code_interpreter_sessions.result') }),
       ),
       z.intersection(
         UsageFileSearchCallsResultSchema,
-        z.object({ object: z.literal('UsageFileSearchCallsResult') }),
+        z.object({ object: z.literal('organization.usage.file_searches.result') }),
       ),
       z.intersection(
         UsageWebSearchCallsResultSchema,
-        z.object({ object: z.literal('UsageWebSearchCallsResult') }),
+        z.object({ object: z.literal('organization.usage.web_searches.result') }),
       ),
-      z.intersection(CostsResultSchema, z.object({ object: z.literal('CostsResult') })),
+      z.intersection(
+        CostsResultSchema,
+        z.object({ object: z.literal('organization.costs.result') }),
+      ),
     ]),
   ),
 })
@@ -36713,7 +36670,133 @@ export const CreateCSAMModerationResponseSchema = z.object({
 
 export type CreateCSAMModerationResponseSchema = z.infer<typeof CreateCSAMModerationResponseSchema>
 
-export const UpdateProjectApiKeyBodySchema = z.union([z.any(), z.any()])
+export const OrganizationCostAmountModelSchema = z.object({
+  value: z.number(),
+  currency: z.string(),
+})
+
+export type OrganizationCostAmountModelSchema = z.infer<typeof OrganizationCostAmountModelSchema>
+
+export const OrganizationCostQuantityUnitSchema = z.union([
+  z.string(),
+  z.enum([
+    'tokens',
+    '1000_tokens',
+    'duration_seconds',
+    'duration_minutes',
+    'duration_hours',
+    'gibibyte_hours',
+    'images',
+    'characters',
+  ]),
+])
+
+export type OrganizationCostQuantityUnitSchema = z.infer<typeof OrganizationCostQuantityUnitSchema>
+
+export const PublicOrganizationCostResultModelSchema = z.object({
+  api_source: z
+    .union([
+      z
+        .string()
+        .meta({
+          description:
+            'API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.',
+        }),
+      z.null(),
+    ])
+    .exactOptional(),
+  object: z.literal('organization.costs.result').default('organization.costs.result'),
+  amount: OrganizationCostAmountModelSchema,
+  line_item: z.union([z.string(), z.null()]),
+  model: z
+    .union([
+      z
+        .string()
+        .meta({
+          description:
+            'The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.',
+        }),
+      z.null(),
+    ])
+    .exactOptional(),
+  token_type: z
+    .union([
+      z
+        .string()
+        .meta({
+          description:
+            'The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future.',
+        }),
+      z.null(),
+    ])
+    .exactOptional(),
+  project_id: z.union([z.string(), z.null()]),
+  user_id: z.union([z.string(), z.null()]).exactOptional(),
+  api_key_id: z.union([z.string(), z.null()]).exactOptional(),
+  quantity: z.union([z.number(), z.null()]).exactOptional(),
+  quantity_unit: z.union([OrganizationCostQuantityUnitSchema, z.null()]).exactOptional(),
+})
+
+export type PublicOrganizationCostResultModelSchema = z.infer<
+  typeof PublicOrganizationCostResultModelSchema
+>
+
+export const PublicOrganizationCostBucketModelSchema = z.object({
+  object: z.literal('bucket').default('bucket'),
+  start_time: z.int(),
+  end_time: z.int(),
+  results: z.array(PublicOrganizationCostResultModelSchema),
+})
+
+export type PublicOrganizationCostBucketModelSchema = z.infer<
+  typeof PublicOrganizationCostBucketModelSchema
+>
+
+export const PublicOrganizationCostsResourceSchema = z.object({
+  object: z.literal('page').default('page'),
+  data: z.array(PublicOrganizationCostBucketModelSchema),
+  has_more: z.boolean(),
+  next_page: z.union([z.string(), z.null()]),
+})
+
+export type PublicOrganizationCostsResourceSchema = z.infer<
+  typeof PublicOrganizationCostsResourceSchema
+>
+
+export const ProjectApiKeyStatusFilterSchema = z.enum(['active', 'inactive', 'all'])
+
+export type ProjectApiKeyStatusFilterSchema = z.infer<typeof ProjectApiKeyStatusFilterSchema>
+
+export const UpdateProjectKeySpendLimitParamsSchema = z
+  .object({
+    threshold_amount: z
+      .int()
+      .min(1)
+      .meta({ description: 'The monthly hard spend limit amount, in USD cents.' }),
+    currency: z
+      .literal('USD')
+      .default('USD')
+      .meta({
+        description: 'The currency for the threshold amount. Currently, only `USD` is supported.',
+      }),
+    interval: z
+      .literal('month')
+      .default('month')
+      .meta({
+        description:
+          'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+      }),
+  })
+  .meta({
+    description:
+      'The monthly hard spend limit for this API key. Set to `null` to remove the limit.',
+  })
+
+export type UpdateProjectKeySpendLimitParamsSchema = z.infer<
+  typeof UpdateProjectKeySpendLimitParamsSchema
+>
+
+export const UpdateProjectApiKeyBodySchema = z.union([z.any(), z.any(), z.any()])
 
 export type UpdateProjectApiKeyBodySchema = z.infer<typeof UpdateProjectApiKeyBodySchema>
 
@@ -36997,13 +37080,10 @@ export const OciExternalKeyParamsSchema = z.object({
 export type OciExternalKeyParamsSchema = z.infer<typeof OciExternalKeyParamsSchema>
 
 export const V1OrganizationExternalKeysPostRequestSchema = z.xor([
-  z.intersection(AwsExternalKeyParamsSchema, z.object({ type: z.literal('AwsExternalKeyParams') })),
-  z.intersection(GcpExternalKeyParamsSchema, z.object({ type: z.literal('GcpExternalKeyParams') })),
-  z.intersection(
-    AzureExternalKeyParamsSchema,
-    z.object({ type: z.literal('AzureExternalKeyParams') }),
-  ),
-  z.intersection(OciExternalKeyParamsSchema, z.object({ type: z.literal('OciExternalKeyParams') })),
+  z.intersection(AwsExternalKeyParamsSchema, z.object({ type: z.literal('aws') })),
+  z.intersection(GcpExternalKeyParamsSchema, z.object({ type: z.literal('gcp') })),
+  z.intersection(AzureExternalKeyParamsSchema, z.object({ type: z.literal('azure') })),
+  z.intersection(OciExternalKeyParamsSchema, z.object({ type: z.literal('oci') })),
 ])
 
 export type V1OrganizationExternalKeysPostRequestSchema = z.infer<
@@ -37529,22 +37609,13 @@ export const ExternalStorageResponseSchema = z.object({
   id: z.string(),
   project_id: z.string(),
   provider: z.xor([
-    z.intersection(
-      AwsExternalStorageProviderResponseSchema,
-      z.object({ type: z.literal('AwsExternalStorageProviderResponse') }),
-    ),
+    z.intersection(AwsExternalStorageProviderResponseSchema, z.object({ type: z.literal('aws') })),
     z.intersection(
       AzureExternalStorageProviderResponseSchema,
-      z.object({ type: z.literal('AzureExternalStorageProviderResponse') }),
+      z.object({ type: z.literal('azure') }),
     ),
-    z.intersection(
-      GcpExternalStorageProviderResponseSchema,
-      z.object({ type: z.literal('GcpExternalStorageProviderResponse') }),
-    ),
-    z.intersection(
-      OciExternalStorageProviderResponseSchema,
-      z.object({ type: z.literal('OciExternalStorageProviderResponse') }),
-    ),
+    z.intersection(GcpExternalStorageProviderResponseSchema, z.object({ type: z.literal('gcp') })),
+    z.intersection(OciExternalStorageProviderResponseSchema, z.object({ type: z.literal('oci') })),
   ]),
   geography: z.string(),
   status: ExternalStorageStatusSchema,
@@ -37612,22 +37683,13 @@ export type OciExternalStorageProviderParamsSchema = z.infer<
 export const CreateExternalStorageBodySchema = z.object({
   project_id: z.string().meta({ examples: ['proj_123'] }),
   provider: z.xor([
-    z.intersection(
-      AwsExternalStorageProviderParamsSchema,
-      z.object({ type: z.literal('AwsExternalStorageProviderParams') }),
-    ),
+    z.intersection(AwsExternalStorageProviderParamsSchema, z.object({ type: z.literal('aws') })),
     z.intersection(
       AzureExternalStorageProviderParamsSchema,
-      z.object({ type: z.literal('AzureExternalStorageProviderParams') }),
+      z.object({ type: z.literal('azure') }),
     ),
-    z.intersection(
-      GcpExternalStorageProviderParamsSchema,
-      z.object({ type: z.literal('GcpExternalStorageProviderParams') }),
-    ),
-    z.intersection(
-      OciExternalStorageProviderParamsSchema,
-      z.object({ type: z.literal('OciExternalStorageProviderParams') }),
-    ),
+    z.intersection(GcpExternalStorageProviderParamsSchema, z.object({ type: z.literal('gcp') })),
+    z.intersection(OciExternalStorageProviderParamsSchema, z.object({ type: z.literal('oci') })),
   ]),
 })
 
@@ -37905,6 +37967,14 @@ export const CreateProjectServiceAccountApiKeyBodySchema = z
         z.null(),
       ])
       .exactOptional(),
+    spend_limit: z
+      .union([
+        CreateSpendLimitParamsSchema.meta({
+          description: 'The monthly hard spend limit for the new API key.',
+        }),
+        z.null(),
+      ])
+      .exactOptional(),
   })
   .meta({ description: 'The service account API key create request payload.' })
 
@@ -37913,6 +37983,14 @@ export type CreateProjectServiceAccountApiKeyBodySchema = z.infer<
 >
 
 export const ServiceAccountApiKeyBodySchema = z.object({
+  spend_limit: z
+    .union([
+      ApiKeySpendLimitBodySchema.meta({
+        description: 'The hard spend limit for this API key, or null if no limit is configured.',
+      }),
+      z.null(),
+    ])
+    .exactOptional(),
   object: z
     .literal('organization.project.service_account.api_key')
     .default('organization.project.service_account.api_key')
@@ -38059,21 +38137,18 @@ export const HealthAlertResourceSchema = z.object({
   dimensions: AlertDimensionsSchema,
   window: AlertWindowSchema,
   measurement: z.xor([
-    z.intersection(
-      ErrorRateMeasurementSchema,
-      z.object({ type: z.literal('ErrorRateMeasurement') }),
-    ),
+    z.intersection(ErrorRateMeasurementSchema, z.object({ type: z.literal('error_rate') })),
     z.intersection(
       PromptCacheHitRateMeasurementSchema,
-      z.object({ type: z.literal('PromptCacheHitRateMeasurement') }),
+      z.object({ type: z.literal('prompt_cache_hit_rate') }),
     ),
     z.intersection(
       RateLimitUtilizationMeasurementSchema,
-      z.object({ type: z.literal('RateLimitUtilizationMeasurement') }),
+      z.object({ type: z.literal('rate_limit_utilization') }),
     ),
     z.intersection(
       ServiceTierFallbackRateMeasurementSchema,
-      z.object({ type: z.literal('ServiceTierFallbackRateMeasurement') }),
+      z.object({ type: z.literal('service_tier_fallback_rate') }),
     ),
   ]),
 })
@@ -38174,18 +38249,18 @@ export const HealthAlertRuleResourceSchema = z.object({
   name: z.string(),
   enabled: z.boolean(),
   condition: z.xor([
-    z.intersection(ErrorRateConditionSchema, z.object({ type: z.literal('ErrorRateCondition') })),
+    z.intersection(ErrorRateConditionSchema, z.object({ type: z.literal('error_rate') })),
     z.intersection(
       PromptCacheHitRateConditionSchema,
-      z.object({ type: z.literal('PromptCacheHitRateCondition') }),
+      z.object({ type: z.literal('prompt_cache_hit_rate') }),
     ),
     z.intersection(
       RateLimitUtilizationConditionSchema,
-      z.object({ type: z.literal('RateLimitUtilizationCondition') }),
+      z.object({ type: z.literal('rate_limit_utilization') }),
     ),
     z.intersection(
       ServiceTierFallbackConditionSchema,
-      z.object({ type: z.literal('ServiceTierFallbackCondition') }),
+      z.object({ type: z.literal('service_tier_fallback_rate') }),
     ),
   ]),
   filters: AlertRuleFiltersSchema,
@@ -38290,21 +38365,18 @@ export type AlertRuleNotificationsParamsSchema = z.infer<typeof AlertRuleNotific
 export const CreateHealthAlertRuleBodySchema = z.object({
   name: z.string().min(1).max(256),
   condition: z.xor([
-    z.intersection(
-      ErrorRateConditionParamsSchema,
-      z.object({ type: z.literal('ErrorRateConditionParams') }),
-    ),
+    z.intersection(ErrorRateConditionParamsSchema, z.object({ type: z.literal('error_rate') })),
     z.intersection(
       PromptCacheHitRateConditionParamsSchema,
-      z.object({ type: z.literal('PromptCacheHitRateConditionParams') }),
+      z.object({ type: z.literal('prompt_cache_hit_rate') }),
     ),
     z.intersection(
       RateLimitUtilizationConditionParamsSchema,
-      z.object({ type: z.literal('RateLimitUtilizationConditionParams') }),
+      z.object({ type: z.literal('rate_limit_utilization') }),
     ),
     z.intersection(
       ServiceTierFallbackConditionParamsSchema,
-      z.object({ type: z.literal('ServiceTierFallbackConditionParams') }),
+      z.object({ type: z.literal('service_tier_fallback_rate') }),
     ),
   ]),
   enabled: z.union([z.boolean(), z.null()]).exactOptional(),
@@ -38347,21 +38419,18 @@ export const UpdateHealthAlertRuleBodySchema = z.object({
   enabled: z.boolean().exactOptional(),
   condition: z
     .xor([
-      z.intersection(
-        ErrorRateConditionParamsSchema,
-        z.object({ type: z.literal('ErrorRateConditionParams') }),
-      ),
+      z.intersection(ErrorRateConditionParamsSchema, z.object({ type: z.literal('error_rate') })),
       z.intersection(
         PromptCacheHitRateConditionParamsSchema,
-        z.object({ type: z.literal('PromptCacheHitRateConditionParams') }),
+        z.object({ type: z.literal('prompt_cache_hit_rate') }),
       ),
       z.intersection(
         RateLimitUtilizationConditionParamsSchema,
-        z.object({ type: z.literal('RateLimitUtilizationConditionParams') }),
+        z.object({ type: z.literal('rate_limit_utilization') }),
       ),
       z.intersection(
         ServiceTierFallbackConditionParamsSchema,
-        z.object({ type: z.literal('ServiceTierFallbackConditionParams') }),
+        z.object({ type: z.literal('service_tier_fallback_rate') }),
       ),
     ])
     .meta({
@@ -38486,14 +38555,8 @@ export const ProvenanceResourceSchema = z.object({
   results: z
     .array(
       z.xor([
-        z.intersection(
-          C2PAProvenanceResultSchema,
-          z.object({ type: z.literal('C2PAProvenanceResult') }),
-        ),
-        z.intersection(
-          SynthIDProvenanceResultSchema,
-          z.object({ type: z.literal('SynthIDProvenanceResult') }),
-        ),
+        z.intersection(C2PAProvenanceResultSchema, z.object({ type: z.literal('c2pa') })),
+        z.intersection(SynthIDProvenanceResultSchema, z.object({ type: z.literal('synthid') })),
       ]),
     )
     .meta({
@@ -39111,60 +39174,60 @@ export type CompactResponseMethodPublicBodySchema = z.infer<
 
 export const ItemFieldSchema = z
   .xor([
-    z.intersection(MessageSchema, z.object({ type: z.literal('Message') })),
-    z.intersection(ProgramSchema, z.object({ type: z.literal('Program') })),
-    z.intersection(ProgramOutputSchema, z.object({ type: z.literal('ProgramOutput') })),
-    z.intersection(FunctionToolCallSchema, z.object({ type: z.literal('FunctionToolCall') })),
-    z.intersection(ToolSearchCallSchema, z.object({ type: z.literal('ToolSearchCall') })),
-    z.intersection(ToolSearchOutputSchema, z.object({ type: z.literal('ToolSearchOutput') })),
-    z.intersection(AdditionalToolsSchema, z.object({ type: z.literal('AdditionalTools') })),
+    z.intersection(MessageSchema, z.object({ type: z.literal('message') })),
+    z.intersection(ProgramSchema, z.object({ type: z.literal('program') })),
+    z.intersection(ProgramOutputSchema, z.object({ type: z.literal('program_output') })),
+    z.intersection(FunctionToolCallSchema, z.object({ type: z.literal('function_call') })),
+    z.intersection(ToolSearchCallSchema, z.object({ type: z.literal('tool_search_call') })),
+    z.intersection(ToolSearchOutputSchema, z.object({ type: z.literal('tool_search_output') })),
+    z.intersection(AdditionalToolsSchema, z.object({ type: z.literal('additional_tools') })),
     z.intersection(
       FunctionToolCallOutputSchema,
-      z.object({ type: z.literal('FunctionToolCallOutput') }),
+      z.object({ type: z.literal('function_call_output') }),
     ),
-    z.intersection(FileSearchToolCallSchema, z.object({ type: z.literal('FileSearchToolCall') })),
-    z.intersection(WebSearchToolCallSchema, z.object({ type: z.literal('WebSearchToolCall') })),
-    z.intersection(ImageGenToolCallSchema, z.object({ type: z.literal('ImageGenToolCall') })),
-    z.intersection(ComputerToolCallSchema, z.object({ type: z.literal('ComputerToolCall') })),
+    z.intersection(FileSearchToolCallSchema, z.object({ type: z.literal('file_search_call') })),
+    z.intersection(WebSearchToolCallSchema, z.object({ type: z.literal('web_search_call') })),
+    z.intersection(ImageGenToolCallSchema, z.object({ type: z.literal('image_generation_call') })),
+    z.intersection(ComputerToolCallSchema, z.object({ type: z.literal('computer_call') })),
     z.intersection(
       ComputerToolCallOutputResourceSchema,
       z.object({ type: z.literal('ComputerToolCallOutputResource') }),
     ),
-    z.intersection(ReasoningItemSchema, z.object({ type: z.literal('ReasoningItem') })),
-    z.intersection(CompactionBodySchema, z.object({ type: z.literal('CompactionBody') })),
+    z.intersection(ReasoningItemSchema, z.object({ type: z.literal('reasoning') })),
+    z.intersection(CompactionBodySchema, z.object({ type: z.literal('compaction') })),
     z.intersection(
       CodeInterpreterToolCallSchema,
-      z.object({ type: z.literal('CodeInterpreterToolCall') }),
+      z.object({ type: z.literal('code_interpreter_call') }),
     ),
     z.intersection(
       LocalShellToolCallSchema.meta({ deprecated: true }),
-      z.object({ type: z.literal('LocalShellToolCall') }),
+      z.object({ type: z.literal('local_shell_call') }),
     ),
     z.intersection(
       LocalShellToolCallOutputSchema.meta({ deprecated: true }),
-      z.object({ type: z.literal('LocalShellToolCallOutput') }),
+      z.object({ type: z.literal('local_shell_call_output') }),
     ),
-    z.intersection(FunctionShellCallSchema, z.object({ type: z.literal('FunctionShellCall') })),
+    z.intersection(FunctionShellCallSchema, z.object({ type: z.literal('shell_call') })),
     z.intersection(
       FunctionShellCallOutputSchema,
-      z.object({ type: z.literal('FunctionShellCallOutput') }),
+      z.object({ type: z.literal('shell_call_output') }),
     ),
-    z.intersection(ApplyPatchToolCallSchema, z.object({ type: z.literal('ApplyPatchToolCall') })),
+    z.intersection(ApplyPatchToolCallSchema, z.object({ type: z.literal('apply_patch_call') })),
     z.intersection(
       ApplyPatchToolCallOutputSchema,
-      z.object({ type: z.literal('ApplyPatchToolCallOutput') }),
+      z.object({ type: z.literal('apply_patch_call_output') }),
     ),
-    z.intersection(MCPListToolsSchema, z.object({ type: z.literal('MCPListTools') })),
-    z.intersection(MCPApprovalRequestSchema, z.object({ type: z.literal('MCPApprovalRequest') })),
+    z.intersection(MCPListToolsSchema, z.object({ type: z.literal('mcp_list_tools') })),
+    z.intersection(MCPApprovalRequestSchema, z.object({ type: z.literal('mcp_approval_request') })),
     z.intersection(
       MCPApprovalResponseResourceSchema,
-      z.object({ type: z.literal('MCPApprovalResponseResource') }),
+      z.object({ type: z.literal('mcp_approval_response') }),
     ),
-    z.intersection(MCPToolCallSchema, z.object({ type: z.literal('MCPToolCall') })),
-    z.intersection(CustomToolCallSchema, z.object({ type: z.literal('CustomToolCall') })),
+    z.intersection(MCPToolCallSchema, z.object({ type: z.literal('mcp_call') })),
+    z.intersection(CustomToolCallSchema, z.object({ type: z.literal('custom_tool_call') })),
     z.intersection(
       CustomToolCallOutputSchema,
-      z.object({ type: z.literal('CustomToolCallOutput') }),
+      z.object({ type: z.literal('custom_tool_call_output') }),
     ),
   ])
   .meta({
@@ -39568,7 +39631,15 @@ export const WorkflowParamSchema = z
       })
       .exactOptional(),
     state_variables: z
-      .record(z.string(), z.xor([z.string().max(10485760), z.int(), z.boolean(), z.number()]))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length <= 64)
+      .refine((val) =>
+        Object.values(val).every(
+          (value) =>
+            z.xor([z.string().max(10485760), z.int(), z.boolean(), z.number()]).safeParse(value)
+              .success,
+        ),
+      )
       .meta({
         description:
           'State variables forwarded to the workflow. Keys may be up to 64 characters, values must be primitive types, and the map defaults to an empty object.',
@@ -39807,13 +39878,10 @@ export const UserMessageItemSchema = z
       .array(
         z
           .xor([
-            z.intersection(
-              UserMessageInputTextSchema,
-              z.object({ type: z.literal('UserMessageInputText') }),
-            ),
+            z.intersection(UserMessageInputTextSchema, z.object({ type: z.literal('input_text') })),
             z.intersection(
               UserMessageQuotedTextSchema,
-              z.object({ type: z.literal('UserMessageQuotedText') }),
+              z.object({ type: z.literal('quoted_text') }),
             ),
           ])
           .meta({ description: 'Content blocks that comprise a user message.' }),
@@ -39896,8 +39964,8 @@ export const ResponseOutputTextSchema = z
       .array(
         z
           .xor([
-            z.intersection(FileAnnotationSchema, z.object({ type: z.literal('FileAnnotation') })),
-            z.intersection(UrlAnnotationSchema, z.object({ type: z.literal('UrlAnnotation') })),
+            z.intersection(FileAnnotationSchema, z.object({ type: z.literal('file') })),
+            z.intersection(UrlAnnotationSchema, z.object({ type: z.literal('url') })),
           ])
           .meta({ description: 'Annotation object describing a cited source.' }),
       )
@@ -40078,12 +40146,18 @@ export const TaskGroupItemSchema = z
 export type TaskGroupItemSchema = z.infer<typeof TaskGroupItemSchema>
 
 export const ThreadItemSchema = z.xor([
-  z.intersection(UserMessageItemSchema, z.object({ type: z.literal('UserMessageItem') })),
-  z.intersection(AssistantMessageItemSchema, z.object({ type: z.literal('AssistantMessageItem') })),
-  z.intersection(WidgetMessageItemSchema, z.object({ type: z.literal('WidgetMessageItem') })),
-  z.intersection(ClientToolCallItemSchema, z.object({ type: z.literal('ClientToolCallItem') })),
-  z.intersection(TaskItemSchema, z.object({ type: z.literal('TaskItem') })),
-  z.intersection(TaskGroupItemSchema, z.object({ type: z.literal('TaskGroupItem') })),
+  z.intersection(UserMessageItemSchema, z.object({ type: z.literal('chatkit.user_message') })),
+  z.intersection(
+    AssistantMessageItemSchema,
+    z.object({ type: z.literal('chatkit.assistant_message') }),
+  ),
+  z.intersection(WidgetMessageItemSchema, z.object({ type: z.literal('chatkit.widget') })),
+  z.intersection(
+    ClientToolCallItemSchema,
+    z.object({ type: z.literal('chatkit.client_tool_call') }),
+  ),
+  z.intersection(TaskItemSchema, z.object({ type: z.literal('chatkit.task') })),
+  z.intersection(TaskGroupItemSchema, z.object({ type: z.literal('chatkit.task_group') })),
 ])
 
 export type ThreadItemSchema = z.infer<typeof ThreadItemSchema>
@@ -40181,9 +40255,9 @@ export const ThreadResourceSchema = z
     ]),
     status: z
       .xor([
-        z.intersection(ActiveStatusSchema, z.object({ type: z.literal('ActiveStatus') })),
-        z.intersection(LockedStatusSchema, z.object({ type: z.literal('LockedStatus') })),
-        z.intersection(ClosedStatusSchema, z.object({ type: z.literal('ClosedStatus') })),
+        z.intersection(ActiveStatusSchema, z.object({ type: z.literal('active') })),
+        z.intersection(LockedStatusSchema, z.object({ type: z.literal('locked') })),
+        z.intersection(ClosedStatusSchema, z.object({ type: z.literal('closed') })),
       ])
       .meta({
         description:
@@ -40312,8 +40386,28 @@ export const DecisionInputJsonSchema = z
   .strictObject({
     type: z.literal('input_json').default('input_json'),
     data: z.xor([
-      z.record(z.string(), z.union([z.any(), z.null()])),
-      z.array(z.record(z.string(), z.union([z.any(), z.null()]))).min(0),
+      z
+        .looseObject({})
+        .refine((val) => Object.keys(val).length >= 0)
+        .refine((val) => Object.keys(val).every((key) => Array.from(key).length >= 0))
+        .refine((val) =>
+          Object.values(val).every(
+            (value) => z.union([z.any(), z.null()]).safeParse(value).success,
+          ),
+        ),
+      z
+        .array(
+          z
+            .looseObject({})
+            .refine((val) => Object.keys(val).length >= 0)
+            .refine((val) => Object.keys(val).every((key) => Array.from(key).length >= 0))
+            .refine((val) =>
+              Object.values(val).every(
+                (value) => z.union([z.any(), z.null()]).safeParse(value).success,
+              ),
+            ),
+        )
+        .min(0),
     ]),
   })
   .meta({
@@ -40832,7 +40926,10 @@ export const TextFormatResourceJsonSchemaSchema = z
       .default('json_schema')
       .meta({ description: 'The type of the object. Always `json_schema`.' }),
     schema: z
-      .record(z.string(), z.any())
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).every((key) => Array.from(key).length >= 0))
+      .refine((val) => Object.values(val).every((value) => z.any().safeParse(value).success))
       .meta({ description: 'The JSON Schema that generated text must match.' }),
   })
   .meta({ description: 'Constrains generated text to a JSON Schema.' })
@@ -40888,7 +40985,10 @@ export const AgentToolResourceFunctionSchema = z
       .min(0)
       .meta({ description: 'A description of what the function does.' }),
     parameters: z
-      .record(z.string(), z.any())
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).every((key) => Array.from(key).length >= 0))
+      .refine((val) => Object.values(val).every((value) => z.any().safeParse(value).success))
       .meta({ description: "A JSON Schema object describing the function's arguments." }),
     defer_loading: z
       .boolean()
@@ -40997,7 +41097,10 @@ export const AgentToolResourceMcpSchema = z
       description: 'The transport used to connect to the MCP server.',
     }),
     request_metadata: z
-      .record(z.string(), z.any())
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).every((key) => Array.from(key).length >= 0))
+      .refine((val) => Object.values(val).every((value) => z.any().safeParse(value).success))
       .meta({ description: 'Metadata included with requests to this MCP server.' }),
     allowed_tools: z
       .array(z.string().min(0))
@@ -41605,7 +41708,12 @@ export const AutomationTargetResourceNewSessionSchema = z.strictObject({
     .max(2000)
     .meta({ description: 'Vaults made available to each new session.' }),
   metadata: z
-    .record(z.string(), z.string().min(0))
+    .looseObject({})
+    .refine((val) => Object.keys(val).length >= 0)
+    .refine((val) => Object.keys(val).every((key) => Array.from(key).length >= 0))
+    .refine((val) =>
+      Object.values(val).every((value) => z.string().min(0).safeParse(value).success),
+    )
     .meta({ description: 'Metadata attached to each new session.' }),
 })
 
@@ -41715,7 +41823,12 @@ export const AutomationResourcePeriodicSchema = z
       description: 'The session configuration or existing session receiving invocations.',
     }),
     metadata: z
-      .record(z.string(), z.string().min(0))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).every((key) => Array.from(key).length >= 0))
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(0).safeParse(value).success),
+      )
       .meta({ description: 'Custom string key-value pairs attached to the automation.' }),
     created_by: AutomationCreatedByResourceSchema.meta({
       description: 'Service-recorded provenance; callers cannot supply this field.',
@@ -41767,7 +41880,12 @@ export const AutomationResourceOnceSchema = z
       description: 'The session configuration or existing session receiving invocations.',
     }),
     metadata: z
-      .record(z.string(), z.string().min(0))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).every((key) => Array.from(key).length >= 0))
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(0).safeParse(value).success),
+      )
       .meta({ description: 'Custom string key-value pairs attached to the automation.' }),
     created_by: AutomationCreatedByResourceSchema.meta({
       description: 'Service-recorded provenance; callers cannot supply this field.',
@@ -41892,7 +42010,15 @@ export const TextFormatParamJsonSchemaSchema = z
       .default('json_schema')
       .meta({ description: 'The type of the object. Always `json_schema`.' }),
     schema: z
-      .record(z.string(), z.any())
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 1024)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 256),
+      )
+      .refine((val) => Object.values(val).every((value) => z.any().safeParse(value).success))
       .meta({ description: 'The JSON Schema that generated text must match.' }),
   })
   .meta({ description: 'Constrains generated text to a JSON Schema.' })
@@ -41982,7 +42108,15 @@ export const AgentToolConfigParamFunctionSchema = z
       .max(1048576)
       .meta({ description: 'A description of what the function does.' }),
     parameters: z
-      .record(z.string(), z.any())
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 1024)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 256),
+      )
+      .refine((val) => Object.values(val).every((value) => z.any().safeParse(value).success))
       .meta({ description: "A JSON Schema object describing the function's arguments." }),
     defer_loading: z
       .boolean()
@@ -42053,7 +42187,19 @@ export const McpTransportConfigParamHttpSchema = z
       .meta({ description: 'The authorization value sent to the MCP server, if any.' })
       .exactOptional(),
     headers: z
-      .record(z.string(), z.string().min(0).max(1048576))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 1024)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 256),
+      )
+      .refine((val) =>
+        Object.values(val).every(
+          (value) => z.string().min(0).max(1048576).safeParse(value).success,
+        ),
+      )
       .nullable()
       .meta({ description: 'Additional HTTP headers sent to the MCP server.' })
       .exactOptional(),
@@ -42086,7 +42232,19 @@ export const McpTransportConfigParamStdioSchema = z
       .max(1048576)
       .meta({ description: 'The working directory used to start the MCP server.' }),
     env: z
-      .record(z.string(), z.string().min(0).max(1048576))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 1024)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 256),
+      )
+      .refine((val) =>
+        Object.values(val).every(
+          (value) => z.string().min(0).max(1048576).safeParse(value).success,
+        ),
+      )
       .nullable()
       .meta({ description: 'Environment variables set for the MCP server process.' })
       .exactOptional(),
@@ -42145,7 +42303,15 @@ export const AgentToolConfigParamMcpSchema = z
       description: 'The transport used to connect to the MCP server.',
     }),
     request_metadata: z
-      .record(z.string(), z.any())
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 1024)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 256),
+      )
+      .refine((val) => Object.values(val).every((value) => z.any().safeParse(value).success))
       .nullable()
       .meta({ description: 'Metadata included with requests to this MCP server.' })
       .exactOptional(),
@@ -42703,7 +42869,19 @@ export const EnvironmentParamOpenaiHostedSchema = z
       })
       .exactOptional(),
     env: z
-      .record(z.string(), z.string().min(0).max(1048576))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 1024)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 256),
+      )
+      .refine((val) =>
+        Object.values(val).every(
+          (value) => z.string().min(0).max(1048576).safeParse(value).success,
+        ),
+      )
       .nullable()
       .meta({ description: 'Environment variables made available to the agent.' })
       .exactOptional(),
@@ -42916,7 +43094,17 @@ export const AutomationTargetParamNewSessionSchema = z
       .meta({ description: 'The IDs of vaults made available to each new session.' })
       .exactOptional(),
     metadata: z
-      .record(z.string(), z.string().min(0).max(512))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 16)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 64),
+      )
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(0).max(512).safeParse(value).success),
+      )
       .nullable()
       .meta({ description: 'Metadata attached to each new session.' })
       .exactOptional(),
@@ -42976,7 +43164,19 @@ export const CreateAutomationParamsPeriodicSchema = z.strictObject({
     .max(256)
     .meta({ description: 'A human-readable name for the automation.' }),
   target: AutomationTargetParamSchema,
-  metadata: z.record(z.string(), z.string().min(0).max(512)).exactOptional(),
+  metadata: z
+    .looseObject({})
+    .refine((val) => Object.keys(val).length >= 0)
+    .refine((val) => Object.keys(val).length <= 16)
+    .refine(
+      (val) =>
+        Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+        Object.keys(val).every((key) => Array.from(key).length <= 64),
+    )
+    .refine((val) =>
+      Object.values(val).every((value) => z.string().min(0).max(512).safeParse(value).success),
+    )
+    .exactOptional(),
   expression: z
     .string()
     .min(1)
@@ -43004,7 +43204,19 @@ export const CreateAutomationParamsOnceSchema = z.strictObject({
     .max(256)
     .meta({ description: 'A human-readable name for the automation.' }),
   target: AutomationTargetParamSchema,
-  metadata: z.record(z.string(), z.string().min(0).max(512)).exactOptional(),
+  metadata: z
+    .looseObject({})
+    .refine((val) => Object.keys(val).length >= 0)
+    .refine((val) => Object.keys(val).length <= 16)
+    .refine(
+      (val) =>
+        Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+        Object.keys(val).every((key) => Array.from(key).length <= 64),
+    )
+    .refine((val) =>
+      Object.values(val).every((value) => z.string().min(0).max(512).safeParse(value).success),
+    )
+    .exactOptional(),
   run_at: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
@@ -43030,7 +43242,17 @@ export const UpdateAutomationParamsSchema = z
       description: 'Replaces the complete target, retaining its type and any creator session.',
     }).exactOptional(),
     metadata: z
-      .record(z.string(), z.string().min(0).max(512))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 16)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 64),
+      )
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(0).max(512).safeParse(value).success),
+      )
       .meta({ description: 'Replaces all metadata; omit to leave unchanged.' })
       .exactOptional(),
     expression: z
@@ -43427,7 +43649,19 @@ export const CreateEnvironmentParamOpenaiHostedSchema = z
       })
       .exactOptional(),
     env: z
-      .record(z.string(), z.string().min(0).max(1048576))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 1024)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 256),
+      )
+      .refine((val) =>
+        Object.values(val).every(
+          (value) => z.string().min(0).max(1048576).safeParse(value).success,
+        ),
+      )
       .nullable()
       .meta({ description: 'Environment variables made available to the agent.' })
       .exactOptional(),
@@ -43567,6 +43801,60 @@ export const EnvironmentFileListResourceSchema = z
 
 export type EnvironmentFileListResourceSchema = z.infer<typeof EnvironmentFileListResourceSchema>
 
+export const InputTokensDetailsResource2Schema = z
+  .strictObject({
+    cached_tokens: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'The number of input tokens retrieved from the prompt cache.' }),
+  })
+  .meta({ description: 'A breakdown of input token usage for a session or turn.' })
+
+export type InputTokensDetailsResource2Schema = z.infer<typeof InputTokensDetailsResource2Schema>
+
+export const OutputTokensDetailsResource2Schema = z
+  .strictObject({
+    reasoning_tokens: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'The number of output tokens used for reasoning.' }),
+  })
+  .meta({ description: 'A breakdown of output token usage for a session or turn.' })
+
+export type OutputTokensDetailsResource2Schema = z.infer<typeof OutputTokensDetailsResource2Schema>
+
+export const TokenUsageResourceSchema = z
+  .strictObject({
+    input_tokens: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'The number of input tokens used by the agent.' }),
+    input_tokens_details: InputTokensDetailsResource2Schema.meta({
+      description: "A breakdown of the agent's input token usage.",
+    }),
+    output_tokens: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'The number of output tokens generated by the agent.' }),
+    output_tokens_details: OutputTokensDetailsResource2Schema.meta({
+      description: "A breakdown of the agent's output token usage.",
+    }),
+    total_tokens: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'The total number of input and output tokens used by the agent.' }),
+  })
+  .meta({
+    description: 'Recorded token usage for a session or turn. Usage is best effort and may change.',
+  })
+
+export type TokenUsageResourceSchema = z.infer<typeof TokenUsageResourceSchema>
+
 export const SubagentObjectResourceSchema = z
   .literal('agent.session.subagent')
   .default('agent.session.subagent')
@@ -43618,6 +43906,13 @@ export type SubagentStatusResourceSchema = z.infer<typeof SubagentStatusResource
 
 export const SubagentResourceSchema = z
   .strictObject({
+    usage: z
+      .union([TokenUsageResourceSchema, z.null()])
+      .meta({
+        description:
+          "Best-effort token usage across this subagent's own turns, including turns after a resume. On list and retrieve, null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage already includes these tokens.",
+      })
+      .exactOptional(),
     id: z.string().min(0).meta({ description: 'The ID of the subagent.' }),
     object: SubagentObjectResourceSchema.meta({
       description: 'The object type. Always `agent.session.subagent`.',
@@ -44597,60 +44892,6 @@ export const SessionTurnErrorResourceSchema = z
 
 export type SessionTurnErrorResourceSchema = z.infer<typeof SessionTurnErrorResourceSchema>
 
-export const InputTokensDetailsResource2Schema = z
-  .strictObject({
-    cached_tokens: z
-      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
-      .transform((val) => BigInt(val))
-      .pipe(z.int64())
-      .meta({ description: 'The number of input tokens retrieved from the prompt cache.' }),
-  })
-  .meta({ description: 'A breakdown of input token usage for a session or turn.' })
-
-export type InputTokensDetailsResource2Schema = z.infer<typeof InputTokensDetailsResource2Schema>
-
-export const OutputTokensDetailsResource2Schema = z
-  .strictObject({
-    reasoning_tokens: z
-      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
-      .transform((val) => BigInt(val))
-      .pipe(z.int64())
-      .meta({ description: 'The number of output tokens used for reasoning.' }),
-  })
-  .meta({ description: 'A breakdown of output token usage for a session or turn.' })
-
-export type OutputTokensDetailsResource2Schema = z.infer<typeof OutputTokensDetailsResource2Schema>
-
-export const TokenUsageResourceSchema = z
-  .strictObject({
-    input_tokens: z
-      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
-      .transform((val) => BigInt(val))
-      .pipe(z.int64())
-      .meta({ description: 'The number of input tokens used by the agent.' }),
-    input_tokens_details: InputTokensDetailsResource2Schema.meta({
-      description: "A breakdown of the agent's input token usage.",
-    }),
-    output_tokens: z
-      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
-      .transform((val) => BigInt(val))
-      .pipe(z.int64())
-      .meta({ description: 'The number of output tokens generated by the agent.' }),
-    output_tokens_details: OutputTokensDetailsResource2Schema.meta({
-      description: "A breakdown of the agent's output token usage.",
-    }),
-    total_tokens: z
-      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
-      .transform((val) => BigInt(val))
-      .pipe(z.int64())
-      .meta({ description: 'The total number of input and output tokens used by the agent.' }),
-  })
-  .meta({
-    description: 'Recorded token usage for a session or turn. Usage is best effort and may change.',
-  })
-
-export type TokenUsageResourceSchema = z.infer<typeof TokenUsageResourceSchema>
-
 export const TurnResourceSchema = z
   .strictObject({
     prompt_cache_options: z
@@ -44704,7 +44945,7 @@ export const TurnResourceSchema = z
       .union([TokenUsageResourceSchema, z.null()])
       .meta({
         description:
-          'Best-effort token usage for the turn, or null if unknown. Recorded usage may change.',
+          'Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.',
       }),
   })
   .meta({ description: 'The canonical public representation of a session turn.' })
@@ -44759,7 +45000,10 @@ export const PersistedAgentToolResourceFunctionSchema = z
       .min(0)
       .meta({ description: 'A description of what the function does.' }),
     parameters: z
-      .record(z.string(), z.any())
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).every((key) => Array.from(key).length >= 0))
+      .refine((val) => Object.values(val).every((value) => z.any().safeParse(value).success))
       .meta({ description: "A JSON Schema object describing the function's arguments." }),
     defer_loading: z
       .boolean()
@@ -44814,7 +45058,12 @@ export const PersistedMcpTransportResourceHttpSchema = z
       .meta({ description: 'The type of the object. Always `http`.' }),
     server_url: z.string().min(0).meta({ description: 'The URL of the MCP server.' }),
     headers: z
-      .record(z.string(), z.string().min(0))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).every((key) => Array.from(key).length >= 0))
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(0).safeParse(value).success),
+      )
       .meta({ description: 'Non-secret HTTP headers sent to the MCP server.' }),
   })
   .meta({ description: 'Connects to an MCP server over HTTP.' })
@@ -44886,7 +45135,10 @@ export const PersistedAgentToolResourceMcpSchema = z
       description: 'The credential-free transport used to connect to the MCP server.',
     }),
     request_metadata: z
-      .record(z.string(), z.any())
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).every((key) => Array.from(key).length >= 0))
+      .refine((val) => Object.values(val).every((value) => z.any().safeParse(value).success))
       .meta({ description: 'Metadata included with requests to this MCP server.' }),
     allowed_tools: z
       .array(z.string().min(0))
@@ -45022,7 +45274,12 @@ export const AgentResourceSchema = z
       .nullable()
       .meta({ description: 'A human-readable name for the agent, or null if it is unnamed.' }),
     metadata: z
-      .record(z.string(), z.string().min(0))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).every((key) => Array.from(key).length >= 0))
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(0).safeParse(value).success),
+      )
       .meta({ description: 'Custom string key-value pairs attached to the agent.' }),
     model: z.string().min(0).meta({ description: 'The requested model name used for inference.' }),
     reasoning: ReasoningResourceSchema.meta({
@@ -45125,7 +45382,15 @@ export const PersistedAgentToolConfigParamFunctionSchema = z
       .max(1048576)
       .meta({ description: 'A description of what the function does.' }),
     parameters: z
-      .record(z.string(), z.any())
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 1024)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 256),
+      )
+      .refine((val) => Object.values(val).every((value) => z.any().safeParse(value).success))
       .meta({ description: "A JSON Schema object describing the function's arguments." }),
     defer_loading: z
       .boolean()
@@ -45191,7 +45456,19 @@ export const PersistedMcpTransportConfigParamHttpSchema = z
       .meta({ description: 'The type of the object. Always `http`.' }),
     server_url: z.string().min(0).max(1048576).meta({ description: 'The URL of the MCP server.' }),
     headers: z
-      .record(z.string(), z.string().min(0).max(1048576))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 1024)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 256),
+      )
+      .refine((val) =>
+        Object.values(val).every(
+          (value) => z.string().min(0).max(1048576).safeParse(value).success,
+        ),
+      )
       .nullable()
       .meta({ description: 'Non-secret HTTP headers sent to the MCP server.' })
       .exactOptional(),
@@ -45284,7 +45561,15 @@ export const PersistedAgentToolConfigParamMcpSchema = z
       description: 'The credential-free transport used to connect to the MCP server.',
     }),
     request_metadata: z
-      .record(z.string(), z.any())
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 1024)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 256),
+      )
+      .refine((val) => Object.values(val).every((value) => z.any().safeParse(value).success))
       .nullable()
       .meta({ description: 'Metadata included with requests to this MCP server.' })
       .exactOptional(),
@@ -45428,7 +45713,17 @@ export const CreateAgentParamsSchema = z
       })
       .exactOptional(),
     metadata: z
-      .record(z.string(), z.string().min(0).max(512))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 16)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 64),
+      )
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(0).max(512).safeParse(value).success),
+      )
       .nullable()
       .meta({
         description:
@@ -45555,7 +45850,17 @@ export const UpdateAgentParamsSchema = z
       .meta({ description: 'Context compaction settings.' })
       .exactOptional(),
     metadata: z
-      .record(z.string(), z.string().min(0).max(512))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 16)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 64),
+      )
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(0).max(512).safeParse(value).success),
+      )
       .nullable()
       .meta({
         description:
@@ -45728,7 +46033,19 @@ export const CreateEnvironmentTemplateParamsSchema = z
       })
       .exactOptional(),
     env: z
-      .record(z.string(), z.string().min(0).max(1048576))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 1024)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 256),
+      )
+      .refine((val) =>
+        Object.values(val).every(
+          (value) => z.string().min(0).max(1048576).safeParse(value).success,
+        ),
+      )
       .nullable()
       .meta({ description: 'Environment variables made available to the agent.' })
       .exactOptional(),
@@ -45820,7 +46137,19 @@ export const UpdateEnvironmentTemplateParamsSchema = z
       .meta({ description: 'Replacement desktop configuration, or null to disable the desktop.' })
       .exactOptional(),
     env: z
-      .record(z.string(), z.string().min(0).max(1048576))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 1024)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 256),
+      )
+      .refine((val) =>
+        Object.values(val).every(
+          (value) => z.string().min(0).max(1048576).safeParse(value).success,
+        ),
+      )
       .nullable()
       .meta({ description: 'Replacement confidential environment values.' })
       .exactOptional(),
@@ -45912,7 +46241,7 @@ export const SessionBudgetControlResourceSchema = z
       .nullable()
       .meta({
         description:
-          'Best-effort recorded spend floored to whole USD cents, or null when unavailable.',
+          'Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable.',
       }),
   })
   .meta({
@@ -46320,7 +46649,12 @@ export const SessionResourceSchema = z
         'Spending limit and best-effort consumption, in USD cents. The limit is null for an unlimited session. Consumption is null when unavailable.',
     }),
     metadata: z
-      .record(z.string(), z.string().min(0))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).every((key) => Array.from(key).length >= 0))
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(0).safeParse(value).success),
+      )
       .meta({ description: 'Custom string key-value pairs attached to the session.' }),
     id: z.string().min(0).meta({ description: 'The ID of the session.' }),
     object: z
@@ -46361,7 +46695,7 @@ export const SessionResourceSchema = z
       .union([TokenUsageResourceSchema, z.null()])
       .meta({
         description:
-          'Best-effort token usage for the session, or null if unknown. Recorded usage may change.',
+          'Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.',
       }),
   })
   .meta({ description: 'A Managed Agents session.' })
@@ -46489,7 +46823,17 @@ export const CreateAgentSessionParamsSchema = z
       })
       .exactOptional(),
     metadata: z
-      .record(z.string(), z.string().min(0).max(512))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 16)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 64),
+      )
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(0).max(512).safeParse(value).success),
+      )
       .nullable()
       .meta({
         description:
@@ -48063,7 +48407,17 @@ export const UpdateAgentSessionParamsSchema = z
       description: 'Agent settings to update on this session. Omitted fields stay unchanged.',
     }).exactOptional(),
     metadata: z
-      .record(z.string(), z.string().min(0).max(512))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 16)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 64),
+      )
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(0).max(512).safeParse(value).success),
+      )
       .nullable()
       .meta({
         description:
@@ -48492,7 +48846,10 @@ export const SessionTurnTraceResourceSchema = z.strictObject({
     .pipe(z.int64())
     .meta({ description: 'The Unix timestamp in seconds when the root turn was created.' }),
   otlp: z
-    .record(z.string(), z.any())
+    .looseObject({})
+    .refine((val) => Object.keys(val).length >= 0)
+    .refine((val) => Object.keys(val).every((key) => Array.from(key).length >= 0))
+    .refine((val) => Object.values(val).every((value) => z.any().safeParse(value).success))
     .meta({
       description:
         'An OTLP JSON ExportTraceServiceRequest containing resourceSpans. Only currently published data is returned; later trace updates are not awaited.',
@@ -48564,7 +48921,12 @@ export const VaultResourceSchema = z
       .nullable()
       .meta({ description: 'The human-readable name of the vault, if set.' }),
     metadata: z
-      .record(z.string(), z.string().min(0))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).every((key) => Array.from(key).length >= 0))
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(0).safeParse(value).success),
+      )
       .meta({
         description:
           'Key-value pairs associated with the vault, such as an application or team identifier.',
@@ -48629,7 +48991,19 @@ export const CreateVaultParamsSchema = z
       })
       .exactOptional(),
     metadata: z
-      .record(z.string(), z.string().min(0).max(1048576))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 1024)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 256),
+      )
+      .refine((val) =>
+        Object.values(val).every(
+          (value) => z.string().min(0).max(1048576).safeParse(value).success,
+        ),
+      )
       .nullable()
       .meta({
         description:
@@ -48646,7 +49020,17 @@ export type CreateVaultParamsSchema = z.infer<typeof CreateVaultParamsSchema>
 export const UpdateVaultParamsSchema = z
   .strictObject({
     metadata: z
-      .record(z.string(), z.string().min(0).max(512))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 16)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 64),
+      )
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(0).max(512).safeParse(value).success),
+      )
       .meta({
         description:
           'Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
@@ -48949,7 +49333,12 @@ export const VaultCredentialResourceSchema = z
       description: 'The authentication method and non-secret configuration of the credential.',
     }),
     metadata: z
-      .record(z.string(), z.string().min(0))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).every((key) => Array.from(key).length >= 0))
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(0).safeParse(value).success),
+      )
       .meta({
         description: 'Application-defined key-value pairs associated with this credential.',
       }),
@@ -49327,7 +49716,17 @@ export const CreateVaultCredentialParamsSchema = z
       description: 'The authentication method and write-only secret values to store.',
     }),
     metadata: z
-      .record(z.string(), z.string().min(0).max(512))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 16)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 64),
+      )
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(0).max(512).safeParse(value).success),
+      )
       .meta({
         description:
           'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.',
@@ -49549,7 +49948,17 @@ export const RotateVaultCredentialParamsSchema = z
       description: "Replacement values for the credential's existing authentication method.",
     }).exactOptional(),
     metadata: z
-      .record(z.string(), z.string().min(0).max(512))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 0)
+      .refine((val) => Object.keys(val).length <= 16)
+      .refine(
+        (val) =>
+          Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(val).every((key) => Array.from(key).length <= 64),
+      )
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().min(0).max(512).safeParse(value).success),
+      )
       .meta({
         description:
           'Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
@@ -49959,12 +50368,9 @@ export const BetaInputFileContentSchema = z
 export type BetaInputFileContentSchema = z.infer<typeof BetaInputFileContentSchema>
 
 export const BetaInputContentSchema = z.xor([
-  z.intersection(BetaInputTextContentSchema, z.object({ type: z.literal('BetaInputTextContent') })),
-  z.intersection(
-    BetaInputImageContentSchema,
-    z.object({ type: z.literal('BetaInputImageContent') }),
-  ),
-  z.intersection(BetaInputFileContentSchema, z.object({ type: z.literal('BetaInputFileContent') })),
+  z.intersection(BetaInputTextContentSchema, z.object({ type: z.literal('input_text') })),
+  z.intersection(BetaInputImageContentSchema, z.object({ type: z.literal('input_image') })),
+  z.intersection(BetaInputFileContentSchema, z.object({ type: z.literal('input_file') })),
 ])
 
 export type BetaInputContentSchema = z.infer<typeof BetaInputContentSchema>
@@ -50137,16 +50543,13 @@ export type BetaFilePathSchema = z.infer<typeof BetaFilePathSchema>
 
 export const BetaAnnotationSchema = z
   .xor([
-    z.intersection(
-      BetaFileCitationBodySchema,
-      z.object({ type: z.literal('BetaFileCitationBody') }),
-    ),
-    z.intersection(BetaUrlCitationBodySchema, z.object({ type: z.literal('BetaUrlCitationBody') })),
+    z.intersection(BetaFileCitationBodySchema, z.object({ type: z.literal('file_citation') })),
+    z.intersection(BetaUrlCitationBodySchema, z.object({ type: z.literal('url_citation') })),
     z.intersection(
       BetaContainerFileCitationBodySchema,
-      z.object({ type: z.literal('BetaContainerFileCitationBody') }),
+      z.object({ type: z.literal('container_file_citation') }),
     ),
-    z.intersection(BetaFilePathSchema, z.object({ type: z.literal('BetaFilePath') })),
+    z.intersection(BetaFilePathSchema, z.object({ type: z.literal('file_path') })),
   ])
   .meta({ description: 'An annotation that applies to a span of output text.' })
 
@@ -50198,11 +50601,8 @@ export const BetaRefusalContentSchema = z
 export type BetaRefusalContentSchema = z.infer<typeof BetaRefusalContentSchema>
 
 export const BetaOutputMessageContentSchema = z.xor([
-  z.intersection(
-    BetaOutputTextContentSchema,
-    z.object({ type: z.literal('BetaOutputTextContent') }),
-  ),
-  z.intersection(BetaRefusalContentSchema, z.object({ type: z.literal('BetaRefusalContent') })),
+  z.intersection(BetaOutputTextContentSchema, z.object({ type: z.literal('output_text') })),
+  z.intersection(BetaRefusalContentSchema, z.object({ type: z.literal('refusal') })),
 ])
 
 export type BetaOutputMessageContentSchema = z.infer<typeof BetaOutputMessageContentSchema>
@@ -50237,7 +50637,14 @@ export type BetaOutputMessageSchema = z.infer<typeof BetaOutputMessageSchema>
 
 export const BetaVectorStoreFileAttributesSchema = z.union([
   z
-    .record(z.string(), z.xor([z.string().max(512), z.number(), z.boolean()]))
+    .looseObject({})
+    .refine((val) => Object.keys(val).length <= 16)
+    .refine((val) => Object.keys(val).every((key) => Array.from(key).length <= 64))
+    .refine((val) =>
+      Object.values(val).every(
+        (value) => z.xor([z.string().max(512), z.number(), z.boolean()]).safeParse(value).success,
+      ),
+    )
     .meta({
       description:
         'Set of 16 key-value pairs that can be attached to an object. This can be\nuseful for storing additional information about the object in a structured\nformat, and querying for objects via API or the dashboard. Keys are strings\nwith a maximum length of 64 characters. Values are strings with a maximum\nlength of 512 characters, booleans, or numbers.\n',
@@ -50498,18 +50905,15 @@ export const BetaWaitParamSchema = z
 export type BetaWaitParamSchema = z.infer<typeof BetaWaitParamSchema>
 
 export const BetaComputerActionSchema = z.xor([
-  z.intersection(BetaClickParamSchema, z.object({ type: z.literal('BetaClickParam') })),
-  z.intersection(
-    BetaDoubleClickActionSchema,
-    z.object({ type: z.literal('BetaDoubleClickAction') }),
-  ),
-  z.intersection(BetaDragParamSchema, z.object({ type: z.literal('BetaDragParam') })),
-  z.intersection(BetaKeyPressActionSchema, z.object({ type: z.literal('BetaKeyPressAction') })),
-  z.intersection(BetaMoveParamSchema, z.object({ type: z.literal('BetaMoveParam') })),
-  z.intersection(BetaScreenshotParamSchema, z.object({ type: z.literal('BetaScreenshotParam') })),
-  z.intersection(BetaScrollParamSchema, z.object({ type: z.literal('BetaScrollParam') })),
-  z.intersection(BetaTypeParamSchema, z.object({ type: z.literal('BetaTypeParam') })),
-  z.intersection(BetaWaitParamSchema, z.object({ type: z.literal('BetaWaitParam') })),
+  z.intersection(BetaClickParamSchema, z.object({ type: z.literal('click') })),
+  z.intersection(BetaDoubleClickActionSchema, z.object({ type: z.literal('double_click') })),
+  z.intersection(BetaDragParamSchema, z.object({ type: z.literal('drag') })),
+  z.intersection(BetaKeyPressActionSchema, z.object({ type: z.literal('keypress') })),
+  z.intersection(BetaMoveParamSchema, z.object({ type: z.literal('move') })),
+  z.intersection(BetaScreenshotParamSchema, z.object({ type: z.literal('screenshot') })),
+  z.intersection(BetaScrollParamSchema, z.object({ type: z.literal('scroll') })),
+  z.intersection(BetaTypeParamSchema, z.object({ type: z.literal('type') })),
+  z.intersection(BetaWaitParamSchema, z.object({ type: z.literal('wait') })),
 ])
 
 export type BetaComputerActionSchema = z.infer<typeof BetaComputerActionSchema>
@@ -50744,17 +51148,14 @@ export const BetaWebSearchToolCallSchema = z
     }),
     action: z
       .xor([
-        z.intersection(
-          BetaWebSearchActionSearchSchema,
-          z.object({ type: z.literal('BetaWebSearchActionSearch') }),
-        ),
+        z.intersection(BetaWebSearchActionSearchSchema, z.object({ type: z.literal('search') })),
         z.intersection(
           BetaWebSearchActionOpenPageSchema,
-          z.object({ type: z.literal('BetaWebSearchActionOpenPage') }),
+          z.object({ type: z.literal('open_page') }),
         ),
         z.intersection(
           BetaWebSearchActionFindSchema,
-          z.object({ type: z.literal('BetaWebSearchActionFind') }),
+          z.object({ type: z.literal('find_in_page') }),
         ),
       ])
       .meta({
@@ -50787,14 +51188,8 @@ export type BetaProgramToolCallCallerSchema = z.infer<typeof BetaProgramToolCall
 
 export const BetaToolCallCallerSchema = z
   .xor([
-    z.intersection(
-      BetaDirectToolCallCallerSchema,
-      z.object({ type: z.literal('BetaDirectToolCallCaller') }),
-    ),
-    z.intersection(
-      BetaProgramToolCallCallerSchema,
-      z.object({ type: z.literal('BetaProgramToolCallCaller') }),
-    ),
+    z.intersection(BetaDirectToolCallCallerSchema, z.object({ type: z.literal('direct') })),
+    z.intersection(BetaProgramToolCallCallerSchema, z.object({ type: z.literal('program') })),
   ])
   .meta({ description: 'The execution context that produced this tool call.' })
 
@@ -51019,14 +51414,8 @@ export type BetaProgramToolCallCallerParamSchema = z.infer<
 
 export const BetaToolCallCallerParamSchema = z
   .xor([
-    z.intersection(
-      BetaDirectToolCallCallerParamSchema,
-      z.object({ type: z.literal('BetaDirectToolCallCallerParam') }),
-    ),
-    z.intersection(
-      BetaProgramToolCallCallerParamSchema,
-      z.object({ type: z.literal('BetaProgramToolCallCallerParam') }),
-    ),
+    z.intersection(BetaDirectToolCallCallerParamSchema, z.object({ type: z.literal('direct') })),
+    z.intersection(BetaProgramToolCallCallerParamSchema, z.object({ type: z.literal('program') })),
   ])
   .meta({ description: 'The execution context that produced this tool call.' })
 
@@ -51080,15 +51469,15 @@ export const BetaFunctionCallOutputItemParamSchema = z
               .xor([
                 z.intersection(
                   BetaInputTextContentParamSchema,
-                  z.object({ type: z.literal('BetaInputTextContentParam') }),
+                  z.object({ type: z.literal('input_text') }),
                 ),
                 z.intersection(
                   BetaInputImageContentParamAutoParamSchema,
-                  z.object({ type: z.literal('BetaInputImageContentParamAutoParam') }),
+                  z.object({ type: z.literal('input_image') }),
                 ),
                 z.intersection(
                   BetaInputFileContentParamSchema,
-                  z.object({ type: z.literal('BetaInputFileContentParam') }),
+                  z.object({ type: z.literal('input_file') }),
                 ),
               ])
               .meta({
@@ -51192,15 +51581,15 @@ export const BetaAgentMessageItemParamSchema = z
           .xor([
             z.intersection(
               BetaInputTextContentParamSchema,
-              z.object({ type: z.literal('BetaInputTextContentParam') }),
+              z.object({ type: z.literal('input_text') }),
             ),
             z.intersection(
               BetaInputImageContentParamAutoParamSchema,
-              z.object({ type: z.literal('BetaInputImageContentParamAutoParam') }),
+              z.object({ type: z.literal('input_image') }),
             ),
             z.intersection(
               BetaEncryptedContentParamSchema,
-              z.object({ type: z.literal('BetaEncryptedContentParam') }),
+              z.object({ type: z.literal('encrypted_content') }),
             ),
           ])
           .meta({ description: 'A plaintext, image, or encrypted agent message content part.' }),
@@ -51320,17 +51709,11 @@ export const BetaOutputTextContentParamSchema = z.object({
   annotations: z
     .array(
       z.xor([
-        z.intersection(
-          BetaFileCitationParamSchema,
-          z.object({ type: z.literal('BetaFileCitationParam') }),
-        ),
-        z.intersection(
-          BetaUrlCitationParamSchema,
-          z.object({ type: z.literal('BetaUrlCitationParam') }),
-        ),
+        z.intersection(BetaFileCitationParamSchema, z.object({ type: z.literal('file_citation') })),
+        z.intersection(BetaUrlCitationParamSchema, z.object({ type: z.literal('url_citation') })),
         z.intersection(
           BetaContainerFileCitationParamSchema,
-          z.object({ type: z.literal('BetaContainerFileCitationParam') }),
+          z.object({ type: z.literal('container_file_citation') }),
         ),
       ]),
     )
@@ -51573,11 +51956,11 @@ export const BetaCompoundFilterSchema: z.ZodType<BetaCompoundFilterType> = z
         z.xor([
           z.intersection(
             BetaComparisonFilterSchema,
-            z.object({ type: z.literal('BetaComparisonFilter') }),
+            z.object({ type: z.enum(['eq', 'ne', 'gt', 'gte', 'lt', 'lte', 'in', 'nin']) }),
           ),
           z.intersection(
             z.lazy(() => BetaCompoundFilterSchema),
-            z.object({ type: z.literal('BetaCompoundFilter') }),
+            z.object({ type: z.enum(['and', 'or']) }),
           ),
         ]),
       )
@@ -51992,11 +52375,11 @@ export const BetaAutoCodeInterpreterToolParamSchema = z
       .xor([
         z.intersection(
           BetaContainerNetworkPolicyDisabledParamSchema,
-          z.object({ type: z.literal('BetaContainerNetworkPolicyDisabledParam') }),
+          z.object({ type: z.literal('disabled') }),
         ),
         z.intersection(
           BetaContainerNetworkPolicyAllowlistParamSchema,
-          z.object({ type: z.literal('BetaContainerNetworkPolicyAllowlistParam') }),
+          z.object({ type: z.literal('allowlist') }),
         ),
       ])
       .meta({ description: 'Network access policy for the container.' })
@@ -52320,11 +52703,11 @@ export const BetaContainerAutoParamSchema = z.object({
     .xor([
       z.intersection(
         BetaContainerNetworkPolicyDisabledParamSchema,
-        z.object({ type: z.literal('BetaContainerNetworkPolicyDisabledParam') }),
+        z.object({ type: z.literal('disabled') }),
       ),
       z.intersection(
         BetaContainerNetworkPolicyAllowlistParamSchema,
-        z.object({ type: z.literal('BetaContainerNetworkPolicyAllowlistParam') }),
+        z.object({ type: z.literal('allowlist') }),
       ),
     ])
     .meta({ description: 'Network access policy for the container.' })
@@ -52334,12 +52717,9 @@ export const BetaContainerAutoParamSchema = z.object({
       z.xor([
         z.intersection(
           BetaSkillReferenceParamSchema,
-          z.object({ type: z.literal('BetaSkillReferenceParam') }),
+          z.object({ type: z.literal('skill_reference') }),
         ),
-        z.intersection(
-          BetaInlineSkillParamSchema,
-          z.object({ type: z.literal('BetaInlineSkillParam') }),
-        ),
+        z.intersection(BetaInlineSkillParamSchema, z.object({ type: z.literal('inline') })),
       ]),
     )
     .max(200)
@@ -52397,15 +52777,12 @@ export const BetaFunctionShellToolParamSchema = z
         z.xor([
           z.intersection(
             BetaContainerAutoParamSchema,
-            z.object({ type: z.literal('BetaContainerAutoParam') }),
+            z.object({ type: z.literal('container_auto') }),
           ),
-          z.intersection(
-            BetaLocalEnvironmentParamSchema,
-            z.object({ type: z.literal('BetaLocalEnvironmentParam') }),
-          ),
+          z.intersection(BetaLocalEnvironmentParamSchema, z.object({ type: z.literal('local') })),
           z.intersection(
             BetaContainerReferenceParamSchema,
-            z.object({ type: z.literal('BetaContainerReferenceParam') }),
+            z.object({ type: z.literal('container_reference') }),
           ),
         ]),
         z.null(),
@@ -52479,13 +52856,10 @@ export const BetaCustomToolParamSchema = z
       .exactOptional(),
     format: z
       .xor([
-        z.intersection(
-          BetaCustomTextFormatParamSchema,
-          z.object({ type: z.literal('BetaCustomTextFormatParam') }),
-        ),
+        z.intersection(BetaCustomTextFormatParamSchema, z.object({ type: z.literal('text') })),
         z.intersection(
           BetaCustomGrammarFormatParamSchema,
-          z.object({ type: z.literal('BetaCustomGrammarFormatParam') }),
+          z.object({ type: z.literal('grammar') }),
         ),
       ])
       .meta({ description: 'The input format for the custom tool. Default is unconstrained text.' })
@@ -52590,12 +52964,9 @@ export const BetaToolSearchOutputNamespaceToolParamSchema = z
           .xor([
             z.intersection(
               BetaToolSearchOutputFunctionToolParamSchema,
-              z.object({ type: z.literal('BetaToolSearchOutputFunctionToolParam') }),
+              z.object({ type: z.literal('function') }),
             ),
-            z.intersection(
-              BetaCustomToolParamSchema,
-              z.object({ type: z.literal('BetaCustomToolParam') }),
-            ),
+            z.intersection(BetaCustomToolParamSchema, z.object({ type: z.literal('custom') })),
           ])
           .meta({
             description: 'A function or custom tool loaded into a namespace by tool search.',
@@ -52752,49 +53123,40 @@ export type BetaApplyPatchToolParamSchema = z.infer<typeof BetaApplyPatchToolPar
 
 export const BetaToolSearchOutputToolSchema = z
   .xor([
-    z.intersection(BetaFunctionToolSchema, z.object({ type: z.literal('BetaFunctionTool') })),
-    z.intersection(BetaFileSearchToolSchema, z.object({ type: z.literal('BetaFileSearchTool') })),
-    z.intersection(BetaComputerToolSchema, z.object({ type: z.literal('BetaComputerTool') })),
+    z.intersection(BetaFunctionToolSchema, z.object({ type: z.literal('function') })),
+    z.intersection(BetaFileSearchToolSchema, z.object({ type: z.literal('file_search') })),
+    z.intersection(BetaComputerToolSchema, z.object({ type: z.literal('computer') })),
     z.intersection(
       BetaComputerUsePreviewToolSchema,
-      z.object({ type: z.literal('BetaComputerUsePreviewTool') }),
+      z.object({ type: z.literal('computer_use_preview') }),
     ),
-    z.intersection(BetaWebSearchToolSchema, z.object({ type: z.literal('BetaWebSearchTool') })),
-    z.intersection(BetaMCPToolSchema, z.object({ type: z.literal('BetaMCPTool') })),
+    z.intersection(
+      BetaWebSearchToolSchema,
+      z.object({ type: z.enum(['web_search', 'web_search_2025_08_26']) }),
+    ),
+    z.intersection(BetaMCPToolSchema, z.object({ type: z.literal('mcp') })),
     z.intersection(
       BetaCodeInterpreterToolSchema,
-      z.object({ type: z.literal('BetaCodeInterpreterTool') }),
+      z.object({ type: z.literal('code_interpreter') }),
     ),
     z.intersection(
       BetaProgrammaticToolCallingParamSchema,
-      z.object({ type: z.literal('BetaProgrammaticToolCallingParam') }),
+      z.object({ type: z.literal('programmatic_tool_calling') }),
     ),
-    z.intersection(BetaImageGenToolSchema, z.object({ type: z.literal('BetaImageGenTool') })),
-    z.intersection(
-      BetaLocalShellToolParamSchema,
-      z.object({ type: z.literal('BetaLocalShellToolParam') }),
-    ),
-    z.intersection(
-      BetaFunctionShellToolParamSchema,
-      z.object({ type: z.literal('BetaFunctionShellToolParam') }),
-    ),
-    z.intersection(BetaCustomToolParamSchema, z.object({ type: z.literal('BetaCustomToolParam') })),
+    z.intersection(BetaImageGenToolSchema, z.object({ type: z.literal('image_generation') })),
+    z.intersection(BetaLocalShellToolParamSchema, z.object({ type: z.literal('local_shell') })),
+    z.intersection(BetaFunctionShellToolParamSchema, z.object({ type: z.literal('shell') })),
+    z.intersection(BetaCustomToolParamSchema, z.object({ type: z.literal('custom') })),
     z.intersection(
       BetaToolSearchOutputNamespaceToolParamSchema,
-      z.object({ type: z.literal('BetaToolSearchOutputNamespaceToolParam') }),
+      z.object({ type: z.literal('namespace') }),
     ),
-    z.intersection(
-      BetaToolSearchToolParamSchema,
-      z.object({ type: z.literal('BetaToolSearchToolParam') }),
-    ),
+    z.intersection(BetaToolSearchToolParamSchema, z.object({ type: z.literal('tool_search') })),
     z.intersection(
       BetaWebSearchPreviewToolSchema,
-      z.object({ type: z.literal('BetaWebSearchPreviewTool') }),
+      z.object({ type: z.enum(['web_search_preview', 'web_search_preview_2025_03_11']) }),
     ),
-    z.intersection(
-      BetaApplyPatchToolParamSchema,
-      z.object({ type: z.literal('BetaApplyPatchToolParam') }),
-    ),
+    z.intersection(BetaApplyPatchToolParamSchema, z.object({ type: z.literal('apply_patch') })),
   ])
   .meta({ description: 'A tool definition returned by a tool search output.\n' })
 
@@ -52923,14 +53285,8 @@ export const BetaNamespaceToolParamSchema = z
       .array(
         z
           .xor([
-            z.intersection(
-              BetaFunctionToolParamSchema,
-              z.object({ type: z.literal('BetaFunctionToolParam') }),
-            ),
-            z.intersection(
-              BetaCustomToolParamSchema,
-              z.object({ type: z.literal('BetaCustomToolParam') }),
-            ),
+            z.intersection(BetaFunctionToolParamSchema, z.object({ type: z.literal('function') })),
+            z.intersection(BetaCustomToolParamSchema, z.object({ type: z.literal('custom') })),
           ])
           .meta({ description: 'A function or custom tool that belongs to a namespace.' }),
       )
@@ -52943,49 +53299,37 @@ export type BetaNamespaceToolParamSchema = z.infer<typeof BetaNamespaceToolParam
 
 export const BetaToolSchema = z
   .xor([
-    z.intersection(BetaFunctionToolSchema, z.object({ type: z.literal('BetaFunctionTool') })),
-    z.intersection(BetaFileSearchToolSchema, z.object({ type: z.literal('BetaFileSearchTool') })),
-    z.intersection(BetaComputerToolSchema, z.object({ type: z.literal('BetaComputerTool') })),
+    z.intersection(BetaFunctionToolSchema, z.object({ type: z.literal('function') })),
+    z.intersection(BetaFileSearchToolSchema, z.object({ type: z.literal('file_search') })),
+    z.intersection(BetaComputerToolSchema, z.object({ type: z.literal('computer') })),
     z.intersection(
       BetaComputerUsePreviewToolSchema,
-      z.object({ type: z.literal('BetaComputerUsePreviewTool') }),
+      z.object({ type: z.literal('computer_use_preview') }),
     ),
-    z.intersection(BetaWebSearchToolSchema, z.object({ type: z.literal('BetaWebSearchTool') })),
-    z.intersection(BetaMCPToolSchema, z.object({ type: z.literal('BetaMCPTool') })),
+    z.intersection(
+      BetaWebSearchToolSchema,
+      z.object({ type: z.enum(['web_search', 'web_search_2025_08_26']) }),
+    ),
+    z.intersection(BetaMCPToolSchema, z.object({ type: z.literal('mcp') })),
     z.intersection(
       BetaCodeInterpreterToolSchema,
-      z.object({ type: z.literal('BetaCodeInterpreterTool') }),
+      z.object({ type: z.literal('code_interpreter') }),
     ),
     z.intersection(
       BetaProgrammaticToolCallingParamSchema,
-      z.object({ type: z.literal('BetaProgrammaticToolCallingParam') }),
+      z.object({ type: z.literal('programmatic_tool_calling') }),
     ),
-    z.intersection(BetaImageGenToolSchema, z.object({ type: z.literal('BetaImageGenTool') })),
-    z.intersection(
-      BetaLocalShellToolParamSchema,
-      z.object({ type: z.literal('BetaLocalShellToolParam') }),
-    ),
-    z.intersection(
-      BetaFunctionShellToolParamSchema,
-      z.object({ type: z.literal('BetaFunctionShellToolParam') }),
-    ),
-    z.intersection(BetaCustomToolParamSchema, z.object({ type: z.literal('BetaCustomToolParam') })),
-    z.intersection(
-      BetaNamespaceToolParamSchema,
-      z.object({ type: z.literal('BetaNamespaceToolParam') }),
-    ),
-    z.intersection(
-      BetaToolSearchToolParamSchema,
-      z.object({ type: z.literal('BetaToolSearchToolParam') }),
-    ),
+    z.intersection(BetaImageGenToolSchema, z.object({ type: z.literal('image_generation') })),
+    z.intersection(BetaLocalShellToolParamSchema, z.object({ type: z.literal('local_shell') })),
+    z.intersection(BetaFunctionShellToolParamSchema, z.object({ type: z.literal('shell') })),
+    z.intersection(BetaCustomToolParamSchema, z.object({ type: z.literal('custom') })),
+    z.intersection(BetaNamespaceToolParamSchema, z.object({ type: z.literal('namespace') })),
+    z.intersection(BetaToolSearchToolParamSchema, z.object({ type: z.literal('tool_search') })),
     z.intersection(
       BetaWebSearchPreviewToolSchema,
-      z.object({ type: z.literal('BetaWebSearchPreviewTool') }),
+      z.object({ type: z.enum(['web_search_preview', 'web_search_preview_2025_03_11']) }),
     ),
-    z.intersection(
-      BetaApplyPatchToolParamSchema,
-      z.object({ type: z.literal('BetaApplyPatchToolParam') }),
-    ),
+    z.intersection(BetaApplyPatchToolParamSchema, z.object({ type: z.literal('apply_patch') })),
   ])
   .meta({ description: 'A tool that can be used to generate a response.\n' })
 
@@ -53050,7 +53394,7 @@ export const BetaResponseFormatTextSchema = z
 export type BetaResponseFormatTextSchema = z.infer<typeof BetaResponseFormatTextSchema>
 
 export const BetaResponseFormatJsonSchemaSchemaSchema = z
-  .any()
+  .looseObject({})
   .meta({
     description:
       'The schema for the response format, described as a JSON Schema object.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
@@ -53137,13 +53481,10 @@ export const BetaResponseConfigurationUpdateItemParamSchema = z
       .object({
         format: z
           .xor([
-            z.intersection(
-              BetaResponseFormatTextSchema,
-              z.object({ type: z.literal('BetaResponseFormatText') }),
-            ),
+            z.intersection(BetaResponseFormatTextSchema, z.object({ type: z.literal('text') })),
             z.intersection(
               BetaTextResponseFormatJsonSchemaSchema,
-              z.object({ type: z.literal('BetaTextResponseFormatJsonSchema') }),
+              z.object({ type: z.literal('json_schema') }),
             ),
           ])
           .meta({
@@ -53448,11 +53789,11 @@ export const BetaCodeInterpreterToolCallSchema = z
           z.xor([
             z.intersection(
               BetaCodeInterpreterOutputLogsSchema,
-              z.object({ type: z.literal('BetaCodeInterpreterOutputLogs') }),
+              z.object({ type: z.literal('logs') }),
             ),
             z.intersection(
               BetaCodeInterpreterOutputImageSchema,
-              z.object({ type: z.literal('BetaCodeInterpreterOutputImage') }),
+              z.object({ type: z.literal('image') }),
             ),
           ]),
         )
@@ -53553,7 +53894,7 @@ export const BetaLocalShellToolCallOutputSchema = z
       ])
       .exactOptional(),
   })
-  .refine((val) => ['call_id'].every((key) => key in val))
+  .refine((val) => ['call_id'].every((key) => Object.hasOwn(val, key)))
   .meta({ description: 'The output of a local shell tool call.\n' })
 
 export type BetaLocalShellToolCallOutputSchema = z.infer<typeof BetaLocalShellToolCallOutputSchema>
@@ -53651,13 +53992,10 @@ export const BetaFunctionShellCallItemParamSchema = z
       .union([
         z
           .xor([
-            z.intersection(
-              BetaLocalEnvironmentParamSchema,
-              z.object({ type: z.literal('BetaLocalEnvironmentParam') }),
-            ),
+            z.intersection(BetaLocalEnvironmentParamSchema, z.object({ type: z.literal('local') })),
             z.intersection(
               BetaContainerReferenceParamSchema,
-              z.object({ type: z.literal('BetaContainerReferenceParam') }),
+              z.object({ type: z.literal('container_reference') }),
             ),
           ])
           .meta({ description: 'The environment to execute the shell commands in.' }),
@@ -53702,11 +54040,11 @@ export const BetaFunctionShellCallOutputOutcomeParamSchema = z
   .xor([
     z.intersection(
       BetaFunctionShellCallOutputTimeoutOutcomeParamSchema,
-      z.object({ type: z.literal('BetaFunctionShellCallOutputTimeoutOutcomeParam') }),
+      z.object({ type: z.literal('timeout') }),
     ),
     z.intersection(
       BetaFunctionShellCallOutputExitOutcomeParamSchema,
-      z.object({ type: z.literal('BetaFunctionShellCallOutputExitOutcomeParam') }),
+      z.object({ type: z.literal('exit') }),
     ),
   ])
   .meta({ description: 'The exit or timeout outcome associated with this shell call.' })
@@ -53875,15 +54213,15 @@ export const BetaApplyPatchOperationParamSchema = z
   .xor([
     z.intersection(
       BetaApplyPatchCreateFileOperationParamSchema,
-      z.object({ type: z.literal('BetaApplyPatchCreateFileOperationParam') }),
+      z.object({ type: z.literal('create_file') }),
     ),
     z.intersection(
       BetaApplyPatchDeleteFileOperationParamSchema,
-      z.object({ type: z.literal('BetaApplyPatchDeleteFileOperationParam') }),
+      z.object({ type: z.literal('delete_file') }),
     ),
     z.intersection(
       BetaApplyPatchUpdateFileOperationParamSchema,
-      z.object({ type: z.literal('BetaApplyPatchUpdateFileOperationParam') }),
+      z.object({ type: z.literal('update_file') }),
     ),
   ])
   .meta({
@@ -54103,7 +54441,7 @@ export const BetaMCPApprovalResponseSchema = z
       .union([z.string().meta({ description: 'Optional reason for the decision.\n' }), z.null()])
       .exactOptional(),
   })
-  .refine((val) => ['request_id'].every((key) => key in val))
+  .refine((val) => ['request_id'].every((key) => Object.hasOwn(val, key)))
   .meta({ description: 'A response to an MCP approval request.\n' })
 
 export type BetaMCPApprovalResponseSchema = z.infer<typeof BetaMCPApprovalResponseSchema>
@@ -54132,12 +54470,12 @@ export const BetaHTTPErrorSchema = z.object({
 export type BetaHTTPErrorSchema = z.infer<typeof BetaHTTPErrorSchema>
 
 export const BetaMCPToolCallErrorSchema = z.xor([
-  z.intersection(BetaMCPProtocolErrorSchema, z.object({ type: z.literal('BetaMCPProtocolError') })),
+  z.intersection(BetaMCPProtocolErrorSchema, z.object({ type: z.literal('mcp_protocol_error') })),
   z.intersection(
     BetaMCPToolExecutionErrorSchema,
-    z.object({ type: z.literal('BetaMCPToolExecutionError') }),
+    z.object({ type: z.literal('mcp_tool_execution_error') }),
   ),
-  z.intersection(BetaHTTPErrorSchema, z.object({ type: z.literal('BetaHTTPError') })),
+  z.intersection(BetaHTTPErrorSchema, z.object({ type: z.literal('http_error') })),
 ])
 
 export type BetaMCPToolCallErrorSchema = z.infer<typeof BetaMCPToolCallErrorSchema>
@@ -54195,12 +54533,9 @@ export const BetaMCPToolCallSchema = z
 export type BetaMCPToolCallSchema = z.infer<typeof BetaMCPToolCallSchema>
 
 export const BetaFunctionAndCustomToolCallOutputSchema = z.xor([
-  z.intersection(BetaInputTextContentSchema, z.object({ type: z.literal('BetaInputTextContent') })),
-  z.intersection(
-    BetaInputImageContentSchema,
-    z.object({ type: z.literal('BetaInputImageContent') }),
-  ),
-  z.intersection(BetaInputFileContentSchema, z.object({ type: z.literal('BetaInputFileContent') })),
+  z.intersection(BetaInputTextContentSchema, z.object({ type: z.literal('input_text') })),
+  z.intersection(BetaInputImageContentSchema, z.object({ type: z.literal('input_image') })),
+  z.intersection(BetaInputFileContentSchema, z.object({ type: z.literal('input_file') })),
 ])
 
 export type BetaFunctionAndCustomToolCallOutputSchema = z.infer<
@@ -54289,110 +54624,92 @@ export const BetaItemSchema = z
   .xor([
     z.intersection(BetaInputMessageSchema, z.object({ type: z.literal('BetaInputMessage') })),
     z.intersection(BetaOutputMessageSchema, z.object({ type: z.literal('BetaOutputMessage') })),
-    z.intersection(
-      BetaFileSearchToolCallSchema,
-      z.object({ type: z.literal('BetaFileSearchToolCall') }),
-    ),
-    z.intersection(
-      BetaComputerToolCallSchema,
-      z.object({ type: z.literal('BetaComputerToolCall') }),
-    ),
+    z.intersection(BetaFileSearchToolCallSchema, z.object({ type: z.literal('file_search_call') })),
+    z.intersection(BetaComputerToolCallSchema, z.object({ type: z.literal('computer_call') })),
     z.intersection(
       BetaComputerCallOutputItemParamSchema,
-      z.object({ type: z.literal('BetaComputerCallOutputItemParam') }),
+      z.object({ type: z.literal('computer_call_output') }),
     ),
-    z.intersection(
-      BetaWebSearchToolCallSchema,
-      z.object({ type: z.literal('BetaWebSearchToolCall') }),
-    ),
-    z.intersection(
-      BetaFunctionToolCallSchema,
-      z.object({ type: z.literal('BetaFunctionToolCall') }),
-    ),
+    z.intersection(BetaWebSearchToolCallSchema, z.object({ type: z.literal('web_search_call') })),
+    z.intersection(BetaFunctionToolCallSchema, z.object({ type: z.literal('function_call') })),
     z.intersection(
       BetaFunctionCallOutputItemParamSchema,
-      z.object({ type: z.literal('BetaFunctionCallOutputItemParam') }),
+      z.object({ type: z.literal('function_call_output') }),
     ),
-    z.intersection(
-      BetaAgentMessageItemParamSchema,
-      z.object({ type: z.literal('BetaAgentMessageItemParam') }),
-    ),
+    z.intersection(BetaAgentMessageItemParamSchema, z.object({ type: z.literal('agent_message') })),
     z.intersection(
       BetaMultiAgentCallItemParamSchema,
-      z.object({ type: z.literal('BetaMultiAgentCallItemParam') }),
+      z.object({ type: z.literal('multi_agent_call') }),
     ),
     z.intersection(
       BetaMultiAgentCallOutputItemParamSchema,
-      z.object({ type: z.literal('BetaMultiAgentCallOutputItemParam') }),
+      z.object({ type: z.literal('multi_agent_call_output') }),
     ),
     z.intersection(
       BetaToolSearchCallItemParamSchema,
-      z.object({ type: z.literal('BetaToolSearchCallItemParam') }),
+      z.object({ type: z.literal('tool_search_call') }),
     ),
     z.intersection(
       BetaToolSearchOutputItemParamSchema,
-      z.object({ type: z.literal('BetaToolSearchOutputItemParam') }),
+      z.object({ type: z.literal('tool_search_output') }),
     ),
     z.intersection(
       BetaAdditionalToolsItemParamSchema,
-      z.object({ type: z.literal('BetaAdditionalToolsItemParam') }),
+      z.object({ type: z.literal('additional_tools') }),
     ),
     z.intersection(
       BetaResponseConfigurationUpdateItemParamSchema,
-      z.object({ type: z.literal('BetaResponseConfigurationUpdateItemParam') }),
+      z.object({ type: z.literal('configuration_update') }),
     ),
-    z.intersection(BetaReasoningItemSchema, z.object({ type: z.literal('BetaReasoningItem') })),
+    z.intersection(BetaReasoningItemSchema, z.object({ type: z.literal('reasoning') })),
     z.intersection(
       BetaCompactionSummaryItemParamSchema,
-      z.object({ type: z.literal('BetaCompactionSummaryItemParam') }),
+      z.object({ type: z.literal('compaction') }),
     ),
     z.intersection(
       BetaImageGenToolCallSchema,
-      z.object({ type: z.literal('BetaImageGenToolCall') }),
+      z.object({ type: z.literal('image_generation_call') }),
     ),
     z.intersection(
       BetaCodeInterpreterToolCallSchema,
-      z.object({ type: z.literal('BetaCodeInterpreterToolCall') }),
+      z.object({ type: z.literal('code_interpreter_call') }),
     ),
-    z.intersection(
-      BetaLocalShellToolCallSchema,
-      z.object({ type: z.literal('BetaLocalShellToolCall') }),
-    ),
+    z.intersection(BetaLocalShellToolCallSchema, z.object({ type: z.literal('local_shell_call') })),
     z.intersection(
       BetaLocalShellToolCallOutputSchema,
-      z.object({ type: z.literal('BetaLocalShellToolCallOutput') }),
+      z.object({ type: z.literal('local_shell_call_output') }),
     ),
     z.intersection(
       BetaFunctionShellCallItemParamSchema,
-      z.object({ type: z.literal('BetaFunctionShellCallItemParam') }),
+      z.object({ type: z.literal('shell_call') }),
     ),
     z.intersection(
       BetaFunctionShellCallOutputItemParamSchema,
-      z.object({ type: z.literal('BetaFunctionShellCallOutputItemParam') }),
+      z.object({ type: z.literal('shell_call_output') }),
     ),
     z.intersection(
       BetaApplyPatchToolCallItemParamSchema,
-      z.object({ type: z.literal('BetaApplyPatchToolCallItemParam') }),
+      z.object({ type: z.literal('apply_patch_call') }),
     ),
     z.intersection(
       BetaApplyPatchToolCallOutputItemParamSchema,
-      z.object({ type: z.literal('BetaApplyPatchToolCallOutputItemParam') }),
+      z.object({ type: z.literal('apply_patch_call_output') }),
     ),
-    z.intersection(BetaMCPListToolsSchema, z.object({ type: z.literal('BetaMCPListTools') })),
+    z.intersection(BetaMCPListToolsSchema, z.object({ type: z.literal('mcp_list_tools') })),
     z.intersection(
       BetaMCPApprovalRequestSchema,
-      z.object({ type: z.literal('BetaMCPApprovalRequest') }),
+      z.object({ type: z.literal('mcp_approval_request') }),
     ),
     z.intersection(
       BetaMCPApprovalResponseSchema,
-      z.object({ type: z.literal('BetaMCPApprovalResponse') }),
+      z.object({ type: z.literal('mcp_approval_response') }),
     ),
-    z.intersection(BetaMCPToolCallSchema, z.object({ type: z.literal('BetaMCPToolCall') })),
+    z.intersection(BetaMCPToolCallSchema, z.object({ type: z.literal('mcp_call') })),
     z.intersection(
       BetaCustomToolCallOutputSchema,
-      z.object({ type: z.literal('BetaCustomToolCallOutput') }),
+      z.object({ type: z.literal('custom_tool_call_output') }),
     ),
-    z.intersection(BetaCustomToolCallSchema, z.object({ type: z.literal('BetaCustomToolCall') })),
+    z.intersection(BetaCustomToolCallSchema, z.object({ type: z.literal('custom_tool_call') })),
   ])
   .meta({ description: 'Content item used to generate a response.\n' })
 
@@ -54511,7 +54828,7 @@ export const BetaProgramOutputItemParamSchema = z.object({
 export type BetaProgramOutputItemParamSchema = z.infer<typeof BetaProgramOutputItemParamSchema>
 
 export const BetaInputItemSchema = z.xor([
-  z.intersection(BetaEasyInputMessageSchema, z.object({ type: z.literal('BetaEasyInputMessage') })),
+  z.intersection(BetaEasyInputMessageSchema, z.object({ type: z.literal('message') })),
   z.intersection(
     BetaItemSchema.meta({
       description:
@@ -54521,17 +54838,14 @@ export const BetaInputItemSchema = z.xor([
   ),
   z.intersection(
     BetaCompactionTriggerItemParamSchema,
-    z.object({ type: z.literal('BetaCompactionTriggerItemParam') }),
+    z.object({ type: z.literal('compaction_trigger') }),
   ),
   z.intersection(
     BetaItemReferenceParamSchema,
     z.object({ type: z.literal('BetaItemReferenceParam') }),
   ),
-  z.intersection(BetaProgramItemParamSchema, z.object({ type: z.literal('BetaProgramItemParam') })),
-  z.intersection(
-    BetaProgramOutputItemParamSchema,
-    z.object({ type: z.literal('BetaProgramOutputItemParam') }),
-  ),
+  z.intersection(BetaProgramItemParamSchema, z.object({ type: z.literal('program') })),
+  z.intersection(BetaProgramOutputItemParamSchema, z.object({ type: z.literal('program_output') })),
 ])
 
 export type BetaInputItemSchema = z.infer<typeof BetaInputItemSchema>
@@ -54551,17 +54865,14 @@ export type BetaResponseFormatJsonObjectSchema = z.infer<typeof BetaResponseForm
 
 export const BetaTextResponseFormatConfigurationSchema = z
   .xor([
-    z.intersection(
-      BetaResponseFormatTextSchema,
-      z.object({ type: z.literal('BetaResponseFormatText') }),
-    ),
+    z.intersection(BetaResponseFormatTextSchema, z.object({ type: z.literal('text') })),
     z.intersection(
       BetaTextResponseFormatJsonSchemaSchema,
-      z.object({ type: z.literal('BetaTextResponseFormatJsonSchema') }),
+      z.object({ type: z.literal('json_schema') }),
     ),
     z.intersection(
       BetaResponseFormatJsonObjectSchema,
-      z.object({ type: z.literal('BetaResponseFormatJsonObject') }),
+      z.object({ type: z.literal('json_object') }),
     ),
   ])
   .meta({
@@ -54704,7 +55015,7 @@ export const BetaToolChoiceAllowedSchema = z
     tools: z
       .array(
         z
-          .any()
+          .looseObject({})
           .meta({ description: 'A tool definition that the model should be allowed to call.\n' }),
       )
       .meta({
@@ -55314,7 +55625,7 @@ export const BetaInputMessageResourceSchema = z.intersection(
   BetaInputMessageSchema,
   z
     .looseObject({ id: z.string().meta({ description: 'The unique ID of the message input.\n' }) })
-    .refine((val) => ['type'].every((key) => key in val)),
+    .refine((val) => ['type'].every((key) => Object.hasOwn(val, key))),
 )
 
 export type BetaInputMessageResourceSchema = z.infer<typeof BetaInputMessageResourceSchema>
@@ -55375,7 +55686,7 @@ export const BetaComputerToolCallOutputResourceSchema = z.intersection(
         .meta({ description: 'The identifier of the actor that created the item.\n' })
         .exactOptional(),
     })
-    .refine((val) => ['id'].every((key) => key in val)),
+    .refine((val) => ['id'].every((key) => Object.hasOwn(val, key))),
 )
 
 export type BetaComputerToolCallOutputResourceSchema = z.infer<
@@ -55553,42 +55864,27 @@ export const BetaAgentMessageSchema = z.object({
     .array(
       z
         .xor([
-          z.intersection(
-            BetaInputTextContentSchema,
-            z.object({ type: z.literal('BetaInputTextContent') }),
-          ),
-          z.intersection(
-            BetaOutputTextContentSchema,
-            z.object({ type: z.literal('BetaOutputTextContent') }),
-          ),
-          z.intersection(BetaTextContentSchema, z.object({ type: z.literal('BetaTextContent') })),
+          z.intersection(BetaInputTextContentSchema, z.object({ type: z.literal('input_text') })),
+          z.intersection(BetaOutputTextContentSchema, z.object({ type: z.literal('output_text') })),
+          z.intersection(BetaTextContentSchema, z.object({ type: z.literal('text') })),
           z.intersection(
             BetaSummaryTextContentSchema,
-            z.object({ type: z.literal('BetaSummaryTextContent') }),
+            z.object({ type: z.literal('summary_text') }),
           ),
           z.intersection(
             BetaReasoningTextContentSchema,
-            z.object({ type: z.literal('BetaReasoningTextContent') }),
+            z.object({ type: z.literal('reasoning_text') }),
           ),
-          z.intersection(
-            BetaRefusalContentSchema,
-            z.object({ type: z.literal('BetaRefusalContent') }),
-          ),
-          z.intersection(
-            BetaInputImageContentSchema,
-            z.object({ type: z.literal('BetaInputImageContent') }),
-          ),
+          z.intersection(BetaRefusalContentSchema, z.object({ type: z.literal('refusal') })),
+          z.intersection(BetaInputImageContentSchema, z.object({ type: z.literal('input_image') })),
           z.intersection(
             BetaComputerScreenshotContentSchema,
-            z.object({ type: z.literal('BetaComputerScreenshotContent') }),
+            z.object({ type: z.literal('computer_screenshot') }),
           ),
-          z.intersection(
-            BetaInputFileContentSchema,
-            z.object({ type: z.literal('BetaInputFileContent') }),
-          ),
+          z.intersection(BetaInputFileContentSchema, z.object({ type: z.literal('input_file') })),
           z.intersection(
             BetaEncryptedContentSchema,
-            z.object({ type: z.literal('BetaEncryptedContent') }),
+            z.object({ type: z.literal('encrypted_content') }),
           ),
         ])
         .meta({ description: 'A content part that makes up an input or output item.' }),
@@ -55767,13 +56063,10 @@ export const BetaResponseConfigurationUpdateSchema = z
       .object({
         format: z
           .xor([
-            z.intersection(
-              BetaResponseFormatTextSchema,
-              z.object({ type: z.literal('BetaResponseFormatText') }),
-            ),
+            z.intersection(BetaResponseFormatTextSchema, z.object({ type: z.literal('text') })),
             z.intersection(
               BetaTextResponseFormatJsonSchemaSchema,
-              z.object({ type: z.literal('BetaTextResponseFormatJsonSchema') }),
+              z.object({ type: z.literal('json_schema') }),
             ),
           ])
           .meta({
@@ -55943,13 +56236,10 @@ export const BetaFunctionShellCallSchema = z
     }),
     environment: z.union([
       z.xor([
-        z.intersection(
-          BetaLocalEnvironmentResourceSchema,
-          z.object({ type: z.literal('BetaLocalEnvironmentResource') }),
-        ),
+        z.intersection(BetaLocalEnvironmentResourceSchema, z.object({ type: z.literal('local') })),
         z.intersection(
           BetaContainerReferenceResourceSchema,
-          z.object({ type: z.literal('BetaContainerReferenceResource') }),
+          z.object({ type: z.literal('container_reference') }),
         ),
       ]),
       z.null(),
@@ -56010,11 +56300,11 @@ export const BetaFunctionShellCallOutputContentSchema = z
       .xor([
         z.intersection(
           BetaFunctionShellCallOutputTimeoutOutcomeSchema,
-          z.object({ type: z.literal('BetaFunctionShellCallOutputTimeoutOutcome') }),
+          z.object({ type: z.literal('timeout') }),
         ),
         z.intersection(
           BetaFunctionShellCallOutputExitOutcomeSchema,
-          z.object({ type: z.literal('BetaFunctionShellCallOutputExitOutcome') }),
+          z.object({ type: z.literal('exit') }),
         ),
       ])
       .meta({
@@ -56164,15 +56454,15 @@ export const BetaApplyPatchToolCallSchema = z
       .xor([
         z.intersection(
           BetaApplyPatchCreateFileOperationSchema,
-          z.object({ type: z.literal('BetaApplyPatchCreateFileOperation') }),
+          z.object({ type: z.literal('create_file') }),
         ),
         z.intersection(
           BetaApplyPatchDeleteFileOperationSchema,
-          z.object({ type: z.literal('BetaApplyPatchDeleteFileOperation') }),
+          z.object({ type: z.literal('delete_file') }),
         ),
         z.intersection(
           BetaApplyPatchUpdateFileOperationSchema,
-          z.object({ type: z.literal('BetaApplyPatchUpdateFileOperation') }),
+          z.object({ type: z.literal('update_file') }),
         ),
       ])
       .meta({
@@ -56261,7 +56551,7 @@ export const BetaMCPApprovalResponseResourceSchema = z
       .union([z.string().meta({ description: 'Optional reason for the decision.\n' }), z.null()])
       .exactOptional(),
   })
-  .refine((val) => ['request_id'].every((key) => key in val))
+  .refine((val) => ['request_id'].every((key) => Object.hasOwn(val, key)))
   .meta({ description: 'A response to an MCP approval request.\n' })
 
 export type BetaMCPApprovalResponseResourceSchema = z.infer<
@@ -56310,23 +56600,14 @@ export const BetaItemResourceSchema = z
       BetaInputMessageResourceSchema,
       z.object({ type: z.literal('BetaInputMessageResource') }),
     ),
-    z.intersection(BetaOutputMessageSchema, z.object({ type: z.literal('BetaOutputMessage') })),
-    z.intersection(
-      BetaFileSearchToolCallSchema,
-      z.object({ type: z.literal('BetaFileSearchToolCall') }),
-    ),
-    z.intersection(
-      BetaComputerToolCallSchema,
-      z.object({ type: z.literal('BetaComputerToolCall') }),
-    ),
+    z.intersection(BetaOutputMessageSchema, z.object({ type: z.literal('message') })),
+    z.intersection(BetaFileSearchToolCallSchema, z.object({ type: z.literal('file_search_call') })),
+    z.intersection(BetaComputerToolCallSchema, z.object({ type: z.literal('computer_call') })),
     z.intersection(
       BetaComputerToolCallOutputResourceSchema,
       z.object({ type: z.literal('BetaComputerToolCallOutputResource') }),
     ),
-    z.intersection(
-      BetaWebSearchToolCallSchema,
-      z.object({ type: z.literal('BetaWebSearchToolCall') }),
-    ),
+    z.intersection(BetaWebSearchToolCallSchema, z.object({ type: z.literal('web_search_call') })),
     z.intersection(
       BetaFunctionToolCallResourceSchema,
       z.object({ type: z.literal('BetaFunctionToolCallResource') }),
@@ -56335,68 +56616,56 @@ export const BetaItemResourceSchema = z
       BetaFunctionToolCallOutputResourceSchema,
       z.object({ type: z.literal('BetaFunctionToolCallOutputResource') }),
     ),
-    z.intersection(BetaAgentMessageSchema, z.object({ type: z.literal('BetaAgentMessage') })),
-    z.intersection(BetaMultiAgentCallSchema, z.object({ type: z.literal('BetaMultiAgentCall') })),
+    z.intersection(BetaAgentMessageSchema, z.object({ type: z.literal('agent_message') })),
+    z.intersection(BetaMultiAgentCallSchema, z.object({ type: z.literal('multi_agent_call') })),
     z.intersection(
       BetaMultiAgentCallOutputSchema,
-      z.object({ type: z.literal('BetaMultiAgentCallOutput') }),
+      z.object({ type: z.literal('multi_agent_call_output') }),
     ),
-    z.intersection(BetaToolSearchCallSchema, z.object({ type: z.literal('BetaToolSearchCall') })),
-    z.intersection(
-      BetaToolSearchOutputSchema,
-      z.object({ type: z.literal('BetaToolSearchOutput') }),
-    ),
-    z.intersection(BetaAdditionalToolsSchema, z.object({ type: z.literal('BetaAdditionalTools') })),
+    z.intersection(BetaToolSearchCallSchema, z.object({ type: z.literal('tool_search_call') })),
+    z.intersection(BetaToolSearchOutputSchema, z.object({ type: z.literal('tool_search_output') })),
+    z.intersection(BetaAdditionalToolsSchema, z.object({ type: z.literal('additional_tools') })),
     z.intersection(
       BetaResponseConfigurationUpdateSchema,
-      z.object({ type: z.literal('BetaResponseConfigurationUpdate') }),
+      z.object({ type: z.literal('configuration_update') }),
     ),
-    z.intersection(BetaReasoningItemSchema, z.object({ type: z.literal('BetaReasoningItem') })),
-    z.intersection(BetaProgramSchema, z.object({ type: z.literal('BetaProgram') })),
-    z.intersection(BetaProgramOutputSchema, z.object({ type: z.literal('BetaProgramOutput') })),
-    z.intersection(BetaCompactionBodySchema, z.object({ type: z.literal('BetaCompactionBody') })),
+    z.intersection(BetaReasoningItemSchema, z.object({ type: z.literal('reasoning') })),
+    z.intersection(BetaProgramSchema, z.object({ type: z.literal('program') })),
+    z.intersection(BetaProgramOutputSchema, z.object({ type: z.literal('program_output') })),
+    z.intersection(BetaCompactionBodySchema, z.object({ type: z.literal('compaction') })),
     z.intersection(
       BetaImageGenToolCallSchema,
-      z.object({ type: z.literal('BetaImageGenToolCall') }),
+      z.object({ type: z.literal('image_generation_call') }),
     ),
     z.intersection(
       BetaCodeInterpreterToolCallSchema,
-      z.object({ type: z.literal('BetaCodeInterpreterToolCall') }),
+      z.object({ type: z.literal('code_interpreter_call') }),
     ),
-    z.intersection(
-      BetaLocalShellToolCallSchema,
-      z.object({ type: z.literal('BetaLocalShellToolCall') }),
-    ),
+    z.intersection(BetaLocalShellToolCallSchema, z.object({ type: z.literal('local_shell_call') })),
     z.intersection(
       BetaLocalShellToolCallOutputSchema,
-      z.object({ type: z.literal('BetaLocalShellToolCallOutput') }),
+      z.object({ type: z.literal('local_shell_call_output') }),
     ),
-    z.intersection(
-      BetaFunctionShellCallSchema,
-      z.object({ type: z.literal('BetaFunctionShellCall') }),
-    ),
+    z.intersection(BetaFunctionShellCallSchema, z.object({ type: z.literal('shell_call') })),
     z.intersection(
       BetaFunctionShellCallOutputSchema,
-      z.object({ type: z.literal('BetaFunctionShellCallOutput') }),
+      z.object({ type: z.literal('shell_call_output') }),
     ),
-    z.intersection(
-      BetaApplyPatchToolCallSchema,
-      z.object({ type: z.literal('BetaApplyPatchToolCall') }),
-    ),
+    z.intersection(BetaApplyPatchToolCallSchema, z.object({ type: z.literal('apply_patch_call') })),
     z.intersection(
       BetaApplyPatchToolCallOutputSchema,
-      z.object({ type: z.literal('BetaApplyPatchToolCallOutput') }),
+      z.object({ type: z.literal('apply_patch_call_output') }),
     ),
-    z.intersection(BetaMCPListToolsSchema, z.object({ type: z.literal('BetaMCPListTools') })),
+    z.intersection(BetaMCPListToolsSchema, z.object({ type: z.literal('mcp_list_tools') })),
     z.intersection(
       BetaMCPApprovalRequestSchema,
-      z.object({ type: z.literal('BetaMCPApprovalRequest') }),
+      z.object({ type: z.literal('mcp_approval_request') }),
     ),
     z.intersection(
       BetaMCPApprovalResponseResourceSchema,
-      z.object({ type: z.literal('BetaMCPApprovalResponseResource') }),
+      z.object({ type: z.literal('mcp_approval_response') }),
     ),
-    z.intersection(BetaMCPToolCallSchema, z.object({ type: z.literal('BetaMCPToolCall') })),
+    z.intersection(BetaMCPToolCallSchema, z.object({ type: z.literal('mcp_call') })),
     z.intersection(
       BetaCustomToolCallResourceSchema,
       z.object({ type: z.literal('BetaCustomToolCallResource') }),
@@ -56468,42 +56737,33 @@ export const BetaMessageSchema = z
       .array(
         z
           .xor([
-            z.intersection(
-              BetaInputTextContentSchema,
-              z.object({ type: z.literal('BetaInputTextContent') }),
-            ),
+            z.intersection(BetaInputTextContentSchema, z.object({ type: z.literal('input_text') })),
             z.intersection(
               BetaOutputTextContentSchema,
-              z.object({ type: z.literal('BetaOutputTextContent') }),
+              z.object({ type: z.literal('output_text') }),
             ),
-            z.intersection(BetaTextContentSchema, z.object({ type: z.literal('BetaTextContent') })),
+            z.intersection(BetaTextContentSchema, z.object({ type: z.literal('text') })),
             z.intersection(
               BetaSummaryTextContentSchema,
-              z.object({ type: z.literal('BetaSummaryTextContent') }),
+              z.object({ type: z.literal('summary_text') }),
             ),
             z.intersection(
               BetaReasoningTextContentSchema,
-              z.object({ type: z.literal('BetaReasoningTextContent') }),
+              z.object({ type: z.literal('reasoning_text') }),
             ),
-            z.intersection(
-              BetaRefusalContentSchema,
-              z.object({ type: z.literal('BetaRefusalContent') }),
-            ),
+            z.intersection(BetaRefusalContentSchema, z.object({ type: z.literal('refusal') })),
             z.intersection(
               BetaInputImageContentSchema,
-              z.object({ type: z.literal('BetaInputImageContent') }),
+              z.object({ type: z.literal('input_image') }),
             ),
             z.intersection(
               BetaComputerScreenshotContentSchema,
-              z.object({ type: z.literal('BetaComputerScreenshotContent') }),
+              z.object({ type: z.literal('computer_screenshot') }),
             ),
-            z.intersection(
-              BetaInputFileContentSchema,
-              z.object({ type: z.literal('BetaInputFileContent') }),
-            ),
+            z.intersection(BetaInputFileContentSchema, z.object({ type: z.literal('input_file') })),
             z.intersection(
               BetaEncryptedContentSchema,
-              z.object({ type: z.literal('BetaEncryptedContent') }),
+              z.object({ type: z.literal('encrypted_content') }),
             ),
           ])
           .meta({ description: 'A content part that makes up an input or output item.' }),
@@ -56525,93 +56785,72 @@ export type BetaMessageSchema = z.infer<typeof BetaMessageSchema>
 
 export const BetaItemFieldSchema = z
   .xor([
-    z.intersection(BetaMessageSchema, z.object({ type: z.literal('BetaMessage') })),
-    z.intersection(BetaProgramSchema, z.object({ type: z.literal('BetaProgram') })),
-    z.intersection(BetaProgramOutputSchema, z.object({ type: z.literal('BetaProgramOutput') })),
-    z.intersection(
-      BetaFunctionToolCallSchema,
-      z.object({ type: z.literal('BetaFunctionToolCall') }),
-    ),
-    z.intersection(BetaMultiAgentCallSchema, z.object({ type: z.literal('BetaMultiAgentCall') })),
+    z.intersection(BetaMessageSchema, z.object({ type: z.literal('message') })),
+    z.intersection(BetaProgramSchema, z.object({ type: z.literal('program') })),
+    z.intersection(BetaProgramOutputSchema, z.object({ type: z.literal('program_output') })),
+    z.intersection(BetaFunctionToolCallSchema, z.object({ type: z.literal('function_call') })),
+    z.intersection(BetaMultiAgentCallSchema, z.object({ type: z.literal('multi_agent_call') })),
     z.intersection(
       BetaMultiAgentCallOutputSchema,
-      z.object({ type: z.literal('BetaMultiAgentCallOutput') }),
+      z.object({ type: z.literal('multi_agent_call_output') }),
     ),
-    z.intersection(BetaToolSearchCallSchema, z.object({ type: z.literal('BetaToolSearchCall') })),
-    z.intersection(
-      BetaToolSearchOutputSchema,
-      z.object({ type: z.literal('BetaToolSearchOutput') }),
-    ),
-    z.intersection(BetaAdditionalToolsSchema, z.object({ type: z.literal('BetaAdditionalTools') })),
-    z.intersection(BetaAgentMessageSchema, z.object({ type: z.literal('BetaAgentMessage') })),
+    z.intersection(BetaToolSearchCallSchema, z.object({ type: z.literal('tool_search_call') })),
+    z.intersection(BetaToolSearchOutputSchema, z.object({ type: z.literal('tool_search_output') })),
+    z.intersection(BetaAdditionalToolsSchema, z.object({ type: z.literal('additional_tools') })),
+    z.intersection(BetaAgentMessageSchema, z.object({ type: z.literal('agent_message') })),
     z.intersection(
       BetaFunctionToolCallOutputSchema,
-      z.object({ type: z.literal('BetaFunctionToolCallOutput') }),
+      z.object({ type: z.literal('function_call_output') }),
     ),
-    z.intersection(
-      BetaFileSearchToolCallSchema,
-      z.object({ type: z.literal('BetaFileSearchToolCall') }),
-    ),
-    z.intersection(
-      BetaWebSearchToolCallSchema,
-      z.object({ type: z.literal('BetaWebSearchToolCall') }),
-    ),
+    z.intersection(BetaFileSearchToolCallSchema, z.object({ type: z.literal('file_search_call') })),
+    z.intersection(BetaWebSearchToolCallSchema, z.object({ type: z.literal('web_search_call') })),
     z.intersection(
       BetaImageGenToolCallSchema,
-      z.object({ type: z.literal('BetaImageGenToolCall') }),
+      z.object({ type: z.literal('image_generation_call') }),
     ),
-    z.intersection(
-      BetaComputerToolCallSchema,
-      z.object({ type: z.literal('BetaComputerToolCall') }),
-    ),
+    z.intersection(BetaComputerToolCallSchema, z.object({ type: z.literal('computer_call') })),
     z.intersection(
       BetaComputerToolCallOutputResourceSchema,
       z.object({ type: z.literal('BetaComputerToolCallOutputResource') }),
     ),
-    z.intersection(BetaReasoningItemSchema, z.object({ type: z.literal('BetaReasoningItem') })),
-    z.intersection(BetaCompactionBodySchema, z.object({ type: z.literal('BetaCompactionBody') })),
+    z.intersection(BetaReasoningItemSchema, z.object({ type: z.literal('reasoning') })),
+    z.intersection(BetaCompactionBodySchema, z.object({ type: z.literal('compaction') })),
     z.intersection(
       BetaCodeInterpreterToolCallSchema,
-      z.object({ type: z.literal('BetaCodeInterpreterToolCall') }),
+      z.object({ type: z.literal('code_interpreter_call') }),
     ),
     z.intersection(
       BetaLocalShellToolCallSchema.meta({ deprecated: true }),
-      z.object({ type: z.literal('BetaLocalShellToolCall') }),
+      z.object({ type: z.literal('local_shell_call') }),
     ),
     z.intersection(
       BetaLocalShellToolCallOutputSchema.meta({ deprecated: true }),
-      z.object({ type: z.literal('BetaLocalShellToolCallOutput') }),
+      z.object({ type: z.literal('local_shell_call_output') }),
     ),
-    z.intersection(
-      BetaFunctionShellCallSchema,
-      z.object({ type: z.literal('BetaFunctionShellCall') }),
-    ),
+    z.intersection(BetaFunctionShellCallSchema, z.object({ type: z.literal('shell_call') })),
     z.intersection(
       BetaFunctionShellCallOutputSchema,
-      z.object({ type: z.literal('BetaFunctionShellCallOutput') }),
+      z.object({ type: z.literal('shell_call_output') }),
     ),
-    z.intersection(
-      BetaApplyPatchToolCallSchema,
-      z.object({ type: z.literal('BetaApplyPatchToolCall') }),
-    ),
+    z.intersection(BetaApplyPatchToolCallSchema, z.object({ type: z.literal('apply_patch_call') })),
     z.intersection(
       BetaApplyPatchToolCallOutputSchema,
-      z.object({ type: z.literal('BetaApplyPatchToolCallOutput') }),
+      z.object({ type: z.literal('apply_patch_call_output') }),
     ),
-    z.intersection(BetaMCPListToolsSchema, z.object({ type: z.literal('BetaMCPListTools') })),
+    z.intersection(BetaMCPListToolsSchema, z.object({ type: z.literal('mcp_list_tools') })),
     z.intersection(
       BetaMCPApprovalRequestSchema,
-      z.object({ type: z.literal('BetaMCPApprovalRequest') }),
+      z.object({ type: z.literal('mcp_approval_request') }),
     ),
     z.intersection(
       BetaMCPApprovalResponseResourceSchema,
-      z.object({ type: z.literal('BetaMCPApprovalResponseResource') }),
+      z.object({ type: z.literal('mcp_approval_response') }),
     ),
-    z.intersection(BetaMCPToolCallSchema, z.object({ type: z.literal('BetaMCPToolCall') })),
-    z.intersection(BetaCustomToolCallSchema, z.object({ type: z.literal('BetaCustomToolCall') })),
+    z.intersection(BetaMCPToolCallSchema, z.object({ type: z.literal('mcp_call') })),
+    z.intersection(BetaCustomToolCallSchema, z.object({ type: z.literal('custom_tool_call') })),
     z.intersection(
       BetaCustomToolCallOutputSchema,
-      z.object({ type: z.literal('BetaCustomToolCallOutput') }),
+      z.object({ type: z.literal('custom_tool_call_output') }),
     ),
   ])
   .meta({
@@ -57091,78 +57330,66 @@ export type BetaReasoningInputTransformationSchema = z.infer<
 >
 
 export const BetaOutputItemSchema = z.xor([
-  z.intersection(BetaOutputMessageSchema, z.object({ type: z.literal('BetaOutputMessage') })),
-  z.intersection(
-    BetaFileSearchToolCallSchema,
-    z.object({ type: z.literal('BetaFileSearchToolCall') }),
-  ),
-  z.intersection(BetaFunctionToolCallSchema, z.object({ type: z.literal('BetaFunctionToolCall') })),
+  z.intersection(BetaOutputMessageSchema, z.object({ type: z.literal('message') })),
+  z.intersection(BetaFileSearchToolCallSchema, z.object({ type: z.literal('file_search_call') })),
+  z.intersection(BetaFunctionToolCallSchema, z.object({ type: z.literal('function_call') })),
   z.intersection(
     BetaFunctionToolCallOutputResourceSchema,
     z.object({ type: z.literal('BetaFunctionToolCallOutputResource') }),
   ),
-  z.intersection(BetaAgentMessageSchema, z.object({ type: z.literal('BetaAgentMessage') })),
-  z.intersection(BetaMultiAgentCallSchema, z.object({ type: z.literal('BetaMultiAgentCall') })),
+  z.intersection(BetaAgentMessageSchema, z.object({ type: z.literal('agent_message') })),
+  z.intersection(BetaMultiAgentCallSchema, z.object({ type: z.literal('multi_agent_call') })),
   z.intersection(
     BetaMultiAgentCallOutputSchema,
-    z.object({ type: z.literal('BetaMultiAgentCallOutput') }),
+    z.object({ type: z.literal('multi_agent_call_output') }),
   ),
-  z.intersection(
-    BetaWebSearchToolCallSchema,
-    z.object({ type: z.literal('BetaWebSearchToolCall') }),
-  ),
-  z.intersection(BetaComputerToolCallSchema, z.object({ type: z.literal('BetaComputerToolCall') })),
+  z.intersection(BetaWebSearchToolCallSchema, z.object({ type: z.literal('web_search_call') })),
+  z.intersection(BetaComputerToolCallSchema, z.object({ type: z.literal('computer_call') })),
   z.intersection(
     BetaComputerToolCallOutputResourceSchema,
     z.object({ type: z.literal('BetaComputerToolCallOutputResource') }),
   ),
-  z.intersection(BetaReasoningItemSchema, z.object({ type: z.literal('BetaReasoningItem') })),
-  z.intersection(BetaProgramSchema, z.object({ type: z.literal('BetaProgram') })),
-  z.intersection(BetaProgramOutputSchema, z.object({ type: z.literal('BetaProgramOutput') })),
-  z.intersection(BetaToolSearchCallSchema, z.object({ type: z.literal('BetaToolSearchCall') })),
-  z.intersection(BetaToolSearchOutputSchema, z.object({ type: z.literal('BetaToolSearchOutput') })),
-  z.intersection(BetaAdditionalToolsSchema, z.object({ type: z.literal('BetaAdditionalTools') })),
-  z.intersection(BetaCompactionBodySchema, z.object({ type: z.literal('BetaCompactionBody') })),
-  z.intersection(BetaImageGenToolCallSchema, z.object({ type: z.literal('BetaImageGenToolCall') })),
+  z.intersection(BetaReasoningItemSchema, z.object({ type: z.literal('reasoning') })),
+  z.intersection(BetaProgramSchema, z.object({ type: z.literal('program') })),
+  z.intersection(BetaProgramOutputSchema, z.object({ type: z.literal('program_output') })),
+  z.intersection(BetaToolSearchCallSchema, z.object({ type: z.literal('tool_search_call') })),
+  z.intersection(BetaToolSearchOutputSchema, z.object({ type: z.literal('tool_search_output') })),
+  z.intersection(BetaAdditionalToolsSchema, z.object({ type: z.literal('additional_tools') })),
+  z.intersection(BetaCompactionBodySchema, z.object({ type: z.literal('compaction') })),
+  z.intersection(
+    BetaImageGenToolCallSchema,
+    z.object({ type: z.literal('image_generation_call') }),
+  ),
   z.intersection(
     BetaCodeInterpreterToolCallSchema,
-    z.object({ type: z.literal('BetaCodeInterpreterToolCall') }),
+    z.object({ type: z.literal('code_interpreter_call') }),
   ),
-  z.intersection(
-    BetaLocalShellToolCallSchema,
-    z.object({ type: z.literal('BetaLocalShellToolCall') }),
-  ),
+  z.intersection(BetaLocalShellToolCallSchema, z.object({ type: z.literal('local_shell_call') })),
   z.intersection(
     BetaLocalShellToolCallOutputSchema,
-    z.object({ type: z.literal('BetaLocalShellToolCallOutput') }),
+    z.object({ type: z.literal('local_shell_call_output') }),
   ),
-  z.intersection(
-    BetaFunctionShellCallSchema,
-    z.object({ type: z.literal('BetaFunctionShellCall') }),
-  ),
+  z.intersection(BetaFunctionShellCallSchema, z.object({ type: z.literal('shell_call') })),
   z.intersection(
     BetaFunctionShellCallOutputSchema,
-    z.object({ type: z.literal('BetaFunctionShellCallOutput') }),
+    z.object({ type: z.literal('shell_call_output') }),
   ),
-  z.intersection(
-    BetaApplyPatchToolCallSchema,
-    z.object({ type: z.literal('BetaApplyPatchToolCall') }),
-  ),
+  z.intersection(BetaApplyPatchToolCallSchema, z.object({ type: z.literal('apply_patch_call') })),
   z.intersection(
     BetaApplyPatchToolCallOutputSchema,
-    z.object({ type: z.literal('BetaApplyPatchToolCallOutput') }),
+    z.object({ type: z.literal('apply_patch_call_output') }),
   ),
-  z.intersection(BetaMCPToolCallSchema, z.object({ type: z.literal('BetaMCPToolCall') })),
-  z.intersection(BetaMCPListToolsSchema, z.object({ type: z.literal('BetaMCPListTools') })),
+  z.intersection(BetaMCPToolCallSchema, z.object({ type: z.literal('mcp_call') })),
+  z.intersection(BetaMCPListToolsSchema, z.object({ type: z.literal('mcp_list_tools') })),
   z.intersection(
     BetaMCPApprovalRequestSchema,
-    z.object({ type: z.literal('BetaMCPApprovalRequest') }),
+    z.object({ type: z.literal('mcp_approval_request') }),
   ),
   z.intersection(
     BetaMCPApprovalResponseResourceSchema,
-    z.object({ type: z.literal('BetaMCPApprovalResponseResource') }),
+    z.object({ type: z.literal('mcp_approval_response') }),
   ),
-  z.intersection(BetaCustomToolCallSchema, z.object({ type: z.literal('BetaCustomToolCall') })),
+  z.intersection(BetaCustomToolCallSchema, z.object({ type: z.literal('custom_tool_call') })),
   z.intersection(
     BetaCustomToolCallOutputResourceSchema,
     z.object({ type: z.literal('BetaCustomToolCallOutputResource') }),
@@ -57343,19 +57570,19 @@ export const BetaPromptCacheDiagnosticsSchema = z
   .xor([
     z.intersection(
       BetaPromptCacheMissDiagnosticsBodySchema,
-      z.object({ type: z.literal('BetaPromptCacheMissDiagnosticsBody') }),
+      z.object({ type: z.literal('cache_miss') }),
     ),
     z.intersection(
       BetaPromptCacheHitDiagnosticsBodySchema,
-      z.object({ type: z.literal('BetaPromptCacheHitDiagnosticsBody') }),
+      z.object({ type: z.literal('cache_hit') }),
     ),
     z.intersection(
       BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodySchema,
-      z.object({ type: z.literal('BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody') }),
+      z.object({ type: z.literal('comparison_response_not_found') }),
     ),
     z.intersection(
       BetaPromptCacheUnavailableDiagnosticsBodySchema,
-      z.object({ type: z.literal('BetaPromptCacheUnavailableDiagnosticsBody') }),
+      z.object({ type: z.literal('unavailable') }),
     ),
   ])
   .meta({ description: 'Prompt cache diagnostics requested for this response.' })
@@ -57421,24 +57648,18 @@ export const BetaModerationSchema = z
       .xor([
         z.intersection(
           BetaModerationResultBodySchema,
-          z.object({ type: z.literal('BetaModerationResultBody') }),
+          z.object({ type: z.literal('moderation_result') }),
         ),
-        z.intersection(
-          BetaModerationErrorBodySchema,
-          z.object({ type: z.literal('BetaModerationErrorBody') }),
-        ),
+        z.intersection(BetaModerationErrorBodySchema, z.object({ type: z.literal('error') })),
       ])
       .meta({ description: 'Moderation for the response input.' }),
     output: z
       .xor([
         z.intersection(
           BetaModerationResultBodySchema,
-          z.object({ type: z.literal('BetaModerationResultBody') }),
+          z.object({ type: z.literal('moderation_result') }),
         ),
-        z.intersection(
-          BetaModerationErrorBodySchema,
-          z.object({ type: z.literal('BetaModerationErrorBody') }),
-        ),
+        z.intersection(BetaModerationErrorBodySchema, z.object({ type: z.literal('error') })),
       ])
       .meta({ description: 'Moderation for the response output.' }),
   })
@@ -57601,8 +57822,8 @@ export const BetaResponseSchema = z
           .exactOptional(),
       })
       .refine((val) =>
-        ['model', 'tools', 'metadata', 'tool_choice', 'temperature', 'top_p'].every(
-          (key) => key in val,
+        ['model', 'tools', 'metadata', 'tool_choice', 'temperature', 'top_p'].every((key) =>
+          Object.hasOwn(val, key),
         ),
       ),
   )
@@ -58759,15 +58980,9 @@ export const BetaResponseCreatedEventSchema = z
 export type BetaResponseCreatedEventSchema = z.infer<typeof BetaResponseCreatedEventSchema>
 
 export const BetaOutputContentSchema = z.xor([
-  z.intersection(
-    BetaOutputTextContentSchema,
-    z.object({ type: z.literal('BetaOutputTextContent') }),
-  ),
-  z.intersection(BetaRefusalContentSchema, z.object({ type: z.literal('BetaRefusalContent') })),
-  z.intersection(
-    BetaReasoningTextContentSchema,
-    z.object({ type: z.literal('BetaReasoningTextContent') }),
-  ),
+  z.intersection(BetaOutputTextContentSchema, z.object({ type: z.literal('output_text') })),
+  z.intersection(BetaRefusalContentSchema, z.object({ type: z.literal('refusal') })),
+  z.intersection(BetaReasoningTextContentSchema, z.object({ type: z.literal('reasoning_text') })),
 ])
 
 export type BetaOutputContentSchema = z.infer<typeof BetaOutputContentSchema>
@@ -59031,7 +59246,7 @@ export const BetaResponseAudioTranscriptDoneEventSchema = z
       .meta({ description: 'The type of the event. Always `response.audio.transcript.done`.\n' }),
     sequence_number: z.int().meta({ description: 'The sequence number of this event.' }),
   })
-  .refine((val) => ['response_id'].every((key) => key in val))
+  .refine((val) => ['response_id'].every((key) => Object.hasOwn(val, key)))
   .meta({ description: 'Emitted when the full audio transcript is completed.' })
 
 export type BetaResponseAudioTranscriptDoneEventSchema = z.infer<
@@ -59050,7 +59265,7 @@ export const BetaResponseAudioTranscriptDeltaEventSchema = z
     delta: z.string().meta({ description: 'The partial transcript of the audio response.\n' }),
     sequence_number: z.int().meta({ description: 'The sequence number of this event.' }),
   })
-  .refine((val) => ['response_id'].every((key) => key in val))
+  .refine((val) => ['response_id'].every((key) => Object.hasOwn(val, key)))
   .meta({ description: 'Emitted when there is a partial transcript of audio.' })
 
 export type BetaResponseAudioTranscriptDeltaEventSchema = z.infer<
@@ -59068,7 +59283,7 @@ export const BetaResponseAudioDoneEventSchema = z
       .meta({ description: 'The type of the event. Always `response.audio.done`.\n' }),
     sequence_number: z.int().meta({ description: 'The sequence number of the delta.\n' }),
   })
-  .refine((val) => ['response_id'].every((key) => key in val))
+  .refine((val) => ['response_id'].every((key) => Object.hasOwn(val, key)))
   .meta({ description: 'Emitted when the audio response is complete.' })
 
 export type BetaResponseAudioDoneEventSchema = z.infer<typeof BetaResponseAudioDoneEventSchema>
@@ -59246,15 +59461,15 @@ export const BetaUserMessageItemParamSchema = z.object({
           .xor([
             z.intersection(
               BetaInputTextContentParamSchema,
-              z.object({ type: z.literal('BetaInputTextContentParam') }),
+              z.object({ type: z.literal('input_text') }),
             ),
             z.intersection(
               BetaInputImageContentParamAutoParamSchema,
-              z.object({ type: z.literal('BetaInputImageContentParamAutoParam') }),
+              z.object({ type: z.literal('input_image') }),
             ),
             z.intersection(
               BetaInputFileContentParamSchema,
-              z.object({ type: z.literal('BetaInputFileContentParam') }),
+              z.object({ type: z.literal('input_file') }),
             ),
           ])
           .meta({ description: 'A piece of message content, such as text, an image, or a file.' }),

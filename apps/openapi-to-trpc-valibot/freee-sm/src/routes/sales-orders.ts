@@ -168,7 +168,7 @@ export const salesOrdersRouter = t.router({
               'collecting_partner_id',
               'collection_method_type',
               'lines',
-            ].every((key) => key in input),
+            ].every((key) => Object.hasOwn(input, key)),
           ),
         ),
       ]),

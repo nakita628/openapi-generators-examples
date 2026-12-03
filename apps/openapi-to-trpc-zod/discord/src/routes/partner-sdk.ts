@@ -16,7 +16,11 @@ export const partnerSdkRouter = t.router({
         user_id_2: SnowflakeTypeSchema,
         message_id: SnowflakeTypeSchema,
         body: z
-          .record(z.string(), z.string().max(2000))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 5)
+          .refine((val) =>
+            Object.values(val).every((value) => z.string().max(2000).safeParse(value).success),
+          )
           .meta({ description: 'The moderation metadata attached to the message' }),
       }),
     )

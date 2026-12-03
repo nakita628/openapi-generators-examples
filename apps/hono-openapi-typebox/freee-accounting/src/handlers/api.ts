@@ -241,15 +241,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           start_update_date: Type.Optional(Type.String({ examples: ['2024-01-01'] })),
           end_update_date: Type.Optional(Type.String({ examples: ['2024-01-31'] })),
@@ -258,37 +258,33 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['0'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ examples: ['50'], pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 3000,
+                (value) => BigInt(value) <= 3000n,
                 () => 'must be <= 3000',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           keyword: Type.Optional(Type.String({ examples: ['ABC商店'] })),
@@ -349,15 +345,19 @@ export const apiHandler = new Hono()
             company_id: Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description: '事業所ID。作成先の事業所を指定します。',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
             name: Type.String({
               maxLength: 255,
@@ -453,15 +453,20 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          "振込元口座ID（一括振込ファイル用）。walletable の type が 'bank_account' の口座 ID のみ指定できます。未設定にする場合は null を指定してください。法人スタータープラン（および旧法人プロフェッショナルプラン）以上でのみ設定可能で、それ未満の事業所では指定しても無視されます。",
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
                 Type.Null(),
               ]),
@@ -476,6 +481,9 @@ export const apiHandler = new Hono()
             qualified_invoice_issuer: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'インボイス制度適格請求書発行事業者フラグ。デフォルトは false。\n<ul>\n  <li>true: 適格請求書発行事業者</li>\n  <li>false: 非対象事業者</li>\n</ul>\n<a target="_blank" href="https://www.invoice-kohyo.nta.go.jp/index.html">国税庁インボイス制度適格請求書発行事業者公表サイト</a>\n',
+                  examples: ['false'],
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                   default: 'false',
@@ -511,19 +519,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
-                          ),
-                          (value) => Number(value) >= -1,
+                          Type.String({
+                            description:
+                              '都道府県コード（-1: 設定しない、0: 北海道、1:青森、2:岩手、3:宮城、4:秋田、5:山形、6:福島、7:茨城、8:栃木、9:群馬、10:埼玉、11:千葉、12:東京、13:神奈川、14:新潟、15:富山、16:石川、17:福井、18:山梨、19:長野、20:岐阜、21:静岡、22:愛知、23:三重、24:滋賀、25:京都、26:大阪、27:兵庫、28:奈良、29:和歌山、30:鳥取、31:島根、32:岡山、33:広島、34:山口、35:徳島、36:香川、37:愛媛、38:高知、39:福岡、40:佐賀、41:長崎、42:熊本、43:大分、44:宮崎、45:鹿児島、46:沖縄）',
+                            examples: ['4'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) >= -1n,
                           () => 'must be >= -1',
                         ),
-                        (value) => Number(value) <= 46,
+                        (value) => BigInt(value) <= 46n,
                         () => 'must be <= 46',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                   ),
                   street_name1: Type.Optional(
@@ -627,57 +636,60 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
-                          ),
-                          (value) => Number(value) >= 1,
+                          Type.String({
+                            description:
+                              '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                            examples: ['15'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) >= 1n,
                           () => 'must be >= 1',
                         ),
-                        (value) => Number(value) <= 32,
+                        (value) => BigInt(value) <= 32n,
                         () => 'must be <= 32',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                   ),
                   additional_months: Type.Optional(
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
-                          ),
-                          (value) => Number(value) >= 0,
+                          Type.String({
+                            description:
+                              '支払月。締め日から数えて何ヶ月後に支払うか。当月を指定する場合は 0 を指定してください。',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) >= 0n,
                           () => 'must be >= 0',
                         ),
-                        (value) => Number(value) <= 6,
+                        (value) => BigInt(value) <= 6n,
                         () => 'must be <= 6',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                   ),
                   fixed_day: Type.Optional(
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
-                          ),
-                          (value) => Number(value) >= 1,
+                          Type.String({
+                            description:
+                              '支払日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                            examples: ['32'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) >= 1n,
                           () => 'must be >= 1',
                         ),
-                        (value) => Number(value) <= 32,
+                        (value) => BigInt(value) <= 32n,
                         () => 'must be <= 32',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                   ),
                 },
@@ -694,19 +706,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
-                          ),
-                          (value) => Number(value) >= 1,
+                          Type.String({
+                            description:
+                              '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                            examples: ['15'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) >= 1n,
                           () => 'must be >= 1',
                         ),
-                        (value) => Number(value) <= 32,
+                        (value) => BigInt(value) <= 32n,
                         () => 'must be <= 32',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                   ),
                   additional_months: Type.Optional(
@@ -714,7 +727,12 @@ export const apiHandler = new Hono()
                       Type.Refine(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                            Type.String({
+                              description:
+                                '入金月。締め日から数えて何ヶ月後に入金されるか。当月を指定する場合は 0 を指定してください。',
+                              examples: ['1'],
+                              pattern: '^-?(?:0|[1-9]\\d*)$',
+                            }),
                             (value) => Number.isSafeInteger(Number(value)),
                             () => 'must be a safe integer',
                           ),
@@ -732,19 +750,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
-                          ),
-                          (value) => Number(value) >= 1,
+                          Type.String({
+                            description:
+                              '入金日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                            examples: ['32'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) >= 1n,
                           () => 'must be >= 1',
                         ),
-                        (value) => Number(value) <= 32,
+                        (value) => BigInt(value) <= 32n,
                         () => 'must be <= 32',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                   ),
                 },
@@ -822,15 +841,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -842,15 +861,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -916,15 +935,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -938,15 +957,19 @@ export const apiHandler = new Hono()
             company_id: Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description: '事業所ID。取引先が属する事業所を指定します。',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
             name: Type.String({
               maxLength: 255,
@@ -956,6 +979,9 @@ export const apiHandler = new Hono()
             available: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    '使用可能フラグ。false を指定すると Web 画面の入力候補として表示されなくなります（取引先自体は削除されません）。\n<ul>\n  <li>true: 使用可能</li>\n  <li>false: 使用停止</li>\n</ul>\n',
+                  examples: ['false'],
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -1040,15 +1066,20 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          "振込元口座ID（一括振込ファイル用）。walletable の type が 'bank_account' の口座 ID のみ指定できます。未設定にする場合は null。法人スタータープラン（および旧法人プロフェッショナルプラン）以上でのみ設定可能。",
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
                 Type.Null(),
               ]),
@@ -1063,6 +1094,9 @@ export const apiHandler = new Hono()
             qualified_invoice_issuer: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'インボイス制度適格請求書発行事業者フラグ。\n<ul>\n  <li>true: 適格請求書発行事業者</li>\n  <li>false: 非対象事業者</li>\n</ul>\n<a target="_blank" href="https://www.invoice-kohyo.nta.go.jp/index.html">国税庁インボイス制度適格請求書発行事業者公表サイト</a>\n',
+                  examples: ['false'],
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -1097,19 +1131,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
-                          ),
-                          (value) => Number(value) >= -1,
+                          Type.String({
+                            description:
+                              '都道府県コード（-1: 設定しない、0: 北海道、1:青森、2:岩手、3:宮城、4:秋田、5:山形、6:福島、7:茨城、8:栃木、9:群馬、10:埼玉、11:千葉、12:東京、13:神奈川、14:新潟、15:富山、16:石川、17:福井、18:山梨、19:長野、20:岐阜、21:静岡、22:愛知、23:三重、24:滋賀、25:京都、26:大阪、27:兵庫、28:奈良、29:和歌山、30:鳥取、31:島根、32:岡山、33:広島、34:山口、35:徳島、36:香川、37:愛媛、38:高知、39:福岡、40:佐賀、41:長崎、42:熊本、43:大分、44:宮崎、45:鹿児島、46:沖縄）',
+                            examples: ['4'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) >= -1n,
                           () => 'must be >= -1',
                         ),
-                        (value) => Number(value) <= 46,
+                        (value) => BigInt(value) <= 46n,
                         () => 'must be <= 46',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                   ),
                   street_name1: Type.Optional(
@@ -1217,57 +1252,60 @@ export const apiHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
-                            ),
-                            (value) => Number(value) >= 1,
+                            Type.String({
+                              description:
+                                '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                              examples: ['15'],
+                              pattern: '^-?\\d+$',
+                            }),
+                            (value) => BigInt(value) >= 1n,
                             () => 'must be >= 1',
                           ),
-                          (value) => Number(value) <= 32,
+                          (value) => BigInt(value) <= 32n,
                           () => 'must be <= 32',
                         ),
                       )
-                        .Decode((value) => Number(value))
+                        .Decode((value) => BigInt(value))
                         .Encode((value) => String(value)),
                     ),
                     additional_months: Type.Optional(
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
-                            ),
-                            (value) => Number(value) >= 0,
+                            Type.String({
+                              description:
+                                '支払月。締め日から数えて何ヶ月後に支払うか。当月を指定する場合は 0 を指定してください。',
+                              examples: ['1'],
+                              pattern: '^-?\\d+$',
+                            }),
+                            (value) => BigInt(value) >= 0n,
                             () => 'must be >= 0',
                           ),
-                          (value) => Number(value) <= 6,
+                          (value) => BigInt(value) <= 6n,
                           () => 'must be <= 6',
                         ),
                       )
-                        .Decode((value) => Number(value))
+                        .Decode((value) => BigInt(value))
                         .Encode((value) => String(value)),
                     ),
                     fixed_day: Type.Optional(
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
-                            ),
-                            (value) => Number(value) >= 1,
+                            Type.String({
+                              description:
+                                '支払日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                              examples: ['32'],
+                              pattern: '^-?\\d+$',
+                            }),
+                            (value) => BigInt(value) >= 1n,
                             () => 'must be >= 1',
                           ),
-                          (value) => Number(value) <= 32,
+                          (value) => BigInt(value) <= 32n,
                           () => 'must be <= 32',
                         ),
                       )
-                        .Decode((value) => Number(value))
+                        .Decode((value) => BigInt(value))
                         .Encode((value) => String(value)),
                     ),
                   },
@@ -1287,57 +1325,60 @@ export const apiHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
-                            ),
-                            (value) => Number(value) >= 1,
+                            Type.String({
+                              description:
+                                '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                              examples: ['15'],
+                              pattern: '^-?\\d+$',
+                            }),
+                            (value) => BigInt(value) >= 1n,
                             () => 'must be >= 1',
                           ),
-                          (value) => Number(value) <= 32,
+                          (value) => BigInt(value) <= 32n,
                           () => 'must be <= 32',
                         ),
                       )
-                        .Decode((value) => Number(value))
+                        .Decode((value) => BigInt(value))
                         .Encode((value) => String(value)),
                     ),
                     additional_months: Type.Optional(
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
-                            ),
-                            (value) => Number(value) >= 0,
+                            Type.String({
+                              description:
+                                '入金月。締め日から数えて何ヶ月後に入金されるか。当月を指定する場合は 0 を指定してください。',
+                              examples: ['1'],
+                              pattern: '^-?\\d+$',
+                            }),
+                            (value) => BigInt(value) >= 0n,
                             () => 'must be >= 0',
                           ),
-                          (value) => Number(value) <= 6,
+                          (value) => BigInt(value) <= 6n,
                           () => 'must be <= 6',
                         ),
                       )
-                        .Decode((value) => Number(value))
+                        .Decode((value) => BigInt(value))
                         .Encode((value) => String(value)),
                     ),
                     fixed_day: Type.Optional(
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
-                            ),
-                            (value) => Number(value) >= 1,
+                            Type.String({
+                              description:
+                                '入金日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                              examples: ['32'],
+                              pattern: '^-?\\d+$',
+                            }),
+                            (value) => BigInt(value) >= 1n,
                             () => 'must be >= 1',
                           ),
-                          (value) => Number(value) <= 32,
+                          (value) => BigInt(value) <= 32n,
                           () => 'must be <= 32',
                         ),
                       )
-                        .Decode((value) => Number(value))
+                        .Decode((value) => BigInt(value))
                         .Encode((value) => String(value)),
                     ),
                   },
@@ -1416,15 +1457,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -1436,15 +1477,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -1516,15 +1557,19 @@ export const apiHandler = new Hono()
             company_id: Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description: '事業所ID。取引先が属する事業所を指定します。',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
             name: Type.String({
               maxLength: 255,
@@ -1534,6 +1579,9 @@ export const apiHandler = new Hono()
             available: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    '使用可能フラグ。false を指定すると Web 画面の入力候補として表示されなくなります（取引先自体は削除されません）。\n<ul>\n  <li>true: 使用可能</li>\n  <li>false: 使用停止</li>\n</ul>\n',
+                  examples: ['false'],
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -1618,15 +1666,20 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          "振込元口座ID（一括振込ファイル用）。walletable の type が 'bank_account' の口座 ID のみ指定できます。未設定にする場合は null。法人スタータープラン（および旧法人プロフェッショナルプラン）以上でのみ設定可能。",
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
                 Type.Null(),
               ]),
@@ -1641,6 +1694,9 @@ export const apiHandler = new Hono()
             qualified_invoice_issuer: Type.Optional(
               Codec(
                 Type.String({
+                  description:
+                    'インボイス制度適格請求書発行事業者フラグ。\n<ul>\n  <li>true: 適格請求書発行事業者</li>\n  <li>false: 非対象事業者</li>\n</ul>\n<a target="_blank" href="https://www.invoice-kohyo.nta.go.jp/index.html">国税庁インボイス制度適格請求書発行事業者公表サイト</a>\n',
+                  examples: ['false'],
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
@@ -1675,19 +1731,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
-                          ),
-                          (value) => Number(value) >= -1,
+                          Type.String({
+                            description:
+                              '都道府県コード（-1: 設定しない、0: 北海道、1:青森、2:岩手、3:宮城、4:秋田、5:山形、6:福島、7:茨城、8:栃木、9:群馬、10:埼玉、11:千葉、12:東京、13:神奈川、14:新潟、15:富山、16:石川、17:福井、18:山梨、19:長野、20:岐阜、21:静岡、22:愛知、23:三重、24:滋賀、25:京都、26:大阪、27:兵庫、28:奈良、29:和歌山、30:鳥取、31:島根、32:岡山、33:広島、34:山口、35:徳島、36:香川、37:愛媛、38:高知、39:福岡、40:佐賀、41:長崎、42:熊本、43:大分、44:宮崎、45:鹿児島、46:沖縄）',
+                            examples: ['4'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) >= -1n,
                           () => 'must be >= -1',
                         ),
-                        (value) => Number(value) <= 46,
+                        (value) => BigInt(value) <= 46n,
                         () => 'must be <= 46',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                   ),
                   street_name1: Type.Optional(
@@ -1795,57 +1852,60 @@ export const apiHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
-                            ),
-                            (value) => Number(value) >= 1,
+                            Type.String({
+                              description:
+                                '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                              examples: ['15'],
+                              pattern: '^-?\\d+$',
+                            }),
+                            (value) => BigInt(value) >= 1n,
                             () => 'must be >= 1',
                           ),
-                          (value) => Number(value) <= 32,
+                          (value) => BigInt(value) <= 32n,
                           () => 'must be <= 32',
                         ),
                       )
-                        .Decode((value) => Number(value))
+                        .Decode((value) => BigInt(value))
                         .Encode((value) => String(value)),
                     ),
                     additional_months: Type.Optional(
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
-                            ),
-                            (value) => Number(value) >= 0,
+                            Type.String({
+                              description:
+                                '支払月。締め日から数えて何ヶ月後に支払うか。当月を指定する場合は 0 を指定してください。',
+                              examples: ['1'],
+                              pattern: '^-?\\d+$',
+                            }),
+                            (value) => BigInt(value) >= 0n,
                             () => 'must be >= 0',
                           ),
-                          (value) => Number(value) <= 6,
+                          (value) => BigInt(value) <= 6n,
                           () => 'must be <= 6',
                         ),
                       )
-                        .Decode((value) => Number(value))
+                        .Decode((value) => BigInt(value))
                         .Encode((value) => String(value)),
                     ),
                     fixed_day: Type.Optional(
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
-                            ),
-                            (value) => Number(value) >= 1,
+                            Type.String({
+                              description:
+                                '支払日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                              examples: ['32'],
+                              pattern: '^-?\\d+$',
+                            }),
+                            (value) => BigInt(value) >= 1n,
                             () => 'must be >= 1',
                           ),
-                          (value) => Number(value) <= 32,
+                          (value) => BigInt(value) <= 32n,
                           () => 'must be <= 32',
                         ),
                       )
-                        .Decode((value) => Number(value))
+                        .Decode((value) => BigInt(value))
                         .Encode((value) => String(value)),
                     ),
                   },
@@ -1865,57 +1925,60 @@ export const apiHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
-                            ),
-                            (value) => Number(value) >= 1,
+                            Type.String({
+                              description:
+                                '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                              examples: ['15'],
+                              pattern: '^-?\\d+$',
+                            }),
+                            (value) => BigInt(value) >= 1n,
                             () => 'must be >= 1',
                           ),
-                          (value) => Number(value) <= 32,
+                          (value) => BigInt(value) <= 32n,
                           () => 'must be <= 32',
                         ),
                       )
-                        .Decode((value) => Number(value))
+                        .Decode((value) => BigInt(value))
                         .Encode((value) => String(value)),
                     ),
                     additional_months: Type.Optional(
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
-                            ),
-                            (value) => Number(value) >= 0,
+                            Type.String({
+                              description:
+                                '入金月。締め日から数えて何ヶ月後に入金されるか。当月を指定する場合は 0 を指定してください。',
+                              examples: ['1'],
+                              pattern: '^-?\\d+$',
+                            }),
+                            (value) => BigInt(value) >= 0n,
                             () => 'must be >= 0',
                           ),
-                          (value) => Number(value) <= 6,
+                          (value) => BigInt(value) <= 6n,
                           () => 'must be <= 6',
                         ),
                       )
-                        .Decode((value) => Number(value))
+                        .Decode((value) => BigInt(value))
                         .Encode((value) => String(value)),
                     ),
                     fixed_day: Type.Optional(
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
-                            ),
-                            (value) => Number(value) >= 1,
+                            Type.String({
+                              description:
+                                '入金日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                              examples: ['32'],
+                              pattern: '^-?\\d+$',
+                            }),
+                            (value) => BigInt(value) >= 1n,
                             () => 'must be >= 1',
                           ),
-                          (value) => Number(value) <= 32,
+                          (value) => BigInt(value) <= 32n,
                           () => 'must be <= 32',
                         ),
                       )
-                        .Decode((value) => Number(value))
+                        .Decode((value) => BigInt(value))
                         .Encode((value) => String(value)),
                     ),
                   },
@@ -2420,15 +2483,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           includes: Type.Optional(Type.Literal('account_item')),
         }),
@@ -2492,15 +2555,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -2512,15 +2575,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -2583,15 +2646,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -2604,15 +2667,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           account_item: Type.Object({
             name: Type.Optional(
@@ -2649,19 +2712,19 @@ export const apiHandler = new Hono()
             tax_code: Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 0,
+                  Type.String({
+                    description: '税区分コード 指定できるコードは本APIの注意点をご確認ください。',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 2147483647,
+                (value) => BigInt(value) <= 2147483647n,
                 () => 'must be <= 2147483647',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
             group_name: Type.String({
               description:
@@ -2671,70 +2734,92 @@ export const apiHandler = new Hono()
             account_category_id: Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '勘定科目カテゴリーID Selectablesフォーム用選択項目情報エンドポイント(account_groups.account_category_id)で取得可能です',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
             corresponding_income_id: Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({
+                    description: '収入取引相手勘定科目ID',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
             corresponding_expense_id: Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description: '支出取引相手勘定科目ID',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
             accumulated_dep_account_item_id: Type.Optional(
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description: '減価償却累計額勘定科目ID（法人のみ利用可能）',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
             ),
             searchable: Type.Optional(
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
-                    ),
-                    (value) => Number(value) >= 2,
+                    Type.String({
+                      description:
+                        '検索可能:2, 検索不可：3(登録時未指定の場合は2で登録されます。更新時未指定の場合はsearchableは変更されません。)',
+                      examples: ['2'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) >= 2n,
                     () => 'must be >= 2',
                   ),
-                  (value) => Number(value) <= 3,
+                  (value) => BigInt(value) <= 3n,
                   () => 'must be <= 3',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
             ),
             items: Type.Optional(
@@ -2744,15 +2829,19 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: '品目ID',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                   ),
                 }),
@@ -2766,15 +2855,19 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: '取引先ID',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                   ),
                 }),
@@ -2830,15 +2923,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -2850,15 +2943,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -2915,15 +3008,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           base_date: Type.Optional(Type.String()),
           start_update_date: Type.Optional(Type.String()),
@@ -2983,15 +3076,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           account_item: Type.Object({
             name: Type.String({
@@ -3025,19 +3118,19 @@ export const apiHandler = new Hono()
             tax_code: Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 0,
+                  Type.String({
+                    description: '税区分コード 指定できるコードは本APIの注意点をご確認ください。',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 2147483647,
+                (value) => BigInt(value) <= 2147483647n,
                 () => 'must be <= 2147483647',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
             group_name: Type.String({
               description:
@@ -3047,74 +3140,92 @@ export const apiHandler = new Hono()
             account_category_id: Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '勘定科目カテゴリーID Selectablesフォーム用選択項目情報エンドポイント(account_groups.account_category_id)で取得可能です',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
             corresponding_income_id: Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description: '収入取引相手勘定科目ID',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
             corresponding_expense_id: Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description: '支出取引相手勘定科目ID',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
             accumulated_dep_account_item_id: Type.Optional(
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description: '減価償却累計額勘定科目ID（法人のみ利用可能）',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
             ),
             searchable: Type.Optional(
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
-                    ),
-                    (value) => Number(value) >= 2,
+                    Type.String({
+                      description:
+                        '検索可能:2, 検索不可：3(登録時未指定の場合は2で登録されます。更新時未指定の場合はsearchableは変更されません。)',
+                      examples: ['2'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) >= 2n,
                     () => 'must be >= 2',
                   ),
-                  (value) => Number(value) <= 3,
+                  (value) => BigInt(value) <= 3n,
                   () => 'must be <= 3',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
             ),
             items: Type.Optional(
@@ -3124,15 +3235,19 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: '品目ID',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                   ),
                 }),
@@ -3146,15 +3261,19 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: '取引先ID',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                   ),
                 }),
@@ -3387,15 +3506,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           start_update_date: Type.Optional(Type.String({ examples: ['2024-01-01'] })),
           end_update_date: Type.Optional(Type.String({ examples: ['2024-01-31'] })),
@@ -3403,38 +3522,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 0,
+                  Type.String({ examples: ['0'], pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 2147483647,
+                (value) => BigInt(value) <= 2147483647n,
                 () => 'must be <= 2147483647',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ examples: ['50'], pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 3000,
+                (value) => BigInt(value) <= 3000n,
                 () => 'must be <= 3000',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -3493,15 +3604,19 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description: '事業所ID。メモタグを作成・更新する対象の事業所を指定します。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           name: Type.String({
             maxLength: 30,
@@ -3587,15 +3702,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['101'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -3607,15 +3722,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -3680,15 +3795,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['101'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -3701,15 +3816,19 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description: '事業所ID。メモタグを作成・更新する対象の事業所を指定します。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           name: Type.String({
             maxLength: 30,
@@ -3794,15 +3913,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['101'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -3814,15 +3933,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -3886,15 +4005,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           start_update_date: Type.Optional(Type.String({ examples: ['2024-01-01'] })),
           end_update_date: Type.Optional(Type.String({ examples: ['2024-01-31'] })),
@@ -3971,15 +4090,19 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description: '事業所ID。部門を作成・更新する対象の事業所を指定します。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           name: Type.String({
             maxLength: 30,
@@ -4037,15 +4160,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '親部門ID。部門階層を利用できるプランでのみ反映されます。更新時に省略した場合は現在の親子関係を維持し、null を指定した場合は親部門との関係を解除します。',
+                      examples: ['101'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -4113,15 +4241,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['101'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -4133,15 +4261,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -4215,15 +4343,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['101'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -4236,15 +4364,19 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description: '事業所ID。部門を作成・更新する対象の事業所を指定します。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           name: Type.String({
             maxLength: 30,
@@ -4302,15 +4434,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '親部門ID。部門階層を利用できるプランでのみ反映されます。更新時に省略した場合は現在の親子関係を維持し、null を指定した場合は親部門との関係を解除します。',
+                      examples: ['101'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -4385,15 +4522,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['101'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -4405,15 +4542,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -4618,29 +4755,29 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           partner_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -4669,37 +4806,33 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 100,
+                (value) => BigInt(value) <= 100n,
                 () => 'must be <= 100',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -4763,15 +4896,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -4783,15 +4916,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -4856,29 +4989,29 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           partner_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -4898,37 +5031,33 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 100,
+                (value) => BigInt(value) <= 100n,
                 () => 'must be <= 100',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -4992,15 +5121,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -5012,15 +5141,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -5098,44 +5227,44 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           partner_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           account_item_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -5152,18 +5281,18 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           offset: Type.Optional(
@@ -5171,37 +5300,33 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 100,
+                (value) => BigInt(value) <= 100n,
                 () => 'must be <= 100',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           accruals: Type.Optional(Type.Union([Type.Literal('without'), Type.Literal('with')])),
@@ -5272,15 +5397,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           due_date: Type.Optional(
             Type.String({ description: '支払期日(yyyy-mm-dd)', examples: ['2019-12-17'] }),
@@ -5289,15 +5414,19 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description: '取引先ID。partner_codeと同時に指定することはできません。',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(
@@ -5313,33 +5442,38 @@ export const apiHandler = new Hono()
               tax_code: Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
-                    ),
-                    (value) => Number(value) >= 0,
+                    Type.String({
+                      description: '税区分コード',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) >= 0n,
                     () => 'must be >= 0',
                   ),
-                  (value) => Number(value) <= 2147483647,
+                  (value) => BigInt(value) <= 2147483647n,
                   () => 'must be <= 2147483647',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               account_item_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          '勘定科目ID。account_item_idまたはaccount_item_codeのいずれかの指定が必要です（同時に指定することはできません）。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               account_item_code: Type.Optional(
@@ -5353,32 +5487,41 @@ export const apiHandler = new Hono()
                 Type.Refine(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          '取引金額（円・税込で指定してください）<br>\nマイナスの値を指定した場合、控除・マイナス行として登録されます。<br>\n上記以外の値を指定した場合、通常行として登録されます。\n',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= -9223372036854776000,
-                    () => 'must be >= -9223372036854776000',
+                    (value) => BigInt(value) >= -9223372036854775808n,
+                    () => 'must be >= -9223372036854775808',
                   ),
-                  (value) => Number(value) <= 9223372036854776000,
-                  () => 'must be <= 9223372036854776000',
+                  (value) => BigInt(value) <= 9223372036854775808n,
+                  () => 'must be <= 9223372036854775808',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               item_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: '品目ID。item_codeと同時に指定することはできません。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               item_code: Type.Optional(
@@ -5392,15 +5535,19 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: '部門ID。section_codeと同時に指定することはできません。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               section_code: Type.Optional(
@@ -5415,15 +5562,19 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description: '取引先ID。partner_codeと同時に指定することはできません。',
+                          examples: ['1'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 0,
+                      (value) => BigInt(value) >= 0n,
                       () => 'must be >= 0',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                   Type.Null(),
                 ]),
@@ -5443,15 +5594,15 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 1,
+                      (value) => BigInt(value) >= 1n,
                       () => 'must be >= 1',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                   { description: 'メモタグID' },
                 ),
@@ -5460,15 +5611,20 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント１タグID。セグメントタグが利用可能なプランでのみ指定できます。segment_1_tag_codeと同時に指定することはできません。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_1_tag_code: Type.Optional(
@@ -5482,15 +5638,20 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント２タグID。セグメントタグが利用可能なプランでのみ指定できます。segment_2_tag_codeと同時に指定することはできません。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_2_tag_code: Type.Optional(
@@ -5504,15 +5665,20 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント３タグID。セグメントタグが利用可能なプランでのみ指定できます。segment_3_tag_codeと同時に指定することはできません。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_3_tag_code: Type.Optional(
@@ -5526,12 +5692,21 @@ export const apiHandler = new Hono()
               vat: Type.Optional(
                 Codec(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.Refine(
+                      Type.String({
+                        description:
+                          '消費税額（円。指定しない場合は自動で計算されます）。 tax_code で税額が不要な税区分を指定する場合は指定できません。',
+                        examples: ['800'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) >= -9223372036854775808n,
+                      () => 'must be >= -9223372036854775808',
+                    ),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
             }),
@@ -5544,31 +5719,40 @@ export const apiHandler = new Hono()
                   Type.Refine(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description: '支払金額（円）：payments指定時は必須',
+                          examples: ['5250'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= -9223372036854776000,
-                      () => 'must be >= -9223372036854776000',
+                      (value) => BigInt(value) >= -9223372036854775808n,
+                      () => 'must be >= -9223372036854775808',
                     ),
-                    (value) => Number(value) <= 9223372036854776000,
-                    () => 'must be <= 9223372036854776000',
+                    (value) => BigInt(value) <= 9223372036854775808n,
+                    () => 'must be <= 9223372036854775808',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
                 from_walletable_id: Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          '口座ID（from_walletable_typeがprivate_account_itemの場合は勘定科目ID）：payments指定時は必須',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
                 from_walletable_type: Type.Union(
                   [
@@ -5596,15 +5780,15 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               { description: 'ファイルボックス（証憑ファイル）ID（配列）' },
             ),
@@ -5613,15 +5797,20 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '作成した取引を紐付ける各種申請のID。承認済みの各種申請を元に取引を作成する場合に指定します。作成した取引は指定した各種申請に紐付き、各種申請APIのレスポンスのdeal_idで確認できます。存在しない・閲覧権限のない各種申請、承認されていない各種申請、すでに取引・振替伝票と紐付いている各種申請を指定した場合はエラーになり、取引は作成されません。指定するには、各種申請を利用できるプランであること、各種申請を閲覧する権限、アプリに read または accounting:approval_requests:read のスコープが必要です (満たさない場合は 403 になります)。',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -5685,15 +5874,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -5705,15 +5894,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           accruals: Type.Optional(Type.Union([Type.Literal('without'), Type.Literal('with')])),
         }),
@@ -5777,15 +5966,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -5803,15 +5992,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           due_date: Type.Optional(
             Type.String({ description: '支払期日(yyyy-mm-dd)', examples: ['2019-12-17'] }),
@@ -5820,15 +6009,19 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description: '取引先ID。partner_codeと同時に指定することはできません。',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(
@@ -5845,92 +6038,106 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          '取引行ID: 既存取引行を更新する場合に指定します。IDを指定しない取引行は、新規行として扱われ追加されます。また、detailsに含まれない既存の取引行は削除されます。更新後も残したい行は、必ず取引行IDを指定してdetailsに含めてください。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               tax_code: Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
-                    ),
-                    (value) => Number(value) >= 0,
+                    Type.String({
+                      description: '税区分コード',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) >= 0n,
                     () => 'must be >= 0',
                   ),
-                  (value) => Number(value) <= 2147483647,
+                  (value) => BigInt(value) <= 2147483647n,
                   () => 'must be <= 2147483647',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               account_item_id: Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description: '勘定科目ID',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               amount: Codec(
                 Type.Refine(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          '取引金額（円・税込で指定してください）<br>\nマイナスの値を指定した場合、控除・マイナス行として登録されます。<br>\n上記以外の値を指定した場合、通常行として登録されます。\n',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= -9223372036854776000,
-                    () => 'must be >= -9223372036854776000',
+                    (value) => BigInt(value) >= -9223372036854775808n,
+                    () => 'must be >= -9223372036854775808',
                   ),
-                  (value) => Number(value) <= 9223372036854776000,
-                  () => 'must be <= 9223372036854776000',
+                  (value) => BigInt(value) <= 9223372036854775808n,
+                  () => 'must be <= 9223372036854775808',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               item_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({ description: '品目ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               section_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({ description: '部門ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               partner_id: Type.Optional(
@@ -5938,15 +6145,19 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description: '取引先ID',
+                          examples: ['1'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 0,
+                      (value) => BigInt(value) >= 0n,
                       () => 'must be >= 0',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                   Type.Null(),
                 ]),
@@ -5956,15 +6167,15 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 1,
+                      (value) => BigInt(value) >= 1n,
                       () => 'must be >= 1',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                   { description: 'メモタグID' },
                 ),
@@ -5973,57 +6184,81 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント１タグID。セグメントタグが利用可能なプランでのみ指定できます。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_2_tag_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント２タグID。セグメントタグが利用可能なプランでのみ指定できます。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_3_tag_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント３タグID。セグメントタグが利用可能なプランでのみ指定できます。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               description: Type.Optional(Type.String({ description: '備考', examples: ['備考'] })),
               vat: Type.Optional(
                 Codec(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.Refine(
+                      Type.String({
+                        description:
+                          '消費税額（円。指定しない場合は自動で計算されます）。 tax_code で税額が不要な税区分を指定する場合は指定できません。',
+                        examples: ['800'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) >= -9223372036854775808n,
+                      () => 'must be >= -9223372036854775808',
+                    ),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
             }),
@@ -6038,15 +6273,15 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
                 {
                   description:
@@ -6111,15 +6346,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -6131,15 +6366,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -6201,12 +6436,16 @@ export const apiHandler = new Hono()
         Type.Object({
           id: Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -6219,15 +6458,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           update_date: Type.String({
             description: '更新日 (yyyy-mm-dd)',
@@ -6236,112 +6475,130 @@ export const apiHandler = new Hono()
           renew_target_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description:
+                    '+更新対象行ID (details(取引の明細行), accruals(債権債務行), renewsのdetails(+更新の明細行)のIDを指定) ',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           details: Type.Array(
             Type.Object({
               account_item_id: Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description: '勘定科目ID',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               tax_code: Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
-                    ),
-                    (value) => Number(value) >= 0,
+                    Type.String({
+                      description: '税区分コード',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) >= 0n,
                     () => 'must be >= 0',
                   ),
-                  (value) => Number(value) <= 2147483647,
+                  (value) => BigInt(value) <= 2147483647n,
                   () => 'must be <= 2147483647',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               amount: Codec(
                 Type.Refine(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          '取引金額（円・税込で指定してください）<br>\nマイナスの値を指定した場合、控除・マイナス行として登録されます。<br>\n上記以外の値を指定した場合、通常行として登録されます。\n',
+                        examples: ['1080'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= -9223372036854776000,
-                    () => 'must be >= -9223372036854776000',
+                    (value) => BigInt(value) >= -9223372036854775808n,
+                    () => 'must be >= -9223372036854775808',
                   ),
-                  (value) => Number(value) <= 9223372036854776000,
-                  () => 'must be <= 9223372036854776000',
+                  (value) => BigInt(value) <= 9223372036854775808n,
+                  () => 'must be <= 9223372036854775808',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               vat: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description: '消費税額（円。指定しない場合は自動で計算されます）',
+                          examples: ['80'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= -9223372036854776000,
-                      () => 'must be >= -9223372036854776000',
+                      (value) => BigInt(value) >= -9223372036854775808n,
+                      () => 'must be >= -9223372036854775808',
                     ),
-                    (value) => Number(value) <= 9223372036854776000,
-                    () => 'must be <= 9223372036854776000',
+                    (value) => BigInt(value) <= 9223372036854775808n,
+                    () => 'must be <= 9223372036854775808',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               item_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({ description: '品目ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               section_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({ description: '部門ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               partner_id: Type.Optional(
@@ -6349,15 +6606,19 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description: '取引先ID',
+                          examples: ['1'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 0,
+                      (value) => BigInt(value) >= 0n,
                       () => 'must be >= 0',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                   Type.Null(),
                 ]),
@@ -6367,15 +6628,15 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({ pattern: '^-?\\d+$' }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 1,
+                      (value) => BigInt(value) >= 1n,
                       () => 'must be >= 1',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                   { description: 'メモタグID', examples: [[1, 2, 3]] },
                 ),
@@ -6384,45 +6645,57 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: 'セグメント１タグID',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_2_tag_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: 'セグメント２タグID',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_3_tag_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: 'セグメント３タグID',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               description: Type.Optional(Type.String({ description: '備考', examples: ['備考'] })),
@@ -6490,28 +6763,28 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           renew_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -6524,15 +6797,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           update_date: Type.String({
             description: '更新日 (yyyy-mm-dd)',
@@ -6543,97 +6816,110 @@ export const apiHandler = new Hono()
               account_item_id: Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description: '勘定科目ID',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               tax_code: Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
-                    ),
-                    (value) => Number(value) >= 0,
+                    Type.String({
+                      description: '税区分コード',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) >= 0n,
                     () => 'must be >= 0',
                   ),
-                  (value) => Number(value) <= 2147483647,
+                  (value) => BigInt(value) <= 2147483647n,
                   () => 'must be <= 2147483647',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               amount: Codec(
                 Type.Refine(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          '取引金額（円・税込で指定してください）<br>\nマイナスの値を指定した場合、控除・マイナス行として登録されます。<br>\n上記以外の値を指定した場合、通常行として登録されます。\n',
+                        examples: ['1080'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= -9223372036854776000,
-                    () => 'must be >= -9223372036854776000',
+                    (value) => BigInt(value) >= -9223372036854775808n,
+                    () => 'must be >= -9223372036854775808',
                   ),
-                  (value) => Number(value) <= 9223372036854776000,
-                  () => 'must be <= 9223372036854776000',
+                  (value) => BigInt(value) <= 9223372036854775808n,
+                  () => 'must be <= 9223372036854775808',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               vat: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description: '消費税額（円。指定しない場合は自動で計算されます）',
+                          examples: ['80'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= -9223372036854776000,
-                      () => 'must be >= -9223372036854776000',
+                      (value) => BigInt(value) >= -9223372036854775808n,
+                      () => 'must be >= -9223372036854775808',
                     ),
-                    (value) => Number(value) <= 9223372036854776000,
-                    () => 'must be <= 9223372036854776000',
+                    (value) => BigInt(value) <= 9223372036854775808n,
+                    () => 'must be <= 9223372036854775808',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               item_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({ description: '品目ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               section_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({ description: '部門ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               partner_id: Type.Optional(
@@ -6641,15 +6927,19 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description: '取引先ID',
+                          examples: ['1'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 0,
+                      (value) => BigInt(value) >= 0n,
                       () => 'must be >= 0',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                   Type.Null(),
                 ]),
@@ -6659,15 +6949,15 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({ pattern: '^-?\\d+$' }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 1,
+                      (value) => BigInt(value) >= 1n,
                       () => 'must be >= 1',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                   { description: 'メモタグID', examples: [[1, 2, 3]] },
                 ),
@@ -6676,45 +6966,57 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: 'セグメント１タグID',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_2_tag_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: 'セグメント２タグID',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_3_tag_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: 'セグメント３タグID',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               description: Type.Optional(Type.String({ description: '備考', examples: ['備考'] })),
@@ -6782,28 +7084,28 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           renew_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -6815,15 +7117,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -6886,15 +7188,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -6907,15 +7209,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           date: Type.String({ description: '支払日 (yyyy-mm-dd)', examples: ['2019-12-17'] }),
           from_walletable_type: Type.Union(
@@ -6934,32 +7236,41 @@ export const apiHandler = new Hono()
           from_walletable_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description:
+                    '口座ID（from_walletable_typeがprivate_account_itemの場合は勘定科目ID）',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           amount: Codec(
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description: '支払金額（円）',
+                    examples: ['10000'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 9223372036854776000,
-              () => 'must be <= 9223372036854776000',
+              (value) => BigInt(value) <= 9223372036854775808n,
+              () => 'must be <= 9223372036854775808',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -7022,28 +7333,28 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           payment_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -7056,15 +7367,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           date: Type.String({ description: '支払日 (yyyy-mm-dd)', examples: ['2019-12-17'] }),
           from_walletable_type: Type.Union(
@@ -7083,32 +7394,41 @@ export const apiHandler = new Hono()
           from_walletable_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description:
+                    '口座ID（from_walletable_typeがprivate_account_itemの場合は勘定科目ID）',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           amount: Codec(
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description: '支払金額（円）',
+                    examples: ['10000'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 9223372036854776000,
-              () => 'must be <= 9223372036854776000',
+              (value) => BigInt(value) <= 9223372036854775808n,
+              () => 'must be <= 9223372036854775808',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -7166,28 +7486,28 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           payment_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -7199,15 +7519,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -7268,15 +7588,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           start_issue_date: Type.Optional(Type.String()),
           end_issue_date: Type.Optional(Type.String()),
@@ -7285,15 +7605,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           min_amount: Type.Optional(
@@ -7301,18 +7621,18 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= -9223372036854776000,
-                  () => 'must be >= -9223372036854776000',
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           max_amount: Type.Optional(
@@ -7320,33 +7640,33 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= -9223372036854776000,
-                  () => 'must be >= -9223372036854776000',
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -7354,75 +7674,75 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           section_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           segment_1_tag_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           segment_2_tag_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           segment_3_tag_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           comment_status: Type.Optional(
@@ -7454,37 +7774,33 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 500,
+                (value) => BigInt(value) <= 500n,
                 () => 'must be <= 500',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -7551,15 +7867,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           issue_date: Type.String({
             description: '振替伝票の発生日（yyyy-mm-dd）',
@@ -7568,6 +7884,9 @@ export const apiHandler = new Hono()
           adjustment: Type.Optional(
             Codec(
               Type.String({
+                description:
+                  '決算整理仕訳フラグ（true: 決算整理仕訳、falseまたは未指定: 日常仕訳）',
+                examples: ['false'],
                 pattern:
                   '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
               }),
@@ -7591,33 +7910,39 @@ export const apiHandler = new Hono()
               tax_code: Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
-                    ),
-                    (value) => Number(value) >= 0,
+                    Type.String({
+                      description:
+                        '貸借行に適用する税区分コード。税区分APIで取得したcodeを指定します。',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) >= 0n,
                     () => 'must be >= 0',
                   ),
-                  (value) => Number(value) <= 2147483647,
+                  (value) => BigInt(value) <= 2147483647n,
                   () => 'must be <= 2147483647',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               account_item_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          '勘定科目ID。account_item_codeと同時に指定できません。どちらか一方を指定してください。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               account_item_code: Type.Optional(
@@ -7631,43 +7956,60 @@ export const apiHandler = new Hono()
                 Type.Refine(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: '取引金額（税込・円）',
+                        examples: ['10800'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
-                  (value) => Number(value) <= 9223372036854776000,
-                  () => 'must be <= 9223372036854776000',
+                  (value) => BigInt(value) <= 9223372036854775808n,
+                  () => 'must be <= 9223372036854775808',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               vat: Type.Optional(
                 Codec(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.Refine(
+                      Type.String({
+                        description:
+                          '消費税額（円）。未指定の場合はamountとtax_codeから自動計算されます。',
+                        examples: ['800'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) >= -9223372036854775808n,
+                      () => 'must be >= -9223372036854775808',
+                    ),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               partner_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: '取引先ID。partner_codeと同時に指定できません。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               partner_code: Type.Optional(
@@ -7681,15 +8023,19 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: '品目ID。item_codeと同時に指定できません。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               item_code: Type.Optional(
@@ -7703,15 +8049,20 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          '部門ID。section_codeと同時に指定できません。操作ユーザーが利用可能な部門を指定してください。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               section_code: Type.Optional(
@@ -7726,15 +8077,15 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 1,
+                      (value) => BigInt(value) >= 1n,
                       () => 'must be >= 1',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                   { description: '貸借行に付与するメモタグIDの一覧' },
                 ),
@@ -7743,45 +8094,60 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント1タグID。segment_1_tag_codeと同時に指定できません。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_2_tag_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント2タグID。segment_2_tag_codeと同時に指定できません。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_3_tag_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント3タグID。segment_3_tag_codeと同時に指定できません。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_1_tag_code: Type.Optional(
@@ -7817,15 +8183,15 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               {
                 description:
@@ -7837,15 +8203,20 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '作成した振替伝票を紐付ける各種申請のID。承認済みの各種申請を元に振替伝票を作成する場合に指定します。作成した振替伝票は指定した各種申請に紐付き、各種申請APIのレスポンスのmanual_journal_idで確認できます。存在しない・閲覧権限のない各種申請、承認されていない各種申請、すでに取引・振替伝票と紐付いている各種申請を指定した場合はエラーになり、振替伝票は作成されません。指定するには、各種申請を利用できるプランであること、各種申請を閲覧する権限、アプリに read または accounting:approval_requests:read のスコープが必要です (満たさない場合は 403 になります)。',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -7911,15 +8282,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -7931,15 +8302,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -8004,15 +8375,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -8025,15 +8396,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           issue_date: Type.String({
             description: '振替伝票の発生日（yyyy-mm-dd）',
@@ -8042,6 +8413,9 @@ export const apiHandler = new Hono()
           adjustment: Type.Optional(
             Codec(
               Type.String({
+                description:
+                  '決算整理仕訳フラグ（true: 決算整理仕訳、falseまたは未指定: 日常仕訳）',
+                examples: ['false'],
                 pattern:
                   '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
               }),
@@ -8062,15 +8436,20 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          '貸借行ID。既存行を更新して残す場合に指定します。IDを指定しない行は新規行として追加されます。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               entry_side: Type.Union([Type.Literal('debit'), Type.Literal('credit')], {
@@ -8080,33 +8459,39 @@ export const apiHandler = new Hono()
               tax_code: Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
-                    ),
-                    (value) => Number(value) >= 0,
+                    Type.String({
+                      description:
+                        '貸借行に適用する税区分コード。税区分APIで取得したcodeを指定します。',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) >= 0n,
                     () => 'must be >= 0',
                   ),
-                  (value) => Number(value) <= 2147483647,
+                  (value) => BigInt(value) <= 2147483647n,
                   () => 'must be <= 2147483647',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               account_item_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          '勘定科目ID。account_item_codeと同時に指定できません。どちらか一方を指定してください。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               account_item_code: Type.Optional(
@@ -8120,43 +8505,60 @@ export const apiHandler = new Hono()
                 Type.Refine(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: '取引金額（税込・円）',
+                        examples: ['10800'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
-                  (value) => Number(value) <= 9223372036854776000,
-                  () => 'must be <= 9223372036854776000',
+                  (value) => BigInt(value) <= 9223372036854775808n,
+                  () => 'must be <= 9223372036854775808',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               vat: Type.Optional(
                 Codec(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.Refine(
+                      Type.String({
+                        description:
+                          '消費税額（円）。未指定の場合はamountとtax_codeから自動計算されます。',
+                        examples: ['800'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) >= -9223372036854775808n,
+                      () => 'must be >= -9223372036854775808',
+                    ),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               partner_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: '取引先ID。partner_codeと同時に指定できません。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               partner_code: Type.Optional(
@@ -8170,15 +8572,19 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: '品目ID。item_codeと同時に指定できません。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               item_code: Type.Optional(
@@ -8192,15 +8598,20 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          '部門ID。section_codeと同時に指定できません。操作ユーザーが利用可能な部門を指定してください。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               section_code: Type.Optional(
@@ -8215,15 +8626,15 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 1,
+                      (value) => BigInt(value) >= 1n,
                       () => 'must be >= 1',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                   { description: '貸借行に付与するメモタグIDの一覧' },
                 ),
@@ -8232,45 +8643,60 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント1タグID。segment_1_tag_codeと同時に指定できません。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_2_tag_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント2タグID。segment_2_tag_codeと同時に指定できません。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_3_tag_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント3タグID。segment_3_tag_codeと同時に指定できません。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_1_tag_code: Type.Optional(
@@ -8306,15 +8732,15 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               {
                 description:
@@ -8378,15 +8804,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -8398,15 +8824,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -8471,33 +8897,29 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '50' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$', default: '50' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 3000,
+                (value) => BigInt(value) <= 3000n,
                 () => 'must be <= 3000',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -8766,15 +9188,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -8873,12 +9295,16 @@ export const apiHandler = new Hono()
         Type.Object({
           id: Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -8955,15 +9381,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           start_update_date: Type.Optional(Type.String({ examples: ['2024-01-01'] })),
           end_update_date: Type.Optional(Type.String({ examples: ['2024-01-31'] })),
@@ -8971,38 +9397,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 0,
+                  Type.String({ examples: ['0'], pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 2147483647,
+                (value) => BigInt(value) <= 2147483647n,
                 () => 'must be <= 2147483647',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ examples: ['50'], pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 3000,
+                (value) => BigInt(value) <= 3000n,
                 () => 'must be <= 3000',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -9061,15 +9479,19 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description: '事業所ID。品目を作成・更新する対象の事業所を指定します。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           name: Type.String({
             maxLength: 30,
@@ -9164,15 +9586,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['101'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -9184,15 +9606,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -9249,15 +9671,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['101'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -9270,15 +9692,19 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description: '事業所ID。品目を作成・更新する対象の事業所を指定します。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           name: Type.String({
             maxLength: 30,
@@ -9372,15 +9798,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['101'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -9392,15 +9818,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -9612,12 +10038,16 @@ export const apiHandler = new Hono()
         Type.Object({
           code: Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -9736,15 +10166,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -9862,15 +10292,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           type: Type.Optional(
             Type.Union([
@@ -9984,30 +10414,39 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description: '事業所ID。/api/1/companies（事業所一覧の取得）で取得できます。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           bank_id: Type.Optional(
             Type.Union([
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '連携サービスID。/api/1/banks（連携サービス一覧の取得）で取得できます。type に bank_account、credit_card を指定する場合は必須です。type に wallet を指定する場合は省略できます（省略時は連携サービスに紐づかない現金口座などとして作成されます）。',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -10015,6 +10454,9 @@ export const apiHandler = new Hono()
           is_asset: Type.Optional(
             Codec(
               Type.String({
+                description:
+                  '口座を資産口座（true、デフォルト）とするか負債口座（false）とするか。<br>\ntype に wallet を指定し、かつ bank_id を省略した場合にのみ有効です。<br>\nbank_id を指定した場合は、資産口座か負債口座かは bank_id に指定したサービスに応じて自動判定され、is_asset に指定した値は無視されます。\n',
+                examples: ['true'],
                 pattern:
                   '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
               }),
@@ -10105,15 +10547,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           type: Type.Union([
             Type.Literal('bank_account'),
@@ -10130,15 +10572,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           with_last_synced_at: Type.Optional(
             Codec(
@@ -10244,12 +10686,16 @@ export const apiHandler = new Hono()
         Type.Object({
           id: Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           type: Type.Union([
             Type.Literal('bank_account'),
@@ -10273,15 +10719,19 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description: '事業所ID。/api/1/companies（事業所一覧の取得）で取得できます。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -10339,15 +10789,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           type: Type.Union([
             Type.Literal('bank_account'),
@@ -10364,15 +10814,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -10431,37 +10881,33 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 500,
+                (value) => BigInt(value) <= 500n,
                 () => 'must be <= 500',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           type: Type.Optional(
@@ -10532,15 +10978,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -10603,15 +11049,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           start_date: Type.Optional(Type.String()),
           end_date: Type.Optional(Type.String()),
@@ -10620,37 +11066,33 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 100,
+                (value) => BigInt(value) <= 100n,
                 () => 'must be <= 100',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -10708,15 +11150,21 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '振替先口座ID（単一振替先の場合に指定）。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。to_walletablesと同時に指定することはできません。将来廃止予定。振替先の複数指定に対応していないため、to_walletablesを利用してください。',
+                    examples: ['1'],
+                    deprecated: true,
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           to_walletable_type: Type.Optional(
@@ -10733,15 +11181,20 @@ export const apiHandler = new Hono()
           from_walletable_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description:
+                    '振替元口座ID。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           from_walletable_type: Type.Union(
             [Type.Literal('bank_account'), Type.Literal('credit_card'), Type.Literal('wallet')],
@@ -10756,18 +11209,24 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '振替金額（円・単一振替先の場合に指定）。to_walletablesと同時に指定することはできません。将来廃止予定。振替先の複数指定に対応していないため、to_walletablesの各行amountを利用してください。',
+                      examples: ['5000'],
+                      deprecated: true,
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= -9223372036854776000,
-                  () => 'must be >= -9223372036854776000',
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           from_partner_id: Type.Optional(
@@ -10775,15 +11234,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '振替元口座行の取引先ID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullは取引先を外す指定です。作成時にキーを省略するか、0またはnullを指定すると取引先なしになります。「口座振替（口座間移動）での取引先タグ付与ルール」が未設定の場合、既存値と同じIDの指定を除き、取引先の追加・変更・削除はできません。',
+                      examples: ['201'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -10793,15 +11257,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '振替元口座行の部門ID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullは部門を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。部門の入力が必須（全ての科目）の事業所では、部門なしになる保存はエラーです。',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -10811,15 +11280,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '振替元口座行の品目ID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullは品目を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。',
+                      examples: ['501'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -10830,15 +11304,15 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({ pattern: '^-?\\d+$' }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
                 {
                   description:
@@ -10854,15 +11328,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '振替元口座行のセグメント１タグID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -10872,15 +11351,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '振替元口座行のセグメント２タグID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -10890,15 +11374,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '振替元口座行のセグメント３タグID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -10907,15 +11396,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           description: Type.Optional(
             Type.String({
@@ -10943,32 +11432,42 @@ export const apiHandler = new Hono()
                 id: Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          '振替先口座ID。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
                 amount: Codec(
                   Type.Refine(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description:
+                            '振替先口座への振替金額（円）。0円より大きい金額を指定します。',
+                          examples: ['3000'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= -9223372036854776000,
-                      () => 'must be >= -9223372036854776000',
+                      (value) => BigInt(value) >= -9223372036854775808n,
+                      () => 'must be >= -9223372036854775808',
                     ),
-                    (value) => Number(value) <= 9223372036854776000,
-                    () => 'must be <= 9223372036854776000',
+                    (value) => BigInt(value) <= 9223372036854775808n,
+                    () => 'must be <= 9223372036854775808',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
                 description: Type.Optional(
                   Type.String({ description: '備考', examples: ['備考'] }),
@@ -10978,15 +11477,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description:
+                              '振替先口座行の取引先ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは取引先を外す指定です。作成時にキーを省略するか、0またはnullを指定すると取引先なしになります。「口座振替（口座間移動）での取引先タグ付与ルール」が未設定の場合、既存値と同じIDの指定を除き、取引先の追加・変更・削除はできません。',
+                            examples: ['201'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 0,
+                        (value) => BigInt(value) >= 0n,
                         () => 'must be >= 0',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -10996,15 +11500,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description:
+                              '振替先口座行の部門ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは部門を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。部門の入力が必須（全ての科目）の事業所では、部門なしになる保存はエラーです。',
+                            examples: ['2'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 0,
+                        (value) => BigInt(value) >= 0n,
                         () => 'must be >= 0',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -11014,15 +11523,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description:
+                              '振替先口座行の品目ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは品目を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。',
+                            examples: ['501'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 0,
+                        (value) => BigInt(value) >= 0n,
                         () => 'must be >= 0',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -11033,15 +11547,15 @@ export const apiHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.String({ pattern: '^-?\\d+$' }),
+                            (value) => BigInt(value) <= 9223372036854775807n,
+                            () => 'must be <= 9223372036854775807',
                           ),
-                          (value) => Number(value) >= 1,
+                          (value) => BigInt(value) >= 1n,
                           () => 'must be >= 1',
                         ),
                       )
-                        .Decode((value) => Number(value))
+                        .Decode((value) => BigInt(value))
                         .Encode((value) => String(value)),
                       {
                         description:
@@ -11057,15 +11571,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description:
+                              '振替先口座行のセグメント１タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 0,
+                        (value) => BigInt(value) >= 0n,
                         () => 'must be >= 0',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -11075,15 +11594,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description:
+                              '振替先口座行のセグメント２タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 0,
+                        (value) => BigInt(value) >= 0n,
                         () => 'must be >= 0',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -11093,15 +11617,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description:
+                              '振替先口座行のセグメント３タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 0,
+                        (value) => BigInt(value) >= 0n,
                         () => 'must be >= 0',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -11176,15 +11705,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -11196,15 +11725,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -11267,15 +11796,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -11289,15 +11818,21 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '振替先口座ID（単一振替先の場合に指定）。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。to_walletablesと同時に指定することはできません。将来廃止予定。振替先の複数指定に対応していないため、to_walletablesを利用してください。',
+                    examples: ['1'],
+                    deprecated: true,
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           to_walletable_type: Type.Optional(
@@ -11314,15 +11849,20 @@ export const apiHandler = new Hono()
           from_walletable_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description:
+                    '振替元口座ID。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           from_walletable_type: Type.Union(
             [Type.Literal('bank_account'), Type.Literal('credit_card'), Type.Literal('wallet')],
@@ -11337,18 +11877,24 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '振替金額（円・単一振替先の場合に指定）。to_walletablesと同時に指定することはできません。将来廃止予定。振替先の複数指定に対応していないため、to_walletablesの各行amountを利用してください。',
+                      examples: ['5000'],
+                      deprecated: true,
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= -9223372036854776000,
-                  () => 'must be >= -9223372036854776000',
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           from_partner_id: Type.Optional(
@@ -11356,15 +11902,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '振替元口座行の取引先ID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullは取引先を外す指定です。作成時にキーを省略するか、0またはnullを指定すると取引先なしになります。「口座振替（口座間移動）での取引先タグ付与ルール」が未設定の場合、既存値と同じIDの指定を除き、取引先の追加・変更・削除はできません。',
+                      examples: ['201'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -11374,15 +11925,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '振替元口座行の部門ID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullは部門を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。部門の入力が必須（全ての科目）の事業所では、部門なしになる保存はエラーです。',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -11392,15 +11948,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '振替元口座行の品目ID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullは品目を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。',
+                      examples: ['501'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -11411,15 +11972,15 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({ pattern: '^-?\\d+$' }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
                 {
                   description:
@@ -11435,15 +11996,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '振替元口座行のセグメント１タグID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -11453,15 +12019,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '振替元口座行のセグメント２タグID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -11471,15 +12042,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '振替元口座行のセグメント３タグID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -11488,15 +12064,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           description: Type.Optional(
             Type.String({
@@ -11524,32 +12100,42 @@ export const apiHandler = new Hono()
                 id: Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          '振替先口座ID。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
                 amount: Codec(
                   Type.Refine(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description:
+                            '振替先口座への振替金額（円）。0円より大きい金額を指定します。',
+                          examples: ['3000'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= -9223372036854776000,
-                      () => 'must be >= -9223372036854776000',
+                      (value) => BigInt(value) >= -9223372036854775808n,
+                      () => 'must be >= -9223372036854775808',
                     ),
-                    (value) => Number(value) <= 9223372036854776000,
-                    () => 'must be <= 9223372036854776000',
+                    (value) => BigInt(value) <= 9223372036854775808n,
+                    () => 'must be <= 9223372036854775808',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
                 description: Type.Optional(
                   Type.String({ description: '備考', examples: ['備考'] }),
@@ -11559,15 +12145,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description:
+                              '振替先口座行の取引先ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは取引先を外す指定です。作成時にキーを省略するか、0またはnullを指定すると取引先なしになります。「口座振替（口座間移動）での取引先タグ付与ルール」が未設定の場合、既存値と同じIDの指定を除き、取引先の追加・変更・削除はできません。',
+                            examples: ['201'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 0,
+                        (value) => BigInt(value) >= 0n,
                         () => 'must be >= 0',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -11577,15 +12168,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description:
+                              '振替先口座行の部門ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは部門を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。部門の入力が必須（全ての科目）の事業所では、部門なしになる保存はエラーです。',
+                            examples: ['2'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 0,
+                        (value) => BigInt(value) >= 0n,
                         () => 'must be >= 0',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -11595,15 +12191,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description:
+                              '振替先口座行の品目ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは品目を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。',
+                            examples: ['501'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 0,
+                        (value) => BigInt(value) >= 0n,
                         () => 'must be >= 0',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -11614,15 +12215,15 @@ export const apiHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.String({ pattern: '^-?\\d+$' }),
+                            (value) => BigInt(value) <= 9223372036854775807n,
+                            () => 'must be <= 9223372036854775807',
                           ),
-                          (value) => Number(value) >= 1,
+                          (value) => BigInt(value) >= 1n,
                           () => 'must be >= 1',
                         ),
                       )
-                        .Decode((value) => Number(value))
+                        .Decode((value) => BigInt(value))
                         .Encode((value) => String(value)),
                       {
                         description:
@@ -11638,15 +12239,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description:
+                              '振替先口座行のセグメント１タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 0,
+                        (value) => BigInt(value) >= 0n,
                         () => 'must be >= 0',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -11656,15 +12262,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description:
+                              '振替先口座行のセグメント２タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 0,
+                        (value) => BigInt(value) >= 0n,
                         () => 'must be >= 0',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -11674,15 +12285,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description:
+                              '振替先口座行のセグメント３タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 0,
+                        (value) => BigInt(value) >= 0n,
                         () => 'must be >= 0',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -11752,15 +12368,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -11772,15 +12388,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -11839,15 +12455,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           walletable_type: Type.Optional(
             Type.Union([
@@ -11860,15 +12476,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -11880,37 +12496,33 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 100,
+                (value) => BigInt(value) <= 100n,
                 () => 'must be <= 100',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -11978,31 +12590,41 @@ export const apiHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '取引金額（単位: 円）。入金・出金の区別は entry_side で指定します。',
+                    examples: ['5000'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= -9223372036854776000,
-                () => 'must be >= -9223372036854776000',
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
               ),
-              (value) => Number(value) <= 9223372036854776000,
-              () => 'must be <= 9223372036854776000',
+              (value) => BigInt(value) <= 9223372036854775808n,
+              () => 'must be <= 9223372036854775808',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           walletable_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description:
+                    '口座ID（walletable_type で指定した口座区分の口座のID）。口座一覧の取得API（GET /api/1/walletables）で確認できます。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           walletable_type: Type.Union(
             [Type.Literal('bank_account'), Type.Literal('credit_card'), Type.Literal('wallet')],
@@ -12016,33 +12638,38 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           balance: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '残高（単位: 円）。指定しない場合、作成された明細の balance は null になります。',
+                      examples: ['10000'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= -9223372036854776000,
-                  () => 'must be >= -9223372036854776000',
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -12106,15 +12733,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -12126,15 +12753,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -12192,15 +12819,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -12212,15 +12839,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -12315,15 +12942,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -12415,15 +13042,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -12537,15 +13164,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -12640,15 +13267,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -12715,15 +13342,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -12790,15 +13417,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -12869,15 +13496,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           'visible_tags[]': Type.Optional(
             Type.Array(
@@ -12969,15 +13596,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -12989,15 +13616,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -13061,15 +13688,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -13081,15 +13708,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -13239,6 +13866,8 @@ export const apiHandler = new Hono()
             ),
             tax_code: Type.Optional(
               Type.Integer({
+                minimum: -2147483648,
+                maximum: 2147483647,
                 description:
                   '税区分コード。仕訳内のいずれかの明細行がこの税区分に一致する仕訳を返す。',
               }),
@@ -13376,63 +14005,59 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           fiscal_year: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           end_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -13455,15 +14080,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -13471,30 +14096,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           section_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           adjustment: Type.Optional(Type.Union([Type.Literal('only'), Type.Literal('without')])),
@@ -13564,63 +14189,59 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           fiscal_year: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           end_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -13643,15 +14264,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -13659,30 +14280,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           section_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           adjustment: Type.Optional(Type.Union([Type.Literal('only'), Type.Literal('without')])),
@@ -13752,63 +14373,59 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           fiscal_year: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           end_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -13831,15 +14448,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -13847,30 +14464,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           section_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           adjustment: Type.Optional(Type.Union([Type.Literal('only'), Type.Literal('without')])),
@@ -13938,63 +14555,59 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           fiscal_year: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           end_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -14017,15 +14630,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -14033,30 +14646,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           section_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           adjustment: Type.Optional(Type.Union([Type.Literal('only'), Type.Literal('without')])),
@@ -14129,63 +14742,59 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           fiscal_year: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           end_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -14208,15 +14817,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -14224,30 +14833,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           section_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           adjustment: Type.Optional(Type.Union([Type.Literal('only'), Type.Literal('without')])),
@@ -14320,63 +14929,59 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           fiscal_year: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           end_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -14399,15 +15004,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -14415,30 +15020,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           section_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           adjustment: Type.Optional(Type.Union([Type.Literal('only'), Type.Literal('without')])),
@@ -14511,64 +15116,60 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           section_ids: Type.String(),
           fiscal_year: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           end_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -14590,15 +15191,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -14606,15 +15207,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           adjustment: Type.Optional(Type.Union([Type.Literal('only'), Type.Literal('without')])),
@@ -14687,64 +15288,60 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           segment_1_tag_ids: Type.String(),
           fiscal_year: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           end_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -14764,15 +15361,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -14780,30 +15377,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           section_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           adjustment: Type.Optional(Type.Union([Type.Literal('only'), Type.Literal('without')])),
@@ -14876,64 +15473,60 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           segment_2_tag_ids: Type.String(),
           fiscal_year: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           end_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -14953,15 +15546,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -14969,30 +15562,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           section_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           adjustment: Type.Optional(Type.Union([Type.Literal('only'), Type.Literal('without')])),
@@ -15065,64 +15658,60 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           segment_3_tag_ids: Type.String(),
           fiscal_year: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           end_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -15142,15 +15731,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -15158,30 +15747,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           section_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           adjustment: Type.Optional(Type.Union([Type.Literal('only'), Type.Literal('without')])),
@@ -15252,63 +15841,59 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           fiscal_year: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           end_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -15331,15 +15916,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -15347,30 +15932,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           section_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           adjustment: Type.Optional(Type.Union([Type.Literal('only'), Type.Literal('without')])),
@@ -15443,63 +16028,59 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           fiscal_year: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           end_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -15522,15 +16103,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -15538,30 +16119,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           section_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           adjustment: Type.Optional(Type.Union([Type.Literal('only'), Type.Literal('without')])),
@@ -15634,63 +16215,59 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           fiscal_year: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           end_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -15713,15 +16290,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -15729,30 +16306,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           section_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           adjustment: Type.Optional(Type.Union([Type.Literal('only'), Type.Literal('without')])),
@@ -15825,64 +16402,60 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           section_ids: Type.String(),
           fiscal_year: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           end_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -15904,15 +16477,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -15920,15 +16493,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           adjustment: Type.Optional(Type.Union([Type.Literal('only'), Type.Literal('without')])),
@@ -16001,64 +16574,60 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           segment_1_tag_ids: Type.String(),
           fiscal_year: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           end_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -16078,15 +16647,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -16094,30 +16663,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           section_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           adjustment: Type.Optional(Type.Union([Type.Literal('only'), Type.Literal('without')])),
@@ -16190,64 +16759,60 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           segment_2_tag_ids: Type.String(),
           fiscal_year: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           end_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -16267,15 +16832,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -16283,30 +16848,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           section_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           adjustment: Type.Optional(Type.Union([Type.Literal('only'), Type.Literal('without')])),
@@ -16379,64 +16944,60 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           segment_3_tag_ids: Type.String(),
           fiscal_year: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           end_month: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 12,
+                (value) => BigInt(value) <= 12n,
                 () => 'must be <= 12',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_date: Type.Optional(Type.String()),
@@ -16456,15 +17017,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -16472,30 +17033,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           section_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           adjustment: Type.Optional(Type.Union([Type.Literal('only'), Type.Literal('without')])),
@@ -16568,15 +17129,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           start_date: Type.String({ format: 'date', pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' }),
           end_date: Type.String({ format: 'date', pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' }),
@@ -16732,15 +17293,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           start_date: Type.String(),
           end_date: Type.String(),
@@ -16749,15 +17310,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           comment_type: Type.Optional(
@@ -16787,37 +17348,33 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 3000,
+                (value) => BigInt(value) <= 3000n,
                 () => 'must be <= 3000',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -16873,15 +17430,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           description: Type.Optional(
             Type.String({
@@ -16915,19 +17472,19 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
-                    ),
-                    (value) => Number(value) >= -999999999999,
+                    Type.String({
+                      description: '金額（円）',
+                      examples: ['5250'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) >= -999999999999n,
                     () => 'must be >= -999999999999',
                   ),
-                  (value) => Number(value) <= 999999999999,
+                  (value) => BigInt(value) <= 999999999999n,
                   () => 'must be <= 999999999999',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -17014,15 +17571,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -17034,15 +17591,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -17105,15 +17662,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -17126,15 +17683,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           description: Type.Optional(
             Type.String({
@@ -17167,19 +17724,19 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
-                          ),
-                          (value) => Number(value) >= -999999999999,
+                          Type.String({
+                            description: '金額（円）',
+                            examples: ['5250'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) >= -999999999999n,
                           () => 'must be >= -999999999999',
                         ),
-                        (value) => Number(value) <= 999999999999,
+                        (value) => BigInt(value) <= 999999999999n,
                         () => 'must be <= 999999999999',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -17275,15 +17832,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -17295,15 +17852,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -17364,15 +17921,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -17384,15 +17941,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -17449,15 +18006,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           status: Type.Optional(
             Type.Union([
@@ -17486,15 +18043,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           title: Type.Optional(Type.String({ maxLength: 250 })),
@@ -17504,68 +18061,60 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           approver_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           min_amount: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 0,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 2147483647,
+                (value) => BigInt(value) <= 2147483647n,
                 () => 'must be <= 2147483647',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           max_amount: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 0,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 2147483647,
+                (value) => BigInt(value) <= 2147483647n,
                 () => 'must be <= 2147483647',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           offset: Type.Optional(
@@ -17573,37 +18122,33 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 500,
+                (value) => BigInt(value) <= 500n,
                 () => 'must be <= 500',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -17662,15 +18207,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           title: Type.String({
             maxLength: 250,
@@ -17694,15 +18239,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ description: '部門ID', examples: ['101'], pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           tag_ids: Type.Optional(
@@ -17710,15 +18255,15 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['202'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               { description: 'メモタグID' },
             ),
@@ -17730,15 +18275,19 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description: 'ファイルボックス（証憑ファイル）ID',
+                          examples: ['606'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 1,
+                      (value) => BigInt(value) >= 1n,
                       () => 'must be >= 1',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                 ),
                 transaction_date: Type.String({
@@ -17750,15 +18299,15 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({ examples: ['606'], pattern: '^-?\\d+$' }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     {
                       description:
@@ -17769,6 +18318,9 @@ export const apiHandler = new Hono()
                 use_currency: Type.Optional(
                   Codec(
                     Type.String({
+                      description:
+                        '外貨を利用するか<br>\ntrueを指定する場合は、expense_application_purchase_line_currencyも指定してください。事業所の外貨利用設定が無効な場合は400エラーになります。<br>',
+                      examples: ['true'],
                       pattern:
                         '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                     }),
@@ -17783,15 +18335,20 @@ export const apiHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.String({
+                                description:
+                                  '通貨ID。事業所で利用可能な通貨を指定します。存在しない通貨IDを指定すると400エラーになります。',
+                                examples: ['1'],
+                                pattern: '^-?\\d+$',
+                              }),
+                              (value) => BigInt(value) <= 9223372036854775807n,
+                              () => 'must be <= 9223372036854775807',
                             ),
-                            (value) => Number(value) >= 1,
+                            (value) => BigInt(value) >= 1n,
                             () => 'must be >= 1',
                           ),
                         )
-                          .Decode((value) => Number(value))
+                          .Decode((value) => BigInt(value))
                           .Encode((value) => String(value)),
                       ),
                       currency_code: Type.Optional(
@@ -17805,6 +18362,9 @@ export const apiHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.String({
+                              description:
+                                '為替レート（小数点以下4桁まで）。5桁以上を指定すると400エラーになります。',
+                              examples: ['150.25'],
                               pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
                             }),
                             (value) => Number.isFinite(Number(value)),
@@ -17835,34 +18395,40 @@ export const apiHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
-                              ),
-                              (value) => Number(value) >= 0,
+                              Type.String({
+                                description:
+                                  '金額（円）<br>\nuse_currency・exchange_rate・currency_amountをすべて指定した場合は省略できます。省略した場合は、外貨額と為替レートからサーバーが円換算した金額を設定します。指定した場合は、換算額と異なっていても指定した金額がそのまま保存されます（カード手数料などで換算額と実際の申請金額が異なる場合は、実際の金額を指定してください）。<br>\n上記を指定しない場合は、金額を指定してください。',
+                                examples: ['15200'],
+                                pattern: '^-?\\d+$',
+                              }),
+                              (value) => BigInt(value) >= 0n,
                               () => 'must be >= 0',
                             ),
-                            (value) => Number(value) <= 2147483647,
+                            (value) => BigInt(value) <= 2147483647n,
                             () => 'must be <= 2147483647',
                           ),
                         )
-                          .Decode((value) => Number(value))
+                          .Decode((value) => BigInt(value))
                           .Encode((value) => String(value)),
                       ),
                       expense_application_line_template_id: Type.Optional(
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.String({
+                                description:
+                                  '経費科目ID<br>\n申請時（draftにfalseを指定した時）は、経費科目の利用可能範囲（部門・申請者）により、section_idの部門と申請者で利用できない経費科目を指定すると400エラーになります。下書きでは利用可否を検証しません。<br>\n利用可能な経費科目は、経費科目一覧APIのsection_ids[]に部門IDを指定して取得してください。',
+                                examples: ['505'],
+                                pattern: '^-?\\d+$',
+                              }),
+                              (value) => BigInt(value) <= 9223372036854775807n,
+                              () => 'must be <= 9223372036854775807',
                             ),
-                            (value) => Number(value) >= 1,
+                            (value) => BigInt(value) >= 1n,
                             () => 'must be >= 1',
                           ),
                         )
-                          .Decode((value) => Number(value))
+                          .Decode((value) => BigInt(value))
                           .Encode((value) => String(value)),
                       ),
                       expense_application_line_currency_amount: Type.Optional(
@@ -17872,6 +18438,9 @@ export const apiHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.String({
+                                    description:
+                                      '外貨額（小数点以下4桁まで）。5桁以上を指定すると400エラーになります。',
+                                    examples: ['100'],
                                     pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
                                   }),
                                   (value) => Number.isFinite(Number(value)),
@@ -17948,15 +18517,20 @@ export const apiHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.String({
+                                  description:
+                                    '明細行の部門ID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合は部門なしになります。<br>\n存在しない部門や、申請者が利用できない部門を指定すると400エラーになります。',
+                                  examples: ['101'],
+                                  pattern: '^-?\\d+$',
+                                }),
+                                (value) => BigInt(value) <= 9223372036854775807n,
+                                () => 'must be <= 9223372036854775807',
                               ),
-                              (value) => Number(value) >= 1,
+                              (value) => BigInt(value) >= 1n,
                               () => 'must be >= 1',
                             ),
                           )
-                            .Decode((value) => Number(value))
+                            .Decode((value) => BigInt(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
                         ]),
@@ -17966,15 +18540,15 @@ export const apiHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.String({ examples: ['202'], pattern: '^-?\\d+$' }),
+                                (value) => BigInt(value) <= 9223372036854775807n,
+                                () => 'must be <= 9223372036854775807',
                               ),
-                              (value) => Number(value) >= 1,
+                              (value) => BigInt(value) >= 1n,
                               () => 'must be >= 1',
                             ),
                           )
-                            .Decode((value) => Number(value))
+                            .Decode((value) => BigInt(value))
                             .Encode((value) => String(value)),
                           {
                             description:
@@ -17987,15 +18561,20 @@ export const apiHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.String({
+                                  description:
+                                    '明細行のセグメント１タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント１タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント１が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                  examples: ['1'],
+                                  pattern: '^-?\\d+$',
+                                }),
+                                (value) => BigInt(value) <= 9223372036854775807n,
+                                () => 'must be <= 9223372036854775807',
                               ),
-                              (value) => Number(value) >= 1,
+                              (value) => BigInt(value) >= 1n,
                               () => 'must be >= 1',
                             ),
                           )
-                            .Decode((value) => Number(value))
+                            .Decode((value) => BigInt(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
                         ]),
@@ -18005,15 +18584,20 @@ export const apiHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.String({
+                                  description:
+                                    '明細行のセグメント２タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント２タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント２が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                  examples: ['2'],
+                                  pattern: '^-?\\d+$',
+                                }),
+                                (value) => BigInt(value) <= 9223372036854775807n,
+                                () => 'must be <= 9223372036854775807',
                               ),
-                              (value) => Number(value) >= 1,
+                              (value) => BigInt(value) >= 1n,
                               () => 'must be >= 1',
                             ),
                           )
-                            .Decode((value) => Number(value))
+                            .Decode((value) => BigInt(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
                         ]),
@@ -18023,15 +18607,20 @@ export const apiHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.String({
+                                  description:
+                                    '明細行のセグメント３タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント３タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント３が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                  examples: ['3'],
+                                  pattern: '^-?\\d+$',
+                                }),
+                                (value) => BigInt(value) <= 9223372036854775807n,
+                                () => 'must be <= 9223372036854775807',
                               ),
-                              (value) => Number(value) >= 1,
+                              (value) => BigInt(value) >= 1n,
                               () => 'must be >= 1',
                             ),
                           )
-                            .Decode((value) => Number(value))
+                            .Decode((value) => BigInt(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
                         ]),
@@ -18048,30 +18637,40 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '申請経路ID<br>\n<ul>\n    <li>経費申請のステータスを申請中として作成する場合は、必ず指定してください。</li>\n    <li>指定する申請経路IDは、申請経路APIを利用して取得してください。</li>\n    <li>\n        未指定の場合は、基本経路を設定している事業所では基本経路が、基本経路を設定していない事業所では利用可能な申請経路の中から最初の申請経路が自動的に使用されます。\n        <ul>\n           <li>意図しない申請経路を持った経費申請の作成を防ぐために、使用する申請経路IDを指定することを推奨します。</li>\n        </ul>\n    </li>\n    <li>\n        法人スタータープラン、法人スタンダードプラン（および旧法人ベーシックプラン）の事業所では以下のデフォルトで用意された申請経路のみ指定できます\n        <ul>\n        <li>指定なし</li>\n        <li>承認者を指定</li>\n        </ul>\n    </li>\n</ul>\n',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           approver_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '承認者のユーザーID<br>\n「承認者を指定」の経路を申請経路として使用する場合に指定してください。<br>\n指定する承認者のユーザーIDは、申請経路APIを利用して取得してください。\n',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           applicant_group_id: Type.Optional(
@@ -18079,15 +18678,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '申請者の所属部門ID<br>\n「部門役職」の承認ステップを含む申請経路で、申請者がどの所属部門として申請するかを指定します。<br>\n<ul>\n  <li>申請者が複数の部門に所属している場合は必須です。省略すると400エラーになります。</li>\n  <li>申請者の所属部門が1つだけの場合は、省略するとその部門が採用されます。</li>\n</ul>\n',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -18097,15 +18701,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '申請経路の承認部門ID<br>\n1段階目の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -18113,6 +18722,9 @@ export const apiHandler = new Hono()
           draft: Type.Optional(
             Codec(
               Type.String({
+                description:
+                  '経費申請のステータス<br>\nfalseを指定した時は申請中（in_progress）で経費申請を作成します。<br>\ntrueを指定した時は下書き（draft）で経費申請を作成します。<br>\n未指定の時は下書きとみなして経費申請を作成します。\n',
+                examples: ['true'],
                 pattern:
                   '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
               }),
@@ -18124,15 +18736,20 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '親申請ID(法人アドバンスプラン（および旧法人プロフェッショナルプラン）, 法人エンタープライズプラン)<br>\n<ul>\n  <li>承認済みの既存各種申請IDのみ指定可能です。</li>\n  <li>各種申請一覧APIを利用して取得してください。</li>\n  <li>親申請の種別を購買申請にする場合は parent_type に PurchaseRequest を指定してください。</li>\n</ul>\n',
+                    examples: ['2'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           parent_type: Type.Optional(
@@ -18146,45 +18763,60 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      'セグメント１タグID<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           segment_2_tag_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      'セグメント２タグID<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
+                    examples: ['2'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           segment_3_tag_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      'セグメント３タグID<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
+                    examples: ['3'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -18250,15 +18882,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -18270,15 +18902,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -18343,15 +18975,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -18364,15 +18996,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           title: Type.String({
             maxLength: 250,
@@ -18396,15 +19028,20 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '部門ID<br>\n未指定の場合は部門なしで更新されます。<br>\n明細行のtag_assignmentがapplication（申請全体に付与）の明細行にも同じ値が適用されます。',
+                    examples: ['101'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           tag_ids: Type.Optional(
@@ -18412,15 +19049,15 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['202'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               {
                 description:
@@ -18435,15 +19072,20 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description:
+                            '経費申請の申請行ID: 既存申請行を更新する場合に指定します。IDを指定しない申請行は、新規行として扱われ追加されます。また、purchase_linesに含まれない既存の申請行は削除されます。更新後も残したい行は、必ず経費申請の申請行IDを指定してpurchase_linesに含めてください。',
+                          examples: ['1'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 1,
+                      (value) => BigInt(value) >= 1n,
                       () => 'must be >= 1',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                 ),
                 transaction_date: Type.String({
@@ -18454,15 +19096,19 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description: 'ファイルボックス（証憑ファイル）ID',
+                          examples: ['606'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 1,
+                      (value) => BigInt(value) >= 1n,
                       () => 'must be >= 1',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                 ),
                 sub_receipt_ids: Type.Optional(
@@ -18470,15 +19116,15 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({ examples: ['606'], pattern: '^-?\\d+$' }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     {
                       description:
@@ -18489,6 +19135,9 @@ export const apiHandler = new Hono()
                 use_currency: Type.Optional(
                   Codec(
                     Type.String({
+                      description:
+                        '外貨を利用するか<br>\ntrueを指定する場合は、expense_application_purchase_line_currencyも指定してください。事業所の外貨利用設定が無効な場合は400エラーになります。<br>\n更新時、use_currencyを省略した場合は既存の外貨情報が保持されます。falseを指定した場合のみ外貨情報が削除されます。<br>',
+                      examples: ['true'],
                       pattern:
                         '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                     }),
@@ -18503,15 +19152,20 @@ export const apiHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.String({
+                                description:
+                                  '通貨ID。事業所で利用可能な通貨を指定します。存在しない通貨IDを指定すると400エラーになります。',
+                                examples: ['1'],
+                                pattern: '^-?\\d+$',
+                              }),
+                              (value) => BigInt(value) <= 9223372036854775807n,
+                              () => 'must be <= 9223372036854775807',
                             ),
-                            (value) => Number(value) >= 1,
+                            (value) => BigInt(value) >= 1n,
                             () => 'must be >= 1',
                           ),
                         )
-                          .Decode((value) => Number(value))
+                          .Decode((value) => BigInt(value))
                           .Encode((value) => String(value)),
                       ),
                       currency_code: Type.Optional(
@@ -18525,6 +19179,9 @@ export const apiHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.String({
+                              description:
+                                '為替レート（小数点以下4桁まで）。5桁以上を指定すると400エラーになります。',
+                              examples: ['150.25'],
                               pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
                             }),
                             (value) => Number.isFinite(Number(value)),
@@ -18548,15 +19205,20 @@ export const apiHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.String({
+                                description:
+                                  '経費申請の明細行ID: 既存明細行を更新する場合に指定します。IDを指定しない明細行は、新規行として扱われ追加されます。また、expense_application_linesに含まれない既存の明細行は削除されます。更新後も残したい行は、必ず経費申請の明細行IDを指定してexpense_application_linesに含めてください。',
+                                examples: ['1'],
+                                pattern: '^-?\\d+$',
+                              }),
+                              (value) => BigInt(value) <= 9223372036854775807n,
+                              () => 'must be <= 9223372036854775807',
                             ),
-                            (value) => Number(value) >= 1,
+                            (value) => BigInt(value) >= 1n,
                             () => 'must be >= 1',
                           ),
                         )
-                          .Decode((value) => Number(value))
+                          .Decode((value) => BigInt(value))
                           .Encode((value) => String(value)),
                       ),
                       description: Type.Optional(
@@ -18570,34 +19232,40 @@ export const apiHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
-                              ),
-                              (value) => Number(value) >= 0,
+                              Type.String({
+                                description:
+                                  '金額（円）<br>\nuse_currency・exchange_rate・currency_amountをすべて指定した場合は省略できます。省略した場合は、外貨額と為替レートからサーバーが円換算した金額を設定します。指定した場合は、換算額と異なっていても指定した金額がそのまま保存されます（カード手数料などで換算額と実際の申請金額が異なる場合は、実際の金額を指定してください）。<br>\n上記を指定しない場合は、金額を指定してください。',
+                                examples: ['15200'],
+                                pattern: '^-?\\d+$',
+                              }),
+                              (value) => BigInt(value) >= 0n,
                               () => 'must be >= 0',
                             ),
-                            (value) => Number(value) <= 2147483647,
+                            (value) => BigInt(value) <= 2147483647n,
                             () => 'must be <= 2147483647',
                           ),
                         )
-                          .Decode((value) => Number(value))
+                          .Decode((value) => BigInt(value))
                           .Encode((value) => String(value)),
                       ),
                       expense_application_line_template_id: Type.Optional(
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                              (value) => Number.isSafeInteger(Number(value)),
-                              () => 'must be a safe integer',
+                              Type.String({
+                                description:
+                                  '経費科目ID<br>\n申請時（draftにfalseを指定した時）は、経費科目の利用可能範囲（部門・申請者）により、section_idの部門と申請者で利用できない経費科目を指定すると400エラーになります。下書きでは利用可否を検証しません。<br>\n利用可能な経費科目は、経費科目一覧APIのsection_ids[]に部門IDを指定して取得してください。',
+                                examples: ['505'],
+                                pattern: '^-?\\d+$',
+                              }),
+                              (value) => BigInt(value) <= 9223372036854775807n,
+                              () => 'must be <= 9223372036854775807',
                             ),
-                            (value) => Number(value) >= 1,
+                            (value) => BigInt(value) >= 1n,
                             () => 'must be >= 1',
                           ),
                         )
-                          .Decode((value) => Number(value))
+                          .Decode((value) => BigInt(value))
                           .Encode((value) => String(value)),
                       ),
                       expense_application_line_currency_amount: Type.Optional(
@@ -18607,6 +19275,9 @@ export const apiHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.String({
+                                    description:
+                                      '外貨額（小数点以下4桁まで）。5桁以上を指定すると400エラーになります。',
+                                    examples: ['100'],
                                     pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
                                   }),
                                   (value) => Number.isFinite(Number(value)),
@@ -18683,15 +19354,20 @@ export const apiHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.String({
+                                  description:
+                                    '明細行の部門ID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合は部門なしになります。<br>\n存在しない部門や、申請者が利用できない部門を指定すると400エラーになります。',
+                                  examples: ['101'],
+                                  pattern: '^-?\\d+$',
+                                }),
+                                (value) => BigInt(value) <= 9223372036854775807n,
+                                () => 'must be <= 9223372036854775807',
                               ),
-                              (value) => Number(value) >= 1,
+                              (value) => BigInt(value) >= 1n,
                               () => 'must be >= 1',
                             ),
                           )
-                            .Decode((value) => Number(value))
+                            .Decode((value) => BigInt(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
                         ]),
@@ -18701,15 +19377,15 @@ export const apiHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.String({ examples: ['202'], pattern: '^-?\\d+$' }),
+                                (value) => BigInt(value) <= 9223372036854775807n,
+                                () => 'must be <= 9223372036854775807',
                               ),
-                              (value) => Number(value) >= 1,
+                              (value) => BigInt(value) >= 1n,
                               () => 'must be >= 1',
                             ),
                           )
-                            .Decode((value) => Number(value))
+                            .Decode((value) => BigInt(value))
                             .Encode((value) => String(value)),
                           {
                             description:
@@ -18722,15 +19398,20 @@ export const apiHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.String({
+                                  description:
+                                    '明細行のセグメント１タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント１タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント１が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                  examples: ['1'],
+                                  pattern: '^-?\\d+$',
+                                }),
+                                (value) => BigInt(value) <= 9223372036854775807n,
+                                () => 'must be <= 9223372036854775807',
                               ),
-                              (value) => Number(value) >= 1,
+                              (value) => BigInt(value) >= 1n,
                               () => 'must be >= 1',
                             ),
                           )
-                            .Decode((value) => Number(value))
+                            .Decode((value) => BigInt(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
                         ]),
@@ -18740,15 +19421,20 @@ export const apiHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.String({
+                                  description:
+                                    '明細行のセグメント２タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント２タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント２が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                  examples: ['2'],
+                                  pattern: '^-?\\d+$',
+                                }),
+                                (value) => BigInt(value) <= 9223372036854775807n,
+                                () => 'must be <= 9223372036854775807',
                               ),
-                              (value) => Number(value) >= 1,
+                              (value) => BigInt(value) >= 1n,
                               () => 'must be >= 1',
                             ),
                           )
-                            .Decode((value) => Number(value))
+                            .Decode((value) => BigInt(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
                         ]),
@@ -18758,15 +19444,20 @@ export const apiHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.String({
+                                  description:
+                                    '明細行のセグメント３タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント３タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント３が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                  examples: ['3'],
+                                  pattern: '^-?\\d+$',
+                                }),
+                                (value) => BigInt(value) <= 9223372036854775807n,
+                                () => 'must be <= 9223372036854775807',
                               ),
-                              (value) => Number(value) >= 1,
+                              (value) => BigInt(value) >= 1n,
                               () => 'must be >= 1',
                             ),
                           )
-                            .Decode((value) => Number(value))
+                            .Decode((value) => BigInt(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
                         ]),
@@ -18783,30 +19474,40 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '申請経路ID<br>\n<ul>\n    <li>経費申請のステータスを申請中として作成する場合は、必ず指定してください。</li>\n    <li>指定する申請経路IDは、申請経路APIを利用して取得してください。</li>\n    <li>\n        未指定の場合は、基本経路を設定している事業所では基本経路が、基本経路を設定していない事業所では利用可能な申請経路の中から最初の申請経路が自動的に使用されます。\n        <ul>\n          <li>意図しない申請経路を持った経費申請の作成を防ぐために、使用する申請経路IDを指定することを推奨します。</li>\n        </ul>\n    </li>\n    <li>\n        法人スタータープラン、法人スタンダードプラン（および旧法人ベーシックプラン）の事業所では以下のデフォルトで用意された申請経路のみ指定できます\n        <ul>\n        <li>指定なし</li>\n        <li>承認者を指定</li>\n        </ul>\n    </li>\n</ul>\n',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           approver_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '承認者のユーザーID<br>\n指定する承認者のユーザーIDは、申請経路APIを利用して取得してください。\n',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           applicant_group_id: Type.Optional(
@@ -18814,15 +19515,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '申請者の所属部門ID<br>\n「部門役職」の承認ステップを含む申請経路で、申請者がどの所属部門として申請するかを指定します。<br>\n<ul>\n  <li>申請者が複数の部門に所属している場合は必須です。省略すると400エラーになります。</li>\n  <li>申請者の所属部門が1つだけの場合は、省略するとその部門が採用されます。</li>\n</ul>\n',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -18832,15 +19538,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '申請経路の承認部門ID<br>\n1段階目の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -18848,6 +19559,9 @@ export const apiHandler = new Hono()
           draft: Type.Optional(
             Codec(
               Type.String({
+                description:
+                  '経費申請のステータス<br>\nfalseを指定した時は申請中（in_progress）で経費申請を更新します。<br>\ntrueを指定した時は下書き（draft）で経費申請を更新します。<br>\n未指定の時は下書きとみなして経費申請を更新します。\n',
+                examples: ['true'],
                 pattern:
                   '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
               }),
@@ -18860,15 +19574,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '親申請ID(法人アドバンスプラン（および旧法人プロフェッショナルプラン）, 法人エンタープライズプラン)<br>\n<ul>\n  <li>承認済みの既存各種申請IDのみ指定可能です。</li>\n  <li>各種申請一覧APIを利用して取得してください。</li>\n  <li>親申請の種別を購買申請にする場合は parent_type に PurchaseRequest を指定してください。</li>\n  <li>null を指定すると、現在設定されている親申請との関連付けを解除します。</li>\n  <li>キーを指定しない場合、親申請は更新されません（他のフィールドと同じキー未指定=更新なしの挙動）。</li>\n</ul>\n',
+                      examples: ['2'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -18884,45 +19603,60 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      'セグメント１タグID<br>\n未指定の場合はセグメント１タグなしで更新されます。<br>\n明細行のtag_assignmentがapplication（申請全体に付与）の明細行にも同じ値が適用されます。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           segment_2_tag_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      'セグメント２タグID<br>\n未指定の場合はセグメント２タグなしで更新されます。<br>\n明細行のtag_assignmentがapplication（申請全体に付与）の明細行にも同じ値が適用されます。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
+                    examples: ['2'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           segment_3_tag_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      'セグメント３タグID<br>\n未指定の場合はセグメント３タグなしで更新されます。<br>\n明細行のtag_assignmentがapplication（申請全体に付与）の明細行にも同じ値が適用されます。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
+                    examples: ['3'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -18981,15 +19715,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -19001,15 +19735,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -19074,15 +19808,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -19095,15 +19829,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           approval_action: Type.Union(
             [
@@ -19123,47 +19857,57 @@ export const apiHandler = new Hono()
           target_step_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description:
+                    '対象承認ステップID 経費申請の取得APIレスポンス.current_step_idを送信してください。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           target_round: Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 0,
+                Type.String({
+                  description:
+                    '対象round。差し戻し等により申請がstepの最初からやり直しになるとroundの値が増えます。経費申請の取得APIレスポンス.current_roundを送信してください。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
-              (value) => Number(value) <= 2147483647,
+              (value) => BigInt(value) <= 2147483647n,
               () => 'must be <= 2147483647',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           next_approver_id: Type.Optional(
             Type.Union([
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description: '次ステップの承認者のユーザーID',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -19173,15 +19917,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '次ステップの承認部門ID<br>\n次の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -19249,15 +19998,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -19273,29 +20022,34 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           parent_id: Type.Union([
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '各種申請ID\n- 経費申請に関連付ける各種申請IDを指定します\n- 閲覧権限のある承認済みの既存各種申請IDのみ指定ができます\n- 既に経費申請に紐付いている各種申請との関連は解除されます\n- 経費申請に紐付く各種申請を解除する場合はnullを指定してください\n',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
             Type.Null(),
           ]),
@@ -19354,15 +20108,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           search_status: Type.Optional(
             Type.Union([Type.Literal('usable'), Type.Literal('unusable')]),
@@ -19476,15 +20230,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -19496,15 +20250,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -19569,15 +20323,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -19636,15 +20390,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -19656,15 +20410,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -19721,15 +20475,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -19902,52 +20656,48 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           offset: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 100,
+                (value) => BigInt(value) <= 100n,
                 () => 'must be <= 100',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           'section_ids[]': Type.Optional(
@@ -19955,15 +20705,15 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
             ),
           ),
@@ -20023,15 +20773,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           name: Type.String({
             maxLength: 1000,
@@ -20041,47 +20791,58 @@ export const apiHandler = new Hono()
           account_item_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description:
+                    '経費科目に紐付ける勘定科目のID。指定した事業所に存在する勘定科目のIDのみ指定可能です（存在しない場合は400エラー）。勘定科目IDは /account_items のAPIから取得可能です。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           item_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '経費科目に紐付ける品目のID。指定した事業所に存在する品目のIDのみ指定可能です（存在しない場合は400エラー）。勘定科目と品目の紐付けが設定されている事業所では、指定した勘定科目に紐付く品目のみ指定可能です。品目IDは /items のAPIから取得可能です。なお、レスポンスに品目IDは含まれません。',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           tax_code: Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 0,
+                Type.String({
+                  description:
+                    '経費科目に紐付ける税区分コード（税区分のdisplay_categoryがtax_5: 5%表示の税区分, tax_r8: 軽減税率8%表示の税区分に該当するtax_codeのみ利用可能です。それ以外のtax_codeを指定した場合は400エラーになります。税区分のdisplay_categoryは /taxes/companies/{company_id}のAPIから取得可能です。）',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
-              (value) => Number(value) <= 2147483647,
+              (value) => BigInt(value) <= 2147483647n,
               () => 'must be <= 2147483647',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           description: Type.Optional(
             Type.String({
@@ -20101,6 +20862,9 @@ export const apiHandler = new Hono()
           required_receipt: Type.Optional(
             Codec(
               Type.String({
+                description:
+                  '添付ファイルの必須/任意<br>\nfalseを指定した時は申請時の領収書の添付を任意とします。<br>\ntrueを指定した時は申請時の領収書の添付を必須とします。<br>\n未指定の時は申請時の領収書の添付を任意とします。',
+                examples: ['true'],
                 pattern:
                   '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
               }),
@@ -20123,15 +20887,15 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               {
                 maxItems: 500,
@@ -20146,15 +20910,15 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               {
                 maxItems: 500,
@@ -20172,15 +20936,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description:
+                              'カスタム申請項目ID。サーバーが採番し、レスポンスでは常に返します。\n更新時に既存の項目を指す場合だけ指定し、新規に追加する項目では省略します。\n作成時は指定しても無視され、新しいIDが採番されます。取得した経費科目の内容をそのまま送ると、その内容をコピーした経費科目を作成できます。\n経費科目の更新で経費科目が作り直されると振り直されるため、項目を安定して識別する用途にはkeyを使ってください。',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                   ),
                   key: Type.String({
@@ -20217,6 +20986,9 @@ export const apiHandler = new Hono()
                   ),
                   required: Codec(
                     Type.String({
+                      description:
+                        '経費申請の作成時にこの項目の入力を必須にするかどうか (true: 必須, false: 任意)',
+                      examples: ['true'],
                       pattern:
                         '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                     }),
@@ -20276,6 +21048,9 @@ export const apiHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.String({
+                                description:
+                                  '金額計算式から参照されたときの評価値。計算に使わない選択肢はnull',
+                                examples: ['100'],
                                 pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
                               }),
                               (value) => Number.isFinite(Number(value)),
@@ -20328,15 +21103,19 @@ export const apiHandler = new Hono()
                     fixed_amount: Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: '固定金額 (1以上の整数)',
+                            examples: ['1200'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                   },
                   {
@@ -20382,15 +21161,15 @@ export const apiHandler = new Hono()
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                          (value) => Number.isSafeInteger(Number(value)),
-                                          () => 'must be a safe integer',
+                                          Type.String({ pattern: '^-?\\d+$' }),
+                                          (value) => BigInt(value) <= 9223372036854775807n,
+                                          () => 'must be <= 9223372036854775807',
                                         ),
-                                        (value) => Number(value) >= 1,
+                                        (value) => BigInt(value) >= 1n,
                                         () => 'must be >= 1',
                                       ),
                                     )
-                                      .Decode((value) => Number(value))
+                                      .Decode((value) => BigInt(value))
                                       .Encode((value) => String(value)),
                                     {
                                       minItems: 1,
@@ -20527,15 +21306,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -20547,15 +21326,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -20620,15 +21399,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -20641,15 +21420,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           name: Type.String({
             maxLength: 1000,
@@ -20659,47 +21438,58 @@ export const apiHandler = new Hono()
           account_item_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description:
+                    '経費科目に紐付ける勘定科目のID。指定した事業所に存在する勘定科目のIDのみ指定可能です（存在しない場合は400エラー）。勘定科目IDは /account_items のAPIから取得可能です。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           item_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '経費科目に紐付ける品目のID。指定した事業所に存在する品目のIDのみ指定可能です（存在しない場合は400エラー）。勘定科目と品目の紐付けが設定されている事業所では、指定した勘定科目に紐付く品目のみ指定可能です。品目IDは /items のAPIから取得可能です。なお、レスポンスに品目IDは含まれません。',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           tax_code: Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 0,
+                Type.String({
+                  description:
+                    '経費科目に紐付ける税区分コード（税区分のdisplay_categoryがtax_5: 5%表示の税区分, tax_r8: 軽減税率8%表示の税区分に該当するtax_codeのみ利用可能です。それ以外のtax_codeを指定した場合は400エラーになります。税区分のdisplay_categoryは /taxes/companies/{company_id}のAPIから取得可能です。）',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
-              (value) => Number(value) <= 2147483647,
+              (value) => BigInt(value) <= 2147483647n,
               () => 'must be <= 2147483647',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           description: Type.Optional(
             Type.String({
@@ -20719,6 +21509,9 @@ export const apiHandler = new Hono()
           required_receipt: Type.Optional(
             Codec(
               Type.String({
+                description:
+                  '添付ファイルの必須/任意<br>\nfalseを指定した時は申請時の領収書の添付を任意とします。<br>\ntrueを指定した時は申請時の領収書の添付を必須とします。<br>\n未指定の時は申請時の領収書の添付を任意とします。',
+                examples: ['true'],
                 pattern:
                   '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
               }),
@@ -20741,15 +21534,15 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               {
                 maxItems: 500,
@@ -20764,15 +21557,15 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               {
                 maxItems: 500,
@@ -20790,15 +21583,20 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description:
+                              'カスタム申請項目ID。サーバーが採番し、レスポンスでは常に返します。\n更新時に既存の項目を指す場合だけ指定し、新規に追加する項目では省略します。\n作成時は指定しても無視され、新しいIDが採番されます。取得した経費科目の内容をそのまま送ると、その内容をコピーした経費科目を作成できます。\n経費科目の更新で経費科目が作り直されると振り直されるため、項目を安定して識別する用途にはkeyを使ってください。',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                   ),
                   key: Type.String({
@@ -20835,6 +21633,9 @@ export const apiHandler = new Hono()
                   ),
                   required: Codec(
                     Type.String({
+                      description:
+                        '経費申請の作成時にこの項目の入力を必須にするかどうか (true: 必須, false: 任意)',
+                      examples: ['true'],
                       pattern:
                         '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                     }),
@@ -20894,6 +21695,9 @@ export const apiHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.String({
+                                description:
+                                  '金額計算式から参照されたときの評価値。計算に使わない選択肢はnull',
+                                examples: ['100'],
                                 pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
                               }),
                               (value) => Number.isFinite(Number(value)),
@@ -20946,15 +21750,19 @@ export const apiHandler = new Hono()
                     fixed_amount: Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: '固定金額 (1以上の整数)',
+                            examples: ['1200'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                   },
                   {
@@ -21000,15 +21808,15 @@ export const apiHandler = new Hono()
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                          (value) => Number.isSafeInteger(Number(value)),
-                                          () => 'must be a safe integer',
+                                          Type.String({ pattern: '^-?\\d+$' }),
+                                          (value) => BigInt(value) <= 9223372036854775807n,
+                                          () => 'must be <= 9223372036854775807',
                                         ),
-                                        (value) => Number(value) >= 1,
+                                        (value) => BigInt(value) >= 1n,
                                         () => 'must be >= 1',
                                       ),
                                     )
-                                      .Decode((value) => Number(value))
+                                      .Decode((value) => BigInt(value))
                                       .Encode((value) => String(value)),
                                     {
                                       minItems: 1,
@@ -21138,15 +21946,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -21158,15 +21966,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -21223,15 +22031,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           status: Type.Optional(
             Type.Union([
@@ -21254,15 +22062,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           title: Type.Optional(Type.String({ maxLength: 250 })),
@@ -21270,83 +22078,75 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           approver_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           min_amount: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 0,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 2147483647,
+                (value) => BigInt(value) <= 2147483647n,
                 () => 'must be <= 2147483647',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           max_amount: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 0,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 2147483647,
+                (value) => BigInt(value) <= 2147483647n,
                 () => 'must be <= 2147483647',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_code: Type.Optional(Type.String()),
@@ -21366,15 +22166,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           partner_name: Type.Optional(Type.String()),
@@ -21382,15 +22182,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           observing: Type.Optional(
@@ -21401,37 +22201,33 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 500,
+                (value) => BigInt(value) <= 500n,
                 () => 'must be <= 500',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -21490,15 +22286,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           title: Type.String({
             description: '申請タイトル（250文字以内）',
@@ -21538,34 +22334,40 @@ export const apiHandler = new Hono()
               amount: Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
-                    ),
-                    (value) => Number(value) >= 0,
+                    Type.String({
+                      description:
+                        '金額（円、税込）。申請中 (draft=false) で作成する場合は0より大きい値を指定してください。',
+                      examples: ['30000'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) >= 0n,
                     () => 'must be >= 0',
                   ),
-                  (value) => Number(value) <= 99999999999,
+                  (value) => BigInt(value) <= 99999999999n,
                   () => 'must be <= 99999999999',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               account_item_id: Type.Optional(
                 Type.Union([
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description:
+                            '勘定科目ID（`/api/1/account_items` のレスポンス id で取得できます）',
+                          examples: ['1'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 1,
+                      (value) => BigInt(value) >= 1n,
                       () => 'must be >= 1',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                   Type.Null(),
                 ]),
@@ -21574,49 +22376,58 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
-                      ),
-                      (value) => Number(value) >= 0,
+                      Type.String({
+                        description:
+                          '税区分コード\n勘定科目IDを指定する場合は必須です。税区分コードは `/api/1/taxes/codes` で取得できます。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) >= 0n,
                       () => 'must be >= 0',
                     ),
-                    (value) => Number(value) <= 2147483647,
+                    (value) => BigInt(value) <= 2147483647n,
                     () => 'must be <= 2147483647',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               item_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: '品目ID（`/api/1/items` のレスポンス id で取得できます）',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               section_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: '部門ID（`/api/1/sections` のレスポンス id で取得できます）',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               tag_ids: Type.Optional(
@@ -21624,15 +22435,15 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({ pattern: '^-?\\d+$' }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 1,
+                      (value) => BigInt(value) >= 1n,
                       () => 'must be >= 1',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                   {
                     description:
@@ -21645,45 +22456,60 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント１タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント１が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_2_tag_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント２タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント２が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_3_tag_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント３タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント３が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
             }),
@@ -21696,44 +22522,59 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '承認者のユーザーID\n「承認者を指定」の申請経路 (resource_type: `selected_user`) を利用する場合に指定してください。\n指定する承認者のユーザーIDは、申請経路取得API (`/api/1/approval_flow_routes`) のレスポンス steps[].users_ids から取得できます。',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           approval_flow_route_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description:
+                    '申請経路ID\n指定する申請経路IDは、申請経路一覧API (`/api/1/approval_flow_routes`) のレスポンス id から取得してください。\nusages に `PaymentRequest` を含む申請経路のみ利用可能です。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           applicant_group_id: Type.Optional(
             Type.Union([
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '申請者の所属部門ID<br>\n「部門役職」の承認ステップを含む申請経路で、申請者がどの所属部門として申請するかを指定します。<br>\n<ul>\n  <li>申請者が複数の部門に所属している場合は必須です。省略すると400エラーになります。</li>\n  <li>申請者の所属部門が1つだけの場合は、省略するとその部門が採用されます。</li>\n</ul>\n',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -21743,15 +22584,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '申請経路の承認部門ID<br>\n1段階目の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -21761,15 +22607,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '親申請ID\n法人エンタープライズプラン、法人アドバンスプラン（および旧法人プロフェッショナルプラン）で利用できます。\n承認済みの既存各種申請IDまたは購買申請IDのみ指定可能です（各種申請一覧API `/api/1/approval_requests`、購買申請一覧API `/api/1/purchase_requests` で取得できます）。\n親申請の種別を購買申請にする場合は parent_type に `PurchaseRequest` を指定してください。',
+                      examples: ['2'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -21786,6 +22637,9 @@ export const apiHandler = new Hono()
           ),
           draft: Codec(
             Type.String({
+              description:
+                '支払依頼のステータス\n* `true` - 下書き (draft) で支払依頼を作成します\n* `false` - 申請中 (in_progress) で支払依頼を作成します',
+              examples: ['true'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -21804,15 +22658,15 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               {
                 description:
@@ -21851,15 +22705,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '支払先の取引先ID（`/api/1/partners` のレスポンス id で取得できます）',
+                      examples: ['201'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -22031,15 +22890,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -22051,15 +22910,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -22124,15 +22983,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -22144,12 +23003,16 @@ export const apiHandler = new Hono()
         Type.Object({
           company_id: Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           title: Type.String({
             description:
@@ -22175,15 +23038,20 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          '支払依頼の項目行ID\n既存項目行を更新する場合に指定します。ID を指定しない項目行は新規行として追加されます。\npayment_request_lines に含まれない既存の項目行は削除されます。更新後も残したい行は、必ず支払依頼の項目行 ID を指定して payment_request_lines に含めてください。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               line_type: Type.Optional(
@@ -22206,34 +23074,40 @@ export const apiHandler = new Hono()
               amount: Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
-                    ),
-                    (value) => Number(value) >= 0,
+                    Type.String({
+                      description:
+                        '金額（円、税込）。申請中 (draft=false) で更新する場合は0より大きい値を指定してください。',
+                      examples: ['30000'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) >= 0n,
                     () => 'must be >= 0',
                   ),
-                  (value) => Number(value) <= 99999999999,
+                  (value) => BigInt(value) <= 99999999999n,
                   () => 'must be <= 99999999999',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               account_item_id: Type.Optional(
                 Type.Union([
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description:
+                            '勘定科目ID（`/api/1/account_items` のレスポンス id で取得できます）',
+                          examples: ['1'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 1,
+                      (value) => BigInt(value) >= 1n,
                       () => 'must be >= 1',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                   Type.Null(),
                 ]),
@@ -22242,49 +23116,58 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
-                      ),
-                      (value) => Number(value) >= 0,
+                      Type.String({
+                        description:
+                          '税区分コード\n勘定科目IDを指定する場合は必須です。税区分コードは `/api/1/taxes/codes` で取得できます。',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) >= 0n,
                       () => 'must be >= 0',
                     ),
-                    (value) => Number(value) <= 2147483647,
+                    (value) => BigInt(value) <= 2147483647n,
                     () => 'must be <= 2147483647',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               item_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: '品目ID（`/api/1/items` のレスポンス id で取得できます）',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               section_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: '部門ID（`/api/1/sections` のレスポンス id で取得できます）',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               tag_ids: Type.Optional(
@@ -22292,15 +23175,15 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({ pattern: '^-?\\d+$' }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 1,
+                      (value) => BigInt(value) >= 1n,
                       () => 'must be >= 1',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                   {
                     description:
@@ -22313,45 +23196,60 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント１タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント１が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_2_tag_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント２タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント２が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               segment_3_tag_id: Type.Optional(
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description:
+                          'セグメント３タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント３が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
             }),
@@ -22364,44 +23262,59 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description:
+                      '承認者のユーザーID\n「承認者を指定」の申請経路 (resource_type: `selected_user`) を利用する場合に指定してください。\n指定する承認者のユーザーIDは、申請経路取得API (`/api/1/approval_flow_routes`) のレスポンス steps[].users_ids から取得できます。\n申請中 (in_progress) の支払依頼に対しては更新できません。下書き状態もしくは差戻し状態の場合のみ有効です。',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           approval_flow_route_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description:
+                    '申請経路ID\n指定する申請経路IDは、申請経路一覧API (`/api/1/approval_flow_routes`) のレスポンス id から取得してください。\nusages に `PaymentRequest` を含む申請経路のみ利用可能です。\n申請中 (in_progress) の支払依頼に対しては更新できません。下書き状態もしくは差戻し状態の場合のみ有効です。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           applicant_group_id: Type.Optional(
             Type.Union([
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '申請者の所属部門ID<br>\n「部門役職」の承認ステップを含む申請経路で、申請者がどの所属部門として申請するかを指定します。<br>\n<ul>\n  <li>申請者が複数の部門に所属している場合は必須です。省略すると400エラーになります。</li>\n  <li>申請者の所属部門が1つだけの場合は、省略するとその部門が採用されます。</li>\n</ul>\n',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -22411,15 +23324,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '申請経路の承認部門ID<br>\n1段階目の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -22429,15 +23347,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '親申請ID\n法人エンタープライズプラン、法人アドバンスプラン（および旧法人プロフェッショナルプラン）で利用できます。\n承認済みの既存各種申請IDまたは購買申請IDのみ指定可能です（各種申請一覧API `/api/1/approval_requests`、購買申請一覧API `/api/1/purchase_requests` で取得できます）。\n* 親申請の種別を購買申請にする場合は parent_type に `PurchaseRequest` を指定してください。\n* `null` を指定すると、現在設定されている親申請との関連付けを解除します。\n* キーを指定しない場合、親申請は更新されません。\n* 親申請の更新には、申請フォームの設定で申請者（申請中の場合は承認者）による親申請の変更が許可されている必要があります。',
+                      examples: ['2'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -22454,6 +23377,9 @@ export const apiHandler = new Hono()
           ),
           draft: Codec(
             Type.String({
+              description:
+                '支払依頼のステータス\n* `true` - 下書き (draft) で支払依頼を更新します\n* `false` - 申請中 (in_progress) で支払依頼を更新します',
+              examples: ['true'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -22472,15 +23398,15 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               {
                 description:
@@ -22519,15 +23445,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '支払先の取引先ID（`/api/1/partners` のレスポンス id で取得できます）',
+                      examples: ['201'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -22692,15 +23623,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -22712,15 +23643,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -22785,15 +23716,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -22806,15 +23737,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           approval_action: Type.Union(
             [
@@ -22834,47 +23765,58 @@ export const apiHandler = new Hono()
           target_step_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description:
+                    '対象承認ステップID。支払依頼の取得API (`GET /api/1/payment_requests/{id}`) のレスポンス current_step_id を送信してください。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           target_round: Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 0,
+                Type.String({
+                  description:
+                    '対象 round。支払依頼の取得API (`GET /api/1/payment_requests/{id}`) のレスポンス current_round を送信してください。\n差し戻し等により申請が step の最初からやり直しになると round の値が増えます。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
-              (value) => Number(value) <= 2147483647,
+              (value) => BigInt(value) <= 2147483647n,
               () => 'must be <= 2147483647',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           next_approver_id: Type.Optional(
             Type.Union([
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '次ステップの承認者のユーザーID\n次の承認ステップが「申請時にメンバー指定」(resource_type: `selected_user`) の場合に、承認させるユーザーを指定してください。\n該当しない場合は null を指定するか省略できます。',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -22884,15 +23826,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '次ステップの承認部門ID<br>\n次の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -22960,15 +23907,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           status: Type.Optional(
             Type.Union([
@@ -22983,15 +23930,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           title: Type.Optional(Type.String()),
@@ -22999,15 +23946,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_application_date: Type.Optional(Type.String()),
@@ -23016,15 +23963,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           min_amount: Type.Optional(
@@ -23032,18 +23979,18 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= -9223372036854776000,
-                  () => 'must be >= -9223372036854776000',
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           max_amount: Type.Optional(
@@ -23051,71 +23998,63 @@ export const apiHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= -9223372036854776000,
-                  () => 'must be >= -9223372036854776000',
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           approver_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           offset: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 0,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 2147483647,
+                (value) => BigInt(value) <= 2147483647n,
                 () => 'must be <= 2147483647',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 500,
+                (value) => BigInt(value) <= 500n,
                 () => 'must be <= 500',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -23182,15 +24121,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           application_date: Type.Optional(
             Type.String({
@@ -23201,42 +24140,50 @@ export const apiHandler = new Hono()
           approval_flow_route_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '申請経路ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           form_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description: '申請フォームID',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           approver_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description: '承認者のユーザーID',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           applicant_group_id: Type.Optional(
@@ -23244,15 +24191,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '申請者の所属部門ID<br>\n「部門役職」の承認ステップを含む申請経路で、申請者がどの所属部門として申請するかを指定します。<br>\n<ul>\n  <li>申請者が複数の部門に所属している場合は必須です。省略すると400エラーになります。</li>\n  <li>申請者の所属部門が1つだけの場合は、省略するとその部門が採用されます。</li>\n</ul>\n',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -23262,21 +24214,29 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '申請経路の承認部門ID<br>\n1段階目の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
           ),
           draft: Codec(
             Type.String({
+              description:
+                '各種申請のステータス<br>\nfalseを指定した時は申請中（in_progress）で各種申請を作成します。<br>\ntrueを指定した時は下書き（draft）で各種申請を作成します。\n',
+              examples: ['true'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -23287,15 +24247,19 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description: '親申請ID(既存各種申請IDのみ指定可能です。)',
+                    examples: ['2'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           request_items: Type.Array(
@@ -23304,15 +24268,15 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({ description: '項目ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               type: Type.Optional(
@@ -23403,15 +24367,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -23423,15 +24387,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -23496,15 +24460,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -23517,15 +24481,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           application_date: Type.Optional(
             Type.String({
@@ -23536,29 +24500,33 @@ export const apiHandler = new Hono()
           approval_flow_route_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '申請経路ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           approver_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({
+                    description: '承認者のユーザーID',
+                    examples: ['1'],
+                    pattern: '^-?\\d+$',
+                  }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           applicant_group_id: Type.Optional(
@@ -23566,15 +24534,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '申請者の所属部門ID<br>\n「部門役職」の承認ステップを含む申請経路で、申請者がどの所属部門として申請するかを指定します。<br>\n<ul>\n  <li>申請者が複数の部門に所属している場合は必須です。省略すると400エラーになります。</li>\n  <li>申請者の所属部門が1つだけの場合は、省略するとその部門が採用されます。</li>\n</ul>\n',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -23584,21 +24557,29 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '申請経路の承認部門ID<br>\n1段階目の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
           ),
           draft: Codec(
             Type.String({
+              description:
+                '各種申請のステータス<br>\nfalseを指定した時は申請中（in_progress）で各種申請を更新します。<br>\ntrueを指定した時は下書き（draft）で各種申請を更新します。\n',
+              examples: ['true'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -23611,15 +24592,15 @@ export const apiHandler = new Hono()
                 Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({ description: '項目ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               type: Type.Optional(
@@ -23703,15 +24684,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -23723,15 +24704,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -23796,15 +24777,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -23817,15 +24798,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           approval_action: Type.Union(
             [
@@ -23845,21 +24826,31 @@ export const apiHandler = new Hono()
           target_step_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description:
+                    '対象承認ステップID 各種申請の取得APIレスポンス.current_step_idを送信してください。',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           target_round: Codec(
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      '対象round。差し戻し等により申請がstepの最初からやり直しになるとroundの値が増えます。各種申請の取得APIレスポンス.current_roundを送信してください。',
+                    examples: ['1'],
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -23877,15 +24868,19 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description: '次ステップの承認者のユーザーID',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -23895,15 +24890,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '次ステップの承認部門ID<br>\n次の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -23971,15 +24971,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -24044,15 +25044,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -24064,15 +25064,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -24137,48 +25137,44 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 500,
+                (value) => BigInt(value) <= 500n,
                 () => 'must be <= 500',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           offset: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -24244,28 +25240,32 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           purchase_request_form_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description: '購買申請の申請フォームID',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           status: Type.Union([Type.Literal('draft'), Type.Literal('in_progress')], {
             description:
@@ -24277,15 +25277,19 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description: '申請者グループID',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -24319,15 +25323,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '申請経路ID（申請フォーム詳細の取得APIのレスポンスの flow_routes の id を指定してください。申請経路一覧の取得API /api/1/approval_flow_routes のレスポンスの id とは異なる値です）',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -24337,15 +25346,19 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description: '申請経路の承認者ユーザーID',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -24355,15 +25368,19 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description: '申請経路の承認グループID',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -24373,15 +25390,15 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               { description: '閲覧者のユーザーID' },
             ),
@@ -24391,15 +25408,15 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ description: '親申請ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -24415,15 +25432,19 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description: '再決裁元の購買申請ID',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -24435,25 +25456,33 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description: '行番号',
+                          examples: ['0'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 0,
+                      (value) => BigInt(value) >= 0n,
                       () => 'must be >= 0',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                 ),
                 amount: Codec(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.Refine(
+                      Type.String({ description: '金額', examples: ['1000'], pattern: '^-?\\d+$' }),
+                      (value) => BigInt(value) >= -9223372036854775808n,
+                      () => 'must be >= -9223372036854775808',
+                    ),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
                 content: Type.Optional(
                   Type.String({ description: '内容', examples: ['備品購入'] }),
@@ -24468,15 +25497,15 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     { description: 'ファイルボックス（証憑ファイル）ID（配列）' },
                   ),
@@ -24487,30 +25516,34 @@ export const apiHandler = new Hono()
                       field_id: Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.String({
+                              description: 'ファイル添付項目ID',
+                              examples: ['1'],
+                              pattern: '^-?\\d+$',
+                            }),
+                            (value) => BigInt(value) <= 9223372036854775807n,
+                            () => 'must be <= 9223372036854775807',
                           ),
-                          (value) => Number(value) >= 1,
+                          (value) => BigInt(value) >= 1n,
                           () => 'must be >= 1',
                         ),
                       )
-                        .Decode((value) => Number(value))
+                        .Decode((value) => BigInt(value))
                         .Encode((value) => String(value)),
                       receipt_ids: Type.Optional(
                         Type.Array(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                                (value) => BigInt(value) <= 9223372036854775807n,
+                                () => 'must be <= 9223372036854775807',
                               ),
-                              (value) => Number(value) >= 1,
+                              (value) => BigInt(value) >= 1n,
                               () => 'must be >= 1',
                             ),
                           )
-                            .Decode((value) => Number(value))
+                            .Decode((value) => BigInt(value))
                             .Encode((value) => String(value)),
                           { description: 'ファイルボックス（証憑ファイル）ID（配列）' },
                         ),
@@ -24524,15 +25557,19 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: '部門ID',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -24542,15 +25579,19 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: '取引先ID',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -24560,15 +25601,19 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: '品目ID',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -24578,15 +25623,15 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     { description: 'メモタグID（配列）' },
                   ),
@@ -24596,15 +25641,19 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: 'セグメント1タグID',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -24614,15 +25663,19 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: 'セグメント2タグID',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -24632,15 +25685,19 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: 'セグメント3タグID',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -24674,29 +25731,37 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description: 'カスタム項目値ID',
+                          examples: ['1'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 1,
+                      (value) => BigInt(value) >= 1n,
                       () => 'must be >= 1',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                 ),
                 custom_form_part_id: Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: 'カスタムフォーム項目ID',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
                 json_value: Type.Optional(
                   Type.Object(
@@ -24749,6 +25814,7 @@ export const apiHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.String({
+                                description: '数値',
                                 pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
                               }),
                               (value) => Number.isFinite(Number(value)),
@@ -24839,15 +25905,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -24859,15 +25925,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -24931,15 +25997,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -24952,28 +26018,32 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           purchase_request_form_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description: '購買申請の申請フォームID',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           status: Type.Union([Type.Literal('draft'), Type.Literal('in_progress')], {
             description:
@@ -24985,15 +26055,19 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description: '申請者グループID',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -25024,15 +26098,20 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description:
+                        '申請経路ID（申請フォーム詳細の取得APIのレスポンスの flow_routes の id を指定してください。申請経路一覧の取得API /api/1/approval_flow_routes のレスポンスの id とは異なる値です）',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -25042,15 +26121,19 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description: '申請経路の承認者ユーザーID',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -25060,15 +26143,19 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description: '申請経路の承認グループID',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -25080,40 +26167,52 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description: '購買申請の項目行ID（新規行の場合は指定しない）',
+                          examples: ['1'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 1,
+                      (value) => BigInt(value) >= 1n,
                       () => 'must be >= 1',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                 ),
                 line_order: Type.Optional(
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description: '行番号',
+                          examples: ['0'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 0,
+                      (value) => BigInt(value) >= 0n,
                       () => 'must be >= 0',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                 ),
                 amount: Codec(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.Refine(
+                      Type.String({ description: '金額', examples: ['1000'], pattern: '^-?\\d+$' }),
+                      (value) => BigInt(value) >= -9223372036854775808n,
+                      () => 'must be >= -9223372036854775808',
+                    ),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
                 content: Type.Optional(
                   Type.String({ description: '内容', examples: ['備品購入'] }),
@@ -25128,15 +26227,15 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     { description: 'ファイルボックス（証憑ファイル）ID（配列）' },
                   ),
@@ -25147,30 +26246,34 @@ export const apiHandler = new Hono()
                       field_id: Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                            (value) => Number.isSafeInteger(Number(value)),
-                            () => 'must be a safe integer',
+                            Type.String({
+                              description: 'ファイル添付項目ID',
+                              examples: ['1'],
+                              pattern: '^-?\\d+$',
+                            }),
+                            (value) => BigInt(value) <= 9223372036854775807n,
+                            () => 'must be <= 9223372036854775807',
                           ),
-                          (value) => Number(value) >= 1,
+                          (value) => BigInt(value) >= 1n,
                           () => 'must be >= 1',
                         ),
                       )
-                        .Decode((value) => Number(value))
+                        .Decode((value) => BigInt(value))
                         .Encode((value) => String(value)),
                       receipt_ids: Type.Optional(
                         Type.Array(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                                (value) => Number.isSafeInteger(Number(value)),
-                                () => 'must be a safe integer',
+                                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                                (value) => BigInt(value) <= 9223372036854775807n,
+                                () => 'must be <= 9223372036854775807',
                               ),
-                              (value) => Number(value) >= 1,
+                              (value) => BigInt(value) >= 1n,
                               () => 'must be >= 1',
                             ),
                           )
-                            .Decode((value) => Number(value))
+                            .Decode((value) => BigInt(value))
                             .Encode((value) => String(value)),
                           { description: 'ファイルボックス（証憑ファイル）ID（配列）' },
                         ),
@@ -25184,15 +26287,19 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: '部門ID',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -25202,15 +26309,19 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: '取引先ID',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -25220,15 +26331,19 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: '品目ID',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -25238,15 +26353,15 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     { description: 'メモタグID（配列）' },
                   ),
@@ -25256,15 +26371,19 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: 'セグメント1タグID',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -25274,15 +26393,19 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: 'セグメント2タグID',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -25292,15 +26415,19 @@ export const apiHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                          (value) => Number.isSafeInteger(Number(value)),
-                          () => 'must be a safe integer',
+                          Type.String({
+                            description: 'セグメント3タグID',
+                            examples: ['1'],
+                            pattern: '^-?\\d+$',
+                          }),
+                          (value) => BigInt(value) <= 9223372036854775807n,
+                          () => 'must be <= 9223372036854775807',
                         ),
-                        (value) => Number(value) >= 1,
+                        (value) => BigInt(value) >= 1n,
                         () => 'must be >= 1',
                       ),
                     )
-                      .Decode((value) => Number(value))
+                      .Decode((value) => BigInt(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
                   ]),
@@ -25334,29 +26461,37 @@ export const apiHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                        (value) => Number.isSafeInteger(Number(value)),
-                        () => 'must be a safe integer',
+                        Type.String({
+                          description: 'カスタム項目値ID',
+                          examples: ['1'],
+                          pattern: '^-?\\d+$',
+                        }),
+                        (value) => BigInt(value) <= 9223372036854775807n,
+                        () => 'must be <= 9223372036854775807',
                       ),
-                      (value) => Number(value) >= 1,
+                      (value) => BigInt(value) >= 1n,
                       () => 'must be >= 1',
                     ),
                   )
-                    .Decode((value) => Number(value))
+                    .Decode((value) => BigInt(value))
                     .Encode((value) => String(value)),
                 ),
                 custom_form_part_id: Codec(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                      (value) => Number.isSafeInteger(Number(value)),
-                      () => 'must be a safe integer',
+                      Type.String({
+                        description: 'カスタムフォーム項目ID',
+                        examples: ['1'],
+                        pattern: '^-?\\d+$',
+                      }),
+                      (value) => BigInt(value) <= 9223372036854775807n,
+                      () => 'must be <= 9223372036854775807',
                     ),
-                    (value) => Number(value) >= 1,
+                    (value) => BigInt(value) >= 1n,
                     () => 'must be >= 1',
                   ),
                 )
-                  .Decode((value) => Number(value))
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
                 json_value: Type.Optional(
                   Type.Object(
@@ -25409,6 +26544,7 @@ export const apiHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.String({
+                                description: '数値',
                                 pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
                               }),
                               (value) => Number.isFinite(Number(value)),
@@ -25492,15 +26628,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -25512,15 +26648,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -25577,15 +26713,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           status: Type.Optional(
             Type.Union([Type.Literal('draft'), Type.Literal('active'), Type.Literal('deleted')]),
@@ -25594,34 +26730,30 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 500,
+                (value) => BigInt(value) <= 500n,
                 () => 'must be <= 500',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           offset: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -25687,15 +26819,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -25707,15 +26839,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -25780,15 +26912,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -25801,15 +26933,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ description: '事業所ID', examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           do_action: Type.Union(
             [
@@ -25829,15 +26961,19 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description: '次の承認ステップの承認者のユーザーID',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -25847,15 +26983,19 @@ export const apiHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({
+                      description: '次の承認ステップの承認グループID',
+                      examples: ['1'],
+                      pattern: '^-?\\d+$',
+                    }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 1,
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
               )
-                .Decode((value) => Number(value))
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
               Type.Null(),
             ]),
@@ -25931,15 +27071,15 @@ export const apiHandler = new Hono()
           purchase_request_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -25951,15 +27091,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -26024,29 +27164,29 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           included_user_id: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           usage: Type.Optional(
@@ -26062,15 +27202,15 @@ export const apiHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 1,
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -26136,15 +27276,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -26156,15 +27296,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -26229,19 +27369,15 @@ export const apiHandler = new Hono()
           segment_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 3,
+              (value) => BigInt(value) <= 3n,
               () => 'must be <= 3',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -26253,52 +27389,48 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           offset: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
+                    Type.String({ examples: ['0'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
                   ),
-                  (value) => Number(value) >= 0,
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ examples: ['20'], pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 500,
+                (value) => BigInt(value) <= 500n,
                 () => 'must be <= 500',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           start_update_date: Type.Optional(Type.String({ examples: ['2026-07-01'] })),
@@ -26356,19 +27488,15 @@ export const apiHandler = new Hono()
           segment_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 3,
+              (value) => BigInt(value) <= 3n,
               () => 'must be <= 3',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -26381,15 +27509,19 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description: 'セグメントタグを作成・更新する対象の事業所ID',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           name: Type.String({
             maxLength: 100,
@@ -26502,32 +27634,28 @@ export const apiHandler = new Hono()
           segment_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 3,
+              (value) => BigInt(value) <= 3n,
               () => 'must be <= 3',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['101'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -26540,15 +27668,19 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({
+                  description: 'セグメントタグを作成・更新する対象の事業所ID',
+                  examples: ['1'],
+                  pattern: '^-?\\d+$',
+                }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           name: Type.String({
             maxLength: 100,
@@ -26656,32 +27788,28 @@ export const apiHandler = new Hono()
           segment_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 3,
+              (value) => BigInt(value) <= 3n,
               () => 'must be <= 3',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['101'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -26693,15 +27821,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -26762,19 +27890,15 @@ export const apiHandler = new Hono()
           segment_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
-                ),
-                (value) => Number(value) >= 1,
+                Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= 1n,
                 () => 'must be >= 1',
               ),
-              (value) => Number(value) <= 3,
+              (value) => BigInt(value) <= 3n,
               () => 'must be <= 3',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -26900,53 +28024,45 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ examples: ['1000001'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           target_date: Type.String({ pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' }),
           offset: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 0,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 0n,
                   () => 'must be >= 0',
                 ),
-                (value) => Number(value) <= 2147483647,
+                (value) => BigInt(value) <= 2147483647n,
                 () => 'must be <= 2147483647',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 200,
+                (value) => BigInt(value) <= 200n,
                 () => 'must be <= 200',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
         }),
@@ -27359,48 +28475,44 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           limit: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '30' }),
-                    (value) => Number.isSafeInteger(Number(value)),
-                    () => 'must be a safe integer',
-                  ),
-                  (value) => Number(value) >= 1,
+                  Type.String({ pattern: '^-?\\d+$', default: '30' }),
+                  (value) => BigInt(value) >= 1n,
                   () => 'must be >= 1',
                 ),
-                (value) => Number(value) <= 100,
+                (value) => BigInt(value) <= 100n,
                 () => 'must be <= 100',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           offset: Type.Optional(
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.String({ pattern: '^-?\\d+$', default: '0' }),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
                 ),
-                (value) => Number(value) >= 0,
+                (value) => BigInt(value) >= 0n,
                 () => 'must be >= 0',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           walletable: Type.Optional(Type.String()),
@@ -27431,100 +28543,136 @@ export const apiHandler = new Hono()
           min_amount: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           max_amount: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           min_priority: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           max_priority: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           min_corrected_wallet_txn_count: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           max_corrected_wallet_txn_count: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           min_corrected_wallet_txn_count_percentage: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           max_corrected_wallet_txn_count_percentage: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           card_label_id: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           entry_side_str: Type.Optional(
@@ -27902,15 +29050,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -28508,15 +29656,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -28528,15 +29676,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -28918,15 +30066,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -28938,15 +30086,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -29228,15 +30376,15 @@ export const apiHandler = new Hono()
           id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -29248,15 +30396,15 @@ export const apiHandler = new Hono()
           company_id: Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 1,
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),

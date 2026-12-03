@@ -16,19 +16,33 @@ export const partnerSdkHandler = new Hono()
     ),
     sValidator(
       'json',
-      type({
-        '[string]': type('string').narrow(
-          (data, ctx) => [...data].length <= 2000 || ctx.mustBe('at most 2000 characters'),
-        ),
-      }).describe('The moderation metadata attached to the message'),
+      type({})
+        .narrow((data) => Object.keys(data).length <= 5)
+        .narrow((data) =>
+          Object.values(data).every((value) =>
+            type('string')
+              .narrow(
+                (data, ctx) => [...data].length <= 2000 || ctx.mustBe('at most 2000 characters'),
+              )
+              .allows(value),
+          ),
+        )
+        .describe('The moderation metadata attached to the message'),
     ),
     sValidator(
       'form',
-      type({
-        '[string]': type('string').narrow(
-          (data, ctx) => [...data].length <= 2000 || ctx.mustBe('at most 2000 characters'),
-        ),
-      }).describe('The moderation metadata attached to the message'),
+      type({})
+        .narrow((data) => Object.keys(data).length <= 5)
+        .narrow((data) =>
+          Object.values(data).every((value) =>
+            type('string')
+              .narrow(
+                (data, ctx) => [...data].length <= 2000 || ctx.mustBe('at most 2000 characters'),
+              )
+              .allows(value),
+          ),
+        )
+        .describe('The moderation metadata attached to the message'),
     ),
     (c) => { throw new Error('Not implemented') },
   )

@@ -12,15 +12,15 @@ export const quotationsHandler = new Hono()
         company_id: Codec(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.String({ pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
-            (value) => Number(value) >= 1,
+            (value) => BigInt(value) >= 1n,
             () => 'must be >= 1',
           ),
         )
-          .Decode((value) => Number(value))
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
         quotation_number: Type.Optional(Type.String({ minLength: 1, maxLength: 255 })),
         subject: Type.Optional(Type.String({ minLength: 1, maxLength: 255 })),
@@ -103,15 +103,15 @@ export const quotationsHandler = new Hono()
         company_id: Codec(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.String({ pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
-            (value) => Number(value) >= 1,
+            (value) => BigInt(value) >= 1n,
             () => 'must be >= 1',
           ),
         )
-          .Decode((value) => Number(value))
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
       }),
     ),
@@ -147,15 +147,15 @@ export const quotationsHandler = new Hono()
         company_id: Codec(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.String({ pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
-            (value) => Number(value) >= 1,
+            (value) => BigInt(value) >= 1n,
             () => 'must be >= 1',
           ),
         )
-          .Decode((value) => Number(value))
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
       }),
     ),

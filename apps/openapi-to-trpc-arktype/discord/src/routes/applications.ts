@@ -111,7 +111,14 @@ export const applicationsRouter = t.router({
           ),
         ).or('null'),
         'integration_types_config?': type(
-          type({ '[string]': type('null').or(ApplicationIntegrationTypeConfigurationSchema) }),
+          type({})
+            .narrow((data) => Object.keys(data).length >= 1)
+            .narrow((data) => Object.keys(data).length <= 2)
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('null').or(ApplicationIntegrationTypeConfigurationSchema).allows(value),
+              ),
+            ),
         ).or('null'),
         'event_webhooks_status?': type('null').or(ApplicationEventWebhooksStatusSchema),
         'event_webhooks_url?': type(
@@ -178,11 +185,20 @@ export const applicationsRouter = t.router({
           .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
           .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
         'name_localizations?': type(
-          type({
-            '[string]': type('string')
-              .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-              .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-          }),
+          type({})
+            .narrow((data) => Object.keys(data).length <= 34)
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+                  )
+                  .narrow(
+                    (data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'),
+                  )
+                  .allows(value),
+              ),
+            ),
         ).or('null'),
         'description?': type(
           type('string').narrow(
@@ -190,13 +206,20 @@ export const applicationsRouter = t.router({
           ),
         ).or('null'),
         'description_localizations?': type(
-          type({
-            '[string]': type('string')
-              .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-              .narrow(
-                (data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length <= 34)
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+                  )
+                  .narrow(
+                    (data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'),
+                  )
+                  .allows(value),
               ),
-          }),
+            ),
         ).or('null'),
         'options?': type(
           type(
@@ -270,11 +293,20 @@ export const applicationsRouter = t.router({
           .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
           .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
         'name_localizations?': type(
-          type({
-            '[string]': type('string')
-              .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-              .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-          }),
+          type({})
+            .narrow((data) => Object.keys(data).length <= 34)
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+                  )
+                  .narrow(
+                    (data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'),
+                  )
+                  .allows(value),
+              ),
+            ),
         ).or('null'),
         'description?': type(
           type('string').narrow(
@@ -282,13 +314,20 @@ export const applicationsRouter = t.router({
           ),
         ).or('null'),
         'description_localizations?': type(
-          type({
-            '[string]': type('string')
-              .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-              .narrow(
-                (data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length <= 34)
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+                  )
+                  .narrow(
+                    (data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'),
+                  )
+                  .allows(value),
               ),
-          }),
+            ),
         ).or('null'),
         'options?': type(
           type(
@@ -477,11 +516,20 @@ export const applicationsRouter = t.router({
           .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
           .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
         'name_localizations?': type(
-          type({
-            '[string]': type('string')
-              .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-              .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-          }),
+          type({})
+            .narrow((data) => Object.keys(data).length <= 34)
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+                  )
+                  .narrow(
+                    (data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'),
+                  )
+                  .allows(value),
+              ),
+            ),
         ).or('null'),
         'description?': type(
           type('string').narrow(
@@ -489,13 +537,20 @@ export const applicationsRouter = t.router({
           ),
         ).or('null'),
         'description_localizations?': type(
-          type({
-            '[string]': type('string')
-              .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-              .narrow(
-                (data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length <= 34)
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+                  )
+                  .narrow(
+                    (data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'),
+                  )
+                  .allows(value),
               ),
-          }),
+            ),
         ).or('null'),
         'options?': type(
           type(
@@ -588,11 +643,20 @@ export const applicationsRouter = t.router({
           .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
           .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
         'name_localizations?': type(
-          type({
-            '[string]': type('string')
-              .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-              .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-          }),
+          type({})
+            .narrow((data) => Object.keys(data).length <= 34)
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+                  )
+                  .narrow(
+                    (data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'),
+                  )
+                  .allows(value),
+              ),
+            ),
         ).or('null'),
         'description?': type(
           type('string').narrow(
@@ -600,13 +664,20 @@ export const applicationsRouter = t.router({
           ),
         ).or('null'),
         'description_localizations?': type(
-          type({
-            '[string]': type('string')
-              .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-              .narrow(
-                (data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length <= 34)
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+                  )
+                  .narrow(
+                    (data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'),
+                  )
+                  .allows(value),
               ),
-          }),
+            ),
         ).or('null'),
         'options?': type(
           type(

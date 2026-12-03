@@ -1367,15 +1367,25 @@ export const ApplicationCommandAttachmentOptionSchema = Schema.Struct({
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 32, {
-            expected: 'a string of at most 32 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 32, {
+                    expected: 'a string of at most 32 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -1390,15 +1400,25 @@ export const ApplicationCommandAttachmentOptionSchema = Schema.Struct({
   ),
   description_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -1479,15 +1499,25 @@ export const ApplicationCommandOptionIntegerChoiceSchema = Schema.Struct({
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -1524,15 +1554,25 @@ export const ApplicationCommandOptionNumberChoiceSchema = Schema.Struct({
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -1569,15 +1609,25 @@ export const ApplicationCommandOptionStringChoiceSchema = Schema.Struct({
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -1632,15 +1682,25 @@ export const ApplicationCommandBooleanOptionSchema = Schema.Struct({
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 32, {
-            expected: 'a string of at most 32 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 32, {
+                    expected: 'a string of at most 32 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -1655,15 +1715,25 @@ export const ApplicationCommandBooleanOptionSchema = Schema.Struct({
   ),
   description_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -1706,15 +1776,25 @@ export const ApplicationCommandChannelOptionSchema = Schema.Struct({
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 32, {
-            expected: 'a string of at most 32 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 32, {
+                    expected: 'a string of at most 32 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -1729,15 +1809,25 @@ export const ApplicationCommandChannelOptionSchema = Schema.Struct({
   ),
   description_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -1784,15 +1874,25 @@ export const ApplicationCommandIntegerOptionSchema = Schema.Struct({
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 32, {
-            expected: 'a string of at most 32 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 32, {
+                    expected: 'a string of at most 32 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -1807,15 +1907,25 @@ export const ApplicationCommandIntegerOptionSchema = Schema.Struct({
   ),
   description_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -1847,15 +1957,25 @@ export const ApplicationCommandMentionableOptionSchema = Schema.Struct({
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 32, {
-            expected: 'a string of at most 32 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 32, {
+                    expected: 'a string of at most 32 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -1870,15 +1990,25 @@ export const ApplicationCommandMentionableOptionSchema = Schema.Struct({
   ),
   description_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -1902,15 +2032,25 @@ export const ApplicationCommandNumberOptionSchema = Schema.Struct({
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 32, {
-            expected: 'a string of at most 32 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 32, {
+                    expected: 'a string of at most 32 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -1925,15 +2065,25 @@ export const ApplicationCommandNumberOptionSchema = Schema.Struct({
   ),
   description_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -1965,15 +2115,25 @@ export const ApplicationCommandRoleOptionSchema = Schema.Struct({
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 32, {
-            expected: 'a string of at most 32 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 32, {
+                    expected: 'a string of at most 32 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -1988,15 +2148,25 @@ export const ApplicationCommandRoleOptionSchema = Schema.Struct({
   ),
   description_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -2020,15 +2190,25 @@ export const ApplicationCommandStringOptionSchema = Schema.Struct({
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 32, {
-            expected: 'a string of at most 32 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 32, {
+                    expected: 'a string of at most 32 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -2043,15 +2223,25 @@ export const ApplicationCommandStringOptionSchema = Schema.Struct({
   ),
   description_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -2099,15 +2289,25 @@ export const ApplicationCommandUserOptionSchema = Schema.Struct({
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 32, {
-            expected: 'a string of at most 32 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 32, {
+                    expected: 'a string of at most 32 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -2122,15 +2322,25 @@ export const ApplicationCommandUserOptionSchema = Schema.Struct({
   ),
   description_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -2154,15 +2364,25 @@ export const ApplicationCommandSubcommandOptionSchema = Schema.Struct({
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 32, {
-            expected: 'a string of at most 32 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 32, {
+                    expected: 'a string of at most 32 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -2177,15 +2397,25 @@ export const ApplicationCommandSubcommandOptionSchema = Schema.Struct({
   ),
   description_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -2226,15 +2456,25 @@ export const ApplicationCommandSubcommandGroupOptionSchema = Schema.Struct({
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 32, {
-            expected: 'a string of at most 32 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 32, {
+                    expected: 'a string of at most 32 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -2249,15 +2489,25 @@ export const ApplicationCommandSubcommandGroupOptionSchema = Schema.Struct({
   ),
   description_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -2338,15 +2588,25 @@ export const ApplicationCommandCreateRequestSchema = Schema.Struct({
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 32, {
-            expected: 'a string of at most 32 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 32, {
+                    expected: 'a string of at most 32 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -2362,15 +2622,25 @@ export const ApplicationCommandCreateRequestSchema = Schema.Struct({
   ),
   description_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -2583,15 +2853,25 @@ export const ApplicationCommandPatchRequestPartialSchema = Schema.Struct({
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 32, {
-            expected: 'a string of at most 32 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 32, {
+                    expected: 'a string of at most 32 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -2607,15 +2887,25 @@ export const ApplicationCommandPatchRequestPartialSchema = Schema.Struct({
   ),
   description_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -2874,15 +3164,25 @@ export const ApplicationCommandUpdateRequestSchema = Schema.Struct({
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 32, {
-            expected: 'a string of at most 32 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 32, {
+                    expected: 'a string of at most 32 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -2898,15 +3198,25 @@ export const ApplicationCommandUpdateRequestSchema = Schema.Struct({
   ),
   description_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 34),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -3118,16 +3428,26 @@ export const ApplicationRoleConnectionsMetadataItemRequestSchema = Schema.Struct
   ),
   name_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.NullOr(
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length >= 1, {
-              expected: 'a string of at least 1 character',
-            }),
-            Schema.makeFilter((input) => [...input].length <= 100, {
-              expected: 'a string of at most 100 characters',
-            }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 1521),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.NullOr(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 1, {
+                      expected: 'a string of at least 1 character',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 100, {
+                      expected: 'a string of at most 100 characters',
+                    }),
+                  ),
+                ),
+              ),
+            )(value),
           ),
         ),
       ),
@@ -3143,16 +3463,26 @@ export const ApplicationRoleConnectionsMetadataItemRequestSchema = Schema.Struct
   ),
   description_localizations: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.NullOr(
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length >= 1, {
-              expected: 'a string of at least 1 character',
-            }),
-            Schema.makeFilter((input) => [...input].length <= 200, {
-              expected: 'a string of at most 200 characters',
-            }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 1521),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.NullOr(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 1, {
+                      expected: 'a string of at least 1 character',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 200, {
+                      expected: 'a string of at most 200 characters',
+                    }),
+                  ),
+                ),
+              ),
+            )(value),
           ),
         ),
       ),
@@ -3262,9 +3592,20 @@ export const ApplicationUpdateFormPartialSchema = Schema.Struct({
   ),
   integration_types_config: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.Union([Schema.Null, ApplicationIntegrationTypeConfigurationSchema]),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 1),
+        Schema.makeFilter((input) => Object.keys(input).length <= 2),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.Union([Schema.Null, ApplicationIntegrationTypeConfigurationSchema]),
+              ),
+            )(value),
+          ),
+        ),
       ),
     ),
   ),
@@ -5649,12 +5990,22 @@ export const BulkLobbyMemberRequestSchema = Schema.Struct({
   id: SnowflakeTypeSchema,
   metadata: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length <= 1024, {
-            expected: 'a string of at most 1024 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 25),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length <= 1024, {
+                    expected: 'a string of at most 1024 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -6465,13 +6816,23 @@ export const CreatePrivateChannelRequestSchema = Schema.Struct({
   ),
   nicks: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.NullOr(
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length <= 152133, {
-              expected: 'a string of at most 152133 characters',
-            }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 1521),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.NullOr(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length <= 152133, {
+                      expected: 'a string of at most 152133 characters',
+                    }),
+                  ),
+                ),
+              ),
+            )(value),
           ),
         ),
       ),
@@ -10319,12 +10680,22 @@ export const LobbyMemberRequestSchema = Schema.Struct({
   id: SnowflakeTypeSchema,
   metadata: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length <= 1024, {
-            expected: 'a string of at most 1024 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 25),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length <= 1024, {
+                    expected: 'a string of at most 1024 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -11842,15 +12213,25 @@ export const UpdateApplicationUserRoleConnectionRequestSchema = Schema.Struct({
   ),
   metadata: Schema.optionalKey(
     Schema.NullOr(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 100, {
-            expected: 'a string of at most 100 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 5),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 1, {
+                    expected: 'a string of at least 1 character',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 100, {
+                    expected: 'a string of at most 100 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),

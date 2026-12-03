@@ -20,7 +20,13 @@ export const browseHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  Type.String({
+                    description:
+                      'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                    examples: ['10'],
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                    default: '20',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -37,7 +43,13 @@ export const browseHandler = new Hono()
         offset: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+              Type.String({
+                description:
+                  'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                examples: ['5'],
+                pattern: '^-?(?:0|[1-9]\\d*)$',
+                default: '0',
+              }),
               (value) => Number.isSafeInteger(Number(value)),
               () => 'must be a safe integer',
             ),
@@ -66,7 +78,13 @@ export const browseHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  Type.String({
+                    description:
+                      'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                    examples: ['10'],
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                    default: '20',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -83,7 +101,13 @@ export const browseHandler = new Hono()
         offset: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+              Type.String({
+                description:
+                  'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                examples: ['5'],
+                pattern: '^-?(?:0|[1-9]\\d*)$',
+                default: '0',
+              }),
               (value) => Number.isSafeInteger(Number(value)),
               () => 'must be a safe integer',
             ),
@@ -141,7 +165,13 @@ export const browseHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  Type.String({
+                    description:
+                      'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                    examples: ['10'],
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                    default: '20',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -158,7 +188,13 @@ export const browseHandler = new Hono()
         offset: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+              Type.String({
+                description:
+                  'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                examples: ['5'],
+                pattern: '^-?(?:0|[1-9]\\d*)$',
+                default: '0',
+              }),
               (value) => Number.isSafeInteger(Number(value)),
               () => 'must be a safe integer',
             ),
@@ -180,7 +216,13 @@ export const browseHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  Type.String({
+                    description:
+                      'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                    examples: ['10'],
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                    default: '20',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -197,7 +239,13 @@ export const browseHandler = new Hono()
         offset: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+              Type.String({
+                description:
+                  'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                examples: ['5'],
+                pattern: '^-?(?:0|[1-9]\\d*)$',
+                default: '0',
+              }),
               (value) => Number.isSafeInteger(Number(value)),
               () => 'must be a safe integer',
             ),

@@ -128,7 +128,7 @@ export const postBusinesses = os
   .input(
     z.intersection(
       z.intersection(WithCompanyIdSchema, BusinessRequestBaseSchema),
-      z.strictObject({}).refine((val) => ['name'].every((key) => key in val)),
+      z.strictObject({}).refine((val) => ['name'].every((key) => Object.hasOwn(val, key))),
     ),
   )
   .output(BusinessMinimalResponseSchema)

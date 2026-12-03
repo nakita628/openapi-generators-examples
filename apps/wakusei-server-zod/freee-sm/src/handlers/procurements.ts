@@ -148,7 +148,7 @@ export const postProcurements = os
               'payment_method_type',
               'payment_partner_id',
               'lines',
-            ].every((key) => key in val),
+            ].every((key) => Object.hasOwn(val, key)),
           ),
       ),
       ProcurementRequestBaseSchema,

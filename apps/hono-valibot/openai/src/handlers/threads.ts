@@ -113,6 +113,13 @@ export const threadsHandler = new Hono()
         v.object({
           'include[]': v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: ['step_details.tool_calls[*].file_search.results[*].content'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('step_details.tool_calls[*].file_search.results[*].content')),
           ),
@@ -164,6 +171,13 @@ export const threadsHandler = new Hono()
         'include[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: ['step_details.tool_calls[*].file_search.results[*].content'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('step_details.tool_calls[*].file_search.results[*].content')),
           ),
@@ -184,6 +198,13 @@ export const threadsHandler = new Hono()
         v.object({
           'include[]': v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: ['step_details.tool_calls[*].file_search.results[*].content'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('step_details.tool_calls[*].file_search.results[*].content')),
           ),

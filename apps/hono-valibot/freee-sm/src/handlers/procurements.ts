@@ -17,12 +17,22 @@ export const procurementsHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -95,17 +105,37 @@ export const procurementsHandler = new Hono()
         'charge_employee_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [1001],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [1001] }),
               ),
@@ -115,6 +145,15 @@ export const procurementsHandler = new Hono()
         'charge_member_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                maxLength: 26,
+                minLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -127,17 +166,37 @@ export const procurementsHandler = new Hono()
         'supplier_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
-                  v.maxValue(9223372036854775808n),
+                  v.metadata({
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    examples: [1001],
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                    v.maxValue(9223372036854775808n),
+                  ),
                 ),
                 v.metadata({ examples: [1001] }),
               ),
@@ -147,6 +206,15 @@ export const procurementsHandler = new Hono()
         'business_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                minLength: 26,
+                maxLength: 26,
+                examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -163,20 +231,27 @@ export const procurementsHandler = new Hono()
             v.metadata({ examples: ['not_settled'] }),
           ),
         ),
-        canceled: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        canceled: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
         limit: v.pipe(
           v.optional(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+              v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -194,7 +269,7 @@ export const procurementsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+              v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -227,7 +302,7 @@ export const procurementsHandler = new Hono()
               'payment_method_type',
               'payment_partner_id',
               'lines',
-            ].every((key) => key in input),
+            ].every((key) => Object.hasOwn(input, key)),
           ),
         ),
         ProcurementRequestBaseSchema,
@@ -252,12 +327,22 @@ export const procurementsHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),

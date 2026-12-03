@@ -69,10 +69,10 @@ export const AssignedRoleDetailsSchema = type({
   created_at: type('number.integer | null').describe('When the role was created.'),
   updated_at: type('number.integer | null').describe('When the role was last updated.'),
   created_by: type('string | null').describe('Identifier of the actor who created the role.'),
-  created_by_user_obj: type('unknown | null').describe(
-    'User details for the actor that created the role, when available.',
-  ),
-  metadata: type('unknown | null').describe('Arbitrary metadata stored on the role.'),
+  created_by_user_obj: type(type({}))
+    .or('null')
+    .describe('User details for the actor that created the role, when available.'),
+  metadata: type(type({})).or('null').describe('Arbitrary metadata stored on the role.'),
   assignment_sources: type(type(type({ principal_id: 'string', principal_type: 'string' })).array())
     .or('null')
     .describe('Principals from which the role assignment is inherited, when available.'),
@@ -115,7 +115,7 @@ export const AssistantToolsFileSearchSchema = type({
 
 export type AssistantToolsFileSearch = typeof AssistantToolsFileSearchSchema.infer
 
-export const FunctionParametersSchema = type('unknown').describe(
+export const FunctionParametersSchema = type({}).describe(
   'The parameters the functions accepts, described as a JSON Schema object. See the [guide](https://developers.openai.com/api/docs/guides/function-calling) for examples, and the [JSON Schema reference](https://json-schema.org/understanding-json-schema/) for documentation about the format.\n\nOmitting `parameters` defines a function with an empty parameter list.',
 )
 
@@ -169,7 +169,7 @@ export const ResponseFormatJsonObjectSchema = type({
 
 export type ResponseFormatJsonObject = typeof ResponseFormatJsonObjectSchema.infer
 
-export const ResponseFormatJsonSchemaSchemaSchema = type('unknown').describe(
+export const ResponseFormatJsonSchemaSchemaSchema = type({}).describe(
   'The schema for the response format, described as a JSON Schema object.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
 )
 
@@ -1670,25 +1670,11 @@ export type OciExternalStorageProviderResponse =
 
 export const ProviderSchema = type(
   type(
-    type(
-      type(AwsExternalStorageProviderResponseSchema).and({
-        type: "'AwsExternalStorageProviderResponse'",
-      }),
-    ).or(
-      type(AzureExternalStorageProviderResponseSchema).and({
-        type: "'AzureExternalStorageProviderResponse'",
-      }),
+    type(type(AwsExternalStorageProviderResponseSchema).and({ type: "'aws'" })).or(
+      type(AzureExternalStorageProviderResponseSchema).and({ type: "'azure'" }),
     ),
-  ).or(
-    type(GcpExternalStorageProviderResponseSchema).and({
-      type: "'GcpExternalStorageProviderResponse'",
-    }),
-  ),
-).or(
-  type(OciExternalStorageProviderResponseSchema).and({
-    type: "'OciExternalStorageProviderResponse'",
-  }),
-)
+  ).or(type(GcpExternalStorageProviderResponseSchema).and({ type: "'gcp'" })),
+).or(type(OciExternalStorageProviderResponseSchema).and({ type: "'oci'" }))
 
 export type Provider = typeof ProviderSchema.infer
 
@@ -2273,9 +2259,7 @@ export const ChatCompletionAllowedToolsSchema = type({
   mode: type("'auto' | 'required'").describe(
     'Constrains the tools available to the model to a pre-defined set.\n\n`auto` allows the model to pick from among the allowed tools and generate a\nmessage.\n\n`required` requires the model to call one or more of the allowed tools.\n',
   ),
-  tools: type(
-    type('unknown').describe('A tool definition that the model should be allowed to call.\n'),
-  )
+  tools: type(type({}).describe('A tool definition that the model should be allowed to call.\n'))
     .array()
     .describe(
       'A list of tool definitions that the model should be allowed to call.\n\nFor the Chat Completions API, the list of tool definitions might look like:\n```json\n[\n  { "type": "function", "function": { "name": "get_weather" } },\n  { "type": "function", "function": { "name": "get_time" } }\n]\n```\n',
@@ -2349,12 +2333,8 @@ export type ChatCompletionMessageCustomToolCall =
   typeof ChatCompletionMessageCustomToolCallSchema.infer
 
 export const ChatCompletionMessageToolCallsSchema = type(
-  type(
-    type(ChatCompletionMessageToolCallSchema).and({ type: "'ChatCompletionMessageToolCall'" }),
-  ).or(
-    type(ChatCompletionMessageCustomToolCallSchema).and({
-      type: "'ChatCompletionMessageCustomToolCall'",
-    }),
+  type(type(ChatCompletionMessageToolCallSchema).and({ type: "'function'" })).or(
+    type(ChatCompletionMessageCustomToolCallSchema).and({ type: "'custom'" }),
   ),
 )
   .array()
@@ -2535,15 +2515,11 @@ export const ChatCompletionModerationErrorSchema = type({
 export type ChatCompletionModerationError = typeof ChatCompletionModerationErrorSchema.infer
 
 export const ChatCompletionModerationSchema = type({
-  input: type(
-    type(ChatCompletionModerationResultsSchema).and({ type: "'ChatCompletionModerationResults'" }),
-  )
-    .or(type(ChatCompletionModerationErrorSchema).and({ type: "'ChatCompletionModerationError'" }))
+  input: type(type(ChatCompletionModerationResultsSchema).and({ type: "'moderation_results'" }))
+    .or(type(ChatCompletionModerationErrorSchema).and({ type: "'error'" }))
     .describe('Moderation for the request input.'),
-  output: type(
-    type(ChatCompletionModerationResultsSchema).and({ type: "'ChatCompletionModerationResults'" }),
-  )
-    .or(type(ChatCompletionModerationErrorSchema).and({ type: "'ChatCompletionModerationError'" }))
+  output: type(type(ChatCompletionModerationResultsSchema).and({ type: "'moderation_results'" }))
+    .or(type(ChatCompletionModerationErrorSchema).and({ type: "'error'" }))
     .describe('Moderation for the generated output.'),
 }).describe('Moderation results or errors for the request input and generated output.')
 
@@ -2731,14 +2707,8 @@ export type ChatCompletionRequestMessageContentPartRefusal =
   typeof ChatCompletionRequestMessageContentPartRefusalSchema.infer
 
 export const ChatCompletionRequestAssistantMessageContentPartSchema = type(
-  type(ChatCompletionRequestMessageContentPartTextSchema).and({
-    type: "'ChatCompletionRequestMessageContentPartText'",
-  }),
-).or(
-  type(ChatCompletionRequestMessageContentPartRefusalSchema).and({
-    type: "'ChatCompletionRequestMessageContentPartRefusal'",
-  }),
-)
+  type(ChatCompletionRequestMessageContentPartTextSchema).and({ type: "'text'" }),
+).or(type(ChatCompletionRequestMessageContentPartRefusalSchema).and({ type: "'refusal'" }))
 
 export type ChatCompletionRequestAssistantMessageContentPart =
   typeof ChatCompletionRequestAssistantMessageContentPartSchema.infer
@@ -2950,35 +2920,13 @@ export const ChatCompletionRequestMessageSchema = type(
   type(
     type(
       type(
-        type(
-          type(ChatCompletionRequestDeveloperMessageSchema).and({
-            role: "'ChatCompletionRequestDeveloperMessage'",
-          }),
-        ).or(
-          type(ChatCompletionRequestSystemMessageSchema).and({
-            role: "'ChatCompletionRequestSystemMessage'",
-          }),
+        type(type(ChatCompletionRequestDeveloperMessageSchema).and({ role: "'developer'" })).or(
+          type(ChatCompletionRequestSystemMessageSchema).and({ role: "'system'" }),
         ),
-      ).or(
-        type(ChatCompletionRequestUserMessageSchema).and({
-          role: "'ChatCompletionRequestUserMessage'",
-        }),
-      ),
-    ).or(
-      type(ChatCompletionRequestAssistantMessageSchema).and({
-        role: "'ChatCompletionRequestAssistantMessage'",
-      }),
-    ),
-  ).or(
-    type(ChatCompletionRequestToolMessageSchema).and({
-      role: "'ChatCompletionRequestToolMessage'",
-    }),
-  ),
-).or(
-  type(ChatCompletionRequestFunctionMessageSchema).and({
-    role: "'ChatCompletionRequestFunctionMessage'",
-  }),
-)
+      ).or(type(ChatCompletionRequestUserMessageSchema).and({ role: "'user'" })),
+    ).or(type(ChatCompletionRequestAssistantMessageSchema).and({ role: "'assistant'" })),
+  ).or(type(ChatCompletionRequestToolMessageSchema).and({ role: "'tool'" })),
+).or(type(ChatCompletionRequestFunctionMessageSchema).and({ role: "'function'" }))
 
 export type ChatCompletionRequestMessage = typeof ChatCompletionRequestMessageSchema.infer
 
@@ -3083,13 +3031,9 @@ export type StaticChunkingStrategyRequestParam =
   typeof StaticChunkingStrategyRequestParamSchema.infer
 
 export const ChunkingStrategyRequestParamSchema = type(
-  type(AutoChunkingStrategyRequestParamSchema).and({ type: "'AutoChunkingStrategyRequestParam'" }),
+  type(AutoChunkingStrategyRequestParamSchema).and({ type: "'auto'" }),
 )
-  .or(
-    type(StaticChunkingStrategyRequestParamSchema).and({
-      type: "'StaticChunkingStrategyRequestParam'",
-    }),
-  )
+  .or(type(StaticChunkingStrategyRequestParamSchema).and({ type: "'static'" }))
   .describe(
     'The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy.',
   )
@@ -3168,15 +3112,9 @@ export const AutoCodeInterpreterToolParamSchema = type({
     ContainerMemoryLimitSchema.describe('The memory limit for the code interpreter container.'),
   ).or('null'),
   'network_policy?': type(
-    type(ContainerNetworkPolicyDisabledParamSchema).and({
-      type: "'ContainerNetworkPolicyDisabledParam'",
-    }),
+    type(ContainerNetworkPolicyDisabledParamSchema).and({ type: "'disabled'" }),
   )
-    .or(
-      type(ContainerNetworkPolicyAllowlistParamSchema).and({
-        type: "'ContainerNetworkPolicyAllowlistParam'",
-      }),
-    )
+    .or(type(ContainerNetworkPolicyAllowlistParamSchema).and({ type: "'allowlist'" }))
     .describe('Network access policy for the container.'),
 }).describe(
   'Configuration for a code interpreter container. Optionally specify the IDs of the files to run the code on.',
@@ -3232,8 +3170,8 @@ export const CodeInterpreterToolCallSchema = type({
   code: type(type('string').describe('The code to run, or null if not available.\n')).or('null'),
   outputs: type(
     type(
-      type(type(CodeInterpreterOutputLogsSchema).and({ type: "'CodeInterpreterOutputLogs'" })).or(
-        type(CodeInterpreterOutputImageSchema).and({ type: "'CodeInterpreterOutputImage'" }),
+      type(type(CodeInterpreterOutputLogsSchema).and({ type: "'logs'" })).or(
+        type(CodeInterpreterOutputImageSchema).and({ type: "'image'" }),
       ),
     )
       .array()
@@ -3280,9 +3218,13 @@ export const CompoundFilterSchema = scope({
       filters: [
         [
           [
-            ['ComparisonFilterSchema', '&', { type: "'ComparisonFilter'" }],
+            [
+              'ComparisonFilterSchema',
+              '&',
+              { type: "'eq' | 'ne' | 'gt' | 'gte' | 'lt' | 'lte' | 'in' | 'nin'" },
+            ],
             '|',
-            ['CompoundFilterSchema', '&', { type: "'CompoundFilter'" }],
+            ['CompoundFilterSchema', '&', { type: "'and' | 'or'" }],
           ],
           '[]',
         ],
@@ -3421,16 +3363,16 @@ export const ComputerActionSchema = type(
         type(
           type(
             type(
-              type(type(ClickParamSchema).and({ type: "'ClickParam'" })).or(
-                type(DoubleClickActionSchema).and({ type: "'DoubleClickAction'" }),
+              type(type(ClickParamSchema).and({ type: "'click'" })).or(
+                type(DoubleClickActionSchema).and({ type: "'double_click'" }),
               ),
-            ).or(type(DragParamSchema).and({ type: "'DragParam'" })),
-          ).or(type(KeyPressActionSchema).and({ type: "'KeyPressAction'" })),
-        ).or(type(MoveParamSchema).and({ type: "'MoveParam'" })),
-      ).or(type(ScreenshotParamSchema).and({ type: "'ScreenshotParam'" })),
-    ).or(type(ScrollParamSchema).and({ type: "'ScrollParam'" })),
-  ).or(type(TypeParamSchema).and({ type: "'TypeParam'" })),
-).or(type(WaitParamSchema).and({ type: "'WaitParam'" }))
+            ).or(type(DragParamSchema).and({ type: "'drag'" })),
+          ).or(type(KeyPressActionSchema).and({ type: "'keypress'" })),
+        ).or(type(MoveParamSchema).and({ type: "'move'" })),
+      ).or(type(ScreenshotParamSchema).and({ type: "'screenshot'" })),
+    ).or(type(ScrollParamSchema).and({ type: "'scroll'" })),
+  ).or(type(TypeParamSchema).and({ type: "'type'" })),
+).or(type(WaitParamSchema).and({ type: "'wait'" }))
 
 export type ComputerAction = typeof ComputerActionSchema.infer
 
@@ -3647,10 +3589,10 @@ export const InputFileContentSchema = type({
 export type InputFileContent = typeof InputFileContentSchema.infer
 
 export const InputContentSchema = type(
-  type(type(InputTextContentSchema).and({ type: "'InputTextContent'" })).or(
-    type(InputImageContentSchema).and({ type: "'InputImageContent'" }),
+  type(type(InputTextContentSchema).and({ type: "'input_text'" })).or(
+    type(InputImageContentSchema).and({ type: "'input_image'" }),
   ),
-).or(type(InputFileContentSchema).and({ type: "'InputFileContent'" }))
+).or(type(InputFileContentSchema).and({ type: "'input_file'" }))
 
 export type InputContent = typeof InputContentSchema.infer
 
@@ -3706,12 +3648,12 @@ export type FilePath = typeof FilePathSchema.infer
 
 export const AnnotationSchema = type(
   type(
-    type(type(FileCitationBodySchema).and({ type: "'FileCitationBody'" })).or(
-      type(UrlCitationBodySchema).and({ type: "'UrlCitationBody'" }),
+    type(type(FileCitationBodySchema).and({ type: "'file_citation'" })).or(
+      type(UrlCitationBodySchema).and({ type: "'url_citation'" }),
     ),
-  ).or(type(ContainerFileCitationBodySchema).and({ type: "'ContainerFileCitationBody'" })),
+  ).or(type(ContainerFileCitationBodySchema).and({ type: "'container_file_citation'" })),
 )
-  .or(type(FilePathSchema).and({ type: "'FilePath'" }))
+  .or(type(FilePathSchema).and({ type: "'file_path'" }))
   .describe('An annotation that applies to a span of output text.')
 
 export type Annotation = typeof AnnotationSchema.infer
@@ -3759,10 +3701,10 @@ export const ReasoningTextContentSchema = type({
 export type ReasoningTextContent = typeof ReasoningTextContentSchema.infer
 
 export const OutputContentSchema = type(
-  type(type(OutputTextContentSchema).and({ type: "'OutputTextContent'" })).or(
-    type(RefusalContentSchema).and({ type: "'RefusalContent'" }),
+  type(type(OutputTextContentSchema).and({ type: "'output_text'" })).or(
+    type(RefusalContentSchema).and({ type: "'refusal'" }),
   ),
-).or(type(ReasoningTextContentSchema).and({ type: "'ReasoningTextContent'" }))
+).or(type(ReasoningTextContentSchema).and({ type: "'reasoning_text'" }))
 
 export type OutputContent = typeof OutputContentSchema.infer
 
@@ -3832,17 +3774,17 @@ export const MessageSchema = type({
             type(
               type(
                 type(
-                  type(type(InputTextContentSchema).and({ type: "'InputTextContent'" })).or(
-                    type(OutputTextContentSchema).and({ type: "'OutputTextContent'" }),
+                  type(type(InputTextContentSchema).and({ type: "'input_text'" })).or(
+                    type(OutputTextContentSchema).and({ type: "'output_text'" }),
                   ),
-                ).or(type(TextContentSchema).and({ type: "'TextContent'" })),
-              ).or(type(SummaryTextContentSchema).and({ type: "'SummaryTextContent'" })),
-            ).or(type(ReasoningTextContentSchema).and({ type: "'ReasoningTextContent'" })),
-          ).or(type(RefusalContentSchema).and({ type: "'RefusalContent'" })),
-        ).or(type(InputImageContentSchema).and({ type: "'InputImageContent'" })),
-      ).or(type(ComputerScreenshotContentSchema).and({ type: "'ComputerScreenshotContent'" })),
+                ).or(type(TextContentSchema).and({ type: "'text'" })),
+              ).or(type(SummaryTextContentSchema).and({ type: "'summary_text'" })),
+            ).or(type(ReasoningTextContentSchema).and({ type: "'reasoning_text'" })),
+          ).or(type(RefusalContentSchema).and({ type: "'refusal'" })),
+        ).or(type(InputImageContentSchema).and({ type: "'input_image'" })),
+      ).or(type(ComputerScreenshotContentSchema).and({ type: "'computer_screenshot'" })),
     )
-      .or(type(InputFileContentSchema).and({ type: "'InputFileContent'" }))
+      .or(type(InputFileContentSchema).and({ type: "'input_file'" }))
       .describe('A content part that makes up an input or output item.'),
   )
     .array()
@@ -3869,10 +3811,8 @@ export const ProgramToolCallCallerSchema = type({
 
 export type ProgramToolCallCaller = typeof ProgramToolCallCallerSchema.infer
 
-export const ToolCallCallerSchema = type(
-  type(DirectToolCallCallerSchema).and({ type: "'DirectToolCallCaller'" }),
-)
-  .or(type(ProgramToolCallCallerSchema).and({ type: "'ProgramToolCallCaller'" }))
+export const ToolCallCallerSchema = type(type(DirectToolCallCallerSchema).and({ type: "'direct'" }))
+  .or(type(ProgramToolCallCallerSchema).and({ type: "'program'" }))
   .describe('The execution context that produced this tool call.')
 
 export type ToolCallCaller = typeof ToolCallCallerSchema.infer
@@ -3932,18 +3872,18 @@ export const ProgramToolCallCallerParamSchema = type({
 export type ProgramToolCallCallerParam = typeof ProgramToolCallCallerParamSchema.infer
 
 export const ToolCallCallerParamSchema = type(
-  type(DirectToolCallCallerParamSchema).and({ type: "'DirectToolCallCallerParam'" }),
+  type(DirectToolCallCallerParamSchema).and({ type: "'direct'" }),
 )
-  .or(type(ProgramToolCallCallerParamSchema).and({ type: "'ProgramToolCallCallerParam'" }))
+  .or(type(ProgramToolCallCallerParamSchema).and({ type: "'program'" }))
   .describe('The execution context that produced this tool call.')
 
 export type ToolCallCallerParam = typeof ToolCallCallerParamSchema.infer
 
 export const FunctionAndCustomToolCallOutputSchema = type(
-  type(type(InputTextContentSchema).and({ type: "'InputTextContent'" })).or(
-    type(InputImageContentSchema).and({ type: "'InputImageContent'" }),
+  type(type(InputTextContentSchema).and({ type: "'input_text'" })).or(
+    type(InputImageContentSchema).and({ type: "'input_image'" }),
   ),
-).or(type(InputFileContentSchema).and({ type: "'InputFileContent'" }))
+).or(type(InputFileContentSchema).and({ type: "'input_file'" }))
 
 export type FunctionAndCustomToolCallOutput = typeof FunctionAndCustomToolCallOutputSchema.infer
 
@@ -3993,17 +3933,25 @@ export const FunctionToolCallOutputResourceSchema = type(FunctionToolCallOutputS
 export type FunctionToolCallOutputResource = typeof FunctionToolCallOutputResourceSchema.infer
 
 export const VectorStoreFileAttributesSchema = type(
-  type({
-    '[string]': type(
-      type(
-        type('string').narrow(
-          (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
-        ),
-      ).or('number'),
-    ).or('boolean'),
-  }).describe(
-    'Set of 16 key-value pairs that can be attached to an object. This can be\nuseful for storing additional information about the object in a structured\nformat, and querying for objects via API or the dashboard. Keys are strings\nwith a maximum length of 64 characters. Values are strings with a maximum\nlength of 512 characters, booleans, or numbers.\n',
-  ),
+  type({})
+    .narrow((data) => Object.keys(data).length <= 16)
+    .narrow((data) => Object.keys(data).every((key) => Array.from(key).length <= 64))
+    .narrow((data) =>
+      Object.values(data).every((value) =>
+        type(
+          type(
+            type('string').narrow(
+              (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+            ),
+          ).or('number'),
+        )
+          .or('boolean')
+          .allows(value),
+      ),
+    )
+    .describe(
+      'Set of 16 key-value pairs that can be attached to an object. This can be\nuseful for storing additional information about the object in a structured\nformat, and querying for objects via API or the dashboard. Keys are strings\nwith a maximum length of 64 characters. Values are strings with a maximum\nlength of 512 characters, booleans, or numbers.\n',
+    ),
 ).or('null')
 
 export type VectorStoreFileAttributes = typeof VectorStoreFileAttributesSchema.infer
@@ -4087,11 +4035,11 @@ export const WebSearchToolCallSchema = type({
   ),
   status: WebSearchCallStatusSchema.describe('The status of the web search tool call.\n'),
   'action?': type(
-    type(type(WebSearchActionSearchSchema).and({ type: "'WebSearchActionSearch'" })).or(
-      type(WebSearchActionOpenPageSchema).and({ type: "'WebSearchActionOpenPage'" }),
+    type(type(WebSearchActionSearchSchema).and({ type: "'search'" })).or(
+      type(WebSearchActionOpenPageSchema).and({ type: "'open_page'" }),
     ),
   )
-    .or(type(WebSearchActionFindSchema).and({ type: "'WebSearchActionFind'" }))
+    .or(type(WebSearchActionFindSchema).and({ type: "'find_in_page'" }))
     .describe(
       'An object describing the specific action taken in this web search call.\nIncludes details on how the model used the web (search, open_page, find_in_page).\n',
     ),
@@ -4598,20 +4546,14 @@ export const ContainerAutoParamSchema = type({
     ContainerMemoryLimitSchema.describe('The memory limit for the container.'),
   ).or('null'),
   'network_policy?': type(
-    type(ContainerNetworkPolicyDisabledParamSchema).and({
-      type: "'ContainerNetworkPolicyDisabledParam'",
-    }),
+    type(ContainerNetworkPolicyDisabledParamSchema).and({ type: "'disabled'" }),
   )
-    .or(
-      type(ContainerNetworkPolicyAllowlistParamSchema).and({
-        type: "'ContainerNetworkPolicyAllowlistParam'",
-      }),
-    )
+    .or(type(ContainerNetworkPolicyAllowlistParamSchema).and({ type: "'allowlist'" }))
     .describe('Network access policy for the container.'),
   'skills?': type(
     type(
-      type(type(SkillReferenceParamSchema).and({ type: "'SkillReferenceParam'" })).or(
-        type(InlineSkillParamSchema).and({ type: "'InlineSkillParam'" }),
+      type(type(SkillReferenceParamSchema).and({ type: "'skill_reference'" })).or(
+        type(InlineSkillParamSchema).and({ type: "'inline'" }),
       ),
     ).array(),
   )
@@ -4653,10 +4595,10 @@ export const FunctionShellToolParamSchema = type({
   type: type("'shell'").describe('The type of the shell tool. Always `shell`.'),
   'environment?': type(
     type(
-      type(type(ContainerAutoParamSchema).and({ type: "'ContainerAutoParam'" })).or(
-        type(LocalEnvironmentParamSchema).and({ type: "'LocalEnvironmentParam'" }),
+      type(type(ContainerAutoParamSchema).and({ type: "'container_auto'" })).or(
+        type(LocalEnvironmentParamSchema).and({ type: "'local'" }),
       ),
-    ).or(type(ContainerReferenceParamSchema).and({ type: "'ContainerReferenceParam'" })),
+    ).or(type(ContainerReferenceParamSchema).and({ type: "'container_reference'" })),
   ).or('null'),
   'allowed_callers?': type(
     type(type(CallableToolAllowedCallerSchema).array())
@@ -4696,8 +4638,8 @@ export const CustomToolParamSchema = type({
   'description?': type('string').describe(
     'Optional description of the custom tool, used to provide more context.',
   ),
-  'format?': type(type(CustomTextFormatParamSchema).and({ type: "'CustomTextFormatParam'" }))
-    .or(type(CustomGrammarFormatParamSchema).and({ type: "'CustomGrammarFormatParam'" }))
+  'format?': type(type(CustomTextFormatParamSchema).and({ type: "'text'" }))
+    .or(type(CustomGrammarFormatParamSchema).and({ type: "'grammar'" }))
     .describe('The input format for the custom tool. Default is unconstrained text.'),
   'defer_loading?': type('boolean').describe(
     'Whether this tool should be deferred and discovered via tool search.',
@@ -4758,8 +4700,8 @@ export const NamespaceToolParamSchema = type({
   description: type('string').describe('A description of the namespace shown to the model.'),
   tools: type(
     type(
-      type(type(FunctionToolParamSchema).and({ type: "'FunctionToolParam'" }))
-        .or(type(CustomToolParamSchema).and({ type: "'CustomToolParam'" }))
+      type(type(FunctionToolParamSchema).and({ type: "'function'" }))
+        .or(type(CustomToolParamSchema).and({ type: "'custom'" }))
         .describe('A function or custom tool that belongs to a namespace.'),
     ).array(),
   )
@@ -4860,32 +4802,40 @@ export const ToolSchema = type(
                       type(
                         type(
                           type(
-                            type(type(FunctionToolSchema).and({ type: "'FunctionTool'" })).or(
-                              type(FileSearchToolSchema).and({ type: "'FileSearchTool'" }),
+                            type(type(FunctionToolSchema).and({ type: "'function'" })).or(
+                              type(FileSearchToolSchema).and({ type: "'file_search'" }),
                             ),
-                          ).or(type(ComputerToolSchema).and({ type: "'ComputerTool'" })),
+                          ).or(type(ComputerToolSchema).and({ type: "'computer'" })),
                         ).or(
                           type(ComputerUsePreviewToolSchema).and({
-                            type: "'ComputerUsePreviewTool'",
+                            type: "'computer_use_preview'",
                           }),
                         ),
-                      ).or(type(WebSearchToolSchema).and({ type: "'WebSearchTool'" })),
-                    ).or(type(MCPToolSchema).and({ type: "'MCPTool'" })),
-                  ).or(type(CodeInterpreterToolSchema).and({ type: "'CodeInterpreterTool'" })),
+                      ).or(
+                        type(WebSearchToolSchema).and({
+                          type: "'web_search' | 'web_search_2025_08_26'",
+                        }),
+                      ),
+                    ).or(type(MCPToolSchema).and({ type: "'mcp'" })),
+                  ).or(type(CodeInterpreterToolSchema).and({ type: "'code_interpreter'" })),
                 ).or(
                   type(ProgrammaticToolCallingParamSchema).and({
-                    type: "'ProgrammaticToolCallingParam'",
+                    type: "'programmatic_tool_calling'",
                   }),
                 ),
-              ).or(type(ImageGenToolSchema).and({ type: "'ImageGenTool'" })),
-            ).or(type(LocalShellToolParamSchema).and({ type: "'LocalShellToolParam'" })),
-          ).or(type(FunctionShellToolParamSchema).and({ type: "'FunctionShellToolParam'" })),
-        ).or(type(CustomToolParamSchema).and({ type: "'CustomToolParam'" })),
-      ).or(type(NamespaceToolParamSchema).and({ type: "'NamespaceToolParam'" })),
-    ).or(type(ToolSearchToolParamSchema).and({ type: "'ToolSearchToolParam'" })),
-  ).or(type(WebSearchPreviewToolSchema).and({ type: "'WebSearchPreviewTool'" })),
+              ).or(type(ImageGenToolSchema).and({ type: "'image_generation'" })),
+            ).or(type(LocalShellToolParamSchema).and({ type: "'local_shell'" })),
+          ).or(type(FunctionShellToolParamSchema).and({ type: "'shell'" })),
+        ).or(type(CustomToolParamSchema).and({ type: "'custom'" })),
+      ).or(type(NamespaceToolParamSchema).and({ type: "'namespace'" })),
+    ).or(type(ToolSearchToolParamSchema).and({ type: "'tool_search'" })),
+  ).or(
+    type(WebSearchPreviewToolSchema).and({
+      type: "'web_search_preview' | 'web_search_preview_2025_03_11'",
+    }),
+  ),
 )
-  .or(type(ApplyPatchToolParamSchema).and({ type: "'ApplyPatchToolParam'" }))
+  .or(type(ApplyPatchToolParamSchema).and({ type: "'apply_patch'" }))
   .describe('A tool that can be used to generate a response.\n')
 
 export type Tool = typeof ToolSchema.infer
@@ -4958,8 +4908,8 @@ export const ResponseConfigurationUpdateSchema = type({
     ),
   }).describe('The reasoning configuration applied by this update.'),
   'text?': type({
-    format: type(type(ResponseFormatTextSchema).and({ type: "'ResponseFormatText'" }))
-      .or(type(TextResponseFormatJsonSchemaSchema).and({ type: "'TextResponseFormatJsonSchema'" }))
+    format: type(type(ResponseFormatTextSchema).and({ type: "'text'" }))
+      .or(type(TextResponseFormatJsonSchemaSchema).and({ type: "'json_schema'" }))
       .describe('Use a JSON schema for structured output or text to return to plain text.'),
   }).describe('The text output configuration for subsequent responses.'),
 }).describe(
@@ -5124,8 +5074,8 @@ export const FunctionShellCallSchema = type({
     'The status of the shell call. One of `in_progress`, `completed`, or `incomplete`.',
   ),
   environment: type(
-    type(type(LocalEnvironmentResourceSchema).and({ type: "'LocalEnvironmentResource'" })).or(
-      type(ContainerReferenceResourceSchema).and({ type: "'ContainerReferenceResource'" }),
+    type(type(LocalEnvironmentResourceSchema).and({ type: "'local'" })).or(
+      type(ContainerReferenceResourceSchema).and({ type: "'container_reference'" }),
     ),
   ).or('null'),
   'created_by?': type('string').describe('The ID of the entity that created this tool call.'),
@@ -5157,16 +5107,8 @@ export type FunctionShellCallOutputExitOutcome =
 export const FunctionShellCallOutputContentSchema = type({
   stdout: type('string').describe('The standard output that was captured.'),
   stderr: type('string').describe('The standard error output that was captured.'),
-  outcome: type(
-    type(FunctionShellCallOutputTimeoutOutcomeSchema).and({
-      type: "'FunctionShellCallOutputTimeoutOutcome'",
-    }),
-  )
-    .or(
-      type(FunctionShellCallOutputExitOutcomeSchema).and({
-        type: "'FunctionShellCallOutputExitOutcome'",
-      }),
-    )
+  outcome: type(type(FunctionShellCallOutputTimeoutOutcomeSchema).and({ type: "'timeout'" }))
+    .or(type(FunctionShellCallOutputExitOutcomeSchema).and({ type: "'exit'" }))
     .describe(
       'Represents either an exit outcome (with an exit code) or a timeout outcome for a shell call output chunk.',
     ),
@@ -5244,13 +5186,11 @@ export const ApplyPatchToolCallSchema = type({
     'The status of the apply patch tool call. One of `in_progress` or `completed`.',
   ),
   operation: type(
-    type(
-      type(ApplyPatchCreateFileOperationSchema).and({ type: "'ApplyPatchCreateFileOperation'" }),
-    ).or(
-      type(ApplyPatchDeleteFileOperationSchema).and({ type: "'ApplyPatchDeleteFileOperation'" }),
+    type(type(ApplyPatchCreateFileOperationSchema).and({ type: "'create_file'" })).or(
+      type(ApplyPatchDeleteFileOperationSchema).and({ type: "'delete_file'" }),
     ),
   )
-    .or(type(ApplyPatchUpdateFileOperationSchema).and({ type: "'ApplyPatchUpdateFileOperation'" }))
+    .or(type(ApplyPatchUpdateFileOperationSchema).and({ type: "'update_file'" }))
     .describe(
       'One of the create_file, delete_file, or update_file operations applied via apply_patch.',
     ),
@@ -5359,10 +5299,10 @@ export const HTTPErrorSchema = type({
 export type HTTPError = typeof HTTPErrorSchema.infer
 
 export const MCPToolCallErrorSchema = type(
-  type(type(MCPProtocolErrorSchema).and({ type: "'MCPProtocolError'" })).or(
-    type(MCPToolExecutionErrorSchema).and({ type: "'MCPToolExecutionError'" }),
+  type(type(MCPProtocolErrorSchema).and({ type: "'mcp_protocol_error'" })).or(
+    type(MCPToolExecutionErrorSchema).and({ type: "'mcp_tool_execution_error'" }),
   ),
-).or(type(HTTPErrorSchema).and({ type: "'HTTPError'" }))
+).or(type(HTTPErrorSchema).and({ type: "'http_error'" }))
 
 export type MCPToolCallError = typeof MCPToolCallErrorSchema.infer
 
@@ -5464,7 +5404,7 @@ export const ConversationItemSchema = type(
                                                     type(
                                                       type(
                                                         type(MessageSchema).and({
-                                                          type: "'Message'",
+                                                          type: "'message'",
                                                         }),
                                                       ).or(
                                                         type(FunctionToolCallResourceSchema).and({
@@ -5480,22 +5420,22 @@ export const ConversationItemSchema = type(
                                                     ),
                                                   ).or(
                                                     type(FileSearchToolCallSchema).and({
-                                                      type: "'FileSearchToolCall'",
+                                                      type: "'file_search_call'",
                                                     }),
                                                   ),
                                                 ).or(
                                                   type(WebSearchToolCallSchema).and({
-                                                    type: "'WebSearchToolCall'",
+                                                    type: "'web_search_call'",
                                                   }),
                                                 ),
                                               ).or(
                                                 type(ImageGenToolCallSchema).and({
-                                                  type: "'ImageGenToolCall'",
+                                                  type: "'image_generation_call'",
                                                 }),
                                               ),
                                             ).or(
                                               type(ComputerToolCallSchema).and({
-                                                type: "'ComputerToolCall'",
+                                                type: "'computer_call'",
                                               }),
                                             ),
                                           ).or(
@@ -5505,52 +5445,50 @@ export const ConversationItemSchema = type(
                                           ),
                                         ).or(
                                           type(ToolSearchCallSchema).and({
-                                            type: "'ToolSearchCall'",
+                                            type: "'tool_search_call'",
                                           }),
                                         ),
                                       ).or(
                                         type(ToolSearchOutputSchema).and({
-                                          type: "'ToolSearchOutput'",
+                                          type: "'tool_search_output'",
                                         }),
                                       ),
                                     ).or(
                                       type(AdditionalToolsSchema).and({
-                                        type: "'AdditionalTools'",
+                                        type: "'additional_tools'",
                                       }),
                                     ),
                                   ).or(
                                     type(ResponseConfigurationUpdateSchema).and({
-                                      type: "'ResponseConfigurationUpdate'",
+                                      type: "'configuration_update'",
                                     }),
                                   ),
-                                ).or(type(ReasoningItemSchema).and({ type: "'ReasoningItem'" })),
-                              ).or(type(ProgramSchema).and({ type: "'Program'" })),
-                            ).or(type(ProgramOutputSchema).and({ type: "'ProgramOutput'" })),
-                          ).or(type(CompactionBodySchema).and({ type: "'CompactionBody'" })),
+                                ).or(type(ReasoningItemSchema).and({ type: "'reasoning'" })),
+                              ).or(type(ProgramSchema).and({ type: "'program'" })),
+                            ).or(type(ProgramOutputSchema).and({ type: "'program_output'" })),
+                          ).or(type(CompactionBodySchema).and({ type: "'compaction'" })),
                         ).or(
                           type(CodeInterpreterToolCallSchema).and({
-                            type: "'CodeInterpreterToolCall'",
+                            type: "'code_interpreter_call'",
                           }),
                         ),
-                      ).or(type(LocalShellToolCallSchema).and({ type: "'LocalShellToolCall'" })),
+                      ).or(type(LocalShellToolCallSchema).and({ type: "'local_shell_call'" })),
                     ).or(
                       type(LocalShellToolCallOutputSchema).and({
-                        type: "'LocalShellToolCallOutput'",
+                        type: "'local_shell_call_output'",
                       }),
                     ),
-                  ).or(type(FunctionShellCallSchema).and({ type: "'FunctionShellCall'" })),
-                ).or(
-                  type(FunctionShellCallOutputSchema).and({ type: "'FunctionShellCallOutput'" }),
-                ),
-              ).or(type(ApplyPatchToolCallSchema).and({ type: "'ApplyPatchToolCall'" })),
-            ).or(type(ApplyPatchToolCallOutputSchema).and({ type: "'ApplyPatchToolCallOutput'" })),
-          ).or(type(MCPListToolsSchema).and({ type: "'MCPListTools'" })),
-        ).or(type(MCPApprovalRequestSchema).and({ type: "'MCPApprovalRequest'" })),
-      ).or(type(MCPApprovalResponseResourceSchema).and({ type: "'MCPApprovalResponseResource'" })),
-    ).or(type(MCPToolCallSchema).and({ type: "'MCPToolCall'" })),
-  ).or(type(CustomToolCallSchema).and({ type: "'CustomToolCall'" })),
+                  ).or(type(FunctionShellCallSchema).and({ type: "'shell_call'" })),
+                ).or(type(FunctionShellCallOutputSchema).and({ type: "'shell_call_output'" })),
+              ).or(type(ApplyPatchToolCallSchema).and({ type: "'apply_patch_call'" })),
+            ).or(type(ApplyPatchToolCallOutputSchema).and({ type: "'apply_patch_call_output'" })),
+          ).or(type(MCPListToolsSchema).and({ type: "'mcp_list_tools'" })),
+        ).or(type(MCPApprovalRequestSchema).and({ type: "'mcp_approval_request'" })),
+      ).or(type(MCPApprovalResponseResourceSchema).and({ type: "'mcp_approval_response'" })),
+    ).or(type(MCPToolCallSchema).and({ type: "'mcp_call'" })),
+  ).or(type(CustomToolCallSchema).and({ type: "'custom_tool_call'" })),
 )
-  .or(type(CustomToolCallOutputSchema).and({ type: "'CustomToolCallOutput'" }))
+  .or(type(CustomToolCallOutputSchema).and({ type: "'custom_tool_call_output'" }))
   .describe(
     'A single item within a conversation. The set of possible types are the same as the `output` type of a [Response object](https://developers.openai.com/api/reference/resources/responses#%28resource%29%20responses%20%3E%20%28model%29%20response%20%3E%20%28schema%29%20%3E%20%28property%29%20output).',
   )
@@ -6084,11 +6022,11 @@ export const CreateChatCompletionRequestSchema = type(CreateModelResponsePropert
       'An integer between 0 and 20 specifying the maximum number of most likely\ntokens to return at each token position, each with an associated log\nprobability. In some cases, the number of returned tokens may be fewer than\nrequested.\n`logprobs` must be set to `true` if this parameter is used.\n',
     ),
     'response_format?': type(
-      type(type(ResponseFormatTextSchema).and({ type: "'ResponseFormatText'" })).or(
-        type(ResponseFormatJsonSchemaSchema).and({ type: "'ResponseFormatJsonSchema'" }),
+      type(type(ResponseFormatTextSchema).and({ type: "'text'" })).or(
+        type(ResponseFormatJsonSchemaSchema).and({ type: "'json_schema'" }),
       ),
     )
-      .or(type(ResponseFormatJsonObjectSchema).and({ type: "'ResponseFormatJsonObject'" }))
+      .or(type(ResponseFormatJsonObjectSchema).and({ type: "'json_object'" }))
       .describe(
         'An object specifying the format that the model must output.\n\nSetting to `{ "type": "json_schema", "json_schema": {...} }` enables\nStructured Outputs which ensures the model will match your supplied JSON\nschema. Learn more in the [Structured Outputs\nguide](https://developers.openai.com/api/docs/guides/structured-outputs).\n\nSetting to `{ "type": "json_object" }` enables the older JSON mode, which\nensures the message the model generates is valid JSON. Using `json_schema`\nis preferred for models that support it.\n',
       ),
@@ -6368,8 +6306,8 @@ export const CreateContainerBodySchema = type({
     minutes: 'number.integer',
   }).describe("Container expiration time in seconds relative to the 'anchor' time."),
   'skills?': type(
-    type(type(SkillReferenceParamSchema).and({ type: "'SkillReferenceParam'" })).or(
-      type(InlineSkillParamSchema).and({ type: "'InlineSkillParam'" }),
+    type(type(SkillReferenceParamSchema).and({ type: "'skill_reference'" })).or(
+      type(InlineSkillParamSchema).and({ type: "'inline'" }),
     ),
   )
     .array()
@@ -6378,15 +6316,9 @@ export const CreateContainerBodySchema = type({
     'Optional memory limit for the container. Defaults to "1g".',
   ),
   'network_policy?': type(
-    type(ContainerNetworkPolicyDisabledParamSchema).and({
-      type: "'ContainerNetworkPolicyDisabledParam'",
-    }),
+    type(ContainerNetworkPolicyDisabledParamSchema).and({ type: "'disabled'" }),
   )
-    .or(
-      type(ContainerNetworkPolicyAllowlistParamSchema).and({
-        type: "'ContainerNetworkPolicyAllowlistParam'",
-      }),
-    )
+    .or(type(ContainerNetworkPolicyAllowlistParamSchema).and({ type: "'allowlist'" }))
     .describe('Network access policy for the container.'),
 })
 
@@ -6574,7 +6506,7 @@ export type EvalItem = typeof EvalItemSchema.infer
 
 export const EvalJsonlFileContentSourceSchema = type({
   type: type("'file_content'").describe('The type of jsonl source. Always `file_content`.'),
-  content: type(type({ item: 'unknown', 'sample?': 'unknown' }))
+  content: type(type({ item: type({}), 'sample?': type({}) }))
     .array()
     .describe('The content of the jsonl file.'),
 })
@@ -6674,7 +6606,7 @@ export type CreateEvalCompletionsRunDataSource =
 
 export const CreateEvalCustomDataSourceConfigSchema = type({
   type: type("'custom'").describe('The type of data source. Always `custom`.'),
-  item_schema: type('unknown').describe('The json schema for each row in the data source.'),
+  item_schema: type({}).describe('The json schema for each row in the data source.'),
   'include_sample_schema?': type('boolean').describe(
     'Whether the eval should expect you to populate the sample namespace (ie, by generating responses off of your data source)',
   ),
@@ -6729,7 +6661,7 @@ export type CreateEvalLabelModelGrader = typeof CreateEvalLabelModelGraderSchema
 
 export const CreateEvalLogsDataSourceConfigSchema = type({
   type: type("'logs'").describe('The type of data source. Always `logs`.'),
-  'metadata?': type('unknown').describe('Metadata filters for the logs data source.'),
+  'metadata?': type({}).describe('Metadata filters for the logs data source.'),
 }).describe(
   'A data source config which specifies the metadata property of your logs query.\nThis is usually metadata like `usecase=chatbot` or `prompt-version=v2`, etc.\n',
 )
@@ -6740,7 +6672,7 @@ export const CreateEvalStoredCompletionsDataSourceConfigSchema = type({
   type: type("'stored_completions'").describe(
     'The type of data source. Always `stored_completions`.',
   ),
-  'metadata?': type('unknown').describe('Metadata filters for the stored completions data source.'),
+  'metadata?': type({}).describe('Metadata filters for the stored completions data source.'),
 }).describe('Deprecated in favor of LogsDataSourceConfig.\n')
 
 export type CreateEvalStoredCompletionsDataSourceConfig =
@@ -6870,11 +6802,11 @@ export const CreateEvalRequestSchema = type({
 export type CreateEvalRequest = typeof CreateEvalRequestSchema.infer
 
 export const TextResponseFormatConfigurationSchema = type(
-  type(type(ResponseFormatTextSchema).and({ type: "'ResponseFormatText'" })).or(
-    type(TextResponseFormatJsonSchemaSchema).and({ type: "'TextResponseFormatJsonSchema'" }),
+  type(type(ResponseFormatTextSchema).and({ type: "'text'" })).or(
+    type(TextResponseFormatJsonSchemaSchema).and({ type: "'json_schema'" }),
   ),
 )
-  .or(type(ResponseFormatJsonObjectSchema).and({ type: "'ResponseFormatJsonObject'" }))
+  .or(type(ResponseFormatJsonObjectSchema).and({ type: "'json_object'" }))
   .describe(
     'An object specifying the format that the model must output.\n\nConfiguring `{ "type": "json_schema" }` enables Structured Outputs,\nwhich ensures the model will match your supplied JSON schema. Learn more in the\n[Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs).\n\nThe default format is `{ "type": "text" }` with no additional options.\n\n**Not recommended for gpt-4o and newer models:**\n\nSetting to `{ "type": "json_object" }` enables the older JSON mode, which\nensures the message the model generates is valid JSON. Using `json_schema`\nis preferred for models that support it.\n',
   )
@@ -7118,17 +7050,23 @@ export type GraderLabelModel = typeof GraderLabelModelSchema.infer
 export const GraderMultiSchema = type({
   type: type("'multi'").describe('The object type, which is always `multi`.'),
   name: type('string').describe('The name of the grader.'),
-  graders: type({
-    '[string]': type(
-      type(
+  graders: type({})
+    .narrow((data) => Object.keys(data).length >= 1)
+    .narrow((data) =>
+      Object.values(data).every((value) =>
         type(
-          type(type(GraderStringCheckSchema).and({ type: "'string_check'" })).or(
-            type(GraderTextSimilaritySchema).and({ type: "'text_similarity'" }),
-          ),
-        ).or(type(GraderPythonSchema).and({ type: "'python'" })),
-      ).or(type(GraderScoreModelSchema).and({ type: "'score_model'" })),
-    ).or(type(GraderLabelModelSchema).and({ type: "'label_model'" })),
-  }),
+          type(
+            type(
+              type(type(GraderStringCheckSchema).and({ type: "'string_check'" })).or(
+                type(GraderTextSimilaritySchema).and({ type: "'text_similarity'" }),
+              ),
+            ).or(type(GraderPythonSchema).and({ type: "'python'" })),
+          ).or(type(GraderScoreModelSchema).and({ type: "'score_model'" })),
+        )
+          .or(type(GraderLabelModelSchema).and({ type: "'label_model'" }))
+          .allows(value),
+      ),
+    ),
   calculate_output: type('string').describe(
     'A formula to calculate the output based on grader results.',
   ),
@@ -7774,9 +7712,7 @@ export const ToolChoiceAllowedSchema = type({
   mode: type("'auto' | 'required'").describe(
     'Constrains the tools available to the model to a pre-defined set.\n\n`auto` allows the model to pick from among the allowed tools and generate a\nmessage.\n\n`required` requires the model to call one or more of the allowed tools.\n',
   ),
-  tools: type(
-    type('unknown').describe('A tool definition that the model should be allowed to call.\n'),
-  )
+  tools: type(type({}).describe('A tool definition that the model should be allowed to call.\n'))
     .array()
     .describe(
       'A list of tool definitions that the model should be allowed to call.\n\nFor the Responses API, the list of tool definitions might look like:\n```json\n[\n  { "type": "function", "name": "get_weather" },\n  { "type": "mcp", "server_label": "deepwiki" },\n  { "type": "image_generation" }\n]\n```\n',
@@ -8018,8 +7954,8 @@ export const InputMessageSchema = type({
 export type InputMessage = typeof InputMessageSchema.infer
 
 export const OutputMessageContentSchema = type(
-  type(OutputTextContentSchema).and({ type: "'OutputTextContent'" }),
-).or(type(RefusalContentSchema).and({ type: "'RefusalContent'" }))
+  type(OutputTextContentSchema).and({ type: "'output_text'" }),
+).or(type(RefusalContentSchema).and({ type: "'refusal'" }))
 
 export type OutputMessageContent = typeof OutputMessageContentSchema.infer
 
@@ -8165,13 +8101,11 @@ export const FunctionCallOutputItemParamSchema = type({
     .or(
       type(
         type(
-          type(type(InputTextContentParamSchema).and({ type: "'InputTextContentParam'" })).or(
-            type(InputImageContentParamAutoParamSchema).and({
-              type: "'InputImageContentParamAutoParam'",
-            }),
+          type(type(InputTextContentParamSchema).and({ type: "'input_text'" })).or(
+            type(InputImageContentParamAutoParamSchema).and({ type: "'input_image'" }),
           ),
         )
-          .or(type(InputFileContentParamSchema).and({ type: "'InputFileContentParam'" }))
+          .or(type(InputFileContentParamSchema).and({ type: "'input_file'" }))
           .describe('A piece of message content, such as text, an image, or a file.'),
       )
         .array()
@@ -8265,12 +8199,8 @@ export const ToolSearchOutputNamespaceToolParamSchema = type({
   description: type('string').describe('A description of the namespace shown to the model.'),
   tools: type(
     type(
-      type(
-        type(ToolSearchOutputFunctionToolParamSchema).and({
-          type: "'ToolSearchOutputFunctionToolParam'",
-        }),
-      )
-        .or(type(CustomToolParamSchema).and({ type: "'CustomToolParam'" }))
+      type(type(ToolSearchOutputFunctionToolParamSchema).and({ type: "'function'" }))
+        .or(type(CustomToolParamSchema).and({ type: "'custom'" }))
         .describe('A function or custom tool loaded into a namespace by tool search.'),
     ).array(),
   )
@@ -8295,36 +8225,40 @@ export const ToolSearchOutputToolSchema = type(
                       type(
                         type(
                           type(
-                            type(type(FunctionToolSchema).and({ type: "'FunctionTool'" })).or(
-                              type(FileSearchToolSchema).and({ type: "'FileSearchTool'" }),
+                            type(type(FunctionToolSchema).and({ type: "'function'" })).or(
+                              type(FileSearchToolSchema).and({ type: "'file_search'" }),
                             ),
-                          ).or(type(ComputerToolSchema).and({ type: "'ComputerTool'" })),
+                          ).or(type(ComputerToolSchema).and({ type: "'computer'" })),
                         ).or(
                           type(ComputerUsePreviewToolSchema).and({
-                            type: "'ComputerUsePreviewTool'",
+                            type: "'computer_use_preview'",
                           }),
                         ),
-                      ).or(type(WebSearchToolSchema).and({ type: "'WebSearchTool'" })),
-                    ).or(type(MCPToolSchema).and({ type: "'MCPTool'" })),
-                  ).or(type(CodeInterpreterToolSchema).and({ type: "'CodeInterpreterTool'" })),
+                      ).or(
+                        type(WebSearchToolSchema).and({
+                          type: "'web_search' | 'web_search_2025_08_26'",
+                        }),
+                      ),
+                    ).or(type(MCPToolSchema).and({ type: "'mcp'" })),
+                  ).or(type(CodeInterpreterToolSchema).and({ type: "'code_interpreter'" })),
                 ).or(
                   type(ProgrammaticToolCallingParamSchema).and({
-                    type: "'ProgrammaticToolCallingParam'",
+                    type: "'programmatic_tool_calling'",
                   }),
                 ),
-              ).or(type(ImageGenToolSchema).and({ type: "'ImageGenTool'" })),
-            ).or(type(LocalShellToolParamSchema).and({ type: "'LocalShellToolParam'" })),
-          ).or(type(FunctionShellToolParamSchema).and({ type: "'FunctionShellToolParam'" })),
-        ).or(type(CustomToolParamSchema).and({ type: "'CustomToolParam'" })),
-      ).or(
-        type(ToolSearchOutputNamespaceToolParamSchema).and({
-          type: "'ToolSearchOutputNamespaceToolParam'",
-        }),
-      ),
-    ).or(type(ToolSearchToolParamSchema).and({ type: "'ToolSearchToolParam'" })),
-  ).or(type(WebSearchPreviewToolSchema).and({ type: "'WebSearchPreviewTool'" })),
+              ).or(type(ImageGenToolSchema).and({ type: "'image_generation'" })),
+            ).or(type(LocalShellToolParamSchema).and({ type: "'local_shell'" })),
+          ).or(type(FunctionShellToolParamSchema).and({ type: "'shell'" })),
+        ).or(type(CustomToolParamSchema).and({ type: "'custom'" })),
+      ).or(type(ToolSearchOutputNamespaceToolParamSchema).and({ type: "'namespace'" })),
+    ).or(type(ToolSearchToolParamSchema).and({ type: "'tool_search'" })),
+  ).or(
+    type(WebSearchPreviewToolSchema).and({
+      type: "'web_search_preview' | 'web_search_preview_2025_03_11'",
+    }),
+  ),
 )
-  .or(type(ApplyPatchToolParamSchema).and({ type: "'ApplyPatchToolParam'" }))
+  .or(type(ApplyPatchToolParamSchema).and({ type: "'apply_patch'" }))
   .describe('A tool definition returned by a tool search output.\n')
 
 export type ToolSearchOutputTool = typeof ToolSearchOutputToolSchema.infer
@@ -8375,8 +8309,8 @@ export const ResponseConfigurationUpdateItemParamSchema = type({
     ),
   }).describe('Updates to reasoning configuration. Only effort is supported.'),
   'text?': type({
-    format: type(type(ResponseFormatTextSchema).and({ type: "'ResponseFormatText'" }))
-      .or(type(TextResponseFormatJsonSchemaSchema).and({ type: "'TextResponseFormatJsonSchema'" }))
+    format: type(type(ResponseFormatTextSchema).and({ type: "'text'" }))
+      .or(type(TextResponseFormatJsonSchemaSchema).and({ type: "'json_schema'" }))
       .describe('Use a JSON schema for structured output or text to return to plain text.'),
   }).describe('The text output configuration for subsequent responses.'),
 }).describe(
@@ -8447,8 +8381,8 @@ export const FunctionShellCallItemParamSchema = type({
     ),
   ).or('null'),
   'environment?': type(
-    type(type(LocalEnvironmentParamSchema).and({ type: "'LocalEnvironmentParam'" }))
-      .or(type(ContainerReferenceParamSchema).and({ type: "'ContainerReferenceParam'" }))
+    type(type(LocalEnvironmentParamSchema).and({ type: "'local'" }))
+      .or(type(ContainerReferenceParamSchema).and({ type: "'container_reference'" }))
       .describe('The environment to execute the shell commands in.'),
   ).or('null'),
 }).describe('A tool representing a request to execute one or more shell commands.')
@@ -8471,15 +8405,9 @@ export type FunctionShellCallOutputExitOutcomeParam =
   typeof FunctionShellCallOutputExitOutcomeParamSchema.infer
 
 export const FunctionShellCallOutputOutcomeParamSchema = type(
-  type(FunctionShellCallOutputTimeoutOutcomeParamSchema).and({
-    type: "'FunctionShellCallOutputTimeoutOutcomeParam'",
-  }),
+  type(FunctionShellCallOutputTimeoutOutcomeParamSchema).and({ type: "'timeout'" }),
 )
-  .or(
-    type(FunctionShellCallOutputExitOutcomeParamSchema).and({
-      type: "'FunctionShellCallOutputExitOutcomeParam'",
-    }),
-  )
+  .or(type(FunctionShellCallOutputExitOutcomeParamSchema).and({ type: "'exit'" }))
   .describe('The exit or timeout outcome associated with this shell call.')
 
 export type FunctionShellCallOutputOutcomeParam =
@@ -8580,21 +8508,11 @@ export type ApplyPatchUpdateFileOperationParam =
   typeof ApplyPatchUpdateFileOperationParamSchema.infer
 
 export const ApplyPatchOperationParamSchema = type(
-  type(
-    type(ApplyPatchCreateFileOperationParamSchema).and({
-      type: "'ApplyPatchCreateFileOperationParam'",
-    }),
-  ).or(
-    type(ApplyPatchDeleteFileOperationParamSchema).and({
-      type: "'ApplyPatchDeleteFileOperationParam'",
-    }),
+  type(type(ApplyPatchCreateFileOperationParamSchema).and({ type: "'create_file'" })).or(
+    type(ApplyPatchDeleteFileOperationParamSchema).and({ type: "'delete_file'" }),
   ),
 )
-  .or(
-    type(ApplyPatchUpdateFileOperationParamSchema).and({
-      type: "'ApplyPatchUpdateFileOperationParam'",
-    }),
-  )
+  .or(type(ApplyPatchUpdateFileOperationParamSchema).and({ type: "'update_file'" }))
   .describe(
     'One of the create_file, delete_file, or update_file operations supplied to the apply_patch tool.',
   )
@@ -8715,99 +8633,89 @@ export const ItemSchema = type(
                                                     ),
                                                   ).or(
                                                     type(FileSearchToolCallSchema).and({
-                                                      type: "'FileSearchToolCall'",
+                                                      type: "'file_search_call'",
                                                     }),
                                                   ),
                                                 ).or(
                                                   type(ComputerToolCallSchema).and({
-                                                    type: "'ComputerToolCall'",
+                                                    type: "'computer_call'",
                                                   }),
                                                 ),
                                               ).or(
                                                 type(ComputerCallOutputItemParamSchema).and({
-                                                  type: "'ComputerCallOutputItemParam'",
+                                                  type: "'computer_call_output'",
                                                 }),
                                               ),
                                             ).or(
                                               type(WebSearchToolCallSchema).and({
-                                                type: "'WebSearchToolCall'",
+                                                type: "'web_search_call'",
                                               }),
                                             ),
                                           ).or(
                                             type(FunctionToolCallSchema).and({
-                                              type: "'FunctionToolCall'",
+                                              type: "'function_call'",
                                             }),
                                           ),
                                         ).or(
                                           type(FunctionCallOutputItemParamSchema).and({
-                                            type: "'FunctionCallOutputItemParam'",
+                                            type: "'function_call_output'",
                                           }),
                                         ),
                                       ).or(
                                         type(ToolSearchCallItemParamSchema).and({
-                                          type: "'ToolSearchCallItemParam'",
+                                          type: "'tool_search_call'",
                                         }),
                                       ),
                                     ).or(
                                       type(ToolSearchOutputItemParamSchema).and({
-                                        type: "'ToolSearchOutputItemParam'",
+                                        type: "'tool_search_output'",
                                       }),
                                     ),
                                   ).or(
                                     type(AdditionalToolsItemParamSchema).and({
-                                      type: "'AdditionalToolsItemParam'",
+                                      type: "'additional_tools'",
                                     }),
                                   ),
                                 ).or(
                                   type(ResponseConfigurationUpdateItemParamSchema).and({
-                                    type: "'ResponseConfigurationUpdateItemParam'",
+                                    type: "'configuration_update'",
                                   }),
                                 ),
-                              ).or(type(ReasoningItemSchema).and({ type: "'ReasoningItem'" })),
+                              ).or(type(ReasoningItemSchema).and({ type: "'reasoning'" })),
                             ).or(
-                              type(CompactionSummaryItemParamSchema).and({
-                                type: "'CompactionSummaryItemParam'",
-                              }),
+                              type(CompactionSummaryItemParamSchema).and({ type: "'compaction'" }),
                             ),
-                          ).or(type(ImageGenToolCallSchema).and({ type: "'ImageGenToolCall'" })),
+                          ).or(
+                            type(ImageGenToolCallSchema).and({ type: "'image_generation_call'" }),
+                          ),
                         ).or(
                           type(CodeInterpreterToolCallSchema).and({
-                            type: "'CodeInterpreterToolCall'",
+                            type: "'code_interpreter_call'",
                           }),
                         ),
-                      ).or(type(LocalShellToolCallSchema).and({ type: "'LocalShellToolCall'" })),
+                      ).or(type(LocalShellToolCallSchema).and({ type: "'local_shell_call'" })),
                     ).or(
                       type(LocalShellToolCallOutputSchema).and({
-                        type: "'LocalShellToolCallOutput'",
+                        type: "'local_shell_call_output'",
                       }),
                     ),
-                  ).or(
-                    type(FunctionShellCallItemParamSchema).and({
-                      type: "'FunctionShellCallItemParam'",
-                    }),
-                  ),
+                  ).or(type(FunctionShellCallItemParamSchema).and({ type: "'shell_call'" })),
                 ).or(
-                  type(FunctionShellCallOutputItemParamSchema).and({
-                    type: "'FunctionShellCallOutputItemParam'",
-                  }),
+                  type(FunctionShellCallOutputItemParamSchema).and({ type: "'shell_call_output'" }),
                 ),
-              ).or(
-                type(ApplyPatchToolCallItemParamSchema).and({
-                  type: "'ApplyPatchToolCallItemParam'",
-                }),
-              ),
+              ).or(type(ApplyPatchToolCallItemParamSchema).and({ type: "'apply_patch_call'" })),
             ).or(
               type(ApplyPatchToolCallOutputItemParamSchema).and({
-                type: "'ApplyPatchToolCallOutputItemParam'",
+                type: "'apply_patch_call_output'",
               }),
             ),
-          ).or(type(MCPListToolsSchema).and({ type: "'MCPListTools'" })),
-        ).or(type(MCPApprovalRequestSchema).and({ type: "'MCPApprovalRequest'" })),
-      ).or(type(MCPApprovalResponseSchema).and({ type: "'MCPApprovalResponse'" })),
-    ).or(type(MCPToolCallSchema).and({ type: "'MCPToolCall'" })),
-  ).or(type(CustomToolCallOutputSchema).and({ type: "'CustomToolCallOutput'" })),
+          ).or(type(MCPListToolsSchema).and({ type: "'mcp_list_tools'" })),
+        ).or(type(MCPApprovalRequestSchema).and({ type: "'mcp_approval_request'" })),
+      ).or(type(MCPApprovalResponseSchema).and({ type: "'mcp_approval_response'" })),
+    ).or(type(MCPToolCallSchema).and({ type: "'mcp_call'" })),
+  ).or(type(CustomToolCallOutputSchema).and({ type: "'custom_tool_call_output'" })),
 )
-  .or(type(CustomToolCallSchema).and({ type: "'CustomToolCall'" }))
+  .or(type(CustomToolCallSchema).and({ type: "'custom_tool_call'" }))
   .describe('Content item used to generate a response.\n')
 
 export type Item = typeof ItemSchema.infer
@@ -8874,17 +8782,17 @@ export const InputItemSchema = type(
   type(
     type(
       type(
-        type(type(EasyInputMessageSchema).and({ type: "'EasyInputMessage'" })).or(
+        type(type(EasyInputMessageSchema).and({ type: "'message'" })).or(
           type(
             ItemSchema.describe(
               'An item representing part of the context for the response to be\ngenerated by the model. Can contain text, images, and audio inputs,\nas well as previous assistant responses and tool call outputs.\n',
             ),
           ).and({ type: "'Item'" }),
         ),
-      ).or(type(CompactionTriggerItemParamSchema).and({ type: "'CompactionTriggerItemParam'" })),
+      ).or(type(CompactionTriggerItemParamSchema).and({ type: "'compaction_trigger'" })),
     ).or(type(ItemReferenceParamSchema).and({ type: "'ItemReferenceParam'" })),
-  ).or(type(ProgramItemParamSchema).and({ type: "'ProgramItemParam'" })),
-).or(type(ProgramOutputItemParamSchema).and({ type: "'ProgramOutputItemParam'" }))
+  ).or(type(ProgramItemParamSchema).and({ type: "'program'" })),
+).or(type(ProgramOutputItemParamSchema).and({ type: "'program_output'" }))
 
 export type InputItem = typeof InputItemSchema.infer
 
@@ -9447,8 +9355,8 @@ export const CreateTranscriptionResponseDiarizedJsonSchema = type({
   segments: type(TranscriptionDiarizedSegmentSchema)
     .array()
     .describe('Segments of the transcript annotated with timestamps and speaker labels.'),
-  'usage?': type(type(TranscriptTextUsageTokensSchema).and({ type: "'TranscriptTextUsageTokens'" }))
-    .or(type(TranscriptTextUsageDurationSchema).and({ type: "'TranscriptTextUsageDuration'" }))
+  'usage?': type(type(TranscriptTextUsageTokensSchema).and({ type: "'tokens'" }))
+    .or(type(TranscriptTextUsageDurationSchema).and({ type: "'duration'" }))
     .describe('Token or duration usage statistics for the request.'),
 }).describe(
   'Represents a diarized transcription response returned by the model, including the combined transcript and speaker-segment annotations.\n',
@@ -9693,7 +9601,15 @@ export const CreateVectorStoreFileRequestSchema = type({
 
 export type CreateVectorStoreFileRequest = typeof CreateVectorStoreFileRequestSchema.infer
 
-export const CreateVectorStoreFileBatchRequestSchema = type('unknown | unknown')
+export const CreateVectorStoreFileBatchRequestSchema = type('unknown | unknown').and(
+  type(
+    type('unknown').narrow(
+      (data: unknown) => typeof data !== 'object' || data === null || Array.isArray(data),
+    ),
+  ).or(
+    type(type({})).and({ '[/^(?!(?:file_ids|files|chunking_strategy|attributes)$)/]': 'never' }),
+  ),
+)
 
 export type CreateVectorStoreFileBatchRequest = typeof CreateVectorStoreFileBatchRequestSchema.infer
 
@@ -9913,9 +9829,17 @@ export const DeletedRoleAssignmentResourceSchema = type({
 
 export type DeletedRoleAssignmentResource = typeof DeletedRoleAssignmentResourceSchema.infer
 
-export const ImageRefParamSchema = type('unknown | unknown').describe(
-  'Reference an input image by either URL or uploaded file ID.\nProvide exactly one of `image_url` or `file_id`.\n',
-)
+export const ImageRefParamSchema = type('unknown | unknown')
+  .and(
+    type(
+      type('unknown').narrow(
+        (data: unknown) => typeof data !== 'object' || data === null || Array.isArray(data),
+      ),
+    ).or(type(type({})).and({ '[/^(?!(?:image_url|file_id)$)/]': 'never' })),
+  )
+  .describe(
+    'Reference an input image by either URL or uploaded file ID.\nProvide exactly one of `image_url` or `file_id`.\n',
+  )
 
 export type ImageRefParam = typeof ImageRefParamSchema.infer
 
@@ -9998,7 +9922,7 @@ export type ErrorResponse = typeof ErrorResponseSchema.infer
 
 export const EvalCustomDataSourceConfigSchema = type({
   type: type("'custom'").describe('The type of data source. Always `custom`.'),
-  schema: type('unknown').describe(
+  schema: type({}).describe(
     'The json schema for the run data source items.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
   ),
 }).describe(
@@ -10010,7 +9934,7 @@ export type EvalCustomDataSourceConfig = typeof EvalCustomDataSourceConfigSchema
 export const EvalLogsDataSourceConfigSchema = type({
   type: type("'logs'").describe('The type of data source. Always `logs`.'),
   'metadata?': MetadataSchema,
-  schema: type('unknown').describe(
+  schema: type({}).describe(
     'The json schema for the run data source items.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
   ),
 }).describe(
@@ -10024,7 +9948,7 @@ export const EvalStoredCompletionsDataSourceConfigSchema = type({
     'The type of data source. Always `stored_completions`.',
   ),
   'metadata?': MetadataSchema,
-  schema: type('unknown').describe(
+  schema: type({}).describe(
     'The json schema for the run data source items.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
   ),
 }).describe('Deprecated in favor of LogsDataSourceConfig.\n')
@@ -10159,9 +10083,9 @@ export const EvalRunOutputItemResultSchema = type({
   'type?': type('string').describe('The grader type (for example, "string-check-grader").'),
   score: type('number').describe('The numeric score produced by the grader.'),
   passed: type('boolean').describe('Whether the grader considered the output a pass.'),
-  'sample?': type('unknown | null').describe(
-    'Optional sample or intermediate data produced by the grader.',
-  ),
+  'sample?': type(type({}))
+    .or('null')
+    .describe('Optional sample or intermediate data produced by the grader.'),
   '+': 'delete',
 }).describe('A single grader result for an evaluation run output item.\n')
 
@@ -10181,7 +10105,7 @@ export const EvalRunOutputItemSchema = type({
   ),
   status: type('string').describe('The status of the evaluation run.'),
   datasource_item_id: type('number.integer').describe('The identifier for the data source item.'),
-  datasource_item: type('unknown').describe('Details of the input data source item.'),
+  datasource_item: type({}).describe('Details of the input data source item.'),
   results: type(EvalRunOutputItemResultSchema)
     .array()
     .describe('A list of grader results for this output item.'),
@@ -10323,7 +10247,7 @@ export const FineTuningJobSchema = type({
         'For fine-tuning jobs that have `failed`, this will contain more information on the cause of the failure.',
       ),
     ).or('null'),
-  ).or(type({})),
+  ).or(type({}).narrow((data) => Object.keys(data).length <= 0)),
   fine_tuned_model: type(
     type('string').describe(
       'The name of the fine-tuned model that is being created. The value will be null if the fine-tuning job is still running.',
@@ -10915,17 +10839,17 @@ export const ItemResourceSchema = type(
                                                           }),
                                                         ).or(
                                                           type(OutputMessageSchema).and({
-                                                            type: "'OutputMessage'",
+                                                            type: "'message'",
                                                           }),
                                                         ),
                                                       ).or(
                                                         type(FileSearchToolCallSchema).and({
-                                                          type: "'FileSearchToolCall'",
+                                                          type: "'file_search_call'",
                                                         }),
                                                       ),
                                                     ).or(
                                                       type(ComputerToolCallSchema).and({
-                                                        type: "'ComputerToolCall'",
+                                                        type: "'computer_call'",
                                                       }),
                                                     ),
                                                   ).or(
@@ -10935,7 +10859,7 @@ export const ItemResourceSchema = type(
                                                   ),
                                                 ).or(
                                                   type(WebSearchToolCallSchema).and({
-                                                    type: "'WebSearchToolCall'",
+                                                    type: "'web_search_call'",
                                                   }),
                                                 ),
                                               ).or(
@@ -10950,50 +10874,50 @@ export const ItemResourceSchema = type(
                                             ),
                                           ).or(
                                             type(ToolSearchCallSchema).and({
-                                              type: "'ToolSearchCall'",
+                                              type: "'tool_search_call'",
                                             }),
                                           ),
                                         ).or(
                                           type(ToolSearchOutputSchema).and({
-                                            type: "'ToolSearchOutput'",
+                                            type: "'tool_search_output'",
                                           }),
                                         ),
                                       ).or(
                                         type(AdditionalToolsSchema).and({
-                                          type: "'AdditionalTools'",
+                                          type: "'additional_tools'",
                                         }),
                                       ),
                                     ).or(
                                       type(ResponseConfigurationUpdateSchema).and({
-                                        type: "'ResponseConfigurationUpdate'",
+                                        type: "'configuration_update'",
                                       }),
                                     ),
-                                  ).or(type(ReasoningItemSchema).and({ type: "'ReasoningItem'" })),
-                                ).or(type(ProgramSchema).and({ type: "'Program'" })),
-                              ).or(type(ProgramOutputSchema).and({ type: "'ProgramOutput'" })),
-                            ).or(type(CompactionBodySchema).and({ type: "'CompactionBody'" })),
-                          ).or(type(ImageGenToolCallSchema).and({ type: "'ImageGenToolCall'" })),
+                                  ).or(type(ReasoningItemSchema).and({ type: "'reasoning'" })),
+                                ).or(type(ProgramSchema).and({ type: "'program'" })),
+                              ).or(type(ProgramOutputSchema).and({ type: "'program_output'" })),
+                            ).or(type(CompactionBodySchema).and({ type: "'compaction'" })),
+                          ).or(
+                            type(ImageGenToolCallSchema).and({ type: "'image_generation_call'" }),
+                          ),
                         ).or(
                           type(CodeInterpreterToolCallSchema).and({
-                            type: "'CodeInterpreterToolCall'",
+                            type: "'code_interpreter_call'",
                           }),
                         ),
-                      ).or(type(LocalShellToolCallSchema).and({ type: "'LocalShellToolCall'" })),
+                      ).or(type(LocalShellToolCallSchema).and({ type: "'local_shell_call'" })),
                     ).or(
                       type(LocalShellToolCallOutputSchema).and({
-                        type: "'LocalShellToolCallOutput'",
+                        type: "'local_shell_call_output'",
                       }),
                     ),
-                  ).or(type(FunctionShellCallSchema).and({ type: "'FunctionShellCall'" })),
-                ).or(
-                  type(FunctionShellCallOutputSchema).and({ type: "'FunctionShellCallOutput'" }),
-                ),
-              ).or(type(ApplyPatchToolCallSchema).and({ type: "'ApplyPatchToolCall'" })),
-            ).or(type(ApplyPatchToolCallOutputSchema).and({ type: "'ApplyPatchToolCallOutput'" })),
-          ).or(type(MCPListToolsSchema).and({ type: "'MCPListTools'" })),
-        ).or(type(MCPApprovalRequestSchema).and({ type: "'MCPApprovalRequest'" })),
-      ).or(type(MCPApprovalResponseResourceSchema).and({ type: "'MCPApprovalResponseResource'" })),
-    ).or(type(MCPToolCallSchema).and({ type: "'MCPToolCall'" })),
+                  ).or(type(FunctionShellCallSchema).and({ type: "'shell_call'" })),
+                ).or(type(FunctionShellCallOutputSchema).and({ type: "'shell_call_output'" })),
+              ).or(type(ApplyPatchToolCallSchema).and({ type: "'apply_patch_call'" })),
+            ).or(type(ApplyPatchToolCallOutputSchema).and({ type: "'apply_patch_call_output'" })),
+          ).or(type(MCPListToolsSchema).and({ type: "'mcp_list_tools'" })),
+        ).or(type(MCPApprovalRequestSchema).and({ type: "'mcp_approval_request'" })),
+      ).or(type(MCPApprovalResponseResourceSchema).and({ type: "'mcp_approval_response'" })),
+    ).or(type(MCPToolCallSchema).and({ type: "'mcp_call'" })),
   ).or(type(CustomToolCallResourceSchema).and({ type: "'CustomToolCallResource'" })),
 )
   .or(type(CustomToolCallOutputResourceSchema).and({ type: "'CustomToolCallOutputResource'" }))
@@ -11620,23 +11544,15 @@ export const LiveHostedShellContainerAutoParamSchema = type({
     LiveContainerMemoryLimitSchema.describe('The memory limit for the container.'),
   ).or('null'),
   'network_policy?': type(
-    type(
-      type(LiveContainerNetworkPolicyDisabledParamSchema).and({
-        type: "'LiveContainerNetworkPolicyDisabledParam'",
-      }),
-    )
-      .or(
-        type(LiveHostedShellNetworkPolicyAllowlistParamSchema).and({
-          type: "'LiveHostedShellNetworkPolicyAllowlistParam'",
-        }),
-      )
+    type(type(LiveContainerNetworkPolicyDisabledParamSchema).and({ type: "'disabled'" }))
+      .or(type(LiveHostedShellNetworkPolicyAllowlistParamSchema).and({ type: "'allowlist'" }))
       .describe('Network access policy for the container.'),
   ).or('null'),
   'skills?': type(
     type(
       type(
-        type(type(LiveSkillReferenceParamSchema).and({ type: "'LiveSkillReferenceParam'" })).or(
-          type(LiveInlineSkillParamSchema).and({ type: "'LiveInlineSkillParam'" }),
+        type(type(LiveSkillReferenceParamSchema).and({ type: "'skill_reference'" })).or(
+          type(LiveInlineSkillParamSchema).and({ type: "'inline'" }),
         ),
       ).array(),
     )
@@ -11681,12 +11597,10 @@ export const LiveHostedShellToolInputParamSchema = type({
   type: "'shell'",
   'environment?': type(
     type(
-      type(
-        type(LiveHostedShellContainerAutoParamSchema).and({
-          type: "'LiveHostedShellContainerAutoParam'",
-        }),
-      ).or(type(LiveContainerReferenceParamSchema).and({ type: "'LiveContainerReferenceParam'" })),
-    ).or(type(LiveLocalEnvironmentParamSchema).and({ type: "'LiveLocalEnvironmentParam'" })),
+      type(type(LiveHostedShellContainerAutoParamSchema).and({ type: "'container_auto'" })).or(
+        type(LiveContainerReferenceParamSchema).and({ type: "'container_reference'" }),
+      ),
+    ).or(type(LiveLocalEnvironmentParamSchema).and({ type: "'local'" })),
   ).or('null'),
 }).describe(
   'A Responses shell tool. Use a hosted container or return local shell results with response.item.create. Domain secrets are not supported.',
@@ -11922,58 +11836,30 @@ export const LiveAllowedToolsChoiceParamSchema = type({
                       type(
                         type(
                           type(
-                            type(LiveFunctionToolChoiceParamSchema).and({
-                              type: "'LiveFunctionToolChoiceParam'",
-                            }),
-                          ).or(
-                            type(LiveMCPToolChoiceParamSchema).and({
-                              type: "'LiveMCPToolChoiceParam'",
-                            }),
-                          ),
+                            type(LiveFunctionToolChoiceParamSchema).and({ type: "'function'" }),
+                          ).or(type(LiveMCPToolChoiceParamSchema).and({ type: "'mcp'" })),
                         ).or(
-                          type(LiveSpecificFileSearchParamSchema).and({
-                            type: "'LiveSpecificFileSearchParam'",
-                          }),
+                          type(LiveSpecificFileSearchParamSchema).and({ type: "'file_search'" }),
                         ),
-                      ).or(
-                        type(LiveSpecificWebSearchParamSchema).and({
-                          type: "'LiveSpecificWebSearchParam'",
-                        }),
-                      ),
+                      ).or(type(LiveSpecificWebSearchParamSchema).and({ type: "'web_search'" })),
                     ).or(
                       type(LiveSpecificWebSearchPreviewParamSchema).and({
-                        type: "'LiveSpecificWebSearchPreviewParam'",
+                        type: "'web_search_preview'",
                       }),
                     ),
-                  ).or(
-                    type(LiveSpecificImageGenParamSchema).and({
-                      type: "'LiveSpecificImageGenParam'",
-                    }),
-                  ),
-                ).or(
-                  type(LiveSpecificComputerParamSchema).and({
-                    type: "'LiveSpecificComputerParam'",
-                  }),
-                ),
+                  ).or(type(LiveSpecificImageGenParamSchema).and({ type: "'image_generation'" })),
+                ).or(type(LiveSpecificComputerParamSchema).and({ type: "'computer'" })),
               ).or(
-                type(LiveSpecificCodeInterpreterParamSchema).and({
-                  type: "'LiveSpecificCodeInterpreterParam'",
-                }),
+                type(LiveSpecificCodeInterpreterParamSchema).and({ type: "'code_interpreter'" }),
               ),
             ).or(
               type(LiveSpecificProgrammaticToolCallingParamSchema).and({
-                type: "'LiveSpecificProgrammaticToolCallingParam'",
+                type: "'programmatic_tool_calling'",
               }),
             ),
-          ).or(
-            type(LiveSpecificFunctionShellParamSchema).and({
-              type: "'LiveSpecificFunctionShellParam'",
-            }),
-          ),
-        ).or(
-          type(LiveSpecificCustomToolParamSchema).and({ type: "'LiveSpecificCustomToolParam'" }),
-        ),
-      ).or(type(LiveSpecificApplyPatchParamSchema).and({ type: "'LiveSpecificApplyPatchParam'" })),
+          ).or(type(LiveSpecificFunctionShellParamSchema).and({ type: "'shell'" })),
+        ).or(type(LiveSpecificCustomToolParamSchema).and({ type: "'custom'" })),
+      ).or(type(LiveSpecificApplyPatchParamSchema).and({ type: "'apply_patch'" })),
     ).array(),
   )
     .and(type('1 <= unknown[] <= 128'))
@@ -12023,55 +11909,33 @@ export const LiveResponsesDelegationSettingsInputParamSchema = type({
                       type(
                         type(
                           type(
-                            type(LiveFunctionToolInputParamSchema).and({
-                              type: "'LiveFunctionToolInputParam'",
-                            }),
+                            type(LiveFunctionToolInputParamSchema).and({ type: "'function'" }),
                           ).or(
-                            type(LiveWebSearchToolInputParamSchema).and({
-                              type: "'LiveWebSearchToolInputParam'",
-                            }),
+                            type(LiveWebSearchToolInputParamSchema).and({ type: "'web_search'" }),
                           ),
                         ).or(
-                          type(LiveFileSearchToolInputParamSchema).and({
-                            type: "'LiveFileSearchToolInputParam'",
-                          }),
+                          type(LiveFileSearchToolInputParamSchema).and({ type: "'file_search'" }),
                         ),
                       ).or(
                         type(LiveCodeInterpreterToolInputParamSchema).and({
-                          type: "'LiveCodeInterpreterToolInputParam'",
+                          type: "'code_interpreter'",
                         }),
                       ),
-                    ).or(
-                      type(LiveHostedShellToolInputParamSchema).and({
-                        type: "'LiveHostedShellToolInputParam'",
-                      }),
-                    ),
+                    ).or(type(LiveHostedShellToolInputParamSchema).and({ type: "'shell'" })),
                   ).or(
                     type(LiveImageGenerationToolInputParamSchema).and({
-                      type: "'LiveImageGenerationToolInputParam'",
+                      type: "'image_generation'",
                     }),
                   ),
-                ).or(type(LiveMCPToolInputParamSchema).and({ type: "'LiveMCPToolInputParam'" })),
-              ).or(
-                type(LiveCustomToolInputParamSchema).and({ type: "'LiveCustomToolInputParam'" }),
-              ),
-            ).or(
-              type(LiveNamespaceToolInputParamSchema).and({
-                type: "'LiveNamespaceToolInputParam'",
-              }),
-            ),
-          ).or(
-            type(LiveToolSearchToolInputParamSchema).and({
-              type: "'LiveToolSearchToolInputParam'",
-            }),
-          ),
+                ).or(type(LiveMCPToolInputParamSchema).and({ type: "'mcp'" })),
+              ).or(type(LiveCustomToolInputParamSchema).and({ type: "'custom'" })),
+            ).or(type(LiveNamespaceToolInputParamSchema).and({ type: "'namespace'" })),
+          ).or(type(LiveToolSearchToolInputParamSchema).and({ type: "'tool_search'" })),
         ).or(
-          type(LiveProgrammaticToolInputParamSchema).and({
-            type: "'LiveProgrammaticToolInputParam'",
-          }),
+          type(LiveProgrammaticToolInputParamSchema).and({ type: "'programmatic_tool_calling'" }),
         ),
-      ).or(type(LiveComputerToolInputParamSchema).and({ type: "'LiveComputerToolInputParam'" })),
-    ).or(type(LiveApplyPatchToolInputParamSchema).and({ type: "'LiveApplyPatchToolInputParam'" })),
+      ).or(type(LiveComputerToolInputParamSchema).and({ type: "'computer'" })),
+    ).or(type(LiveApplyPatchToolInputParamSchema).and({ type: "'apply_patch'" })),
   )
     .array()
     .describe(
@@ -12090,58 +11954,30 @@ export const LiveResponsesDelegationSettingsInputParamSchema = type({
                       type(
                         type(
                           type(
-                            type(LiveFunctionToolChoiceParamSchema).and({
-                              type: "'LiveFunctionToolChoiceParam'",
-                            }),
-                          ).or(
-                            type(LiveMCPToolChoiceParamSchema).and({
-                              type: "'LiveMCPToolChoiceParam'",
-                            }),
-                          ),
+                            type(LiveFunctionToolChoiceParamSchema).and({ type: "'function'" }),
+                          ).or(type(LiveMCPToolChoiceParamSchema).and({ type: "'mcp'" })),
                         ).or(
-                          type(LiveSpecificFileSearchParamSchema).and({
-                            type: "'LiveSpecificFileSearchParam'",
-                          }),
+                          type(LiveSpecificFileSearchParamSchema).and({ type: "'file_search'" }),
                         ),
-                      ).or(
-                        type(LiveSpecificWebSearchParamSchema).and({
-                          type: "'LiveSpecificWebSearchParam'",
-                        }),
-                      ),
+                      ).or(type(LiveSpecificWebSearchParamSchema).and({ type: "'web_search'" })),
                     ).or(
                       type(LiveSpecificWebSearchPreviewParamSchema).and({
-                        type: "'LiveSpecificWebSearchPreviewParam'",
+                        type: "'web_search_preview'",
                       }),
                     ),
-                  ).or(
-                    type(LiveSpecificImageGenParamSchema).and({
-                      type: "'LiveSpecificImageGenParam'",
-                    }),
-                  ),
-                ).or(
-                  type(LiveSpecificComputerParamSchema).and({
-                    type: "'LiveSpecificComputerParam'",
-                  }),
-                ),
+                  ).or(type(LiveSpecificImageGenParamSchema).and({ type: "'image_generation'" })),
+                ).or(type(LiveSpecificComputerParamSchema).and({ type: "'computer'" })),
               ).or(
-                type(LiveSpecificCodeInterpreterParamSchema).and({
-                  type: "'LiveSpecificCodeInterpreterParam'",
-                }),
+                type(LiveSpecificCodeInterpreterParamSchema).and({ type: "'code_interpreter'" }),
               ),
             ).or(
               type(LiveSpecificProgrammaticToolCallingParamSchema).and({
-                type: "'LiveSpecificProgrammaticToolCallingParam'",
+                type: "'programmatic_tool_calling'",
               }),
             ),
-          ).or(
-            type(LiveSpecificFunctionShellParamSchema).and({
-              type: "'LiveSpecificFunctionShellParam'",
-            }),
-          ),
-        ).or(
-          type(LiveSpecificCustomToolParamSchema).and({ type: "'LiveSpecificCustomToolParam'" }),
-        ),
-      ).or(type(LiveSpecificApplyPatchParamSchema).and({ type: "'LiveSpecificApplyPatchParam'" })),
+          ).or(type(LiveSpecificFunctionShellParamSchema).and({ type: "'shell'" })),
+        ).or(type(LiveSpecificCustomToolParamSchema).and({ type: "'custom'" })),
+      ).or(type(LiveSpecificApplyPatchParamSchema).and({ type: "'apply_patch'" })),
     ),
   )
     .or(LiveAllowedToolsChoiceParamSchema)
@@ -12206,7 +12042,7 @@ export const LiveDecisionInputImageParamSchema = type({
 
 export type LiveDecisionInputImageParam = typeof LiveDecisionInputImageParamSchema.infer
 
-export const LiveDecisionJsonObjectSchema = type('unknown')
+export const LiveDecisionJsonObjectSchema = type({})
 
 export type LiveDecisionJsonObject = typeof LiveDecisionJsonObjectSchema.infer
 
@@ -12231,12 +12067,10 @@ export const LiveDecisionChoiceQuestionParamSchema = type({
     type(
       type(
         type(
-          type(
-            type(LiveDecisionInputTextParamSchema).and({ type: "'LiveDecisionInputTextParam'" }),
-          ).or(
-            type(LiveDecisionInputImageParamSchema).and({ type: "'LiveDecisionInputImageParam'" }),
+          type(type(LiveDecisionInputTextParamSchema).and({ type: "'input_text'" })).or(
+            type(LiveDecisionInputImageParamSchema).and({ type: "'input_image'" }),
           ),
-        ).or(type(LiveDecisionInputJsonParamSchema).and({ type: "'LiveDecisionInputJsonParam'" })),
+        ).or(type(LiveDecisionInputJsonParamSchema).and({ type: "'input_json'" })),
       ).array(),
     ).and(type('unknown[] >= 1')),
   ),
@@ -12252,12 +12086,10 @@ export const LiveDecisionPredicateQuestionParamSchema = type({
     type(
       type(
         type(
-          type(
-            type(LiveDecisionInputTextParamSchema).and({ type: "'LiveDecisionInputTextParam'" }),
-          ).or(
-            type(LiveDecisionInputImageParamSchema).and({ type: "'LiveDecisionInputImageParam'" }),
+          type(type(LiveDecisionInputTextParamSchema).and({ type: "'input_text'" })).or(
+            type(LiveDecisionInputImageParamSchema).and({ type: "'input_image'" }),
           ),
-        ).or(type(LiveDecisionInputJsonParamSchema).and({ type: "'LiveDecisionInputJsonParam'" })),
+        ).or(type(LiveDecisionInputJsonParamSchema).and({ type: "'input_json'" })),
       ).array(),
     ).and(type('unknown[] >= 1')),
   ),
@@ -12277,12 +12109,10 @@ export const LiveDecisionScoreQuestionParamSchema = type({
     type(
       type(
         type(
-          type(
-            type(LiveDecisionInputTextParamSchema).and({ type: "'LiveDecisionInputTextParam'" }),
-          ).or(
-            type(LiveDecisionInputImageParamSchema).and({ type: "'LiveDecisionInputImageParam'" }),
+          type(type(LiveDecisionInputTextParamSchema).and({ type: "'input_text'" })).or(
+            type(LiveDecisionInputImageParamSchema).and({ type: "'input_image'" }),
           ),
-        ).or(type(LiveDecisionInputJsonParamSchema).and({ type: "'LiveDecisionInputJsonParam'" })),
+        ).or(type(LiveDecisionInputJsonParamSchema).and({ type: "'input_json'" })),
       ).array(),
     ).and(type('unknown[] >= 1')),
   ),
@@ -12292,14 +12122,10 @@ export const LiveDecisionScoreQuestionParamSchema = type({
 export type LiveDecisionScoreQuestionParam = typeof LiveDecisionScoreQuestionParamSchema.infer
 
 export const LiveDecisionQuestionSchema = type(
-  type(
-    type(LiveDecisionChoiceQuestionParamSchema).and({ type: "'LiveDecisionChoiceQuestionParam'" }),
-  ).or(
-    type(LiveDecisionPredicateQuestionParamSchema).and({
-      type: "'LiveDecisionPredicateQuestionParam'",
-    }),
+  type(type(LiveDecisionChoiceQuestionParamSchema).and({ type: "'choice'" })).or(
+    type(LiveDecisionPredicateQuestionParamSchema).and({ type: "'predicate'" }),
   ),
-).or(type(LiveDecisionScoreQuestionParamSchema).and({ type: "'LiveDecisionScoreQuestionParam'" }))
+).or(type(LiveDecisionScoreQuestionParamSchema).and({ type: "'score'" }))
 
 export type LiveDecisionQuestion = typeof LiveDecisionQuestionSchema.infer
 
@@ -12326,11 +12152,11 @@ export type LiveDecisionsDelegationParam = typeof LiveDecisionsDelegationParamSc
 
 export const DelegationSchema = type(
   type(
-    type(type(LiveClientDelegationParamSchema).and({ type: "'LiveClientDelegationParam'" })).or(
-      type(LiveResponsesDelegationParamSchema).and({ type: "'LiveResponsesDelegationParam'" }),
+    type(type(LiveClientDelegationParamSchema).and({ type: "'client'" })).or(
+      type(LiveResponsesDelegationParamSchema).and({ type: "'responses'" }),
     ),
   )
-    .or(type(LiveDecisionsDelegationParamSchema).and({ type: "'LiveDecisionsDelegationParam'" }))
+    .or(type(LiveDecisionsDelegationParamSchema).and({ type: "'decisions'" }))
     .describe(
       'Who handles tasks delegated by the Live model. Omitted or null selects your application; use `responses` or `decisions` to delegate to the corresponding API.',
     ),
@@ -12466,14 +12292,8 @@ export const LiveInitialAssistantMessageItemParamSchema = type({
   role: type("'assistant'").describe('The author of this history message. Always `assistant`.'),
   content: type(
     type(
-      type(
-        type(LiveInitialTextContentPartParamSchema).and({
-          type: "'LiveInitialTextContentPartParam'",
-        }),
-      ).or(
-        type(LiveInitialOutputTextContentPartParamSchema).and({
-          type: "'LiveInitialOutputTextContentPartParam'",
-        }),
+      type(type(LiveInitialTextContentPartParamSchema).and({ type: "'text'" })).or(
+        type(LiveInitialOutputTextContentPartParamSchema).and({ type: "'output_text'" }),
       ),
     ).array(),
   )
@@ -12487,19 +12307,11 @@ export type LiveInitialAssistantMessageItemParam =
   typeof LiveInitialAssistantMessageItemParamSchema.infer
 
 export const LiveInitialItemSchema = type(
-  type(
-    type(LiveInitialDeveloperMessageItemParamSchema).and({
-      role: "'LiveInitialDeveloperMessageItemParam'",
-    }),
-  ).or(
-    type(LiveInitialUserMessageItemParamSchema).and({ role: "'LiveInitialUserMessageItemParam'" }),
+  type(type(LiveInitialDeveloperMessageItemParamSchema).and({ role: "'developer'" })).or(
+    type(LiveInitialUserMessageItemParamSchema).and({ role: "'user'" }),
   ),
 )
-  .or(
-    type(LiveInitialAssistantMessageItemParamSchema).and({
-      role: "'LiveInitialAssistantMessageItemParam'",
-    }),
-  )
+  .or(type(LiveInitialAssistantMessageItemParamSchema).and({ role: "'assistant'" }))
   .describe(
     'A developer, user, or assistant message supplied as text history before the Live session starts.',
   )
@@ -12594,15 +12406,11 @@ export const LiveSessionAudioFormatPCMAParamSchema = type({
 export type LiveSessionAudioFormatPCMAParam = typeof LiveSessionAudioFormatPCMAParamSchema.infer
 
 export const LiveAudioFormatSchema = type(
-  type(
-    type(LiveSessionAudioFormatPCMParamSchema).and({ type: "'LiveSessionAudioFormatPCMParam'" }),
-  ).or(
-    type(LiveSessionAudioFormatPCMUParamSchema).and({ type: "'LiveSessionAudioFormatPCMUParam'" }),
+  type(type(LiveSessionAudioFormatPCMParamSchema).and({ type: "'audio/pcm'" })).or(
+    type(LiveSessionAudioFormatPCMUParamSchema).and({ type: "'audio/pcmu'" }),
   ),
 )
-  .or(
-    type(LiveSessionAudioFormatPCMAParamSchema).and({ type: "'LiveSessionAudioFormatPCMAParam'" }),
-  )
+  .or(type(LiveSessionAudioFormatPCMAParamSchema).and({ type: "'audio/pcma'" }))
   .describe(
     'Audio encoding and sample rate for audio sent and received over a Live WebSocket connection. WebRTC and SIP negotiate their media format separately.',
   )
@@ -12701,11 +12509,11 @@ export const LiveSessionCreateParamsSchema = type({
   ),
   'delegation?': type(
     type(
-      type(type(LiveClientDelegationParamSchema).and({ type: "'LiveClientDelegationParam'" })).or(
-        type(LiveResponsesDelegationParamSchema).and({ type: "'LiveResponsesDelegationParam'" }),
+      type(type(LiveClientDelegationParamSchema).and({ type: "'client'" })).or(
+        type(LiveResponsesDelegationParamSchema).and({ type: "'responses'" }),
       ),
     )
-      .or(type(LiveDecisionsDelegationParamSchema).and({ type: "'LiveDecisionsDelegationParam'" }))
+      .or(type(LiveDecisionsDelegationParamSchema).and({ type: "'decisions'" }))
       .describe(
         'Who handles tasks delegated by the Live model. Omitted or null selects your application; use `responses` or `decisions` to delegate to the corresponding API.',
       ),
@@ -12785,55 +12593,33 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = type({
                       type(
                         type(
                           type(
-                            type(LiveFunctionToolInputParamSchema).and({
-                              type: "'LiveFunctionToolInputParam'",
-                            }),
+                            type(LiveFunctionToolInputParamSchema).and({ type: "'function'" }),
                           ).or(
-                            type(LiveWebSearchToolInputParamSchema).and({
-                              type: "'LiveWebSearchToolInputParam'",
-                            }),
+                            type(LiveWebSearchToolInputParamSchema).and({ type: "'web_search'" }),
                           ),
                         ).or(
-                          type(LiveFileSearchToolInputParamSchema).and({
-                            type: "'LiveFileSearchToolInputParam'",
-                          }),
+                          type(LiveFileSearchToolInputParamSchema).and({ type: "'file_search'" }),
                         ),
                       ).or(
                         type(LiveCodeInterpreterToolInputParamSchema).and({
-                          type: "'LiveCodeInterpreterToolInputParam'",
+                          type: "'code_interpreter'",
                         }),
                       ),
-                    ).or(
-                      type(LiveHostedShellToolInputParamSchema).and({
-                        type: "'LiveHostedShellToolInputParam'",
-                      }),
-                    ),
+                    ).or(type(LiveHostedShellToolInputParamSchema).and({ type: "'shell'" })),
                   ).or(
                     type(LiveImageGenerationToolInputParamSchema).and({
-                      type: "'LiveImageGenerationToolInputParam'",
+                      type: "'image_generation'",
                     }),
                   ),
-                ).or(type(LiveMCPToolInputParamSchema).and({ type: "'LiveMCPToolInputParam'" })),
-              ).or(
-                type(LiveCustomToolInputParamSchema).and({ type: "'LiveCustomToolInputParam'" }),
-              ),
-            ).or(
-              type(LiveNamespaceToolInputParamSchema).and({
-                type: "'LiveNamespaceToolInputParam'",
-              }),
-            ),
-          ).or(
-            type(LiveToolSearchToolInputParamSchema).and({
-              type: "'LiveToolSearchToolInputParam'",
-            }),
-          ),
+                ).or(type(LiveMCPToolInputParamSchema).and({ type: "'mcp'" })),
+              ).or(type(LiveCustomToolInputParamSchema).and({ type: "'custom'" })),
+            ).or(type(LiveNamespaceToolInputParamSchema).and({ type: "'namespace'" })),
+          ).or(type(LiveToolSearchToolInputParamSchema).and({ type: "'tool_search'" })),
         ).or(
-          type(LiveProgrammaticToolInputParamSchema).and({
-            type: "'LiveProgrammaticToolInputParam'",
-          }),
+          type(LiveProgrammaticToolInputParamSchema).and({ type: "'programmatic_tool_calling'" }),
         ),
-      ).or(type(LiveComputerToolInputParamSchema).and({ type: "'LiveComputerToolInputParam'" })),
-    ).or(type(LiveApplyPatchToolInputParamSchema).and({ type: "'LiveApplyPatchToolInputParam'" })),
+      ).or(type(LiveComputerToolInputParamSchema).and({ type: "'computer'" })),
+    ).or(type(LiveApplyPatchToolInputParamSchema).and({ type: "'apply_patch'" })),
   )
     .array()
     .describe(
@@ -12852,58 +12638,30 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = type({
                       type(
                         type(
                           type(
-                            type(LiveFunctionToolChoiceParamSchema).and({
-                              type: "'LiveFunctionToolChoiceParam'",
-                            }),
-                          ).or(
-                            type(LiveMCPToolChoiceParamSchema).and({
-                              type: "'LiveMCPToolChoiceParam'",
-                            }),
-                          ),
+                            type(LiveFunctionToolChoiceParamSchema).and({ type: "'function'" }),
+                          ).or(type(LiveMCPToolChoiceParamSchema).and({ type: "'mcp'" })),
                         ).or(
-                          type(LiveSpecificFileSearchParamSchema).and({
-                            type: "'LiveSpecificFileSearchParam'",
-                          }),
+                          type(LiveSpecificFileSearchParamSchema).and({ type: "'file_search'" }),
                         ),
-                      ).or(
-                        type(LiveSpecificWebSearchParamSchema).and({
-                          type: "'LiveSpecificWebSearchParam'",
-                        }),
-                      ),
+                      ).or(type(LiveSpecificWebSearchParamSchema).and({ type: "'web_search'" })),
                     ).or(
                       type(LiveSpecificWebSearchPreviewParamSchema).and({
-                        type: "'LiveSpecificWebSearchPreviewParam'",
+                        type: "'web_search_preview'",
                       }),
                     ),
-                  ).or(
-                    type(LiveSpecificImageGenParamSchema).and({
-                      type: "'LiveSpecificImageGenParam'",
-                    }),
-                  ),
-                ).or(
-                  type(LiveSpecificComputerParamSchema).and({
-                    type: "'LiveSpecificComputerParam'",
-                  }),
-                ),
+                  ).or(type(LiveSpecificImageGenParamSchema).and({ type: "'image_generation'" })),
+                ).or(type(LiveSpecificComputerParamSchema).and({ type: "'computer'" })),
               ).or(
-                type(LiveSpecificCodeInterpreterParamSchema).and({
-                  type: "'LiveSpecificCodeInterpreterParam'",
-                }),
+                type(LiveSpecificCodeInterpreterParamSchema).and({ type: "'code_interpreter'" }),
               ),
             ).or(
               type(LiveSpecificProgrammaticToolCallingParamSchema).and({
-                type: "'LiveSpecificProgrammaticToolCallingParam'",
+                type: "'programmatic_tool_calling'",
               }),
             ),
-          ).or(
-            type(LiveSpecificFunctionShellParamSchema).and({
-              type: "'LiveSpecificFunctionShellParam'",
-            }),
-          ),
-        ).or(
-          type(LiveSpecificCustomToolParamSchema).and({ type: "'LiveSpecificCustomToolParam'" }),
-        ),
-      ).or(type(LiveSpecificApplyPatchParamSchema).and({ type: "'LiveSpecificApplyPatchParam'" })),
+          ).or(type(LiveSpecificFunctionShellParamSchema).and({ type: "'shell'" })),
+        ).or(type(LiveSpecificCustomToolParamSchema).and({ type: "'custom'" })),
+      ).or(type(LiveSpecificApplyPatchParamSchema).and({ type: "'apply_patch'" })),
     ),
   )
     .or(LiveAllowedToolsChoiceParamSchema)
@@ -12964,17 +12722,11 @@ export type LiveDecisionsDelegationUpdateParam =
 export const LiveSessionUpdateParamsSchema = type({
   'delegation?': type(
     type(
-      type(type(LiveClientDelegationParamSchema).and({ type: "'LiveClientDelegationParam'" })).or(
-        type(LiveResponsesDelegationUpdateParamSchema).and({
-          type: "'LiveResponsesDelegationUpdateParam'",
-        }),
+      type(type(LiveClientDelegationParamSchema).and({ type: "'client'" })).or(
+        type(LiveResponsesDelegationUpdateParamSchema).and({ type: "'responses'" }),
       ),
     )
-      .or(
-        type(LiveDecisionsDelegationUpdateParamSchema).and({
-          type: "'LiveDecisionsDelegationUpdateParam'",
-        }),
-      )
+      .or(type(LiveDecisionsDelegationUpdateParamSchema).and({ type: "'decisions'" }))
       .describe(
         'Delegation settings to update. The delegation type must match the current session; omitted settings retain their values.',
       ),
@@ -13216,16 +12968,10 @@ export const LiveDecisionUserMessageParamSchema = type({
   ).or(
     type(
       type(
-        type(
-          type(LiveDecisionUserInputTextParamSchema).and({
-            type: "'LiveDecisionUserInputTextParam'",
-          }),
-        ).or(
-          type(LiveDecisionUserInputImageParamSchema).and({
-            type: "'LiveDecisionUserInputImageParam'",
-          }),
+        type(type(LiveDecisionUserInputTextParamSchema).and({ type: "'input_text'" })).or(
+          type(LiveDecisionUserInputImageParamSchema).and({ type: "'input_image'" }),
         ),
-      ).or(type(LiveDecisionInputJsonParamSchema).and({ type: "'LiveDecisionInputJsonParam'" })),
+      ).or(type(LiveDecisionInputJsonParamSchema).and({ type: "'input_json'" })),
     ).array(),
   ),
 })
@@ -13300,9 +13046,9 @@ export const LiveDecisionAssistantMessageParamSchema = type({
       .describe('The text input to the model.'),
   ).or(
     type(
-      type(
-        type(LiveDecisionOutputTextParamSchema).and({ type: "'LiveDecisionOutputTextParam'" }),
-      ).or(type(LiveDecisionRefusalParamSchema).and({ type: "'LiveDecisionRefusalParam'" })),
+      type(type(LiveDecisionOutputTextParamSchema).and({ type: "'output_text'" })).or(
+        type(LiveDecisionRefusalParamSchema).and({ type: "'refusal'" }),
+      ),
     ).array(),
   ),
   'phase?': type(
@@ -13360,8 +13106,8 @@ export const LiveDecisionFunctionCallOutputParamSchema = type({
       .describe('The text input to the model.'),
   ).or(
     type(
-      type(type(LiveDecisionInputTextParamSchema).and({ type: "'LiveDecisionInputTextParam'" })).or(
-        type(LiveDecisionInputImageParamSchema).and({ type: "'LiveDecisionInputImageParam'" }),
+      type(type(LiveDecisionInputTextParamSchema).and({ type: "'input_text'" })).or(
+        type(LiveDecisionInputImageParamSchema).and({ type: "'input_image'" }),
       ),
     ).array(),
   ),
@@ -13411,8 +13157,8 @@ export const LiveDecisionCustomToolCallOutputParamSchema = type({
       .describe('The text input to the model.'),
   ).or(
     type(
-      type(type(LiveDecisionInputTextParamSchema).and({ type: "'LiveDecisionInputTextParam'" })).or(
-        type(LiveDecisionInputImageParamSchema).and({ type: "'LiveDecisionInputImageParam'" }),
+      type(type(LiveDecisionInputTextParamSchema).and({ type: "'input_text'" })).or(
+        type(LiveDecisionInputImageParamSchema).and({ type: "'input_image'" }),
       ),
     ).array(),
   ),
@@ -13427,41 +13173,15 @@ export const LiveDecisionInputItemParamSchema = type(
       type(
         type(
           type(
-            type(
-              type(LiveDecisionUserMessageParamSchema).and({
-                role: "'LiveDecisionUserMessageParam'",
-              }),
-            ).or(
-              type(LiveDecisionDeveloperMessageParamSchema).and({
-                role: "'LiveDecisionDeveloperMessageParam'",
-              }),
+            type(type(LiveDecisionUserMessageParamSchema).and({ role: "'user'" })).or(
+              type(LiveDecisionDeveloperMessageParamSchema).and({ role: "'developer'" }),
             ),
-          ).or(
-            type(LiveDecisionSystemMessageParamSchema).and({
-              role: "'LiveDecisionSystemMessageParam'",
-            }),
-          ),
-        ).or(
-          type(LiveDecisionAssistantMessageParamSchema).and({
-            role: "'LiveDecisionAssistantMessageParam'",
-          }),
-        ),
-      ).or(
-        type(LiveDecisionFunctionCallParamSchema).and({ type: "'LiveDecisionFunctionCallParam'" }),
-      ),
-    ).or(
-      type(LiveDecisionFunctionCallOutputParamSchema).and({
-        type: "'LiveDecisionFunctionCallOutputParam'",
-      }),
-    ),
-  ).or(
-    type(LiveDecisionCustomToolCallParamSchema).and({ type: "'LiveDecisionCustomToolCallParam'" }),
-  ),
-).or(
-  type(LiveDecisionCustomToolCallOutputParamSchema).and({
-    type: "'LiveDecisionCustomToolCallOutputParam'",
-  }),
-)
+          ).or(type(LiveDecisionSystemMessageParamSchema).and({ role: "'system'" })),
+        ).or(type(LiveDecisionAssistantMessageParamSchema).and({ role: "'assistant'" })),
+      ).or(type(LiveDecisionFunctionCallParamSchema).and({ type: "'function_call'" })),
+    ).or(type(LiveDecisionFunctionCallOutputParamSchema).and({ type: "'function_call_output'" })),
+  ).or(type(LiveDecisionCustomToolCallParamSchema).and({ type: "'custom_tool_call'" })),
+).or(type(LiveDecisionCustomToolCallOutputParamSchema).and({ type: "'custom_tool_call_output'" }))
 
 export type LiveDecisionInputItemParam = typeof LiveDecisionInputItemParamSchema.infer
 
@@ -13563,52 +13283,46 @@ export const LiveClientEventSchema = type(
                       type(
                         type(
                           type(
-                            type(LiveSessionStartEventSchema).and({
-                              type: "'LiveSessionStartEvent'",
-                            }),
+                            type(LiveSessionStartEventSchema).and({ type: "'session.start'" }),
                           ).or(
-                            type(LiveSessionUpdateParamSchema).and({
-                              type: "'LiveSessionUpdateParam'",
-                            }),
+                            type(LiveSessionUpdateParamSchema).and({ type: "'session.update'" }),
                           ),
                         ).or(
                           type(LiveInputAudioAppendEventSchema).and({
-                            type: "'LiveInputAudioAppendEvent'",
+                            type: "'session.input_audio.append'",
                           }),
                         ),
                       ).or(
                         type(LiveInputAudioMuteParamSchema).and({
-                          type: "'LiveInputAudioMuteParam'",
+                          type: "'session.input_audio.mute'",
                         }),
                       ),
                     ).or(
                       type(LiveInputAudioUnmuteParamSchema).and({
-                        type: "'LiveInputAudioUnmuteParam'",
+                        type: "'session.input_audio.unmute'",
                       }),
                     ),
                   ).or(
                     type(LiveOutputAudioFixturePlayParamSchema).and({
-                      type: "'LiveOutputAudioFixturePlayParam'",
+                      type: "'session.output_audio.fixture.play'",
                     }),
                   ),
                 ).or(
                   type(LiveInstructionsAppendParamSchema).and({
-                    type: "'LiveInstructionsAppendParam'",
+                    type: "'session.instructions.append'",
                   }),
                 ),
-              ).or(type(LiveThinkingAppendParamSchema).and({ type: "'LiveThinkingAppendParam'" })),
+              ).or(type(LiveThinkingAppendParamSchema).and({ type: "'session.thinking.append'" })),
             ).or(
-              type(LiveCommentaryAppendParamSchema).and({ type: "'LiveCommentaryAppendParam'" }),
+              type(LiveCommentaryAppendParamSchema).and({ type: "'session.commentary.append'" }),
             ),
-          ).or(type(LiveDecisionCreateParamSchema).and({ type: "'LiveDecisionCreateParam'" })),
-        ).or(
-          type(LiveDecisionItemCreateParamSchema).and({ type: "'LiveDecisionItemCreateParam'" }),
-        ),
-      ).or(type(LiveDecisionItemDeleteParamSchema).and({ type: "'LiveDecisionItemDeleteParam'" })),
-    ).or(type(LiveResponseItemCreateParamSchema).and({ type: "'LiveResponseItemCreateParam'" })),
-  ).or(type(LiveResponseCreateParamSchema).and({ type: "'LiveResponseCreateParam'" })),
+          ).or(type(LiveDecisionCreateParamSchema).and({ type: "'decision.create'" })),
+        ).or(type(LiveDecisionItemCreateParamSchema).and({ type: "'decision.item.create'" })),
+      ).or(type(LiveDecisionItemDeleteParamSchema).and({ type: "'decision.item.delete'" })),
+    ).or(type(LiveResponseItemCreateParamSchema).and({ type: "'response.item.create'" })),
+  ).or(type(LiveResponseCreateParamSchema).and({ type: "'response.create'" })),
 )
-  .or(type(LiveSessionCloseParamSchema).and({ type: "'LiveSessionCloseParam'" }))
+  .or(type(LiveSessionCloseParamSchema).and({ type: "'session.close'" }))
   .describe(
     'Client events for Live. Initialize a primary WebSocket with session.start and wait for session.started. WebRTC creation already starts the session. Audio append is primary WebSocket-only. See the [Live prompting guide](https://developers.openai.com/api/docs/guides/live-prompting) before writing frontend instructions and delegation policies.',
   )
@@ -13757,52 +13471,46 @@ export const LiveForkClientEventSchema = type(
                       type(
                         type(
                           type(
-                            type(LiveForkSessionStartEventSchema).and({
-                              type: "'LiveForkSessionStartEvent'",
-                            }),
+                            type(LiveForkSessionStartEventSchema).and({ type: "'session.start'" }),
                           ).or(
-                            type(LiveSessionUpdateParamSchema).and({
-                              type: "'LiveSessionUpdateParam'",
-                            }),
+                            type(LiveSessionUpdateParamSchema).and({ type: "'session.update'" }),
                           ),
                         ).or(
                           type(LiveInputAudioAppendEventSchema).and({
-                            type: "'LiveInputAudioAppendEvent'",
+                            type: "'session.input_audio.append'",
                           }),
                         ),
                       ).or(
                         type(LiveInputAudioMuteParamSchema).and({
-                          type: "'LiveInputAudioMuteParam'",
+                          type: "'session.input_audio.mute'",
                         }),
                       ),
                     ).or(
                       type(LiveInputAudioUnmuteParamSchema).and({
-                        type: "'LiveInputAudioUnmuteParam'",
+                        type: "'session.input_audio.unmute'",
                       }),
                     ),
                   ).or(
                     type(LiveOutputAudioFixturePlayParamSchema).and({
-                      type: "'LiveOutputAudioFixturePlayParam'",
+                      type: "'session.output_audio.fixture.play'",
                     }),
                   ),
                 ).or(
                   type(LiveInstructionsAppendParamSchema).and({
-                    type: "'LiveInstructionsAppendParam'",
+                    type: "'session.instructions.append'",
                   }),
                 ),
-              ).or(type(LiveThinkingAppendParamSchema).and({ type: "'LiveThinkingAppendParam'" })),
+              ).or(type(LiveThinkingAppendParamSchema).and({ type: "'session.thinking.append'" })),
             ).or(
-              type(LiveCommentaryAppendParamSchema).and({ type: "'LiveCommentaryAppendParam'" }),
+              type(LiveCommentaryAppendParamSchema).and({ type: "'session.commentary.append'" }),
             ),
-          ).or(type(LiveDecisionCreateParamSchema).and({ type: "'LiveDecisionCreateParam'" })),
-        ).or(
-          type(LiveDecisionItemCreateParamSchema).and({ type: "'LiveDecisionItemCreateParam'" }),
-        ),
-      ).or(type(LiveDecisionItemDeleteParamSchema).and({ type: "'LiveDecisionItemDeleteParam'" })),
-    ).or(type(LiveResponseItemCreateParamSchema).and({ type: "'LiveResponseItemCreateParam'" })),
-  ).or(type(LiveResponseCreateParamSchema).and({ type: "'LiveResponseCreateParam'" })),
+          ).or(type(LiveDecisionCreateParamSchema).and({ type: "'decision.create'" })),
+        ).or(type(LiveDecisionItemCreateParamSchema).and({ type: "'decision.item.create'" })),
+      ).or(type(LiveDecisionItemDeleteParamSchema).and({ type: "'decision.item.delete'" })),
+    ).or(type(LiveResponseItemCreateParamSchema).and({ type: "'response.item.create'" })),
+  ).or(type(LiveResponseCreateParamSchema).and({ type: "'response.create'" })),
 )
-  .or(type(LiveSessionCloseParamSchema).and({ type: "'LiveSessionCloseParam'" }))
+  .or(type(LiveSessionCloseParamSchema).and({ type: "'session.close'" }))
   .describe(
     'Client events for a Live fork WebSocket. First send session.start with an overrides object (which may be empty), then wait for session.started before sending other commands. The model and conversation are inherited from the stored session.',
   )
@@ -13872,11 +13580,11 @@ export const LiveSessionResourceParamSchema = type({
   ),
   'delegation?': type(
     type(
-      type(type(LiveClientDelegationParamSchema).and({ type: "'LiveClientDelegationParam'" })).or(
-        type(LiveResponsesDelegationParamSchema).and({ type: "'LiveResponsesDelegationParam'" }),
+      type(type(LiveClientDelegationParamSchema).and({ type: "'client'" })).or(
+        type(LiveResponsesDelegationParamSchema).and({ type: "'responses'" }),
       ),
     )
-      .or(type(LiveDecisionsDelegationParamSchema).and({ type: "'LiveDecisionsDelegationParam'" }))
+      .or(type(LiveDecisionsDelegationParamSchema).and({ type: "'decisions'" }))
       .describe(
         'Who handles tasks delegated by the Live model. Omitted or null selects your application; use `responses` or `decisions` to delegate to the corresponding API.',
       ),
@@ -14425,16 +14133,10 @@ export const LiveDecisionStoredUserMessageParamSchema = type({
   ).or(
     type(
       type(
-        type(
-          type(LiveDecisionUserInputTextParamSchema).and({
-            type: "'LiveDecisionUserInputTextParam'",
-          }),
-        ).or(
-          type(LiveDecisionUserInputImageParamSchema).and({
-            type: "'LiveDecisionUserInputImageParam'",
-          }),
+        type(type(LiveDecisionUserInputTextParamSchema).and({ type: "'input_text'" })).or(
+          type(LiveDecisionUserInputImageParamSchema).and({ type: "'input_image'" }),
         ),
-      ).or(type(LiveDecisionInputJsonParamSchema).and({ type: "'LiveDecisionInputJsonParam'" })),
+      ).or(type(LiveDecisionInputJsonParamSchema).and({ type: "'input_json'" })),
     ).array(),
   ),
 })
@@ -14486,9 +14188,9 @@ export const LiveDecisionStoredAssistantMessageParamSchema = type({
       .describe('The text input to the model.'),
   ).or(
     type(
-      type(
-        type(LiveDecisionOutputTextParamSchema).and({ type: "'LiveDecisionOutputTextParam'" }),
-      ).or(type(LiveDecisionRefusalParamSchema).and({ type: "'LiveDecisionRefusalParam'" })),
+      type(type(LiveDecisionOutputTextParamSchema).and({ type: "'output_text'" })).or(
+        type(LiveDecisionRefusalParamSchema).and({ type: "'refusal'" }),
+      ),
     ).array(),
   ),
   'phase?': type(
@@ -14544,8 +14246,8 @@ export const LiveDecisionStoredFunctionCallOutputParamSchema = type({
       .describe('The text input to the model.'),
   ).or(
     type(
-      type(type(LiveDecisionInputTextParamSchema).and({ type: "'LiveDecisionInputTextParam'" })).or(
-        type(LiveDecisionInputImageParamSchema).and({ type: "'LiveDecisionInputImageParam'" }),
+      type(type(LiveDecisionInputTextParamSchema).and({ type: "'input_text'" })).or(
+        type(LiveDecisionInputImageParamSchema).and({ type: "'input_image'" }),
       ),
     ).array(),
   ),
@@ -14596,8 +14298,8 @@ export const LiveDecisionStoredCustomToolCallOutputParamSchema = type({
       .describe('The text input to the model.'),
   ).or(
     type(
-      type(type(LiveDecisionInputTextParamSchema).and({ type: "'LiveDecisionInputTextParam'" })).or(
-        type(LiveDecisionInputImageParamSchema).and({ type: "'LiveDecisionInputImageParam'" }),
+      type(type(LiveDecisionInputTextParamSchema).and({ type: "'input_text'" })).or(
+        type(LiveDecisionInputImageParamSchema).and({ type: "'input_image'" }),
       ),
     ).array(),
   ),
@@ -14612,43 +14314,19 @@ export const LiveDecisionStoredInputItemParamSchema = type(
       type(
         type(
           type(
-            type(
-              type(LiveDecisionStoredUserMessageParamSchema).and({
-                role: "'LiveDecisionStoredUserMessageParam'",
-              }),
-            ).or(
-              type(LiveDecisionStoredDeveloperMessageParamSchema).and({
-                role: "'LiveDecisionStoredDeveloperMessageParam'",
-              }),
+            type(type(LiveDecisionStoredUserMessageParamSchema).and({ role: "'user'" })).or(
+              type(LiveDecisionStoredDeveloperMessageParamSchema).and({ role: "'developer'" }),
             ),
-          ).or(
-            type(LiveDecisionStoredSystemMessageParamSchema).and({
-              role: "'LiveDecisionStoredSystemMessageParam'",
-            }),
-          ),
-        ).or(
-          type(LiveDecisionStoredAssistantMessageParamSchema).and({
-            role: "'LiveDecisionStoredAssistantMessageParam'",
-          }),
-        ),
-      ).or(
-        type(LiveDecisionStoredFunctionCallParamSchema).and({
-          type: "'LiveDecisionStoredFunctionCallParam'",
-        }),
-      ),
+          ).or(type(LiveDecisionStoredSystemMessageParamSchema).and({ role: "'system'" })),
+        ).or(type(LiveDecisionStoredAssistantMessageParamSchema).and({ role: "'assistant'" })),
+      ).or(type(LiveDecisionStoredFunctionCallParamSchema).and({ type: "'function_call'" })),
     ).or(
-      type(LiveDecisionStoredFunctionCallOutputParamSchema).and({
-        type: "'LiveDecisionStoredFunctionCallOutputParam'",
-      }),
+      type(LiveDecisionStoredFunctionCallOutputParamSchema).and({ type: "'function_call_output'" }),
     ),
-  ).or(
-    type(LiveDecisionStoredCustomToolCallParamSchema).and({
-      type: "'LiveDecisionStoredCustomToolCallParam'",
-    }),
-  ),
+  ).or(type(LiveDecisionStoredCustomToolCallParamSchema).and({ type: "'custom_tool_call'" })),
 ).or(
   type(LiveDecisionStoredCustomToolCallOutputParamSchema).and({
-    type: "'LiveDecisionStoredCustomToolCallOutputParam'",
+    type: "'custom_tool_call_output'",
   }),
 )
 
@@ -14902,107 +14580,103 @@ export const LiveServerEvent2Schema = type(
                                                     type(
                                                       type(
                                                         type(LiveSessionStartedSchema).and({
-                                                          type: "'LiveSessionStarted'",
+                                                          type: "'session.started'",
                                                         }),
                                                       ).or(
                                                         type(LiveSessionUpdatedSchema).and({
-                                                          type: "'LiveSessionUpdated'",
+                                                          type: "'session.updated'",
                                                         }),
                                                       ),
                                                     ).or(
                                                       type(LiveSessionResumedSchema).and({
-                                                        type: "'LiveSessionResumed'",
+                                                        type: "'session.resumed'",
                                                       }),
                                                     ),
                                                   ).or(
                                                     type(LiveSessionPausedSchema).and({
-                                                      type: "'LiveSessionPaused'",
+                                                      type: "'session.paused'",
                                                     }),
                                                   ),
                                                 ).or(
                                                   type(LiveInputAudioMutedSchema).and({
-                                                    type: "'LiveInputAudioMuted'",
+                                                    type: "'session.input_audio.muted'",
                                                   }),
                                                 ),
                                               ).or(
                                                 type(LiveInputAudioUnmutedSchema).and({
-                                                  type: "'LiveInputAudioUnmuted'",
+                                                  type: "'session.input_audio.unmuted'",
                                                 }),
                                               ),
                                             ).or(
                                               type(LiveOutputAudioFixturePlayingSchema).and({
-                                                type: "'LiveOutputAudioFixturePlaying'",
+                                                type: "'session.output_audio.fixture.playing'",
                                               }),
                                             ),
                                           ).or(
                                             type(LiveOutputAudioFixturePlayedSchema).and({
-                                              type: "'LiveOutputAudioFixturePlayed'",
+                                              type: "'session.output_audio.fixture.played'",
                                             }),
                                           ),
                                         ).or(
                                           type(LiveInstructionsAppendedSchema).and({
-                                            type: "'LiveInstructionsAppended'",
+                                            type: "'session.instructions.appended'",
                                           }),
                                         ),
                                       ).or(
                                         type(LiveThinkingAppendedSchema).and({
-                                          type: "'LiveThinkingAppended'",
+                                          type: "'session.thinking.appended'",
                                         }),
                                       ),
                                     ).or(
                                       type(LiveCommentaryAppendedSchema).and({
-                                        type: "'LiveCommentaryAppended'",
+                                        type: "'session.commentary.appended'",
                                       }),
                                     ),
                                   ).or(
                                     type(LiveInputAudioAppendSchema).and({
-                                      type: "'LiveInputAudioAppend'",
+                                      type: "'session.input_audio.append'",
                                     }),
                                   ),
                                 ).or(
                                   type(LiveOutputAudioDeltaSchema).and({
-                                    type: "'LiveOutputAudioDelta'",
+                                    type: "'session.output_audio.delta'",
                                   }),
                                 ),
                               ).or(
                                 type(LiveInputTranscriptDeltaSchema).and({
-                                  type: "'LiveInputTranscriptDelta'",
+                                  type: "'session.input_transcript.delta'",
                                 }),
                               ),
                             ).or(
                               type(LiveOutputTranscriptDeltaSchema).and({
-                                type: "'LiveOutputTranscriptDelta'",
+                                type: "'session.output_transcript.delta'",
                               }),
                             ),
                           ).or(
                             type(LiveDelegationCreatedSchema).and({
-                              type: "'LiveDelegationCreated'",
+                              type: "'session.delegation.created'",
                             }),
                           ),
-                        ).or(type(LiveDecisionEventSchema).and({ type: "'LiveDecisionEvent'" })),
+                        ).or(type(LiveDecisionEventSchema).and({ type: "'decision.event'" })),
                       ).or(
                         type(LiveDecisionItemCreatedSchema).and({
-                          type: "'LiveDecisionItemCreated'",
+                          type: "'decision.item.created'",
                         }),
                       ),
                     ).or(
-                      type(LiveDecisionItemDeletedSchema).and({
-                        type: "'LiveDecisionItemDeleted'",
-                      }),
+                      type(LiveDecisionItemDeletedSchema).and({ type: "'decision.item.deleted'" }),
                     ),
-                  ).or(type(LiveResponseEventSchema).and({ type: "'LiveResponseEvent'" })),
-                ).or(
-                  type(LiveSessionUsageUpdatedSchema).and({ type: "'LiveSessionUsageUpdated'" }),
-                ),
-              ).or(type(LiveSessionClosedSchema).and({ type: "'LiveSessionClosed'" })),
-            ).or(type(LiveErrorEventSchema).and({ type: "'LiveErrorEvent'" })),
-          ).or(type(LiveInfoEventSchema).and({ type: "'LiveInfoEvent'" })),
-        ).or(type(LiveTransportDTMFReceivedSchema).and({ type: "'LiveTransportDTMFReceived'" })),
-      ).or(type(LiveTransportDTMFSentSchema).and({ type: "'LiveTransportDTMFSent'" })),
-    ).or(type(LiveTransportRingingSchema).and({ type: "'LiveTransportRinging'" })),
-  ).or(type(LiveTransportAnsweredSchema).and({ type: "'LiveTransportAnswered'" })),
+                  ).or(type(LiveResponseEventSchema).and({ type: "'response.event'" })),
+                ).or(type(LiveSessionUsageUpdatedSchema).and({ type: "'session.usage.updated'" })),
+              ).or(type(LiveSessionClosedSchema).and({ type: "'session.closed'" })),
+            ).or(type(LiveErrorEventSchema).and({ type: "'error'" })),
+          ).or(type(LiveInfoEventSchema).and({ type: "'info'" })),
+        ).or(type(LiveTransportDTMFReceivedSchema).and({ type: "'transport.dtmf.received'" })),
+      ).or(type(LiveTransportDTMFSentSchema).and({ type: "'transport.dtmf.sent'" })),
+    ).or(type(LiveTransportRingingSchema).and({ type: "'transport.ringing'" })),
+  ).or(type(LiveTransportAnsweredSchema).and({ type: "'transport.answered'" })),
 )
-  .or(type(LiveTransportFailedSchema).and({ type: "'LiveTransportFailed'" }))
+  .or(type(LiveTransportFailedSchema).and({ type: "'transport.failed'" }))
   .describe('An event sent by the Live API on a primary WebSocket or sideband connection.')
 
 export type LiveServerEvent2 = typeof LiveServerEvent2Schema.infer
@@ -15082,8 +14756,8 @@ export const LiveSessionCreateRequestSchema = type({
   session: LiveMediaSessionCreateParamsSchema.describe(
     'Startup configuration for the Live session.',
   ),
-  transport: type(type(LiveWebRTCTransportSchema).and({ type: "'LiveWebRTCTransport'" }))
-    .or(type(LiveSIPTransportSchema).and({ type: "'LiveSIPTransport'" }))
+  transport: type(type(LiveWebRTCTransportSchema).and({ type: "'webrtc'" }))
+    .or(type(LiveSIPTransportSchema).and({ type: "'sip'" }))
     .describe(
       'WebRTC transport with an SDP offer, or SIP transport with a destination and per-call trunk credentials.',
     ),
@@ -15106,7 +14780,7 @@ export type Session = typeof SessionSchema.infer
 
 export const LiveSessionCreateResponseSchema = type({
   session: SessionSchema,
-  transport: type(type(LiveWebRTCTransportSchema).and({ type: "'LiveWebRTCTransport'" }))
+  transport: type(type(LiveWebRTCTransportSchema).and({ type: "'webrtc'" }))
     .or(
       type({
         type: type("'sip'").describe('The transport used for the Live session. Always `sip`.'),
@@ -15153,47 +14827,41 @@ export const LiveSidebandClientEventSchema = type(
                     type(
                       type(
                         type(
-                          type(LiveSessionUpdateParamSchema).and({
-                            type: "'LiveSessionUpdateParam'",
-                          }),
+                          type(LiveSessionUpdateParamSchema).and({ type: "'session.update'" }),
                         ).or(
                           type(LiveInputAudioMuteParamSchema).and({
-                            type: "'LiveInputAudioMuteParam'",
+                            type: "'session.input_audio.mute'",
                           }),
                         ),
                       ).or(
                         type(LiveInputAudioUnmuteParamSchema).and({
-                          type: "'LiveInputAudioUnmuteParam'",
+                          type: "'session.input_audio.unmute'",
                         }),
                       ),
                     ).or(
                       type(LiveOutputAudioFixturePlayParamSchema).and({
-                        type: "'LiveOutputAudioFixturePlayParam'",
+                        type: "'session.output_audio.fixture.play'",
                       }),
                     ),
                   ).or(
-                    type(LiveTransportDTMFSendParamSchema).and({
-                      type: "'LiveTransportDTMFSendParam'",
-                    }),
+                    type(LiveTransportDTMFSendParamSchema).and({ type: "'transport.dtmf.send'" }),
                   ),
                 ).or(
                   type(LiveInstructionsAppendParamSchema).and({
-                    type: "'LiveInstructionsAppendParam'",
+                    type: "'session.instructions.append'",
                   }),
                 ),
-              ).or(type(LiveThinkingAppendParamSchema).and({ type: "'LiveThinkingAppendParam'" })),
+              ).or(type(LiveThinkingAppendParamSchema).and({ type: "'session.thinking.append'" })),
             ).or(
-              type(LiveCommentaryAppendParamSchema).and({ type: "'LiveCommentaryAppendParam'" }),
+              type(LiveCommentaryAppendParamSchema).and({ type: "'session.commentary.append'" }),
             ),
-          ).or(type(LiveDecisionCreateParamSchema).and({ type: "'LiveDecisionCreateParam'" })),
-        ).or(
-          type(LiveDecisionItemCreateParamSchema).and({ type: "'LiveDecisionItemCreateParam'" }),
-        ),
-      ).or(type(LiveDecisionItemDeleteParamSchema).and({ type: "'LiveDecisionItemDeleteParam'" })),
-    ).or(type(LiveResponseItemCreateParamSchema).and({ type: "'LiveResponseItemCreateParam'" })),
-  ).or(type(LiveResponseCreateParamSchema).and({ type: "'LiveResponseCreateParam'" })),
+          ).or(type(LiveDecisionCreateParamSchema).and({ type: "'decision.create'" })),
+        ).or(type(LiveDecisionItemCreateParamSchema).and({ type: "'decision.item.create'" })),
+      ).or(type(LiveDecisionItemDeleteParamSchema).and({ type: "'decision.item.delete'" })),
+    ).or(type(LiveResponseItemCreateParamSchema).and({ type: "'response.item.create'" })),
+  ).or(type(LiveResponseCreateParamSchema).and({ type: "'response.create'" })),
 )
-  .or(type(LiveSessionCloseParamSchema).and({ type: "'LiveSessionCloseParam'" }))
+  .or(type(LiveSessionCloseParamSchema).and({ type: "'session.close'" }))
   .describe(
     'Client events accepted by an attached Live sideband WebSocket. The session has already started. Send input audio over the primary connection.',
   )
@@ -15242,101 +14910,105 @@ export const LiveSidebandServerEventSchema = type(
                                                 type(
                                                   type(
                                                     type(LiveTransportRingingSchema).and({
-                                                      type: "'LiveTransportRinging'",
+                                                      type: "'transport.ringing'",
                                                     }),
                                                   ).or(
                                                     type(LiveTransportAnsweredSchema).and({
-                                                      type: "'LiveTransportAnswered'",
+                                                      type: "'transport.answered'",
                                                     }),
                                                   ),
                                                 ).or(
                                                   type(LiveTransportFailedSchema).and({
-                                                    type: "'LiveTransportFailed'",
+                                                    type: "'transport.failed'",
                                                   }),
                                                 ),
                                               ).or(
                                                 type(LiveTransportDTMFReceivedSchema).and({
-                                                  type: "'LiveTransportDTMFReceived'",
+                                                  type: "'transport.dtmf.received'",
                                                 }),
                                               ),
                                             ).or(
                                               type(LiveTransportDTMFSentSchema).and({
-                                                type: "'LiveTransportDTMFSent'",
+                                                type: "'transport.dtmf.sent'",
                                               }),
                                             ),
                                           ).or(
                                             type(LiveSessionStartedSchema).and({
-                                              type: "'LiveSessionStarted'",
+                                              type: "'session.started'",
                                             }),
                                           ),
                                         ).or(
                                           type(LiveSessionUpdatedSchema).and({
-                                            type: "'LiveSessionUpdated'",
+                                            type: "'session.updated'",
                                           }),
                                         ),
                                       ).or(
                                         type(LiveSessionResumedSchema).and({
-                                          type: "'LiveSessionResumed'",
+                                          type: "'session.resumed'",
                                         }),
                                       ),
                                     ).or(
                                       type(LiveSessionPausedSchema).and({
-                                        type: "'LiveSessionPaused'",
+                                        type: "'session.paused'",
                                       }),
                                     ),
                                   ).or(
                                     type(LiveInputAudioMutedSchema).and({
-                                      type: "'LiveInputAudioMuted'",
+                                      type: "'session.input_audio.muted'",
                                     }),
                                   ),
                                 ).or(
                                   type(LiveInputAudioUnmutedSchema).and({
-                                    type: "'LiveInputAudioUnmuted'",
+                                    type: "'session.input_audio.unmuted'",
                                   }),
                                 ),
                               ).or(
                                 type(LiveOutputAudioFixturePlayingSchema).and({
-                                  type: "'LiveOutputAudioFixturePlaying'",
+                                  type: "'session.output_audio.fixture.playing'",
                                 }),
                               ),
                             ).or(
                               type(LiveOutputAudioFixturePlayedSchema).and({
-                                type: "'LiveOutputAudioFixturePlayed'",
+                                type: "'session.output_audio.fixture.played'",
                               }),
                             ),
                           ).or(
                             type(LiveInstructionsAppendedSchema).and({
-                              type: "'LiveInstructionsAppended'",
+                              type: "'session.instructions.appended'",
                             }),
                           ),
                         ).or(
-                          type(LiveThinkingAppendedSchema).and({ type: "'LiveThinkingAppended'" }),
+                          type(LiveThinkingAppendedSchema).and({
+                            type: "'session.thinking.appended'",
+                          }),
                         ),
                       ).or(
                         type(LiveCommentaryAppendedSchema).and({
-                          type: "'LiveCommentaryAppended'",
+                          type: "'session.commentary.appended'",
                         }),
                       ),
                     ).or(
                       type(LiveInputTranscriptDeltaSchema).and({
-                        type: "'LiveInputTranscriptDelta'",
+                        type: "'session.input_transcript.delta'",
                       }),
                     ),
                   ).or(
                     type(LiveOutputTranscriptDeltaSchema).and({
-                      type: "'LiveOutputTranscriptDelta'",
+                      type: "'session.output_transcript.delta'",
                     }),
                   ),
-                ).or(type(LiveDelegationCreatedSchema).and({ type: "'LiveDelegationCreated'" })),
-              ).or(type(LiveDecisionEventSchema).and({ type: "'LiveDecisionEvent'" })),
-            ).or(type(LiveDecisionItemCreatedSchema).and({ type: "'LiveDecisionItemCreated'" })),
-          ).or(type(LiveDecisionItemDeletedSchema).and({ type: "'LiveDecisionItemDeleted'" })),
-        ).or(type(LiveResponseEventSchema).and({ type: "'LiveResponseEvent'" })),
-      ).or(type(LiveSessionUsageUpdatedSchema).and({ type: "'LiveSessionUsageUpdated'" })),
-    ).or(type(LiveSessionClosedSchema).and({ type: "'LiveSessionClosed'" })),
-  ).or(type(LiveErrorEventSchema).and({ type: "'LiveErrorEvent'" })),
+                ).or(
+                  type(LiveDelegationCreatedSchema).and({ type: "'session.delegation.created'" }),
+                ),
+              ).or(type(LiveDecisionEventSchema).and({ type: "'decision.event'" })),
+            ).or(type(LiveDecisionItemCreatedSchema).and({ type: "'decision.item.created'" })),
+          ).or(type(LiveDecisionItemDeletedSchema).and({ type: "'decision.item.deleted'" })),
+        ).or(type(LiveResponseEventSchema).and({ type: "'response.event'" })),
+      ).or(type(LiveSessionUsageUpdatedSchema).and({ type: "'session.usage.updated'" })),
+    ).or(type(LiveSessionClosedSchema).and({ type: "'session.closed'" })),
+  ).or(type(LiveErrorEventSchema).and({ type: "'error'" })),
 )
-  .or(type(LiveInfoEventSchema).and({ type: "'LiveInfoEvent'" }))
+  .or(type(LiveInfoEventSchema).and({ type: "'info'" }))
   .describe(
     'Server events received by an attached Live sideband WebSocket. Audio deltas are delivered over the primary connection.',
   )
@@ -15610,16 +15282,16 @@ export const OutputItemSchema = type(
                                                   type(
                                                     type(
                                                       type(OutputMessageSchema).and({
-                                                        type: "'OutputMessage'",
+                                                        type: "'message'",
                                                       }),
                                                     ).or(
                                                       type(FileSearchToolCallSchema).and({
-                                                        type: "'FileSearchToolCall'",
+                                                        type: "'file_search_call'",
                                                       }),
                                                     ),
                                                   ).or(
                                                     type(FunctionToolCallSchema).and({
-                                                      type: "'FunctionToolCall'",
+                                                      type: "'function_call'",
                                                     }),
                                                   ),
                                                 ).or(
@@ -15629,12 +15301,12 @@ export const OutputItemSchema = type(
                                                 ),
                                               ).or(
                                                 type(WebSearchToolCallSchema).and({
-                                                  type: "'WebSearchToolCall'",
+                                                  type: "'web_search_call'",
                                                 }),
                                               ),
                                             ).or(
                                               type(ComputerToolCallSchema).and({
-                                                type: "'ComputerToolCall'",
+                                                type: "'computer_call'",
                                               }),
                                             ),
                                           ).or(
@@ -15643,45 +15315,45 @@ export const OutputItemSchema = type(
                                             }),
                                           ),
                                         ).or(
-                                          type(ReasoningItemSchema).and({
-                                            type: "'ReasoningItem'",
-                                          }),
+                                          type(ReasoningItemSchema).and({ type: "'reasoning'" }),
                                         ),
-                                      ).or(type(ProgramSchema).and({ type: "'Program'" })),
+                                      ).or(type(ProgramSchema).and({ type: "'program'" })),
                                     ).or(
-                                      type(ProgramOutputSchema).and({ type: "'ProgramOutput'" }),
+                                      type(ProgramOutputSchema).and({ type: "'program_output'" }),
                                     ),
                                   ).or(
-                                    type(ToolSearchCallSchema).and({ type: "'ToolSearchCall'" }),
+                                    type(ToolSearchCallSchema).and({ type: "'tool_search_call'" }),
                                   ),
                                 ).or(
-                                  type(ToolSearchOutputSchema).and({ type: "'ToolSearchOutput'" }),
+                                  type(ToolSearchOutputSchema).and({
+                                    type: "'tool_search_output'",
+                                  }),
                                 ),
-                              ).or(type(AdditionalToolsSchema).and({ type: "'AdditionalTools'" })),
-                            ).or(type(CompactionBodySchema).and({ type: "'CompactionBody'" })),
-                          ).or(type(ImageGenToolCallSchema).and({ type: "'ImageGenToolCall'" })),
+                              ).or(type(AdditionalToolsSchema).and({ type: "'additional_tools'" })),
+                            ).or(type(CompactionBodySchema).and({ type: "'compaction'" })),
+                          ).or(
+                            type(ImageGenToolCallSchema).and({ type: "'image_generation_call'" }),
+                          ),
                         ).or(
                           type(CodeInterpreterToolCallSchema).and({
-                            type: "'CodeInterpreterToolCall'",
+                            type: "'code_interpreter_call'",
                           }),
                         ),
-                      ).or(type(LocalShellToolCallSchema).and({ type: "'LocalShellToolCall'" })),
+                      ).or(type(LocalShellToolCallSchema).and({ type: "'local_shell_call'" })),
                     ).or(
                       type(LocalShellToolCallOutputSchema).and({
-                        type: "'LocalShellToolCallOutput'",
+                        type: "'local_shell_call_output'",
                       }),
                     ),
-                  ).or(type(FunctionShellCallSchema).and({ type: "'FunctionShellCall'" })),
-                ).or(
-                  type(FunctionShellCallOutputSchema).and({ type: "'FunctionShellCallOutput'" }),
-                ),
-              ).or(type(ApplyPatchToolCallSchema).and({ type: "'ApplyPatchToolCall'" })),
-            ).or(type(ApplyPatchToolCallOutputSchema).and({ type: "'ApplyPatchToolCallOutput'" })),
-          ).or(type(MCPToolCallSchema).and({ type: "'MCPToolCall'" })),
-        ).or(type(MCPListToolsSchema).and({ type: "'MCPListTools'" })),
-      ).or(type(MCPApprovalRequestSchema).and({ type: "'MCPApprovalRequest'" })),
-    ).or(type(MCPApprovalResponseResourceSchema).and({ type: "'MCPApprovalResponseResource'" })),
-  ).or(type(CustomToolCallSchema).and({ type: "'CustomToolCall'" })),
+                  ).or(type(FunctionShellCallSchema).and({ type: "'shell_call'" })),
+                ).or(type(FunctionShellCallOutputSchema).and({ type: "'shell_call_output'" })),
+              ).or(type(ApplyPatchToolCallSchema).and({ type: "'apply_patch_call'" })),
+            ).or(type(ApplyPatchToolCallOutputSchema).and({ type: "'apply_patch_call_output'" })),
+          ).or(type(MCPToolCallSchema).and({ type: "'mcp_call'" })),
+        ).or(type(MCPListToolsSchema).and({ type: "'mcp_list_tools'" })),
+      ).or(type(MCPApprovalRequestSchema).and({ type: "'mcp_approval_request'" })),
+    ).or(type(MCPApprovalResponseResourceSchema).and({ type: "'mcp_approval_response'" })),
+  ).or(type(CustomToolCallSchema).and({ type: "'custom_tool_call'" })),
 ).or(type(CustomToolCallOutputResourceSchema).and({ type: "'CustomToolCallOutputResource'" }))
 
 export type OutputItem = typeof OutputItemSchema.infer
@@ -15725,6 +15397,55 @@ export const ProjectSchema = type({
 
 export type Project = typeof ProjectSchema.infer
 
+export const ApiKeySpendLimitEnforcementStatusSchema = type("'inactive' | 'enforcing'")
+
+export type ApiKeySpendLimitEnforcementStatus = typeof ApiKeySpendLimitEnforcementStatusSchema.infer
+
+export const ApiKeySpendLimitEnforcementBodySchema = type({
+  status: ApiKeySpendLimitEnforcementStatusSchema.describe(
+    'The status is `enforcing` while the spend limit is blocking requests made with this API key, and `inactive` otherwise.',
+  ),
+})
+
+export type ApiKeySpendLimitEnforcementBody = typeof ApiKeySpendLimitEnforcementBodySchema.infer
+
+export const ApiKeySpendLimitBodySchema = type({
+  threshold_amount: type('number.integer').describe(
+    'The monthly hard spend limit amount, in USD cents.',
+  ),
+  currency: type("'USD'").describe(
+    'The currency for the threshold amount. Currently, only `USD` is supported.',
+  ),
+  interval: type("'month'").describe(
+    'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+  ),
+  enforcement: ApiKeySpendLimitEnforcementBodySchema.describe(
+    'The current enforcement state of the hard spend limit.',
+  ),
+}).describe('Represents a hard spend limit configured for a project API key.')
+
+export type ApiKeySpendLimitBody = typeof ApiKeySpendLimitBodySchema.infer
+
+export const SpendLimitSchema = type(
+  ApiKeySpendLimitBodySchema.describe(
+    'The hard spend limit for this API key, or null if no limit is configured.',
+  ),
+).or('null')
+
+export type SpendLimit = typeof SpendLimitSchema.infer
+
+export const ProjectApiKeyStatusSchema = type("'active' | 'inactive'")
+
+export type ProjectApiKeyStatus = typeof ProjectApiKeyStatusSchema.infer
+
+export const DeletedAtSchema = type(
+  type('number.integer').describe(
+    'The Unix timestamp (in seconds) when the key was revoked, or null if unavailable.',
+  ),
+).or('null')
+
+export type DeletedAt = typeof DeletedAtSchema.infer
+
 export const ProjectApiKeyOwnerUserSchema = type({
   id: type('string').describe('The identifier, which can be referenced in API endpoints'),
   email: type('string').describe('The email address of the user.'),
@@ -15749,6 +15470,7 @@ export const ProjectApiKeyOwnerServiceAccountSchema = type({
 export type ProjectApiKeyOwnerServiceAccount = typeof ProjectApiKeyOwnerServiceAccountSchema.infer
 
 export const ProjectApiKeySchema = type({
+  'spend_limit?': SpendLimitSchema,
   object: type("'organization.project.api_key'").describe(
     'The object type, which is always `organization.project.api_key`',
   ),
@@ -15757,6 +15479,8 @@ export const ProjectApiKeySchema = type({
   created_at: type('number.integer').describe(
     'The Unix timestamp (in seconds) of when the API key was created',
   ),
+  status: ProjectApiKeyStatusSchema,
+  'deleted_at?': DeletedAtSchema,
   'expires_at?': type('number.integer | null').describe(
     'The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.',
   ),
@@ -15992,6 +15716,7 @@ export const ProjectServiceAccountSchema = type({
 export type ProjectServiceAccount = typeof ProjectServiceAccountSchema.infer
 
 export const ProjectServiceAccountApiKeySchema = type({
+  'spend_limit?': SpendLimitSchema,
   object: type("'organization.project.service_account.api_key'").describe(
     'The object type, which is always `organization.project.service_account.api_key`',
   ),
@@ -16006,7 +15731,30 @@ export const ProjectServiceAccountApiKeySchema = type({
 
 export type ProjectServiceAccountApiKey = typeof ProjectServiceAccountApiKeySchema.infer
 
+export const CreateSpendLimitParamsSchema = type({
+  threshold_amount: type('number.integer >= 1').describe(
+    'The monthly hard spend limit amount, in USD cents.',
+  ),
+  currency: type("'USD'").describe(
+    'The currency for the threshold amount. Currently, only `USD` is supported.',
+  ),
+  interval: type("'month'").describe(
+    'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+  ),
+}).describe('The monthly hard spend limit to set on the API key.')
+
+export type CreateSpendLimitParams = typeof CreateSpendLimitParamsSchema.infer
+
+export const PropertiesSpendLimitSchema = type(
+  CreateSpendLimitParamsSchema.describe(
+    'The monthly hard spend limit for the initial API key. You cannot set a spend limit when `create_service_account_only` is `true`.',
+  ),
+).or('null')
+
+export type PropertiesSpendLimit = typeof PropertiesSpendLimitSchema.infer
+
 export const ProjectServiceAccountCreateRequestSchema = type({
+  'spend_limit?': PropertiesSpendLimitSchema,
   name: type('string').describe('The name of the service account being created.'),
   'create_service_account_only?': type(
     type('boolean').describe('Create the service account without default roles or an API key.'),
@@ -20333,22 +20081,16 @@ export type PromptCacheUnavailableDiagnosticsBody =
 
 export const PromptCacheDiagnosticsSchema = type(
   type(
-    type(
-      type(PromptCacheMissDiagnosticsBodySchema).and({ type: "'PromptCacheMissDiagnosticsBody'" }),
-    ).or(
-      type(PromptCacheHitDiagnosticsBodySchema).and({ type: "'PromptCacheHitDiagnosticsBody'" }),
+    type(type(PromptCacheMissDiagnosticsBodySchema).and({ type: "'cache_miss'" })).or(
+      type(PromptCacheHitDiagnosticsBodySchema).and({ type: "'cache_hit'" }),
     ),
   ).or(
     type(PromptCacheComparisonResponseNotFoundDiagnosticsBodySchema).and({
-      type: "'PromptCacheComparisonResponseNotFoundDiagnosticsBody'",
+      type: "'comparison_response_not_found'",
     }),
   ),
 )
-  .or(
-    type(PromptCacheUnavailableDiagnosticsBodySchema).and({
-      type: "'PromptCacheUnavailableDiagnosticsBody'",
-    }),
-  )
+  .or(type(PromptCacheUnavailableDiagnosticsBodySchema).and({ type: "'unavailable'" }))
   .describe('Prompt cache diagnostics requested for this response.')
 
 export type PromptCacheDiagnostics = typeof PromptCacheDiagnosticsSchema.infer
@@ -20364,11 +20106,11 @@ export const ModerationErrorBodySchema = type({
 export type ModerationErrorBody = typeof ModerationErrorBodySchema.infer
 
 export const ModerationSchema = type({
-  input: type(type(ModerationResultBodySchema).and({ type: "'ModerationResultBody'" }))
-    .or(type(ModerationErrorBodySchema).and({ type: "'ModerationErrorBody'" }))
+  input: type(type(ModerationResultBodySchema).and({ type: "'moderation_result'" }))
+    .or(type(ModerationErrorBodySchema).and({ type: "'error'" }))
     .describe('Moderation for the response input.'),
-  output: type(type(ModerationResultBodySchema).and({ type: "'ModerationResultBody'" }))
-    .or(type(ModerationErrorBodySchema).and({ type: "'ModerationErrorBody'" }))
+  output: type(type(ModerationResultBodySchema).and({ type: "'moderation_result'" }))
+    .or(type(ModerationErrorBodySchema).and({ type: "'error'" }))
     .describe('Moderation for the response output.'),
 }).describe('Moderation results or errors for the response input and output.')
 
@@ -21319,13 +21061,11 @@ export const UserMessageItemParamSchema = type({
   content: type(
     type(
       type(
-        type(type(InputTextContentParamSchema).and({ type: "'InputTextContentParam'" })).or(
-          type(InputImageContentParamAutoParamSchema).and({
-            type: "'InputImageContentParamAutoParam'",
-          }),
+        type(type(InputTextContentParamSchema).and({ type: "'input_text'" })).or(
+          type(InputImageContentParamAutoParamSchema).and({ type: "'input_image'" }),
         ),
       )
-        .or(type(InputFileContentParamSchema).and({ type: "'InputFileContentParam'" }))
+        .or(type(InputFileContentParamSchema).and({ type: "'input_file'" }))
         .describe('A piece of message content, such as text, an image, or a file.'),
     ).array(),
   )
@@ -23698,40 +23438,54 @@ export const UsageTimeBucketSchema = type({
                     type(
                       type(
                         type(UsageCompletionsResultSchema).and({
-                          object: "'UsageCompletionsResult'",
+                          object: "'organization.usage.completions.result'",
                         }),
                       ).or(
                         type(UsageEmbeddingsResultSchema).and({
-                          object: "'UsageEmbeddingsResult'",
+                          object: "'organization.usage.embeddings.result'",
                         }),
                       ),
                     ).or(
                       type(UsageModerationsResultSchema).and({
-                        object: "'UsageModerationsResult'",
+                        object: "'organization.usage.moderations.result'",
                       }),
                     ),
-                  ).or(type(UsageImagesResultSchema).and({ object: "'UsageImagesResult'" })),
+                  ).or(
+                    type(UsageImagesResultSchema).and({
+                      object: "'organization.usage.images.result'",
+                    }),
+                  ),
                 ).or(
                   type(UsageAudioSpeechesResultSchema).and({
-                    object: "'UsageAudioSpeechesResult'",
+                    object: "'organization.usage.audio_speeches.result'",
                   }),
                 ),
               ).or(
                 type(UsageAudioTranscriptionsResultSchema).and({
-                  object: "'UsageAudioTranscriptionsResult'",
+                  object: "'organization.usage.audio_transcriptions.result'",
                 }),
               ),
-            ).or(type(UsageVectorStoresResultSchema).and({ object: "'UsageVectorStoresResult'" })),
+            ).or(
+              type(UsageVectorStoresResultSchema).and({
+                object: "'organization.usage.vector_stores.result'",
+              }),
+            ),
           ).or(
             type(UsageCodeInterpreterSessionsResultSchema).and({
-              object: "'UsageCodeInterpreterSessionsResult'",
+              object: "'organization.usage.code_interpreter_sessions.result'",
             }),
           ),
         ).or(
-          type(UsageFileSearchCallsResultSchema).and({ object: "'UsageFileSearchCallsResult'" }),
+          type(UsageFileSearchCallsResultSchema).and({
+            object: "'organization.usage.file_searches.result'",
+          }),
         ),
-      ).or(type(UsageWebSearchCallsResultSchema).and({ object: "'UsageWebSearchCallsResult'" })),
-    ).or(type(CostsResultSchema).and({ object: "'CostsResult'" })),
+      ).or(
+        type(UsageWebSearchCallsResultSchema).and({
+          object: "'organization.usage.web_searches.result'",
+        }),
+      ),
+    ).or(type(CostsResultSchema).and({ object: "'organization.costs.result'" })),
   ).array(),
 })
 
@@ -24776,7 +24530,81 @@ export const CreateCSAMModerationResponseSchema = type({
 
 export type CreateCSAMModerationResponse = typeof CreateCSAMModerationResponseSchema.infer
 
-export const UpdateProjectApiKeyBodySchema = type('unknown | unknown')
+export const OrganizationCostAmountModelSchema = type({ value: 'number', currency: 'string' })
+
+export type OrganizationCostAmountModel = typeof OrganizationCostAmountModelSchema.infer
+
+export const OrganizationCostQuantityUnitSchema = type(
+  "string | 'tokens' | '1000_tokens' | 'duration_seconds' | 'duration_minutes' | 'duration_hours' | 'gibibyte_hours' | 'images' | 'characters'",
+)
+
+export type OrganizationCostQuantityUnit = typeof OrganizationCostQuantityUnitSchema.infer
+
+export const PublicOrganizationCostResultModelSchema = type({
+  'api_source?': type(
+    type('string').describe(
+      'API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.',
+    ),
+  ).or('null'),
+  object: "'organization.costs.result'",
+  amount: OrganizationCostAmountModelSchema,
+  line_item: 'string | null',
+  'model?': type(
+    type('string').describe(
+      'The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.',
+    ),
+  ).or('null'),
+  'token_type?': type(
+    type('string').describe(
+      'The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future.',
+    ),
+  ).or('null'),
+  project_id: 'string | null',
+  'user_id?': 'string | null',
+  'api_key_id?': 'string | null',
+  'quantity?': 'number | null',
+  'quantity_unit?': type(OrganizationCostQuantityUnitSchema).or('null'),
+})
+
+export type PublicOrganizationCostResultModel = typeof PublicOrganizationCostResultModelSchema.infer
+
+export const PublicOrganizationCostBucketModelSchema = type({
+  object: "'bucket'",
+  start_time: 'number.integer',
+  end_time: 'number.integer',
+  results: type(PublicOrganizationCostResultModelSchema).array(),
+})
+
+export type PublicOrganizationCostBucketModel = typeof PublicOrganizationCostBucketModelSchema.infer
+
+export const PublicOrganizationCostsResourceSchema = type({
+  object: "'page'",
+  data: type(PublicOrganizationCostBucketModelSchema).array(),
+  has_more: 'boolean',
+  next_page: 'string | null',
+})
+
+export type PublicOrganizationCostsResource = typeof PublicOrganizationCostsResourceSchema.infer
+
+export const ProjectApiKeyStatusFilterSchema = type("'active' | 'inactive' | 'all'")
+
+export type ProjectApiKeyStatusFilter = typeof ProjectApiKeyStatusFilterSchema.infer
+
+export const UpdateProjectKeySpendLimitParamsSchema = type({
+  threshold_amount: type('number.integer >= 1').describe(
+    'The monthly hard spend limit amount, in USD cents.',
+  ),
+  currency: type("'USD'").describe(
+    'The currency for the threshold amount. Currently, only `USD` is supported.',
+  ),
+  interval: type("'month'").describe(
+    'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+  ),
+}).describe('The monthly hard spend limit for this API key. Set to `null` to remove the limit.')
+
+export type UpdateProjectKeySpendLimitParams = typeof UpdateProjectKeySpendLimitParamsSchema.infer
+
+export const UpdateProjectApiKeyBodySchema = type('unknown | unknown | unknown')
 
 export type UpdateProjectApiKeyBody = typeof UpdateProjectApiKeyBodySchema.infer
 
@@ -25010,11 +24838,11 @@ export type OciExternalKeyParams = typeof OciExternalKeyParamsSchema.infer
 
 export const V1OrganizationExternalKeysPostRequestSchema = type(
   type(
-    type(type(AwsExternalKeyParamsSchema).and({ type: "'AwsExternalKeyParams'" })).or(
-      type(GcpExternalKeyParamsSchema).and({ type: "'GcpExternalKeyParams'" }),
+    type(type(AwsExternalKeyParamsSchema).and({ type: "'aws'" })).or(
+      type(GcpExternalKeyParamsSchema).and({ type: "'gcp'" }),
     ),
-  ).or(type(AzureExternalKeyParamsSchema).and({ type: "'AzureExternalKeyParams'" })),
-).or(type(OciExternalKeyParamsSchema).and({ type: "'OciExternalKeyParams'" }))
+  ).or(type(AzureExternalKeyParamsSchema).and({ type: "'azure'" })),
+).or(type(OciExternalKeyParamsSchema).and({ type: "'oci'" }))
 
 export type V1OrganizationExternalKeysPostRequest =
   typeof V1OrganizationExternalKeysPostRequestSchema.infer
@@ -25401,25 +25229,11 @@ export const ExternalStorageResponseSchema = type({
   project_id: 'string',
   provider: type(
     type(
-      type(
-        type(AwsExternalStorageProviderResponseSchema).and({
-          type: "'AwsExternalStorageProviderResponse'",
-        }),
-      ).or(
-        type(AzureExternalStorageProviderResponseSchema).and({
-          type: "'AzureExternalStorageProviderResponse'",
-        }),
+      type(type(AwsExternalStorageProviderResponseSchema).and({ type: "'aws'" })).or(
+        type(AzureExternalStorageProviderResponseSchema).and({ type: "'azure'" }),
       ),
-    ).or(
-      type(GcpExternalStorageProviderResponseSchema).and({
-        type: "'GcpExternalStorageProviderResponse'",
-      }),
-    ),
-  ).or(
-    type(OciExternalStorageProviderResponseSchema).and({
-      type: "'OciExternalStorageProviderResponse'",
-    }),
-  ),
+    ).or(type(GcpExternalStorageProviderResponseSchema).and({ type: "'gcp'" })),
+  ).or(type(OciExternalStorageProviderResponseSchema).and({ type: "'oci'" })),
   geography: 'string',
   status: ExternalStorageStatusSchema,
   created_at: 'number.integer',
@@ -25480,25 +25294,11 @@ export const CreateExternalStorageBodySchema = type({
   project_id: 'string',
   provider: type(
     type(
-      type(
-        type(AwsExternalStorageProviderParamsSchema).and({
-          type: "'AwsExternalStorageProviderParams'",
-        }),
-      ).or(
-        type(AzureExternalStorageProviderParamsSchema).and({
-          type: "'AzureExternalStorageProviderParams'",
-        }),
+      type(type(AwsExternalStorageProviderParamsSchema).and({ type: "'aws'" })).or(
+        type(AzureExternalStorageProviderParamsSchema).and({ type: "'azure'" }),
       ),
-    ).or(
-      type(GcpExternalStorageProviderParamsSchema).and({
-        type: "'GcpExternalStorageProviderParams'",
-      }),
-    ),
-  ).or(
-    type(OciExternalStorageProviderParamsSchema).and({
-      type: "'OciExternalStorageProviderParams'",
-    }),
-  ),
+    ).or(type(GcpExternalStorageProviderParamsSchema).and({ type: "'gcp'" })),
+  ).or(type(OciExternalStorageProviderParamsSchema).and({ type: "'oci'" })),
 })
 
 export type CreateExternalStorageBody = typeof CreateExternalStorageBodySchema.infer
@@ -25687,12 +25487,20 @@ export const CreateProjectServiceAccountApiKeyBodySchema = type({
       'Number of seconds until the API key expires.',
     ),
   ).or('null'),
+  'spend_limit?': type(
+    CreateSpendLimitParamsSchema.describe('The monthly hard spend limit for the new API key.'),
+  ).or('null'),
 }).describe('The service account API key create request payload.')
 
 export type CreateProjectServiceAccountApiKeyBody =
   typeof CreateProjectServiceAccountApiKeyBodySchema.infer
 
 export const ServiceAccountApiKeyBodySchema = type({
+  'spend_limit?': type(
+    ApiKeySpendLimitBodySchema.describe(
+      'The hard spend limit for this API key, or null if no limit is configured.',
+    ),
+  ).or('null'),
   object: type("'organization.project.service_account.api_key'").describe(
     'The object type, which is always `organization.project.service_account.api_key`',
   ),
@@ -25815,18 +25623,12 @@ export const HealthAlertResourceSchema = type({
   window: AlertWindowSchema,
   measurement: type(
     type(
-      type(type(ErrorRateMeasurementSchema).and({ type: "'ErrorRateMeasurement'" })).or(
-        type(PromptCacheHitRateMeasurementSchema).and({ type: "'PromptCacheHitRateMeasurement'" }),
+      type(type(ErrorRateMeasurementSchema).and({ type: "'error_rate'" })).or(
+        type(PromptCacheHitRateMeasurementSchema).and({ type: "'prompt_cache_hit_rate'" }),
       ),
-    ).or(
-      type(RateLimitUtilizationMeasurementSchema).and({
-        type: "'RateLimitUtilizationMeasurement'",
-      }),
-    ),
+    ).or(type(RateLimitUtilizationMeasurementSchema).and({ type: "'rate_limit_utilization'" })),
   ).or(
-    type(ServiceTierFallbackRateMeasurementSchema).and({
-      type: "'ServiceTierFallbackRateMeasurement'",
-    }),
+    type(ServiceTierFallbackRateMeasurementSchema).and({ type: "'service_tier_fallback_rate'" }),
   ),
 })
 
@@ -25922,13 +25724,11 @@ export const HealthAlertRuleResourceSchema = type({
   enabled: 'boolean',
   condition: type(
     type(
-      type(type(ErrorRateConditionSchema).and({ type: "'ErrorRateCondition'" })).or(
-        type(PromptCacheHitRateConditionSchema).and({ type: "'PromptCacheHitRateCondition'" }),
+      type(type(ErrorRateConditionSchema).and({ type: "'error_rate'" })).or(
+        type(PromptCacheHitRateConditionSchema).and({ type: "'prompt_cache_hit_rate'" }),
       ),
-    ).or(
-      type(RateLimitUtilizationConditionSchema).and({ type: "'RateLimitUtilizationCondition'" }),
-    ),
-  ).or(type(ServiceTierFallbackConditionSchema).and({ type: "'ServiceTierFallbackCondition'" })),
+    ).or(type(RateLimitUtilizationConditionSchema).and({ type: "'rate_limit_utilization'" })),
+  ).or(type(ServiceTierFallbackConditionSchema).and({ type: "'service_tier_fallback_rate'" })),
   filters: AlertRuleFiltersSchema,
   notifications: AlertRuleNotificationsSchema,
   version: 'number.integer',
@@ -26050,20 +25850,12 @@ export const CreateHealthAlertRuleBodySchema = type({
     .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters')),
   condition: type(
     type(
-      type(type(ErrorRateConditionParamsSchema).and({ type: "'ErrorRateConditionParams'" })).or(
-        type(PromptCacheHitRateConditionParamsSchema).and({
-          type: "'PromptCacheHitRateConditionParams'",
-        }),
+      type(type(ErrorRateConditionParamsSchema).and({ type: "'error_rate'" })).or(
+        type(PromptCacheHitRateConditionParamsSchema).and({ type: "'prompt_cache_hit_rate'" }),
       ),
-    ).or(
-      type(RateLimitUtilizationConditionParamsSchema).and({
-        type: "'RateLimitUtilizationConditionParams'",
-      }),
-    ),
+    ).or(type(RateLimitUtilizationConditionParamsSchema).and({ type: "'rate_limit_utilization'" })),
   ).or(
-    type(ServiceTierFallbackConditionParamsSchema).and({
-      type: "'ServiceTierFallbackConditionParams'",
-    }),
+    type(ServiceTierFallbackConditionParamsSchema).and({ type: "'service_tier_fallback_rate'" }),
   ),
   'enabled?': 'boolean | null',
   'filters?': type(AlertRuleFiltersParamsSchema).or('null'),
@@ -26109,21 +25901,13 @@ export const UpdateHealthAlertRuleBodySchema = type({
   'enabled?': 'boolean',
   'condition?': type(
     type(
-      type(type(ErrorRateConditionParamsSchema).and({ type: "'ErrorRateConditionParams'" })).or(
-        type(PromptCacheHitRateConditionParamsSchema).and({
-          type: "'PromptCacheHitRateConditionParams'",
-        }),
+      type(type(ErrorRateConditionParamsSchema).and({ type: "'error_rate'" })).or(
+        type(PromptCacheHitRateConditionParamsSchema).and({ type: "'prompt_cache_hit_rate'" }),
       ),
-    ).or(
-      type(RateLimitUtilizationConditionParamsSchema).and({
-        type: "'RateLimitUtilizationConditionParams'",
-      }),
-    ),
+    ).or(type(RateLimitUtilizationConditionParamsSchema).and({ type: "'rate_limit_utilization'" })),
   )
     .or(
-      type(ServiceTierFallbackConditionParamsSchema).and({
-        type: "'ServiceTierFallbackConditionParams'",
-      }),
+      type(ServiceTierFallbackConditionParamsSchema).and({ type: "'service_tier_fallback_rate'" }),
     )
     .describe(
       'Update settings for the current condition type. To change the type, create a new alert rule.',
@@ -26210,8 +25994,8 @@ export const ProvenanceResourceSchema = type({
     'The Unix timestamp, in seconds, when the provenance check was created.',
   ),
   results: type(
-    type(type(C2PAProvenanceResultSchema).and({ type: "'C2PAProvenanceResult'" })).or(
-      type(SynthIDProvenanceResultSchema).and({ type: "'SynthIDProvenanceResult'" }),
+    type(type(C2PAProvenanceResultSchema).and({ type: "'c2pa'" })).or(
+      type(SynthIDProvenanceResultSchema).and({ type: "'synthid'" }),
     ),
   )
     .array()
@@ -26644,92 +26428,88 @@ export const ItemFieldSchema = type(
                                                   type(
                                                     type(
                                                       type(MessageSchema).and({
-                                                        type: "'Message'",
+                                                        type: "'message'",
                                                       }),
                                                     ).or(
                                                       type(ProgramSchema).and({
-                                                        type: "'Program'",
+                                                        type: "'program'",
                                                       }),
                                                     ),
                                                   ).or(
                                                     type(ProgramOutputSchema).and({
-                                                      type: "'ProgramOutput'",
+                                                      type: "'program_output'",
                                                     }),
                                                   ),
                                                 ).or(
                                                   type(FunctionToolCallSchema).and({
-                                                    type: "'FunctionToolCall'",
+                                                    type: "'function_call'",
                                                   }),
                                                 ),
                                               ).or(
                                                 type(ToolSearchCallSchema).and({
-                                                  type: "'ToolSearchCall'",
+                                                  type: "'tool_search_call'",
                                                 }),
                                               ),
                                             ).or(
                                               type(ToolSearchOutputSchema).and({
-                                                type: "'ToolSearchOutput'",
+                                                type: "'tool_search_output'",
                                               }),
                                             ),
                                           ).or(
                                             type(AdditionalToolsSchema).and({
-                                              type: "'AdditionalTools'",
+                                              type: "'additional_tools'",
                                             }),
                                           ),
                                         ).or(
                                           type(FunctionToolCallOutputSchema).and({
-                                            type: "'FunctionToolCallOutput'",
+                                            type: "'function_call_output'",
                                           }),
                                         ),
                                       ).or(
                                         type(FileSearchToolCallSchema).and({
-                                          type: "'FileSearchToolCall'",
+                                          type: "'file_search_call'",
                                         }),
                                       ),
                                     ).or(
                                       type(WebSearchToolCallSchema).and({
-                                        type: "'WebSearchToolCall'",
+                                        type: "'web_search_call'",
                                       }),
                                     ),
                                   ).or(
                                     type(ImageGenToolCallSchema).and({
-                                      type: "'ImageGenToolCall'",
+                                      type: "'image_generation_call'",
                                     }),
                                   ),
-                                ).or(
-                                  type(ComputerToolCallSchema).and({ type: "'ComputerToolCall'" }),
-                                ),
+                                ).or(type(ComputerToolCallSchema).and({ type: "'computer_call'" })),
                               ).or(
                                 type(ComputerToolCallOutputResourceSchema).and({
                                   type: "'ComputerToolCallOutputResource'",
                                 }),
                               ),
-                            ).or(type(ReasoningItemSchema).and({ type: "'ReasoningItem'" })),
-                          ).or(type(CompactionBodySchema).and({ type: "'CompactionBody'" })),
+                            ).or(type(ReasoningItemSchema).and({ type: "'reasoning'" })),
+                          ).or(type(CompactionBodySchema).and({ type: "'compaction'" })),
                         ).or(
                           type(CodeInterpreterToolCallSchema).and({
-                            type: "'CodeInterpreterToolCall'",
+                            type: "'code_interpreter_call'",
                           }),
                         ),
-                      ).or(type(LocalShellToolCallSchema).and({ type: "'LocalShellToolCall'" })),
+                      ).or(type(LocalShellToolCallSchema).and({ type: "'local_shell_call'" })),
                     ).or(
                       type(LocalShellToolCallOutputSchema).and({
-                        type: "'LocalShellToolCallOutput'",
+                        type: "'local_shell_call_output'",
                       }),
                     ),
-                  ).or(type(FunctionShellCallSchema).and({ type: "'FunctionShellCall'" })),
-                ).or(
-                  type(FunctionShellCallOutputSchema).and({ type: "'FunctionShellCallOutput'" }),
-                ),
-              ).or(type(ApplyPatchToolCallSchema).and({ type: "'ApplyPatchToolCall'" })),
-            ).or(type(ApplyPatchToolCallOutputSchema).and({ type: "'ApplyPatchToolCallOutput'" })),
-          ).or(type(MCPListToolsSchema).and({ type: "'MCPListTools'" })),
-        ).or(type(MCPApprovalRequestSchema).and({ type: "'MCPApprovalRequest'" })),
-      ).or(type(MCPApprovalResponseResourceSchema).and({ type: "'MCPApprovalResponseResource'" })),
-    ).or(type(MCPToolCallSchema).and({ type: "'MCPToolCall'" })),
-  ).or(type(CustomToolCallSchema).and({ type: "'CustomToolCall'" })),
+                  ).or(type(FunctionShellCallSchema).and({ type: "'shell_call'" })),
+                ).or(type(FunctionShellCallOutputSchema).and({ type: "'shell_call_output'" })),
+              ).or(type(ApplyPatchToolCallSchema).and({ type: "'apply_patch_call'" })),
+            ).or(type(ApplyPatchToolCallOutputSchema).and({ type: "'apply_patch_call_output'" })),
+          ).or(type(MCPListToolsSchema).and({ type: "'mcp_list_tools'" })),
+        ).or(type(MCPApprovalRequestSchema).and({ type: "'mcp_approval_request'" })),
+      ).or(type(MCPApprovalResponseResourceSchema).and({ type: "'mcp_approval_response'" })),
+    ).or(type(MCPToolCallSchema).and({ type: "'mcp_call'" })),
+  ).or(type(CustomToolCallSchema).and({ type: "'custom_tool_call'" })),
 )
-  .or(type(CustomToolCallOutputSchema).and({ type: "'CustomToolCallOutput'" }))
+  .or(type(CustomToolCallOutputSchema).and({ type: "'custom_tool_call_output'" }))
   .describe(
     'An item representing a message, tool call, tool output, reasoning, or other response element.',
   )
@@ -26961,20 +26741,27 @@ export const WorkflowParamSchema = type({
   'version?': type('string').describe(
     'Specific workflow version to run. Defaults to the latest deployed version.',
   ),
-  'state_variables?': type({
-    '[string]': type(
-      type(
+  'state_variables?': type({})
+    .narrow((data) => Object.keys(data).length <= 64)
+    .narrow((data) =>
+      Object.values(data).every((value) =>
         type(
-          type('string').narrow(
-            (data, ctx) =>
-              [...data].length <= 10485760 || ctx.mustBe('at most 10485760 characters'),
-          ),
-        ).or('number.integer'),
-      ).or('boolean'),
-    ).or('number'),
-  }).describe(
-    'State variables forwarded to the workflow. Keys may be up to 64 characters, values must be primitive types, and the map defaults to an empty object.',
-  ),
+          type(
+            type(
+              type('string').narrow(
+                (data, ctx) =>
+                  [...data].length <= 10485760 || ctx.mustBe('at most 10485760 characters'),
+              ),
+            ).or('number.integer'),
+          ).or('boolean'),
+        )
+          .or('number')
+          .allows(value),
+      ),
+    )
+    .describe(
+      'State variables forwarded to the workflow. Keys may be up to 64 characters, values must be primitive types, and the map defaults to an empty object.',
+    ),
   'tracing?': WorkflowTracingParamSchema.describe(
     'Optional tracing overrides for the workflow invocation. When omitted, tracing is enabled by default.',
   ),
@@ -27135,8 +26922,8 @@ export const UserMessageItemSchema = type({
   thread_id: type('string').describe('Identifier of the parent thread.'),
   type: "'chatkit.user_message'",
   content: type(
-    type(type(UserMessageInputTextSchema).and({ type: "'UserMessageInputText'" }))
-      .or(type(UserMessageQuotedTextSchema).and({ type: "'UserMessageQuotedText'" }))
+    type(type(UserMessageInputTextSchema).and({ type: "'input_text'" }))
+      .or(type(UserMessageQuotedTextSchema).and({ type: "'quoted_text'" }))
       .describe('Content blocks that comprise a user message.'),
   )
     .array()
@@ -27185,8 +26972,8 @@ export const ResponseOutputTextSchema = type({
   type: type("'output_text'").describe('Type discriminator that is always `output_text`.'),
   text: type('string').describe('Assistant generated text.'),
   annotations: type(
-    type(type(FileAnnotationSchema).and({ type: "'FileAnnotation'" }))
-      .or(type(UrlAnnotationSchema).and({ type: "'UrlAnnotation'" }))
+    type(type(FileAnnotationSchema).and({ type: "'file'" }))
+      .or(type(UrlAnnotationSchema).and({ type: "'url'" }))
       .describe('Annotation object describing a cited source.'),
   )
     .array()
@@ -27320,13 +27107,13 @@ export const ThreadItemSchema = type(
   type(
     type(
       type(
-        type(type(UserMessageItemSchema).and({ type: "'UserMessageItem'" })).or(
-          type(AssistantMessageItemSchema).and({ type: "'AssistantMessageItem'" }),
+        type(type(UserMessageItemSchema).and({ type: "'chatkit.user_message'" })).or(
+          type(AssistantMessageItemSchema).and({ type: "'chatkit.assistant_message'" }),
         ),
-      ).or(type(WidgetMessageItemSchema).and({ type: "'WidgetMessageItem'" })),
-    ).or(type(ClientToolCallItemSchema).and({ type: "'ClientToolCallItem'" })),
-  ).or(type(TaskItemSchema).and({ type: "'TaskItem'" })),
-).or(type(TaskGroupItemSchema).and({ type: "'TaskGroupItem'" }))
+      ).or(type(WidgetMessageItemSchema).and({ type: "'chatkit.widget'" })),
+    ).or(type(ClientToolCallItemSchema).and({ type: "'chatkit.client_tool_call'" })),
+  ).or(type(TaskItemSchema).and({ type: "'chatkit.task'" })),
+).or(type(TaskGroupItemSchema).and({ type: "'chatkit.task_group'" }))
 
 export type ThreadItem = typeof ThreadItemSchema.infer
 
@@ -27380,11 +27167,11 @@ export const ThreadResourceSchema = type({
     ),
   ).or('null'),
   status: type(
-    type(type(ActiveStatusSchema).and({ type: "'ActiveStatus'" })).or(
-      type(LockedStatusSchema).and({ type: "'LockedStatus'" }),
+    type(type(ActiveStatusSchema).and({ type: "'active'" })).or(
+      type(LockedStatusSchema).and({ type: "'locked'" }),
     ),
   )
-    .or(type(ClosedStatusSchema).and({ type: "'ClosedStatus'" }))
+    .or(type(ClosedStatusSchema).and({ type: "'closed'" }))
     .describe('Current status for the thread. Defaults to `active` for newly created threads.'),
   user: type('string').describe(
     'Free-form string that identifies your end user who owns the thread.',
@@ -27472,8 +27259,22 @@ export type DecisionInputImage = typeof DecisionInputImageSchema.infer
 
 export const DecisionInputJsonSchema = type({
   type: "'input_json'",
-  data: type(type({ '[string]': 'unknown | null' })).or(
-    type(type(type({ '[string]': 'unknown | null' })).array()).and(type('unknown[] >= 0')),
+  data: type(
+    type({})
+      .narrow((data) => Object.keys(data).length >= 0)
+      .narrow((data) => Object.keys(data).every((key) => Array.from(key).length >= 0))
+      .narrow((data) => Object.values(data).every((value) => type('unknown | null').allows(value))),
+  ).or(
+    type(
+      type(
+        type({})
+          .narrow((data) => Object.keys(data).length >= 0)
+          .narrow((data) => Object.keys(data).every((key) => Array.from(key).length >= 0))
+          .narrow((data) =>
+            Object.values(data).every((value) => type('unknown | null').allows(value)),
+          ),
+      ).array(),
+    ).and(type('unknown[] >= 0')),
   ),
   '+': 'reject',
 }).describe(
@@ -28008,9 +27809,11 @@ export type TextFormatResourceText = typeof TextFormatResourceTextSchema.infer
 
 export const TextFormatResourceJsonSchemaSchema = type({
   type: type("'json_schema'").describe('The type of the object. Always `json_schema`.'),
-  schema: type({ '[string]': 'unknown' }).describe(
-    'The JSON Schema that generated text must match.',
-  ),
+  schema: type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).every((key) => Array.from(key).length >= 0))
+    .narrow((data) => Object.values(data).every((value) => type('unknown').allows(value)))
+    .describe('The JSON Schema that generated text must match.'),
   '+': 'reject',
 }).describe('Constrains generated text to a JSON Schema.')
 
@@ -28056,9 +27859,11 @@ export const AgentToolResourceFunctionSchema = type({
   description: type('string')
     .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
     .describe('A description of what the function does.'),
-  parameters: type({ '[string]': 'unknown' }).describe(
-    "A JSON Schema object describing the function's arguments.",
-  ),
+  parameters: type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).every((key) => Array.from(key).length >= 0))
+    .narrow((data) => Object.values(data).every((value) => type('unknown').allows(value)))
+    .describe("A JSON Schema object describing the function's arguments."),
   defer_loading: type('boolean').describe(
     'Whether the function is deferred and discovered through tool search.',
   ),
@@ -28153,9 +27958,11 @@ export const AgentToolResourceMcpSchema = type({
   transport: McpTransportResourceSchema.describe(
     'The transport used to connect to the MCP server.',
   ),
-  request_metadata: type({ '[string]': 'unknown' }).describe(
-    'Metadata included with requests to this MCP server.',
-  ),
+  request_metadata: type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).every((key) => Array.from(key).length >= 0))
+    .narrow((data) => Object.values(data).every((value) => type('unknown').allows(value)))
+    .describe('Metadata included with requests to this MCP server.'),
   allowed_tools: type(
     type(
       type(
@@ -28695,11 +28502,17 @@ export const AutomationTargetResourceNewSessionSchema = type({
   )
     .and(type('0 <= unknown[] <= 2000'))
     .describe('Vaults made available to each new session.'),
-  metadata: type({
-    '[string]': type('string').narrow(
-      (data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'),
-    ),
-  }).describe('Metadata attached to each new session.'),
+  metadata: type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).every((key) => Array.from(key).length >= 0))
+    .narrow((data) =>
+      Object.values(data).every((value) =>
+        type('string')
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .allows(value),
+      ),
+    )
+    .describe('Metadata attached to each new session.'),
   '+': 'reject',
 })
 
@@ -28781,11 +28594,17 @@ export const AutomationResourcePeriodicSchema = type({
   target: AutomationTargetResourceSchema.describe(
     'The session configuration or existing session receiving invocations.',
   ),
-  metadata: type({
-    '[string]': type('string').narrow(
-      (data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'),
-    ),
-  }).describe('Custom string key-value pairs attached to the automation.'),
+  metadata: type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).every((key) => Array.from(key).length >= 0))
+    .narrow((data) =>
+      Object.values(data).every((value) =>
+        type('string')
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .allows(value),
+      ),
+    )
+    .describe('Custom string key-value pairs attached to the automation.'),
   created_by: AutomationCreatedByResourceSchema.describe(
     'Service-recorded provenance; callers cannot supply this field.',
   ),
@@ -28830,11 +28649,17 @@ export const AutomationResourceOnceSchema = type({
   target: AutomationTargetResourceSchema.describe(
     'The session configuration or existing session receiving invocations.',
   ),
-  metadata: type({
-    '[string]': type('string').narrow(
-      (data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'),
-    ),
-  }).describe('Custom string key-value pairs attached to the automation.'),
+  metadata: type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).every((key) => Array.from(key).length >= 0))
+    .narrow((data) =>
+      Object.values(data).every((value) =>
+        type('string')
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .allows(value),
+      ),
+    )
+    .describe('Custom string key-value pairs attached to the automation.'),
   created_by: AutomationCreatedByResourceSchema.describe(
     'Service-recorded provenance; callers cannot supply this field.',
   ),
@@ -28938,9 +28763,16 @@ export type TextFormatParamText = typeof TextFormatParamTextSchema.infer
 
 export const TextFormatParamJsonSchemaSchema = type({
   type: type("'json_schema'").describe('The type of the object. Always `json_schema`.'),
-  schema: type({ '[string]': 'unknown' }).describe(
-    'The JSON Schema that generated text must match.',
-  ),
+  schema: type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).length <= 1024)
+    .narrow(
+      (data) =>
+        Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+        Object.keys(data).every((key) => Array.from(key).length <= 256),
+    )
+    .narrow((data) => Object.values(data).every((value) => type('unknown').allows(value)))
+    .describe('The JSON Schema that generated text must match.'),
   '+': 'reject',
 }).describe('Constrains generated text to a JSON Schema.')
 
@@ -29014,9 +28846,16 @@ export const AgentToolConfigParamFunctionSchema = type({
     .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
     .narrow((data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'))
     .describe('A description of what the function does.'),
-  parameters: type({ '[string]': 'unknown' }).describe(
-    "A JSON Schema object describing the function's arguments.",
-  ),
+  parameters: type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).length <= 1024)
+    .narrow(
+      (data) =>
+        Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+        Object.keys(data).every((key) => Array.from(key).length <= 256),
+    )
+    .narrow((data) => Object.values(data).every((value) => type('unknown').allows(value)))
+    .describe("A JSON Schema object describing the function's arguments."),
   'defer_loading?': type('boolean').describe(
     'Whether this function is deferred and discovered through tool search. Defaults to `false`.',
   ),
@@ -29064,13 +28903,25 @@ export const McpTransportConfigParamHttpSchema = type({
     .or('null')
     .describe('The authorization value sent to the MCP server, if any.'),
   'headers?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-        .narrow(
-          (data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+    type({})
+      .narrow((data) => Object.keys(data).length >= 0)
+      .narrow((data) => Object.keys(data).length <= 1024)
+      .narrow(
+        (data) =>
+          Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(data).every((key) => Array.from(key).length <= 256),
+      )
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+            .narrow(
+              (data, ctx) =>
+                [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+            )
+            .allows(value),
         ),
-    }),
+      ),
   )
     .or('null')
     .describe('Additional HTTP headers sent to the MCP server.'),
@@ -29103,13 +28954,25 @@ export const McpTransportConfigParamStdioSchema = type({
     .narrow((data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'))
     .describe('The working directory used to start the MCP server.'),
   'env?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-        .narrow(
-          (data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+    type({})
+      .narrow((data) => Object.keys(data).length >= 0)
+      .narrow((data) => Object.keys(data).length <= 1024)
+      .narrow(
+        (data) =>
+          Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(data).every((key) => Array.from(key).length <= 256),
+      )
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+            .narrow(
+              (data, ctx) =>
+                [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+            )
+            .allows(value),
         ),
-    }),
+      ),
   )
     .or('null')
     .describe('Environment variables set for the MCP server process.'),
@@ -29165,7 +29028,17 @@ export const AgentToolConfigParamMcpSchema = type({
   transport: McpTransportConfigParamSchema.describe(
     'The transport used to connect to the MCP server.',
   ),
-  'request_metadata?': type(type({ '[string]': 'unknown' }))
+  'request_metadata?': type(
+    type({})
+      .narrow((data) => Object.keys(data).length >= 0)
+      .narrow((data) => Object.keys(data).length <= 1024)
+      .narrow(
+        (data) =>
+          Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(data).every((key) => Array.from(key).length <= 256),
+      )
+      .narrow((data) => Object.values(data).every((value) => type('unknown').allows(value))),
+  )
     .or('null')
     .describe('Metadata included with requests to this MCP server.'),
   'allowed_tools?': type(
@@ -29634,13 +29507,25 @@ export const EnvironmentParamOpenaiHostedSchema = type({
       'Desktop provisioning. Omission or null inherits the template setting, or defaults to disabled.',
     ),
   'env?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-        .narrow(
-          (data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+    type({})
+      .narrow((data) => Object.keys(data).length >= 0)
+      .narrow((data) => Object.keys(data).length <= 1024)
+      .narrow(
+        (data) =>
+          Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(data).every((key) => Array.from(key).length <= 256),
+      )
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+            .narrow(
+              (data, ctx) =>
+                [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+            )
+            .allows(value),
         ),
-    }),
+      ),
   )
     .or('null')
     .describe('Environment variables made available to the agent.'),
@@ -29798,11 +29683,22 @@ export const AutomationTargetParamNewSessionSchema = type({
     .or('null')
     .describe('The IDs of vaults made available to each new session.'),
   'metadata?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-        .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length >= 0)
+      .narrow((data) => Object.keys(data).length <= 16)
+      .narrow(
+        (data) =>
+          Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(data).every((key) => Array.from(key).length <= 64),
+      )
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'))
+            .allows(value),
+        ),
+      ),
   )
     .or('null')
     .describe('Metadata attached to each new session.'),
@@ -29842,11 +29738,22 @@ export const CreateAutomationParamsPeriodicSchema = type({
     .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
     .describe('A human-readable name for the automation.'),
   target: AutomationTargetParamSchema,
-  'metadata?': type({
-    '[string]': type('string')
-      .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-      .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-  }),
+  'metadata?': type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).length <= 16)
+    .narrow(
+      (data) =>
+        Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+        Object.keys(data).every((key) => Array.from(key).length <= 64),
+    )
+    .narrow((data) =>
+      Object.values(data).every((value) =>
+        type('string')
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'))
+          .allows(value),
+      ),
+    ),
   expression: type('string')
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
@@ -29867,11 +29774,22 @@ export const CreateAutomationParamsOnceSchema = type({
     .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
     .describe('A human-readable name for the automation.'),
   target: AutomationTargetParamSchema,
-  'metadata?': type({
-    '[string]': type('string')
-      .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-      .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-  }),
+  'metadata?': type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).length <= 16)
+    .narrow(
+      (data) =>
+        Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+        Object.keys(data).every((key) => Array.from(key).length <= 64),
+    )
+    .narrow((data) =>
+      Object.values(data).every((value) =>
+        type('string')
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'))
+          .allows(value),
+      ),
+    ),
   run_at: type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
@@ -29900,11 +29818,23 @@ export const UpdateAutomationParamsSchema = type({
   'target?': AutomationTargetParamSchema.describe(
     'Replaces the complete target, retaining its type and any creator session.',
   ),
-  'metadata?': type({
-    '[string]': type('string')
-      .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-      .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-  }).describe('Replaces all metadata; omit to leave unchanged.'),
+  'metadata?': type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).length <= 16)
+    .narrow(
+      (data) =>
+        Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+        Object.keys(data).every((key) => Array.from(key).length <= 64),
+    )
+    .narrow((data) =>
+      Object.values(data).every((value) =>
+        type('string')
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'))
+          .allows(value),
+      ),
+    )
+    .describe('Replaces all metadata; omit to leave unchanged.'),
   'expression?': type('string')
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
@@ -30223,13 +30153,25 @@ export const CreateEnvironmentParamOpenaiHostedSchema = type({
       'Desktop provisioning. Omission or null inherits the template setting, or defaults to disabled.',
     ),
   'env?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-        .narrow(
-          (data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+    type({})
+      .narrow((data) => Object.keys(data).length >= 0)
+      .narrow((data) => Object.keys(data).length <= 1024)
+      .narrow(
+        (data) =>
+          Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(data).every((key) => Array.from(key).length <= 256),
+      )
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+            .narrow(
+              (data, ctx) =>
+                [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+            )
+            .allows(value),
         ),
-    }),
+      ),
   )
     .or('null')
     .describe('Environment variables made available to the agent.'),
@@ -30349,6 +30291,70 @@ export const EnvironmentFileListResourceSchema = type({
 
 export type EnvironmentFileListResource = typeof EnvironmentFileListResourceSchema.infer
 
+export const InputTokensDetailsResource2Schema = type({
+  cached_tokens: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('The number of input tokens retrieved from the prompt cache.'),
+  '+': 'reject',
+}).describe('A breakdown of input token usage for a session or turn.')
+
+export type InputTokensDetailsResource2 = typeof InputTokensDetailsResource2Schema.infer
+
+export const OutputTokensDetailsResource2Schema = type({
+  reasoning_tokens: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('The number of output tokens used for reasoning.'),
+  '+': 'reject',
+}).describe('A breakdown of output token usage for a session or turn.')
+
+export type OutputTokensDetailsResource2 = typeof OutputTokensDetailsResource2Schema.infer
+
+export const TokenUsageResourceSchema = type({
+  input_tokens: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('The number of input tokens used by the agent.'),
+  input_tokens_details: InputTokensDetailsResource2Schema.describe(
+    "A breakdown of the agent's input token usage.",
+  ),
+  output_tokens: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('The number of output tokens generated by the agent.'),
+  output_tokens_details: OutputTokensDetailsResource2Schema.describe(
+    "A breakdown of the agent's output token usage.",
+  ),
+  total_tokens: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('The total number of input and output tokens used by the agent.'),
+  '+': 'reject',
+}).describe('Recorded token usage for a session or turn. Usage is best effort and may change.')
+
+export type TokenUsageResource = typeof TokenUsageResourceSchema.infer
+
 export const SubagentObjectResourceSchema = type("'agent.session.subagent'").describe(
   'The object type for a subagent.',
 )
@@ -30390,6 +30396,11 @@ export const SubagentStatusResourceSchema = type("'active' | 'closed'").describe
 export type SubagentStatusResource = typeof SubagentStatusResourceSchema.infer
 
 export const SubagentResourceSchema = type({
+  'usage?': type(TokenUsageResourceSchema)
+    .or('null')
+    .describe(
+      "Best-effort token usage across this subagent's own turns, including turns after a resume. On list and retrieve, null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage already includes these tokens.",
+    ),
   id: type('string')
     .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
     .describe('The ID of the subagent.'),
@@ -31307,70 +31318,6 @@ export const SessionTurnErrorResourceSchema = type({
 
 export type SessionTurnErrorResource = typeof SessionTurnErrorResourceSchema.infer
 
-export const InputTokensDetailsResource2Schema = type({
-  cached_tokens: type('bigint | number.integer')
-    .or(/^-?\d+$/)
-    .pipe((data) => BigInt(data))
-    .narrow(
-      (data, ctx) =>
-        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    )
-    .describe('The number of input tokens retrieved from the prompt cache.'),
-  '+': 'reject',
-}).describe('A breakdown of input token usage for a session or turn.')
-
-export type InputTokensDetailsResource2 = typeof InputTokensDetailsResource2Schema.infer
-
-export const OutputTokensDetailsResource2Schema = type({
-  reasoning_tokens: type('bigint | number.integer')
-    .or(/^-?\d+$/)
-    .pipe((data) => BigInt(data))
-    .narrow(
-      (data, ctx) =>
-        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    )
-    .describe('The number of output tokens used for reasoning.'),
-  '+': 'reject',
-}).describe('A breakdown of output token usage for a session or turn.')
-
-export type OutputTokensDetailsResource2 = typeof OutputTokensDetailsResource2Schema.infer
-
-export const TokenUsageResourceSchema = type({
-  input_tokens: type('bigint | number.integer')
-    .or(/^-?\d+$/)
-    .pipe((data) => BigInt(data))
-    .narrow(
-      (data, ctx) =>
-        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    )
-    .describe('The number of input tokens used by the agent.'),
-  input_tokens_details: InputTokensDetailsResource2Schema.describe(
-    "A breakdown of the agent's input token usage.",
-  ),
-  output_tokens: type('bigint | number.integer')
-    .or(/^-?\d+$/)
-    .pipe((data) => BigInt(data))
-    .narrow(
-      (data, ctx) =>
-        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    )
-    .describe('The number of output tokens generated by the agent.'),
-  output_tokens_details: OutputTokensDetailsResource2Schema.describe(
-    "A breakdown of the agent's output token usage.",
-  ),
-  total_tokens: type('bigint | number.integer')
-    .or(/^-?\d+$/)
-    .pipe((data) => BigInt(data))
-    .narrow(
-      (data, ctx) =>
-        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    )
-    .describe('The total number of input and output tokens used by the agent.'),
-  '+': 'reject',
-}).describe('Recorded token usage for a session or turn. Usage is best effort and may change.')
-
-export type TokenUsageResource = typeof TokenUsageResourceSchema.infer
-
 export const TurnResourceSchema = type({
   'prompt_cache_options?': type(PromptCacheOptionsResourceSchema)
     .or('null')
@@ -31433,7 +31380,7 @@ export const TurnResourceSchema = type({
   usage: type(TokenUsageResourceSchema)
     .or('null')
     .describe(
-      'Best-effort token usage for the turn, or null if unknown. Recorded usage may change.',
+      'Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.',
     ),
   '+': 'reject',
 }).describe('The canonical public representation of a session turn.')
@@ -31477,9 +31424,11 @@ export const PersistedAgentToolResourceFunctionSchema = type({
   description: type('string')
     .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
     .describe('A description of what the function does.'),
-  parameters: type({ '[string]': 'unknown' }).describe(
-    "A JSON Schema object describing the function's arguments.",
-  ),
+  parameters: type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).every((key) => Array.from(key).length >= 0))
+    .narrow((data) => Object.values(data).every((value) => type('unknown').allows(value)))
+    .describe("A JSON Schema object describing the function's arguments."),
   defer_loading: type('boolean').describe(
     'Whether the function is deferred and discovered through tool search.',
   ),
@@ -31516,11 +31465,17 @@ export const PersistedMcpTransportResourceHttpSchema = type({
   server_url: type('string')
     .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
     .describe('The URL of the MCP server.'),
-  headers: type({
-    '[string]': type('string').narrow(
-      (data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'),
-    ),
-  }).describe('Non-secret HTTP headers sent to the MCP server.'),
+  headers: type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).every((key) => Array.from(key).length >= 0))
+    .narrow((data) =>
+      Object.values(data).every((value) =>
+        type('string')
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .allows(value),
+      ),
+    )
+    .describe('Non-secret HTTP headers sent to the MCP server.'),
   '+': 'reject',
 }).describe('Connects to an MCP server over HTTP.')
 
@@ -31581,9 +31536,11 @@ export const PersistedAgentToolResourceMcpSchema = type({
   transport: PersistedMcpTransportResourceSchema.describe(
     'The credential-free transport used to connect to the MCP server.',
   ),
-  request_metadata: type({ '[string]': 'unknown' }).describe(
-    'Metadata included with requests to this MCP server.',
-  ),
+  request_metadata: type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).every((key) => Array.from(key).length >= 0))
+    .narrow((data) => Object.values(data).every((value) => type('unknown').allows(value)))
+    .describe('Metadata included with requests to this MCP server.'),
   allowed_tools: type(
     type(
       type(
@@ -31701,11 +31658,17 @@ export const AgentResourceSchema = type({
   )
     .or('null')
     .describe('A human-readable name for the agent, or null if it is unnamed.'),
-  metadata: type({
-    '[string]': type('string').narrow(
-      (data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'),
-    ),
-  }).describe('Custom string key-value pairs attached to the agent.'),
+  metadata: type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).every((key) => Array.from(key).length >= 0))
+    .narrow((data) =>
+      Object.values(data).every((value) =>
+        type('string')
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .allows(value),
+      ),
+    )
+    .describe('Custom string key-value pairs attached to the agent.'),
   model: type('string')
     .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
     .describe('The requested model name used for inference.'),
@@ -31786,9 +31749,16 @@ export const PersistedAgentToolConfigParamFunctionSchema = type({
     .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
     .narrow((data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'))
     .describe('A description of what the function does.'),
-  parameters: type({ '[string]': 'unknown' }).describe(
-    "A JSON Schema object describing the function's arguments.",
-  ),
+  parameters: type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).length <= 1024)
+    .narrow(
+      (data) =>
+        Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+        Object.keys(data).every((key) => Array.from(key).length <= 256),
+    )
+    .narrow((data) => Object.values(data).every((value) => type('unknown').allows(value)))
+    .describe("A JSON Schema object describing the function's arguments."),
   'defer_loading?': type('boolean').describe(
     'Whether this function is deferred and discovered through tool search. Defaults to `false`.',
   ),
@@ -31829,13 +31799,25 @@ export const PersistedMcpTransportConfigParamHttpSchema = type({
     .narrow((data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'))
     .describe('The URL of the MCP server.'),
   'headers?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-        .narrow(
-          (data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+    type({})
+      .narrow((data) => Object.keys(data).length >= 0)
+      .narrow((data) => Object.keys(data).length <= 1024)
+      .narrow(
+        (data) =>
+          Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(data).every((key) => Array.from(key).length <= 256),
+      )
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+            .narrow(
+              (data, ctx) =>
+                [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+            )
+            .allows(value),
         ),
-    }),
+      ),
   )
     .or('null')
     .describe('Non-secret HTTP headers sent to the MCP server.'),
@@ -31915,7 +31897,17 @@ export const PersistedAgentToolConfigParamMcpSchema = type({
   transport: PersistedMcpTransportConfigParamSchema.describe(
     'The credential-free transport used to connect to the MCP server.',
   ),
-  'request_metadata?': type(type({ '[string]': 'unknown' }))
+  'request_metadata?': type(
+    type({})
+      .narrow((data) => Object.keys(data).length >= 0)
+      .narrow((data) => Object.keys(data).length <= 1024)
+      .narrow(
+        (data) =>
+          Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(data).every((key) => Array.from(key).length <= 256),
+      )
+      .narrow((data) => Object.values(data).every((value) => type('unknown').allows(value))),
+  )
     .or('null')
     .describe('Metadata included with requests to this MCP server.'),
   'allowed_tools?': type(
@@ -32018,11 +32010,22 @@ export const CreateAgentParamsSchema = type({
     'Experimental agent settings. All experimental features default to disabled.',
   ),
   'metadata?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-        .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length >= 0)
+      .narrow((data) => Object.keys(data).length <= 16)
+      .narrow(
+        (data) =>
+          Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(data).every((key) => Array.from(key).length <= 64),
+      )
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'))
+            .allows(value),
+        ),
+      ),
   )
     .or('null')
     .describe(
@@ -32114,11 +32117,22 @@ export const UpdateAgentParamsSchema = type({
     .describe('Configuration for creating and coordinating subagents.'),
   'compaction?': type(CompactionParamSchema).or('null').describe('Context compaction settings.'),
   'metadata?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-        .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length >= 0)
+      .narrow((data) => Object.keys(data).length <= 16)
+      .narrow(
+        (data) =>
+          Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(data).every((key) => Array.from(key).length <= 64),
+      )
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'))
+            .allows(value),
+        ),
+      ),
   )
     .or('null')
     .describe(
@@ -32267,13 +32281,25 @@ export const CreateEnvironmentTemplateParamsSchema = type({
       'Desktop provisioning. Omission or null inherits the template setting, or defaults to disabled.',
     ),
   'env?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-        .narrow(
-          (data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+    type({})
+      .narrow((data) => Object.keys(data).length >= 0)
+      .narrow((data) => Object.keys(data).length <= 1024)
+      .narrow(
+        (data) =>
+          Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(data).every((key) => Array.from(key).length <= 256),
+      )
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+            .narrow(
+              (data, ctx) =>
+                [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+            )
+            .allows(value),
         ),
-    }),
+      ),
   )
     .or('null')
     .describe('Environment variables made available to the agent.'),
@@ -32344,13 +32370,25 @@ export const UpdateEnvironmentTemplateParamsSchema = type({
     .or('null')
     .describe('Replacement desktop configuration, or null to disable the desktop.'),
   'env?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-        .narrow(
-          (data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+    type({})
+      .narrow((data) => Object.keys(data).length >= 0)
+      .narrow((data) => Object.keys(data).length <= 1024)
+      .narrow(
+        (data) =>
+          Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(data).every((key) => Array.from(key).length <= 256),
+      )
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+            .narrow(
+              (data, ctx) =>
+                [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+            )
+            .allows(value),
         ),
-    }),
+      ),
   )
     .or('null')
     .describe('Replacement confidential environment values.'),
@@ -32433,7 +32471,7 @@ export const SessionBudgetControlResourceSchema = type({
     .or('null')
     .describe('The configured positive limit in USD cents, or null when unlimited.'),
   consumed: type('number.integer >= 0 | null').describe(
-    'Best-effort recorded spend floored to whole USD cents, or null when unavailable.',
+    'Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable.',
   ),
   '+': 'reject',
 }).describe(
@@ -32768,11 +32806,17 @@ export const SessionResourceSchema = type({
   spend_control: SessionBudgetControlResourceSchema.describe(
     'Spending limit and best-effort consumption, in USD cents. The limit is null for an unlimited session. Consumption is null when unavailable.',
   ),
-  metadata: type({
-    '[string]': type('string').narrow(
-      (data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'),
-    ),
-  }).describe('Custom string key-value pairs attached to the session.'),
+  metadata: type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).every((key) => Array.from(key).length >= 0))
+    .narrow((data) =>
+      Object.values(data).every((value) =>
+        type('string')
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .allows(value),
+      ),
+    )
+    .describe('Custom string key-value pairs attached to the session.'),
   id: type('string')
     .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
     .describe('The ID of the session.'),
@@ -32818,7 +32862,7 @@ export const SessionResourceSchema = type({
   usage: type(TokenUsageResourceSchema)
     .or('null')
     .describe(
-      'Best-effort token usage for the session, or null if unknown. Recorded usage may change.',
+      'Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.',
     ),
   '+': 'reject',
 }).describe('A Managed Agents session.')
@@ -32939,11 +32983,22 @@ export const CreateAgentSessionParamsSchema = type({
       'Optional spending limit in USD cents. Omission or null creates an unlimited session.',
     ),
   'metadata?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-        .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length >= 0)
+      .narrow((data) => Object.keys(data).length <= 16)
+      .narrow(
+        (data) =>
+          Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(data).every((key) => Array.from(key).length <= 64),
+      )
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'))
+            .allows(value),
+        ),
+      ),
   )
     .or('null')
     .describe(
@@ -34464,11 +34519,22 @@ export const UpdateAgentSessionParamsSchema = type({
     'Agent settings to update on this session. Omitted fields stay unchanged.',
   ),
   'metadata?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-        .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length >= 0)
+      .narrow((data) => Object.keys(data).length <= 16)
+      .narrow(
+        (data) =>
+          Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(data).every((key) => Array.from(key).length <= 64),
+      )
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'))
+            .allows(value),
+        ),
+      ),
   )
     .or('null')
     .describe(
@@ -34842,9 +34908,13 @@ export const SessionTurnTraceResourceSchema = type({
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
     )
     .describe('The Unix timestamp in seconds when the root turn was created.'),
-  otlp: type({ '[string]': 'unknown' }).describe(
-    'An OTLP JSON ExportTraceServiceRequest containing resourceSpans. Only currently published data is returned; later trace updates are not awaited.',
-  ),
+  otlp: type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).every((key) => Array.from(key).length >= 0))
+    .narrow((data) => Object.values(data).every((value) => type('unknown').allows(value)))
+    .describe(
+      'An OTLP JSON ExportTraceServiceRequest containing resourceSpans. Only currently published data is returned; later trace updates are not awaited.',
+    ),
   '+': 'reject',
 })
 
@@ -34903,13 +34973,19 @@ export const VaultResourceSchema = type({
   )
     .or('null')
     .describe('The human-readable name of the vault, if set.'),
-  metadata: type({
-    '[string]': type('string').narrow(
-      (data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'),
+  metadata: type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).every((key) => Array.from(key).length >= 0))
+    .narrow((data) =>
+      Object.values(data).every((value) =>
+        type('string')
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .allows(value),
+      ),
+    )
+    .describe(
+      'Key-value pairs associated with the vault, such as an application or team identifier.',
     ),
-  }).describe(
-    'Key-value pairs associated with the vault, such as an application or team identifier.',
-  ),
   created_at: type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
@@ -34960,13 +35036,25 @@ export const CreateVaultParamsSchema = type({
       'The name is trimmed before storage. It must contain 1 to 256 UTF-8 bytes after trimming.',
     ),
   'metadata?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-        .narrow(
-          (data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+    type({})
+      .narrow((data) => Object.keys(data).length >= 0)
+      .narrow((data) => Object.keys(data).length <= 1024)
+      .narrow(
+        (data) =>
+          Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(data).every((key) => Array.from(key).length <= 256),
+      )
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+            .narrow(
+              (data, ctx) =>
+                [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+            )
+            .allows(value),
         ),
-    }),
+      ),
   )
     .or('null')
     .describe(
@@ -34978,13 +35066,25 @@ export const CreateVaultParamsSchema = type({
 export type CreateVaultParams = typeof CreateVaultParamsSchema.infer
 
 export const UpdateVaultParamsSchema = type({
-  'metadata?': type({
-    '[string]': type('string')
-      .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-      .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-  }).describe(
-    'Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
-  ),
+  'metadata?': type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).length <= 16)
+    .narrow(
+      (data) =>
+        Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+        Object.keys(data).every((key) => Array.from(key).length <= 64),
+    )
+    .narrow((data) =>
+      Object.values(data).every((value) =>
+        type('string')
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'))
+          .allows(value),
+      ),
+    )
+    .describe(
+      'Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
+    ),
   'name?': type(
     type('string')
       .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
@@ -35206,11 +35306,17 @@ export const VaultCredentialResourceSchema = type({
   auth: VaultCredentialAuthResourceSchema.describe(
     'The authentication method and non-secret configuration of the credential.',
   ),
-  metadata: type({
-    '[string]': type('string').narrow(
-      (data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'),
-    ),
-  }).describe('Application-defined key-value pairs associated with this credential.'),
+  metadata: type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).every((key) => Array.from(key).length >= 0))
+    .narrow((data) =>
+      Object.values(data).every((value) =>
+        type('string')
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .allows(value),
+      ),
+    )
+    .describe('Application-defined key-value pairs associated with this credential.'),
   created_at: type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
@@ -35493,13 +35599,25 @@ export const CreateVaultCredentialParamsSchema = type({
   auth: CreateVaultCredentialAuthParamSchema.describe(
     'The authentication method and write-only secret values to store.',
   ),
-  'metadata?': type({
-    '[string]': type('string')
-      .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-      .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-  }).describe(
-    'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.',
-  ),
+  'metadata?': type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).length <= 16)
+    .narrow(
+      (data) =>
+        Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+        Object.keys(data).every((key) => Array.from(key).length <= 64),
+    )
+    .narrow((data) =>
+      Object.values(data).every((value) =>
+        type('string')
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'))
+          .allows(value),
+      ),
+    )
+    .describe(
+      'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.',
+    ),
   '+': 'reject',
 }).describe(
   'Parameters for storing a credential for an MCP server or an OpenAI-hosted environment.',
@@ -35678,13 +35796,25 @@ export const RotateVaultCredentialParamsSchema = type({
   'auth?': RotateVaultCredentialAuthParamSchema.describe(
     "Replacement values for the credential's existing authentication method.",
   ),
-  'metadata?': type({
-    '[string]': type('string')
-      .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-      .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-  }).describe(
-    'Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
-  ),
+  'metadata?': type({})
+    .narrow((data) => Object.keys(data).length >= 0)
+    .narrow((data) => Object.keys(data).length <= 16)
+    .narrow(
+      (data) =>
+        Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+        Object.keys(data).every((key) => Array.from(key).length <= 64),
+    )
+    .narrow((data) =>
+      Object.values(data).every((value) =>
+        type('string')
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'))
+          .allows(value),
+      ),
+    )
+    .describe(
+      'Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
+    ),
   '+': 'reject',
 })
   .narrow((data) => Object.keys(data).length >= 1)
@@ -35966,10 +36096,10 @@ export const BetaInputFileContentSchema = type({
 export type BetaInputFileContent = typeof BetaInputFileContentSchema.infer
 
 export const BetaInputContentSchema = type(
-  type(type(BetaInputTextContentSchema).and({ type: "'BetaInputTextContent'" })).or(
-    type(BetaInputImageContentSchema).and({ type: "'BetaInputImageContent'" }),
+  type(type(BetaInputTextContentSchema).and({ type: "'input_text'" })).or(
+    type(BetaInputImageContentSchema).and({ type: "'input_image'" }),
   ),
-).or(type(BetaInputFileContentSchema).and({ type: "'BetaInputFileContent'" }))
+).or(type(BetaInputFileContentSchema).and({ type: "'input_file'" }))
 
 export type BetaInputContent = typeof BetaInputContentSchema.infer
 
@@ -36078,12 +36208,12 @@ export type BetaFilePath = typeof BetaFilePathSchema.infer
 
 export const BetaAnnotationSchema = type(
   type(
-    type(type(BetaFileCitationBodySchema).and({ type: "'BetaFileCitationBody'" })).or(
-      type(BetaUrlCitationBodySchema).and({ type: "'BetaUrlCitationBody'" }),
+    type(type(BetaFileCitationBodySchema).and({ type: "'file_citation'" })).or(
+      type(BetaUrlCitationBodySchema).and({ type: "'url_citation'" }),
     ),
-  ).or(type(BetaContainerFileCitationBodySchema).and({ type: "'BetaContainerFileCitationBody'" })),
+  ).or(type(BetaContainerFileCitationBodySchema).and({ type: "'container_file_citation'" })),
 )
-  .or(type(BetaFilePathSchema).and({ type: "'BetaFilePath'" }))
+  .or(type(BetaFilePathSchema).and({ type: "'file_path'" }))
   .describe('An annotation that applies to a span of output text.')
 
 export type BetaAnnotation = typeof BetaAnnotationSchema.infer
@@ -36122,8 +36252,8 @@ export const BetaRefusalContentSchema = type({
 export type BetaRefusalContent = typeof BetaRefusalContentSchema.infer
 
 export const BetaOutputMessageContentSchema = type(
-  type(BetaOutputTextContentSchema).and({ type: "'BetaOutputTextContent'" }),
-).or(type(BetaRefusalContentSchema).and({ type: "'BetaRefusalContent'" }))
+  type(BetaOutputTextContentSchema).and({ type: "'output_text'" }),
+).or(type(BetaRefusalContentSchema).and({ type: "'refusal'" }))
 
 export type BetaOutputMessageContent = typeof BetaOutputMessageContentSchema.infer
 
@@ -36144,17 +36274,25 @@ export const BetaOutputMessageSchema = type({
 export type BetaOutputMessage = typeof BetaOutputMessageSchema.infer
 
 export const BetaVectorStoreFileAttributesSchema = type(
-  type({
-    '[string]': type(
-      type(
-        type('string').narrow(
-          (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
-        ),
-      ).or('number'),
-    ).or('boolean'),
-  }).describe(
-    'Set of 16 key-value pairs that can be attached to an object. This can be\nuseful for storing additional information about the object in a structured\nformat, and querying for objects via API or the dashboard. Keys are strings\nwith a maximum length of 64 characters. Values are strings with a maximum\nlength of 512 characters, booleans, or numbers.\n',
-  ),
+  type({})
+    .narrow((data) => Object.keys(data).length <= 16)
+    .narrow((data) => Object.keys(data).every((key) => Array.from(key).length <= 64))
+    .narrow((data) =>
+      Object.values(data).every((value) =>
+        type(
+          type(
+            type('string').narrow(
+              (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+            ),
+          ).or('number'),
+        )
+          .or('boolean')
+          .allows(value),
+      ),
+    )
+    .describe(
+      'Set of 16 key-value pairs that can be attached to an object. This can be\nuseful for storing additional information about the object in a structured\nformat, and querying for objects via API or the dashboard. Keys are strings\nwith a maximum length of 64 characters. Values are strings with a maximum\nlength of 512 characters, booleans, or numbers.\n',
+    ),
 ).or('null')
 
 export type BetaVectorStoreFileAttributes = typeof BetaVectorStoreFileAttributesSchema.infer
@@ -36314,16 +36452,16 @@ export const BetaComputerActionSchema = type(
         type(
           type(
             type(
-              type(type(BetaClickParamSchema).and({ type: "'BetaClickParam'" })).or(
-                type(BetaDoubleClickActionSchema).and({ type: "'BetaDoubleClickAction'" }),
+              type(type(BetaClickParamSchema).and({ type: "'click'" })).or(
+                type(BetaDoubleClickActionSchema).and({ type: "'double_click'" }),
               ),
-            ).or(type(BetaDragParamSchema).and({ type: "'BetaDragParam'" })),
-          ).or(type(BetaKeyPressActionSchema).and({ type: "'BetaKeyPressAction'" })),
-        ).or(type(BetaMoveParamSchema).and({ type: "'BetaMoveParam'" })),
-      ).or(type(BetaScreenshotParamSchema).and({ type: "'BetaScreenshotParam'" })),
-    ).or(type(BetaScrollParamSchema).and({ type: "'BetaScrollParam'" })),
-  ).or(type(BetaTypeParamSchema).and({ type: "'BetaTypeParam'" })),
-).or(type(BetaWaitParamSchema).and({ type: "'BetaWaitParam'" }))
+            ).or(type(BetaDragParamSchema).and({ type: "'drag'" })),
+          ).or(type(BetaKeyPressActionSchema).and({ type: "'keypress'" })),
+        ).or(type(BetaMoveParamSchema).and({ type: "'move'" })),
+      ).or(type(BetaScreenshotParamSchema).and({ type: "'screenshot'" })),
+    ).or(type(BetaScrollParamSchema).and({ type: "'scroll'" })),
+  ).or(type(BetaTypeParamSchema).and({ type: "'type'" })),
+).or(type(BetaWaitParamSchema).and({ type: "'wait'" }))
 
 export type BetaComputerAction = typeof BetaComputerActionSchema.infer
 
@@ -36462,11 +36600,11 @@ export const BetaWebSearchToolCallSchema = type({
   ),
   status: BetaWebSearchCallStatusSchema.describe('The status of the web search tool call.\n'),
   'action?': type(
-    type(type(BetaWebSearchActionSearchSchema).and({ type: "'BetaWebSearchActionSearch'" })).or(
-      type(BetaWebSearchActionOpenPageSchema).and({ type: "'BetaWebSearchActionOpenPage'" }),
+    type(type(BetaWebSearchActionSearchSchema).and({ type: "'search'" })).or(
+      type(BetaWebSearchActionOpenPageSchema).and({ type: "'open_page'" }),
     ),
   )
-    .or(type(BetaWebSearchActionFindSchema).and({ type: "'BetaWebSearchActionFind'" }))
+    .or(type(BetaWebSearchActionFindSchema).and({ type: "'find_in_page'" }))
     .describe(
       'An object describing the specific action taken in this web search call.\nIncludes details on how the model used the web (search, open_page, find_in_page).\n',
     ),
@@ -36490,9 +36628,9 @@ export const BetaProgramToolCallCallerSchema = type({
 export type BetaProgramToolCallCaller = typeof BetaProgramToolCallCallerSchema.infer
 
 export const BetaToolCallCallerSchema = type(
-  type(BetaDirectToolCallCallerSchema).and({ type: "'BetaDirectToolCallCaller'" }),
+  type(BetaDirectToolCallCallerSchema).and({ type: "'direct'" }),
 )
-  .or(type(BetaProgramToolCallCallerSchema).and({ type: "'BetaProgramToolCallCaller'" }))
+  .or(type(BetaProgramToolCallCallerSchema).and({ type: "'program'" }))
   .describe('The execution context that produced this tool call.')
 
 export type BetaToolCallCaller = typeof BetaToolCallCallerSchema.infer
@@ -36621,9 +36759,9 @@ export const BetaProgramToolCallCallerParamSchema = type({
 export type BetaProgramToolCallCallerParam = typeof BetaProgramToolCallCallerParamSchema.infer
 
 export const BetaToolCallCallerParamSchema = type(
-  type(BetaDirectToolCallCallerParamSchema).and({ type: "'BetaDirectToolCallCallerParam'" }),
+  type(BetaDirectToolCallCallerParamSchema).and({ type: "'direct'" }),
 )
-  .or(type(BetaProgramToolCallCallerParamSchema).and({ type: "'BetaProgramToolCallCallerParam'" }))
+  .or(type(BetaProgramToolCallCallerParamSchema).and({ type: "'program'" }))
   .describe('The execution context that produced this tool call.')
 
 export type BetaToolCallCallerParam = typeof BetaToolCallCallerParamSchema.infer
@@ -36654,15 +36792,11 @@ export const BetaFunctionCallOutputItemParamSchema = type({
     .or(
       type(
         type(
-          type(
-            type(BetaInputTextContentParamSchema).and({ type: "'BetaInputTextContentParam'" }),
-          ).or(
-            type(BetaInputImageContentParamAutoParamSchema).and({
-              type: "'BetaInputImageContentParamAutoParam'",
-            }),
+          type(type(BetaInputTextContentParamSchema).and({ type: "'input_text'" })).or(
+            type(BetaInputImageContentParamAutoParamSchema).and({ type: "'input_image'" }),
           ),
         )
-          .or(type(BetaInputFileContentParamSchema).and({ type: "'BetaInputFileContentParam'" }))
+          .or(type(BetaInputFileContentParamSchema).and({ type: "'input_file'" }))
           .describe('A piece of message content, such as text, an image, or a file.'),
       )
         .array()
@@ -36715,13 +36849,11 @@ export const BetaAgentMessageItemParamSchema = type({
   recipient: type('string').describe('The destination agent identity.'),
   content: type(
     type(
-      type(type(BetaInputTextContentParamSchema).and({ type: "'BetaInputTextContentParam'" })).or(
-        type(BetaInputImageContentParamAutoParamSchema).and({
-          type: "'BetaInputImageContentParamAutoParam'",
-        }),
+      type(type(BetaInputTextContentParamSchema).and({ type: "'input_text'" })).or(
+        type(BetaInputImageContentParamAutoParamSchema).and({ type: "'input_image'" }),
       ),
     )
-      .or(type(BetaEncryptedContentParamSchema).and({ type: "'BetaEncryptedContentParam'" }))
+      .or(type(BetaEncryptedContentParamSchema).and({ type: "'encrypted_content'" }))
       .describe('A plaintext, image, or encrypted agent message content part.'),
   )
     .array()
@@ -36799,12 +36931,10 @@ export const BetaOutputTextContentParamSchema = type({
     .describe('The text content.'),
   'annotations?': type(
     type(
-      type(type(BetaFileCitationParamSchema).and({ type: "'BetaFileCitationParam'" })).or(
-        type(BetaUrlCitationParamSchema).and({ type: "'BetaUrlCitationParam'" }),
+      type(type(BetaFileCitationParamSchema).and({ type: "'file_citation'" })).or(
+        type(BetaUrlCitationParamSchema).and({ type: "'url_citation'" }),
       ),
-    ).or(
-      type(BetaContainerFileCitationParamSchema).and({ type: "'BetaContainerFileCitationParam'" }),
-    ),
+    ).or(type(BetaContainerFileCitationParamSchema).and({ type: "'container_file_citation'" })),
   )
     .array()
     .describe('Citations associated with the text content.'),
@@ -36949,9 +37079,13 @@ export const BetaCompoundFilterSchema = scope({
       filters: [
         [
           [
-            ['BetaComparisonFilterSchema', '&', { type: "'BetaComparisonFilter'" }],
+            [
+              'BetaComparisonFilterSchema',
+              '&',
+              { type: "'eq' | 'ne' | 'gt' | 'gte' | 'lt' | 'lte' | 'in' | 'nin'" },
+            ],
             '|',
-            ['BetaCompoundFilterSchema', '&', { type: "'BetaCompoundFilter'" }],
+            ['BetaCompoundFilterSchema', '&', { type: "'and' | 'or'" }],
           ],
           '[]',
         ],
@@ -37198,15 +37332,9 @@ export const BetaAutoCodeInterpreterToolParamSchema = type({
     BetaContainerMemoryLimitSchema.describe('The memory limit for the code interpreter container.'),
   ).or('null'),
   'network_policy?': type(
-    type(BetaContainerNetworkPolicyDisabledParamSchema).and({
-      type: "'BetaContainerNetworkPolicyDisabledParam'",
-    }),
+    type(BetaContainerNetworkPolicyDisabledParamSchema).and({ type: "'disabled'" }),
   )
-    .or(
-      type(BetaContainerNetworkPolicyAllowlistParamSchema).and({
-        type: "'BetaContainerNetworkPolicyAllowlistParam'",
-      }),
-    )
+    .or(type(BetaContainerNetworkPolicyAllowlistParamSchema).and({ type: "'allowlist'" }))
     .describe('Network access policy for the container.'),
 }).describe(
   'Configuration for a code interpreter container. Optionally specify the IDs of the files to run the code on.',
@@ -37392,20 +37520,14 @@ export const BetaContainerAutoParamSchema = type({
     BetaContainerMemoryLimitSchema.describe('The memory limit for the container.'),
   ).or('null'),
   'network_policy?': type(
-    type(BetaContainerNetworkPolicyDisabledParamSchema).and({
-      type: "'BetaContainerNetworkPolicyDisabledParam'",
-    }),
+    type(BetaContainerNetworkPolicyDisabledParamSchema).and({ type: "'disabled'" }),
   )
-    .or(
-      type(BetaContainerNetworkPolicyAllowlistParamSchema).and({
-        type: "'BetaContainerNetworkPolicyAllowlistParam'",
-      }),
-    )
+    .or(type(BetaContainerNetworkPolicyAllowlistParamSchema).and({ type: "'allowlist'" }))
     .describe('Network access policy for the container.'),
   'skills?': type(
     type(
-      type(type(BetaSkillReferenceParamSchema).and({ type: "'BetaSkillReferenceParam'" })).or(
-        type(BetaInlineSkillParamSchema).and({ type: "'BetaInlineSkillParam'" }),
+      type(type(BetaSkillReferenceParamSchema).and({ type: "'skill_reference'" })).or(
+        type(BetaInlineSkillParamSchema).and({ type: "'inline'" }),
       ),
     ).array(),
   )
@@ -37447,10 +37569,10 @@ export const BetaFunctionShellToolParamSchema = type({
   type: type("'shell'").describe('The type of the shell tool. Always `shell`.'),
   'environment?': type(
     type(
-      type(type(BetaContainerAutoParamSchema).and({ type: "'BetaContainerAutoParam'" })).or(
-        type(BetaLocalEnvironmentParamSchema).and({ type: "'BetaLocalEnvironmentParam'" }),
+      type(type(BetaContainerAutoParamSchema).and({ type: "'container_auto'" })).or(
+        type(BetaLocalEnvironmentParamSchema).and({ type: "'local'" }),
       ),
-    ).or(type(BetaContainerReferenceParamSchema).and({ type: "'BetaContainerReferenceParam'" })),
+    ).or(type(BetaContainerReferenceParamSchema).and({ type: "'container_reference'" })),
   ).or('null'),
   'allowed_callers?': type(
     type(type(BetaCallableToolAllowedCallerSchema).array())
@@ -37490,10 +37612,8 @@ export const BetaCustomToolParamSchema = type({
   'description?': type('string').describe(
     'Optional description of the custom tool, used to provide more context.',
   ),
-  'format?': type(
-    type(BetaCustomTextFormatParamSchema).and({ type: "'BetaCustomTextFormatParam'" }),
-  )
-    .or(type(BetaCustomGrammarFormatParamSchema).and({ type: "'BetaCustomGrammarFormatParam'" }))
+  'format?': type(type(BetaCustomTextFormatParamSchema).and({ type: "'text'" }))
+    .or(type(BetaCustomGrammarFormatParamSchema).and({ type: "'grammar'" }))
     .describe('The input format for the custom tool. Default is unconstrained text.'),
   'defer_loading?': type('boolean').describe(
     'Whether this tool should be deferred and discovered via tool search.',
@@ -37552,12 +37672,8 @@ export const BetaToolSearchOutputNamespaceToolParamSchema = type({
   description: type('string').describe('A description of the namespace shown to the model.'),
   tools: type(
     type(
-      type(
-        type(BetaToolSearchOutputFunctionToolParamSchema).and({
-          type: "'BetaToolSearchOutputFunctionToolParam'",
-        }),
-      )
-        .or(type(BetaCustomToolParamSchema).and({ type: "'BetaCustomToolParam'" }))
+      type(type(BetaToolSearchOutputFunctionToolParamSchema).and({ type: "'function'" }))
+        .or(type(BetaCustomToolParamSchema).and({ type: "'custom'" }))
         .describe('A function or custom tool loaded into a namespace by tool search.'),
     ).array(),
   )
@@ -37659,42 +37775,40 @@ export const BetaToolSearchOutputToolSchema = type(
                       type(
                         type(
                           type(
-                            type(
-                              type(BetaFunctionToolSchema).and({ type: "'BetaFunctionTool'" }),
-                            ).or(
-                              type(BetaFileSearchToolSchema).and({ type: "'BetaFileSearchTool'" }),
+                            type(type(BetaFunctionToolSchema).and({ type: "'function'" })).or(
+                              type(BetaFileSearchToolSchema).and({ type: "'file_search'" }),
                             ),
-                          ).or(type(BetaComputerToolSchema).and({ type: "'BetaComputerTool'" })),
+                          ).or(type(BetaComputerToolSchema).and({ type: "'computer'" })),
                         ).or(
                           type(BetaComputerUsePreviewToolSchema).and({
-                            type: "'BetaComputerUsePreviewTool'",
+                            type: "'computer_use_preview'",
                           }),
                         ),
-                      ).or(type(BetaWebSearchToolSchema).and({ type: "'BetaWebSearchTool'" })),
-                    ).or(type(BetaMCPToolSchema).and({ type: "'BetaMCPTool'" })),
-                  ).or(
-                    type(BetaCodeInterpreterToolSchema).and({ type: "'BetaCodeInterpreterTool'" }),
-                  ),
+                      ).or(
+                        type(BetaWebSearchToolSchema).and({
+                          type: "'web_search' | 'web_search_2025_08_26'",
+                        }),
+                      ),
+                    ).or(type(BetaMCPToolSchema).and({ type: "'mcp'" })),
+                  ).or(type(BetaCodeInterpreterToolSchema).and({ type: "'code_interpreter'" })),
                 ).or(
                   type(BetaProgrammaticToolCallingParamSchema).and({
-                    type: "'BetaProgrammaticToolCallingParam'",
+                    type: "'programmatic_tool_calling'",
                   }),
                 ),
-              ).or(type(BetaImageGenToolSchema).and({ type: "'BetaImageGenTool'" })),
-            ).or(type(BetaLocalShellToolParamSchema).and({ type: "'BetaLocalShellToolParam'" })),
-          ).or(
-            type(BetaFunctionShellToolParamSchema).and({ type: "'BetaFunctionShellToolParam'" }),
-          ),
-        ).or(type(BetaCustomToolParamSchema).and({ type: "'BetaCustomToolParam'" })),
-      ).or(
-        type(BetaToolSearchOutputNamespaceToolParamSchema).and({
-          type: "'BetaToolSearchOutputNamespaceToolParam'",
-        }),
-      ),
-    ).or(type(BetaToolSearchToolParamSchema).and({ type: "'BetaToolSearchToolParam'" })),
-  ).or(type(BetaWebSearchPreviewToolSchema).and({ type: "'BetaWebSearchPreviewTool'" })),
+              ).or(type(BetaImageGenToolSchema).and({ type: "'image_generation'" })),
+            ).or(type(BetaLocalShellToolParamSchema).and({ type: "'local_shell'" })),
+          ).or(type(BetaFunctionShellToolParamSchema).and({ type: "'shell'" })),
+        ).or(type(BetaCustomToolParamSchema).and({ type: "'custom'" })),
+      ).or(type(BetaToolSearchOutputNamespaceToolParamSchema).and({ type: "'namespace'" })),
+    ).or(type(BetaToolSearchToolParamSchema).and({ type: "'tool_search'" })),
+  ).or(
+    type(BetaWebSearchPreviewToolSchema).and({
+      type: "'web_search_preview' | 'web_search_preview_2025_03_11'",
+    }),
+  ),
 )
-  .or(type(BetaApplyPatchToolParamSchema).and({ type: "'BetaApplyPatchToolParam'" }))
+  .or(type(BetaApplyPatchToolParamSchema).and({ type: "'apply_patch'" }))
   .describe('A tool definition returned by a tool search output.\n')
 
 export type BetaToolSearchOutputTool = typeof BetaToolSearchOutputToolSchema.infer
@@ -37763,8 +37877,8 @@ export const BetaNamespaceToolParamSchema = type({
   description: type('string').describe('A description of the namespace shown to the model.'),
   tools: type(
     type(
-      type(type(BetaFunctionToolParamSchema).and({ type: "'BetaFunctionToolParam'" }))
-        .or(type(BetaCustomToolParamSchema).and({ type: "'BetaCustomToolParam'" }))
+      type(type(BetaFunctionToolParamSchema).and({ type: "'function'" }))
+        .or(type(BetaCustomToolParamSchema).and({ type: "'custom'" }))
         .describe('A function or custom tool that belongs to a namespace.'),
     ).array(),
   )
@@ -37788,38 +37902,40 @@ export const BetaToolSchema = type(
                       type(
                         type(
                           type(
-                            type(
-                              type(BetaFunctionToolSchema).and({ type: "'BetaFunctionTool'" }),
-                            ).or(
-                              type(BetaFileSearchToolSchema).and({ type: "'BetaFileSearchTool'" }),
+                            type(type(BetaFunctionToolSchema).and({ type: "'function'" })).or(
+                              type(BetaFileSearchToolSchema).and({ type: "'file_search'" }),
                             ),
-                          ).or(type(BetaComputerToolSchema).and({ type: "'BetaComputerTool'" })),
+                          ).or(type(BetaComputerToolSchema).and({ type: "'computer'" })),
                         ).or(
                           type(BetaComputerUsePreviewToolSchema).and({
-                            type: "'BetaComputerUsePreviewTool'",
+                            type: "'computer_use_preview'",
                           }),
                         ),
-                      ).or(type(BetaWebSearchToolSchema).and({ type: "'BetaWebSearchTool'" })),
-                    ).or(type(BetaMCPToolSchema).and({ type: "'BetaMCPTool'" })),
-                  ).or(
-                    type(BetaCodeInterpreterToolSchema).and({ type: "'BetaCodeInterpreterTool'" }),
-                  ),
+                      ).or(
+                        type(BetaWebSearchToolSchema).and({
+                          type: "'web_search' | 'web_search_2025_08_26'",
+                        }),
+                      ),
+                    ).or(type(BetaMCPToolSchema).and({ type: "'mcp'" })),
+                  ).or(type(BetaCodeInterpreterToolSchema).and({ type: "'code_interpreter'" })),
                 ).or(
                   type(BetaProgrammaticToolCallingParamSchema).and({
-                    type: "'BetaProgrammaticToolCallingParam'",
+                    type: "'programmatic_tool_calling'",
                   }),
                 ),
-              ).or(type(BetaImageGenToolSchema).and({ type: "'BetaImageGenTool'" })),
-            ).or(type(BetaLocalShellToolParamSchema).and({ type: "'BetaLocalShellToolParam'" })),
-          ).or(
-            type(BetaFunctionShellToolParamSchema).and({ type: "'BetaFunctionShellToolParam'" }),
-          ),
-        ).or(type(BetaCustomToolParamSchema).and({ type: "'BetaCustomToolParam'" })),
-      ).or(type(BetaNamespaceToolParamSchema).and({ type: "'BetaNamespaceToolParam'" })),
-    ).or(type(BetaToolSearchToolParamSchema).and({ type: "'BetaToolSearchToolParam'" })),
-  ).or(type(BetaWebSearchPreviewToolSchema).and({ type: "'BetaWebSearchPreviewTool'" })),
+              ).or(type(BetaImageGenToolSchema).and({ type: "'image_generation'" })),
+            ).or(type(BetaLocalShellToolParamSchema).and({ type: "'local_shell'" })),
+          ).or(type(BetaFunctionShellToolParamSchema).and({ type: "'shell'" })),
+        ).or(type(BetaCustomToolParamSchema).and({ type: "'custom'" })),
+      ).or(type(BetaNamespaceToolParamSchema).and({ type: "'namespace'" })),
+    ).or(type(BetaToolSearchToolParamSchema).and({ type: "'tool_search'" })),
+  ).or(
+    type(BetaWebSearchPreviewToolSchema).and({
+      type: "'web_search_preview' | 'web_search_preview_2025_03_11'",
+    }),
+  ),
 )
-  .or(type(BetaApplyPatchToolParamSchema).and({ type: "'BetaApplyPatchToolParam'" }))
+  .or(type(BetaApplyPatchToolParamSchema).and({ type: "'apply_patch'" }))
   .describe('A tool that can be used to generate a response.\n')
 
 export type BetaTool = typeof BetaToolSchema.infer
@@ -37852,7 +37968,7 @@ export const BetaResponseFormatTextSchema = type({
 
 export type BetaResponseFormatText = typeof BetaResponseFormatTextSchema.infer
 
-export const BetaResponseFormatJsonSchemaSchemaSchema = type('unknown').describe(
+export const BetaResponseFormatJsonSchemaSchemaSchema = type({}).describe(
   'The schema for the response format, described as a JSON Schema object.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
 )
 
@@ -37893,12 +38009,8 @@ export const BetaResponseConfigurationUpdateItemParamSchema = type({
     ),
   }).describe('Updates to reasoning configuration. Only effort is supported.'),
   'text?': type({
-    format: type(type(BetaResponseFormatTextSchema).and({ type: "'BetaResponseFormatText'" }))
-      .or(
-        type(BetaTextResponseFormatJsonSchemaSchema).and({
-          type: "'BetaTextResponseFormatJsonSchema'",
-        }),
-      )
+    format: type(type(BetaResponseFormatTextSchema).and({ type: "'text'" }))
+      .or(type(BetaTextResponseFormatJsonSchemaSchema).and({ type: "'json_schema'" }))
       .describe('Use a JSON schema for structured output or text to return to plain text.'),
   }).describe('The text output configuration for subsequent responses.'),
 }).describe(
@@ -38068,12 +38180,8 @@ export const BetaCodeInterpreterToolCallSchema = type({
   code: type(type('string').describe('The code to run, or null if not available.\n')).or('null'),
   outputs: type(
     type(
-      type(
-        type(BetaCodeInterpreterOutputLogsSchema).and({ type: "'BetaCodeInterpreterOutputLogs'" }),
-      ).or(
-        type(BetaCodeInterpreterOutputImageSchema).and({
-          type: "'BetaCodeInterpreterOutputImage'",
-        }),
+      type(type(BetaCodeInterpreterOutputLogsSchema).and({ type: "'logs'" })).or(
+        type(BetaCodeInterpreterOutputImageSchema).and({ type: "'image'" }),
       ),
     )
       .array()
@@ -38184,8 +38292,8 @@ export const BetaFunctionShellCallItemParamSchema = type({
     ),
   ).or('null'),
   'environment?': type(
-    type(type(BetaLocalEnvironmentParamSchema).and({ type: "'BetaLocalEnvironmentParam'" }))
-      .or(type(BetaContainerReferenceParamSchema).and({ type: "'BetaContainerReferenceParam'" }))
+    type(type(BetaLocalEnvironmentParamSchema).and({ type: "'local'" }))
+      .or(type(BetaContainerReferenceParamSchema).and({ type: "'container_reference'" }))
       .describe('The environment to execute the shell commands in.'),
   ).or('null'),
 }).describe('A tool representing a request to execute one or more shell commands.')
@@ -38208,15 +38316,9 @@ export type BetaFunctionShellCallOutputExitOutcomeParam =
   typeof BetaFunctionShellCallOutputExitOutcomeParamSchema.infer
 
 export const BetaFunctionShellCallOutputOutcomeParamSchema = type(
-  type(BetaFunctionShellCallOutputTimeoutOutcomeParamSchema).and({
-    type: "'BetaFunctionShellCallOutputTimeoutOutcomeParam'",
-  }),
+  type(BetaFunctionShellCallOutputTimeoutOutcomeParamSchema).and({ type: "'timeout'" }),
 )
-  .or(
-    type(BetaFunctionShellCallOutputExitOutcomeParamSchema).and({
-      type: "'BetaFunctionShellCallOutputExitOutcomeParam'",
-    }),
-  )
+  .or(type(BetaFunctionShellCallOutputExitOutcomeParamSchema).and({ type: "'exit'" }))
   .describe('The exit or timeout outcome associated with this shell call.')
 
 export type BetaFunctionShellCallOutputOutcomeParam =
@@ -38319,21 +38421,11 @@ export type BetaApplyPatchUpdateFileOperationParam =
   typeof BetaApplyPatchUpdateFileOperationParamSchema.infer
 
 export const BetaApplyPatchOperationParamSchema = type(
-  type(
-    type(BetaApplyPatchCreateFileOperationParamSchema).and({
-      type: "'BetaApplyPatchCreateFileOperationParam'",
-    }),
-  ).or(
-    type(BetaApplyPatchDeleteFileOperationParamSchema).and({
-      type: "'BetaApplyPatchDeleteFileOperationParam'",
-    }),
+  type(type(BetaApplyPatchCreateFileOperationParamSchema).and({ type: "'create_file'" })).or(
+    type(BetaApplyPatchDeleteFileOperationParamSchema).and({ type: "'delete_file'" }),
   ),
 )
-  .or(
-    type(BetaApplyPatchUpdateFileOperationParamSchema).and({
-      type: "'BetaApplyPatchUpdateFileOperationParam'",
-    }),
-  )
+  .or(type(BetaApplyPatchUpdateFileOperationParamSchema).and({ type: "'update_file'" }))
   .describe(
     'One of the create_file, delete_file, or update_file operations supplied to the apply_patch tool.',
   )
@@ -38481,10 +38573,10 @@ export const BetaHTTPErrorSchema = type({
 export type BetaHTTPError = typeof BetaHTTPErrorSchema.infer
 
 export const BetaMCPToolCallErrorSchema = type(
-  type(type(BetaMCPProtocolErrorSchema).and({ type: "'BetaMCPProtocolError'" })).or(
-    type(BetaMCPToolExecutionErrorSchema).and({ type: "'BetaMCPToolExecutionError'" }),
+  type(type(BetaMCPProtocolErrorSchema).and({ type: "'mcp_protocol_error'" })).or(
+    type(BetaMCPToolExecutionErrorSchema).and({ type: "'mcp_tool_execution_error'" }),
   ),
-).or(type(BetaHTTPErrorSchema).and({ type: "'BetaHTTPError'" }))
+).or(type(BetaHTTPErrorSchema).and({ type: "'http_error'" }))
 
 export type BetaMCPToolCallError = typeof BetaMCPToolCallErrorSchema.infer
 
@@ -38518,10 +38610,10 @@ export const BetaMCPToolCallSchema = type({
 export type BetaMCPToolCall = typeof BetaMCPToolCallSchema.infer
 
 export const BetaFunctionAndCustomToolCallOutputSchema = type(
-  type(type(BetaInputTextContentSchema).and({ type: "'BetaInputTextContent'" })).or(
-    type(BetaInputImageContentSchema).and({ type: "'BetaInputImageContent'" }),
+  type(type(BetaInputTextContentSchema).and({ type: "'input_text'" })).or(
+    type(BetaInputImageContentSchema).and({ type: "'input_image'" }),
   ),
-).or(type(BetaInputFileContentSchema).and({ type: "'BetaInputFileContent'" }))
+).or(type(BetaInputFileContentSchema).and({ type: "'input_file'" }))
 
 export type BetaFunctionAndCustomToolCallOutput =
   typeof BetaFunctionAndCustomToolCallOutputSchema.infer
@@ -38609,126 +38701,110 @@ export const BetaItemSchema = type(
                                                           ),
                                                         ).or(
                                                           type(BetaFileSearchToolCallSchema).and({
-                                                            type: "'BetaFileSearchToolCall'",
+                                                            type: "'file_search_call'",
                                                           }),
                                                         ),
                                                       ).or(
                                                         type(BetaComputerToolCallSchema).and({
-                                                          type: "'BetaComputerToolCall'",
+                                                          type: "'computer_call'",
                                                         }),
                                                       ),
                                                     ).or(
                                                       type(
                                                         BetaComputerCallOutputItemParamSchema,
-                                                      ).and({
-                                                        type: "'BetaComputerCallOutputItemParam'",
-                                                      }),
+                                                      ).and({ type: "'computer_call_output'" }),
                                                     ),
                                                   ).or(
                                                     type(BetaWebSearchToolCallSchema).and({
-                                                      type: "'BetaWebSearchToolCall'",
+                                                      type: "'web_search_call'",
                                                     }),
                                                   ),
                                                 ).or(
                                                   type(BetaFunctionToolCallSchema).and({
-                                                    type: "'BetaFunctionToolCall'",
+                                                    type: "'function_call'",
                                                   }),
                                                 ),
                                               ).or(
                                                 type(BetaFunctionCallOutputItemParamSchema).and({
-                                                  type: "'BetaFunctionCallOutputItemParam'",
+                                                  type: "'function_call_output'",
                                                 }),
                                               ),
                                             ).or(
                                               type(BetaAgentMessageItemParamSchema).and({
-                                                type: "'BetaAgentMessageItemParam'",
+                                                type: "'agent_message'",
                                               }),
                                             ),
                                           ).or(
                                             type(BetaMultiAgentCallItemParamSchema).and({
-                                              type: "'BetaMultiAgentCallItemParam'",
+                                              type: "'multi_agent_call'",
                                             }),
                                           ),
                                         ).or(
                                           type(BetaMultiAgentCallOutputItemParamSchema).and({
-                                            type: "'BetaMultiAgentCallOutputItemParam'",
+                                            type: "'multi_agent_call_output'",
                                           }),
                                         ),
                                       ).or(
                                         type(BetaToolSearchCallItemParamSchema).and({
-                                          type: "'BetaToolSearchCallItemParam'",
+                                          type: "'tool_search_call'",
                                         }),
                                       ),
                                     ).or(
                                       type(BetaToolSearchOutputItemParamSchema).and({
-                                        type: "'BetaToolSearchOutputItemParam'",
+                                        type: "'tool_search_output'",
                                       }),
                                     ),
                                   ).or(
                                     type(BetaAdditionalToolsItemParamSchema).and({
-                                      type: "'BetaAdditionalToolsItemParam'",
+                                      type: "'additional_tools'",
                                     }),
                                   ),
                                 ).or(
                                   type(BetaResponseConfigurationUpdateItemParamSchema).and({
-                                    type: "'BetaResponseConfigurationUpdateItemParam'",
+                                    type: "'configuration_update'",
                                   }),
                                 ),
-                              ).or(
-                                type(BetaReasoningItemSchema).and({ type: "'BetaReasoningItem'" }),
-                              ),
+                              ).or(type(BetaReasoningItemSchema).and({ type: "'reasoning'" })),
                             ).or(
                               type(BetaCompactionSummaryItemParamSchema).and({
-                                type: "'BetaCompactionSummaryItemParam'",
+                                type: "'compaction'",
                               }),
                             ),
                           ).or(
                             type(BetaImageGenToolCallSchema).and({
-                              type: "'BetaImageGenToolCall'",
+                              type: "'image_generation_call'",
                             }),
                           ),
                         ).or(
                           type(BetaCodeInterpreterToolCallSchema).and({
-                            type: "'BetaCodeInterpreterToolCall'",
+                            type: "'code_interpreter_call'",
                           }),
                         ),
-                      ).or(
-                        type(BetaLocalShellToolCallSchema).and({
-                          type: "'BetaLocalShellToolCall'",
-                        }),
-                      ),
+                      ).or(type(BetaLocalShellToolCallSchema).and({ type: "'local_shell_call'" })),
                     ).or(
                       type(BetaLocalShellToolCallOutputSchema).and({
-                        type: "'BetaLocalShellToolCallOutput'",
+                        type: "'local_shell_call_output'",
                       }),
                     ),
-                  ).or(
-                    type(BetaFunctionShellCallItemParamSchema).and({
-                      type: "'BetaFunctionShellCallItemParam'",
-                    }),
-                  ),
+                  ).or(type(BetaFunctionShellCallItemParamSchema).and({ type: "'shell_call'" })),
                 ).or(
                   type(BetaFunctionShellCallOutputItemParamSchema).and({
-                    type: "'BetaFunctionShellCallOutputItemParam'",
+                    type: "'shell_call_output'",
                   }),
                 ),
-              ).or(
-                type(BetaApplyPatchToolCallItemParamSchema).and({
-                  type: "'BetaApplyPatchToolCallItemParam'",
-                }),
-              ),
+              ).or(type(BetaApplyPatchToolCallItemParamSchema).and({ type: "'apply_patch_call'" })),
             ).or(
               type(BetaApplyPatchToolCallOutputItemParamSchema).and({
-                type: "'BetaApplyPatchToolCallOutputItemParam'",
+                type: "'apply_patch_call_output'",
               }),
             ),
-          ).or(type(BetaMCPListToolsSchema).and({ type: "'BetaMCPListTools'" })),
-        ).or(type(BetaMCPApprovalRequestSchema).and({ type: "'BetaMCPApprovalRequest'" })),
-      ).or(type(BetaMCPApprovalResponseSchema).and({ type: "'BetaMCPApprovalResponse'" })),
-    ).or(type(BetaMCPToolCallSchema).and({ type: "'BetaMCPToolCall'" })),
-  ).or(type(BetaCustomToolCallOutputSchema).and({ type: "'BetaCustomToolCallOutput'" })),
+          ).or(type(BetaMCPListToolsSchema).and({ type: "'mcp_list_tools'" })),
+        ).or(type(BetaMCPApprovalRequestSchema).and({ type: "'mcp_approval_request'" })),
+      ).or(type(BetaMCPApprovalResponseSchema).and({ type: "'mcp_approval_response'" })),
+    ).or(type(BetaMCPToolCallSchema).and({ type: "'mcp_call'" })),
+  ).or(type(BetaCustomToolCallOutputSchema).and({ type: "'custom_tool_call_output'" })),
 )
-  .or(type(BetaCustomToolCallSchema).and({ type: "'BetaCustomToolCall'" }))
+  .or(type(BetaCustomToolCallSchema).and({ type: "'custom_tool_call'" }))
   .describe('Content item used to generate a response.\n')
 
 export type BetaItem = typeof BetaItemSchema.infer
@@ -38799,21 +38875,17 @@ export const BetaInputItemSchema = type(
   type(
     type(
       type(
-        type(type(BetaEasyInputMessageSchema).and({ type: "'BetaEasyInputMessage'" })).or(
+        type(type(BetaEasyInputMessageSchema).and({ type: "'message'" })).or(
           type(
             BetaItemSchema.describe(
               'An item representing part of the context for the response to be\ngenerated by the model. Can contain text, images, and audio inputs,\nas well as previous assistant responses and tool call outputs.\n',
             ),
           ).and({ type: "'BetaItem'" }),
         ),
-      ).or(
-        type(BetaCompactionTriggerItemParamSchema).and({
-          type: "'BetaCompactionTriggerItemParam'",
-        }),
-      ),
+      ).or(type(BetaCompactionTriggerItemParamSchema).and({ type: "'compaction_trigger'" })),
     ).or(type(BetaItemReferenceParamSchema).and({ type: "'BetaItemReferenceParam'" })),
-  ).or(type(BetaProgramItemParamSchema).and({ type: "'BetaProgramItemParam'" })),
-).or(type(BetaProgramOutputItemParamSchema).and({ type: "'BetaProgramOutputItemParam'" }))
+  ).or(type(BetaProgramItemParamSchema).and({ type: "'program'" })),
+).or(type(BetaProgramOutputItemParamSchema).and({ type: "'program_output'" }))
 
 export type BetaInputItem = typeof BetaInputItemSchema.infer
 
@@ -38828,13 +38900,11 @@ export const BetaResponseFormatJsonObjectSchema = type({
 export type BetaResponseFormatJsonObject = typeof BetaResponseFormatJsonObjectSchema.infer
 
 export const BetaTextResponseFormatConfigurationSchema = type(
-  type(type(BetaResponseFormatTextSchema).and({ type: "'BetaResponseFormatText'" })).or(
-    type(BetaTextResponseFormatJsonSchemaSchema).and({
-      type: "'BetaTextResponseFormatJsonSchema'",
-    }),
+  type(type(BetaResponseFormatTextSchema).and({ type: "'text'" })).or(
+    type(BetaTextResponseFormatJsonSchemaSchema).and({ type: "'json_schema'" }),
   ),
 )
-  .or(type(BetaResponseFormatJsonObjectSchema).and({ type: "'BetaResponseFormatJsonObject'" }))
+  .or(type(BetaResponseFormatJsonObjectSchema).and({ type: "'json_object'" }))
   .describe(
     'An object specifying the format that the model must output.\n\nConfiguring `{ "type": "json_schema" }` enables Structured Outputs,\nwhich ensures the model will match your supplied JSON schema. Learn more in the\n[Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs).\n\nThe default format is `{ "type": "text" }` with no additional options.\n\n**Not recommended for gpt-4o and newer models:**\n\nSetting to `{ "type": "json_object" }` enables the older JSON mode, which\nensures the message the model generates is valid JSON. Using `json_schema`\nis preferred for models that support it.\n',
   )
@@ -38926,9 +38996,7 @@ export const BetaToolChoiceAllowedSchema = type({
   mode: type("'auto' | 'required'").describe(
     'Constrains the tools available to the model to a pre-defined set.\n\n`auto` allows the model to pick from among the allowed tools and generate a\nmessage.\n\n`required` requires the model to call one or more of the allowed tools.\n',
   ),
-  tools: type(
-    type('unknown').describe('A tool definition that the model should be allowed to call.\n'),
-  )
+  tools: type(type({}).describe('A tool definition that the model should be allowed to call.\n'))
     .array()
     .describe(
       'A list of tool definitions that the model should be allowed to call.\n\nFor the Responses API, the list of tool definitions might look like:\n```json\n[\n  { "type": "function", "name": "get_weather" },\n  { "type": "mcp", "server_label": "deepwiki" },\n  { "type": "image_generation" }\n]\n```\n',
@@ -39521,26 +39589,18 @@ export const BetaAgentMessageSchema = type({
               type(
                 type(
                   type(
-                    type(
-                      type(BetaInputTextContentSchema).and({ type: "'BetaInputTextContent'" }),
-                    ).or(
-                      type(BetaOutputTextContentSchema).and({ type: "'BetaOutputTextContent'" }),
+                    type(type(BetaInputTextContentSchema).and({ type: "'input_text'" })).or(
+                      type(BetaOutputTextContentSchema).and({ type: "'output_text'" }),
                     ),
-                  ).or(type(BetaTextContentSchema).and({ type: "'BetaTextContent'" })),
-                ).or(type(BetaSummaryTextContentSchema).and({ type: "'BetaSummaryTextContent'" })),
-              ).or(
-                type(BetaReasoningTextContentSchema).and({ type: "'BetaReasoningTextContent'" }),
-              ),
-            ).or(type(BetaRefusalContentSchema).and({ type: "'BetaRefusalContent'" })),
-          ).or(type(BetaInputImageContentSchema).and({ type: "'BetaInputImageContent'" })),
-        ).or(
-          type(BetaComputerScreenshotContentSchema).and({
-            type: "'BetaComputerScreenshotContent'",
-          }),
-        ),
-      ).or(type(BetaInputFileContentSchema).and({ type: "'BetaInputFileContent'" })),
+                  ).or(type(BetaTextContentSchema).and({ type: "'text'" })),
+                ).or(type(BetaSummaryTextContentSchema).and({ type: "'summary_text'" })),
+              ).or(type(BetaReasoningTextContentSchema).and({ type: "'reasoning_text'" })),
+            ).or(type(BetaRefusalContentSchema).and({ type: "'refusal'" })),
+          ).or(type(BetaInputImageContentSchema).and({ type: "'input_image'" })),
+        ).or(type(BetaComputerScreenshotContentSchema).and({ type: "'computer_screenshot'" })),
+      ).or(type(BetaInputFileContentSchema).and({ type: "'input_file'" })),
     )
-      .or(type(BetaEncryptedContentSchema).and({ type: "'BetaEncryptedContent'" }))
+      .or(type(BetaEncryptedContentSchema).and({ type: "'encrypted_content'" }))
       .describe('A content part that makes up an input or output item.'),
   )
     .array()
@@ -39651,12 +39711,8 @@ export const BetaResponseConfigurationUpdateSchema = type({
     ),
   }).describe('The reasoning configuration applied by this update.'),
   'text?': type({
-    format: type(type(BetaResponseFormatTextSchema).and({ type: "'BetaResponseFormatText'" }))
-      .or(
-        type(BetaTextResponseFormatJsonSchemaSchema).and({
-          type: "'BetaTextResponseFormatJsonSchema'",
-        }),
-      )
+    format: type(type(BetaResponseFormatTextSchema).and({ type: "'text'" }))
+      .or(type(BetaTextResponseFormatJsonSchemaSchema).and({ type: "'json_schema'" }))
       .describe('Use a JSON schema for structured output or text to return to plain text.'),
   }).describe('The text output configuration for subsequent responses.'),
 }).describe(
@@ -39757,10 +39813,8 @@ export const BetaFunctionShellCallSchema = type({
     'The status of the shell call. One of `in_progress`, `completed`, or `incomplete`.',
   ),
   environment: type(
-    type(
-      type(BetaLocalEnvironmentResourceSchema).and({ type: "'BetaLocalEnvironmentResource'" }),
-    ).or(
-      type(BetaContainerReferenceResourceSchema).and({ type: "'BetaContainerReferenceResource'" }),
+    type(type(BetaLocalEnvironmentResourceSchema).and({ type: "'local'" })).or(
+      type(BetaContainerReferenceResourceSchema).and({ type: "'container_reference'" }),
     ),
   ).or('null'),
   'created_by?': type('string').describe('The ID of the entity that created this tool call.'),
@@ -39793,16 +39847,8 @@ export type BetaFunctionShellCallOutputExitOutcome =
 export const BetaFunctionShellCallOutputContentSchema = type({
   stdout: type('string').describe('The standard output that was captured.'),
   stderr: type('string').describe('The standard error output that was captured.'),
-  outcome: type(
-    type(BetaFunctionShellCallOutputTimeoutOutcomeSchema).and({
-      type: "'BetaFunctionShellCallOutputTimeoutOutcome'",
-    }),
-  )
-    .or(
-      type(BetaFunctionShellCallOutputExitOutcomeSchema).and({
-        type: "'BetaFunctionShellCallOutputExitOutcome'",
-      }),
-    )
+  outcome: type(type(BetaFunctionShellCallOutputTimeoutOutcomeSchema).and({ type: "'timeout'" }))
+    .or(type(BetaFunctionShellCallOutputExitOutcomeSchema).and({ type: "'exit'" }))
     .describe(
       'Represents either an exit outcome (with an exit code) or a timeout outcome for a shell call output chunk.',
     ),
@@ -39883,21 +39929,11 @@ export const BetaApplyPatchToolCallSchema = type({
     'The status of the apply patch tool call. One of `in_progress` or `completed`.',
   ),
   operation: type(
-    type(
-      type(BetaApplyPatchCreateFileOperationSchema).and({
-        type: "'BetaApplyPatchCreateFileOperation'",
-      }),
-    ).or(
-      type(BetaApplyPatchDeleteFileOperationSchema).and({
-        type: "'BetaApplyPatchDeleteFileOperation'",
-      }),
+    type(type(BetaApplyPatchCreateFileOperationSchema).and({ type: "'create_file'" })).or(
+      type(BetaApplyPatchDeleteFileOperationSchema).and({ type: "'delete_file'" }),
     ),
   )
-    .or(
-      type(BetaApplyPatchUpdateFileOperationSchema).and({
-        type: "'BetaApplyPatchUpdateFileOperation'",
-      }),
-    )
+    .or(type(BetaApplyPatchUpdateFileOperationSchema).and({ type: "'update_file'" }))
     .describe(
       'One of the create_file, delete_file, or update_file operations applied via apply_patch.',
     ),
@@ -40014,19 +40050,17 @@ export const BetaItemResourceSchema = type(
                                                                 }),
                                                               ).or(
                                                                 type(BetaOutputMessageSchema).and({
-                                                                  type: "'BetaOutputMessage'",
+                                                                  type: "'message'",
                                                                 }),
                                                               ),
                                                             ).or(
                                                               type(
                                                                 BetaFileSearchToolCallSchema,
-                                                              ).and({
-                                                                type: "'BetaFileSearchToolCall'",
-                                                              }),
+                                                              ).and({ type: "'file_search_call'" }),
                                                             ),
                                                           ).or(
                                                             type(BetaComputerToolCallSchema).and({
-                                                              type: "'BetaComputerToolCall'",
+                                                              type: "'computer_call'",
                                                             }),
                                                           ),
                                                         ).or(
@@ -40038,7 +40072,7 @@ export const BetaItemResourceSchema = type(
                                                         ),
                                                       ).or(
                                                         type(BetaWebSearchToolCallSchema).and({
-                                                          type: "'BetaWebSearchToolCall'",
+                                                          type: "'web_search_call'",
                                                         }),
                                                       ),
                                                     ).or(
@@ -40055,91 +40089,69 @@ export const BetaItemResourceSchema = type(
                                                   ),
                                                 ).or(
                                                   type(BetaAgentMessageSchema).and({
-                                                    type: "'BetaAgentMessage'",
+                                                    type: "'agent_message'",
                                                   }),
                                                 ),
                                               ).or(
                                                 type(BetaMultiAgentCallSchema).and({
-                                                  type: "'BetaMultiAgentCall'",
+                                                  type: "'multi_agent_call'",
                                                 }),
                                               ),
                                             ).or(
                                               type(BetaMultiAgentCallOutputSchema).and({
-                                                type: "'BetaMultiAgentCallOutput'",
+                                                type: "'multi_agent_call_output'",
                                               }),
                                             ),
                                           ).or(
                                             type(BetaToolSearchCallSchema).and({
-                                              type: "'BetaToolSearchCall'",
+                                              type: "'tool_search_call'",
                                             }),
                                           ),
                                         ).or(
                                           type(BetaToolSearchOutputSchema).and({
-                                            type: "'BetaToolSearchOutput'",
+                                            type: "'tool_search_output'",
                                           }),
                                         ),
                                       ).or(
                                         type(BetaAdditionalToolsSchema).and({
-                                          type: "'BetaAdditionalTools'",
+                                          type: "'additional_tools'",
                                         }),
                                       ),
                                     ).or(
                                       type(BetaResponseConfigurationUpdateSchema).and({
-                                        type: "'BetaResponseConfigurationUpdate'",
+                                        type: "'configuration_update'",
                                       }),
                                     ),
-                                  ).or(
-                                    type(BetaReasoningItemSchema).and({
-                                      type: "'BetaReasoningItem'",
-                                    }),
-                                  ),
-                                ).or(type(BetaProgramSchema).and({ type: "'BetaProgram'" })),
-                              ).or(
-                                type(BetaProgramOutputSchema).and({ type: "'BetaProgramOutput'" }),
-                              ),
-                            ).or(
-                              type(BetaCompactionBodySchema).and({ type: "'BetaCompactionBody'" }),
-                            ),
+                                  ).or(type(BetaReasoningItemSchema).and({ type: "'reasoning'" })),
+                                ).or(type(BetaProgramSchema).and({ type: "'program'" })),
+                              ).or(type(BetaProgramOutputSchema).and({ type: "'program_output'" })),
+                            ).or(type(BetaCompactionBodySchema).and({ type: "'compaction'" })),
                           ).or(
                             type(BetaImageGenToolCallSchema).and({
-                              type: "'BetaImageGenToolCall'",
+                              type: "'image_generation_call'",
                             }),
                           ),
                         ).or(
                           type(BetaCodeInterpreterToolCallSchema).and({
-                            type: "'BetaCodeInterpreterToolCall'",
+                            type: "'code_interpreter_call'",
                           }),
                         ),
-                      ).or(
-                        type(BetaLocalShellToolCallSchema).and({
-                          type: "'BetaLocalShellToolCall'",
-                        }),
-                      ),
+                      ).or(type(BetaLocalShellToolCallSchema).and({ type: "'local_shell_call'" })),
                     ).or(
                       type(BetaLocalShellToolCallOutputSchema).and({
-                        type: "'BetaLocalShellToolCallOutput'",
+                        type: "'local_shell_call_output'",
                       }),
                     ),
-                  ).or(type(BetaFunctionShellCallSchema).and({ type: "'BetaFunctionShellCall'" })),
-                ).or(
-                  type(BetaFunctionShellCallOutputSchema).and({
-                    type: "'BetaFunctionShellCallOutput'",
-                  }),
-                ),
-              ).or(type(BetaApplyPatchToolCallSchema).and({ type: "'BetaApplyPatchToolCall'" })),
+                  ).or(type(BetaFunctionShellCallSchema).and({ type: "'shell_call'" })),
+                ).or(type(BetaFunctionShellCallOutputSchema).and({ type: "'shell_call_output'" })),
+              ).or(type(BetaApplyPatchToolCallSchema).and({ type: "'apply_patch_call'" })),
             ).or(
-              type(BetaApplyPatchToolCallOutputSchema).and({
-                type: "'BetaApplyPatchToolCallOutput'",
-              }),
+              type(BetaApplyPatchToolCallOutputSchema).and({ type: "'apply_patch_call_output'" }),
             ),
-          ).or(type(BetaMCPListToolsSchema).and({ type: "'BetaMCPListTools'" })),
-        ).or(type(BetaMCPApprovalRequestSchema).and({ type: "'BetaMCPApprovalRequest'" })),
-      ).or(
-        type(BetaMCPApprovalResponseResourceSchema).and({
-          type: "'BetaMCPApprovalResponseResource'",
-        }),
-      ),
-    ).or(type(BetaMCPToolCallSchema).and({ type: "'BetaMCPToolCall'" })),
+          ).or(type(BetaMCPListToolsSchema).and({ type: "'mcp_list_tools'" })),
+        ).or(type(BetaMCPApprovalRequestSchema).and({ type: "'mcp_approval_request'" })),
+      ).or(type(BetaMCPApprovalResponseResourceSchema).and({ type: "'mcp_approval_response'" })),
+    ).or(type(BetaMCPToolCallSchema).and({ type: "'mcp_call'" })),
   ).or(type(BetaCustomToolCallResourceSchema).and({ type: "'BetaCustomToolCallResource'" })),
 )
   .or(
@@ -40203,26 +40215,18 @@ export const BetaMessageSchema = type({
               type(
                 type(
                   type(
-                    type(
-                      type(BetaInputTextContentSchema).and({ type: "'BetaInputTextContent'" }),
-                    ).or(
-                      type(BetaOutputTextContentSchema).and({ type: "'BetaOutputTextContent'" }),
+                    type(type(BetaInputTextContentSchema).and({ type: "'input_text'" })).or(
+                      type(BetaOutputTextContentSchema).and({ type: "'output_text'" }),
                     ),
-                  ).or(type(BetaTextContentSchema).and({ type: "'BetaTextContent'" })),
-                ).or(type(BetaSummaryTextContentSchema).and({ type: "'BetaSummaryTextContent'" })),
-              ).or(
-                type(BetaReasoningTextContentSchema).and({ type: "'BetaReasoningTextContent'" }),
-              ),
-            ).or(type(BetaRefusalContentSchema).and({ type: "'BetaRefusalContent'" })),
-          ).or(type(BetaInputImageContentSchema).and({ type: "'BetaInputImageContent'" })),
-        ).or(
-          type(BetaComputerScreenshotContentSchema).and({
-            type: "'BetaComputerScreenshotContent'",
-          }),
-        ),
-      ).or(type(BetaInputFileContentSchema).and({ type: "'BetaInputFileContent'" })),
+                  ).or(type(BetaTextContentSchema).and({ type: "'text'" })),
+                ).or(type(BetaSummaryTextContentSchema).and({ type: "'summary_text'" })),
+              ).or(type(BetaReasoningTextContentSchema).and({ type: "'reasoning_text'" })),
+            ).or(type(BetaRefusalContentSchema).and({ type: "'refusal'" })),
+          ).or(type(BetaInputImageContentSchema).and({ type: "'input_image'" })),
+        ).or(type(BetaComputerScreenshotContentSchema).and({ type: "'computer_screenshot'" })),
+      ).or(type(BetaInputFileContentSchema).and({ type: "'input_file'" })),
     )
-      .or(type(BetaEncryptedContentSchema).and({ type: "'BetaEncryptedContent'" }))
+      .or(type(BetaEncryptedContentSchema).and({ type: "'encrypted_content'" }))
       .describe('A content part that makes up an input or output item.'),
   )
     .array()
@@ -40267,127 +40271,107 @@ export const BetaItemFieldSchema = type(
                                                         type(
                                                           type(
                                                             type(BetaMessageSchema).and({
-                                                              type: "'BetaMessage'",
+                                                              type: "'message'",
                                                             }),
                                                           ).or(
                                                             type(BetaProgramSchema).and({
-                                                              type: "'BetaProgram'",
+                                                              type: "'program'",
                                                             }),
                                                           ),
                                                         ).or(
                                                           type(BetaProgramOutputSchema).and({
-                                                            type: "'BetaProgramOutput'",
+                                                            type: "'program_output'",
                                                           }),
                                                         ),
                                                       ).or(
                                                         type(BetaFunctionToolCallSchema).and({
-                                                          type: "'BetaFunctionToolCall'",
+                                                          type: "'function_call'",
                                                         }),
                                                       ),
                                                     ).or(
                                                       type(BetaMultiAgentCallSchema).and({
-                                                        type: "'BetaMultiAgentCall'",
+                                                        type: "'multi_agent_call'",
                                                       }),
                                                     ),
                                                   ).or(
                                                     type(BetaMultiAgentCallOutputSchema).and({
-                                                      type: "'BetaMultiAgentCallOutput'",
+                                                      type: "'multi_agent_call_output'",
                                                     }),
                                                   ),
                                                 ).or(
                                                   type(BetaToolSearchCallSchema).and({
-                                                    type: "'BetaToolSearchCall'",
+                                                    type: "'tool_search_call'",
                                                   }),
                                                 ),
                                               ).or(
                                                 type(BetaToolSearchOutputSchema).and({
-                                                  type: "'BetaToolSearchOutput'",
+                                                  type: "'tool_search_output'",
                                                 }),
                                               ),
                                             ).or(
                                               type(BetaAdditionalToolsSchema).and({
-                                                type: "'BetaAdditionalTools'",
+                                                type: "'additional_tools'",
                                               }),
                                             ),
                                           ).or(
                                             type(BetaAgentMessageSchema).and({
-                                              type: "'BetaAgentMessage'",
+                                              type: "'agent_message'",
                                             }),
                                           ),
                                         ).or(
                                           type(BetaFunctionToolCallOutputSchema).and({
-                                            type: "'BetaFunctionToolCallOutput'",
+                                            type: "'function_call_output'",
                                           }),
                                         ),
                                       ).or(
                                         type(BetaFileSearchToolCallSchema).and({
-                                          type: "'BetaFileSearchToolCall'",
+                                          type: "'file_search_call'",
                                         }),
                                       ),
                                     ).or(
                                       type(BetaWebSearchToolCallSchema).and({
-                                        type: "'BetaWebSearchToolCall'",
+                                        type: "'web_search_call'",
                                       }),
                                     ),
                                   ).or(
                                     type(BetaImageGenToolCallSchema).and({
-                                      type: "'BetaImageGenToolCall'",
+                                      type: "'image_generation_call'",
                                     }),
                                   ),
                                 ).or(
-                                  type(BetaComputerToolCallSchema).and({
-                                    type: "'BetaComputerToolCall'",
-                                  }),
+                                  type(BetaComputerToolCallSchema).and({ type: "'computer_call'" }),
                                 ),
                               ).or(
                                 type(BetaComputerToolCallOutputResourceSchema).and({
                                   type: "'BetaComputerToolCallOutputResource'",
                                 }),
                               ),
-                            ).or(
-                              type(BetaReasoningItemSchema).and({ type: "'BetaReasoningItem'" }),
-                            ),
-                          ).or(
-                            type(BetaCompactionBodySchema).and({ type: "'BetaCompactionBody'" }),
-                          ),
+                            ).or(type(BetaReasoningItemSchema).and({ type: "'reasoning'" })),
+                          ).or(type(BetaCompactionBodySchema).and({ type: "'compaction'" })),
                         ).or(
                           type(BetaCodeInterpreterToolCallSchema).and({
-                            type: "'BetaCodeInterpreterToolCall'",
+                            type: "'code_interpreter_call'",
                           }),
                         ),
-                      ).or(
-                        type(BetaLocalShellToolCallSchema).and({
-                          type: "'BetaLocalShellToolCall'",
-                        }),
-                      ),
+                      ).or(type(BetaLocalShellToolCallSchema).and({ type: "'local_shell_call'" })),
                     ).or(
                       type(BetaLocalShellToolCallOutputSchema).and({
-                        type: "'BetaLocalShellToolCallOutput'",
+                        type: "'local_shell_call_output'",
                       }),
                     ),
-                  ).or(type(BetaFunctionShellCallSchema).and({ type: "'BetaFunctionShellCall'" })),
-                ).or(
-                  type(BetaFunctionShellCallOutputSchema).and({
-                    type: "'BetaFunctionShellCallOutput'",
-                  }),
-                ),
-              ).or(type(BetaApplyPatchToolCallSchema).and({ type: "'BetaApplyPatchToolCall'" })),
+                  ).or(type(BetaFunctionShellCallSchema).and({ type: "'shell_call'" })),
+                ).or(type(BetaFunctionShellCallOutputSchema).and({ type: "'shell_call_output'" })),
+              ).or(type(BetaApplyPatchToolCallSchema).and({ type: "'apply_patch_call'" })),
             ).or(
-              type(BetaApplyPatchToolCallOutputSchema).and({
-                type: "'BetaApplyPatchToolCallOutput'",
-              }),
+              type(BetaApplyPatchToolCallOutputSchema).and({ type: "'apply_patch_call_output'" }),
             ),
-          ).or(type(BetaMCPListToolsSchema).and({ type: "'BetaMCPListTools'" })),
-        ).or(type(BetaMCPApprovalRequestSchema).and({ type: "'BetaMCPApprovalRequest'" })),
-      ).or(
-        type(BetaMCPApprovalResponseResourceSchema).and({
-          type: "'BetaMCPApprovalResponseResource'",
-        }),
-      ),
-    ).or(type(BetaMCPToolCallSchema).and({ type: "'BetaMCPToolCall'" })),
-  ).or(type(BetaCustomToolCallSchema).and({ type: "'BetaCustomToolCall'" })),
+          ).or(type(BetaMCPListToolsSchema).and({ type: "'mcp_list_tools'" })),
+        ).or(type(BetaMCPApprovalRequestSchema).and({ type: "'mcp_approval_request'" })),
+      ).or(type(BetaMCPApprovalResponseResourceSchema).and({ type: "'mcp_approval_response'" })),
+    ).or(type(BetaMCPToolCallSchema).and({ type: "'mcp_call'" })),
+  ).or(type(BetaCustomToolCallSchema).and({ type: "'custom_tool_call'" })),
 )
-  .or(type(BetaCustomToolCallOutputSchema).and({ type: "'BetaCustomToolCallOutput'" }))
+  .or(type(BetaCustomToolCallOutputSchema).and({ type: "'custom_tool_call_output'" }))
   .describe(
     'An item representing a message, tool call, tool output, reasoning, or other response element.',
   )
@@ -40696,16 +40680,16 @@ export const BetaOutputItemSchema = type(
                                                         type(
                                                           type(
                                                             type(BetaOutputMessageSchema).and({
-                                                              type: "'BetaOutputMessage'",
+                                                              type: "'message'",
                                                             }),
                                                           ).or(
                                                             type(BetaFileSearchToolCallSchema).and({
-                                                              type: "'BetaFileSearchToolCall'",
+                                                              type: "'file_search_call'",
                                                             }),
                                                           ),
                                                         ).or(
                                                           type(BetaFunctionToolCallSchema).and({
-                                                            type: "'BetaFunctionToolCall'",
+                                                            type: "'function_call'",
                                                           }),
                                                         ),
                                                       ).or(
@@ -40717,27 +40701,27 @@ export const BetaOutputItemSchema = type(
                                                       ),
                                                     ).or(
                                                       type(BetaAgentMessageSchema).and({
-                                                        type: "'BetaAgentMessage'",
+                                                        type: "'agent_message'",
                                                       }),
                                                     ),
                                                   ).or(
                                                     type(BetaMultiAgentCallSchema).and({
-                                                      type: "'BetaMultiAgentCall'",
+                                                      type: "'multi_agent_call'",
                                                     }),
                                                   ),
                                                 ).or(
                                                   type(BetaMultiAgentCallOutputSchema).and({
-                                                    type: "'BetaMultiAgentCallOutput'",
+                                                    type: "'multi_agent_call_output'",
                                                   }),
                                                 ),
                                               ).or(
                                                 type(BetaWebSearchToolCallSchema).and({
-                                                  type: "'BetaWebSearchToolCall'",
+                                                  type: "'web_search_call'",
                                                 }),
                                               ),
                                             ).or(
                                               type(BetaComputerToolCallSchema).and({
-                                                type: "'BetaComputerToolCall'",
+                                                type: "'computer_call'",
                                               }),
                                             ),
                                           ).or(
@@ -40747,74 +40731,56 @@ export const BetaOutputItemSchema = type(
                                           ),
                                         ).or(
                                           type(BetaReasoningItemSchema).and({
-                                            type: "'BetaReasoningItem'",
+                                            type: "'reasoning'",
                                           }),
                                         ),
-                                      ).or(type(BetaProgramSchema).and({ type: "'BetaProgram'" })),
+                                      ).or(type(BetaProgramSchema).and({ type: "'program'" })),
                                     ).or(
                                       type(BetaProgramOutputSchema).and({
-                                        type: "'BetaProgramOutput'",
+                                        type: "'program_output'",
                                       }),
                                     ),
                                   ).or(
                                     type(BetaToolSearchCallSchema).and({
-                                      type: "'BetaToolSearchCall'",
+                                      type: "'tool_search_call'",
                                     }),
                                   ),
                                 ).or(
                                   type(BetaToolSearchOutputSchema).and({
-                                    type: "'BetaToolSearchOutput'",
+                                    type: "'tool_search_output'",
                                   }),
                                 ),
                               ).or(
-                                type(BetaAdditionalToolsSchema).and({
-                                  type: "'BetaAdditionalTools'",
-                                }),
+                                type(BetaAdditionalToolsSchema).and({ type: "'additional_tools'" }),
                               ),
-                            ).or(
-                              type(BetaCompactionBodySchema).and({ type: "'BetaCompactionBody'" }),
-                            ),
+                            ).or(type(BetaCompactionBodySchema).and({ type: "'compaction'" })),
                           ).or(
                             type(BetaImageGenToolCallSchema).and({
-                              type: "'BetaImageGenToolCall'",
+                              type: "'image_generation_call'",
                             }),
                           ),
                         ).or(
                           type(BetaCodeInterpreterToolCallSchema).and({
-                            type: "'BetaCodeInterpreterToolCall'",
+                            type: "'code_interpreter_call'",
                           }),
                         ),
-                      ).or(
-                        type(BetaLocalShellToolCallSchema).and({
-                          type: "'BetaLocalShellToolCall'",
-                        }),
-                      ),
+                      ).or(type(BetaLocalShellToolCallSchema).and({ type: "'local_shell_call'" })),
                     ).or(
                       type(BetaLocalShellToolCallOutputSchema).and({
-                        type: "'BetaLocalShellToolCallOutput'",
+                        type: "'local_shell_call_output'",
                       }),
                     ),
-                  ).or(type(BetaFunctionShellCallSchema).and({ type: "'BetaFunctionShellCall'" })),
-                ).or(
-                  type(BetaFunctionShellCallOutputSchema).and({
-                    type: "'BetaFunctionShellCallOutput'",
-                  }),
-                ),
-              ).or(type(BetaApplyPatchToolCallSchema).and({ type: "'BetaApplyPatchToolCall'" })),
+                  ).or(type(BetaFunctionShellCallSchema).and({ type: "'shell_call'" })),
+                ).or(type(BetaFunctionShellCallOutputSchema).and({ type: "'shell_call_output'" })),
+              ).or(type(BetaApplyPatchToolCallSchema).and({ type: "'apply_patch_call'" })),
             ).or(
-              type(BetaApplyPatchToolCallOutputSchema).and({
-                type: "'BetaApplyPatchToolCallOutput'",
-              }),
+              type(BetaApplyPatchToolCallOutputSchema).and({ type: "'apply_patch_call_output'" }),
             ),
-          ).or(type(BetaMCPToolCallSchema).and({ type: "'BetaMCPToolCall'" })),
-        ).or(type(BetaMCPListToolsSchema).and({ type: "'BetaMCPListTools'" })),
-      ).or(type(BetaMCPApprovalRequestSchema).and({ type: "'BetaMCPApprovalRequest'" })),
-    ).or(
-      type(BetaMCPApprovalResponseResourceSchema).and({
-        type: "'BetaMCPApprovalResponseResource'",
-      }),
-    ),
-  ).or(type(BetaCustomToolCallSchema).and({ type: "'BetaCustomToolCall'" })),
+          ).or(type(BetaMCPToolCallSchema).and({ type: "'mcp_call'" })),
+        ).or(type(BetaMCPListToolsSchema).and({ type: "'mcp_list_tools'" })),
+      ).or(type(BetaMCPApprovalRequestSchema).and({ type: "'mcp_approval_request'" })),
+    ).or(type(BetaMCPApprovalResponseResourceSchema).and({ type: "'mcp_approval_response'" })),
+  ).or(type(BetaCustomToolCallSchema).and({ type: "'custom_tool_call'" })),
 ).or(
   type(BetaCustomToolCallOutputResourceSchema).and({ type: "'BetaCustomToolCallOutputResource'" }),
 )
@@ -40937,26 +40903,16 @@ export type BetaPromptCacheUnavailableDiagnosticsBody =
 
 export const BetaPromptCacheDiagnosticsSchema = type(
   type(
-    type(
-      type(BetaPromptCacheMissDiagnosticsBodySchema).and({
-        type: "'BetaPromptCacheMissDiagnosticsBody'",
-      }),
-    ).or(
-      type(BetaPromptCacheHitDiagnosticsBodySchema).and({
-        type: "'BetaPromptCacheHitDiagnosticsBody'",
-      }),
+    type(type(BetaPromptCacheMissDiagnosticsBodySchema).and({ type: "'cache_miss'" })).or(
+      type(BetaPromptCacheHitDiagnosticsBodySchema).and({ type: "'cache_hit'" }),
     ),
   ).or(
     type(BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodySchema).and({
-      type: "'BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody'",
+      type: "'comparison_response_not_found'",
     }),
   ),
 )
-  .or(
-    type(BetaPromptCacheUnavailableDiagnosticsBodySchema).and({
-      type: "'BetaPromptCacheUnavailableDiagnosticsBody'",
-    }),
-  )
+  .or(type(BetaPromptCacheUnavailableDiagnosticsBodySchema).and({ type: "'unavailable'" }))
   .describe('Prompt cache diagnostics requested for this response.')
 
 export type BetaPromptCacheDiagnostics = typeof BetaPromptCacheDiagnosticsSchema.infer
@@ -40997,11 +40953,11 @@ export const BetaModerationErrorBodySchema = type({
 export type BetaModerationErrorBody = typeof BetaModerationErrorBodySchema.infer
 
 export const BetaModerationSchema = type({
-  input: type(type(BetaModerationResultBodySchema).and({ type: "'BetaModerationResultBody'" }))
-    .or(type(BetaModerationErrorBodySchema).and({ type: "'BetaModerationErrorBody'" }))
+  input: type(type(BetaModerationResultBodySchema).and({ type: "'moderation_result'" }))
+    .or(type(BetaModerationErrorBodySchema).and({ type: "'error'" }))
     .describe('Moderation for the response input.'),
-  output: type(type(BetaModerationResultBodySchema).and({ type: "'BetaModerationResultBody'" }))
-    .or(type(BetaModerationErrorBodySchema).and({ type: "'BetaModerationErrorBody'" }))
+  output: type(type(BetaModerationResultBodySchema).and({ type: "'moderation_result'" }))
+    .or(type(BetaModerationErrorBodySchema).and({ type: "'error'" }))
     .describe('Moderation for the response output.'),
 }).describe('Moderation results or errors for the response input and output.')
 
@@ -41904,10 +41860,10 @@ export const BetaResponseCreatedEventSchema = type({
 export type BetaResponseCreatedEvent = typeof BetaResponseCreatedEventSchema.infer
 
 export const BetaOutputContentSchema = type(
-  type(type(BetaOutputTextContentSchema).and({ type: "'BetaOutputTextContent'" })).or(
-    type(BetaRefusalContentSchema).and({ type: "'BetaRefusalContent'" }),
+  type(type(BetaOutputTextContentSchema).and({ type: "'output_text'" })).or(
+    type(BetaRefusalContentSchema).and({ type: "'refusal'" }),
   ),
-).or(type(BetaReasoningTextContentSchema).and({ type: "'BetaReasoningTextContent'" }))
+).or(type(BetaReasoningTextContentSchema).and({ type: "'reasoning_text'" }))
 
 export type BetaOutputContent = typeof BetaOutputContentSchema.infer
 
@@ -42234,13 +42190,11 @@ export const BetaUserMessageItemParamSchema = type({
   content: type(
     type(
       type(
-        type(type(BetaInputTextContentParamSchema).and({ type: "'BetaInputTextContentParam'" })).or(
-          type(BetaInputImageContentParamAutoParamSchema).and({
-            type: "'BetaInputImageContentParamAutoParam'",
-          }),
+        type(type(BetaInputTextContentParamSchema).and({ type: "'input_text'" })).or(
+          type(BetaInputImageContentParamAutoParamSchema).and({ type: "'input_image'" }),
         ),
       )
-        .or(type(BetaInputFileContentParamSchema).and({ type: "'BetaInputFileContentParam'" }))
+        .or(type(BetaInputFileContentParamSchema).and({ type: "'input_file'" }))
         .describe('A piece of message content, such as text, an image, or a file.'),
     ).array(),
   )

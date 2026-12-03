@@ -219,7 +219,13 @@ export const playlistsHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                    Type.String({
+                      description:
+                        'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 100.\n',
+                      examples: ['10'],
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                      default: '20',
+                    }),
                     (value) => Number.isSafeInteger(Number(value)),
                     () => 'must be a safe integer',
                   ),
@@ -236,7 +242,13 @@ export const playlistsHandler = new Hono()
           offset: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+                Type.String({
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: ['5'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                  default: '0',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -367,7 +379,12 @@ export const playlistsHandler = new Hono()
           position: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    'The position to insert the items, a zero-based index. For example, to insert the items in the first position: `position=0`; to insert the items in the third position: `position=2`. If omitted, the items will be appended to the playlist. Items are added in the order they are listed in the query string or request body.\n',
+                  examples: ['0'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -510,7 +527,13 @@ export const playlistsHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                    Type.String({
+                      description:
+                        'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                      examples: ['10'],
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                      default: '20',
+                    }),
                     (value) => Number.isSafeInteger(Number(value)),
                     () => 'must be a safe integer',
                   ),
@@ -527,7 +550,13 @@ export const playlistsHandler = new Hono()
           offset: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+                Type.String({
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: ['5'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                  default: '0',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -655,7 +684,12 @@ export const playlistsHandler = new Hono()
           position: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    'The position to insert the items, a zero-based index. For example, to insert the items in the first position: `position=0`; to insert the items in the third position: `position=2`. If omitted, the items will be appended to the playlist. Items are added in the order they are listed in the query string or request body.\n',
+                  examples: ['0'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),

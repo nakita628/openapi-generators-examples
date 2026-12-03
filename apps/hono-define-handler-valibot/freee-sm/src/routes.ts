@@ -1822,7 +1822,7 @@ export const ProcurementCostBudgetCreateRequestSchema = v.pipe(
       v.strictObject({ type: v.literal('procurement') }),
       v.check((input) =>
         ['period_from_date', 'period_to_date', 'quantity', 'unit_price', 'deal_line_type_id'].every(
-          (key) => key in input,
+          (key) => Object.hasOwn(input, key),
         ),
       ),
     ),
@@ -1869,7 +1869,9 @@ export const BasicCostBudgetCreateRequestSchema = v.pipe(
     v.pipe(
       v.looseObject({ type: v.picklist(['external_procurement', 'other_cost']) }),
       v.check((input) =>
-        ['period_from_date', 'period_to_date', 'amount_excluding_tax'].every((key) => key in input),
+        ['period_from_date', 'period_to_date', 'amount_excluding_tax'].every((key) =>
+          Object.hasOwn(input, key),
+        ),
       ),
     ),
   ]),
@@ -8818,12 +8820,22 @@ export type AdvanceReceiptCollectionStatusChangeRequest = v.InferOutput<
 export const CompanyIdParamsSchema = v.pipe(
   v.pipe(
     v.string(),
-    v.regex(/^-?\d+$/),
-    v.transform((input) => BigInt(input)),
-    v.minValue(-9223372036854775808n),
-    v.maxValue(9223372036854775807n),
-    v.minValue(1n),
-    v.maxValue(9223372036854775808n),
+    v.metadata({
+      type: 'integer',
+      format: 'int64',
+      minimum: 1,
+      maximum: 9223372036854776000,
+      examples: [1],
+    }),
+    v.pipe(
+      v.string(),
+      v.regex(/^-?\d+$/),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+      v.minValue(1n),
+      v.maxValue(9223372036854775808n),
+    ),
   ),
   v.metadata({ examples: [1] }),
 )
@@ -8859,6 +8871,15 @@ export const EndLastUpdatedDateParamsSchema = v.pipe(
 )
 export const SalesProgressionIdsParamsSchema = v.pipe(
   v.unknown(),
+  v.metadata({
+    type: 'array',
+    items: {
+      type: 'string',
+      maxLength: 26,
+      minLength: 26,
+      examples: ['01K35WX4YTCRD5KG58GGWEV8JT'],
+    },
+  }),
   v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
   v.array(
     v.pipe(
@@ -8869,6 +8890,15 @@ export const SalesProgressionIdsParamsSchema = v.pipe(
 )
 export const BusinessPhaseIdsParamsSchema = v.pipe(
   v.unknown(),
+  v.metadata({
+    type: 'array',
+    items: {
+      type: 'string',
+      maxLength: 26,
+      minLength: 26,
+      examples: ['01K35WX4YTCRD5KG58GGWEV8JT'],
+    },
+  }),
   v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
   v.array(
     v.pipe(
@@ -8879,17 +8909,37 @@ export const BusinessPhaseIdsParamsSchema = v.pipe(
 )
 export const ChargeEmployeeIdsParamsSchema = v.pipe(
   v.unknown(),
+  v.metadata({
+    type: 'array',
+    items: {
+      type: 'integer',
+      format: 'int64',
+      minimum: 1,
+      maximum: 9223372036854776000,
+      examples: [1001],
+    },
+  }),
   v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
   v.array(
     v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1001],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1001] }),
     ),
@@ -8897,6 +8947,15 @@ export const ChargeEmployeeIdsParamsSchema = v.pipe(
 )
 export const ChargeMemberIdsParamsSchema = v.pipe(
   v.unknown(),
+  v.metadata({
+    type: 'array',
+    items: {
+      type: 'string',
+      maxLength: 26,
+      minLength: 26,
+      examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+    },
+  }),
   v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
   v.array(
     v.pipe(
@@ -8907,37 +8966,64 @@ export const ChargeMemberIdsParamsSchema = v.pipe(
 )
 export const CustomerIdsParamsSchema = v.pipe(
   v.unknown(),
+  v.metadata({
+    type: 'array',
+    items: {
+      type: 'integer',
+      format: 'int64',
+      minimum: 1,
+      maximum: 9223372036854776000,
+      examples: [12345],
+    },
+  }),
   v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
   v.array(
     v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [12345],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [12345] }),
     ),
   ),
 )
 export const CodeParamsSchema = v.pipe(v.string(), v.metadata({ examples: ['B-0000000003'] }))
-export const CanceledParamsSchema = v.optional(
-  v.pipe(
-    v.string(),
-    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+export const CanceledParamsSchema = v.pipe(
+  v.optional(
+    v.pipe(
+      v.string(),
+      v.metadata({ type: 'boolean' }),
+      v.pipe(
+        v.string(),
+        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+      ),
+    ),
+    'false',
   ),
-  'false',
+  v.metadata({ default: false }),
 )
 export const LimitParamsSchema = v.pipe(
   v.optional(
     v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
-      v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+      v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -8955,7 +9041,7 @@ export const OffsetParamsSchema = v.pipe(
     v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
-      v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+      v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -8975,24 +9061,44 @@ export const TypeParamsSchema = v.pipe(
 export const StartAmountExcludingTaxParamsSchema = v.pipe(
   v.pipe(
     v.string(),
-    v.regex(/^-?\d+$/),
-    v.transform((input) => BigInt(input)),
-    v.minValue(-9223372036854775808n),
-    v.maxValue(9223372036854775807n),
-    v.minValue(-999999999999n),
-    v.maxValue(999999999999n),
+    v.metadata({
+      type: 'integer',
+      format: 'int64',
+      maximum: 999999999999,
+      minimum: -999999999999,
+      examples: [100],
+    }),
+    v.pipe(
+      v.string(),
+      v.regex(/^-?\d+$/),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+      v.minValue(-999999999999n),
+      v.maxValue(999999999999n),
+    ),
   ),
   v.metadata({ examples: [100] }),
 )
 export const EndAmountExcludingTaxParamsSchema = v.pipe(
   v.pipe(
     v.string(),
-    v.regex(/^-?\d+$/),
-    v.transform((input) => BigInt(input)),
-    v.minValue(-9223372036854775808n),
-    v.maxValue(9223372036854775807n),
-    v.minValue(-999999999999n),
-    v.maxValue(999999999999n),
+    v.metadata({
+      type: 'integer',
+      format: 'int64',
+      maximum: 999999999999,
+      minimum: -999999999999,
+      examples: [1000],
+    }),
+    v.pipe(
+      v.string(),
+      v.regex(/^-?\d+$/),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+      v.minValue(-999999999999n),
+      v.maxValue(999999999999n),
+    ),
   ),
   v.metadata({ examples: [1000] }),
 )
@@ -9016,6 +9122,15 @@ export const EndDatePeriodParamsSchema = v.pipe(
 )
 export const MasterItemIdsParamsSchema = v.pipe(
   v.unknown(),
+  v.metadata({
+    type: 'array',
+    items: {
+      type: 'string',
+      minLength: 26,
+      maxLength: 26,
+      examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+    },
+  }),
   v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
   v.array(
     v.pipe(
@@ -9027,65 +9142,125 @@ export const MasterItemIdsParamsSchema = v.pipe(
 export const StartQuantityParamsSchema = v.pipe(
   v.pipe(
     v.string(),
-    v.regex(/^-?\d+$/),
-    v.transform((input) => BigInt(input)),
-    v.minValue(-9223372036854775808n),
-    v.maxValue(9223372036854775807n),
-    v.minValue(-99999999n),
-    v.maxValue(99999999n),
+    v.metadata({
+      type: 'integer',
+      format: 'int64',
+      maximum: 99999999,
+      minimum: -99999999,
+      examples: [1],
+    }),
+    v.pipe(
+      v.string(),
+      v.regex(/^-?\d+$/),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+      v.minValue(-99999999n),
+      v.maxValue(99999999n),
+    ),
   ),
   v.metadata({ examples: [1] }),
 )
 export const EndQuantityParamsSchema = v.pipe(
   v.pipe(
     v.string(),
-    v.regex(/^-?\d+$/),
-    v.transform((input) => BigInt(input)),
-    v.minValue(-9223372036854775808n),
-    v.maxValue(9223372036854775807n),
-    v.minValue(-99999999n),
-    v.maxValue(99999999n),
+    v.metadata({
+      type: 'integer',
+      format: 'int64',
+      maximum: 99999999,
+      minimum: -99999999,
+      examples: [100],
+    }),
+    v.pipe(
+      v.string(),
+      v.regex(/^-?\d+$/),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+      v.minValue(-99999999n),
+      v.maxValue(99999999n),
+    ),
   ),
   v.metadata({ examples: [100] }),
 )
 export const StartUnitPriceParamsSchema = v.pipe(
   v.pipe(
     v.string(),
-    v.regex(/^-?\d+$/),
-    v.transform((input) => BigInt(input)),
-    v.minValue(-9223372036854775808n),
-    v.maxValue(9223372036854775807n),
-    v.minValue(-999999999999n),
-    v.maxValue(999999999999n),
+    v.metadata({
+      type: 'integer',
+      format: 'int64',
+      maximum: 999999999999,
+      minimum: -999999999999,
+      examples: [100],
+    }),
+    v.pipe(
+      v.string(),
+      v.regex(/^-?\d+$/),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+      v.minValue(-999999999999n),
+      v.maxValue(999999999999n),
+    ),
   ),
   v.metadata({ examples: [100] }),
 )
 export const EndUnitPriceParamsSchema = v.pipe(
   v.pipe(
     v.string(),
-    v.regex(/^-?\d+$/),
-    v.transform((input) => BigInt(input)),
-    v.minValue(-9223372036854775808n),
-    v.maxValue(9223372036854775807n),
-    v.minValue(-999999999999n),
-    v.maxValue(999999999999n),
+    v.metadata({
+      type: 'integer',
+      format: 'int64',
+      maximum: 999999999999,
+      minimum: -999999999999,
+      examples: [10000],
+    }),
+    v.pipe(
+      v.string(),
+      v.regex(/^-?\d+$/),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+      v.minValue(-999999999999n),
+      v.maxValue(999999999999n),
+    ),
   ),
   v.metadata({ examples: [10000] }),
 )
 export const ReportingSectionIdsParamsSchema = ReportingSectionIdsSchema
 export const SupplierIdsParamsSchema = v.pipe(
   v.unknown(),
+  v.metadata({
+    type: 'array',
+    items: {
+      type: 'integer',
+      format: 'int64',
+      minimum: 1,
+      maximum: 9223372036854776000,
+      examples: [1001],
+    },
+  }),
   v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
   v.array(
     v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1001],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1001] }),
     ),
@@ -9093,17 +9268,37 @@ export const SupplierIdsParamsSchema = v.pipe(
 )
 export const PaymentPartnerIdsParamsSchema = v.pipe(
   v.unknown(),
+  v.metadata({
+    type: 'array',
+    items: {
+      type: 'integer',
+      format: 'int64',
+      minimum: 1,
+      maximum: 9223372036854776000,
+      examples: [1002],
+    },
+  }),
   v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
   v.array(
     v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1002],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1002] }),
     ),
@@ -9112,17 +9307,37 @@ export const PaymentPartnerIdsParamsSchema = v.pipe(
 export const AccountingReportingSectionIdsParamsSchema = ReportingSectionIdsSchema
 export const ItemTagIdsParamsSchema = v.pipe(
   v.unknown(),
+  v.metadata({
+    type: 'array',
+    items: {
+      type: 'integer',
+      format: 'int64',
+      minimum: 1,
+      maximum: 9223372036854776000,
+      examples: [2001],
+    },
+  }),
   v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
   v.array(
     v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [2001],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [2001] }),
     ),
@@ -9130,17 +9345,37 @@ export const ItemTagIdsParamsSchema = v.pipe(
 )
 export const SegmentTag1IdsParamsSchema = v.pipe(
   v.unknown(),
+  v.metadata({
+    type: 'array',
+    items: {
+      type: 'integer',
+      format: 'int64',
+      minimum: 1,
+      maximum: 9223372036854776000,
+      examples: [12345],
+    },
+  }),
   v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
   v.array(
     v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [12345],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [12345] }),
     ),
@@ -9148,17 +9383,37 @@ export const SegmentTag1IdsParamsSchema = v.pipe(
 )
 export const SegmentTag2IdsParamsSchema = v.pipe(
   v.unknown(),
+  v.metadata({
+    type: 'array',
+    items: {
+      type: 'integer',
+      format: 'int64',
+      minimum: 1,
+      maximum: 9223372036854776000,
+      examples: [12345],
+    },
+  }),
   v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
   v.array(
     v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [12345],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [12345] }),
     ),
@@ -9166,17 +9421,37 @@ export const SegmentTag2IdsParamsSchema = v.pipe(
 )
 export const SegmentTag3IdsParamsSchema = v.pipe(
   v.unknown(),
+  v.metadata({
+    type: 'array',
+    items: {
+      type: 'integer',
+      format: 'int64',
+      minimum: 1,
+      maximum: 9223372036854776000,
+      examples: [12345],
+    },
+  }),
   v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
   v.array(
     v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [12345],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [12345] }),
     ),
@@ -9184,6 +9459,15 @@ export const SegmentTag3IdsParamsSchema = v.pipe(
 )
 export const BusinessIdsParamsSchema = v.pipe(
   v.unknown(),
+  v.metadata({
+    type: 'array',
+    items: {
+      type: 'string',
+      minLength: 26,
+      maxLength: 26,
+      examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+    },
+  }),
   v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
   v.array(
     v.pipe(
@@ -9278,8 +9562,12 @@ export const PaymentStatusParamsSchema = v.pipe(
 )
 export const IssuedParamsSchema = v.pipe(
   v.string(),
-  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+  v.metadata({ type: 'boolean' }),
+  v.pipe(
+    v.string(),
+    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+  ),
 )
 export const ProcurementStatusParamsSchema = v.pipe(
   v.picklist(['not_sold', 'partially_sold', 'sold']),
@@ -9344,7 +9632,13 @@ export const StartGrossProfitAmountExcludingTaxParamsSchema = v.pipe(
   v.pipe(
     v.string(),
     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-    v.metadata({ type: 'number', minimum: -999999999999, maximum: 999999999999 }),
+    v.metadata({
+      type: 'number',
+      format: 'double',
+      minimum: -999999999999,
+      maximum: 999999999999,
+      examples: [10000],
+    }),
     v.transform((input) => Number(input)),
     v.number(),
     v.finite(),
@@ -9357,7 +9651,13 @@ export const EndGrossProfitAmountExcludingTaxParamsSchema = v.pipe(
   v.pipe(
     v.string(),
     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-    v.metadata({ type: 'number', minimum: -999999999999, maximum: 999999999999 }),
+    v.metadata({
+      type: 'number',
+      format: 'double',
+      minimum: -999999999999,
+      maximum: 999999999999,
+      examples: [500000],
+    }),
     v.transform((input) => Number(input)),
     v.number(),
     v.finite(),
@@ -9370,7 +9670,13 @@ export const StartGrossProfitRateParamsSchema = v.pipe(
   v.pipe(
     v.string(),
     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-    v.metadata({ type: 'number', minimum: -99999.999, maximum: 99999.999 }),
+    v.metadata({
+      type: 'number',
+      format: 'double',
+      minimum: -99999.999,
+      maximum: 99999.999,
+      examples: [10],
+    }),
     v.transform((input) => Number(input)),
     v.number(),
     v.finite(),
@@ -9383,7 +9689,13 @@ export const EndGrossProfitRateParamsSchema = v.pipe(
   v.pipe(
     v.string(),
     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-    v.metadata({ type: 'number', minimum: -99999.999, maximum: 99999.999 }),
+    v.metadata({
+      type: 'number',
+      format: 'double',
+      minimum: -99999.999,
+      maximum: 99999.999,
+      examples: [50],
+    }),
     v.transform((input) => Number(input)),
     v.number(),
     v.finite(),
@@ -9566,7 +9878,13 @@ export const StartRecordedCountParamsSchema = v.pipe(
   v.pipe(
     v.string(),
     v.regex(/^-?(?:0|[1-9]\d*)$/),
-    v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+    v.metadata({
+      type: 'integer',
+      format: 'int32',
+      minimum: 0,
+      maximum: 2147483647,
+      examples: [0],
+    }),
     v.transform((input) => Number(input)),
     v.number(),
     v.safeInteger(),
@@ -9581,7 +9899,13 @@ export const EndRecordedCountParamsSchema = v.pipe(
   v.pipe(
     v.string(),
     v.regex(/^-?(?:0|[1-9]\d*)$/),
-    v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+    v.metadata({
+      type: 'integer',
+      format: 'int32',
+      minimum: 0,
+      maximum: 2147483647,
+      examples: [12],
+    }),
     v.transform((input) => Number(input)),
     v.number(),
     v.safeInteger(),
@@ -9596,7 +9920,13 @@ export const StartTotalScheduleCountParamsSchema = v.pipe(
   v.pipe(
     v.string(),
     v.regex(/^-?(?:0|[1-9]\d*)$/),
-    v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+    v.metadata({
+      type: 'integer',
+      format: 'int32',
+      minimum: 0,
+      maximum: 2147483647,
+      examples: [0],
+    }),
     v.transform((input) => Number(input)),
     v.number(),
     v.safeInteger(),
@@ -9611,7 +9941,13 @@ export const EndTotalScheduleCountParamsSchema = v.pipe(
   v.pipe(
     v.string(),
     v.regex(/^-?(?:0|[1-9]\d*)$/),
-    v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+    v.metadata({
+      type: 'integer',
+      format: 'int32',
+      minimum: 0,
+      maximum: 2147483647,
+      examples: [12],
+    }),
     v.transform((input) => Number(input)),
     v.number(),
     v.safeInteger(),
@@ -9798,6 +10134,15 @@ export const EndProcurementDateParamsSchema = v.pipe(
 )
 export const BusinessIds2ParamsSchema = v.pipe(
   v.unknown(),
+  v.metadata({
+    type: 'array',
+    items: {
+      type: 'string',
+      minLength: 26,
+      maxLength: 26,
+      examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+    },
+  }),
   v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
   v.array(
     v.pipe(
@@ -9897,7 +10242,7 @@ export const BusinessCreateRequestRequestBody = {
         BusinessRequestBaseSchema,
         v.pipe(
           v.strictObject({}),
-          v.check((input) => ['name'].every((key) => key in input)),
+          v.check((input) => ['name'].every((key) => Object.hasOwn(input, key))),
         ),
       ]),
     },
@@ -9982,7 +10327,7 @@ export const PurchaseOrderCreateRequestRequestBody = {
               'payment_method_type',
               'payment_partner_id',
               'lines',
-            ].every((key) => key in input),
+            ].every((key) => Object.hasOwn(input, key)),
           ),
         ),
         PurchaseOrderRequestBaseSchema,
@@ -10026,7 +10371,7 @@ export const QuotationCreateRequestRequestBody = {
         v.pipe(
           v.strictObject({}),
           v.check((input) =>
-            ['quotation_date', 'customer_id', 'lines'].every((key) => key in input),
+            ['quotation_date', 'customer_id', 'lines'].every((key) => Object.hasOwn(input, key)),
           ),
         ),
         QuotationRequestBaseSchema,
@@ -10078,7 +10423,7 @@ export const SalesOrderCreateRequestRequestBody = {
               'collecting_partner_id',
               'collection_method_type',
               'lines',
-            ].every((key) => key in input),
+            ].every((key) => Object.hasOwn(input, key)),
           ),
         ),
       ]),
@@ -10161,7 +10506,7 @@ export const DeliveryCreateRequestRequestBody = {
               'collecting_partner_id',
               'collection_method_type',
               'lines',
-            ].every((key) => key in input),
+            ].every((key) => Object.hasOwn(input, key)),
           ),
         ),
         DeliveryRequestBaseSchema,
@@ -10227,7 +10572,7 @@ export const SaleCreateRequestRequestBody = {
               'collecting_partner_id',
               'collection_method_type',
               'lines',
-            ].every((key) => key in input),
+            ].every((key) => Object.hasOwn(input, key)),
           ),
         ),
         SaleRequestBaseSchema,
@@ -10287,7 +10632,7 @@ export const PeriodicSaleCreateRequestRequestBody = {
               'collecting_partner_id',
               'collection_method_type',
               'lines',
-            ].every((key) => key in input),
+            ].every((key) => Object.hasOwn(input, key)),
           ),
         ),
         PeriodicSaleRequestBaseSchema,
@@ -10470,7 +10815,7 @@ export const ProcurementCreateRequestRequestBody = {
               'payment_method_type',
               'payment_partner_id',
               'lines',
-            ].every((key) => key in input),
+            ].every((key) => Object.hasOwn(input, key)),
           ),
         ),
         ProcurementRequestBaseSchema,
@@ -10510,7 +10855,7 @@ export const AdvanceReceiptCreateRequestRequestBody = {
               'collects_on',
               'customer_id',
               'lines',
-            ].every((key) => key in input),
+            ].every((key) => Object.hasOwn(input, key)),
           ),
         ),
         AdvanceReceiptRequestBaseSchema,
@@ -11487,12 +11832,22 @@ export const getBusinessesHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -11537,6 +11892,15 @@ export const getBusinessesHandler = defineHandler({
     'sales_progression_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            maxLength: 26,
+            minLength: 26,
+            examples: ['01K35WX4YTCRD5KG58GGWEV8JT'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -11549,6 +11913,15 @@ export const getBusinessesHandler = defineHandler({
     'business_phase_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            maxLength: 26,
+            minLength: 26,
+            examples: ['01K35WX4YTCRD5KG58GGWEV8JT'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -11561,17 +11934,37 @@ export const getBusinessesHandler = defineHandler({
     'charge_employee_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [1001],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [1001] }),
           ),
@@ -11581,6 +11974,15 @@ export const getBusinessesHandler = defineHandler({
     'charge_member_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            maxLength: 26,
+            minLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -11593,17 +11995,37 @@ export const getBusinessesHandler = defineHandler({
     'customer_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [12345],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [12345] }),
           ),
@@ -11611,20 +12033,27 @@ export const getBusinessesHandler = defineHandler({
       ),
     ),
     code: v.optional(v.pipe(v.string(), v.metadata({ examples: ['B-0000000003'] }))),
-    canceled: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    canceled: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
     limit: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -11642,7 +12071,7 @@ export const getBusinessesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -11668,7 +12097,7 @@ export const postBusinessesHandler = defineHandler({
     BusinessRequestBaseSchema,
     v.pipe(
       v.strictObject({}),
-      v.check((input) => ['name'].every((key) => key in input)),
+      v.check((input) => ['name'].every((key) => Object.hasOwn(input, key))),
     ),
   ]),
   response: BusinessMinimalResponseSchema,
@@ -11685,12 +12114,22 @@ export const getBusinessesIdHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -11747,12 +12186,22 @@ export const getCostBudgetsHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -11766,12 +12215,22 @@ export const getCostBudgetsHandler = defineHandler({
       v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(-999999999999n),
-          v.maxValue(999999999999n),
+          v.metadata({
+            type: 'integer',
+            format: 'int64',
+            maximum: 999999999999,
+            minimum: -999999999999,
+            examples: [100],
+          }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(-999999999999n),
+            v.maxValue(999999999999n),
+          ),
         ),
         v.metadata({ examples: [100] }),
       ),
@@ -11780,12 +12239,22 @@ export const getCostBudgetsHandler = defineHandler({
       v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(-999999999999n),
-          v.maxValue(999999999999n),
+          v.metadata({
+            type: 'integer',
+            format: 'int64',
+            maximum: 999999999999,
+            minimum: -999999999999,
+            examples: [1000],
+          }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(-999999999999n),
+            v.maxValue(999999999999n),
+          ),
         ),
         v.metadata({ examples: [1000] }),
       ),
@@ -11815,6 +12284,15 @@ export const getCostBudgetsHandler = defineHandler({
     'master_item_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            minLength: 26,
+            maxLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -11828,12 +12306,22 @@ export const getCostBudgetsHandler = defineHandler({
       v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(-99999999n),
-          v.maxValue(99999999n),
+          v.metadata({
+            type: 'integer',
+            format: 'int64',
+            maximum: 99999999,
+            minimum: -99999999,
+            examples: [1],
+          }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(-99999999n),
+            v.maxValue(99999999n),
+          ),
         ),
         v.metadata({ examples: [1] }),
       ),
@@ -11842,12 +12330,22 @@ export const getCostBudgetsHandler = defineHandler({
       v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(-99999999n),
-          v.maxValue(99999999n),
+          v.metadata({
+            type: 'integer',
+            format: 'int64',
+            maximum: 99999999,
+            minimum: -99999999,
+            examples: [100],
+          }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(-99999999n),
+            v.maxValue(99999999n),
+          ),
         ),
         v.metadata({ examples: [100] }),
       ),
@@ -11856,12 +12354,22 @@ export const getCostBudgetsHandler = defineHandler({
       v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(-999999999999n),
-          v.maxValue(999999999999n),
+          v.metadata({
+            type: 'integer',
+            format: 'int64',
+            maximum: 999999999999,
+            minimum: -999999999999,
+            examples: [100],
+          }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(-999999999999n),
+            v.maxValue(999999999999n),
+          ),
         ),
         v.metadata({ examples: [100] }),
       ),
@@ -11870,12 +12378,22 @@ export const getCostBudgetsHandler = defineHandler({
       v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(-999999999999n),
-          v.maxValue(999999999999n),
+          v.metadata({
+            type: 'integer',
+            format: 'int64',
+            maximum: 999999999999,
+            minimum: -999999999999,
+            examples: [10000],
+          }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(-999999999999n),
+            v.maxValue(999999999999n),
+          ),
         ),
         v.metadata({ examples: [10000] }),
       ),
@@ -11883,17 +12401,37 @@ export const getCostBudgetsHandler = defineHandler({
     'charge_employee_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [1001],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [1001] }),
           ),
@@ -11903,6 +12441,15 @@ export const getCostBudgetsHandler = defineHandler({
     'charge_member_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            maxLength: 26,
+            minLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -11915,17 +12462,37 @@ export const getCostBudgetsHandler = defineHandler({
     'reporting_section_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [67890],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [67890],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [67890] }),
           ),
@@ -11935,17 +12502,37 @@ export const getCostBudgetsHandler = defineHandler({
     'supplier_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [1001],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [1001] }),
           ),
@@ -11955,17 +12542,37 @@ export const getCostBudgetsHandler = defineHandler({
     'payment_partner_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [1002],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1002],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [1002] }),
           ),
@@ -11975,17 +12582,37 @@ export const getCostBudgetsHandler = defineHandler({
     'accounting_reporting_section_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [67890],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [67890],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [67890] }),
           ),
@@ -11995,17 +12622,37 @@ export const getCostBudgetsHandler = defineHandler({
     'item_tag_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [2001],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [2001],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [2001] }),
           ),
@@ -12015,17 +12662,37 @@ export const getCostBudgetsHandler = defineHandler({
     'segment_tag_1_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [12345],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [12345] }),
           ),
@@ -12035,17 +12702,37 @@ export const getCostBudgetsHandler = defineHandler({
     'segment_tag_2_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [12345],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [12345] }),
           ),
@@ -12055,17 +12742,37 @@ export const getCostBudgetsHandler = defineHandler({
     'segment_tag_3_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [12345],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [12345] }),
           ),
@@ -12075,6 +12782,15 @@ export const getCostBudgetsHandler = defineHandler({
     'business_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            minLength: 26,
+            maxLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -12107,20 +12823,27 @@ export const getCostBudgetsHandler = defineHandler({
         v.metadata({ examples: ['2025-05-01'] }),
       ),
     ),
-    canceled: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    canceled: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
     limit: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -12138,7 +12861,7 @@ export const getCostBudgetsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -12174,12 +12897,22 @@ export const getCostBudgetsIdHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -12219,12 +12952,22 @@ export const getMasterBusinessPhasesHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -12237,12 +12980,22 @@ export const getMasterSalesProgressionsHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -12255,12 +13008,22 @@ export const getMasterItemsHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -12269,7 +13032,7 @@ export const getMasterItemsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -12287,7 +13050,7 @@ export const getMasterItemsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 500 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 500 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -12310,12 +13073,22 @@ export const getMasterDealLineTypesHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -12329,12 +13102,22 @@ export const getMasterEmployeesHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -12343,7 +13126,7 @@ export const getMasterEmployeesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -12361,7 +13144,7 @@ export const getMasterEmployeesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 500 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 500 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -12383,12 +13166,22 @@ export const getMasterMembersHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -12397,7 +13190,7 @@ export const getMasterMembersHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -12415,7 +13208,7 @@ export const getMasterMembersHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 500 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 500 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -12437,12 +13230,22 @@ export const getMasterCustomFieldsBusinessDefinitionsHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -12455,12 +13258,22 @@ export const getPurchaseOrdersHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -12533,17 +13346,37 @@ export const getPurchaseOrdersHandler = defineHandler({
     'charge_employee_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [1001],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [1001] }),
           ),
@@ -12553,6 +13386,15 @@ export const getPurchaseOrdersHandler = defineHandler({
     'charge_member_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            maxLength: 26,
+            minLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -12565,17 +13407,37 @@ export const getPurchaseOrdersHandler = defineHandler({
     'supplier_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [1001],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [1001] }),
           ),
@@ -12585,6 +13447,15 @@ export const getPurchaseOrdersHandler = defineHandler({
     'business_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            minLength: 26,
+            maxLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -12604,8 +13475,12 @@ export const getPurchaseOrdersHandler = defineHandler({
     issued: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
     ),
     procurement_status: v.optional(
@@ -12614,20 +13489,27 @@ export const getPurchaseOrdersHandler = defineHandler({
         v.metadata({ examples: ['not_sold'] }),
       ),
     ),
-    canceled: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    canceled: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
     limit: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -12645,7 +13527,7 @@ export const getPurchaseOrdersHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -12677,7 +13559,7 @@ export const postPurchaseOrdersHandler = defineHandler({
           'payment_method_type',
           'payment_partner_id',
           'lines',
-        ].every((key) => key in input),
+        ].every((key) => Object.hasOwn(input, key)),
       ),
     ),
     PurchaseOrderRequestBaseSchema,
@@ -12696,12 +13578,22 @@ export const getPurchaseOrdersIdHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -12750,12 +13642,22 @@ export const getQuotationsHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -12828,17 +13730,37 @@ export const getQuotationsHandler = defineHandler({
     'charge_employee_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [1001],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [1001] }),
           ),
@@ -12848,6 +13770,15 @@ export const getQuotationsHandler = defineHandler({
     'charge_member_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            maxLength: 26,
+            minLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -12860,17 +13791,37 @@ export const getQuotationsHandler = defineHandler({
     'customer_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [12345],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [12345] }),
           ),
@@ -12880,6 +13831,15 @@ export const getQuotationsHandler = defineHandler({
     'business_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            minLength: 26,
+            maxLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -12895,7 +13855,13 @@ export const getQuotationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number', minimum: -999999999999, maximum: 999999999999 }),
+          v.metadata({
+            type: 'number',
+            format: 'double',
+            minimum: -999999999999,
+            maximum: 999999999999,
+            examples: [10000],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -12910,7 +13876,13 @@ export const getQuotationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number', minimum: -999999999999, maximum: 999999999999 }),
+          v.metadata({
+            type: 'number',
+            format: 'double',
+            minimum: -999999999999,
+            maximum: 999999999999,
+            examples: [500000],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -12925,7 +13897,13 @@ export const getQuotationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number', minimum: -99999.999, maximum: 99999.999 }),
+          v.metadata({
+            type: 'number',
+            format: 'double',
+            minimum: -99999.999,
+            maximum: 99999.999,
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -12940,7 +13918,13 @@ export const getQuotationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number', minimum: -99999.999, maximum: 99999.999 }),
+          v.metadata({
+            type: 'number',
+            format: 'double',
+            minimum: -99999.999,
+            maximum: 99999.999,
+            examples: [50],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -12962,20 +13946,27 @@ export const getQuotationsHandler = defineHandler({
         v.metadata({ examples: ['not_billed'] }),
       ),
     ),
-    canceled: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    canceled: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
     limit: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -12993,7 +13984,7 @@ export const getQuotationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -13018,7 +14009,9 @@ export const postQuotationsHandler = defineHandler({
     WithCompanyIdSchema,
     v.pipe(
       v.strictObject({}),
-      v.check((input) => ['quotation_date', 'customer_id', 'lines'].every((key) => key in input)),
+      v.check((input) =>
+        ['quotation_date', 'customer_id', 'lines'].every((key) => Object.hasOwn(input, key)),
+      ),
     ),
     QuotationRequestBaseSchema,
   ]),
@@ -13036,12 +14029,22 @@ export const getQuotationsIdHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -13101,12 +14104,22 @@ export const getSalesOrdersHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -13157,17 +14170,37 @@ export const getSalesOrdersHandler = defineHandler({
     'charge_employee_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [1001],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [1001] }),
           ),
@@ -13177,6 +14210,15 @@ export const getSalesOrdersHandler = defineHandler({
     'charge_member_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            maxLength: 26,
+            minLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -13189,17 +14231,37 @@ export const getSalesOrdersHandler = defineHandler({
     'customer_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [12345],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [12345] }),
           ),
@@ -13207,20 +14269,27 @@ export const getSalesOrdersHandler = defineHandler({
       ),
     ),
     sales_order_no: v.optional(v.pipe(v.string(), v.metadata({ examples: ['SO-2024-0001'] }))),
-    canceled: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    canceled: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
     limit: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -13238,7 +14307,7 @@ export const getSalesOrdersHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -13273,7 +14342,7 @@ export const postSalesOrdersHandler = defineHandler({
           'collecting_partner_id',
           'collection_method_type',
           'lines',
-        ].every((key) => key in input),
+        ].every((key) => Object.hasOwn(input, key)),
       ),
     ),
   ]),
@@ -13291,12 +14360,22 @@ export const getSalesOrdersIdHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -13370,12 +14449,22 @@ export const getDeliveriesHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -13470,17 +14559,37 @@ export const getDeliveriesHandler = defineHandler({
     'charge_employee_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [1001],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [1001] }),
           ),
@@ -13490,6 +14599,15 @@ export const getDeliveriesHandler = defineHandler({
     'charge_member_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            maxLength: 26,
+            minLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -13502,17 +14620,37 @@ export const getDeliveriesHandler = defineHandler({
     'customer_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [12345],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [12345] }),
           ),
@@ -13526,20 +14664,27 @@ export const getDeliveriesHandler = defineHandler({
         v.metadata({ examples: ['not_delivered'] }),
       ),
     ),
-    canceled: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    canceled: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
     limit: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -13557,7 +14702,7 @@ export const getDeliveriesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -13599,7 +14744,7 @@ export const postDeliveriesHandler = defineHandler({
           'collecting_partner_id',
           'collection_method_type',
           'lines',
-        ].every((key) => key in input),
+        ].every((key) => Object.hasOwn(input, key)),
       ),
     ),
     DeliveryRequestBaseSchema,
@@ -13618,12 +14763,22 @@ export const getDeliveriesIdHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -13694,12 +14849,22 @@ export const getSalesHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -13772,17 +14937,37 @@ export const getSalesHandler = defineHandler({
     'charge_employee_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [1001],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [1001] }),
           ),
@@ -13792,6 +14977,15 @@ export const getSalesHandler = defineHandler({
     'charge_member_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            maxLength: 26,
+            minLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -13804,17 +14998,37 @@ export const getSalesHandler = defineHandler({
     'customer_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [12345],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [12345] }),
           ),
@@ -13824,6 +15038,15 @@ export const getSalesHandler = defineHandler({
     'business_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            minLength: 26,
+            maxLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -13846,20 +15069,27 @@ export const getSalesHandler = defineHandler({
         v.metadata({ examples: ['not_settled'] }),
       ),
     ),
-    canceled: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    canceled: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
     limit: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -13877,7 +15107,7 @@ export const getSalesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -13923,7 +15153,7 @@ export const postSalesHandler = defineHandler({
           'collecting_partner_id',
           'collection_method_type',
           'lines',
-        ].every((key) => key in input),
+        ].every((key) => Object.hasOwn(input, key)),
       ),
     ),
     SaleRequestBaseSchema,
@@ -13942,12 +15172,22 @@ export const getSalesIdHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -14016,22 +15256,39 @@ export const getPeriodicSalesHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
-    canceled: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    canceled: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
     start_recurrence_period: v.optional(
       v.pipe(
@@ -14060,7 +15317,13 @@ export const getPeriodicSalesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: 0,
+            maximum: 2147483647,
+            examples: [0],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14077,7 +15340,13 @@ export const getPeriodicSalesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: 0,
+            maximum: 2147483647,
+            examples: [12],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14094,7 +15363,13 @@ export const getPeriodicSalesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: 0,
+            maximum: 2147483647,
+            examples: [0],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14111,7 +15386,13 @@ export const getPeriodicSalesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: 0,
+            maximum: 2147483647,
+            examples: [12],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14170,17 +15451,37 @@ export const getPeriodicSalesHandler = defineHandler({
     'customer_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [12345],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [12345] }),
           ),
@@ -14190,17 +15491,37 @@ export const getPeriodicSalesHandler = defineHandler({
     'charge_employee_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [1001],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [1001] }),
           ),
@@ -14210,6 +15531,15 @@ export const getPeriodicSalesHandler = defineHandler({
     'charge_member_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            maxLength: 26,
+            minLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -14222,17 +15552,37 @@ export const getPeriodicSalesHandler = defineHandler({
     'reporting_section_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [67890],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [67890],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [67890] }),
           ),
@@ -14242,6 +15592,15 @@ export const getPeriodicSalesHandler = defineHandler({
     'business_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            minLength: 26,
+            maxLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -14257,7 +15616,7 @@ export const getPeriodicSalesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14275,7 +15634,7 @@ export const getPeriodicSalesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14309,7 +15668,7 @@ export const postPeriodicSalesHandler = defineHandler({
           'collecting_partner_id',
           'collection_method_type',
           'lines',
-        ].every((key) => key in input),
+        ].every((key) => Object.hasOwn(input, key)),
       ),
     ),
     PeriodicSaleRequestBaseSchema,
@@ -14328,12 +15687,22 @@ export const getPeriodicSalesIdHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -14433,12 +15802,22 @@ export const getPeriodicSalesIdSalesEntriesHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -14447,7 +15826,7 @@ export const getPeriodicSalesIdSalesEntriesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14465,7 +15844,7 @@ export const getPeriodicSalesIdSalesEntriesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14501,12 +15880,22 @@ export const getSalesSchedulesHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -14541,17 +15930,37 @@ export const getSalesSchedulesHandler = defineHandler({
     'customer_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [12345],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [12345] }),
           ),
@@ -14605,17 +16014,37 @@ export const getSalesSchedulesHandler = defineHandler({
     'charge_employee_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [1001],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [1001] }),
           ),
@@ -14625,6 +16054,15 @@ export const getSalesSchedulesHandler = defineHandler({
     'charge_member_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            maxLength: 26,
+            minLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -14637,17 +16075,37 @@ export const getSalesSchedulesHandler = defineHandler({
     'reporting_section_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [67890],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [67890],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [67890] }),
           ),
@@ -14657,6 +16115,15 @@ export const getSalesSchedulesHandler = defineHandler({
     'business_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            minLength: 26,
+            maxLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -14693,7 +16160,7 @@ export const getSalesSchedulesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14711,7 +16178,7 @@ export const getSalesSchedulesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14742,12 +16209,22 @@ export const getSalesSchedulesIdHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -14766,12 +16243,22 @@ export const deleteSalesSchedulesIdHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -14806,40 +16293,77 @@ export const getOtherCostsHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
     start_amount_excluding_tax: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(-999999999999n),
-        v.maxValue(999999999999n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          maximum: 999999999999,
+          minimum: -999999999999,
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(-999999999999n),
+          v.maxValue(999999999999n),
+        ),
       ),
     ),
     end_amount_excluding_tax: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(-999999999999n),
-        v.maxValue(999999999999n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          maximum: 999999999999,
+          minimum: -999999999999,
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(-999999999999n),
+          v.maxValue(999999999999n),
+        ),
       ),
     ),
     'business_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            minLength: 26,
+            maxLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -14850,13 +16374,20 @@ export const getOtherCostsHandler = defineHandler({
       ),
     ),
     other_cost_no: v.optional(v.pipe(v.string(), v.metadata({ examples: ['OC-2024-0001'] }))),
-    canceled: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    canceled: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
     start_last_updated_date: v.optional(
       v.pipe(
@@ -14907,7 +16438,7 @@ export const getOtherCostsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -14925,7 +16456,7 @@ export const getOtherCostsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -15005,12 +16536,22 @@ export const getOtherCostsIdHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -15098,12 +16639,22 @@ export const getProcurementsHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -15176,17 +16727,37 @@ export const getProcurementsHandler = defineHandler({
     'charge_employee_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [1001],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [1001] }),
           ),
@@ -15196,6 +16767,15 @@ export const getProcurementsHandler = defineHandler({
     'charge_member_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            maxLength: 26,
+            minLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -15208,17 +16788,37 @@ export const getProcurementsHandler = defineHandler({
     'supplier_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [1001],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [1001] }),
           ),
@@ -15228,6 +16828,15 @@ export const getProcurementsHandler = defineHandler({
     'business_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            minLength: 26,
+            maxLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -15244,20 +16853,27 @@ export const getProcurementsHandler = defineHandler({
         v.metadata({ examples: ['not_settled'] }),
       ),
     ),
-    canceled: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    canceled: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
     limit: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -15275,7 +16891,7 @@ export const getProcurementsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -15308,7 +16924,7 @@ export const postProcurementsHandler = defineHandler({
           'payment_method_type',
           'payment_partner_id',
           'lines',
-        ].every((key) => key in input),
+        ].every((key) => Object.hasOwn(input, key)),
       ),
     ),
     ProcurementRequestBaseSchema,
@@ -15327,12 +16943,22 @@ export const getProcurementsIdHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -15378,12 +17004,22 @@ export const getAdvanceReceiptsHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),
@@ -15462,17 +17098,37 @@ export const getAdvanceReceiptsHandler = defineHandler({
     'customer_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [12345],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [12345],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [12345] }),
           ),
@@ -15482,17 +17138,37 @@ export const getAdvanceReceiptsHandler = defineHandler({
     'charge_employee_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'integer',
+            format: 'int64',
+            minimum: 1,
+            maximum: 9223372036854776000,
+            examples: [1001],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 9223372036854776000,
+                examples: [1001],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [1001] }),
           ),
@@ -15502,6 +17178,15 @@ export const getAdvanceReceiptsHandler = defineHandler({
     'charge_member_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            maxLength: 26,
+            minLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -15514,6 +17199,15 @@ export const getAdvanceReceiptsHandler = defineHandler({
     'business_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            minLength: 26,
+            maxLength: 26,
+            examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -15535,20 +17229,27 @@ export const getAdvanceReceiptsHandler = defineHandler({
         v.metadata({ examples: ['not_settled'] }),
       ),
     ),
-    canceled: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    canceled: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
     limit: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -15566,7 +17267,7 @@ export const getAdvanceReceiptsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -15603,7 +17304,7 @@ export const postAdvanceReceiptsHandler = defineHandler({
           'collects_on',
           'customer_id',
           'lines',
-        ].every((key) => key in input),
+        ].every((key) => Object.hasOwn(input, key)),
       ),
     ),
     AdvanceReceiptRequestBaseSchema,
@@ -15622,12 +17323,22 @@ export const getAdvanceReceiptsIdHandler = defineHandler({
     company_id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(9223372036854775808n),
+        v.metadata({
+          type: 'integer',
+          format: 'int64',
+          minimum: 1,
+          maximum: 9223372036854776000,
+          examples: [1],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
       ),
       v.metadata({ examples: [1] }),
     ),

@@ -194,7 +194,7 @@ export const advanceReceiptsHandler = new Hono()
                 'collects_on',
                 'customer_id',
                 'lines',
-              ].every((key) => key in val),
+              ].every((key) => Object.hasOwn(val, key)),
             ),
         ),
         AdvanceReceiptRequestBaseSchema,

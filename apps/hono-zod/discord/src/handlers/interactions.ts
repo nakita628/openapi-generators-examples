@@ -108,7 +108,16 @@ export const interactionsHandler = new Hono().post(
                                 name_localizations: z
                                   .preprocess(
                                     (val) => (val === 'null' ? null : val),
-                                    z.record(z.string(), z.string().min(1).max(100)).nullable(),
+                                    z
+                                      .looseObject({})
+                                      .refine((val) => Object.keys(val).length <= 34)
+                                      .refine((val) =>
+                                        Object.values(val).every(
+                                          (value) =>
+                                            z.string().min(1).max(100).safeParse(value).success,
+                                        ),
+                                      )
+                                      .nullable(),
                                   )
                                   .exactOptional(),
                                 value: z.coerce
@@ -144,7 +153,16 @@ export const interactionsHandler = new Hono().post(
                                 name_localizations: z
                                   .preprocess(
                                     (val) => (val === 'null' ? null : val),
-                                    z.record(z.string(), z.string().min(1).max(100)).nullable(),
+                                    z
+                                      .looseObject({})
+                                      .refine((val) => Object.keys(val).length <= 34)
+                                      .refine((val) =>
+                                        Object.values(val).every(
+                                          (value) =>
+                                            z.string().min(1).max(100).safeParse(value).success,
+                                        ),
+                                      )
+                                      .nullable(),
                                   )
                                   .exactOptional(),
                                 value: z.preprocess(
@@ -185,7 +203,16 @@ export const interactionsHandler = new Hono().post(
                                 name_localizations: z
                                   .preprocess(
                                     (val) => (val === 'null' ? null : val),
-                                    z.record(z.string(), z.string().min(1).max(100)).nullable(),
+                                    z
+                                      .looseObject({})
+                                      .refine((val) => Object.keys(val).length <= 34)
+                                      .refine((val) =>
+                                        Object.values(val).every(
+                                          (value) =>
+                                            z.string().min(1).max(100).safeParse(value).success,
+                                        ),
+                                      )
+                                      .nullable(),
                                   )
                                   .exactOptional(),
                                 value: z.string().max(6000),

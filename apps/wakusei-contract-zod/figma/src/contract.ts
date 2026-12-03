@@ -1810,7 +1810,7 @@ export const contract = {
             .meta({ description: 'An array of errors.' })
             .exactOptional(),
         })
-        .refine((val) => ['links_created'].every((key) => key in val)),
+        .refine((val) => ['links_created'].every((key) => Object.hasOwn(val, key))),
     ),
   deleteV1FilesFileKeyDevResourcesDevResourceId: oc
     .route({

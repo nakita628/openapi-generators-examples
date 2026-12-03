@@ -13,7 +13,13 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  Type.String({
+                    description:
+                      'The target size of the list of recommended tracks. For seeds with unusually small pools or when highly restrictive filtering is applied, it may be impossible to generate the requested number of recommended tracks. Debugging information for such cases is available in the response. Default: 20\\. Minimum: 1\\. Maximum: 100.\n',
+                    examples: ['10'],
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                    default: '20',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -60,7 +66,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -79,7 +89,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -98,7 +112,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -117,7 +135,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -136,7 +158,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -155,7 +181,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -172,7 +202,11 @@ export const recommendationsHandler = new Hono()
         min_duration_ms: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              Type.String({
+                description:
+                  'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+                pattern: '^-?(?:0|[1-9]\\d*)$',
+              }),
               (value) => Number.isSafeInteger(Number(value)),
               () => 'must be a safe integer',
             ),
@@ -183,7 +217,11 @@ export const recommendationsHandler = new Hono()
         max_duration_ms: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              Type.String({
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+                pattern: '^-?(?:0|[1-9]\\d*)$',
+              }),
               (value) => Number.isSafeInteger(Number(value)),
               () => 'must be a safe integer',
             ),
@@ -194,7 +232,10 @@ export const recommendationsHandler = new Hono()
         target_duration_ms: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              Type.String({
+                description: 'Target duration of the track (ms)',
+                pattern: '^-?(?:0|[1-9]\\d*)$',
+              }),
               (value) => Number.isSafeInteger(Number(value)),
               () => 'must be a safe integer',
             ),
@@ -207,7 +248,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -226,7 +271,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -245,7 +294,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -264,7 +317,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -283,7 +340,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -302,7 +363,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -321,7 +386,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -340,7 +409,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -359,7 +432,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -378,7 +455,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -397,7 +478,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -416,7 +501,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -433,7 +522,11 @@ export const recommendationsHandler = new Hono()
         min_loudness: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                description:
+                  'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -444,7 +537,11 @@ export const recommendationsHandler = new Hono()
         max_loudness: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -455,7 +552,11 @@ export const recommendationsHandler = new Hono()
         target_loudness: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                description:
+                  'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -468,7 +569,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -487,7 +592,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -506,7 +615,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -525,7 +638,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -544,7 +661,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -563,7 +684,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -582,7 +707,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -601,7 +730,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -620,7 +753,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -637,7 +774,11 @@ export const recommendationsHandler = new Hono()
         min_tempo: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                description:
+                  'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -648,7 +789,11 @@ export const recommendationsHandler = new Hono()
         max_tempo: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -659,7 +804,10 @@ export const recommendationsHandler = new Hono()
         target_tempo: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                description: 'Target tempo (BPM)',
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -671,7 +819,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({
+                  description:
+                    'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -685,7 +837,11 @@ export const recommendationsHandler = new Hono()
         max_time_signature: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              Type.String({
+                description:
+                  'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+                pattern: '^-?(?:0|[1-9]\\d*)$',
+              }),
               (value) => Number.isSafeInteger(Number(value)),
               () => 'must be a safe integer',
             ),
@@ -696,7 +852,11 @@ export const recommendationsHandler = new Hono()
         target_time_signature: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              Type.String({
+                description:
+                  'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+                pattern: '^-?(?:0|[1-9]\\d*)$',
+              }),
               (value) => Number.isSafeInteger(Number(value)),
               () => 'must be a safe integer',
             ),
@@ -709,7 +869,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -728,7 +892,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),
@@ -747,7 +915,11 @@ export const recommendationsHandler = new Hono()
             Type.Refine(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  Type.String({
+                    description:
+                      'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                  }),
                   (value) => Number.isFinite(Number(value)),
                   () => 'must be a finite number',
                 ),

@@ -7711,9 +7711,9 @@ export const ActivityLogSchema = type({
     .describe('The user who performed the action.'),
   action: type({
     type: type('string').describe('The type of the action.'),
-    details: type('unknown | null').describe(
-      'Metadata of the action. Each action type supports its own metadata attributes.',
-    ),
+    details: type(type({}))
+      .or('null')
+      .describe('Metadata of the action. Each action type supports its own metadata attributes.'),
   }).describe('The task or activity the actor performed.'),
   entity: type(
     type(

@@ -1381,7 +1381,7 @@ export const SetVariableModeActionSchema = v.pipe(
       variableCollectionId: v.optional(v.nullable(v.string())),
       variableModeId: v.optional(v.nullable(v.string())),
     }),
-    v.check((input) => ['variableId', 'variableMode'].every((key) => key in input)),
+    v.check((input) => ['variableId', 'variableMode'].every((key) => Object.hasOwn(input, key))),
   ),
   v.description('Sets a variable to a specific mode.'),
 )
@@ -2692,7 +2692,7 @@ export const TextPathPropertiesTraitSchema = v.pipe(
       v.description('Map from ID to TextPathTypeStyle for looking up style overrides.'),
     ),
   }),
-  v.check((input) => ['textPathStartData'].every((key) => key in input)),
+  v.check((input) => ['textPathStartData'].every((key) => Object.hasOwn(input, key))),
 )
 
 export type TextPathPropertiesTrait = v.InferOutput<typeof TextPathPropertiesTraitSchema>
@@ -4321,7 +4321,7 @@ export const ActivityLogSchema = v.pipe(
       v.object({
         type: v.pipe(v.string(), v.description('The type of the action.')),
         details: v.pipe(
-          v.nullable(v.any()),
+          v.nullable(v.looseObject({})),
           v.description(
             'Metadata of the action. Each action type supports its own metadata attributes.',
           ),
@@ -6770,7 +6770,7 @@ export const PutDevResourcesResponseResponse = {
             ),
           ),
         }),
-        v.check((input) => ['links_created'].every((key) => key in input)),
+        v.check((input) => ['links_created'].every((key) => Object.hasOwn(input, key))),
       ),
     },
   },
@@ -7262,13 +7262,20 @@ export const getV1FilesFileKeyHandler = defineHandler({
     ),
     geometry: v.optional(v.string()),
     plugin_data: v.optional(v.string()),
-    branch_data: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    branch_data: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
   }),
   response: v.object({
@@ -7444,53 +7451,95 @@ export const getV1ImagesFileKeyHandler = defineHandler({
       ),
     ),
     format: v.optional(v.picklist(['jpg', 'png', 'svg', 'pdf']), 'png'),
-    svg_outline_text: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    svg_outline_text: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'true',
       ),
-      'true',
+      v.metadata({ default: true }),
     ),
-    svg_include_id: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    svg_include_id: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
-    svg_include_node_id: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    svg_include_node_id: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
-    svg_simplify_stroke: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    svg_simplify_stroke: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'true',
       ),
-      'true',
+      v.metadata({ default: true }),
     ),
-    contents_only: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    contents_only: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'true',
       ),
-      'true',
+      v.metadata({ default: true }),
     ),
-    use_absolute_bounds: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    use_absolute_bounds: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
   }),
   response: v.object({
@@ -7712,13 +7761,20 @@ export const getV1ProjectsProjectIdMetaHandler = defineHandler({
 export const getV1ProjectsProjectIdFilesHandler = defineHandler({
   param: v.object({ project_id: v.string() }),
   query: v.object({
-    branch_data: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    branch_data: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
   }),
   response: v.object({
@@ -7811,8 +7867,12 @@ export const getV1FilesFileKeyCommentsHandler = defineHandler({
     v.object({
       as_md: v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
     }),
   ),
@@ -8455,7 +8515,7 @@ export const putV1DevResourcesHandler = defineHandler({
         ),
       ),
     }),
-    v.check((input) => ['links_created'].every((key) => key in input)),
+    v.check((input) => ['links_created'].every((key) => Object.hasOwn(input, key))),
   ),
 })
 
@@ -8798,13 +8858,20 @@ export const getV2FoldersFolderIdFoldersHandler = defineHandler({
 export const getV2FoldersFolderIdFilesHandler = defineHandler({
   param: v.object({ folder_id: v.string() }),
   query: v.object({
-    branch_data: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    branch_data: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
   }),
   response: v.object({
@@ -8992,7 +9059,7 @@ export const putV2WebhooksWebhookIdHandler = defineHandler({
         ),
       ),
     }),
-    v.check((input) => ['team_id'].every((key) => key in input)),
+    v.check((input) => ['team_id'].every((key) => Object.hasOwn(input, key))),
   ),
   response: WebhookV2Schema,
 })

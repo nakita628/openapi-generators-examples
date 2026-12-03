@@ -11,11 +11,15 @@ export const paymentNoticesHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         payment_notice_number: v.optional(
           v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255)),
@@ -96,11 +100,15 @@ export const paymentNoticesHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -128,11 +136,15 @@ export const paymentNoticesHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),

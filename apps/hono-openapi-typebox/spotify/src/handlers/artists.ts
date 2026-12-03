@@ -149,7 +149,13 @@ export const artistsHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '5' }),
+                    Type.String({
+                      description:
+                        'The maximum number of items to return. Default: 5. Minimum: 1. Maximum: 10.\n',
+                      examples: ['5'],
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                      default: '5',
+                    }),
                     (value) => Number.isSafeInteger(Number(value)),
                     () => 'must be a safe integer',
                   ),
@@ -166,7 +172,13 @@ export const artistsHandler = new Hono()
           offset: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+                Type.String({
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: ['5'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                  default: '0',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),

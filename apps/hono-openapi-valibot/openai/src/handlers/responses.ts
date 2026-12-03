@@ -101,8 +101,12 @@ export const responsesHandler = new Hono()
           ),
           stream: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           starting_after: v.pipe(
             v.string(),
@@ -114,8 +118,12 @@ export const responsesHandler = new Hono()
           ),
           include_obfuscation: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         }),
       ),
@@ -333,8 +341,12 @@ export const responsesHandler = new Hono()
           ),
           stream: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           starting_after: v.pipe(
             v.string(),
@@ -346,8 +358,12 @@ export const responsesHandler = new Hono()
           ),
           include_obfuscation: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         }),
       ),
@@ -358,6 +374,10 @@ export const responsesHandler = new Hono()
         v.object({
           'openai-beta': v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', enum: ['responses_multi_agent=v1'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('responses_multi_agent=v1')),
           ),
@@ -410,6 +430,10 @@ export const responsesHandler = new Hono()
         v.object({
           'openai-beta': v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', enum: ['responses_multi_agent=v1'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('responses_multi_agent=v1')),
           ),
@@ -453,6 +477,10 @@ export const responsesHandler = new Hono()
         v.object({
           'openai-beta': v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', enum: ['responses_multi_agent=v1'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('responses_multi_agent=v1')),
           ),
@@ -488,6 +516,10 @@ export const responsesHandler = new Hono()
         v.object({
           'openai-beta': v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', enum: ['responses_multi_agent=v1'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('responses_multi_agent=v1')),
           ),
@@ -551,6 +583,10 @@ export const responsesHandler = new Hono()
         v.object({
           'openai-beta': v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', enum: ['responses_multi_agent=v1'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('responses_multi_agent=v1')),
           ),
@@ -586,6 +622,10 @@ export const responsesHandler = new Hono()
         v.object({
           'openai-beta': v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', enum: ['responses_multi_agent=v1'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('responses_multi_agent=v1')),
           ),

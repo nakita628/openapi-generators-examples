@@ -42,7 +42,20 @@ export const getVaults = os
             )
             return Object.keys(out).length > 0 ? out : val
           },
-          z.record(z.string(), z.string().min(0).max(512)),
+          z
+            .looseObject({})
+            .refine((val) => Object.keys(val).length >= 0)
+            .refine((val) => Object.keys(val).length <= 16)
+            .refine(
+              (val) =>
+                Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(val).every((key) => Array.from(key).length <= 64),
+            )
+            .refine((val) =>
+              Object.values(val).every(
+                (value) => z.string().min(0).max(512).safeParse(value).success,
+              ),
+            ),
         )
         .exactOptional(),
       status: VaultStatusFilterParamSchema.exactOptional(),
@@ -94,7 +107,17 @@ export const postVaultsVaultId = os
     z.object({
       vault_id: z.string().min(0).max(1048576),
       metadata: z
-        .record(z.string(), z.string().min(0).max(512))
+        .looseObject({})
+        .refine((val) => Object.keys(val).length >= 0)
+        .refine((val) => Object.keys(val).length <= 16)
+        .refine(
+          (val) =>
+            Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(val).every((key) => Array.from(key).length <= 64),
+        )
+        .refine((val) =>
+          Object.values(val).every((value) => z.string().min(0).max(512).safeParse(value).success),
+        )
         .meta({
           description:
             'Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
@@ -158,7 +181,20 @@ export const getVaultsVaultIdCredentials = os
             )
             return Object.keys(out).length > 0 ? out : val
           },
-          z.record(z.string(), z.string().min(0).max(512)),
+          z
+            .looseObject({})
+            .refine((val) => Object.keys(val).length >= 0)
+            .refine((val) => Object.keys(val).length <= 16)
+            .refine(
+              (val) =>
+                Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(val).every((key) => Array.from(key).length <= 64),
+            )
+            .refine((val) =>
+              Object.values(val).every(
+                (value) => z.string().min(0).max(512).safeParse(value).success,
+              ),
+            ),
         )
         .exactOptional(),
       status: VaultStatusFilterParamSchema.exactOptional(),
@@ -191,7 +227,17 @@ export const postVaultsVaultIdCredentials = os
         }),
       auth: CreateVaultCredentialAuthParamSchema,
       metadata: z
-        .record(z.string(), z.string().min(0).max(512))
+        .looseObject({})
+        .refine((val) => Object.keys(val).length >= 0)
+        .refine((val) => Object.keys(val).length <= 16)
+        .refine(
+          (val) =>
+            Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(val).every((key) => Array.from(key).length <= 64),
+        )
+        .refine((val) =>
+          Object.values(val).every((value) => z.string().min(0).max(512).safeParse(value).success),
+        )
         .meta({
           description:
             'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.',
@@ -237,7 +283,17 @@ export const postVaultsVaultIdCredentialsCredentialId = os
       credential_id: z.string().min(0).max(1048576),
       auth: RotateVaultCredentialAuthParamSchema.exactOptional(),
       metadata: z
-        .record(z.string(), z.string().min(0).max(512))
+        .looseObject({})
+        .refine((val) => Object.keys(val).length >= 0)
+        .refine((val) => Object.keys(val).length <= 16)
+        .refine(
+          (val) =>
+            Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(val).every((key) => Array.from(key).length <= 64),
+        )
+        .refine((val) =>
+          Object.values(val).every((value) => z.string().min(0).max(512).safeParse(value).success),
+        )
         .meta({
           description:
             'Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',

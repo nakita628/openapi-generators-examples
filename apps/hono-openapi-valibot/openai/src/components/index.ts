@@ -166,11 +166,11 @@ export const AssignedRoleDetailsSchema = v.pipe(
         v.description('Identifier of the actor who created the role.'),
       ),
       created_by_user_obj: v.pipe(
-        v.union([v.any(), v.null()]),
+        v.union([v.looseObject({}), v.null()]),
         v.description('User details for the actor that created the role, when available.'),
       ),
       metadata: v.pipe(
-        v.union([v.any(), v.null()]),
+        v.union([v.looseObject({}), v.null()]),
         v.description('Arbitrary metadata stored on the role.'),
       ),
       assignment_sources: v.pipe(
@@ -264,7 +264,7 @@ export type AssistantToolsFileSearch = v.InferOutput<typeof AssistantToolsFileSe
 
 export const FunctionParametersSchema = v.pipe(
   v.pipe(
-    v.any(),
+    v.looseObject({}),
     v.description(
       'The parameters the functions accepts, described as a JSON Schema object. See the [guide](https://developers.openai.com/api/docs/guides/function-calling) for examples, and the [JSON Schema reference](https://json-schema.org/understanding-json-schema/) for documentation about the format.\n\nOmitting `parameters` defines a function with an empty parameter list.',
     ),
@@ -370,7 +370,7 @@ export type ResponseFormatJsonObject = v.InferOutput<typeof ResponseFormatJsonOb
 
 export const ResponseFormatJsonSchemaSchemaSchema = v.pipe(
   v.pipe(
-    v.any(),
+    v.looseObject({}),
     v.description(
       'The schema for the response format, described as a JSON Schema object.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
     ),
@@ -2885,22 +2885,13 @@ export type OciExternalStorageProviderResponse = v.InferOutput<
 
 export const ProviderSchema = v.pipe(
   v.union([
-    v.intersect([
-      AwsExternalStorageProviderResponseSchema,
-      v.object({ type: v.literal('AwsExternalStorageProviderResponse') }),
-    ]),
+    v.intersect([AwsExternalStorageProviderResponseSchema, v.object({ type: v.literal('aws') })]),
     v.intersect([
       AzureExternalStorageProviderResponseSchema,
-      v.object({ type: v.literal('AzureExternalStorageProviderResponse') }),
+      v.object({ type: v.literal('azure') }),
     ]),
-    v.intersect([
-      GcpExternalStorageProviderResponseSchema,
-      v.object({ type: v.literal('GcpExternalStorageProviderResponse') }),
-    ]),
-    v.intersect([
-      OciExternalStorageProviderResponseSchema,
-      v.object({ type: v.literal('OciExternalStorageProviderResponse') }),
-    ]),
+    v.intersect([GcpExternalStorageProviderResponseSchema, v.object({ type: v.literal('gcp') })]),
+    v.intersect([OciExternalStorageProviderResponseSchema, v.object({ type: v.literal('oci') })]),
   ]),
   v.metadata({ ref: 'provider' }),
 )
@@ -4322,7 +4313,7 @@ export const ChatCompletionAllowedToolsSchema = v.pipe(
       tools: v.pipe(
         v.array(
           v.pipe(
-            v.any(),
+            v.looseObject({}),
             v.description('A tool definition that the model should be allowed to call.\n'),
           ),
         ),
@@ -4471,11 +4462,11 @@ export const ChatCompletionMessageToolCallsSchema = v.pipe(
       v.union([
         v.intersect([
           ChatCompletionMessageToolCallSchema,
-          v.object({ type: v.literal('ChatCompletionMessageToolCall') }),
+          v.object({ type: v.literal('function') }),
         ]),
         v.intersect([
           ChatCompletionMessageCustomToolCallSchema,
-          v.object({ type: v.literal('ChatCompletionMessageCustomToolCall') }),
+          v.object({ type: v.literal('custom') }),
         ]),
       ]),
     ),
@@ -4846,11 +4837,11 @@ export const ChatCompletionModerationSchema = v.pipe(
         v.union([
           v.intersect([
             ChatCompletionModerationResultsSchema,
-            v.object({ type: v.literal('ChatCompletionModerationResults') }),
+            v.object({ type: v.literal('moderation_results') }),
           ]),
           v.intersect([
             ChatCompletionModerationErrorSchema,
-            v.object({ type: v.literal('ChatCompletionModerationError') }),
+            v.object({ type: v.literal('error') }),
           ]),
         ]),
         v.description('Moderation for the request input.'),
@@ -4859,11 +4850,11 @@ export const ChatCompletionModerationSchema = v.pipe(
         v.union([
           v.intersect([
             ChatCompletionModerationResultsSchema,
-            v.object({ type: v.literal('ChatCompletionModerationResults') }),
+            v.object({ type: v.literal('moderation_results') }),
           ]),
           v.intersect([
             ChatCompletionModerationErrorSchema,
-            v.object({ type: v.literal('ChatCompletionModerationError') }),
+            v.object({ type: v.literal('error') }),
           ]),
         ]),
         v.description('Moderation for the generated output.'),
@@ -5219,11 +5210,11 @@ export const ChatCompletionRequestAssistantMessageContentPartSchema = v.pipe(
   v.union([
     v.intersect([
       ChatCompletionRequestMessageContentPartTextSchema,
-      v.object({ type: v.literal('ChatCompletionRequestMessageContentPartText') }),
+      v.object({ type: v.literal('text') }),
     ]),
     v.intersect([
       ChatCompletionRequestMessageContentPartRefusalSchema,
-      v.object({ type: v.literal('ChatCompletionRequestMessageContentPartRefusal') }),
+      v.object({ type: v.literal('refusal') }),
     ]),
   ]),
   v.metadata({ ref: 'ChatCompletionRequestAssistantMessageContentPart' }),
@@ -5626,27 +5617,21 @@ export const ChatCompletionRequestMessageSchema = v.pipe(
   v.union([
     v.intersect([
       ChatCompletionRequestDeveloperMessageSchema,
-      v.object({ role: v.literal('ChatCompletionRequestDeveloperMessage') }),
+      v.object({ role: v.literal('developer') }),
     ]),
     v.intersect([
       ChatCompletionRequestSystemMessageSchema,
-      v.object({ role: v.literal('ChatCompletionRequestSystemMessage') }),
+      v.object({ role: v.literal('system') }),
     ]),
-    v.intersect([
-      ChatCompletionRequestUserMessageSchema,
-      v.object({ role: v.literal('ChatCompletionRequestUserMessage') }),
-    ]),
+    v.intersect([ChatCompletionRequestUserMessageSchema, v.object({ role: v.literal('user') })]),
     v.intersect([
       ChatCompletionRequestAssistantMessageSchema,
-      v.object({ role: v.literal('ChatCompletionRequestAssistantMessage') }),
+      v.object({ role: v.literal('assistant') }),
     ]),
-    v.intersect([
-      ChatCompletionRequestToolMessageSchema,
-      v.object({ role: v.literal('ChatCompletionRequestToolMessage') }),
-    ]),
+    v.intersect([ChatCompletionRequestToolMessageSchema, v.object({ role: v.literal('tool') })]),
     v.intersect([
       ChatCompletionRequestFunctionMessageSchema,
-      v.object({ role: v.literal('ChatCompletionRequestFunctionMessage') }),
+      v.object({ role: v.literal('function') }),
     ]),
   ]),
   v.metadata({ ref: 'ChatCompletionRequestMessage' }),
@@ -5843,13 +5828,10 @@ export type StaticChunkingStrategyRequestParam = v.InferOutput<
 export const ChunkingStrategyRequestParamSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([
-        AutoChunkingStrategyRequestParamSchema,
-        v.object({ type: v.literal('AutoChunkingStrategyRequestParam') }),
-      ]),
+      v.intersect([AutoChunkingStrategyRequestParamSchema, v.object({ type: v.literal('auto') })]),
       v.intersect([
         StaticChunkingStrategyRequestParamSchema,
-        v.object({ type: v.literal('StaticChunkingStrategyRequestParam') }),
+        v.object({ type: v.literal('static') }),
       ]),
     ]),
     v.description(
@@ -5992,11 +5974,11 @@ export const AutoCodeInterpreterToolParamSchema = v.pipe(
           v.union([
             v.intersect([
               ContainerNetworkPolicyDisabledParamSchema,
-              v.object({ type: v.literal('ContainerNetworkPolicyDisabledParam') }),
+              v.object({ type: v.literal('disabled') }),
             ]),
             v.intersect([
               ContainerNetworkPolicyAllowlistParamSchema,
-              v.object({ type: v.literal('ContainerNetworkPolicyAllowlistParam') }),
+              v.object({ type: v.literal('allowlist') }),
             ]),
           ]),
           v.description('Network access policy for the container.'),
@@ -6115,13 +6097,10 @@ export const CodeInterpreterToolCallSchema = v.pipe(
         v.pipe(
           v.array(
             v.union([
-              v.intersect([
-                CodeInterpreterOutputLogsSchema,
-                v.object({ type: v.literal('CodeInterpreterOutputLogs') }),
-              ]),
+              v.intersect([CodeInterpreterOutputLogsSchema, v.object({ type: v.literal('logs') })]),
               v.intersect([
                 CodeInterpreterOutputImageSchema,
-                v.object({ type: v.literal('CodeInterpreterOutputImage') }),
+                v.object({ type: v.literal('image') }),
               ]),
             ]),
           ),
@@ -6196,11 +6175,11 @@ export const CompoundFilterSchema: v.GenericSchema<CompoundFilterType> = v.pipe(
           v.union([
             v.intersect([
               ComparisonFilterSchema,
-              v.object({ type: v.literal('ComparisonFilter') }),
+              v.object({ type: v.picklist(['eq', 'ne', 'gt', 'gte', 'lt', 'lte', 'in', 'nin']) }),
             ]),
             v.intersect([
               v.lazy(() => CompoundFilterSchema),
-              v.object({ type: v.literal('CompoundFilter') }),
+              v.object({ type: v.picklist(['and', 'or']) }),
             ]),
           ]),
         ),
@@ -6480,15 +6459,15 @@ export type WaitParam = v.InferOutput<typeof WaitParamSchema>
 
 export const ComputerActionSchema = v.pipe(
   v.union([
-    v.intersect([ClickParamSchema, v.object({ type: v.literal('ClickParam') })]),
-    v.intersect([DoubleClickActionSchema, v.object({ type: v.literal('DoubleClickAction') })]),
-    v.intersect([DragParamSchema, v.object({ type: v.literal('DragParam') })]),
-    v.intersect([KeyPressActionSchema, v.object({ type: v.literal('KeyPressAction') })]),
-    v.intersect([MoveParamSchema, v.object({ type: v.literal('MoveParam') })]),
-    v.intersect([ScreenshotParamSchema, v.object({ type: v.literal('ScreenshotParam') })]),
-    v.intersect([ScrollParamSchema, v.object({ type: v.literal('ScrollParam') })]),
-    v.intersect([TypeParamSchema, v.object({ type: v.literal('TypeParam') })]),
-    v.intersect([WaitParamSchema, v.object({ type: v.literal('WaitParam') })]),
+    v.intersect([ClickParamSchema, v.object({ type: v.literal('click') })]),
+    v.intersect([DoubleClickActionSchema, v.object({ type: v.literal('double_click') })]),
+    v.intersect([DragParamSchema, v.object({ type: v.literal('drag') })]),
+    v.intersect([KeyPressActionSchema, v.object({ type: v.literal('keypress') })]),
+    v.intersect([MoveParamSchema, v.object({ type: v.literal('move') })]),
+    v.intersect([ScreenshotParamSchema, v.object({ type: v.literal('screenshot') })]),
+    v.intersect([ScrollParamSchema, v.object({ type: v.literal('scroll') })]),
+    v.intersect([TypeParamSchema, v.object({ type: v.literal('type') })]),
+    v.intersect([WaitParamSchema, v.object({ type: v.literal('wait') })]),
   ]),
   v.metadata({ ref: 'ComputerAction' }),
 )
@@ -6654,7 +6633,7 @@ export const ComputerToolCallOutputResourceSchema = v.pipe(
           v.pipe(v.string(), v.description('The identifier of the actor that created the item.\n')),
         ),
       }),
-      v.check((input) => ['id'].every((key) => key in input)),
+      v.check((input) => ['id'].every((key) => Object.hasOwn(input, key))),
     ),
   ]),
   v.metadata({ ref: 'ComputerToolCallOutputResource' }),
@@ -6919,9 +6898,9 @@ export type InputFileContent = v.InferOutput<typeof InputFileContentSchema>
 
 export const InputContentSchema = v.pipe(
   v.union([
-    v.intersect([InputTextContentSchema, v.object({ type: v.literal('InputTextContent') })]),
-    v.intersect([InputImageContentSchema, v.object({ type: v.literal('InputImageContent') })]),
-    v.intersect([InputFileContentSchema, v.object({ type: v.literal('InputFileContent') })]),
+    v.intersect([InputTextContentSchema, v.object({ type: v.literal('input_text') })]),
+    v.intersect([InputImageContentSchema, v.object({ type: v.literal('input_image') })]),
+    v.intersect([InputFileContentSchema, v.object({ type: v.literal('input_file') })]),
   ]),
   v.metadata({ ref: 'InputContent' }),
 )
@@ -7027,13 +7006,13 @@ export type FilePath = v.InferOutput<typeof FilePathSchema>
 export const AnnotationSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([FileCitationBodySchema, v.object({ type: v.literal('FileCitationBody') })]),
-      v.intersect([UrlCitationBodySchema, v.object({ type: v.literal('UrlCitationBody') })]),
+      v.intersect([FileCitationBodySchema, v.object({ type: v.literal('file_citation') })]),
+      v.intersect([UrlCitationBodySchema, v.object({ type: v.literal('url_citation') })]),
       v.intersect([
         ContainerFileCitationBodySchema,
-        v.object({ type: v.literal('ContainerFileCitationBody') }),
+        v.object({ type: v.literal('container_file_citation') }),
       ]),
-      v.intersect([FilePathSchema, v.object({ type: v.literal('FilePath') })]),
+      v.intersect([FilePathSchema, v.object({ type: v.literal('file_path') })]),
     ]),
     v.description('An annotation that applies to a span of output text.'),
   ),
@@ -7126,12 +7105,9 @@ export type ReasoningTextContent = v.InferOutput<typeof ReasoningTextContentSche
 
 export const OutputContentSchema = v.pipe(
   v.union([
-    v.intersect([OutputTextContentSchema, v.object({ type: v.literal('OutputTextContent') })]),
-    v.intersect([RefusalContentSchema, v.object({ type: v.literal('RefusalContent') })]),
-    v.intersect([
-      ReasoningTextContentSchema,
-      v.object({ type: v.literal('ReasoningTextContent') }),
-    ]),
+    v.intersect([OutputTextContentSchema, v.object({ type: v.literal('output_text') })]),
+    v.intersect([RefusalContentSchema, v.object({ type: v.literal('refusal') })]),
+    v.intersect([ReasoningTextContentSchema, v.object({ type: v.literal('reasoning_text') })]),
   ]),
   v.metadata({ ref: 'OutputContent' }),
 )
@@ -7266,36 +7242,24 @@ export const MessageSchema = v.pipe(
         v.array(
           v.pipe(
             v.union([
-              v.intersect([
-                InputTextContentSchema,
-                v.object({ type: v.literal('InputTextContent') }),
-              ]),
-              v.intersect([
-                OutputTextContentSchema,
-                v.object({ type: v.literal('OutputTextContent') }),
-              ]),
-              v.intersect([TextContentSchema, v.object({ type: v.literal('TextContent') })]),
+              v.intersect([InputTextContentSchema, v.object({ type: v.literal('input_text') })]),
+              v.intersect([OutputTextContentSchema, v.object({ type: v.literal('output_text') })]),
+              v.intersect([TextContentSchema, v.object({ type: v.literal('text') })]),
               v.intersect([
                 SummaryTextContentSchema,
-                v.object({ type: v.literal('SummaryTextContent') }),
+                v.object({ type: v.literal('summary_text') }),
               ]),
               v.intersect([
                 ReasoningTextContentSchema,
-                v.object({ type: v.literal('ReasoningTextContent') }),
+                v.object({ type: v.literal('reasoning_text') }),
               ]),
-              v.intersect([RefusalContentSchema, v.object({ type: v.literal('RefusalContent') })]),
-              v.intersect([
-                InputImageContentSchema,
-                v.object({ type: v.literal('InputImageContent') }),
-              ]),
+              v.intersect([RefusalContentSchema, v.object({ type: v.literal('refusal') })]),
+              v.intersect([InputImageContentSchema, v.object({ type: v.literal('input_image') })]),
               v.intersect([
                 ComputerScreenshotContentSchema,
-                v.object({ type: v.literal('ComputerScreenshotContent') }),
+                v.object({ type: v.literal('computer_screenshot') }),
               ]),
-              v.intersect([
-                InputFileContentSchema,
-                v.object({ type: v.literal('InputFileContent') }),
-              ]),
+              v.intersect([InputFileContentSchema, v.object({ type: v.literal('input_file') })]),
             ]),
             v.description('A content part that makes up an input or output item.'),
           ),
@@ -7344,14 +7308,8 @@ export type ProgramToolCallCaller = v.InferOutput<typeof ProgramToolCallCallerSc
 export const ToolCallCallerSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([
-        DirectToolCallCallerSchema,
-        v.object({ type: v.literal('DirectToolCallCaller') }),
-      ]),
-      v.intersect([
-        ProgramToolCallCallerSchema,
-        v.object({ type: v.literal('ProgramToolCallCaller') }),
-      ]),
+      v.intersect([DirectToolCallCallerSchema, v.object({ type: v.literal('direct') })]),
+      v.intersect([ProgramToolCallCallerSchema, v.object({ type: v.literal('program') })]),
     ]),
     v.description('The execution context that produced this tool call.'),
   ),
@@ -7463,14 +7421,8 @@ export type ProgramToolCallCallerParam = v.InferOutput<typeof ProgramToolCallCal
 export const ToolCallCallerParamSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([
-        DirectToolCallCallerParamSchema,
-        v.object({ type: v.literal('DirectToolCallCallerParam') }),
-      ]),
-      v.intersect([
-        ProgramToolCallCallerParamSchema,
-        v.object({ type: v.literal('ProgramToolCallCallerParam') }),
-      ]),
+      v.intersect([DirectToolCallCallerParamSchema, v.object({ type: v.literal('direct') })]),
+      v.intersect([ProgramToolCallCallerParamSchema, v.object({ type: v.literal('program') })]),
     ]),
     v.description('The execution context that produced this tool call.'),
   ),
@@ -7481,9 +7433,9 @@ export type ToolCallCallerParam = v.InferOutput<typeof ToolCallCallerParamSchema
 
 export const FunctionAndCustomToolCallOutputSchema = v.pipe(
   v.union([
-    v.intersect([InputTextContentSchema, v.object({ type: v.literal('InputTextContent') })]),
-    v.intersect([InputImageContentSchema, v.object({ type: v.literal('InputImageContent') })]),
-    v.intersect([InputFileContentSchema, v.object({ type: v.literal('InputFileContent') })]),
+    v.intersect([InputTextContentSchema, v.object({ type: v.literal('input_text') })]),
+    v.intersect([InputImageContentSchema, v.object({ type: v.literal('input_image') })]),
+    v.intersect([InputFileContentSchema, v.object({ type: v.literal('input_file') })]),
   ]),
   v.metadata({ ref: 'FunctionAndCustomToolCallOutput' }),
 )
@@ -7583,9 +7535,19 @@ export type FunctionToolCallOutputResource = v.InferOutput<
 export const VectorStoreFileAttributesSchema = v.pipe(
   v.union([
     v.pipe(
-      v.record(
-        v.string(),
-        v.union([v.pipe(v.string(), v.maxCodePoints(512)), v.number(), v.boolean()]),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length <= 16),
+        v.check((input) => Object.keys(input).every((key) => Array.from(key).length <= 64)),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) =>
+              v.safeParse(
+                v.union([v.pipe(v.string(), v.maxCodePoints(512)), v.number(), v.boolean()]),
+                value,
+              ).success,
+          ),
+        ),
       ),
       v.description(
         'Set of 16 key-value pairs that can be attached to an object. This can be\nuseful for storing additional information about the object in a structured\nformat, and querying for objects via API or the dashboard. Keys are strings\nwith a maximum length of 64 characters. Values are strings with a maximum\nlength of 512 characters, booleans, or numbers.\n',
@@ -7755,18 +7717,12 @@ export const WebSearchToolCallSchema = v.pipe(
       action: v.optional(
         v.pipe(
           v.union([
-            v.intersect([
-              WebSearchActionSearchSchema,
-              v.object({ type: v.literal('WebSearchActionSearch') }),
-            ]),
+            v.intersect([WebSearchActionSearchSchema, v.object({ type: v.literal('search') })]),
             v.intersect([
               WebSearchActionOpenPageSchema,
-              v.object({ type: v.literal('WebSearchActionOpenPage') }),
+              v.object({ type: v.literal('open_page') }),
             ]),
-            v.intersect([
-              WebSearchActionFindSchema,
-              v.object({ type: v.literal('WebSearchActionFind') }),
-            ]),
+            v.intersect([WebSearchActionFindSchema, v.object({ type: v.literal('find_in_page') })]),
           ]),
           v.description(
             'An object describing the specific action taken in this web search call.\nIncludes details on how the model used the web (search, open_page, find_in_page).\n',
@@ -8769,11 +8725,11 @@ export const ContainerAutoParamSchema = v.pipe(
         v.union([
           v.intersect([
             ContainerNetworkPolicyDisabledParamSchema,
-            v.object({ type: v.literal('ContainerNetworkPolicyDisabledParam') }),
+            v.object({ type: v.literal('disabled') }),
           ]),
           v.intersect([
             ContainerNetworkPolicyAllowlistParamSchema,
-            v.object({ type: v.literal('ContainerNetworkPolicyAllowlistParam') }),
+            v.object({ type: v.literal('allowlist') }),
           ]),
         ]),
         v.description('Network access policy for the container.'),
@@ -8786,12 +8742,9 @@ export const ContainerAutoParamSchema = v.pipe(
             v.union([
               v.intersect([
                 SkillReferenceParamSchema,
-                v.object({ type: v.literal('SkillReferenceParam') }),
+                v.object({ type: v.literal('skill_reference') }),
               ]),
-              v.intersect([
-                InlineSkillParamSchema,
-                v.object({ type: v.literal('InlineSkillParam') }),
-              ]),
+              v.intersect([InlineSkillParamSchema, v.object({ type: v.literal('inline') })]),
             ]),
           ),
           v.maxLength(200),
@@ -8865,15 +8818,12 @@ export const FunctionShellToolParamSchema = v.pipe(
           v.union([
             v.intersect([
               ContainerAutoParamSchema,
-              v.object({ type: v.literal('ContainerAutoParam') }),
+              v.object({ type: v.literal('container_auto') }),
             ]),
-            v.intersect([
-              LocalEnvironmentParamSchema,
-              v.object({ type: v.literal('LocalEnvironmentParam') }),
-            ]),
+            v.intersect([LocalEnvironmentParamSchema, v.object({ type: v.literal('local') })]),
             v.intersect([
               ContainerReferenceParamSchema,
-              v.object({ type: v.literal('ContainerReferenceParam') }),
+              v.object({ type: v.literal('container_reference') }),
             ]),
           ]),
           v.null(),
@@ -8966,14 +8916,8 @@ export const CustomToolParamSchema = v.pipe(
       format: v.optional(
         v.pipe(
           v.union([
-            v.intersect([
-              CustomTextFormatParamSchema,
-              v.object({ type: v.literal('CustomTextFormatParam') }),
-            ]),
-            v.intersect([
-              CustomGrammarFormatParamSchema,
-              v.object({ type: v.literal('CustomGrammarFormatParam') }),
-            ]),
+            v.intersect([CustomTextFormatParamSchema, v.object({ type: v.literal('text') })]),
+            v.intersect([CustomGrammarFormatParamSchema, v.object({ type: v.literal('grammar') })]),
           ]),
           v.description('The input format for the custom tool. Default is unconstrained text.'),
         ),
@@ -9087,14 +9031,8 @@ export const NamespaceToolParamSchema = v.pipe(
           v.array(
             v.pipe(
               v.union([
-                v.intersect([
-                  FunctionToolParamSchema,
-                  v.object({ type: v.literal('FunctionToolParam') }),
-                ]),
-                v.intersect([
-                  CustomToolParamSchema,
-                  v.object({ type: v.literal('CustomToolParam') }),
-                ]),
+                v.intersect([FunctionToolParamSchema, v.object({ type: v.literal('function') })]),
+                v.intersect([CustomToolParamSchema, v.object({ type: v.literal('custom') })]),
               ]),
               v.description('A function or custom tool that belongs to a namespace.'),
             ),
@@ -9285,46 +9223,34 @@ export type ApplyPatchToolParam = v.InferOutput<typeof ApplyPatchToolParamSchema
 export const ToolSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([FunctionToolSchema, v.object({ type: v.literal('FunctionTool') })]),
-      v.intersect([FileSearchToolSchema, v.object({ type: v.literal('FileSearchTool') })]),
-      v.intersect([ComputerToolSchema, v.object({ type: v.literal('ComputerTool') })]),
+      v.intersect([FunctionToolSchema, v.object({ type: v.literal('function') })]),
+      v.intersect([FileSearchToolSchema, v.object({ type: v.literal('file_search') })]),
+      v.intersect([ComputerToolSchema, v.object({ type: v.literal('computer') })]),
       v.intersect([
         ComputerUsePreviewToolSchema,
-        v.object({ type: v.literal('ComputerUsePreviewTool') }),
+        v.object({ type: v.literal('computer_use_preview') }),
       ]),
-      v.intersect([WebSearchToolSchema, v.object({ type: v.literal('WebSearchTool') })]),
-      v.intersect([MCPToolSchema, v.object({ type: v.literal('MCPTool') })]),
       v.intersect([
-        CodeInterpreterToolSchema,
-        v.object({ type: v.literal('CodeInterpreterTool') }),
+        WebSearchToolSchema,
+        v.object({ type: v.picklist(['web_search', 'web_search_2025_08_26']) }),
       ]),
+      v.intersect([MCPToolSchema, v.object({ type: v.literal('mcp') })]),
+      v.intersect([CodeInterpreterToolSchema, v.object({ type: v.literal('code_interpreter') })]),
       v.intersect([
         ProgrammaticToolCallingParamSchema,
-        v.object({ type: v.literal('ProgrammaticToolCallingParam') }),
+        v.object({ type: v.literal('programmatic_tool_calling') }),
       ]),
-      v.intersect([ImageGenToolSchema, v.object({ type: v.literal('ImageGenTool') })]),
-      v.intersect([
-        LocalShellToolParamSchema,
-        v.object({ type: v.literal('LocalShellToolParam') }),
-      ]),
-      v.intersect([
-        FunctionShellToolParamSchema,
-        v.object({ type: v.literal('FunctionShellToolParam') }),
-      ]),
-      v.intersect([CustomToolParamSchema, v.object({ type: v.literal('CustomToolParam') })]),
-      v.intersect([NamespaceToolParamSchema, v.object({ type: v.literal('NamespaceToolParam') })]),
-      v.intersect([
-        ToolSearchToolParamSchema,
-        v.object({ type: v.literal('ToolSearchToolParam') }),
-      ]),
+      v.intersect([ImageGenToolSchema, v.object({ type: v.literal('image_generation') })]),
+      v.intersect([LocalShellToolParamSchema, v.object({ type: v.literal('local_shell') })]),
+      v.intersect([FunctionShellToolParamSchema, v.object({ type: v.literal('shell') })]),
+      v.intersect([CustomToolParamSchema, v.object({ type: v.literal('custom') })]),
+      v.intersect([NamespaceToolParamSchema, v.object({ type: v.literal('namespace') })]),
+      v.intersect([ToolSearchToolParamSchema, v.object({ type: v.literal('tool_search') })]),
       v.intersect([
         WebSearchPreviewToolSchema,
-        v.object({ type: v.literal('WebSearchPreviewTool') }),
+        v.object({ type: v.picklist(['web_search_preview', 'web_search_preview_2025_03_11']) }),
       ]),
-      v.intersect([
-        ApplyPatchToolParamSchema,
-        v.object({ type: v.literal('ApplyPatchToolParam') }),
-      ]),
+      v.intersect([ApplyPatchToolParamSchema, v.object({ type: v.literal('apply_patch') })]),
     ]),
     v.description('A tool that can be used to generate a response.\n'),
   ),
@@ -9479,13 +9405,10 @@ export const ResponseConfigurationUpdateSchema = v.pipe(
           v.object({
             format: v.pipe(
               v.union([
-                v.intersect([
-                  ResponseFormatTextSchema,
-                  v.object({ type: v.literal('ResponseFormatText') }),
-                ]),
+                v.intersect([ResponseFormatTextSchema, v.object({ type: v.literal('text') })]),
                 v.intersect([
                   TextResponseFormatJsonSchemaSchema,
-                  v.object({ type: v.literal('TextResponseFormatJsonSchema') }),
+                  v.object({ type: v.literal('json_schema') }),
                 ]),
               ]),
               v.description(
@@ -9719,7 +9642,7 @@ export const LocalShellToolCallOutputSchema = v.pipe(
           ]),
         ),
       }),
-      v.check((input) => ['call_id'].every((key) => key in input)),
+      v.check((input) => ['call_id'].every((key) => Object.hasOwn(input, key))),
     ),
     v.description('The output of a local shell tool call.\n'),
   ),
@@ -9830,13 +9753,10 @@ export const FunctionShellCallSchema = v.pipe(
       ),
       environment: v.union([
         v.union([
-          v.intersect([
-            LocalEnvironmentResourceSchema,
-            v.object({ type: v.literal('LocalEnvironmentResource') }),
-          ]),
+          v.intersect([LocalEnvironmentResourceSchema, v.object({ type: v.literal('local') })]),
           v.intersect([
             ContainerReferenceResourceSchema,
-            v.object({ type: v.literal('ContainerReferenceResource') }),
+            v.object({ type: v.literal('container_reference') }),
           ]),
         ]),
         v.null(),
@@ -9908,11 +9828,11 @@ export const FunctionShellCallOutputContentSchema = v.pipe(
         v.union([
           v.intersect([
             FunctionShellCallOutputTimeoutOutcomeSchema,
-            v.object({ type: v.literal('FunctionShellCallOutputTimeoutOutcome') }),
+            v.object({ type: v.literal('timeout') }),
           ]),
           v.intersect([
             FunctionShellCallOutputExitOutcomeSchema,
-            v.object({ type: v.literal('FunctionShellCallOutputExitOutcome') }),
+            v.object({ type: v.literal('exit') }),
           ]),
         ]),
         v.description(
@@ -10087,15 +10007,15 @@ export const ApplyPatchToolCallSchema = v.pipe(
         v.union([
           v.intersect([
             ApplyPatchCreateFileOperationSchema,
-            v.object({ type: v.literal('ApplyPatchCreateFileOperation') }),
+            v.object({ type: v.literal('create_file') }),
           ]),
           v.intersect([
             ApplyPatchDeleteFileOperationSchema,
-            v.object({ type: v.literal('ApplyPatchDeleteFileOperation') }),
+            v.object({ type: v.literal('delete_file') }),
           ]),
           v.intersect([
             ApplyPatchUpdateFileOperationSchema,
-            v.object({ type: v.literal('ApplyPatchUpdateFileOperation') }),
+            v.object({ type: v.literal('update_file') }),
           ]),
         ]),
         v.description(
@@ -10270,7 +10190,7 @@ export const MCPApprovalResponseResourceSchema = v.pipe(
           ]),
         ),
       }),
-      v.check((input) => ['request_id'].every((key) => key in input)),
+      v.check((input) => ['request_id'].every((key) => Object.hasOwn(input, key))),
     ),
     v.description('A response to an MCP approval request.\n'),
   ),
@@ -10313,12 +10233,12 @@ export type HTTPError = v.InferOutput<typeof HTTPErrorSchema>
 
 export const MCPToolCallErrorSchema = v.pipe(
   v.union([
-    v.intersect([MCPProtocolErrorSchema, v.object({ type: v.literal('MCPProtocolError') })]),
+    v.intersect([MCPProtocolErrorSchema, v.object({ type: v.literal('mcp_protocol_error') })]),
     v.intersect([
       MCPToolExecutionErrorSchema,
-      v.object({ type: v.literal('MCPToolExecutionError') }),
+      v.object({ type: v.literal('mcp_tool_execution_error') }),
     ]),
-    v.intersect([HTTPErrorSchema, v.object({ type: v.literal('HTTPError') })]),
+    v.intersect([HTTPErrorSchema, v.object({ type: v.literal('http_error') })]),
   ]),
   v.metadata({ ref: 'MCPToolCallError' }),
 )
@@ -10469,7 +10389,7 @@ export type CustomToolCallOutput = v.InferOutput<typeof CustomToolCallOutputSche
 export const ConversationItemSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([MessageSchema, v.object({ type: v.literal('Message') })]),
+      v.intersect([MessageSchema, v.object({ type: v.literal('message') })]),
       v.intersect([
         FunctionToolCallResourceSchema,
         v.object({ type: v.literal('FunctionToolCallResource') }),
@@ -10478,55 +10398,58 @@ export const ConversationItemSchema = v.pipe(
         FunctionToolCallOutputResourceSchema,
         v.object({ type: v.literal('FunctionToolCallOutputResource') }),
       ]),
-      v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('FileSearchToolCall') })]),
-      v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('WebSearchToolCall') })]),
-      v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('ImageGenToolCall') })]),
-      v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('ComputerToolCall') })]),
+      v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('file_search_call') })]),
+      v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
+      v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('image_generation_call') })]),
+      v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
       v.intersect([
         ComputerToolCallOutputResourceSchema,
         v.object({ type: v.literal('ComputerToolCallOutputResource') }),
       ]),
-      v.intersect([ToolSearchCallSchema, v.object({ type: v.literal('ToolSearchCall') })]),
-      v.intersect([ToolSearchOutputSchema, v.object({ type: v.literal('ToolSearchOutput') })]),
-      v.intersect([AdditionalToolsSchema, v.object({ type: v.literal('AdditionalTools') })]),
+      v.intersect([ToolSearchCallSchema, v.object({ type: v.literal('tool_search_call') })]),
+      v.intersect([ToolSearchOutputSchema, v.object({ type: v.literal('tool_search_output') })]),
+      v.intersect([AdditionalToolsSchema, v.object({ type: v.literal('additional_tools') })]),
       v.intersect([
         ResponseConfigurationUpdateSchema,
-        v.object({ type: v.literal('ResponseConfigurationUpdate') }),
+        v.object({ type: v.literal('configuration_update') }),
       ]),
-      v.intersect([ReasoningItemSchema, v.object({ type: v.literal('ReasoningItem') })]),
-      v.intersect([ProgramSchema, v.object({ type: v.literal('Program') })]),
-      v.intersect([ProgramOutputSchema, v.object({ type: v.literal('ProgramOutput') })]),
-      v.intersect([CompactionBodySchema, v.object({ type: v.literal('CompactionBody') })]),
+      v.intersect([ReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
+      v.intersect([ProgramSchema, v.object({ type: v.literal('program') })]),
+      v.intersect([ProgramOutputSchema, v.object({ type: v.literal('program_output') })]),
+      v.intersect([CompactionBodySchema, v.object({ type: v.literal('compaction') })]),
       v.intersect([
         CodeInterpreterToolCallSchema,
-        v.object({ type: v.literal('CodeInterpreterToolCall') }),
+        v.object({ type: v.literal('code_interpreter_call') }),
       ]),
-      v.intersect([LocalShellToolCallSchema, v.object({ type: v.literal('LocalShellToolCall') })]),
+      v.intersect([LocalShellToolCallSchema, v.object({ type: v.literal('local_shell_call') })]),
       v.intersect([
         LocalShellToolCallOutputSchema,
-        v.object({ type: v.literal('LocalShellToolCallOutput') }),
+        v.object({ type: v.literal('local_shell_call_output') }),
       ]),
-      v.intersect([FunctionShellCallSchema, v.object({ type: v.literal('FunctionShellCall') })]),
+      v.intersect([FunctionShellCallSchema, v.object({ type: v.literal('shell_call') })]),
       v.intersect([
         FunctionShellCallOutputSchema,
-        v.object({ type: v.literal('FunctionShellCallOutput') }),
+        v.object({ type: v.literal('shell_call_output') }),
       ]),
-      v.intersect([ApplyPatchToolCallSchema, v.object({ type: v.literal('ApplyPatchToolCall') })]),
+      v.intersect([ApplyPatchToolCallSchema, v.object({ type: v.literal('apply_patch_call') })]),
       v.intersect([
         ApplyPatchToolCallOutputSchema,
-        v.object({ type: v.literal('ApplyPatchToolCallOutput') }),
+        v.object({ type: v.literal('apply_patch_call_output') }),
       ]),
-      v.intersect([MCPListToolsSchema, v.object({ type: v.literal('MCPListTools') })]),
-      v.intersect([MCPApprovalRequestSchema, v.object({ type: v.literal('MCPApprovalRequest') })]),
+      v.intersect([MCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
+      v.intersect([
+        MCPApprovalRequestSchema,
+        v.object({ type: v.literal('mcp_approval_request') }),
+      ]),
       v.intersect([
         MCPApprovalResponseResourceSchema,
-        v.object({ type: v.literal('MCPApprovalResponseResource') }),
+        v.object({ type: v.literal('mcp_approval_response') }),
       ]),
-      v.intersect([MCPToolCallSchema, v.object({ type: v.literal('MCPToolCall') })]),
-      v.intersect([CustomToolCallSchema, v.object({ type: v.literal('CustomToolCall') })]),
+      v.intersect([MCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
+      v.intersect([CustomToolCallSchema, v.object({ type: v.literal('custom_tool_call') })]),
       v.intersect([
         CustomToolCallOutputSchema,
-        v.object({ type: v.literal('CustomToolCallOutput') }),
+        v.object({ type: v.literal('custom_tool_call_output') }),
       ]),
     ]),
     v.description(
@@ -11492,17 +11415,14 @@ export const CreateChatCompletionRequestSchema = v.pipe(
       response_format: v.optional(
         v.pipe(
           v.union([
-            v.intersect([
-              ResponseFormatTextSchema,
-              v.object({ type: v.literal('ResponseFormatText') }),
-            ]),
+            v.intersect([ResponseFormatTextSchema, v.object({ type: v.literal('text') })]),
             v.intersect([
               ResponseFormatJsonSchemaSchema,
-              v.object({ type: v.literal('ResponseFormatJsonSchema') }),
+              v.object({ type: v.literal('json_schema') }),
             ]),
             v.intersect([
               ResponseFormatJsonObjectSchema,
-              v.object({ type: v.literal('ResponseFormatJsonObject') }),
+              v.object({ type: v.literal('json_object') }),
             ]),
           ]),
           v.description(
@@ -12022,12 +11942,9 @@ export const CreateContainerBodySchema = v.pipe(
           v.union([
             v.intersect([
               SkillReferenceParamSchema,
-              v.object({ type: v.literal('SkillReferenceParam') }),
+              v.object({ type: v.literal('skill_reference') }),
             ]),
-            v.intersect([
-              InlineSkillParamSchema,
-              v.object({ type: v.literal('InlineSkillParam') }),
-            ]),
+            v.intersect([InlineSkillParamSchema, v.object({ type: v.literal('inline') })]),
           ]),
         ),
         v.description('An optional list of skills referenced by id or inline data.'),
@@ -12044,11 +11961,11 @@ export const CreateContainerBodySchema = v.pipe(
         v.union([
           v.intersect([
             ContainerNetworkPolicyDisabledParamSchema,
-            v.object({ type: v.literal('ContainerNetworkPolicyDisabledParam') }),
+            v.object({ type: v.literal('disabled') }),
           ]),
           v.intersect([
             ContainerNetworkPolicyAllowlistParamSchema,
-            v.object({ type: v.literal('ContainerNetworkPolicyAllowlistParam') }),
+            v.object({ type: v.literal('allowlist') }),
           ]),
         ]),
         v.description('Network access policy for the container.'),
@@ -12423,7 +12340,7 @@ export const EvalJsonlFileContentSourceSchema = v.pipe(
       v.description('The type of jsonl source. Always `file_content`.'),
     ),
     content: v.pipe(
-      v.array(v.object({ item: v.any(), sample: v.optional(v.any()) })),
+      v.array(v.object({ item: v.looseObject({}), sample: v.optional(v.looseObject({})) })),
       v.description('The content of the jsonl file.'),
     ),
   }),
@@ -12614,7 +12531,7 @@ export const CreateEvalCustomDataSourceConfigSchema = v.pipe(
         v.description('The type of data source. Always `custom`.'),
       ),
       item_schema: v.pipe(
-        v.any(),
+        v.looseObject({}),
         v.description('The json schema for each row in the data source.'),
         v.metadata({
           examples: [
@@ -12727,7 +12644,7 @@ export const CreateEvalLogsDataSourceConfigSchema = v.pipe(
       ),
       metadata: v.optional(
         v.pipe(
-          v.any(),
+          v.looseObject({}),
           v.description('Metadata filters for the logs data source.'),
           v.metadata({ examples: ['{\n  "use_case": "customer_support_agent"\n}\n'] }),
         ),
@@ -12753,7 +12670,7 @@ export const CreateEvalStoredCompletionsDataSourceConfigSchema = v.pipe(
       ),
       metadata: v.optional(
         v.pipe(
-          v.any(),
+          v.looseObject({}),
           v.description('Metadata filters for the stored completions data source.'),
           v.metadata({ examples: ['{\n  "use_case": "customer_support_agent"\n}\n'] }),
         ),
@@ -13010,15 +12927,12 @@ export type CreateEvalRequest = v.InferOutput<typeof CreateEvalRequestSchema>
 export const TextResponseFormatConfigurationSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([ResponseFormatTextSchema, v.object({ type: v.literal('ResponseFormatText') })]),
+      v.intersect([ResponseFormatTextSchema, v.object({ type: v.literal('text') })]),
       v.intersect([
         TextResponseFormatJsonSchemaSchema,
-        v.object({ type: v.literal('TextResponseFormatJsonSchema') }),
+        v.object({ type: v.literal('json_schema') }),
       ]),
-      v.intersect([
-        ResponseFormatJsonObjectSchema,
-        v.object({ type: v.literal('ResponseFormatJsonObject') }),
-      ]),
+      v.intersect([ResponseFormatJsonObjectSchema, v.object({ type: v.literal('json_object') })]),
     ]),
     v.description(
       'An object specifying the format that the model must output.\n\nConfiguring `{ "type": "json_schema" }` enables Structured Outputs,\nwhich ensures the model will match your supplied JSON schema. Learn more in the\n[Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs).\n\nThe default format is `{ "type": "text" }` with no additional options.\n\n**Not recommended for gpt-4o and newer models:**\n\nSetting to `{ "type": "json_object" }` enables the older JSON mode, which\nensures the message the model generates is valid JSON. Using `json_schema`\nis preferred for models that support it.\n',
@@ -13508,18 +13422,36 @@ export const GraderMultiSchema = v.pipe(
         v.description('The object type, which is always `multi`.'),
       ),
       name: v.pipe(v.string(), v.description('The name of the grader.')),
-      graders: v.record(
-        v.string(),
-        v.union([
-          v.intersect([GraderStringCheckSchema, v.object({ type: v.literal('string_check') })]),
-          v.intersect([
-            GraderTextSimilaritySchema,
-            v.object({ type: v.literal('text_similarity') }),
-          ]),
-          v.intersect([GraderPythonSchema, v.object({ type: v.literal('python') })]),
-          v.intersect([GraderScoreModelSchema, v.object({ type: v.literal('score_model') })]),
-          v.intersect([GraderLabelModelSchema, v.object({ type: v.literal('label_model') })]),
-        ]),
+      graders: v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 1),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) =>
+              v.safeParse(
+                v.union([
+                  v.intersect([
+                    GraderStringCheckSchema,
+                    v.object({ type: v.literal('string_check') }),
+                  ]),
+                  v.intersect([
+                    GraderTextSimilaritySchema,
+                    v.object({ type: v.literal('text_similarity') }),
+                  ]),
+                  v.intersect([GraderPythonSchema, v.object({ type: v.literal('python') })]),
+                  v.intersect([
+                    GraderScoreModelSchema,
+                    v.object({ type: v.literal('score_model') }),
+                  ]),
+                  v.intersect([
+                    GraderLabelModelSchema,
+                    v.object({ type: v.literal('label_model') }),
+                  ]),
+                ]),
+                value,
+              ).success,
+          ),
+        ),
       ),
       calculate_output: v.pipe(
         v.string(),
@@ -14788,7 +14720,7 @@ export const ToolChoiceAllowedSchema = v.pipe(
       tools: v.pipe(
         v.array(
           v.pipe(
-            v.any(),
+            v.looseObject({}),
             v.description('A tool definition that the model should be allowed to call.\n'),
           ),
         ),
@@ -15254,8 +15186,8 @@ export type InputMessage = v.InferOutput<typeof InputMessageSchema>
 
 export const OutputMessageContentSchema = v.pipe(
   v.union([
-    v.intersect([OutputTextContentSchema, v.object({ type: v.literal('OutputTextContent') })]),
-    v.intersect([RefusalContentSchema, v.object({ type: v.literal('RefusalContent') })]),
+    v.intersect([OutputTextContentSchema, v.object({ type: v.literal('output_text') })]),
+    v.intersect([RefusalContentSchema, v.object({ type: v.literal('refusal') })]),
   ]),
   v.metadata({ ref: 'OutputMessageContent' }),
 )
@@ -15536,15 +15468,15 @@ export const FunctionCallOutputItemParamSchema = v.pipe(
                 v.union([
                   v.intersect([
                     InputTextContentParamSchema,
-                    v.object({ type: v.literal('InputTextContentParam') }),
+                    v.object({ type: v.literal('input_text') }),
                   ]),
                   v.intersect([
                     InputImageContentParamAutoParamSchema,
-                    v.object({ type: v.literal('InputImageContentParamAutoParam') }),
+                    v.object({ type: v.literal('input_image') }),
                   ]),
                   v.intersect([
                     InputFileContentParamSchema,
-                    v.object({ type: v.literal('InputFileContentParam') }),
+                    v.object({ type: v.literal('input_file') }),
                   ]),
                 ]),
                 v.description('A piece of message content, such as text, an image, or a file.'),
@@ -15744,12 +15676,9 @@ export const ToolSearchOutputNamespaceToolParamSchema = v.pipe(
               v.union([
                 v.intersect([
                   ToolSearchOutputFunctionToolParamSchema,
-                  v.object({ type: v.literal('ToolSearchOutputFunctionToolParam') }),
+                  v.object({ type: v.literal('function') }),
                 ]),
-                v.intersect([
-                  CustomToolParamSchema,
-                  v.object({ type: v.literal('CustomToolParam') }),
-                ]),
+                v.intersect([CustomToolParamSchema, v.object({ type: v.literal('custom') })]),
               ]),
               v.description('A function or custom tool loaded into a namespace by tool search.'),
             ),
@@ -15771,49 +15700,37 @@ export type ToolSearchOutputNamespaceToolParam = v.InferOutput<
 export const ToolSearchOutputToolSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([FunctionToolSchema, v.object({ type: v.literal('FunctionTool') })]),
-      v.intersect([FileSearchToolSchema, v.object({ type: v.literal('FileSearchTool') })]),
-      v.intersect([ComputerToolSchema, v.object({ type: v.literal('ComputerTool') })]),
+      v.intersect([FunctionToolSchema, v.object({ type: v.literal('function') })]),
+      v.intersect([FileSearchToolSchema, v.object({ type: v.literal('file_search') })]),
+      v.intersect([ComputerToolSchema, v.object({ type: v.literal('computer') })]),
       v.intersect([
         ComputerUsePreviewToolSchema,
-        v.object({ type: v.literal('ComputerUsePreviewTool') }),
+        v.object({ type: v.literal('computer_use_preview') }),
       ]),
-      v.intersect([WebSearchToolSchema, v.object({ type: v.literal('WebSearchTool') })]),
-      v.intersect([MCPToolSchema, v.object({ type: v.literal('MCPTool') })]),
       v.intersect([
-        CodeInterpreterToolSchema,
-        v.object({ type: v.literal('CodeInterpreterTool') }),
+        WebSearchToolSchema,
+        v.object({ type: v.picklist(['web_search', 'web_search_2025_08_26']) }),
       ]),
+      v.intersect([MCPToolSchema, v.object({ type: v.literal('mcp') })]),
+      v.intersect([CodeInterpreterToolSchema, v.object({ type: v.literal('code_interpreter') })]),
       v.intersect([
         ProgrammaticToolCallingParamSchema,
-        v.object({ type: v.literal('ProgrammaticToolCallingParam') }),
+        v.object({ type: v.literal('programmatic_tool_calling') }),
       ]),
-      v.intersect([ImageGenToolSchema, v.object({ type: v.literal('ImageGenTool') })]),
-      v.intersect([
-        LocalShellToolParamSchema,
-        v.object({ type: v.literal('LocalShellToolParam') }),
-      ]),
-      v.intersect([
-        FunctionShellToolParamSchema,
-        v.object({ type: v.literal('FunctionShellToolParam') }),
-      ]),
-      v.intersect([CustomToolParamSchema, v.object({ type: v.literal('CustomToolParam') })]),
+      v.intersect([ImageGenToolSchema, v.object({ type: v.literal('image_generation') })]),
+      v.intersect([LocalShellToolParamSchema, v.object({ type: v.literal('local_shell') })]),
+      v.intersect([FunctionShellToolParamSchema, v.object({ type: v.literal('shell') })]),
+      v.intersect([CustomToolParamSchema, v.object({ type: v.literal('custom') })]),
       v.intersect([
         ToolSearchOutputNamespaceToolParamSchema,
-        v.object({ type: v.literal('ToolSearchOutputNamespaceToolParam') }),
+        v.object({ type: v.literal('namespace') }),
       ]),
-      v.intersect([
-        ToolSearchToolParamSchema,
-        v.object({ type: v.literal('ToolSearchToolParam') }),
-      ]),
+      v.intersect([ToolSearchToolParamSchema, v.object({ type: v.literal('tool_search') })]),
       v.intersect([
         WebSearchPreviewToolSchema,
-        v.object({ type: v.literal('WebSearchPreviewTool') }),
+        v.object({ type: v.picklist(['web_search_preview', 'web_search_preview_2025_03_11']) }),
       ]),
-      v.intersect([
-        ApplyPatchToolParamSchema,
-        v.object({ type: v.literal('ApplyPatchToolParam') }),
-      ]),
+      v.intersect([ApplyPatchToolParamSchema, v.object({ type: v.literal('apply_patch') })]),
     ]),
     v.description('A tool definition returned by a tool search output.\n'),
   ),
@@ -15939,13 +15856,10 @@ export const ResponseConfigurationUpdateItemParamSchema = v.pipe(
           v.object({
             format: v.pipe(
               v.union([
-                v.intersect([
-                  ResponseFormatTextSchema,
-                  v.object({ type: v.literal('ResponseFormatText') }),
-                ]),
+                v.intersect([ResponseFormatTextSchema, v.object({ type: v.literal('text') })]),
                 v.intersect([
                   TextResponseFormatJsonSchemaSchema,
-                  v.object({ type: v.literal('TextResponseFormatJsonSchema') }),
+                  v.object({ type: v.literal('json_schema') }),
                 ]),
               ]),
               v.description(
@@ -16097,13 +16011,10 @@ export const FunctionShellCallItemParamSchema = v.pipe(
         v.union([
           v.pipe(
             v.union([
-              v.intersect([
-                LocalEnvironmentParamSchema,
-                v.object({ type: v.literal('LocalEnvironmentParam') }),
-              ]),
+              v.intersect([LocalEnvironmentParamSchema, v.object({ type: v.literal('local') })]),
               v.intersect([
                 ContainerReferenceParamSchema,
-                v.object({ type: v.literal('ContainerReferenceParam') }),
+                v.object({ type: v.literal('container_reference') }),
               ]),
             ]),
             v.description('The environment to execute the shell commands in.'),
@@ -16162,11 +16073,11 @@ export const FunctionShellCallOutputOutcomeParamSchema = v.pipe(
     v.union([
       v.intersect([
         FunctionShellCallOutputTimeoutOutcomeParamSchema,
-        v.object({ type: v.literal('FunctionShellCallOutputTimeoutOutcomeParam') }),
+        v.object({ type: v.literal('timeout') }),
       ]),
       v.intersect([
         FunctionShellCallOutputExitOutcomeParamSchema,
-        v.object({ type: v.literal('FunctionShellCallOutputExitOutcomeParam') }),
+        v.object({ type: v.literal('exit') }),
       ]),
     ]),
     v.description('The exit or timeout outcome associated with this shell call.'),
@@ -16357,15 +16268,15 @@ export const ApplyPatchOperationParamSchema = v.pipe(
     v.union([
       v.intersect([
         ApplyPatchCreateFileOperationParamSchema,
-        v.object({ type: v.literal('ApplyPatchCreateFileOperationParam') }),
+        v.object({ type: v.literal('create_file') }),
       ]),
       v.intersect([
         ApplyPatchDeleteFileOperationParamSchema,
-        v.object({ type: v.literal('ApplyPatchDeleteFileOperationParam') }),
+        v.object({ type: v.literal('delete_file') }),
       ]),
       v.intersect([
         ApplyPatchUpdateFileOperationParamSchema,
-        v.object({ type: v.literal('ApplyPatchUpdateFileOperationParam') }),
+        v.object({ type: v.literal('update_file') }),
       ]),
     ]),
     v.description(
@@ -16528,7 +16439,7 @@ export const MCPApprovalResponseSchema = v.pipe(
           ]),
         ),
       }),
-      v.check((input) => ['request_id'].every((key) => key in input)),
+      v.check((input) => ['request_id'].every((key) => Object.hasOwn(input, key))),
     ),
     v.description('A response to an MCP approval request.\n'),
   ),
@@ -16542,77 +16453,74 @@ export const ItemSchema = v.pipe(
     v.union([
       v.intersect([InputMessageSchema, v.object({ type: v.literal('InputMessage') })]),
       v.intersect([OutputMessageSchema, v.object({ type: v.literal('OutputMessage') })]),
-      v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('FileSearchToolCall') })]),
-      v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('ComputerToolCall') })]),
+      v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('file_search_call') })]),
+      v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
       v.intersect([
         ComputerCallOutputItemParamSchema,
-        v.object({ type: v.literal('ComputerCallOutputItemParam') }),
+        v.object({ type: v.literal('computer_call_output') }),
       ]),
-      v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('WebSearchToolCall') })]),
-      v.intersect([FunctionToolCallSchema, v.object({ type: v.literal('FunctionToolCall') })]),
+      v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
+      v.intersect([FunctionToolCallSchema, v.object({ type: v.literal('function_call') })]),
       v.intersect([
         FunctionCallOutputItemParamSchema,
-        v.object({ type: v.literal('FunctionCallOutputItemParam') }),
+        v.object({ type: v.literal('function_call_output') }),
       ]),
       v.intersect([
         ToolSearchCallItemParamSchema,
-        v.object({ type: v.literal('ToolSearchCallItemParam') }),
+        v.object({ type: v.literal('tool_search_call') }),
       ]),
       v.intersect([
         ToolSearchOutputItemParamSchema,
-        v.object({ type: v.literal('ToolSearchOutputItemParam') }),
+        v.object({ type: v.literal('tool_search_output') }),
       ]),
       v.intersect([
         AdditionalToolsItemParamSchema,
-        v.object({ type: v.literal('AdditionalToolsItemParam') }),
+        v.object({ type: v.literal('additional_tools') }),
       ]),
       v.intersect([
         ResponseConfigurationUpdateItemParamSchema,
-        v.object({ type: v.literal('ResponseConfigurationUpdateItemParam') }),
+        v.object({ type: v.literal('configuration_update') }),
       ]),
-      v.intersect([ReasoningItemSchema, v.object({ type: v.literal('ReasoningItem') })]),
-      v.intersect([
-        CompactionSummaryItemParamSchema,
-        v.object({ type: v.literal('CompactionSummaryItemParam') }),
-      ]),
-      v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('ImageGenToolCall') })]),
+      v.intersect([ReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
+      v.intersect([CompactionSummaryItemParamSchema, v.object({ type: v.literal('compaction') })]),
+      v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('image_generation_call') })]),
       v.intersect([
         CodeInterpreterToolCallSchema,
-        v.object({ type: v.literal('CodeInterpreterToolCall') }),
+        v.object({ type: v.literal('code_interpreter_call') }),
       ]),
-      v.intersect([LocalShellToolCallSchema, v.object({ type: v.literal('LocalShellToolCall') })]),
+      v.intersect([LocalShellToolCallSchema, v.object({ type: v.literal('local_shell_call') })]),
       v.intersect([
         LocalShellToolCallOutputSchema,
-        v.object({ type: v.literal('LocalShellToolCallOutput') }),
+        v.object({ type: v.literal('local_shell_call_output') }),
       ]),
-      v.intersect([
-        FunctionShellCallItemParamSchema,
-        v.object({ type: v.literal('FunctionShellCallItemParam') }),
-      ]),
+      v.intersect([FunctionShellCallItemParamSchema, v.object({ type: v.literal('shell_call') })]),
       v.intersect([
         FunctionShellCallOutputItemParamSchema,
-        v.object({ type: v.literal('FunctionShellCallOutputItemParam') }),
+        v.object({ type: v.literal('shell_call_output') }),
       ]),
       v.intersect([
         ApplyPatchToolCallItemParamSchema,
-        v.object({ type: v.literal('ApplyPatchToolCallItemParam') }),
+        v.object({ type: v.literal('apply_patch_call') }),
       ]),
       v.intersect([
         ApplyPatchToolCallOutputItemParamSchema,
-        v.object({ type: v.literal('ApplyPatchToolCallOutputItemParam') }),
+        v.object({ type: v.literal('apply_patch_call_output') }),
       ]),
-      v.intersect([MCPListToolsSchema, v.object({ type: v.literal('MCPListTools') })]),
-      v.intersect([MCPApprovalRequestSchema, v.object({ type: v.literal('MCPApprovalRequest') })]),
+      v.intersect([MCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
+      v.intersect([
+        MCPApprovalRequestSchema,
+        v.object({ type: v.literal('mcp_approval_request') }),
+      ]),
       v.intersect([
         MCPApprovalResponseSchema,
-        v.object({ type: v.literal('MCPApprovalResponse') }),
+        v.object({ type: v.literal('mcp_approval_response') }),
       ]),
-      v.intersect([MCPToolCallSchema, v.object({ type: v.literal('MCPToolCall') })]),
+      v.intersect([MCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
       v.intersect([
         CustomToolCallOutputSchema,
-        v.object({ type: v.literal('CustomToolCallOutput') }),
+        v.object({ type: v.literal('custom_tool_call_output') }),
       ]),
-      v.intersect([CustomToolCallSchema, v.object({ type: v.literal('CustomToolCall') })]),
+      v.intersect([CustomToolCallSchema, v.object({ type: v.literal('custom_tool_call') })]),
     ]),
     v.description('Content item used to generate a response.\n'),
   ),
@@ -16734,7 +16642,7 @@ export type ProgramOutputItemParam = v.InferOutput<typeof ProgramOutputItemParam
 
 export const InputItemSchema = v.pipe(
   v.union([
-    v.intersect([EasyInputMessageSchema, v.object({ type: v.literal('EasyInputMessage') })]),
+    v.intersect([EasyInputMessageSchema, v.object({ type: v.literal('message') })]),
     v.intersect([
       v.pipe(
         ItemSchema,
@@ -16746,14 +16654,11 @@ export const InputItemSchema = v.pipe(
     ]),
     v.intersect([
       CompactionTriggerItemParamSchema,
-      v.object({ type: v.literal('CompactionTriggerItemParam') }),
+      v.object({ type: v.literal('compaction_trigger') }),
     ]),
     v.intersect([ItemReferenceParamSchema, v.object({ type: v.literal('ItemReferenceParam') })]),
-    v.intersect([ProgramItemParamSchema, v.object({ type: v.literal('ProgramItemParam') })]),
-    v.intersect([
-      ProgramOutputItemParamSchema,
-      v.object({ type: v.literal('ProgramOutputItemParam') }),
-    ]),
+    v.intersect([ProgramItemParamSchema, v.object({ type: v.literal('program') })]),
+    v.intersect([ProgramOutputItemParamSchema, v.object({ type: v.literal('program_output') })]),
   ]),
   v.metadata({ ref: 'InputItem' }),
 )
@@ -17754,13 +17659,10 @@ export const CreateTranscriptionResponseDiarizedJsonSchema = v.pipe(
       usage: v.optional(
         v.pipe(
           v.union([
-            v.intersect([
-              TranscriptTextUsageTokensSchema,
-              v.object({ type: v.literal('TranscriptTextUsageTokens') }),
-            ]),
+            v.intersect([TranscriptTextUsageTokensSchema, v.object({ type: v.literal('tokens') })]),
             v.intersect([
               TranscriptTextUsageDurationSchema,
-              v.object({ type: v.literal('TranscriptTextUsageDuration') }),
+              v.object({ type: v.literal('duration') }),
             ]),
           ]),
           v.description('Token or duration usage statistics for the request.'),
@@ -18167,7 +18069,28 @@ export const CreateVectorStoreFileRequestSchema = v.pipe(
 export type CreateVectorStoreFileRequest = v.InferOutput<typeof CreateVectorStoreFileRequestSchema>
 
 export const CreateVectorStoreFileBatchRequestSchema = v.pipe(
-  v.union([v.any(), v.any()]),
+  v.intersect([
+    v.union([v.any(), v.any()]),
+    v.union([
+      v.custom<unknown>(
+        (input) => typeof input !== 'object' || input === null || Array.isArray(input),
+      ),
+      v.pipe(
+        v.unknown(),
+        v.rawCheck(({ dataset, addIssue }) => {
+          if (!dataset.typed) return
+          const o = dataset.value
+          if (typeof o !== 'object' || o === null || Array.isArray(o)) return
+          for (const [k, val] of Object.entries(o)) {
+            if (!['file_ids', 'files', 'chunking_strategy', 'attributes'].includes(k)) {
+              addIssue({ message: 'Unevaluated property: ' + k })
+            }
+          }
+        }),
+        v.object({}),
+      ),
+    ]),
+  ]),
   v.metadata({ ref: 'CreateVectorStoreFileBatchRequest' }),
 )
 
@@ -18500,7 +18423,28 @@ export type DeletedRoleAssignmentResource = v.InferOutput<
 
 export const ImageRefParamSchema = v.pipe(
   v.pipe(
-    v.union([v.any(), v.any()]),
+    v.intersect([
+      v.union([v.any(), v.any()]),
+      v.union([
+        v.custom<unknown>(
+          (input) => typeof input !== 'object' || input === null || Array.isArray(input),
+        ),
+        v.pipe(
+          v.unknown(),
+          v.rawCheck(({ dataset, addIssue }) => {
+            if (!dataset.typed) return
+            const o = dataset.value
+            if (typeof o !== 'object' || o === null || Array.isArray(o)) return
+            for (const [k, val] of Object.entries(o)) {
+              if (!['image_url', 'file_id'].includes(k)) {
+                addIssue({ message: 'Unevaluated property: ' + k })
+              }
+            }
+          }),
+          v.object({}),
+        ),
+      ]),
+    ]),
     v.description(
       'Reference an input image by either URL or uploaded file ID.\nProvide exactly one of `image_url` or `file_id`.\n',
     ),
@@ -18685,7 +18629,7 @@ export const EvalCustomDataSourceConfigSchema = v.pipe(
         v.description('The type of data source. Always `custom`.'),
       ),
       schema: v.pipe(
-        v.any(),
+        v.looseObject({}),
         v.description(
           'The json schema for the run data source items.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
         ),
@@ -18724,7 +18668,7 @@ export const EvalLogsDataSourceConfigSchema = v.pipe(
       ),
       metadata: v.optional(MetadataSchema),
       schema: v.pipe(
-        v.any(),
+        v.looseObject({}),
         v.description(
           'The json schema for the run data source items.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
         ),
@@ -18748,7 +18692,7 @@ export const EvalStoredCompletionsDataSourceConfigSchema = v.pipe(
       ),
       metadata: v.optional(MetadataSchema),
       schema: v.pipe(
-        v.any(),
+        v.looseObject({}),
         v.description(
           'The json schema for the run data source items.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
         ),
@@ -19009,7 +18953,7 @@ export const EvalRunOutputItemResultSchema = v.pipe(
       ),
       sample: v.optional(
         v.pipe(
-          v.union([v.any(), v.null()]),
+          v.union([v.looseObject({}), v.null()]),
           v.description('Optional sample or intermediate data produced by the grader.'),
         ),
       ),
@@ -19046,7 +18990,10 @@ export const EvalRunOutputItemSchema = v.pipe(
         v.pipe(v.number(), v.integer()),
         v.description('The identifier for the data source item.'),
       ),
-      datasource_item: v.pipe(v.any(), v.description('Details of the input data source item.')),
+      datasource_item: v.pipe(
+        v.looseObject({}),
+        v.description('Details of the input data source item.'),
+      ),
       results: v.pipe(
         v.array(EvalRunOutputItemResultSchema),
         v.description('A list of grader results for this output item.'),
@@ -19304,7 +19251,10 @@ export const FineTuningJobSchema = v.pipe(
             ),
           ),
           v.null(),
-          v.object({}),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length <= 0),
+          ),
         ]),
         fine_tuned_model: v.union([
           v.pipe(
@@ -20215,7 +20165,7 @@ export const InputMessageResourceSchema = v.pipe(
       v.looseObject({
         id: v.pipe(v.string(), v.description('The unique ID of the message input.\n')),
       }),
-      v.check((input) => ['type'].every((key) => key in input)),
+      v.check((input) => ['type'].every((key) => Object.hasOwn(input, key))),
     ),
   ]),
   v.metadata({ ref: 'InputMessageResource' }),
@@ -20364,14 +20314,14 @@ export const ItemResourceSchema = v.pipe(
         InputMessageResourceSchema,
         v.object({ type: v.literal('InputMessageResource') }),
       ]),
-      v.intersect([OutputMessageSchema, v.object({ type: v.literal('OutputMessage') })]),
-      v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('FileSearchToolCall') })]),
-      v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('ComputerToolCall') })]),
+      v.intersect([OutputMessageSchema, v.object({ type: v.literal('message') })]),
+      v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('file_search_call') })]),
+      v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
       v.intersect([
         ComputerToolCallOutputResourceSchema,
         v.object({ type: v.literal('ComputerToolCallOutputResource') }),
       ]),
-      v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('WebSearchToolCall') })]),
+      v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
       v.intersect([
         FunctionToolCallResourceSchema,
         v.object({ type: v.literal('FunctionToolCallResource') }),
@@ -20380,44 +20330,47 @@ export const ItemResourceSchema = v.pipe(
         FunctionToolCallOutputResourceSchema,
         v.object({ type: v.literal('FunctionToolCallOutputResource') }),
       ]),
-      v.intersect([ToolSearchCallSchema, v.object({ type: v.literal('ToolSearchCall') })]),
-      v.intersect([ToolSearchOutputSchema, v.object({ type: v.literal('ToolSearchOutput') })]),
-      v.intersect([AdditionalToolsSchema, v.object({ type: v.literal('AdditionalTools') })]),
+      v.intersect([ToolSearchCallSchema, v.object({ type: v.literal('tool_search_call') })]),
+      v.intersect([ToolSearchOutputSchema, v.object({ type: v.literal('tool_search_output') })]),
+      v.intersect([AdditionalToolsSchema, v.object({ type: v.literal('additional_tools') })]),
       v.intersect([
         ResponseConfigurationUpdateSchema,
-        v.object({ type: v.literal('ResponseConfigurationUpdate') }),
+        v.object({ type: v.literal('configuration_update') }),
       ]),
-      v.intersect([ReasoningItemSchema, v.object({ type: v.literal('ReasoningItem') })]),
-      v.intersect([ProgramSchema, v.object({ type: v.literal('Program') })]),
-      v.intersect([ProgramOutputSchema, v.object({ type: v.literal('ProgramOutput') })]),
-      v.intersect([CompactionBodySchema, v.object({ type: v.literal('CompactionBody') })]),
-      v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('ImageGenToolCall') })]),
+      v.intersect([ReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
+      v.intersect([ProgramSchema, v.object({ type: v.literal('program') })]),
+      v.intersect([ProgramOutputSchema, v.object({ type: v.literal('program_output') })]),
+      v.intersect([CompactionBodySchema, v.object({ type: v.literal('compaction') })]),
+      v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('image_generation_call') })]),
       v.intersect([
         CodeInterpreterToolCallSchema,
-        v.object({ type: v.literal('CodeInterpreterToolCall') }),
+        v.object({ type: v.literal('code_interpreter_call') }),
       ]),
-      v.intersect([LocalShellToolCallSchema, v.object({ type: v.literal('LocalShellToolCall') })]),
+      v.intersect([LocalShellToolCallSchema, v.object({ type: v.literal('local_shell_call') })]),
       v.intersect([
         LocalShellToolCallOutputSchema,
-        v.object({ type: v.literal('LocalShellToolCallOutput') }),
+        v.object({ type: v.literal('local_shell_call_output') }),
       ]),
-      v.intersect([FunctionShellCallSchema, v.object({ type: v.literal('FunctionShellCall') })]),
+      v.intersect([FunctionShellCallSchema, v.object({ type: v.literal('shell_call') })]),
       v.intersect([
         FunctionShellCallOutputSchema,
-        v.object({ type: v.literal('FunctionShellCallOutput') }),
+        v.object({ type: v.literal('shell_call_output') }),
       ]),
-      v.intersect([ApplyPatchToolCallSchema, v.object({ type: v.literal('ApplyPatchToolCall') })]),
+      v.intersect([ApplyPatchToolCallSchema, v.object({ type: v.literal('apply_patch_call') })]),
       v.intersect([
         ApplyPatchToolCallOutputSchema,
-        v.object({ type: v.literal('ApplyPatchToolCallOutput') }),
+        v.object({ type: v.literal('apply_patch_call_output') }),
       ]),
-      v.intersect([MCPListToolsSchema, v.object({ type: v.literal('MCPListTools') })]),
-      v.intersect([MCPApprovalRequestSchema, v.object({ type: v.literal('MCPApprovalRequest') })]),
+      v.intersect([MCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
+      v.intersect([
+        MCPApprovalRequestSchema,
+        v.object({ type: v.literal('mcp_approval_request') }),
+      ]),
       v.intersect([
         MCPApprovalResponseResourceSchema,
-        v.object({ type: v.literal('MCPApprovalResponseResource') }),
+        v.object({ type: v.literal('mcp_approval_response') }),
       ]),
-      v.intersect([MCPToolCallSchema, v.object({ type: v.literal('MCPToolCall') })]),
+      v.intersect([MCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
       v.intersect([
         CustomToolCallResourceSchema,
         v.object({ type: v.literal('CustomToolCallResource') }),
@@ -21463,11 +21416,11 @@ export const LiveHostedShellContainerAutoParamSchema = v.pipe(
           v.union([
             v.intersect([
               LiveContainerNetworkPolicyDisabledParamSchema,
-              v.object({ type: v.literal('LiveContainerNetworkPolicyDisabledParam') }),
+              v.object({ type: v.literal('disabled') }),
             ]),
             v.intersect([
               LiveHostedShellNetworkPolicyAllowlistParamSchema,
-              v.object({ type: v.literal('LiveHostedShellNetworkPolicyAllowlistParam') }),
+              v.object({ type: v.literal('allowlist') }),
             ]),
           ]),
           v.description('Network access policy for the container.'),
@@ -21483,12 +21436,9 @@ export const LiveHostedShellContainerAutoParamSchema = v.pipe(
               v.union([
                 v.intersect([
                   LiveSkillReferenceParamSchema,
-                  v.object({ type: v.literal('LiveSkillReferenceParam') }),
+                  v.object({ type: v.literal('skill_reference') }),
                 ]),
-                v.intersect([
-                  LiveInlineSkillParamSchema,
-                  v.object({ type: v.literal('LiveInlineSkillParam') }),
-                ]),
+                v.intersect([LiveInlineSkillParamSchema, v.object({ type: v.literal('inline') })]),
               ]),
             ),
             v.maxLength(200),
@@ -21562,16 +21512,13 @@ export const LiveHostedShellToolInputParamSchema = v.pipe(
           v.union([
             v.intersect([
               LiveHostedShellContainerAutoParamSchema,
-              v.object({ type: v.literal('LiveHostedShellContainerAutoParam') }),
+              v.object({ type: v.literal('container_auto') }),
             ]),
             v.intersect([
               LiveContainerReferenceParamSchema,
-              v.object({ type: v.literal('LiveContainerReferenceParam') }),
+              v.object({ type: v.literal('container_reference') }),
             ]),
-            v.intersect([
-              LiveLocalEnvironmentParamSchema,
-              v.object({ type: v.literal('LiveLocalEnvironmentParam') }),
-            ]),
+            v.intersect([LiveLocalEnvironmentParamSchema, v.object({ type: v.literal('local') })]),
           ]),
           v.null(),
         ]),
@@ -22032,51 +21979,48 @@ export const LiveAllowedToolsChoiceParamSchema = v.pipe(
           v.union([
             v.intersect([
               LiveFunctionToolChoiceParamSchema,
-              v.object({ type: v.literal('LiveFunctionToolChoiceParam') }),
+              v.object({ type: v.literal('function') }),
             ]),
-            v.intersect([
-              LiveMCPToolChoiceParamSchema,
-              v.object({ type: v.literal('LiveMCPToolChoiceParam') }),
-            ]),
+            v.intersect([LiveMCPToolChoiceParamSchema, v.object({ type: v.literal('mcp') })]),
             v.intersect([
               LiveSpecificFileSearchParamSchema,
-              v.object({ type: v.literal('LiveSpecificFileSearchParam') }),
+              v.object({ type: v.literal('file_search') }),
             ]),
             v.intersect([
               LiveSpecificWebSearchParamSchema,
-              v.object({ type: v.literal('LiveSpecificWebSearchParam') }),
+              v.object({ type: v.literal('web_search') }),
             ]),
             v.intersect([
               LiveSpecificWebSearchPreviewParamSchema,
-              v.object({ type: v.literal('LiveSpecificWebSearchPreviewParam') }),
+              v.object({ type: v.literal('web_search_preview') }),
             ]),
             v.intersect([
               LiveSpecificImageGenParamSchema,
-              v.object({ type: v.literal('LiveSpecificImageGenParam') }),
+              v.object({ type: v.literal('image_generation') }),
             ]),
             v.intersect([
               LiveSpecificComputerParamSchema,
-              v.object({ type: v.literal('LiveSpecificComputerParam') }),
+              v.object({ type: v.literal('computer') }),
             ]),
             v.intersect([
               LiveSpecificCodeInterpreterParamSchema,
-              v.object({ type: v.literal('LiveSpecificCodeInterpreterParam') }),
+              v.object({ type: v.literal('code_interpreter') }),
             ]),
             v.intersect([
               LiveSpecificProgrammaticToolCallingParamSchema,
-              v.object({ type: v.literal('LiveSpecificProgrammaticToolCallingParam') }),
+              v.object({ type: v.literal('programmatic_tool_calling') }),
             ]),
             v.intersect([
               LiveSpecificFunctionShellParamSchema,
-              v.object({ type: v.literal('LiveSpecificFunctionShellParam') }),
+              v.object({ type: v.literal('shell') }),
             ]),
             v.intersect([
               LiveSpecificCustomToolParamSchema,
-              v.object({ type: v.literal('LiveSpecificCustomToolParam') }),
+              v.object({ type: v.literal('custom') }),
             ]),
             v.intersect([
               LiveSpecificApplyPatchParamSchema,
-              v.object({ type: v.literal('LiveSpecificApplyPatchParam') }),
+              v.object({ type: v.literal('apply_patch') }),
             ]),
           ]),
         ),
@@ -22160,55 +22104,52 @@ export const LiveResponsesDelegationSettingsInputParamSchema = v.pipe(
             v.union([
               v.intersect([
                 LiveFunctionToolInputParamSchema,
-                v.object({ type: v.literal('LiveFunctionToolInputParam') }),
+                v.object({ type: v.literal('function') }),
               ]),
               v.intersect([
                 LiveWebSearchToolInputParamSchema,
-                v.object({ type: v.literal('LiveWebSearchToolInputParam') }),
+                v.object({ type: v.literal('web_search') }),
               ]),
               v.intersect([
                 LiveFileSearchToolInputParamSchema,
-                v.object({ type: v.literal('LiveFileSearchToolInputParam') }),
+                v.object({ type: v.literal('file_search') }),
               ]),
               v.intersect([
                 LiveCodeInterpreterToolInputParamSchema,
-                v.object({ type: v.literal('LiveCodeInterpreterToolInputParam') }),
+                v.object({ type: v.literal('code_interpreter') }),
               ]),
               v.intersect([
                 LiveHostedShellToolInputParamSchema,
-                v.object({ type: v.literal('LiveHostedShellToolInputParam') }),
+                v.object({ type: v.literal('shell') }),
               ]),
               v.intersect([
                 LiveImageGenerationToolInputParamSchema,
-                v.object({ type: v.literal('LiveImageGenerationToolInputParam') }),
+                v.object({ type: v.literal('image_generation') }),
               ]),
-              v.intersect([
-                LiveMCPToolInputParamSchema,
-                v.object({ type: v.literal('LiveMCPToolInputParam') }),
-              ]),
+              v.intersect([LiveMCPToolInputParamSchema, v.object({ type: v.literal('mcp') })]),
               v.intersect([
                 LiveCustomToolInputParamSchema,
-                v.object({ type: v.literal('LiveCustomToolInputParam') }),
+                v.object({ type: v.literal('custom') }),
               ]),
               v.intersect([
                 LiveNamespaceToolInputParamSchema,
-                v.object({ type: v.literal('LiveNamespaceToolInputParam') }),
+                v.object({ type: v.literal('namespace') }),
               ]),
               v.intersect([
                 LiveToolSearchToolInputParamSchema,
-                v.object({ type: v.literal('LiveToolSearchToolInputParam') }),
+                v.object({ type: v.literal('tool_search') }),
               ]),
               v.intersect([
                 LiveProgrammaticToolInputParamSchema,
-                v.object({ type: v.literal('LiveProgrammaticToolInputParam') }),
+                v.object({ type: v.literal('programmatic_tool_calling') }),
               ]),
               v.intersect([
                 LiveComputerToolInputParamSchema,
-                v.object({ type: v.literal('LiveComputerToolInputParam') }),
+                v.object({ type: v.literal('computer') }),
               ]),
               v.intersect([
                 LiveApplyPatchToolInputParamSchema,
-                v.object({ type: v.literal('LiveApplyPatchToolInputParam') }),
+                v.object({ type: v.literal('apply_patch') }),
               ]),
             ]),
           ),
@@ -22224,51 +22165,48 @@ export const LiveResponsesDelegationSettingsInputParamSchema = v.pipe(
             v.union([
               v.intersect([
                 LiveFunctionToolChoiceParamSchema,
-                v.object({ type: v.literal('LiveFunctionToolChoiceParam') }),
+                v.object({ type: v.literal('function') }),
               ]),
-              v.intersect([
-                LiveMCPToolChoiceParamSchema,
-                v.object({ type: v.literal('LiveMCPToolChoiceParam') }),
-              ]),
+              v.intersect([LiveMCPToolChoiceParamSchema, v.object({ type: v.literal('mcp') })]),
               v.intersect([
                 LiveSpecificFileSearchParamSchema,
-                v.object({ type: v.literal('LiveSpecificFileSearchParam') }),
+                v.object({ type: v.literal('file_search') }),
               ]),
               v.intersect([
                 LiveSpecificWebSearchParamSchema,
-                v.object({ type: v.literal('LiveSpecificWebSearchParam') }),
+                v.object({ type: v.literal('web_search') }),
               ]),
               v.intersect([
                 LiveSpecificWebSearchPreviewParamSchema,
-                v.object({ type: v.literal('LiveSpecificWebSearchPreviewParam') }),
+                v.object({ type: v.literal('web_search_preview') }),
               ]),
               v.intersect([
                 LiveSpecificImageGenParamSchema,
-                v.object({ type: v.literal('LiveSpecificImageGenParam') }),
+                v.object({ type: v.literal('image_generation') }),
               ]),
               v.intersect([
                 LiveSpecificComputerParamSchema,
-                v.object({ type: v.literal('LiveSpecificComputerParam') }),
+                v.object({ type: v.literal('computer') }),
               ]),
               v.intersect([
                 LiveSpecificCodeInterpreterParamSchema,
-                v.object({ type: v.literal('LiveSpecificCodeInterpreterParam') }),
+                v.object({ type: v.literal('code_interpreter') }),
               ]),
               v.intersect([
                 LiveSpecificProgrammaticToolCallingParamSchema,
-                v.object({ type: v.literal('LiveSpecificProgrammaticToolCallingParam') }),
+                v.object({ type: v.literal('programmatic_tool_calling') }),
               ]),
               v.intersect([
                 LiveSpecificFunctionShellParamSchema,
-                v.object({ type: v.literal('LiveSpecificFunctionShellParam') }),
+                v.object({ type: v.literal('shell') }),
               ]),
               v.intersect([
                 LiveSpecificCustomToolParamSchema,
-                v.object({ type: v.literal('LiveSpecificCustomToolParam') }),
+                v.object({ type: v.literal('custom') }),
               ]),
               v.intersect([
                 LiveSpecificApplyPatchParamSchema,
-                v.object({ type: v.literal('LiveSpecificApplyPatchParam') }),
+                v.object({ type: v.literal('apply_patch') }),
               ]),
             ]),
             LiveAllowedToolsChoiceParamSchema,
@@ -22377,7 +22315,7 @@ export const LiveDecisionInputImageParamSchema = v.pipe(
 export type LiveDecisionInputImageParam = v.InferOutput<typeof LiveDecisionInputImageParamSchema>
 
 export const LiveDecisionJsonObjectSchema = v.pipe(
-  v.any(),
+  v.looseObject({}),
   v.metadata({ ref: 'LiveDecisionJsonObject' }),
 )
 
@@ -22411,15 +22349,15 @@ export const LiveDecisionChoiceQuestionParamSchema = v.pipe(
           v.union([
             v.intersect([
               LiveDecisionInputTextParamSchema,
-              v.object({ type: v.literal('LiveDecisionInputTextParam') }),
+              v.object({ type: v.literal('input_text') }),
             ]),
             v.intersect([
               LiveDecisionInputImageParamSchema,
-              v.object({ type: v.literal('LiveDecisionInputImageParam') }),
+              v.object({ type: v.literal('input_image') }),
             ]),
             v.intersect([
               LiveDecisionInputJsonParamSchema,
-              v.object({ type: v.literal('LiveDecisionInputJsonParam') }),
+              v.object({ type: v.literal('input_json') }),
             ]),
           ]),
         ),
@@ -22446,15 +22384,15 @@ export const LiveDecisionPredicateQuestionParamSchema = v.pipe(
           v.union([
             v.intersect([
               LiveDecisionInputTextParamSchema,
-              v.object({ type: v.literal('LiveDecisionInputTextParam') }),
+              v.object({ type: v.literal('input_text') }),
             ]),
             v.intersect([
               LiveDecisionInputImageParamSchema,
-              v.object({ type: v.literal('LiveDecisionInputImageParam') }),
+              v.object({ type: v.literal('input_image') }),
             ]),
             v.intersect([
               LiveDecisionInputJsonParamSchema,
-              v.object({ type: v.literal('LiveDecisionInputJsonParam') }),
+              v.object({ type: v.literal('input_json') }),
             ]),
           ]),
         ),
@@ -22487,15 +22425,15 @@ export const LiveDecisionScoreQuestionParamSchema = v.pipe(
           v.union([
             v.intersect([
               LiveDecisionInputTextParamSchema,
-              v.object({ type: v.literal('LiveDecisionInputTextParam') }),
+              v.object({ type: v.literal('input_text') }),
             ]),
             v.intersect([
               LiveDecisionInputImageParamSchema,
-              v.object({ type: v.literal('LiveDecisionInputImageParam') }),
+              v.object({ type: v.literal('input_image') }),
             ]),
             v.intersect([
               LiveDecisionInputJsonParamSchema,
-              v.object({ type: v.literal('LiveDecisionInputJsonParam') }),
+              v.object({ type: v.literal('input_json') }),
             ]),
           ]),
         ),
@@ -22513,18 +22451,12 @@ export type LiveDecisionScoreQuestionParam = v.InferOutput<
 
 export const LiveDecisionQuestionSchema = v.pipe(
   v.union([
-    v.intersect([
-      LiveDecisionChoiceQuestionParamSchema,
-      v.object({ type: v.literal('LiveDecisionChoiceQuestionParam') }),
-    ]),
+    v.intersect([LiveDecisionChoiceQuestionParamSchema, v.object({ type: v.literal('choice') })]),
     v.intersect([
       LiveDecisionPredicateQuestionParamSchema,
-      v.object({ type: v.literal('LiveDecisionPredicateQuestionParam') }),
+      v.object({ type: v.literal('predicate') }),
     ]),
-    v.intersect([
-      LiveDecisionScoreQuestionParamSchema,
-      v.object({ type: v.literal('LiveDecisionScoreQuestionParam') }),
-    ]),
+    v.intersect([LiveDecisionScoreQuestionParamSchema, v.object({ type: v.literal('score') })]),
   ]),
   v.metadata({ ref: 'LiveDecisionQuestion' }),
 )
@@ -22568,17 +22500,14 @@ export const DelegationSchema = v.pipe(
   v.union([
     v.pipe(
       v.union([
-        v.intersect([
-          LiveClientDelegationParamSchema,
-          v.object({ type: v.literal('LiveClientDelegationParam') }),
-        ]),
+        v.intersect([LiveClientDelegationParamSchema, v.object({ type: v.literal('client') })]),
         v.intersect([
           LiveResponsesDelegationParamSchema,
-          v.object({ type: v.literal('LiveResponsesDelegationParam') }),
+          v.object({ type: v.literal('responses') }),
         ]),
         v.intersect([
           LiveDecisionsDelegationParamSchema,
-          v.object({ type: v.literal('LiveDecisionsDelegationParam') }),
+          v.object({ type: v.literal('decisions') }),
         ]),
       ]),
       v.description(
@@ -22868,11 +22797,11 @@ export const LiveInitialAssistantMessageItemParamSchema = v.pipe(
             v.union([
               v.intersect([
                 LiveInitialTextContentPartParamSchema,
-                v.object({ type: v.literal('LiveInitialTextContentPartParam') }),
+                v.object({ type: v.literal('text') }),
               ]),
               v.intersect([
                 LiveInitialOutputTextContentPartParamSchema,
-                v.object({ type: v.literal('LiveInitialOutputTextContentPartParam') }),
+                v.object({ type: v.literal('output_text') }),
               ]),
             ]),
           ),
@@ -22897,15 +22826,12 @@ export const LiveInitialItemSchema = v.pipe(
     v.union([
       v.intersect([
         LiveInitialDeveloperMessageItemParamSchema,
-        v.object({ role: v.literal('LiveInitialDeveloperMessageItemParam') }),
+        v.object({ role: v.literal('developer') }),
       ]),
-      v.intersect([
-        LiveInitialUserMessageItemParamSchema,
-        v.object({ role: v.literal('LiveInitialUserMessageItemParam') }),
-      ]),
+      v.intersect([LiveInitialUserMessageItemParamSchema, v.object({ role: v.literal('user') })]),
       v.intersect([
         LiveInitialAssistantMessageItemParamSchema,
-        v.object({ role: v.literal('LiveInitialAssistantMessageItemParam') }),
+        v.object({ role: v.literal('assistant') }),
       ]),
     ]),
     v.description(
@@ -23097,15 +23023,15 @@ export const LiveAudioFormatSchema = v.pipe(
     v.union([
       v.intersect([
         LiveSessionAudioFormatPCMParamSchema,
-        v.object({ type: v.literal('LiveSessionAudioFormatPCMParam') }),
+        v.object({ type: v.literal('audio/pcm') }),
       ]),
       v.intersect([
         LiveSessionAudioFormatPCMUParamSchema,
-        v.object({ type: v.literal('LiveSessionAudioFormatPCMUParam') }),
+        v.object({ type: v.literal('audio/pcmu') }),
       ]),
       v.intersect([
         LiveSessionAudioFormatPCMAParamSchema,
-        v.object({ type: v.literal('LiveSessionAudioFormatPCMAParam') }),
+        v.object({ type: v.literal('audio/pcma') }),
       ]),
     ]),
     v.description(
@@ -23281,15 +23207,15 @@ export const LiveSessionCreateParamsSchema = v.pipe(
             v.union([
               v.intersect([
                 LiveClientDelegationParamSchema,
-                v.object({ type: v.literal('LiveClientDelegationParam') }),
+                v.object({ type: v.literal('client') }),
               ]),
               v.intersect([
                 LiveResponsesDelegationParamSchema,
-                v.object({ type: v.literal('LiveResponsesDelegationParam') }),
+                v.object({ type: v.literal('responses') }),
               ]),
               v.intersect([
                 LiveDecisionsDelegationParamSchema,
-                v.object({ type: v.literal('LiveDecisionsDelegationParam') }),
+                v.object({ type: v.literal('decisions') }),
               ]),
             ]),
             v.description(
@@ -23434,55 +23360,52 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = v.pipe(
             v.union([
               v.intersect([
                 LiveFunctionToolInputParamSchema,
-                v.object({ type: v.literal('LiveFunctionToolInputParam') }),
+                v.object({ type: v.literal('function') }),
               ]),
               v.intersect([
                 LiveWebSearchToolInputParamSchema,
-                v.object({ type: v.literal('LiveWebSearchToolInputParam') }),
+                v.object({ type: v.literal('web_search') }),
               ]),
               v.intersect([
                 LiveFileSearchToolInputParamSchema,
-                v.object({ type: v.literal('LiveFileSearchToolInputParam') }),
+                v.object({ type: v.literal('file_search') }),
               ]),
               v.intersect([
                 LiveCodeInterpreterToolInputParamSchema,
-                v.object({ type: v.literal('LiveCodeInterpreterToolInputParam') }),
+                v.object({ type: v.literal('code_interpreter') }),
               ]),
               v.intersect([
                 LiveHostedShellToolInputParamSchema,
-                v.object({ type: v.literal('LiveHostedShellToolInputParam') }),
+                v.object({ type: v.literal('shell') }),
               ]),
               v.intersect([
                 LiveImageGenerationToolInputParamSchema,
-                v.object({ type: v.literal('LiveImageGenerationToolInputParam') }),
+                v.object({ type: v.literal('image_generation') }),
               ]),
-              v.intersect([
-                LiveMCPToolInputParamSchema,
-                v.object({ type: v.literal('LiveMCPToolInputParam') }),
-              ]),
+              v.intersect([LiveMCPToolInputParamSchema, v.object({ type: v.literal('mcp') })]),
               v.intersect([
                 LiveCustomToolInputParamSchema,
-                v.object({ type: v.literal('LiveCustomToolInputParam') }),
+                v.object({ type: v.literal('custom') }),
               ]),
               v.intersect([
                 LiveNamespaceToolInputParamSchema,
-                v.object({ type: v.literal('LiveNamespaceToolInputParam') }),
+                v.object({ type: v.literal('namespace') }),
               ]),
               v.intersect([
                 LiveToolSearchToolInputParamSchema,
-                v.object({ type: v.literal('LiveToolSearchToolInputParam') }),
+                v.object({ type: v.literal('tool_search') }),
               ]),
               v.intersect([
                 LiveProgrammaticToolInputParamSchema,
-                v.object({ type: v.literal('LiveProgrammaticToolInputParam') }),
+                v.object({ type: v.literal('programmatic_tool_calling') }),
               ]),
               v.intersect([
                 LiveComputerToolInputParamSchema,
-                v.object({ type: v.literal('LiveComputerToolInputParam') }),
+                v.object({ type: v.literal('computer') }),
               ]),
               v.intersect([
                 LiveApplyPatchToolInputParamSchema,
-                v.object({ type: v.literal('LiveApplyPatchToolInputParam') }),
+                v.object({ type: v.literal('apply_patch') }),
               ]),
             ]),
           ),
@@ -23496,51 +23419,48 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = v.pipe(
             v.union([
               v.intersect([
                 LiveFunctionToolChoiceParamSchema,
-                v.object({ type: v.literal('LiveFunctionToolChoiceParam') }),
+                v.object({ type: v.literal('function') }),
               ]),
-              v.intersect([
-                LiveMCPToolChoiceParamSchema,
-                v.object({ type: v.literal('LiveMCPToolChoiceParam') }),
-              ]),
+              v.intersect([LiveMCPToolChoiceParamSchema, v.object({ type: v.literal('mcp') })]),
               v.intersect([
                 LiveSpecificFileSearchParamSchema,
-                v.object({ type: v.literal('LiveSpecificFileSearchParam') }),
+                v.object({ type: v.literal('file_search') }),
               ]),
               v.intersect([
                 LiveSpecificWebSearchParamSchema,
-                v.object({ type: v.literal('LiveSpecificWebSearchParam') }),
+                v.object({ type: v.literal('web_search') }),
               ]),
               v.intersect([
                 LiveSpecificWebSearchPreviewParamSchema,
-                v.object({ type: v.literal('LiveSpecificWebSearchPreviewParam') }),
+                v.object({ type: v.literal('web_search_preview') }),
               ]),
               v.intersect([
                 LiveSpecificImageGenParamSchema,
-                v.object({ type: v.literal('LiveSpecificImageGenParam') }),
+                v.object({ type: v.literal('image_generation') }),
               ]),
               v.intersect([
                 LiveSpecificComputerParamSchema,
-                v.object({ type: v.literal('LiveSpecificComputerParam') }),
+                v.object({ type: v.literal('computer') }),
               ]),
               v.intersect([
                 LiveSpecificCodeInterpreterParamSchema,
-                v.object({ type: v.literal('LiveSpecificCodeInterpreterParam') }),
+                v.object({ type: v.literal('code_interpreter') }),
               ]),
               v.intersect([
                 LiveSpecificProgrammaticToolCallingParamSchema,
-                v.object({ type: v.literal('LiveSpecificProgrammaticToolCallingParam') }),
+                v.object({ type: v.literal('programmatic_tool_calling') }),
               ]),
               v.intersect([
                 LiveSpecificFunctionShellParamSchema,
-                v.object({ type: v.literal('LiveSpecificFunctionShellParam') }),
+                v.object({ type: v.literal('shell') }),
               ]),
               v.intersect([
                 LiveSpecificCustomToolParamSchema,
-                v.object({ type: v.literal('LiveSpecificCustomToolParam') }),
+                v.object({ type: v.literal('custom') }),
               ]),
               v.intersect([
                 LiveSpecificApplyPatchParamSchema,
-                v.object({ type: v.literal('LiveSpecificApplyPatchParam') }),
+                v.object({ type: v.literal('apply_patch') }),
               ]),
             ]),
             LiveAllowedToolsChoiceParamSchema,
@@ -23654,15 +23574,15 @@ export const LiveSessionUpdateParamsSchema = v.pipe(
             v.union([
               v.intersect([
                 LiveClientDelegationParamSchema,
-                v.object({ type: v.literal('LiveClientDelegationParam') }),
+                v.object({ type: v.literal('client') }),
               ]),
               v.intersect([
                 LiveResponsesDelegationUpdateParamSchema,
-                v.object({ type: v.literal('LiveResponsesDelegationUpdateParam') }),
+                v.object({ type: v.literal('responses') }),
               ]),
               v.intersect([
                 LiveDecisionsDelegationUpdateParamSchema,
-                v.object({ type: v.literal('LiveDecisionsDelegationUpdateParam') }),
+                v.object({ type: v.literal('decisions') }),
               ]),
             ]),
             v.description(
@@ -24110,15 +24030,15 @@ export const LiveDecisionUserMessageParamSchema = v.pipe(
         v.union([
           v.intersect([
             LiveDecisionUserInputTextParamSchema,
-            v.object({ type: v.literal('LiveDecisionUserInputTextParam') }),
+            v.object({ type: v.literal('input_text') }),
           ]),
           v.intersect([
             LiveDecisionUserInputImageParamSchema,
-            v.object({ type: v.literal('LiveDecisionUserInputImageParam') }),
+            v.object({ type: v.literal('input_image') }),
           ]),
           v.intersect([
             LiveDecisionInputJsonParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputJsonParam') }),
+            v.object({ type: v.literal('input_json') }),
           ]),
         ]),
       ),
@@ -24219,12 +24139,9 @@ export const LiveDecisionAssistantMessageParamSchema = v.pipe(
         v.union([
           v.intersect([
             LiveDecisionOutputTextParamSchema,
-            v.object({ type: v.literal('LiveDecisionOutputTextParam') }),
+            v.object({ type: v.literal('output_text') }),
           ]),
-          v.intersect([
-            LiveDecisionRefusalParamSchema,
-            v.object({ type: v.literal('LiveDecisionRefusalParam') }),
-          ]),
+          v.intersect([LiveDecisionRefusalParamSchema, v.object({ type: v.literal('refusal') })]),
         ]),
       ),
     ]),
@@ -24315,11 +24232,11 @@ export const LiveDecisionFunctionCallOutputParamSchema = v.pipe(
         v.union([
           v.intersect([
             LiveDecisionInputTextParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputTextParam') }),
+            v.object({ type: v.literal('input_text') }),
           ]),
           v.intersect([
             LiveDecisionInputImageParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputImageParam') }),
+            v.object({ type: v.literal('input_image') }),
           ]),
         ]),
       ),
@@ -24388,11 +24305,11 @@ export const LiveDecisionCustomToolCallOutputParamSchema = v.pipe(
         v.union([
           v.intersect([
             LiveDecisionInputTextParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputTextParam') }),
+            v.object({ type: v.literal('input_text') }),
           ]),
           v.intersect([
             LiveDecisionInputImageParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputImageParam') }),
+            v.object({ type: v.literal('input_image') }),
           ]),
         ]),
       ),
@@ -24408,38 +24325,32 @@ export type LiveDecisionCustomToolCallOutputParam = v.InferOutput<
 export const LiveDecisionInputItemParamSchema = v.pipe(
   v.union([
     v.union([
-      v.intersect([
-        LiveDecisionUserMessageParamSchema,
-        v.object({ role: v.literal('LiveDecisionUserMessageParam') }),
-      ]),
+      v.intersect([LiveDecisionUserMessageParamSchema, v.object({ role: v.literal('user') })]),
       v.intersect([
         LiveDecisionDeveloperMessageParamSchema,
-        v.object({ role: v.literal('LiveDecisionDeveloperMessageParam') }),
+        v.object({ role: v.literal('developer') }),
       ]),
-      v.intersect([
-        LiveDecisionSystemMessageParamSchema,
-        v.object({ role: v.literal('LiveDecisionSystemMessageParam') }),
-      ]),
+      v.intersect([LiveDecisionSystemMessageParamSchema, v.object({ role: v.literal('system') })]),
       v.intersect([
         LiveDecisionAssistantMessageParamSchema,
-        v.object({ role: v.literal('LiveDecisionAssistantMessageParam') }),
+        v.object({ role: v.literal('assistant') }),
       ]),
     ]),
     v.intersect([
       LiveDecisionFunctionCallParamSchema,
-      v.object({ type: v.literal('LiveDecisionFunctionCallParam') }),
+      v.object({ type: v.literal('function_call') }),
     ]),
     v.intersect([
       LiveDecisionFunctionCallOutputParamSchema,
-      v.object({ type: v.literal('LiveDecisionFunctionCallOutputParam') }),
+      v.object({ type: v.literal('function_call_output') }),
     ]),
     v.intersect([
       LiveDecisionCustomToolCallParamSchema,
-      v.object({ type: v.literal('LiveDecisionCustomToolCallParam') }),
+      v.object({ type: v.literal('custom_tool_call') }),
     ]),
     v.intersect([
       LiveDecisionCustomToolCallOutputParamSchema,
-      v.object({ type: v.literal('LiveDecisionCustomToolCallOutputParam') }),
+      v.object({ type: v.literal('custom_tool_call_output') }),
     ]),
   ]),
   v.metadata({ ref: 'LiveDecisionInputItemParam' }),
@@ -24625,66 +24536,57 @@ export type LiveSessionCloseParam = v.InferOutput<typeof LiveSessionCloseParamSc
 export const LiveClientEventSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([
-        LiveSessionStartEventSchema,
-        v.object({ type: v.literal('LiveSessionStartEvent') }),
-      ]),
-      v.intersect([
-        LiveSessionUpdateParamSchema,
-        v.object({ type: v.literal('LiveSessionUpdateParam') }),
-      ]),
+      v.intersect([LiveSessionStartEventSchema, v.object({ type: v.literal('session.start') })]),
+      v.intersect([LiveSessionUpdateParamSchema, v.object({ type: v.literal('session.update') })]),
       v.intersect([
         LiveInputAudioAppendEventSchema,
-        v.object({ type: v.literal('LiveInputAudioAppendEvent') }),
+        v.object({ type: v.literal('session.input_audio.append') }),
       ]),
       v.intersect([
         LiveInputAudioMuteParamSchema,
-        v.object({ type: v.literal('LiveInputAudioMuteParam') }),
+        v.object({ type: v.literal('session.input_audio.mute') }),
       ]),
       v.intersect([
         LiveInputAudioUnmuteParamSchema,
-        v.object({ type: v.literal('LiveInputAudioUnmuteParam') }),
+        v.object({ type: v.literal('session.input_audio.unmute') }),
       ]),
       v.intersect([
         LiveOutputAudioFixturePlayParamSchema,
-        v.object({ type: v.literal('LiveOutputAudioFixturePlayParam') }),
+        v.object({ type: v.literal('session.output_audio.fixture.play') }),
       ]),
       v.intersect([
         LiveInstructionsAppendParamSchema,
-        v.object({ type: v.literal('LiveInstructionsAppendParam') }),
+        v.object({ type: v.literal('session.instructions.append') }),
       ]),
       v.intersect([
         LiveThinkingAppendParamSchema,
-        v.object({ type: v.literal('LiveThinkingAppendParam') }),
+        v.object({ type: v.literal('session.thinking.append') }),
       ]),
       v.intersect([
         LiveCommentaryAppendParamSchema,
-        v.object({ type: v.literal('LiveCommentaryAppendParam') }),
+        v.object({ type: v.literal('session.commentary.append') }),
       ]),
       v.intersect([
         LiveDecisionCreateParamSchema,
-        v.object({ type: v.literal('LiveDecisionCreateParam') }),
+        v.object({ type: v.literal('decision.create') }),
       ]),
       v.intersect([
         LiveDecisionItemCreateParamSchema,
-        v.object({ type: v.literal('LiveDecisionItemCreateParam') }),
+        v.object({ type: v.literal('decision.item.create') }),
       ]),
       v.intersect([
         LiveDecisionItemDeleteParamSchema,
-        v.object({ type: v.literal('LiveDecisionItemDeleteParam') }),
+        v.object({ type: v.literal('decision.item.delete') }),
       ]),
       v.intersect([
         LiveResponseItemCreateParamSchema,
-        v.object({ type: v.literal('LiveResponseItemCreateParam') }),
+        v.object({ type: v.literal('response.item.create') }),
       ]),
       v.intersect([
         LiveResponseCreateParamSchema,
-        v.object({ type: v.literal('LiveResponseCreateParam') }),
+        v.object({ type: v.literal('response.create') }),
       ]),
-      v.intersect([
-        LiveSessionCloseParamSchema,
-        v.object({ type: v.literal('LiveSessionCloseParam') }),
-      ]),
+      v.intersect([LiveSessionCloseParamSchema, v.object({ type: v.literal('session.close') })]),
     ]),
     v.description(
       'Client events for Live. Initialize a primary WebSocket with session.start and wait for session.started. WebRTC creation already starts the session. Audio append is primary WebSocket-only. See the [Live prompting guide](https://developers.openai.com/api/docs/guides/live-prompting) before writing frontend instructions and delegation policies.',
@@ -24945,64 +24847,58 @@ export const LiveForkClientEventSchema = v.pipe(
     v.union([
       v.intersect([
         LiveForkSessionStartEventSchema,
-        v.object({ type: v.literal('LiveForkSessionStartEvent') }),
+        v.object({ type: v.literal('session.start') }),
       ]),
-      v.intersect([
-        LiveSessionUpdateParamSchema,
-        v.object({ type: v.literal('LiveSessionUpdateParam') }),
-      ]),
+      v.intersect([LiveSessionUpdateParamSchema, v.object({ type: v.literal('session.update') })]),
       v.intersect([
         LiveInputAudioAppendEventSchema,
-        v.object({ type: v.literal('LiveInputAudioAppendEvent') }),
+        v.object({ type: v.literal('session.input_audio.append') }),
       ]),
       v.intersect([
         LiveInputAudioMuteParamSchema,
-        v.object({ type: v.literal('LiveInputAudioMuteParam') }),
+        v.object({ type: v.literal('session.input_audio.mute') }),
       ]),
       v.intersect([
         LiveInputAudioUnmuteParamSchema,
-        v.object({ type: v.literal('LiveInputAudioUnmuteParam') }),
+        v.object({ type: v.literal('session.input_audio.unmute') }),
       ]),
       v.intersect([
         LiveOutputAudioFixturePlayParamSchema,
-        v.object({ type: v.literal('LiveOutputAudioFixturePlayParam') }),
+        v.object({ type: v.literal('session.output_audio.fixture.play') }),
       ]),
       v.intersect([
         LiveInstructionsAppendParamSchema,
-        v.object({ type: v.literal('LiveInstructionsAppendParam') }),
+        v.object({ type: v.literal('session.instructions.append') }),
       ]),
       v.intersect([
         LiveThinkingAppendParamSchema,
-        v.object({ type: v.literal('LiveThinkingAppendParam') }),
+        v.object({ type: v.literal('session.thinking.append') }),
       ]),
       v.intersect([
         LiveCommentaryAppendParamSchema,
-        v.object({ type: v.literal('LiveCommentaryAppendParam') }),
+        v.object({ type: v.literal('session.commentary.append') }),
       ]),
       v.intersect([
         LiveDecisionCreateParamSchema,
-        v.object({ type: v.literal('LiveDecisionCreateParam') }),
+        v.object({ type: v.literal('decision.create') }),
       ]),
       v.intersect([
         LiveDecisionItemCreateParamSchema,
-        v.object({ type: v.literal('LiveDecisionItemCreateParam') }),
+        v.object({ type: v.literal('decision.item.create') }),
       ]),
       v.intersect([
         LiveDecisionItemDeleteParamSchema,
-        v.object({ type: v.literal('LiveDecisionItemDeleteParam') }),
+        v.object({ type: v.literal('decision.item.delete') }),
       ]),
       v.intersect([
         LiveResponseItemCreateParamSchema,
-        v.object({ type: v.literal('LiveResponseItemCreateParam') }),
+        v.object({ type: v.literal('response.item.create') }),
       ]),
       v.intersect([
         LiveResponseCreateParamSchema,
-        v.object({ type: v.literal('LiveResponseCreateParam') }),
+        v.object({ type: v.literal('response.create') }),
       ]),
-      v.intersect([
-        LiveSessionCloseParamSchema,
-        v.object({ type: v.literal('LiveSessionCloseParam') }),
-      ]),
+      v.intersect([LiveSessionCloseParamSchema, v.object({ type: v.literal('session.close') })]),
     ]),
     v.description(
       'Client events for a Live fork WebSocket. First send session.start with an overrides object (which may be empty), then wait for session.started before sending other commands. The model and conversation are inherited from the stored session.',
@@ -25132,15 +25028,15 @@ export const LiveSessionResourceParamSchema = v.pipe(
             v.union([
               v.intersect([
                 LiveClientDelegationParamSchema,
-                v.object({ type: v.literal('LiveClientDelegationParam') }),
+                v.object({ type: v.literal('client') }),
               ]),
               v.intersect([
                 LiveResponsesDelegationParamSchema,
-                v.object({ type: v.literal('LiveResponsesDelegationParam') }),
+                v.object({ type: v.literal('responses') }),
               ]),
               v.intersect([
                 LiveDecisionsDelegationParamSchema,
-                v.object({ type: v.literal('LiveDecisionsDelegationParam') }),
+                v.object({ type: v.literal('decisions') }),
               ]),
             ]),
             v.description(
@@ -26258,15 +26154,15 @@ export const LiveDecisionStoredUserMessageParamSchema = v.pipe(
         v.union([
           v.intersect([
             LiveDecisionUserInputTextParamSchema,
-            v.object({ type: v.literal('LiveDecisionUserInputTextParam') }),
+            v.object({ type: v.literal('input_text') }),
           ]),
           v.intersect([
             LiveDecisionUserInputImageParamSchema,
-            v.object({ type: v.literal('LiveDecisionUserInputImageParam') }),
+            v.object({ type: v.literal('input_image') }),
           ]),
           v.intersect([
             LiveDecisionInputJsonParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputJsonParam') }),
+            v.object({ type: v.literal('input_json') }),
           ]),
         ]),
       ),
@@ -26333,12 +26229,9 @@ export const LiveDecisionStoredAssistantMessageParamSchema = v.pipe(
         v.union([
           v.intersect([
             LiveDecisionOutputTextParamSchema,
-            v.object({ type: v.literal('LiveDecisionOutputTextParam') }),
+            v.object({ type: v.literal('output_text') }),
           ]),
-          v.intersect([
-            LiveDecisionRefusalParamSchema,
-            v.object({ type: v.literal('LiveDecisionRefusalParam') }),
-          ]),
+          v.intersect([LiveDecisionRefusalParamSchema, v.object({ type: v.literal('refusal') })]),
         ]),
       ),
     ]),
@@ -26418,11 +26311,11 @@ export const LiveDecisionStoredFunctionCallOutputParamSchema = v.pipe(
         v.union([
           v.intersect([
             LiveDecisionInputTextParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputTextParam') }),
+            v.object({ type: v.literal('input_text') }),
           ]),
           v.intersect([
             LiveDecisionInputImageParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputImageParam') }),
+            v.object({ type: v.literal('input_image') }),
           ]),
         ]),
       ),
@@ -26487,11 +26380,11 @@ export const LiveDecisionStoredCustomToolCallOutputParamSchema = v.pipe(
         v.union([
           v.intersect([
             LiveDecisionInputTextParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputTextParam') }),
+            v.object({ type: v.literal('input_text') }),
           ]),
           v.intersect([
             LiveDecisionInputImageParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputImageParam') }),
+            v.object({ type: v.literal('input_image') }),
           ]),
         ]),
       ),
@@ -26509,36 +26402,36 @@ export const LiveDecisionStoredInputItemParamSchema = v.pipe(
     v.union([
       v.intersect([
         LiveDecisionStoredUserMessageParamSchema,
-        v.object({ role: v.literal('LiveDecisionStoredUserMessageParam') }),
+        v.object({ role: v.literal('user') }),
       ]),
       v.intersect([
         LiveDecisionStoredDeveloperMessageParamSchema,
-        v.object({ role: v.literal('LiveDecisionStoredDeveloperMessageParam') }),
+        v.object({ role: v.literal('developer') }),
       ]),
       v.intersect([
         LiveDecisionStoredSystemMessageParamSchema,
-        v.object({ role: v.literal('LiveDecisionStoredSystemMessageParam') }),
+        v.object({ role: v.literal('system') }),
       ]),
       v.intersect([
         LiveDecisionStoredAssistantMessageParamSchema,
-        v.object({ role: v.literal('LiveDecisionStoredAssistantMessageParam') }),
+        v.object({ role: v.literal('assistant') }),
       ]),
     ]),
     v.intersect([
       LiveDecisionStoredFunctionCallParamSchema,
-      v.object({ type: v.literal('LiveDecisionStoredFunctionCallParam') }),
+      v.object({ type: v.literal('function_call') }),
     ]),
     v.intersect([
       LiveDecisionStoredFunctionCallOutputParamSchema,
-      v.object({ type: v.literal('LiveDecisionStoredFunctionCallOutputParam') }),
+      v.object({ type: v.literal('function_call_output') }),
     ]),
     v.intersect([
       LiveDecisionStoredCustomToolCallParamSchema,
-      v.object({ type: v.literal('LiveDecisionStoredCustomToolCallParam') }),
+      v.object({ type: v.literal('custom_tool_call') }),
     ]),
     v.intersect([
       LiveDecisionStoredCustomToolCallOutputParamSchema,
-      v.object({ type: v.literal('LiveDecisionStoredCustomToolCallOutputParam') }),
+      v.object({ type: v.literal('custom_tool_call_output') }),
     ]),
   ]),
   v.metadata({ ref: 'LiveDecisionStoredInputItemParam' }),
@@ -27115,95 +27008,89 @@ export type LiveTransportFailed = v.InferOutput<typeof LiveTransportFailedSchema
 export const LiveServerEvent2Schema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([LiveSessionStartedSchema, v.object({ type: v.literal('LiveSessionStarted') })]),
-      v.intersect([LiveSessionUpdatedSchema, v.object({ type: v.literal('LiveSessionUpdated') })]),
-      v.intersect([LiveSessionResumedSchema, v.object({ type: v.literal('LiveSessionResumed') })]),
-      v.intersect([LiveSessionPausedSchema, v.object({ type: v.literal('LiveSessionPaused') })]),
+      v.intersect([LiveSessionStartedSchema, v.object({ type: v.literal('session.started') })]),
+      v.intersect([LiveSessionUpdatedSchema, v.object({ type: v.literal('session.updated') })]),
+      v.intersect([LiveSessionResumedSchema, v.object({ type: v.literal('session.resumed') })]),
+      v.intersect([LiveSessionPausedSchema, v.object({ type: v.literal('session.paused') })]),
       v.intersect([
         LiveInputAudioMutedSchema,
-        v.object({ type: v.literal('LiveInputAudioMuted') }),
+        v.object({ type: v.literal('session.input_audio.muted') }),
       ]),
       v.intersect([
         LiveInputAudioUnmutedSchema,
-        v.object({ type: v.literal('LiveInputAudioUnmuted') }),
+        v.object({ type: v.literal('session.input_audio.unmuted') }),
       ]),
       v.intersect([
         LiveOutputAudioFixturePlayingSchema,
-        v.object({ type: v.literal('LiveOutputAudioFixturePlaying') }),
+        v.object({ type: v.literal('session.output_audio.fixture.playing') }),
       ]),
       v.intersect([
         LiveOutputAudioFixturePlayedSchema,
-        v.object({ type: v.literal('LiveOutputAudioFixturePlayed') }),
+        v.object({ type: v.literal('session.output_audio.fixture.played') }),
       ]),
       v.intersect([
         LiveInstructionsAppendedSchema,
-        v.object({ type: v.literal('LiveInstructionsAppended') }),
+        v.object({ type: v.literal('session.instructions.appended') }),
       ]),
       v.intersect([
         LiveThinkingAppendedSchema,
-        v.object({ type: v.literal('LiveThinkingAppended') }),
+        v.object({ type: v.literal('session.thinking.appended') }),
       ]),
       v.intersect([
         LiveCommentaryAppendedSchema,
-        v.object({ type: v.literal('LiveCommentaryAppended') }),
+        v.object({ type: v.literal('session.commentary.appended') }),
       ]),
       v.intersect([
         LiveInputAudioAppendSchema,
-        v.object({ type: v.literal('LiveInputAudioAppend') }),
+        v.object({ type: v.literal('session.input_audio.append') }),
       ]),
       v.intersect([
         LiveOutputAudioDeltaSchema,
-        v.object({ type: v.literal('LiveOutputAudioDelta') }),
+        v.object({ type: v.literal('session.output_audio.delta') }),
       ]),
       v.intersect([
         LiveInputTranscriptDeltaSchema,
-        v.object({ type: v.literal('LiveInputTranscriptDelta') }),
+        v.object({ type: v.literal('session.input_transcript.delta') }),
       ]),
       v.intersect([
         LiveOutputTranscriptDeltaSchema,
-        v.object({ type: v.literal('LiveOutputTranscriptDelta') }),
+        v.object({ type: v.literal('session.output_transcript.delta') }),
       ]),
       v.intersect([
         LiveDelegationCreatedSchema,
-        v.object({ type: v.literal('LiveDelegationCreated') }),
+        v.object({ type: v.literal('session.delegation.created') }),
       ]),
-      v.intersect([LiveDecisionEventSchema, v.object({ type: v.literal('LiveDecisionEvent') })]),
+      v.intersect([LiveDecisionEventSchema, v.object({ type: v.literal('decision.event') })]),
       v.intersect([
         LiveDecisionItemCreatedSchema,
-        v.object({ type: v.literal('LiveDecisionItemCreated') }),
+        v.object({ type: v.literal('decision.item.created') }),
       ]),
       v.intersect([
         LiveDecisionItemDeletedSchema,
-        v.object({ type: v.literal('LiveDecisionItemDeleted') }),
+        v.object({ type: v.literal('decision.item.deleted') }),
       ]),
-      v.intersect([LiveResponseEventSchema, v.object({ type: v.literal('LiveResponseEvent') })]),
+      v.intersect([LiveResponseEventSchema, v.object({ type: v.literal('response.event') })]),
       v.intersect([
         LiveSessionUsageUpdatedSchema,
-        v.object({ type: v.literal('LiveSessionUsageUpdated') }),
+        v.object({ type: v.literal('session.usage.updated') }),
       ]),
-      v.intersect([LiveSessionClosedSchema, v.object({ type: v.literal('LiveSessionClosed') })]),
-      v.intersect([LiveErrorEventSchema, v.object({ type: v.literal('LiveErrorEvent') })]),
-      v.intersect([LiveInfoEventSchema, v.object({ type: v.literal('LiveInfoEvent') })]),
+      v.intersect([LiveSessionClosedSchema, v.object({ type: v.literal('session.closed') })]),
+      v.intersect([LiveErrorEventSchema, v.object({ type: v.literal('error') })]),
+      v.intersect([LiveInfoEventSchema, v.object({ type: v.literal('info') })]),
       v.intersect([
         LiveTransportDTMFReceivedSchema,
-        v.object({ type: v.literal('LiveTransportDTMFReceived') }),
+        v.object({ type: v.literal('transport.dtmf.received') }),
       ]),
       v.intersect([
         LiveTransportDTMFSentSchema,
-        v.object({ type: v.literal('LiveTransportDTMFSent') }),
+        v.object({ type: v.literal('transport.dtmf.sent') }),
       ]),
-      v.intersect([
-        LiveTransportRingingSchema,
-        v.object({ type: v.literal('LiveTransportRinging') }),
-      ]),
+      v.intersect([LiveTransportRingingSchema, v.object({ type: v.literal('transport.ringing') })]),
       v.intersect([
         LiveTransportAnsweredSchema,
-        v.object({ type: v.literal('LiveTransportAnswered') }),
+        v.object({ type: v.literal('transport.answered') }),
       ]),
-      v.intersect([
-        LiveTransportFailedSchema,
-        v.object({ type: v.literal('LiveTransportFailed') }),
-      ]),
+      v.intersect([LiveTransportFailedSchema, v.object({ type: v.literal('transport.failed') })]),
     ]),
     v.description('An event sent by the Live API on a primary WebSocket or sideband connection.'),
   ),
@@ -27343,11 +27230,8 @@ export const LiveSessionCreateRequestSchema = v.pipe(
       ),
       transport: v.pipe(
         v.union([
-          v.intersect([
-            LiveWebRTCTransportSchema,
-            v.object({ type: v.literal('LiveWebRTCTransport') }),
-          ]),
-          v.intersect([LiveSIPTransportSchema, v.object({ type: v.literal('LiveSIPTransport') })]),
+          v.intersect([LiveWebRTCTransportSchema, v.object({ type: v.literal('webrtc') })]),
+          v.intersect([LiveSIPTransportSchema, v.object({ type: v.literal('sip') })]),
         ]),
         v.description(
           'WebRTC transport with an SDP offer, or SIP transport with a destination and per-call trunk credentials.',
@@ -27388,10 +27272,7 @@ export const LiveSessionCreateResponseSchema = v.pipe(
       session: SessionSchema,
       transport: v.pipe(
         v.union([
-          v.intersect([
-            LiveWebRTCTransportSchema,
-            v.object({ type: v.literal('LiveWebRTCTransport') }),
-          ]),
+          v.intersect([LiveWebRTCTransportSchema, v.object({ type: v.literal('webrtc') })]),
           v.pipe(
             v.object({
               type: v.pipe(
@@ -27451,62 +27332,56 @@ export type LiveTransportDTMFSendParam = v.InferOutput<typeof LiveTransportDTMFS
 export const LiveSidebandClientEventSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([
-        LiveSessionUpdateParamSchema,
-        v.object({ type: v.literal('LiveSessionUpdateParam') }),
-      ]),
+      v.intersect([LiveSessionUpdateParamSchema, v.object({ type: v.literal('session.update') })]),
       v.intersect([
         LiveInputAudioMuteParamSchema,
-        v.object({ type: v.literal('LiveInputAudioMuteParam') }),
+        v.object({ type: v.literal('session.input_audio.mute') }),
       ]),
       v.intersect([
         LiveInputAudioUnmuteParamSchema,
-        v.object({ type: v.literal('LiveInputAudioUnmuteParam') }),
+        v.object({ type: v.literal('session.input_audio.unmute') }),
       ]),
       v.intersect([
         LiveOutputAudioFixturePlayParamSchema,
-        v.object({ type: v.literal('LiveOutputAudioFixturePlayParam') }),
+        v.object({ type: v.literal('session.output_audio.fixture.play') }),
       ]),
       v.intersect([
         LiveTransportDTMFSendParamSchema,
-        v.object({ type: v.literal('LiveTransportDTMFSendParam') }),
+        v.object({ type: v.literal('transport.dtmf.send') }),
       ]),
       v.intersect([
         LiveInstructionsAppendParamSchema,
-        v.object({ type: v.literal('LiveInstructionsAppendParam') }),
+        v.object({ type: v.literal('session.instructions.append') }),
       ]),
       v.intersect([
         LiveThinkingAppendParamSchema,
-        v.object({ type: v.literal('LiveThinkingAppendParam') }),
+        v.object({ type: v.literal('session.thinking.append') }),
       ]),
       v.intersect([
         LiveCommentaryAppendParamSchema,
-        v.object({ type: v.literal('LiveCommentaryAppendParam') }),
+        v.object({ type: v.literal('session.commentary.append') }),
       ]),
       v.intersect([
         LiveDecisionCreateParamSchema,
-        v.object({ type: v.literal('LiveDecisionCreateParam') }),
+        v.object({ type: v.literal('decision.create') }),
       ]),
       v.intersect([
         LiveDecisionItemCreateParamSchema,
-        v.object({ type: v.literal('LiveDecisionItemCreateParam') }),
+        v.object({ type: v.literal('decision.item.create') }),
       ]),
       v.intersect([
         LiveDecisionItemDeleteParamSchema,
-        v.object({ type: v.literal('LiveDecisionItemDeleteParam') }),
+        v.object({ type: v.literal('decision.item.delete') }),
       ]),
       v.intersect([
         LiveResponseItemCreateParamSchema,
-        v.object({ type: v.literal('LiveResponseItemCreateParam') }),
+        v.object({ type: v.literal('response.item.create') }),
       ]),
       v.intersect([
         LiveResponseCreateParamSchema,
-        v.object({ type: v.literal('LiveResponseCreateParam') }),
+        v.object({ type: v.literal('response.create') }),
       ]),
-      v.intersect([
-        LiveSessionCloseParamSchema,
-        v.object({ type: v.literal('LiveSessionCloseParam') }),
-      ]),
+      v.intersect([LiveSessionCloseParamSchema, v.object({ type: v.literal('session.close') })]),
     ]),
     v.description(
       'Client events accepted by an attached Live sideband WebSocket. The session has already started. Send input audio over the primary connection.',
@@ -27558,87 +27433,81 @@ export type LiveSidebandPathParams = v.InferOutput<typeof LiveSidebandPathParams
 export const LiveSidebandServerEventSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([
-        LiveTransportRingingSchema,
-        v.object({ type: v.literal('LiveTransportRinging') }),
-      ]),
+      v.intersect([LiveTransportRingingSchema, v.object({ type: v.literal('transport.ringing') })]),
       v.intersect([
         LiveTransportAnsweredSchema,
-        v.object({ type: v.literal('LiveTransportAnswered') }),
+        v.object({ type: v.literal('transport.answered') }),
       ]),
-      v.intersect([
-        LiveTransportFailedSchema,
-        v.object({ type: v.literal('LiveTransportFailed') }),
-      ]),
+      v.intersect([LiveTransportFailedSchema, v.object({ type: v.literal('transport.failed') })]),
       v.intersect([
         LiveTransportDTMFReceivedSchema,
-        v.object({ type: v.literal('LiveTransportDTMFReceived') }),
+        v.object({ type: v.literal('transport.dtmf.received') }),
       ]),
       v.intersect([
         LiveTransportDTMFSentSchema,
-        v.object({ type: v.literal('LiveTransportDTMFSent') }),
+        v.object({ type: v.literal('transport.dtmf.sent') }),
       ]),
-      v.intersect([LiveSessionStartedSchema, v.object({ type: v.literal('LiveSessionStarted') })]),
-      v.intersect([LiveSessionUpdatedSchema, v.object({ type: v.literal('LiveSessionUpdated') })]),
-      v.intersect([LiveSessionResumedSchema, v.object({ type: v.literal('LiveSessionResumed') })]),
-      v.intersect([LiveSessionPausedSchema, v.object({ type: v.literal('LiveSessionPaused') })]),
+      v.intersect([LiveSessionStartedSchema, v.object({ type: v.literal('session.started') })]),
+      v.intersect([LiveSessionUpdatedSchema, v.object({ type: v.literal('session.updated') })]),
+      v.intersect([LiveSessionResumedSchema, v.object({ type: v.literal('session.resumed') })]),
+      v.intersect([LiveSessionPausedSchema, v.object({ type: v.literal('session.paused') })]),
       v.intersect([
         LiveInputAudioMutedSchema,
-        v.object({ type: v.literal('LiveInputAudioMuted') }),
+        v.object({ type: v.literal('session.input_audio.muted') }),
       ]),
       v.intersect([
         LiveInputAudioUnmutedSchema,
-        v.object({ type: v.literal('LiveInputAudioUnmuted') }),
+        v.object({ type: v.literal('session.input_audio.unmuted') }),
       ]),
       v.intersect([
         LiveOutputAudioFixturePlayingSchema,
-        v.object({ type: v.literal('LiveOutputAudioFixturePlaying') }),
+        v.object({ type: v.literal('session.output_audio.fixture.playing') }),
       ]),
       v.intersect([
         LiveOutputAudioFixturePlayedSchema,
-        v.object({ type: v.literal('LiveOutputAudioFixturePlayed') }),
+        v.object({ type: v.literal('session.output_audio.fixture.played') }),
       ]),
       v.intersect([
         LiveInstructionsAppendedSchema,
-        v.object({ type: v.literal('LiveInstructionsAppended') }),
+        v.object({ type: v.literal('session.instructions.appended') }),
       ]),
       v.intersect([
         LiveThinkingAppendedSchema,
-        v.object({ type: v.literal('LiveThinkingAppended') }),
+        v.object({ type: v.literal('session.thinking.appended') }),
       ]),
       v.intersect([
         LiveCommentaryAppendedSchema,
-        v.object({ type: v.literal('LiveCommentaryAppended') }),
+        v.object({ type: v.literal('session.commentary.appended') }),
       ]),
       v.intersect([
         LiveInputTranscriptDeltaSchema,
-        v.object({ type: v.literal('LiveInputTranscriptDelta') }),
+        v.object({ type: v.literal('session.input_transcript.delta') }),
       ]),
       v.intersect([
         LiveOutputTranscriptDeltaSchema,
-        v.object({ type: v.literal('LiveOutputTranscriptDelta') }),
+        v.object({ type: v.literal('session.output_transcript.delta') }),
       ]),
       v.intersect([
         LiveDelegationCreatedSchema,
-        v.object({ type: v.literal('LiveDelegationCreated') }),
+        v.object({ type: v.literal('session.delegation.created') }),
       ]),
-      v.intersect([LiveDecisionEventSchema, v.object({ type: v.literal('LiveDecisionEvent') })]),
+      v.intersect([LiveDecisionEventSchema, v.object({ type: v.literal('decision.event') })]),
       v.intersect([
         LiveDecisionItemCreatedSchema,
-        v.object({ type: v.literal('LiveDecisionItemCreated') }),
+        v.object({ type: v.literal('decision.item.created') }),
       ]),
       v.intersect([
         LiveDecisionItemDeletedSchema,
-        v.object({ type: v.literal('LiveDecisionItemDeleted') }),
+        v.object({ type: v.literal('decision.item.deleted') }),
       ]),
-      v.intersect([LiveResponseEventSchema, v.object({ type: v.literal('LiveResponseEvent') })]),
+      v.intersect([LiveResponseEventSchema, v.object({ type: v.literal('response.event') })]),
       v.intersect([
         LiveSessionUsageUpdatedSchema,
-        v.object({ type: v.literal('LiveSessionUsageUpdated') }),
+        v.object({ type: v.literal('session.usage.updated') }),
       ]),
-      v.intersect([LiveSessionClosedSchema, v.object({ type: v.literal('LiveSessionClosed') })]),
-      v.intersect([LiveErrorEventSchema, v.object({ type: v.literal('LiveErrorEvent') })]),
-      v.intersect([LiveInfoEventSchema, v.object({ type: v.literal('LiveInfoEvent') })]),
+      v.intersect([LiveSessionClosedSchema, v.object({ type: v.literal('session.closed') })]),
+      v.intersect([LiveErrorEventSchema, v.object({ type: v.literal('error') })]),
+      v.intersect([LiveInfoEventSchema, v.object({ type: v.literal('info') })]),
     ]),
     v.description(
       'Server events received by an attached Live sideband WebSocket. Audio deltas are delivered over the primary connection.',
@@ -28072,54 +27941,54 @@ export type OutputAudio = v.InferOutput<typeof OutputAudioSchema>
 
 export const OutputItemSchema = v.pipe(
   v.union([
-    v.intersect([OutputMessageSchema, v.object({ type: v.literal('OutputMessage') })]),
-    v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('FileSearchToolCall') })]),
-    v.intersect([FunctionToolCallSchema, v.object({ type: v.literal('FunctionToolCall') })]),
+    v.intersect([OutputMessageSchema, v.object({ type: v.literal('message') })]),
+    v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('file_search_call') })]),
+    v.intersect([FunctionToolCallSchema, v.object({ type: v.literal('function_call') })]),
     v.intersect([
       FunctionToolCallOutputResourceSchema,
       v.object({ type: v.literal('FunctionToolCallOutputResource') }),
     ]),
-    v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('WebSearchToolCall') })]),
-    v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('ComputerToolCall') })]),
+    v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
+    v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
     v.intersect([
       ComputerToolCallOutputResourceSchema,
       v.object({ type: v.literal('ComputerToolCallOutputResource') }),
     ]),
-    v.intersect([ReasoningItemSchema, v.object({ type: v.literal('ReasoningItem') })]),
-    v.intersect([ProgramSchema, v.object({ type: v.literal('Program') })]),
-    v.intersect([ProgramOutputSchema, v.object({ type: v.literal('ProgramOutput') })]),
-    v.intersect([ToolSearchCallSchema, v.object({ type: v.literal('ToolSearchCall') })]),
-    v.intersect([ToolSearchOutputSchema, v.object({ type: v.literal('ToolSearchOutput') })]),
-    v.intersect([AdditionalToolsSchema, v.object({ type: v.literal('AdditionalTools') })]),
-    v.intersect([CompactionBodySchema, v.object({ type: v.literal('CompactionBody') })]),
-    v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('ImageGenToolCall') })]),
+    v.intersect([ReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
+    v.intersect([ProgramSchema, v.object({ type: v.literal('program') })]),
+    v.intersect([ProgramOutputSchema, v.object({ type: v.literal('program_output') })]),
+    v.intersect([ToolSearchCallSchema, v.object({ type: v.literal('tool_search_call') })]),
+    v.intersect([ToolSearchOutputSchema, v.object({ type: v.literal('tool_search_output') })]),
+    v.intersect([AdditionalToolsSchema, v.object({ type: v.literal('additional_tools') })]),
+    v.intersect([CompactionBodySchema, v.object({ type: v.literal('compaction') })]),
+    v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('image_generation_call') })]),
     v.intersect([
       CodeInterpreterToolCallSchema,
-      v.object({ type: v.literal('CodeInterpreterToolCall') }),
+      v.object({ type: v.literal('code_interpreter_call') }),
     ]),
-    v.intersect([LocalShellToolCallSchema, v.object({ type: v.literal('LocalShellToolCall') })]),
+    v.intersect([LocalShellToolCallSchema, v.object({ type: v.literal('local_shell_call') })]),
     v.intersect([
       LocalShellToolCallOutputSchema,
-      v.object({ type: v.literal('LocalShellToolCallOutput') }),
+      v.object({ type: v.literal('local_shell_call_output') }),
     ]),
-    v.intersect([FunctionShellCallSchema, v.object({ type: v.literal('FunctionShellCall') })]),
+    v.intersect([FunctionShellCallSchema, v.object({ type: v.literal('shell_call') })]),
     v.intersect([
       FunctionShellCallOutputSchema,
-      v.object({ type: v.literal('FunctionShellCallOutput') }),
+      v.object({ type: v.literal('shell_call_output') }),
     ]),
-    v.intersect([ApplyPatchToolCallSchema, v.object({ type: v.literal('ApplyPatchToolCall') })]),
+    v.intersect([ApplyPatchToolCallSchema, v.object({ type: v.literal('apply_patch_call') })]),
     v.intersect([
       ApplyPatchToolCallOutputSchema,
-      v.object({ type: v.literal('ApplyPatchToolCallOutput') }),
+      v.object({ type: v.literal('apply_patch_call_output') }),
     ]),
-    v.intersect([MCPToolCallSchema, v.object({ type: v.literal('MCPToolCall') })]),
-    v.intersect([MCPListToolsSchema, v.object({ type: v.literal('MCPListTools') })]),
-    v.intersect([MCPApprovalRequestSchema, v.object({ type: v.literal('MCPApprovalRequest') })]),
+    v.intersect([MCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
+    v.intersect([MCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
+    v.intersect([MCPApprovalRequestSchema, v.object({ type: v.literal('mcp_approval_request') })]),
     v.intersect([
       MCPApprovalResponseResourceSchema,
-      v.object({ type: v.literal('MCPApprovalResponseResource') }),
+      v.object({ type: v.literal('mcp_approval_response') }),
     ]),
-    v.intersect([CustomToolCallSchema, v.object({ type: v.literal('CustomToolCall') })]),
+    v.intersect([CustomToolCallSchema, v.object({ type: v.literal('custom_tool_call') })]),
     v.intersect([
       CustomToolCallOutputResourceSchema,
       v.object({ type: v.literal('CustomToolCallOutputResource') }),
@@ -28223,6 +28092,95 @@ export const ProjectSchema = v.pipe(
 
 export type Project = v.InferOutput<typeof ProjectSchema>
 
+export const ApiKeySpendLimitEnforcementStatusSchema = v.pipe(
+  v.picklist(['inactive', 'enforcing']),
+  v.metadata({ ref: 'ApiKeySpendLimitEnforcementStatus' }),
+)
+
+export type ApiKeySpendLimitEnforcementStatus = v.InferOutput<
+  typeof ApiKeySpendLimitEnforcementStatusSchema
+>
+
+export const ApiKeySpendLimitEnforcementBodySchema = v.pipe(
+  v.object({
+    status: v.pipe(
+      ApiKeySpendLimitEnforcementStatusSchema,
+      v.description(
+        'The status is `enforcing` while the spend limit is blocking requests made with this API key, and `inactive` otherwise.',
+      ),
+    ),
+  }),
+  v.metadata({ ref: 'ApiKeySpendLimitEnforcementBody' }),
+)
+
+export type ApiKeySpendLimitEnforcementBody = v.InferOutput<
+  typeof ApiKeySpendLimitEnforcementBodySchema
+>
+
+export const ApiKeySpendLimitBodySchema = v.pipe(
+  v.pipe(
+    v.object({
+      threshold_amount: v.pipe(
+        v.pipe(v.number(), v.integer()),
+        v.description('The monthly hard spend limit amount, in USD cents.'),
+      ),
+      currency: v.pipe(
+        v.optional(v.literal('USD'), 'USD'),
+        v.description('The currency for the threshold amount. Currently, only `USD` is supported.'),
+      ),
+      interval: v.pipe(
+        v.optional(v.literal('month'), 'month'),
+        v.description(
+          'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+        ),
+      ),
+      enforcement: v.pipe(
+        ApiKeySpendLimitEnforcementBodySchema,
+        v.description('The current enforcement state of the hard spend limit.'),
+      ),
+    }),
+    v.description('Represents a hard spend limit configured for a project API key.'),
+  ),
+  v.metadata({ ref: 'ApiKeySpendLimitBody' }),
+)
+
+export type ApiKeySpendLimitBody = v.InferOutput<typeof ApiKeySpendLimitBodySchema>
+
+export const SpendLimitSchema = v.pipe(
+  v.union([
+    v.pipe(
+      ApiKeySpendLimitBodySchema,
+      v.description('The hard spend limit for this API key, or null if no limit is configured.'),
+    ),
+    v.null(),
+  ]),
+  v.metadata({ ref: 'spend_limit' }),
+)
+
+export type SpendLimit = v.InferOutput<typeof SpendLimitSchema>
+
+export const ProjectApiKeyStatusSchema = v.pipe(
+  v.picklist(['active', 'inactive']),
+  v.metadata({ ref: 'ProjectApiKeyStatus' }),
+)
+
+export type ProjectApiKeyStatus = v.InferOutput<typeof ProjectApiKeyStatusSchema>
+
+export const DeletedAtSchema = v.pipe(
+  v.union([
+    v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'The Unix timestamp (in seconds) when the key was revoked, or null if unavailable.',
+      ),
+    ),
+    v.null(),
+  ]),
+  v.metadata({ ref: 'deleted_at' }),
+)
+
+export type DeletedAt = v.InferOutput<typeof DeletedAtSchema>
+
 export const ProjectApiKeyOwnerUserSchema = v.pipe(
   v.pipe(
     v.object({
@@ -28271,6 +28229,7 @@ export type ProjectApiKeyOwnerServiceAccount = v.InferOutput<
 export const ProjectApiKeySchema = v.pipe(
   v.pipe(
     v.object({
+      spend_limit: v.optional(SpendLimitSchema),
       object: v.pipe(
         v.literal('organization.project.api_key'),
         v.description('The object type, which is always `organization.project.api_key`'),
@@ -28281,6 +28240,8 @@ export const ProjectApiKeySchema = v.pipe(
         v.pipe(v.number(), v.integer()),
         v.description('The Unix timestamp (in seconds) of when the API key was created'),
       ),
+      status: ProjectApiKeyStatusSchema,
+      deleted_at: v.optional(DeletedAtSchema),
       expires_at: v.optional(
         v.pipe(
           v.union([v.pipe(v.number(), v.integer()), v.null()]),
@@ -28733,6 +28694,7 @@ export type ProjectServiceAccount = v.InferOutput<typeof ProjectServiceAccountSc
 
 export const ProjectServiceAccountApiKeySchema = v.pipe(
   v.object({
+    spend_limit: v.optional(SpendLimitSchema),
     object: v.pipe(
       v.literal('organization.project.service_account.api_key'),
       v.description(
@@ -28757,8 +28719,49 @@ export const ProjectServiceAccountApiKeySchema = v.pipe(
 
 export type ProjectServiceAccountApiKey = v.InferOutput<typeof ProjectServiceAccountApiKeySchema>
 
+export const CreateSpendLimitParamsSchema = v.pipe(
+  v.pipe(
+    v.object({
+      threshold_amount: v.pipe(
+        v.pipe(v.number(), v.integer(), v.minValue(1)),
+        v.description('The monthly hard spend limit amount, in USD cents.'),
+      ),
+      currency: v.pipe(
+        v.optional(v.literal('USD'), 'USD'),
+        v.description('The currency for the threshold amount. Currently, only `USD` is supported.'),
+      ),
+      interval: v.pipe(
+        v.optional(v.literal('month'), 'month'),
+        v.description(
+          'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+        ),
+      ),
+    }),
+    v.description('The monthly hard spend limit to set on the API key.'),
+  ),
+  v.metadata({ ref: 'CreateSpendLimitParams' }),
+)
+
+export type CreateSpendLimitParams = v.InferOutput<typeof CreateSpendLimitParamsSchema>
+
+export const PropertiesSpendLimitSchema = v.pipe(
+  v.union([
+    v.pipe(
+      CreateSpendLimitParamsSchema,
+      v.description(
+        'The monthly hard spend limit for the initial API key. You cannot set a spend limit when `create_service_account_only` is `true`.',
+      ),
+    ),
+    v.null(),
+  ]),
+  v.metadata({ ref: 'properties-spend_limit' }),
+)
+
+export type PropertiesSpendLimit = v.InferOutput<typeof PropertiesSpendLimitSchema>
+
 export const ProjectServiceAccountCreateRequestSchema = v.pipe(
   v.object({
+    spend_limit: v.optional(PropertiesSpendLimitSchema),
     name: v.pipe(v.string(), v.description('The name of the service account being created.')),
     create_service_account_only: v.optional(
       v.union([
@@ -36689,19 +36692,19 @@ export const PromptCacheDiagnosticsSchema = v.pipe(
     v.union([
       v.intersect([
         PromptCacheMissDiagnosticsBodySchema,
-        v.object({ type: v.literal('PromptCacheMissDiagnosticsBody') }),
+        v.object({ type: v.literal('cache_miss') }),
       ]),
       v.intersect([
         PromptCacheHitDiagnosticsBodySchema,
-        v.object({ type: v.literal('PromptCacheHitDiagnosticsBody') }),
+        v.object({ type: v.literal('cache_hit') }),
       ]),
       v.intersect([
         PromptCacheComparisonResponseNotFoundDiagnosticsBodySchema,
-        v.object({ type: v.literal('PromptCacheComparisonResponseNotFoundDiagnosticsBody') }),
+        v.object({ type: v.literal('comparison_response_not_found') }),
       ]),
       v.intersect([
         PromptCacheUnavailableDiagnosticsBodySchema,
-        v.object({ type: v.literal('PromptCacheUnavailableDiagnosticsBody') }),
+        v.object({ type: v.literal('unavailable') }),
       ]),
     ]),
     v.description('Prompt cache diagnostics requested for this response.'),
@@ -36737,12 +36740,9 @@ export const ModerationSchema = v.pipe(
         v.union([
           v.intersect([
             ModerationResultBodySchema,
-            v.object({ type: v.literal('ModerationResultBody') }),
+            v.object({ type: v.literal('moderation_result') }),
           ]),
-          v.intersect([
-            ModerationErrorBodySchema,
-            v.object({ type: v.literal('ModerationErrorBody') }),
-          ]),
+          v.intersect([ModerationErrorBodySchema, v.object({ type: v.literal('error') })]),
         ]),
         v.description('Moderation for the response input.'),
       ),
@@ -36750,12 +36750,9 @@ export const ModerationSchema = v.pipe(
         v.union([
           v.intersect([
             ModerationResultBodySchema,
-            v.object({ type: v.literal('ModerationResultBody') }),
+            v.object({ type: v.literal('moderation_result') }),
           ]),
-          v.intersect([
-            ModerationErrorBodySchema,
-            v.object({ type: v.literal('ModerationErrorBody') }),
-          ]),
+          v.intersect([ModerationErrorBodySchema, v.object({ type: v.literal('error') })]),
         ]),
         v.description('Moderation for the response output.'),
       ),
@@ -36943,8 +36940,8 @@ export const ResponseSchema = v.pipe(
           ),
         }),
         v.check((input) =>
-          ['model', 'tools', 'metadata', 'tool_choice', 'temperature', 'top_p'].every(
-            (key) => key in input,
+          ['model', 'tools', 'metadata', 'tool_choice', 'temperature', 'top_p'].every((key) =>
+            Object.hasOwn(input, key),
           ),
         ),
       ),
@@ -37050,7 +37047,7 @@ export const ResponseAudioDoneEventSchema = v.pipe(
           v.description('The sequence number of the delta.\n'),
         ),
       }),
-      v.check((input) => ['response_id'].every((key) => key in input)),
+      v.check((input) => ['response_id'].every((key) => Object.hasOwn(input, key))),
     ),
     v.description('Emitted when the audio response is complete.'),
   ),
@@ -37073,7 +37070,7 @@ export const ResponseAudioTranscriptDeltaEventSchema = v.pipe(
           v.description('The sequence number of this event.'),
         ),
       }),
-      v.check((input) => ['response_id'].every((key) => key in input)),
+      v.check((input) => ['response_id'].every((key) => Object.hasOwn(input, key))),
     ),
     v.description('Emitted when there is a partial transcript of audio.'),
   ),
@@ -37097,7 +37094,7 @@ export const ResponseAudioTranscriptDoneEventSchema = v.pipe(
           v.description('The sequence number of this event.'),
         ),
       }),
-      v.check((input) => ['response_id'].every((key) => key in input)),
+      v.check((input) => ['response_id'].every((key) => Object.hasOwn(input, key))),
     ),
     v.description('Emitted when the full audio transcript is completed.'),
   ),
@@ -38685,15 +38682,15 @@ export const UserMessageItemParamSchema = v.pipe(
             v.union([
               v.intersect([
                 InputTextContentParamSchema,
-                v.object({ type: v.literal('InputTextContentParam') }),
+                v.object({ type: v.literal('input_text') }),
               ]),
               v.intersect([
                 InputImageContentParamAutoParamSchema,
-                v.object({ type: v.literal('InputImageContentParamAutoParam') }),
+                v.object({ type: v.literal('input_image') }),
               ]),
               v.intersect([
                 InputFileContentParamSchema,
-                v.object({ type: v.literal('InputFileContentParam') }),
+                v.object({ type: v.literal('input_file') }),
               ]),
             ]),
             v.description('A piece of message content, such as text, an image, or a file.'),
@@ -41699,45 +41696,48 @@ export const UsageTimeBucketSchema = v.pipe(
       v.union([
         v.intersect([
           UsageCompletionsResultSchema,
-          v.object({ object: v.literal('UsageCompletionsResult') }),
+          v.object({ object: v.literal('organization.usage.completions.result') }),
         ]),
         v.intersect([
           UsageEmbeddingsResultSchema,
-          v.object({ object: v.literal('UsageEmbeddingsResult') }),
+          v.object({ object: v.literal('organization.usage.embeddings.result') }),
         ]),
         v.intersect([
           UsageModerationsResultSchema,
-          v.object({ object: v.literal('UsageModerationsResult') }),
+          v.object({ object: v.literal('organization.usage.moderations.result') }),
         ]),
         v.intersect([
           UsageImagesResultSchema,
-          v.object({ object: v.literal('UsageImagesResult') }),
+          v.object({ object: v.literal('organization.usage.images.result') }),
         ]),
         v.intersect([
           UsageAudioSpeechesResultSchema,
-          v.object({ object: v.literal('UsageAudioSpeechesResult') }),
+          v.object({ object: v.literal('organization.usage.audio_speeches.result') }),
         ]),
         v.intersect([
           UsageAudioTranscriptionsResultSchema,
-          v.object({ object: v.literal('UsageAudioTranscriptionsResult') }),
+          v.object({ object: v.literal('organization.usage.audio_transcriptions.result') }),
         ]),
         v.intersect([
           UsageVectorStoresResultSchema,
-          v.object({ object: v.literal('UsageVectorStoresResult') }),
+          v.object({ object: v.literal('organization.usage.vector_stores.result') }),
         ]),
         v.intersect([
           UsageCodeInterpreterSessionsResultSchema,
-          v.object({ object: v.literal('UsageCodeInterpreterSessionsResult') }),
+          v.object({ object: v.literal('organization.usage.code_interpreter_sessions.result') }),
         ]),
         v.intersect([
           UsageFileSearchCallsResultSchema,
-          v.object({ object: v.literal('UsageFileSearchCallsResult') }),
+          v.object({ object: v.literal('organization.usage.file_searches.result') }),
         ]),
         v.intersect([
           UsageWebSearchCallsResultSchema,
-          v.object({ object: v.literal('UsageWebSearchCallsResult') }),
+          v.object({ object: v.literal('organization.usage.web_searches.result') }),
         ]),
-        v.intersect([CostsResultSchema, v.object({ object: v.literal('CostsResult') })]),
+        v.intersect([
+          CostsResultSchema,
+          v.object({ object: v.literal('organization.costs.result') }),
+        ]),
       ]),
     ),
   }),
@@ -43573,8 +43573,149 @@ export const CreateCSAMModerationResponseSchema = v.pipe(
 
 export type CreateCSAMModerationResponse = v.InferOutput<typeof CreateCSAMModerationResponseSchema>
 
+export const OrganizationCostAmountModelSchema = v.pipe(
+  v.object({ value: v.number(), currency: v.string() }),
+  v.metadata({ ref: 'OrganizationCostAmountModel' }),
+)
+
+export type OrganizationCostAmountModel = v.InferOutput<typeof OrganizationCostAmountModelSchema>
+
+export const OrganizationCostQuantityUnitSchema = v.pipe(
+  v.union([
+    v.string(),
+    v.picklist([
+      'tokens',
+      '1000_tokens',
+      'duration_seconds',
+      'duration_minutes',
+      'duration_hours',
+      'gibibyte_hours',
+      'images',
+      'characters',
+    ]),
+  ]),
+  v.metadata({ ref: 'OrganizationCostQuantityUnit' }),
+)
+
+export type OrganizationCostQuantityUnit = v.InferOutput<typeof OrganizationCostQuantityUnitSchema>
+
+export const PublicOrganizationCostResultModelSchema = v.pipe(
+  v.object({
+    api_source: v.optional(
+      v.union([
+        v.pipe(
+          v.string(),
+          v.description(
+            'API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.',
+          ),
+        ),
+        v.null(),
+      ]),
+    ),
+    object: v.optional(v.literal('organization.costs.result'), 'organization.costs.result'),
+    amount: OrganizationCostAmountModelSchema,
+    line_item: v.union([v.string(), v.null()]),
+    model: v.optional(
+      v.union([
+        v.pipe(
+          v.string(),
+          v.description(
+            'The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.',
+          ),
+        ),
+        v.null(),
+      ]),
+    ),
+    token_type: v.optional(
+      v.union([
+        v.pipe(
+          v.string(),
+          v.description(
+            'The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future.',
+          ),
+        ),
+        v.null(),
+      ]),
+    ),
+    project_id: v.union([v.string(), v.null()]),
+    user_id: v.optional(v.union([v.string(), v.null()])),
+    api_key_id: v.optional(v.union([v.string(), v.null()])),
+    quantity: v.optional(v.union([v.number(), v.null()])),
+    quantity_unit: v.optional(v.union([OrganizationCostQuantityUnitSchema, v.null()])),
+  }),
+  v.metadata({ ref: 'PublicOrganizationCostResultModel' }),
+)
+
+export type PublicOrganizationCostResultModel = v.InferOutput<
+  typeof PublicOrganizationCostResultModelSchema
+>
+
+export const PublicOrganizationCostBucketModelSchema = v.pipe(
+  v.object({
+    object: v.optional(v.literal('bucket'), 'bucket'),
+    start_time: v.pipe(v.number(), v.integer()),
+    end_time: v.pipe(v.number(), v.integer()),
+    results: v.array(PublicOrganizationCostResultModelSchema),
+  }),
+  v.metadata({ ref: 'PublicOrganizationCostBucketModel' }),
+)
+
+export type PublicOrganizationCostBucketModel = v.InferOutput<
+  typeof PublicOrganizationCostBucketModelSchema
+>
+
+export const PublicOrganizationCostsResourceSchema = v.pipe(
+  v.object({
+    object: v.optional(v.literal('page'), 'page'),
+    data: v.array(PublicOrganizationCostBucketModelSchema),
+    has_more: v.boolean(),
+    next_page: v.union([v.string(), v.null()]),
+  }),
+  v.metadata({ ref: 'PublicOrganizationCostsResource' }),
+)
+
+export type PublicOrganizationCostsResource = v.InferOutput<
+  typeof PublicOrganizationCostsResourceSchema
+>
+
+export const ProjectApiKeyStatusFilterSchema = v.pipe(
+  v.picklist(['active', 'inactive', 'all']),
+  v.metadata({ ref: 'ProjectApiKeyStatusFilter' }),
+)
+
+export type ProjectApiKeyStatusFilter = v.InferOutput<typeof ProjectApiKeyStatusFilterSchema>
+
+export const UpdateProjectKeySpendLimitParamsSchema = v.pipe(
+  v.pipe(
+    v.object({
+      threshold_amount: v.pipe(
+        v.pipe(v.number(), v.integer(), v.minValue(1)),
+        v.description('The monthly hard spend limit amount, in USD cents.'),
+      ),
+      currency: v.pipe(
+        v.optional(v.literal('USD'), 'USD'),
+        v.description('The currency for the threshold amount. Currently, only `USD` is supported.'),
+      ),
+      interval: v.pipe(
+        v.optional(v.literal('month'), 'month'),
+        v.description(
+          'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+        ),
+      ),
+    }),
+    v.description(
+      'The monthly hard spend limit for this API key. Set to `null` to remove the limit.',
+    ),
+  ),
+  v.metadata({ ref: 'UpdateProjectKeySpendLimitParams' }),
+)
+
+export type UpdateProjectKeySpendLimitParams = v.InferOutput<
+  typeof UpdateProjectKeySpendLimitParamsSchema
+>
+
 export const UpdateProjectApiKeyBodySchema = v.pipe(
-  v.union([v.any(), v.any()]),
+  v.union([v.any(), v.any(), v.any()]),
   v.metadata({ ref: 'UpdateProjectApiKeyBody' }),
 )
 
@@ -43917,22 +44058,10 @@ export type OciExternalKeyParams = v.InferOutput<typeof OciExternalKeyParamsSche
 
 export const V1OrganizationExternalKeysPostRequestSchema = v.pipe(
   v.union([
-    v.intersect([
-      AwsExternalKeyParamsSchema,
-      v.object({ type: v.literal('AwsExternalKeyParams') }),
-    ]),
-    v.intersect([
-      GcpExternalKeyParamsSchema,
-      v.object({ type: v.literal('GcpExternalKeyParams') }),
-    ]),
-    v.intersect([
-      AzureExternalKeyParamsSchema,
-      v.object({ type: v.literal('AzureExternalKeyParams') }),
-    ]),
-    v.intersect([
-      OciExternalKeyParamsSchema,
-      v.object({ type: v.literal('OciExternalKeyParams') }),
-    ]),
+    v.intersect([AwsExternalKeyParamsSchema, v.object({ type: v.literal('aws') })]),
+    v.intersect([GcpExternalKeyParamsSchema, v.object({ type: v.literal('gcp') })]),
+    v.intersect([AzureExternalKeyParamsSchema, v.object({ type: v.literal('azure') })]),
+    v.intersect([OciExternalKeyParamsSchema, v.object({ type: v.literal('oci') })]),
   ]),
   v.metadata({ ref: 'V1OrganizationExternalKeysPostRequest' }),
 )
@@ -44593,22 +44722,13 @@ export const ExternalStorageResponseSchema = v.pipe(
     id: v.string(),
     project_id: v.string(),
     provider: v.union([
-      v.intersect([
-        AwsExternalStorageProviderResponseSchema,
-        v.object({ type: v.literal('AwsExternalStorageProviderResponse') }),
-      ]),
+      v.intersect([AwsExternalStorageProviderResponseSchema, v.object({ type: v.literal('aws') })]),
       v.intersect([
         AzureExternalStorageProviderResponseSchema,
-        v.object({ type: v.literal('AzureExternalStorageProviderResponse') }),
+        v.object({ type: v.literal('azure') }),
       ]),
-      v.intersect([
-        GcpExternalStorageProviderResponseSchema,
-        v.object({ type: v.literal('GcpExternalStorageProviderResponse') }),
-      ]),
-      v.intersect([
-        OciExternalStorageProviderResponseSchema,
-        v.object({ type: v.literal('OciExternalStorageProviderResponse') }),
-      ]),
+      v.intersect([GcpExternalStorageProviderResponseSchema, v.object({ type: v.literal('gcp') })]),
+      v.intersect([OciExternalStorageProviderResponseSchema, v.object({ type: v.literal('oci') })]),
     ]),
     geography: v.string(),
     status: ExternalStorageStatusSchema,
@@ -44690,22 +44810,13 @@ export const CreateExternalStorageBodySchema = v.pipe(
   v.object({
     project_id: v.pipe(v.string(), v.metadata({ examples: ['proj_123'] })),
     provider: v.union([
-      v.intersect([
-        AwsExternalStorageProviderParamsSchema,
-        v.object({ type: v.literal('AwsExternalStorageProviderParams') }),
-      ]),
+      v.intersect([AwsExternalStorageProviderParamsSchema, v.object({ type: v.literal('aws') })]),
       v.intersect([
         AzureExternalStorageProviderParamsSchema,
-        v.object({ type: v.literal('AzureExternalStorageProviderParams') }),
+        v.object({ type: v.literal('azure') }),
       ]),
-      v.intersect([
-        GcpExternalStorageProviderParamsSchema,
-        v.object({ type: v.literal('GcpExternalStorageProviderParams') }),
-      ]),
-      v.intersect([
-        OciExternalStorageProviderParamsSchema,
-        v.object({ type: v.literal('OciExternalStorageProviderParams') }),
-      ]),
+      v.intersect([GcpExternalStorageProviderParamsSchema, v.object({ type: v.literal('gcp') })]),
+      v.intersect([OciExternalStorageProviderParamsSchema, v.object({ type: v.literal('oci') })]),
     ]),
   }),
   v.metadata({ ref: 'CreateExternalStorageBody' }),
@@ -45060,6 +45171,13 @@ export const CreateProjectServiceAccountApiKeyBodySchema = v.pipe(
           ),
           v.null(),
         ]),
+        spend_limit: v.union([
+          v.pipe(
+            CreateSpendLimitParamsSchema,
+            v.description('The monthly hard spend limit for the new API key.'),
+          ),
+          v.null(),
+        ]),
       }),
     ),
     v.description('The service account API key create request payload.'),
@@ -45073,6 +45191,17 @@ export type CreateProjectServiceAccountApiKeyBody = v.InferOutput<
 
 export const ServiceAccountApiKeyBodySchema = v.pipe(
   v.object({
+    spend_limit: v.optional(
+      v.union([
+        v.pipe(
+          ApiKeySpendLimitBodySchema,
+          v.description(
+            'The hard spend limit for this API key, or null if no limit is configured.',
+          ),
+        ),
+        v.null(),
+      ]),
+    ),
     object: v.pipe(
       v.optional(
         v.literal('organization.project.service_account.api_key'),
@@ -45276,21 +45405,18 @@ export const HealthAlertResourceSchema = v.pipe(
     dimensions: AlertDimensionsSchema,
     window: AlertWindowSchema,
     measurement: v.union([
-      v.intersect([
-        ErrorRateMeasurementSchema,
-        v.object({ type: v.literal('ErrorRateMeasurement') }),
-      ]),
+      v.intersect([ErrorRateMeasurementSchema, v.object({ type: v.literal('error_rate') })]),
       v.intersect([
         PromptCacheHitRateMeasurementSchema,
-        v.object({ type: v.literal('PromptCacheHitRateMeasurement') }),
+        v.object({ type: v.literal('prompt_cache_hit_rate') }),
       ]),
       v.intersect([
         RateLimitUtilizationMeasurementSchema,
-        v.object({ type: v.literal('RateLimitUtilizationMeasurement') }),
+        v.object({ type: v.literal('rate_limit_utilization') }),
       ]),
       v.intersect([
         ServiceTierFallbackRateMeasurementSchema,
-        v.object({ type: v.literal('ServiceTierFallbackRateMeasurement') }),
+        v.object({ type: v.literal('service_tier_fallback_rate') }),
       ]),
     ]),
   }),
@@ -45430,18 +45556,18 @@ export const HealthAlertRuleResourceSchema = v.pipe(
     name: v.string(),
     enabled: v.boolean(),
     condition: v.union([
-      v.intersect([ErrorRateConditionSchema, v.object({ type: v.literal('ErrorRateCondition') })]),
+      v.intersect([ErrorRateConditionSchema, v.object({ type: v.literal('error_rate') })]),
       v.intersect([
         PromptCacheHitRateConditionSchema,
-        v.object({ type: v.literal('PromptCacheHitRateCondition') }),
+        v.object({ type: v.literal('prompt_cache_hit_rate') }),
       ]),
       v.intersect([
         RateLimitUtilizationConditionSchema,
-        v.object({ type: v.literal('RateLimitUtilizationCondition') }),
+        v.object({ type: v.literal('rate_limit_utilization') }),
       ]),
       v.intersect([
         ServiceTierFallbackConditionSchema,
-        v.object({ type: v.literal('ServiceTierFallbackCondition') }),
+        v.object({ type: v.literal('service_tier_fallback_rate') }),
       ]),
     ]),
     filters: AlertRuleFiltersSchema,
@@ -45599,21 +45725,18 @@ export const CreateHealthAlertRuleBodySchema = v.pipe(
   v.object({
     name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256)),
     condition: v.union([
-      v.intersect([
-        ErrorRateConditionParamsSchema,
-        v.object({ type: v.literal('ErrorRateConditionParams') }),
-      ]),
+      v.intersect([ErrorRateConditionParamsSchema, v.object({ type: v.literal('error_rate') })]),
       v.intersect([
         PromptCacheHitRateConditionParamsSchema,
-        v.object({ type: v.literal('PromptCacheHitRateConditionParams') }),
+        v.object({ type: v.literal('prompt_cache_hit_rate') }),
       ]),
       v.intersect([
         RateLimitUtilizationConditionParamsSchema,
-        v.object({ type: v.literal('RateLimitUtilizationConditionParams') }),
+        v.object({ type: v.literal('rate_limit_utilization') }),
       ]),
       v.intersect([
         ServiceTierFallbackConditionParamsSchema,
-        v.object({ type: v.literal('ServiceTierFallbackConditionParams') }),
+        v.object({ type: v.literal('service_tier_fallback_rate') }),
       ]),
     ]),
     enabled: v.optional(v.union([v.boolean(), v.null()])),
@@ -45673,19 +45796,19 @@ export const UpdateHealthAlertRuleBodySchema = v.pipe(
         v.union([
           v.intersect([
             ErrorRateConditionParamsSchema,
-            v.object({ type: v.literal('ErrorRateConditionParams') }),
+            v.object({ type: v.literal('error_rate') }),
           ]),
           v.intersect([
             PromptCacheHitRateConditionParamsSchema,
-            v.object({ type: v.literal('PromptCacheHitRateConditionParams') }),
+            v.object({ type: v.literal('prompt_cache_hit_rate') }),
           ]),
           v.intersect([
             RateLimitUtilizationConditionParamsSchema,
-            v.object({ type: v.literal('RateLimitUtilizationConditionParams') }),
+            v.object({ type: v.literal('rate_limit_utilization') }),
           ]),
           v.intersect([
             ServiceTierFallbackConditionParamsSchema,
-            v.object({ type: v.literal('ServiceTierFallbackConditionParams') }),
+            v.object({ type: v.literal('service_tier_fallback_rate') }),
           ]),
         ]),
         v.description(
@@ -45845,14 +45968,8 @@ export const ProvenanceResourceSchema = v.pipe(
     results: v.pipe(
       v.array(
         v.union([
-          v.intersect([
-            C2PAProvenanceResultSchema,
-            v.object({ type: v.literal('C2PAProvenanceResult') }),
-          ]),
-          v.intersect([
-            SynthIDProvenanceResultSchema,
-            v.object({ type: v.literal('SynthIDProvenanceResult') }),
-          ]),
+          v.intersect([C2PAProvenanceResultSchema, v.object({ type: v.literal('c2pa') })]),
+          v.intersect([SynthIDProvenanceResultSchema, v.object({ type: v.literal('synthid') })]),
         ]),
       ),
       v.description(
@@ -46617,60 +46734,63 @@ export type CompactResponseMethodPublicBody = v.InferOutput<
 export const ItemFieldSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([MessageSchema, v.object({ type: v.literal('Message') })]),
-      v.intersect([ProgramSchema, v.object({ type: v.literal('Program') })]),
-      v.intersect([ProgramOutputSchema, v.object({ type: v.literal('ProgramOutput') })]),
-      v.intersect([FunctionToolCallSchema, v.object({ type: v.literal('FunctionToolCall') })]),
-      v.intersect([ToolSearchCallSchema, v.object({ type: v.literal('ToolSearchCall') })]),
-      v.intersect([ToolSearchOutputSchema, v.object({ type: v.literal('ToolSearchOutput') })]),
-      v.intersect([AdditionalToolsSchema, v.object({ type: v.literal('AdditionalTools') })]),
+      v.intersect([MessageSchema, v.object({ type: v.literal('message') })]),
+      v.intersect([ProgramSchema, v.object({ type: v.literal('program') })]),
+      v.intersect([ProgramOutputSchema, v.object({ type: v.literal('program_output') })]),
+      v.intersect([FunctionToolCallSchema, v.object({ type: v.literal('function_call') })]),
+      v.intersect([ToolSearchCallSchema, v.object({ type: v.literal('tool_search_call') })]),
+      v.intersect([ToolSearchOutputSchema, v.object({ type: v.literal('tool_search_output') })]),
+      v.intersect([AdditionalToolsSchema, v.object({ type: v.literal('additional_tools') })]),
       v.intersect([
         FunctionToolCallOutputSchema,
-        v.object({ type: v.literal('FunctionToolCallOutput') }),
+        v.object({ type: v.literal('function_call_output') }),
       ]),
-      v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('FileSearchToolCall') })]),
-      v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('WebSearchToolCall') })]),
-      v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('ImageGenToolCall') })]),
-      v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('ComputerToolCall') })]),
+      v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('file_search_call') })]),
+      v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
+      v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('image_generation_call') })]),
+      v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
       v.intersect([
         ComputerToolCallOutputResourceSchema,
         v.object({ type: v.literal('ComputerToolCallOutputResource') }),
       ]),
-      v.intersect([ReasoningItemSchema, v.object({ type: v.literal('ReasoningItem') })]),
-      v.intersect([CompactionBodySchema, v.object({ type: v.literal('CompactionBody') })]),
+      v.intersect([ReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
+      v.intersect([CompactionBodySchema, v.object({ type: v.literal('compaction') })]),
       v.intersect([
         CodeInterpreterToolCallSchema,
-        v.object({ type: v.literal('CodeInterpreterToolCall') }),
+        v.object({ type: v.literal('code_interpreter_call') }),
       ]),
       v.intersect([
         v.pipe(LocalShellToolCallSchema, v.metadata({ deprecated: true })),
-        v.object({ type: v.literal('LocalShellToolCall') }),
+        v.object({ type: v.literal('local_shell_call') }),
       ]),
       v.intersect([
         v.pipe(LocalShellToolCallOutputSchema, v.metadata({ deprecated: true })),
-        v.object({ type: v.literal('LocalShellToolCallOutput') }),
+        v.object({ type: v.literal('local_shell_call_output') }),
       ]),
-      v.intersect([FunctionShellCallSchema, v.object({ type: v.literal('FunctionShellCall') })]),
+      v.intersect([FunctionShellCallSchema, v.object({ type: v.literal('shell_call') })]),
       v.intersect([
         FunctionShellCallOutputSchema,
-        v.object({ type: v.literal('FunctionShellCallOutput') }),
+        v.object({ type: v.literal('shell_call_output') }),
       ]),
-      v.intersect([ApplyPatchToolCallSchema, v.object({ type: v.literal('ApplyPatchToolCall') })]),
+      v.intersect([ApplyPatchToolCallSchema, v.object({ type: v.literal('apply_patch_call') })]),
       v.intersect([
         ApplyPatchToolCallOutputSchema,
-        v.object({ type: v.literal('ApplyPatchToolCallOutput') }),
+        v.object({ type: v.literal('apply_patch_call_output') }),
       ]),
-      v.intersect([MCPListToolsSchema, v.object({ type: v.literal('MCPListTools') })]),
-      v.intersect([MCPApprovalRequestSchema, v.object({ type: v.literal('MCPApprovalRequest') })]),
+      v.intersect([MCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
+      v.intersect([
+        MCPApprovalRequestSchema,
+        v.object({ type: v.literal('mcp_approval_request') }),
+      ]),
       v.intersect([
         MCPApprovalResponseResourceSchema,
-        v.object({ type: v.literal('MCPApprovalResponseResource') }),
+        v.object({ type: v.literal('mcp_approval_response') }),
       ]),
-      v.intersect([MCPToolCallSchema, v.object({ type: v.literal('MCPToolCall') })]),
-      v.intersect([CustomToolCallSchema, v.object({ type: v.literal('CustomToolCall') })]),
+      v.intersect([MCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
+      v.intersect([CustomToolCallSchema, v.object({ type: v.literal('custom_tool_call') })]),
       v.intersect([
         CustomToolCallOutputSchema,
-        v.object({ type: v.literal('CustomToolCallOutput') }),
+        v.object({ type: v.literal('custom_tool_call_output') }),
       ]),
     ]),
     v.description(
@@ -47192,14 +47312,23 @@ export const WorkflowParamSchema = v.pipe(
       ),
       state_variables: v.optional(
         v.pipe(
-          v.record(
-            v.string(),
-            v.union([
-              v.pipe(v.string(), v.maxCodePoints(10485760)),
-              v.pipe(v.number(), v.integer()),
-              v.boolean(),
-              v.number(),
-            ]),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length <= 64),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(
+                    v.union([
+                      v.pipe(v.string(), v.maxCodePoints(10485760)),
+                      v.pipe(v.number(), v.integer()),
+                      v.boolean(),
+                      v.number(),
+                    ]),
+                    value,
+                  ).success,
+              ),
+            ),
           ),
           v.description(
             'State variables forwarded to the workflow. Keys may be up to 64 characters, values must be primitive types, and the map defaults to an empty object.',
@@ -47533,11 +47662,11 @@ export const UserMessageItemSchema = v.pipe(
             v.union([
               v.intersect([
                 UserMessageInputTextSchema,
-                v.object({ type: v.literal('UserMessageInputText') }),
+                v.object({ type: v.literal('input_text') }),
               ]),
               v.intersect([
                 UserMessageQuotedTextSchema,
-                v.object({ type: v.literal('UserMessageQuotedText') }),
+                v.object({ type: v.literal('quoted_text') }),
               ]),
             ]),
             v.description('Content blocks that comprise a user message.'),
@@ -47643,8 +47772,8 @@ export const ResponseOutputTextSchema = v.pipe(
         v.array(
           v.pipe(
             v.union([
-              v.intersect([FileAnnotationSchema, v.object({ type: v.literal('FileAnnotation') })]),
-              v.intersect([UrlAnnotationSchema, v.object({ type: v.literal('UrlAnnotation') })]),
+              v.intersect([FileAnnotationSchema, v.object({ type: v.literal('file') })]),
+              v.intersect([UrlAnnotationSchema, v.object({ type: v.literal('url') })]),
             ]),
             v.description('Annotation object describing a cited source.'),
           ),
@@ -47870,15 +47999,18 @@ export type TaskGroupItem = v.InferOutput<typeof TaskGroupItemSchema>
 
 export const ThreadItemSchema = v.pipe(
   v.union([
-    v.intersect([UserMessageItemSchema, v.object({ type: v.literal('UserMessageItem') })]),
+    v.intersect([UserMessageItemSchema, v.object({ type: v.literal('chatkit.user_message') })]),
     v.intersect([
       AssistantMessageItemSchema,
-      v.object({ type: v.literal('AssistantMessageItem') }),
+      v.object({ type: v.literal('chatkit.assistant_message') }),
     ]),
-    v.intersect([WidgetMessageItemSchema, v.object({ type: v.literal('WidgetMessageItem') })]),
-    v.intersect([ClientToolCallItemSchema, v.object({ type: v.literal('ClientToolCallItem') })]),
-    v.intersect([TaskItemSchema, v.object({ type: v.literal('TaskItem') })]),
-    v.intersect([TaskGroupItemSchema, v.object({ type: v.literal('TaskGroupItem') })]),
+    v.intersect([WidgetMessageItemSchema, v.object({ type: v.literal('chatkit.widget') })]),
+    v.intersect([
+      ClientToolCallItemSchema,
+      v.object({ type: v.literal('chatkit.client_tool_call') }),
+    ]),
+    v.intersect([TaskItemSchema, v.object({ type: v.literal('chatkit.task') })]),
+    v.intersect([TaskGroupItemSchema, v.object({ type: v.literal('chatkit.task_group') })]),
   ]),
   v.metadata({ ref: 'ThreadItem' }),
 )
@@ -47996,9 +48128,9 @@ export const ThreadResourceSchema = v.pipe(
       ]),
       status: v.pipe(
         v.union([
-          v.intersect([ActiveStatusSchema, v.object({ type: v.literal('ActiveStatus') })]),
-          v.intersect([LockedStatusSchema, v.object({ type: v.literal('LockedStatus') })]),
-          v.intersect([ClosedStatusSchema, v.object({ type: v.literal('ClosedStatus') })]),
+          v.intersect([ActiveStatusSchema, v.object({ type: v.literal('active') })]),
+          v.intersect([LockedStatusSchema, v.object({ type: v.literal('locked') })]),
+          v.intersect([ClosedStatusSchema, v.object({ type: v.literal('closed') })]),
         ]),
         v.description(
           'Current status for the thread. Defaults to `active` for newly created threads.',
@@ -48153,8 +48285,31 @@ export const DecisionInputJsonSchema = v.pipe(
     v.strictObject({
       type: v.optional(v.literal('input_json'), 'input_json'),
       data: v.union([
-        v.record(v.string(), v.union([v.any(), v.null()])),
-        v.pipe(v.array(v.record(v.string(), v.union([v.any(), v.null()]))), v.minLength(0)),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) => v.safeParse(v.union([v.any(), v.null()]), value).success,
+            ),
+          ),
+        ),
+        v.pipe(
+          v.array(
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) => v.safeParse(v.union([v.any(), v.null()]), value).success,
+                ),
+              ),
+            ),
+          ),
+          v.minLength(0),
+        ),
       ]),
     }),
     v.description(
@@ -48810,7 +48965,14 @@ export const TextFormatResourceJsonSchemaSchema = v.pipe(
         v.description('The type of the object. Always `json_schema`.'),
       ),
       schema: v.pipe(
-        v.record(v.string(), v.any()),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+          v.check((input) =>
+            Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+          ),
+        ),
         v.description('The JSON Schema that generated text must match.'),
       ),
     }),
@@ -48892,7 +49054,14 @@ export const AgentToolResourceFunctionSchema = v.pipe(
         v.description('A description of what the function does.'),
       ),
       parameters: v.pipe(
-        v.record(v.string(), v.any()),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+          v.check((input) =>
+            Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+          ),
+        ),
         v.description("A JSON Schema object describing the function's arguments."),
       ),
       defer_loading: v.pipe(
@@ -49029,7 +49198,14 @@ export const AgentToolResourceMcpSchema = v.pipe(
         v.description('The transport used to connect to the MCP server.'),
       ),
       request_metadata: v.pipe(
-        v.record(v.string(), v.any()),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+          v.check((input) =>
+            Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+          ),
+        ),
         v.description('Metadata included with requests to this MCP server.'),
       ),
       allowed_tools: v.pipe(
@@ -49833,7 +50009,16 @@ export const AutomationTargetResourceNewSessionSchema = v.pipe(
       v.description('Vaults made available to each new session.'),
     ),
     metadata: v.pipe(
-      v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0))),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) => v.safeParse(v.pipe(v.string(), v.minCodePoints(0)), value).success,
+          ),
+        ),
+      ),
       v.description('Metadata attached to each new session.'),
     ),
   }),
@@ -49980,7 +50165,16 @@ export const AutomationResourcePeriodicSchema = v.pipe(
         v.description('The session configuration or existing session receiving invocations.'),
       ),
       metadata: v.pipe(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) => v.safeParse(v.pipe(v.string(), v.minCodePoints(0)), value).success,
+            ),
+          ),
+        ),
         v.description('Custom string key-value pairs attached to the automation.'),
       ),
       created_by: v.pipe(
@@ -50052,7 +50246,16 @@ export const AutomationResourceOnceSchema = v.pipe(
         v.description('The session configuration or existing session receiving invocations.'),
       ),
       metadata: v.pipe(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) => v.safeParse(v.pipe(v.string(), v.minCodePoints(0)), value).success,
+            ),
+          ),
+        ),
         v.description('Custom string key-value pairs attached to the automation.'),
       ),
       created_by: v.pipe(
@@ -50226,7 +50429,19 @@ export const TextFormatParamJsonSchemaSchema = v.pipe(
         v.description('The type of the object. Always `json_schema`.'),
       ),
       schema: v.pipe(
-        v.record(v.string(), v.any()),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).length <= 1024),
+          v.check(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 256),
+          ),
+          v.check((input) =>
+            Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+          ),
+        ),
         v.description('The JSON Schema that generated text must match.'),
       ),
     }),
@@ -50357,7 +50572,19 @@ export const AgentToolConfigParamFunctionSchema = v.pipe(
         v.description('A description of what the function does.'),
       ),
       parameters: v.pipe(
-        v.record(v.string(), v.any()),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).length <= 1024),
+          v.check(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 256),
+          ),
+          v.check((input) =>
+            Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+          ),
+        ),
         v.description("A JSON Schema object describing the function's arguments."),
       ),
       defer_loading: v.pipe(
@@ -50438,7 +50665,25 @@ export const McpTransportConfigParamHttpSchema = v.pipe(
       headers: v.optional(
         v.pipe(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 1024),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 256),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(
+                      v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                      value,
+                    ).success,
+                ),
+              ),
+            ),
           ),
           v.description('Additional HTTP headers sent to the MCP server.'),
         ),
@@ -50481,7 +50726,25 @@ export const McpTransportConfigParamStdioSchema = v.pipe(
       env: v.optional(
         v.pipe(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 1024),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 256),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(
+                      v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                      value,
+                    ).success,
+                ),
+              ),
+            ),
           ),
           v.description('Environment variables set for the MCP server process.'),
         ),
@@ -50556,7 +50819,21 @@ export const AgentToolConfigParamMcpSchema = v.pipe(
       ),
       request_metadata: v.optional(
         v.pipe(
-          v.nullable(v.record(v.string(), v.any())),
+          v.nullable(
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 1024),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 256),
+              ),
+              v.check((input) =>
+                Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+              ),
+            ),
+          ),
           v.description('Metadata included with requests to this MCP server.'),
         ),
       ),
@@ -51247,7 +51524,25 @@ export const EnvironmentParamOpenaiHostedSchema = v.pipe(
       env: v.optional(
         v.pipe(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 1024),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 256),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(
+                      v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                      value,
+                    ).success,
+                ),
+              ),
+            ),
           ),
           v.description('Environment variables made available to the agent.'),
         ),
@@ -51508,7 +51803,23 @@ export const AutomationTargetParamNewSessionSchema = v.pipe(
       metadata: v.optional(
         v.pipe(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 16),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 64),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                      .success,
+                ),
+              ),
+            ),
           ),
           v.description('Metadata attached to each new session.'),
         ),
@@ -51579,7 +51890,23 @@ export const CreateAutomationParamsPeriodicSchema = v.pipe(
     ),
     target: AutomationTargetParamSchema,
     metadata: v.optional(
-      v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).length <= 16),
+        v.check(
+          (input) =>
+            Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(input).every((key) => Array.from(key).length <= 64),
+        ),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) =>
+              v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                .success,
+          ),
+        ),
+      ),
     ),
     expression: v.pipe(
       v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256)),
@@ -51609,7 +51936,23 @@ export const CreateAutomationParamsOnceSchema = v.pipe(
     ),
     target: AutomationTargetParamSchema,
     metadata: v.optional(
-      v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).length <= 16),
+        v.check(
+          (input) =>
+            Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(input).every((key) => Array.from(key).length <= 64),
+        ),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) =>
+              v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                .success,
+          ),
+        ),
+      ),
     ),
     run_at: v.pipe(
       v.pipe(
@@ -51658,7 +52001,23 @@ export const UpdateAutomationParamsSchema = v.pipe(
           ),
         ),
         metadata: v.pipe(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 16),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 64),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                    .success,
+              ),
+            ),
+          ),
           v.description('Replaces all metadata; omit to leave unchanged.'),
         ),
         expression: v.pipe(
@@ -52169,7 +52528,25 @@ export const CreateEnvironmentParamOpenaiHostedSchema = v.pipe(
       env: v.optional(
         v.pipe(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 1024),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 256),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(
+                      v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                      value,
+                    ).success,
+                ),
+              ),
+            ),
           ),
           v.description('Environment variables made available to the agent.'),
         ),
@@ -52347,6 +52724,114 @@ export const EnvironmentFileListResourceSchema = v.pipe(
 
 export type EnvironmentFileListResource = v.InferOutput<typeof EnvironmentFileListResourceSchema>
 
+export const InputTokensDetailsResource2Schema = v.pipe(
+  v.pipe(
+    v.strictObject({
+      cached_tokens: v.pipe(
+        v.pipe(
+          v.union([
+            v.bigint(),
+            v.pipe(v.number(), v.integer()),
+            v.pipe(v.string(), v.regex(/^-?\d+$/)),
+          ]),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
+        v.description('The number of input tokens retrieved from the prompt cache.'),
+      ),
+    }),
+    v.description('A breakdown of input token usage for a session or turn.'),
+  ),
+  v.metadata({ ref: 'InputTokensDetailsResource-2' }),
+)
+
+export type InputTokensDetailsResource2 = v.InferOutput<typeof InputTokensDetailsResource2Schema>
+
+export const OutputTokensDetailsResource2Schema = v.pipe(
+  v.pipe(
+    v.strictObject({
+      reasoning_tokens: v.pipe(
+        v.pipe(
+          v.union([
+            v.bigint(),
+            v.pipe(v.number(), v.integer()),
+            v.pipe(v.string(), v.regex(/^-?\d+$/)),
+          ]),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
+        v.description('The number of output tokens used for reasoning.'),
+      ),
+    }),
+    v.description('A breakdown of output token usage for a session or turn.'),
+  ),
+  v.metadata({ ref: 'OutputTokensDetailsResource-2' }),
+)
+
+export type OutputTokensDetailsResource2 = v.InferOutput<typeof OutputTokensDetailsResource2Schema>
+
+export const TokenUsageResourceSchema = v.pipe(
+  v.pipe(
+    v.strictObject({
+      input_tokens: v.pipe(
+        v.pipe(
+          v.union([
+            v.bigint(),
+            v.pipe(v.number(), v.integer()),
+            v.pipe(v.string(), v.regex(/^-?\d+$/)),
+          ]),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
+        v.description('The number of input tokens used by the agent.'),
+      ),
+      input_tokens_details: v.pipe(
+        InputTokensDetailsResource2Schema,
+        v.description("A breakdown of the agent's input token usage."),
+      ),
+      output_tokens: v.pipe(
+        v.pipe(
+          v.union([
+            v.bigint(),
+            v.pipe(v.number(), v.integer()),
+            v.pipe(v.string(), v.regex(/^-?\d+$/)),
+          ]),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
+        v.description('The number of output tokens generated by the agent.'),
+      ),
+      output_tokens_details: v.pipe(
+        OutputTokensDetailsResource2Schema,
+        v.description("A breakdown of the agent's output token usage."),
+      ),
+      total_tokens: v.pipe(
+        v.pipe(
+          v.union([
+            v.bigint(),
+            v.pipe(v.number(), v.integer()),
+            v.pipe(v.string(), v.regex(/^-?\d+$/)),
+          ]),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
+        v.description('The total number of input and output tokens used by the agent.'),
+      ),
+    }),
+    v.description(
+      'Recorded token usage for a session or turn. Usage is best effort and may change.',
+    ),
+  ),
+  v.metadata({ ref: 'TokenUsageResource' }),
+)
+
+export type TokenUsageResource = v.InferOutput<typeof TokenUsageResourceSchema>
+
 export const SubagentObjectResourceSchema = v.pipe(
   v.pipe(
     v.optional(v.literal('agent.session.subagent'), 'agent.session.subagent'),
@@ -52421,6 +52906,14 @@ export type SubagentStatusResource = v.InferOutput<typeof SubagentStatusResource
 export const SubagentResourceSchema = v.pipe(
   v.pipe(
     v.strictObject({
+      usage: v.optional(
+        v.pipe(
+          v.union([TokenUsageResourceSchema, v.null()]),
+          v.description(
+            "Best-effort token usage across this subagent's own turns, including turns after a resume. On list and retrieve, null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage already includes these tokens.",
+          ),
+        ),
+      ),
       id: v.pipe(v.pipe(v.string(), v.minCodePoints(0)), v.description('The ID of the subagent.')),
       object: v.pipe(
         SubagentObjectResourceSchema,
@@ -53784,114 +54277,6 @@ export const SessionTurnErrorResourceSchema = v.pipe(
 
 export type SessionTurnErrorResource = v.InferOutput<typeof SessionTurnErrorResourceSchema>
 
-export const InputTokensDetailsResource2Schema = v.pipe(
-  v.pipe(
-    v.strictObject({
-      cached_tokens: v.pipe(
-        v.pipe(
-          v.union([
-            v.bigint(),
-            v.pipe(v.number(), v.integer()),
-            v.pipe(v.string(), v.regex(/^-?\d+$/)),
-          ]),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-        ),
-        v.description('The number of input tokens retrieved from the prompt cache.'),
-      ),
-    }),
-    v.description('A breakdown of input token usage for a session or turn.'),
-  ),
-  v.metadata({ ref: 'InputTokensDetailsResource-2' }),
-)
-
-export type InputTokensDetailsResource2 = v.InferOutput<typeof InputTokensDetailsResource2Schema>
-
-export const OutputTokensDetailsResource2Schema = v.pipe(
-  v.pipe(
-    v.strictObject({
-      reasoning_tokens: v.pipe(
-        v.pipe(
-          v.union([
-            v.bigint(),
-            v.pipe(v.number(), v.integer()),
-            v.pipe(v.string(), v.regex(/^-?\d+$/)),
-          ]),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-        ),
-        v.description('The number of output tokens used for reasoning.'),
-      ),
-    }),
-    v.description('A breakdown of output token usage for a session or turn.'),
-  ),
-  v.metadata({ ref: 'OutputTokensDetailsResource-2' }),
-)
-
-export type OutputTokensDetailsResource2 = v.InferOutput<typeof OutputTokensDetailsResource2Schema>
-
-export const TokenUsageResourceSchema = v.pipe(
-  v.pipe(
-    v.strictObject({
-      input_tokens: v.pipe(
-        v.pipe(
-          v.union([
-            v.bigint(),
-            v.pipe(v.number(), v.integer()),
-            v.pipe(v.string(), v.regex(/^-?\d+$/)),
-          ]),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-        ),
-        v.description('The number of input tokens used by the agent.'),
-      ),
-      input_tokens_details: v.pipe(
-        InputTokensDetailsResource2Schema,
-        v.description("A breakdown of the agent's input token usage."),
-      ),
-      output_tokens: v.pipe(
-        v.pipe(
-          v.union([
-            v.bigint(),
-            v.pipe(v.number(), v.integer()),
-            v.pipe(v.string(), v.regex(/^-?\d+$/)),
-          ]),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-        ),
-        v.description('The number of output tokens generated by the agent.'),
-      ),
-      output_tokens_details: v.pipe(
-        OutputTokensDetailsResource2Schema,
-        v.description("A breakdown of the agent's output token usage."),
-      ),
-      total_tokens: v.pipe(
-        v.pipe(
-          v.union([
-            v.bigint(),
-            v.pipe(v.number(), v.integer()),
-            v.pipe(v.string(), v.regex(/^-?\d+$/)),
-          ]),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-        ),
-        v.description('The total number of input and output tokens used by the agent.'),
-      ),
-    }),
-    v.description(
-      'Recorded token usage for a session or turn. Usage is best effort and may change.',
-    ),
-  ),
-  v.metadata({ ref: 'TokenUsageResource' }),
-)
-
-export type TokenUsageResource = v.InferOutput<typeof TokenUsageResourceSchema>
-
 export const TurnResourceSchema = v.pipe(
   v.pipe(
     v.strictObject({
@@ -53973,7 +54358,7 @@ export const TurnResourceSchema = v.pipe(
       usage: v.pipe(
         v.union([TokenUsageResourceSchema, v.null()]),
         v.description(
-          'Best-effort token usage for the turn, or null if unknown. Recorded usage may change.',
+          'Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.',
         ),
       ),
     }),
@@ -54033,7 +54418,14 @@ export const PersistedAgentToolResourceFunctionSchema = v.pipe(
         v.description('A description of what the function does.'),
       ),
       parameters: v.pipe(
-        v.record(v.string(), v.any()),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+          v.check((input) =>
+            Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+          ),
+        ),
         v.description("A JSON Schema object describing the function's arguments."),
       ),
       defer_loading: v.pipe(
@@ -54106,7 +54498,16 @@ export const PersistedMcpTransportResourceHttpSchema = v.pipe(
         v.description('The URL of the MCP server.'),
       ),
       headers: v.pipe(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) => v.safeParse(v.pipe(v.string(), v.minCodePoints(0)), value).success,
+            ),
+          ),
+        ),
         v.description('Non-secret HTTP headers sent to the MCP server.'),
       ),
     }),
@@ -54190,7 +54591,14 @@ export const PersistedAgentToolResourceMcpSchema = v.pipe(
         v.description('The credential-free transport used to connect to the MCP server.'),
       ),
       request_metadata: v.pipe(
-        v.record(v.string(), v.any()),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+          v.check((input) =>
+            Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+          ),
+        ),
         v.description('Metadata included with requests to this MCP server.'),
       ),
       allowed_tools: v.pipe(
@@ -54380,7 +54788,16 @@ export const AgentResourceSchema = v.pipe(
         v.description('A human-readable name for the agent, or null if it is unnamed.'),
       ),
       metadata: v.pipe(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) => v.safeParse(v.pipe(v.string(), v.minCodePoints(0)), value).success,
+            ),
+          ),
+        ),
         v.description('Custom string key-value pairs attached to the agent.'),
       ),
       model: v.pipe(
@@ -54499,7 +54916,19 @@ export const PersistedAgentToolConfigParamFunctionSchema = v.pipe(
         v.description('A description of what the function does.'),
       ),
       parameters: v.pipe(
-        v.record(v.string(), v.any()),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).length <= 1024),
+          v.check(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 256),
+          ),
+          v.check((input) =>
+            Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+          ),
+        ),
         v.description("A JSON Schema object describing the function's arguments."),
       ),
       defer_loading: v.pipe(
@@ -54576,7 +55005,25 @@ export const PersistedMcpTransportConfigParamHttpSchema = v.pipe(
       headers: v.optional(
         v.pipe(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 1024),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 256),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(
+                      v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                      value,
+                    ).success,
+                ),
+              ),
+            ),
           ),
           v.description('Non-secret HTTP headers sent to the MCP server.'),
         ),
@@ -54688,7 +55135,21 @@ export const PersistedAgentToolConfigParamMcpSchema = v.pipe(
       ),
       request_metadata: v.optional(
         v.pipe(
-          v.nullable(v.record(v.string(), v.any())),
+          v.nullable(
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 1024),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 256),
+              ),
+              v.check((input) =>
+                Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+              ),
+            ),
+          ),
           v.description('Metadata included with requests to this MCP server.'),
         ),
       ),
@@ -54865,7 +55326,23 @@ export const CreateAgentParamsSchema = v.pipe(
       metadata: v.optional(
         v.pipe(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 16),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 64),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                      .success,
+                ),
+              ),
+            ),
           ),
           v.description(
             'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Omission or null defaults to an empty map.',
@@ -55004,7 +55481,23 @@ export const UpdateAgentParamsSchema = v.pipe(
       metadata: v.optional(
         v.pipe(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 16),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 64),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                      .success,
+                ),
+              ),
+            ),
           ),
           v.description(
             'Replaces all metadata. Omit to leave unchanged, or pass null or {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
@@ -55195,7 +55688,25 @@ export const CreateEnvironmentTemplateParamsSchema = v.pipe(
         ),
         env: v.pipe(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 1024),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 256),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(
+                      v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                      value,
+                    ).success,
+                ),
+              ),
+            ),
           ),
           v.description('Environment variables made available to the agent.'),
         ),
@@ -55274,7 +55785,25 @@ export const UpdateEnvironmentTemplateParamsSchema = v.pipe(
         ),
         env: v.pipe(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 1024),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 256),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(
+                      v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                      value,
+                    ).success,
+                ),
+              ),
+            ),
           ),
           v.description('Replacement confidential environment values.'),
         ),
@@ -55393,7 +55922,7 @@ export const SessionBudgetControlResourceSchema = v.pipe(
       consumed: v.pipe(
         v.nullable(v.pipe(v.number(), v.integer(), v.minValue(0))),
         v.description(
-          'Best-effort recorded spend floored to whole USD cents, or null when unavailable.',
+          'Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable.',
         ),
       ),
     }),
@@ -55891,7 +56420,16 @@ export const SessionResourceSchema = v.pipe(
         ),
       ),
       metadata: v.pipe(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) => v.safeParse(v.pipe(v.string(), v.minCodePoints(0)), value).success,
+            ),
+          ),
+        ),
         v.description('Custom string key-value pairs attached to the session.'),
       ),
       id: v.pipe(v.pipe(v.string(), v.minCodePoints(0)), v.description('The ID of the session.')),
@@ -55949,7 +56487,7 @@ export const SessionResourceSchema = v.pipe(
       usage: v.pipe(
         v.union([TokenUsageResourceSchema, v.null()]),
         v.description(
-          'Best-effort token usage for the session, or null if unknown. Recorded usage may change.',
+          'Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.',
         ),
       ),
     }),
@@ -56130,7 +56668,23 @@ export const CreateAgentSessionParamsSchema = v.pipe(
       metadata: v.optional(
         v.pipe(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 16),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 64),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                      .success,
+                ),
+              ),
+            ),
           ),
           v.description(
             'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Omission or null defaults to an empty map.',
@@ -58241,7 +58795,23 @@ export const UpdateAgentSessionParamsSchema = v.pipe(
         ),
         metadata: v.pipe(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 16),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 64),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                      .success,
+                ),
+              ),
+            ),
           ),
           v.description(
             'Replaces all metadata. Omit to leave unchanged, or pass null or {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
@@ -58785,7 +59355,14 @@ export const SessionTurnTraceResourceSchema = v.pipe(
       v.description('The Unix timestamp in seconds when the root turn was created.'),
     ),
     otlp: v.pipe(
-      v.record(v.string(), v.any()),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+        v.check((input) =>
+          Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+        ),
+      ),
       v.description(
         'An OTLP JSON ExportTraceServiceRequest containing resourceSpans. Only currently published data is returned; later trace updates are not awaited.',
       ),
@@ -58865,7 +59442,16 @@ export const VaultResourceSchema = v.pipe(
         v.description('The human-readable name of the vault, if set.'),
       ),
       metadata: v.pipe(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) => v.safeParse(v.pipe(v.string(), v.minCodePoints(0)), value).success,
+            ),
+          ),
+        ),
         v.description(
           'Key-value pairs associated with the vault, such as an application or team identifier.',
         ),
@@ -58936,7 +59522,25 @@ export const CreateVaultParamsSchema = v.pipe(
         ),
         metadata: v.pipe(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 1024),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 256),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(
+                      v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                      value,
+                    ).success,
+                ),
+              ),
+            ),
           ),
           v.description(
             'Key-value pairs to associate with the vault, such as an application or team identifier.',
@@ -58956,7 +59560,23 @@ export const UpdateVaultParamsSchema = v.pipe(
     v.partial(
       v.strictObject({
         metadata: v.pipe(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 16),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 64),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                    .success,
+              ),
+            ),
+          ),
           v.description(
             'Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
           ),
@@ -59309,7 +59929,16 @@ export const VaultCredentialResourceSchema = v.pipe(
         v.description('The authentication method and non-secret configuration of the credential.'),
       ),
       metadata: v.pipe(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) => v.safeParse(v.pipe(v.string(), v.minCodePoints(0)), value).success,
+            ),
+          ),
+        ),
         v.description('Application-defined key-value pairs associated with this credential.'),
       ),
       created_at: v.pipe(
@@ -59720,7 +60349,23 @@ export const CreateVaultCredentialParamsSchema = v.pipe(
       ),
       metadata: v.optional(
         v.pipe(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 16),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 64),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                    .success,
+              ),
+            ),
+          ),
           v.description(
             'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.',
           ),
@@ -59964,7 +60609,23 @@ export const RotateVaultCredentialParamsSchema = v.pipe(
             ),
           ),
           metadata: v.pipe(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 16),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 64),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                      .success,
+                ),
+              ),
+            ),
             v.description(
               'Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
             ),
@@ -60476,18 +61137,9 @@ export type BetaInputFileContent = v.InferOutput<typeof BetaInputFileContentSche
 
 export const BetaInputContentSchema = v.pipe(
   v.union([
-    v.intersect([
-      BetaInputTextContentSchema,
-      v.object({ type: v.literal('BetaInputTextContent') }),
-    ]),
-    v.intersect([
-      BetaInputImageContentSchema,
-      v.object({ type: v.literal('BetaInputImageContent') }),
-    ]),
-    v.intersect([
-      BetaInputFileContentSchema,
-      v.object({ type: v.literal('BetaInputFileContent') }),
-    ]),
+    v.intersect([BetaInputTextContentSchema, v.object({ type: v.literal('input_text') })]),
+    v.intersect([BetaInputImageContentSchema, v.object({ type: v.literal('input_image') })]),
+    v.intersect([BetaInputFileContentSchema, v.object({ type: v.literal('input_file') })]),
   ]),
   v.metadata({ ref: 'BetaInputContent' }),
 )
@@ -60704,19 +61356,13 @@ export type BetaFilePath = v.InferOutput<typeof BetaFilePathSchema>
 export const BetaAnnotationSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([
-        BetaFileCitationBodySchema,
-        v.object({ type: v.literal('BetaFileCitationBody') }),
-      ]),
-      v.intersect([
-        BetaUrlCitationBodySchema,
-        v.object({ type: v.literal('BetaUrlCitationBody') }),
-      ]),
+      v.intersect([BetaFileCitationBodySchema, v.object({ type: v.literal('file_citation') })]),
+      v.intersect([BetaUrlCitationBodySchema, v.object({ type: v.literal('url_citation') })]),
       v.intersect([
         BetaContainerFileCitationBodySchema,
-        v.object({ type: v.literal('BetaContainerFileCitationBody') }),
+        v.object({ type: v.literal('container_file_citation') }),
       ]),
-      v.intersect([BetaFilePathSchema, v.object({ type: v.literal('BetaFilePath') })]),
+      v.intersect([BetaFilePathSchema, v.object({ type: v.literal('file_path') })]),
     ]),
     v.description('An annotation that applies to a span of output text.'),
   ),
@@ -60793,11 +61439,8 @@ export type BetaRefusalContent = v.InferOutput<typeof BetaRefusalContentSchema>
 
 export const BetaOutputMessageContentSchema = v.pipe(
   v.union([
-    v.intersect([
-      BetaOutputTextContentSchema,
-      v.object({ type: v.literal('BetaOutputTextContent') }),
-    ]),
-    v.intersect([BetaRefusalContentSchema, v.object({ type: v.literal('BetaRefusalContent') })]),
+    v.intersect([BetaOutputTextContentSchema, v.object({ type: v.literal('output_text') })]),
+    v.intersect([BetaRefusalContentSchema, v.object({ type: v.literal('refusal') })]),
   ]),
   v.metadata({ ref: 'BetaOutputMessageContent' }),
 )
@@ -60844,9 +61487,19 @@ export type BetaOutputMessage = v.InferOutput<typeof BetaOutputMessageSchema>
 export const BetaVectorStoreFileAttributesSchema = v.pipe(
   v.union([
     v.pipe(
-      v.record(
-        v.string(),
-        v.union([v.pipe(v.string(), v.maxCodePoints(512)), v.number(), v.boolean()]),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length <= 16),
+        v.check((input) => Object.keys(input).every((key) => Array.from(key).length <= 64)),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) =>
+              v.safeParse(
+                v.union([v.pipe(v.string(), v.maxCodePoints(512)), v.number(), v.boolean()]),
+                value,
+              ).success,
+          ),
+        ),
       ),
       v.description(
         'Set of 16 key-value pairs that can be attached to an object. This can be\nuseful for storing additional information about the object in a structured\nformat, and querying for objects via API or the dashboard. Keys are strings\nwith a maximum length of 64 characters. Values are strings with a maximum\nlength of 512 characters, booleans, or numbers.\n',
@@ -61188,18 +61841,15 @@ export type BetaWaitParam = v.InferOutput<typeof BetaWaitParamSchema>
 
 export const BetaComputerActionSchema = v.pipe(
   v.union([
-    v.intersect([BetaClickParamSchema, v.object({ type: v.literal('BetaClickParam') })]),
-    v.intersect([
-      BetaDoubleClickActionSchema,
-      v.object({ type: v.literal('BetaDoubleClickAction') }),
-    ]),
-    v.intersect([BetaDragParamSchema, v.object({ type: v.literal('BetaDragParam') })]),
-    v.intersect([BetaKeyPressActionSchema, v.object({ type: v.literal('BetaKeyPressAction') })]),
-    v.intersect([BetaMoveParamSchema, v.object({ type: v.literal('BetaMoveParam') })]),
-    v.intersect([BetaScreenshotParamSchema, v.object({ type: v.literal('BetaScreenshotParam') })]),
-    v.intersect([BetaScrollParamSchema, v.object({ type: v.literal('BetaScrollParam') })]),
-    v.intersect([BetaTypeParamSchema, v.object({ type: v.literal('BetaTypeParam') })]),
-    v.intersect([BetaWaitParamSchema, v.object({ type: v.literal('BetaWaitParam') })]),
+    v.intersect([BetaClickParamSchema, v.object({ type: v.literal('click') })]),
+    v.intersect([BetaDoubleClickActionSchema, v.object({ type: v.literal('double_click') })]),
+    v.intersect([BetaDragParamSchema, v.object({ type: v.literal('drag') })]),
+    v.intersect([BetaKeyPressActionSchema, v.object({ type: v.literal('keypress') })]),
+    v.intersect([BetaMoveParamSchema, v.object({ type: v.literal('move') })]),
+    v.intersect([BetaScreenshotParamSchema, v.object({ type: v.literal('screenshot') })]),
+    v.intersect([BetaScrollParamSchema, v.object({ type: v.literal('scroll') })]),
+    v.intersect([BetaTypeParamSchema, v.object({ type: v.literal('type') })]),
+    v.intersect([BetaWaitParamSchema, v.object({ type: v.literal('wait') })]),
   ]),
   v.metadata({ ref: 'BetaComputerAction' }),
 )
@@ -61498,17 +62148,14 @@ export const BetaWebSearchToolCallSchema = v.pipe(
       action: v.optional(
         v.pipe(
           v.union([
-            v.intersect([
-              BetaWebSearchActionSearchSchema,
-              v.object({ type: v.literal('BetaWebSearchActionSearch') }),
-            ]),
+            v.intersect([BetaWebSearchActionSearchSchema, v.object({ type: v.literal('search') })]),
             v.intersect([
               BetaWebSearchActionOpenPageSchema,
-              v.object({ type: v.literal('BetaWebSearchActionOpenPage') }),
+              v.object({ type: v.literal('open_page') }),
             ]),
             v.intersect([
               BetaWebSearchActionFindSchema,
-              v.object({ type: v.literal('BetaWebSearchActionFind') }),
+              v.object({ type: v.literal('find_in_page') }),
             ]),
           ]),
           v.description(
@@ -61549,14 +62196,8 @@ export type BetaProgramToolCallCaller = v.InferOutput<typeof BetaProgramToolCall
 export const BetaToolCallCallerSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([
-        BetaDirectToolCallCallerSchema,
-        v.object({ type: v.literal('BetaDirectToolCallCaller') }),
-      ]),
-      v.intersect([
-        BetaProgramToolCallCallerSchema,
-        v.object({ type: v.literal('BetaProgramToolCallCaller') }),
-      ]),
+      v.intersect([BetaDirectToolCallCallerSchema, v.object({ type: v.literal('direct') })]),
+      v.intersect([BetaProgramToolCallCallerSchema, v.object({ type: v.literal('program') })]),
     ]),
     v.description('The execution context that produced this tool call.'),
   ),
@@ -61827,14 +62468,8 @@ export type BetaProgramToolCallCallerParam = v.InferOutput<
 export const BetaToolCallCallerParamSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([
-        BetaDirectToolCallCallerParamSchema,
-        v.object({ type: v.literal('BetaDirectToolCallCallerParam') }),
-      ]),
-      v.intersect([
-        BetaProgramToolCallCallerParamSchema,
-        v.object({ type: v.literal('BetaProgramToolCallCallerParam') }),
-      ]),
+      v.intersect([BetaDirectToolCallCallerParamSchema, v.object({ type: v.literal('direct') })]),
+      v.intersect([BetaProgramToolCallCallerParamSchema, v.object({ type: v.literal('program') })]),
     ]),
     v.description('The execution context that produced this tool call.'),
   ),
@@ -61889,15 +62524,15 @@ export const BetaFunctionCallOutputItemParamSchema = v.pipe(
                 v.union([
                   v.intersect([
                     BetaInputTextContentParamSchema,
-                    v.object({ type: v.literal('BetaInputTextContentParam') }),
+                    v.object({ type: v.literal('input_text') }),
                   ]),
                   v.intersect([
                     BetaInputImageContentParamAutoParamSchema,
-                    v.object({ type: v.literal('BetaInputImageContentParamAutoParam') }),
+                    v.object({ type: v.literal('input_image') }),
                   ]),
                   v.intersect([
                     BetaInputFileContentParamSchema,
-                    v.object({ type: v.literal('BetaInputFileContentParam') }),
+                    v.object({ type: v.literal('input_file') }),
                   ]),
                 ]),
                 v.description('A piece of message content, such as text, an image, or a file.'),
@@ -62015,15 +62650,15 @@ export const BetaAgentMessageItemParamSchema = v.pipe(
             v.union([
               v.intersect([
                 BetaInputTextContentParamSchema,
-                v.object({ type: v.literal('BetaInputTextContentParam') }),
+                v.object({ type: v.literal('input_text') }),
               ]),
               v.intersect([
                 BetaInputImageContentParamAutoParamSchema,
-                v.object({ type: v.literal('BetaInputImageContentParamAutoParam') }),
+                v.object({ type: v.literal('input_image') }),
               ]),
               v.intersect([
                 BetaEncryptedContentParamSchema,
-                v.object({ type: v.literal('BetaEncryptedContentParam') }),
+                v.object({ type: v.literal('encrypted_content') }),
               ]),
             ]),
             v.description('A plaintext, image, or encrypted agent message content part.'),
@@ -62180,15 +62815,15 @@ export const BetaOutputTextContentParamSchema = v.pipe(
           v.union([
             v.intersect([
               BetaFileCitationParamSchema,
-              v.object({ type: v.literal('BetaFileCitationParam') }),
+              v.object({ type: v.literal('file_citation') }),
             ]),
             v.intersect([
               BetaUrlCitationParamSchema,
-              v.object({ type: v.literal('BetaUrlCitationParam') }),
+              v.object({ type: v.literal('url_citation') }),
             ]),
             v.intersect([
               BetaContainerFileCitationParamSchema,
-              v.object({ type: v.literal('BetaContainerFileCitationParam') }),
+              v.object({ type: v.literal('container_file_citation') }),
             ]),
           ]),
         ),
@@ -62481,11 +63116,11 @@ export const BetaCompoundFilterSchema: v.GenericSchema<BetaCompoundFilterType> =
           v.union([
             v.intersect([
               BetaComparisonFilterSchema,
-              v.object({ type: v.literal('BetaComparisonFilter') }),
+              v.object({ type: v.picklist(['eq', 'ne', 'gt', 'gte', 'lt', 'lte', 'in', 'nin']) }),
             ]),
             v.intersect([
               v.lazy(() => BetaCompoundFilterSchema),
-              v.object({ type: v.literal('BetaCompoundFilter') }),
+              v.object({ type: v.picklist(['and', 'or']) }),
             ]),
           ]),
         ),
@@ -62967,11 +63602,11 @@ export const BetaAutoCodeInterpreterToolParamSchema = v.pipe(
           v.union([
             v.intersect([
               BetaContainerNetworkPolicyDisabledParamSchema,
-              v.object({ type: v.literal('BetaContainerNetworkPolicyDisabledParam') }),
+              v.object({ type: v.literal('disabled') }),
             ]),
             v.intersect([
               BetaContainerNetworkPolicyAllowlistParamSchema,
-              v.object({ type: v.literal('BetaContainerNetworkPolicyAllowlistParam') }),
+              v.object({ type: v.literal('allowlist') }),
             ]),
           ]),
           v.description('Network access policy for the container.'),
@@ -63342,11 +63977,11 @@ export const BetaContainerAutoParamSchema = v.pipe(
         v.union([
           v.intersect([
             BetaContainerNetworkPolicyDisabledParamSchema,
-            v.object({ type: v.literal('BetaContainerNetworkPolicyDisabledParam') }),
+            v.object({ type: v.literal('disabled') }),
           ]),
           v.intersect([
             BetaContainerNetworkPolicyAllowlistParamSchema,
-            v.object({ type: v.literal('BetaContainerNetworkPolicyAllowlistParam') }),
+            v.object({ type: v.literal('allowlist') }),
           ]),
         ]),
         v.description('Network access policy for the container.'),
@@ -63359,12 +63994,9 @@ export const BetaContainerAutoParamSchema = v.pipe(
             v.union([
               v.intersect([
                 BetaSkillReferenceParamSchema,
-                v.object({ type: v.literal('BetaSkillReferenceParam') }),
+                v.object({ type: v.literal('skill_reference') }),
               ]),
-              v.intersect([
-                BetaInlineSkillParamSchema,
-                v.object({ type: v.literal('BetaInlineSkillParam') }),
-              ]),
+              v.intersect([BetaInlineSkillParamSchema, v.object({ type: v.literal('inline') })]),
             ]),
           ),
           v.maxLength(200),
@@ -63438,15 +64070,12 @@ export const BetaFunctionShellToolParamSchema = v.pipe(
           v.union([
             v.intersect([
               BetaContainerAutoParamSchema,
-              v.object({ type: v.literal('BetaContainerAutoParam') }),
+              v.object({ type: v.literal('container_auto') }),
             ]),
-            v.intersect([
-              BetaLocalEnvironmentParamSchema,
-              v.object({ type: v.literal('BetaLocalEnvironmentParam') }),
-            ]),
+            v.intersect([BetaLocalEnvironmentParamSchema, v.object({ type: v.literal('local') })]),
             v.intersect([
               BetaContainerReferenceParamSchema,
-              v.object({ type: v.literal('BetaContainerReferenceParam') }),
+              v.object({ type: v.literal('container_reference') }),
             ]),
           ]),
           v.null(),
@@ -63539,13 +64168,10 @@ export const BetaCustomToolParamSchema = v.pipe(
       format: v.optional(
         v.pipe(
           v.union([
-            v.intersect([
-              BetaCustomTextFormatParamSchema,
-              v.object({ type: v.literal('BetaCustomTextFormatParam') }),
-            ]),
+            v.intersect([BetaCustomTextFormatParamSchema, v.object({ type: v.literal('text') })]),
             v.intersect([
               BetaCustomGrammarFormatParamSchema,
-              v.object({ type: v.literal('BetaCustomGrammarFormatParam') }),
+              v.object({ type: v.literal('grammar') }),
             ]),
           ]),
           v.description('The input format for the custom tool. Default is unconstrained text.'),
@@ -63665,12 +64291,9 @@ export const BetaToolSearchOutputNamespaceToolParamSchema = v.pipe(
               v.union([
                 v.intersect([
                   BetaToolSearchOutputFunctionToolParamSchema,
-                  v.object({ type: v.literal('BetaToolSearchOutputFunctionToolParam') }),
+                  v.object({ type: v.literal('function') }),
                 ]),
-                v.intersect([
-                  BetaCustomToolParamSchema,
-                  v.object({ type: v.literal('BetaCustomToolParam') }),
-                ]),
+                v.intersect([BetaCustomToolParamSchema, v.object({ type: v.literal('custom') })]),
               ]),
               v.description('A function or custom tool loaded into a namespace by tool search.'),
             ),
@@ -63863,52 +64486,40 @@ export type BetaApplyPatchToolParam = v.InferOutput<typeof BetaApplyPatchToolPar
 export const BetaToolSearchOutputToolSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([BetaFunctionToolSchema, v.object({ type: v.literal('BetaFunctionTool') })]),
-      v.intersect([BetaFileSearchToolSchema, v.object({ type: v.literal('BetaFileSearchTool') })]),
-      v.intersect([BetaComputerToolSchema, v.object({ type: v.literal('BetaComputerTool') })]),
+      v.intersect([BetaFunctionToolSchema, v.object({ type: v.literal('function') })]),
+      v.intersect([BetaFileSearchToolSchema, v.object({ type: v.literal('file_search') })]),
+      v.intersect([BetaComputerToolSchema, v.object({ type: v.literal('computer') })]),
       v.intersect([
         BetaComputerUsePreviewToolSchema,
-        v.object({ type: v.literal('BetaComputerUsePreviewTool') }),
+        v.object({ type: v.literal('computer_use_preview') }),
       ]),
-      v.intersect([BetaWebSearchToolSchema, v.object({ type: v.literal('BetaWebSearchTool') })]),
-      v.intersect([BetaMCPToolSchema, v.object({ type: v.literal('BetaMCPTool') })]),
+      v.intersect([
+        BetaWebSearchToolSchema,
+        v.object({ type: v.picklist(['web_search', 'web_search_2025_08_26']) }),
+      ]),
+      v.intersect([BetaMCPToolSchema, v.object({ type: v.literal('mcp') })]),
       v.intersect([
         BetaCodeInterpreterToolSchema,
-        v.object({ type: v.literal('BetaCodeInterpreterTool') }),
+        v.object({ type: v.literal('code_interpreter') }),
       ]),
       v.intersect([
         BetaProgrammaticToolCallingParamSchema,
-        v.object({ type: v.literal('BetaProgrammaticToolCallingParam') }),
+        v.object({ type: v.literal('programmatic_tool_calling') }),
       ]),
-      v.intersect([BetaImageGenToolSchema, v.object({ type: v.literal('BetaImageGenTool') })]),
-      v.intersect([
-        BetaLocalShellToolParamSchema,
-        v.object({ type: v.literal('BetaLocalShellToolParam') }),
-      ]),
-      v.intersect([
-        BetaFunctionShellToolParamSchema,
-        v.object({ type: v.literal('BetaFunctionShellToolParam') }),
-      ]),
-      v.intersect([
-        BetaCustomToolParamSchema,
-        v.object({ type: v.literal('BetaCustomToolParam') }),
-      ]),
+      v.intersect([BetaImageGenToolSchema, v.object({ type: v.literal('image_generation') })]),
+      v.intersect([BetaLocalShellToolParamSchema, v.object({ type: v.literal('local_shell') })]),
+      v.intersect([BetaFunctionShellToolParamSchema, v.object({ type: v.literal('shell') })]),
+      v.intersect([BetaCustomToolParamSchema, v.object({ type: v.literal('custom') })]),
       v.intersect([
         BetaToolSearchOutputNamespaceToolParamSchema,
-        v.object({ type: v.literal('BetaToolSearchOutputNamespaceToolParam') }),
+        v.object({ type: v.literal('namespace') }),
       ]),
-      v.intersect([
-        BetaToolSearchToolParamSchema,
-        v.object({ type: v.literal('BetaToolSearchToolParam') }),
-      ]),
+      v.intersect([BetaToolSearchToolParamSchema, v.object({ type: v.literal('tool_search') })]),
       v.intersect([
         BetaWebSearchPreviewToolSchema,
-        v.object({ type: v.literal('BetaWebSearchPreviewTool') }),
+        v.object({ type: v.picklist(['web_search_preview', 'web_search_preview_2025_03_11']) }),
       ]),
-      v.intersect([
-        BetaApplyPatchToolParamSchema,
-        v.object({ type: v.literal('BetaApplyPatchToolParam') }),
-      ]),
+      v.intersect([BetaApplyPatchToolParamSchema, v.object({ type: v.literal('apply_patch') })]),
     ]),
     v.description('A tool definition returned by a tool search output.\n'),
   ),
@@ -64054,12 +64665,9 @@ export const BetaNamespaceToolParamSchema = v.pipe(
               v.union([
                 v.intersect([
                   BetaFunctionToolParamSchema,
-                  v.object({ type: v.literal('BetaFunctionToolParam') }),
+                  v.object({ type: v.literal('function') }),
                 ]),
-                v.intersect([
-                  BetaCustomToolParamSchema,
-                  v.object({ type: v.literal('BetaCustomToolParam') }),
-                ]),
+                v.intersect([BetaCustomToolParamSchema, v.object({ type: v.literal('custom') })]),
               ]),
               v.description('A function or custom tool that belongs to a namespace.'),
             ),
@@ -64079,52 +64687,37 @@ export type BetaNamespaceToolParam = v.InferOutput<typeof BetaNamespaceToolParam
 export const BetaToolSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([BetaFunctionToolSchema, v.object({ type: v.literal('BetaFunctionTool') })]),
-      v.intersect([BetaFileSearchToolSchema, v.object({ type: v.literal('BetaFileSearchTool') })]),
-      v.intersect([BetaComputerToolSchema, v.object({ type: v.literal('BetaComputerTool') })]),
+      v.intersect([BetaFunctionToolSchema, v.object({ type: v.literal('function') })]),
+      v.intersect([BetaFileSearchToolSchema, v.object({ type: v.literal('file_search') })]),
+      v.intersect([BetaComputerToolSchema, v.object({ type: v.literal('computer') })]),
       v.intersect([
         BetaComputerUsePreviewToolSchema,
-        v.object({ type: v.literal('BetaComputerUsePreviewTool') }),
+        v.object({ type: v.literal('computer_use_preview') }),
       ]),
-      v.intersect([BetaWebSearchToolSchema, v.object({ type: v.literal('BetaWebSearchTool') })]),
-      v.intersect([BetaMCPToolSchema, v.object({ type: v.literal('BetaMCPTool') })]),
+      v.intersect([
+        BetaWebSearchToolSchema,
+        v.object({ type: v.picklist(['web_search', 'web_search_2025_08_26']) }),
+      ]),
+      v.intersect([BetaMCPToolSchema, v.object({ type: v.literal('mcp') })]),
       v.intersect([
         BetaCodeInterpreterToolSchema,
-        v.object({ type: v.literal('BetaCodeInterpreterTool') }),
+        v.object({ type: v.literal('code_interpreter') }),
       ]),
       v.intersect([
         BetaProgrammaticToolCallingParamSchema,
-        v.object({ type: v.literal('BetaProgrammaticToolCallingParam') }),
+        v.object({ type: v.literal('programmatic_tool_calling') }),
       ]),
-      v.intersect([BetaImageGenToolSchema, v.object({ type: v.literal('BetaImageGenTool') })]),
-      v.intersect([
-        BetaLocalShellToolParamSchema,
-        v.object({ type: v.literal('BetaLocalShellToolParam') }),
-      ]),
-      v.intersect([
-        BetaFunctionShellToolParamSchema,
-        v.object({ type: v.literal('BetaFunctionShellToolParam') }),
-      ]),
-      v.intersect([
-        BetaCustomToolParamSchema,
-        v.object({ type: v.literal('BetaCustomToolParam') }),
-      ]),
-      v.intersect([
-        BetaNamespaceToolParamSchema,
-        v.object({ type: v.literal('BetaNamespaceToolParam') }),
-      ]),
-      v.intersect([
-        BetaToolSearchToolParamSchema,
-        v.object({ type: v.literal('BetaToolSearchToolParam') }),
-      ]),
+      v.intersect([BetaImageGenToolSchema, v.object({ type: v.literal('image_generation') })]),
+      v.intersect([BetaLocalShellToolParamSchema, v.object({ type: v.literal('local_shell') })]),
+      v.intersect([BetaFunctionShellToolParamSchema, v.object({ type: v.literal('shell') })]),
+      v.intersect([BetaCustomToolParamSchema, v.object({ type: v.literal('custom') })]),
+      v.intersect([BetaNamespaceToolParamSchema, v.object({ type: v.literal('namespace') })]),
+      v.intersect([BetaToolSearchToolParamSchema, v.object({ type: v.literal('tool_search') })]),
       v.intersect([
         BetaWebSearchPreviewToolSchema,
-        v.object({ type: v.literal('BetaWebSearchPreviewTool') }),
+        v.object({ type: v.picklist(['web_search_preview', 'web_search_preview_2025_03_11']) }),
       ]),
-      v.intersect([
-        BetaApplyPatchToolParamSchema,
-        v.object({ type: v.literal('BetaApplyPatchToolParam') }),
-      ]),
+      v.intersect([BetaApplyPatchToolParamSchema, v.object({ type: v.literal('apply_patch') })]),
     ]),
     v.description('A tool that can be used to generate a response.\n'),
   ),
@@ -64204,7 +64797,7 @@ export type BetaResponseFormatText = v.InferOutput<typeof BetaResponseFormatText
 
 export const BetaResponseFormatJsonSchemaSchemaSchema = v.pipe(
   v.pipe(
-    v.any(),
+    v.looseObject({}),
     v.description(
       'The schema for the response format, described as a JSON Schema object.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
     ),
@@ -64304,13 +64897,10 @@ export const BetaResponseConfigurationUpdateItemParamSchema = v.pipe(
           v.object({
             format: v.pipe(
               v.union([
-                v.intersect([
-                  BetaResponseFormatTextSchema,
-                  v.object({ type: v.literal('BetaResponseFormatText') }),
-                ]),
+                v.intersect([BetaResponseFormatTextSchema, v.object({ type: v.literal('text') })]),
                 v.intersect([
                   BetaTextResponseFormatJsonSchemaSchema,
-                  v.object({ type: v.literal('BetaTextResponseFormatJsonSchema') }),
+                  v.object({ type: v.literal('json_schema') }),
                 ]),
               ]),
               v.description(
@@ -64690,11 +65280,11 @@ export const BetaCodeInterpreterToolCallSchema = v.pipe(
             v.union([
               v.intersect([
                 BetaCodeInterpreterOutputLogsSchema,
-                v.object({ type: v.literal('BetaCodeInterpreterOutputLogs') }),
+                v.object({ type: v.literal('logs') }),
               ]),
               v.intersect([
                 BetaCodeInterpreterOutputImageSchema,
-                v.object({ type: v.literal('BetaCodeInterpreterOutputImage') }),
+                v.object({ type: v.literal('image') }),
               ]),
             ]),
           ),
@@ -64820,7 +65410,7 @@ export const BetaLocalShellToolCallOutputSchema = v.pipe(
           ]),
         ),
       }),
-      v.check((input) => ['call_id'].every((key) => key in input)),
+      v.check((input) => ['call_id'].every((key) => Object.hasOwn(input, key))),
     ),
     v.description('The output of a local shell tool call.\n'),
   ),
@@ -64937,11 +65527,11 @@ export const BetaFunctionShellCallItemParamSchema = v.pipe(
             v.union([
               v.intersect([
                 BetaLocalEnvironmentParamSchema,
-                v.object({ type: v.literal('BetaLocalEnvironmentParam') }),
+                v.object({ type: v.literal('local') }),
               ]),
               v.intersect([
                 BetaContainerReferenceParamSchema,
-                v.object({ type: v.literal('BetaContainerReferenceParam') }),
+                v.object({ type: v.literal('container_reference') }),
               ]),
             ]),
             v.description('The environment to execute the shell commands in.'),
@@ -65002,11 +65592,11 @@ export const BetaFunctionShellCallOutputOutcomeParamSchema = v.pipe(
     v.union([
       v.intersect([
         BetaFunctionShellCallOutputTimeoutOutcomeParamSchema,
-        v.object({ type: v.literal('BetaFunctionShellCallOutputTimeoutOutcomeParam') }),
+        v.object({ type: v.literal('timeout') }),
       ]),
       v.intersect([
         BetaFunctionShellCallOutputExitOutcomeParamSchema,
-        v.object({ type: v.literal('BetaFunctionShellCallOutputExitOutcomeParam') }),
+        v.object({ type: v.literal('exit') }),
       ]),
     ]),
     v.description('The exit or timeout outcome associated with this shell call.'),
@@ -65205,15 +65795,15 @@ export const BetaApplyPatchOperationParamSchema = v.pipe(
     v.union([
       v.intersect([
         BetaApplyPatchCreateFileOperationParamSchema,
-        v.object({ type: v.literal('BetaApplyPatchCreateFileOperationParam') }),
+        v.object({ type: v.literal('create_file') }),
       ]),
       v.intersect([
         BetaApplyPatchDeleteFileOperationParamSchema,
-        v.object({ type: v.literal('BetaApplyPatchDeleteFileOperationParam') }),
+        v.object({ type: v.literal('delete_file') }),
       ]),
       v.intersect([
         BetaApplyPatchUpdateFileOperationParamSchema,
-        v.object({ type: v.literal('BetaApplyPatchUpdateFileOperationParam') }),
+        v.object({ type: v.literal('update_file') }),
       ]),
     ]),
     v.description(
@@ -65482,7 +66072,7 @@ export const BetaMCPApprovalResponseSchema = v.pipe(
           ]),
         ),
       }),
-      v.check((input) => ['request_id'].every((key) => key in input)),
+      v.check((input) => ['request_id'].every((key) => Object.hasOwn(input, key))),
     ),
     v.description('A response to an MCP approval request.\n'),
   ),
@@ -65525,15 +66115,12 @@ export type BetaHTTPError = v.InferOutput<typeof BetaHTTPErrorSchema>
 
 export const BetaMCPToolCallErrorSchema = v.pipe(
   v.union([
-    v.intersect([
-      BetaMCPProtocolErrorSchema,
-      v.object({ type: v.literal('BetaMCPProtocolError') }),
-    ]),
+    v.intersect([BetaMCPProtocolErrorSchema, v.object({ type: v.literal('mcp_protocol_error') })]),
     v.intersect([
       BetaMCPToolExecutionErrorSchema,
-      v.object({ type: v.literal('BetaMCPToolExecutionError') }),
+      v.object({ type: v.literal('mcp_tool_execution_error') }),
     ]),
-    v.intersect([BetaHTTPErrorSchema, v.object({ type: v.literal('BetaHTTPError') })]),
+    v.intersect([BetaHTTPErrorSchema, v.object({ type: v.literal('http_error') })]),
   ]),
   v.metadata({ ref: 'BetaMCPToolCallError' }),
 )
@@ -65608,18 +66195,9 @@ export type BetaMCPToolCall = v.InferOutput<typeof BetaMCPToolCallSchema>
 
 export const BetaFunctionAndCustomToolCallOutputSchema = v.pipe(
   v.union([
-    v.intersect([
-      BetaInputTextContentSchema,
-      v.object({ type: v.literal('BetaInputTextContent') }),
-    ]),
-    v.intersect([
-      BetaInputImageContentSchema,
-      v.object({ type: v.literal('BetaInputImageContent') }),
-    ]),
-    v.intersect([
-      BetaInputFileContentSchema,
-      v.object({ type: v.literal('BetaInputFileContent') }),
-    ]),
+    v.intersect([BetaInputTextContentSchema, v.object({ type: v.literal('input_text') })]),
+    v.intersect([BetaInputImageContentSchema, v.object({ type: v.literal('input_image') })]),
+    v.intersect([BetaInputFileContentSchema, v.object({ type: v.literal('input_file') })]),
   ]),
   v.metadata({ ref: 'BetaFunctionAndCustomToolCallOutput' }),
 )
@@ -65728,108 +66306,99 @@ export const BetaItemSchema = v.pipe(
       v.intersect([BetaOutputMessageSchema, v.object({ type: v.literal('BetaOutputMessage') })]),
       v.intersect([
         BetaFileSearchToolCallSchema,
-        v.object({ type: v.literal('BetaFileSearchToolCall') }),
+        v.object({ type: v.literal('file_search_call') }),
       ]),
-      v.intersect([
-        BetaComputerToolCallSchema,
-        v.object({ type: v.literal('BetaComputerToolCall') }),
-      ]),
+      v.intersect([BetaComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
       v.intersect([
         BetaComputerCallOutputItemParamSchema,
-        v.object({ type: v.literal('BetaComputerCallOutputItemParam') }),
+        v.object({ type: v.literal('computer_call_output') }),
       ]),
-      v.intersect([
-        BetaWebSearchToolCallSchema,
-        v.object({ type: v.literal('BetaWebSearchToolCall') }),
-      ]),
-      v.intersect([
-        BetaFunctionToolCallSchema,
-        v.object({ type: v.literal('BetaFunctionToolCall') }),
-      ]),
+      v.intersect([BetaWebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
+      v.intersect([BetaFunctionToolCallSchema, v.object({ type: v.literal('function_call') })]),
       v.intersect([
         BetaFunctionCallOutputItemParamSchema,
-        v.object({ type: v.literal('BetaFunctionCallOutputItemParam') }),
+        v.object({ type: v.literal('function_call_output') }),
       ]),
       v.intersect([
         BetaAgentMessageItemParamSchema,
-        v.object({ type: v.literal('BetaAgentMessageItemParam') }),
+        v.object({ type: v.literal('agent_message') }),
       ]),
       v.intersect([
         BetaMultiAgentCallItemParamSchema,
-        v.object({ type: v.literal('BetaMultiAgentCallItemParam') }),
+        v.object({ type: v.literal('multi_agent_call') }),
       ]),
       v.intersect([
         BetaMultiAgentCallOutputItemParamSchema,
-        v.object({ type: v.literal('BetaMultiAgentCallOutputItemParam') }),
+        v.object({ type: v.literal('multi_agent_call_output') }),
       ]),
       v.intersect([
         BetaToolSearchCallItemParamSchema,
-        v.object({ type: v.literal('BetaToolSearchCallItemParam') }),
+        v.object({ type: v.literal('tool_search_call') }),
       ]),
       v.intersect([
         BetaToolSearchOutputItemParamSchema,
-        v.object({ type: v.literal('BetaToolSearchOutputItemParam') }),
+        v.object({ type: v.literal('tool_search_output') }),
       ]),
       v.intersect([
         BetaAdditionalToolsItemParamSchema,
-        v.object({ type: v.literal('BetaAdditionalToolsItemParam') }),
+        v.object({ type: v.literal('additional_tools') }),
       ]),
       v.intersect([
         BetaResponseConfigurationUpdateItemParamSchema,
-        v.object({ type: v.literal('BetaResponseConfigurationUpdateItemParam') }),
+        v.object({ type: v.literal('configuration_update') }),
       ]),
-      v.intersect([BetaReasoningItemSchema, v.object({ type: v.literal('BetaReasoningItem') })]),
+      v.intersect([BetaReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
       v.intersect([
         BetaCompactionSummaryItemParamSchema,
-        v.object({ type: v.literal('BetaCompactionSummaryItemParam') }),
+        v.object({ type: v.literal('compaction') }),
       ]),
       v.intersect([
         BetaImageGenToolCallSchema,
-        v.object({ type: v.literal('BetaImageGenToolCall') }),
+        v.object({ type: v.literal('image_generation_call') }),
       ]),
       v.intersect([
         BetaCodeInterpreterToolCallSchema,
-        v.object({ type: v.literal('BetaCodeInterpreterToolCall') }),
+        v.object({ type: v.literal('code_interpreter_call') }),
       ]),
       v.intersect([
         BetaLocalShellToolCallSchema,
-        v.object({ type: v.literal('BetaLocalShellToolCall') }),
+        v.object({ type: v.literal('local_shell_call') }),
       ]),
       v.intersect([
         BetaLocalShellToolCallOutputSchema,
-        v.object({ type: v.literal('BetaLocalShellToolCallOutput') }),
+        v.object({ type: v.literal('local_shell_call_output') }),
       ]),
       v.intersect([
         BetaFunctionShellCallItemParamSchema,
-        v.object({ type: v.literal('BetaFunctionShellCallItemParam') }),
+        v.object({ type: v.literal('shell_call') }),
       ]),
       v.intersect([
         BetaFunctionShellCallOutputItemParamSchema,
-        v.object({ type: v.literal('BetaFunctionShellCallOutputItemParam') }),
+        v.object({ type: v.literal('shell_call_output') }),
       ]),
       v.intersect([
         BetaApplyPatchToolCallItemParamSchema,
-        v.object({ type: v.literal('BetaApplyPatchToolCallItemParam') }),
+        v.object({ type: v.literal('apply_patch_call') }),
       ]),
       v.intersect([
         BetaApplyPatchToolCallOutputItemParamSchema,
-        v.object({ type: v.literal('BetaApplyPatchToolCallOutputItemParam') }),
+        v.object({ type: v.literal('apply_patch_call_output') }),
       ]),
-      v.intersect([BetaMCPListToolsSchema, v.object({ type: v.literal('BetaMCPListTools') })]),
+      v.intersect([BetaMCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
       v.intersect([
         BetaMCPApprovalRequestSchema,
-        v.object({ type: v.literal('BetaMCPApprovalRequest') }),
+        v.object({ type: v.literal('mcp_approval_request') }),
       ]),
       v.intersect([
         BetaMCPApprovalResponseSchema,
-        v.object({ type: v.literal('BetaMCPApprovalResponse') }),
+        v.object({ type: v.literal('mcp_approval_response') }),
       ]),
-      v.intersect([BetaMCPToolCallSchema, v.object({ type: v.literal('BetaMCPToolCall') })]),
+      v.intersect([BetaMCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
       v.intersect([
         BetaCustomToolCallOutputSchema,
-        v.object({ type: v.literal('BetaCustomToolCallOutput') }),
+        v.object({ type: v.literal('custom_tool_call_output') }),
       ]),
-      v.intersect([BetaCustomToolCallSchema, v.object({ type: v.literal('BetaCustomToolCall') })]),
+      v.intersect([BetaCustomToolCallSchema, v.object({ type: v.literal('custom_tool_call') })]),
     ]),
     v.description('Content item used to generate a response.\n'),
   ),
@@ -65977,10 +66546,7 @@ export type BetaProgramOutputItemParam = v.InferOutput<typeof BetaProgramOutputI
 
 export const BetaInputItemSchema = v.pipe(
   v.union([
-    v.intersect([
-      BetaEasyInputMessageSchema,
-      v.object({ type: v.literal('BetaEasyInputMessage') }),
-    ]),
+    v.intersect([BetaEasyInputMessageSchema, v.object({ type: v.literal('message') })]),
     v.intersect([
       v.pipe(
         BetaItemSchema,
@@ -65992,19 +66558,16 @@ export const BetaInputItemSchema = v.pipe(
     ]),
     v.intersect([
       BetaCompactionTriggerItemParamSchema,
-      v.object({ type: v.literal('BetaCompactionTriggerItemParam') }),
+      v.object({ type: v.literal('compaction_trigger') }),
     ]),
     v.intersect([
       BetaItemReferenceParamSchema,
       v.object({ type: v.literal('BetaItemReferenceParam') }),
     ]),
-    v.intersect([
-      BetaProgramItemParamSchema,
-      v.object({ type: v.literal('BetaProgramItemParam') }),
-    ]),
+    v.intersect([BetaProgramItemParamSchema, v.object({ type: v.literal('program') })]),
     v.intersect([
       BetaProgramOutputItemParamSchema,
-      v.object({ type: v.literal('BetaProgramOutputItemParam') }),
+      v.object({ type: v.literal('program_output') }),
     ]),
   ]),
   v.metadata({ ref: 'BetaInputItem' }),
@@ -66032,17 +66595,14 @@ export type BetaResponseFormatJsonObject = v.InferOutput<typeof BetaResponseForm
 export const BetaTextResponseFormatConfigurationSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([
-        BetaResponseFormatTextSchema,
-        v.object({ type: v.literal('BetaResponseFormatText') }),
-      ]),
+      v.intersect([BetaResponseFormatTextSchema, v.object({ type: v.literal('text') })]),
       v.intersect([
         BetaTextResponseFormatJsonSchemaSchema,
-        v.object({ type: v.literal('BetaTextResponseFormatJsonSchema') }),
+        v.object({ type: v.literal('json_schema') }),
       ]),
       v.intersect([
         BetaResponseFormatJsonObjectSchema,
-        v.object({ type: v.literal('BetaResponseFormatJsonObject') }),
+        v.object({ type: v.literal('json_object') }),
       ]),
     ]),
     v.description(
@@ -66218,7 +66778,7 @@ export const BetaToolChoiceAllowedSchema = v.pipe(
       tools: v.pipe(
         v.array(
           v.pipe(
-            v.any(),
+            v.looseObject({}),
             v.description('A tool definition that the model should be allowed to call.\n'),
           ),
         ),
@@ -66920,7 +67480,7 @@ export const BetaInputMessageResourceSchema = v.pipe(
       v.looseObject({
         id: v.pipe(v.string(), v.description('The unique ID of the message input.\n')),
       }),
-      v.check((input) => ['type'].every((key) => key in input)),
+      v.check((input) => ['type'].every((key) => Object.hasOwn(input, key))),
     ),
   ]),
   v.metadata({ ref: 'BetaInputMessageResource' }),
@@ -66997,7 +67557,7 @@ export const BetaComputerToolCallOutputResourceSchema = v.pipe(
           v.pipe(v.string(), v.description('The identifier of the actor that created the item.\n')),
         ),
       }),
-      v.check((input) => ['id'].every((key) => key in input)),
+      v.check((input) => ['id'].every((key) => Object.hasOwn(input, key))),
     ),
   ]),
   v.metadata({ ref: 'BetaComputerToolCallOutputResource' }),
@@ -67212,42 +67772,33 @@ export const BetaAgentMessageSchema = v.pipe(
       v.array(
         v.pipe(
           v.union([
-            v.intersect([
-              BetaInputTextContentSchema,
-              v.object({ type: v.literal('BetaInputTextContent') }),
-            ]),
+            v.intersect([BetaInputTextContentSchema, v.object({ type: v.literal('input_text') })]),
             v.intersect([
               BetaOutputTextContentSchema,
-              v.object({ type: v.literal('BetaOutputTextContent') }),
+              v.object({ type: v.literal('output_text') }),
             ]),
-            v.intersect([BetaTextContentSchema, v.object({ type: v.literal('BetaTextContent') })]),
+            v.intersect([BetaTextContentSchema, v.object({ type: v.literal('text') })]),
             v.intersect([
               BetaSummaryTextContentSchema,
-              v.object({ type: v.literal('BetaSummaryTextContent') }),
+              v.object({ type: v.literal('summary_text') }),
             ]),
             v.intersect([
               BetaReasoningTextContentSchema,
-              v.object({ type: v.literal('BetaReasoningTextContent') }),
+              v.object({ type: v.literal('reasoning_text') }),
             ]),
-            v.intersect([
-              BetaRefusalContentSchema,
-              v.object({ type: v.literal('BetaRefusalContent') }),
-            ]),
+            v.intersect([BetaRefusalContentSchema, v.object({ type: v.literal('refusal') })]),
             v.intersect([
               BetaInputImageContentSchema,
-              v.object({ type: v.literal('BetaInputImageContent') }),
+              v.object({ type: v.literal('input_image') }),
             ]),
             v.intersect([
               BetaComputerScreenshotContentSchema,
-              v.object({ type: v.literal('BetaComputerScreenshotContent') }),
+              v.object({ type: v.literal('computer_screenshot') }),
             ]),
-            v.intersect([
-              BetaInputFileContentSchema,
-              v.object({ type: v.literal('BetaInputFileContent') }),
-            ]),
+            v.intersect([BetaInputFileContentSchema, v.object({ type: v.literal('input_file') })]),
             v.intersect([
               BetaEncryptedContentSchema,
-              v.object({ type: v.literal('BetaEncryptedContent') }),
+              v.object({ type: v.literal('encrypted_content') }),
             ]),
           ]),
           v.description('A content part that makes up an input or output item.'),
@@ -67470,13 +68021,10 @@ export const BetaResponseConfigurationUpdateSchema = v.pipe(
           v.object({
             format: v.pipe(
               v.union([
-                v.intersect([
-                  BetaResponseFormatTextSchema,
-                  v.object({ type: v.literal('BetaResponseFormatText') }),
-                ]),
+                v.intersect([BetaResponseFormatTextSchema, v.object({ type: v.literal('text') })]),
                 v.intersect([
                   BetaTextResponseFormatJsonSchemaSchema,
-                  v.object({ type: v.literal('BetaTextResponseFormatJsonSchema') }),
+                  v.object({ type: v.literal('json_schema') }),
                 ]),
               ]),
               v.description(
@@ -67688,13 +68236,10 @@ export const BetaFunctionShellCallSchema = v.pipe(
       ),
       environment: v.union([
         v.union([
-          v.intersect([
-            BetaLocalEnvironmentResourceSchema,
-            v.object({ type: v.literal('BetaLocalEnvironmentResource') }),
-          ]),
+          v.intersect([BetaLocalEnvironmentResourceSchema, v.object({ type: v.literal('local') })]),
           v.intersect([
             BetaContainerReferenceResourceSchema,
-            v.object({ type: v.literal('BetaContainerReferenceResource') }),
+            v.object({ type: v.literal('container_reference') }),
           ]),
         ]),
         v.null(),
@@ -67766,11 +68311,11 @@ export const BetaFunctionShellCallOutputContentSchema = v.pipe(
         v.union([
           v.intersect([
             BetaFunctionShellCallOutputTimeoutOutcomeSchema,
-            v.object({ type: v.literal('BetaFunctionShellCallOutputTimeoutOutcome') }),
+            v.object({ type: v.literal('timeout') }),
           ]),
           v.intersect([
             BetaFunctionShellCallOutputExitOutcomeSchema,
-            v.object({ type: v.literal('BetaFunctionShellCallOutputExitOutcome') }),
+            v.object({ type: v.literal('exit') }),
           ]),
         ]),
         v.description(
@@ -67951,15 +68496,15 @@ export const BetaApplyPatchToolCallSchema = v.pipe(
         v.union([
           v.intersect([
             BetaApplyPatchCreateFileOperationSchema,
-            v.object({ type: v.literal('BetaApplyPatchCreateFileOperation') }),
+            v.object({ type: v.literal('create_file') }),
           ]),
           v.intersect([
             BetaApplyPatchDeleteFileOperationSchema,
-            v.object({ type: v.literal('BetaApplyPatchDeleteFileOperation') }),
+            v.object({ type: v.literal('delete_file') }),
           ]),
           v.intersect([
             BetaApplyPatchUpdateFileOperationSchema,
-            v.object({ type: v.literal('BetaApplyPatchUpdateFileOperation') }),
+            v.object({ type: v.literal('update_file') }),
           ]),
         ]),
         v.description(
@@ -68071,7 +68616,7 @@ export const BetaMCPApprovalResponseResourceSchema = v.pipe(
           ]),
         ),
       }),
-      v.check((input) => ['request_id'].every((key) => key in input)),
+      v.check((input) => ['request_id'].every((key) => Object.hasOwn(input, key))),
     ),
     v.description('A response to an MCP approval request.\n'),
   ),
@@ -68133,23 +68678,17 @@ export const BetaItemResourceSchema = v.pipe(
         BetaInputMessageResourceSchema,
         v.object({ type: v.literal('BetaInputMessageResource') }),
       ]),
-      v.intersect([BetaOutputMessageSchema, v.object({ type: v.literal('BetaOutputMessage') })]),
+      v.intersect([BetaOutputMessageSchema, v.object({ type: v.literal('message') })]),
       v.intersect([
         BetaFileSearchToolCallSchema,
-        v.object({ type: v.literal('BetaFileSearchToolCall') }),
+        v.object({ type: v.literal('file_search_call') }),
       ]),
-      v.intersect([
-        BetaComputerToolCallSchema,
-        v.object({ type: v.literal('BetaComputerToolCall') }),
-      ]),
+      v.intersect([BetaComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
       v.intersect([
         BetaComputerToolCallOutputResourceSchema,
         v.object({ type: v.literal('BetaComputerToolCallOutputResource') }),
       ]),
-      v.intersect([
-        BetaWebSearchToolCallSchema,
-        v.object({ type: v.literal('BetaWebSearchToolCall') }),
-      ]),
+      v.intersect([BetaWebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
       v.intersect([
         BetaFunctionToolCallResourceSchema,
         v.object({ type: v.literal('BetaFunctionToolCallResource') }),
@@ -68158,71 +68697,65 @@ export const BetaItemResourceSchema = v.pipe(
         BetaFunctionToolCallOutputResourceSchema,
         v.object({ type: v.literal('BetaFunctionToolCallOutputResource') }),
       ]),
-      v.intersect([BetaAgentMessageSchema, v.object({ type: v.literal('BetaAgentMessage') })]),
-      v.intersect([BetaMultiAgentCallSchema, v.object({ type: v.literal('BetaMultiAgentCall') })]),
+      v.intersect([BetaAgentMessageSchema, v.object({ type: v.literal('agent_message') })]),
+      v.intersect([BetaMultiAgentCallSchema, v.object({ type: v.literal('multi_agent_call') })]),
       v.intersect([
         BetaMultiAgentCallOutputSchema,
-        v.object({ type: v.literal('BetaMultiAgentCallOutput') }),
+        v.object({ type: v.literal('multi_agent_call_output') }),
       ]),
-      v.intersect([BetaToolSearchCallSchema, v.object({ type: v.literal('BetaToolSearchCall') })]),
+      v.intersect([BetaToolSearchCallSchema, v.object({ type: v.literal('tool_search_call') })]),
       v.intersect([
         BetaToolSearchOutputSchema,
-        v.object({ type: v.literal('BetaToolSearchOutput') }),
+        v.object({ type: v.literal('tool_search_output') }),
       ]),
-      v.intersect([
-        BetaAdditionalToolsSchema,
-        v.object({ type: v.literal('BetaAdditionalTools') }),
-      ]),
+      v.intersect([BetaAdditionalToolsSchema, v.object({ type: v.literal('additional_tools') })]),
       v.intersect([
         BetaResponseConfigurationUpdateSchema,
-        v.object({ type: v.literal('BetaResponseConfigurationUpdate') }),
+        v.object({ type: v.literal('configuration_update') }),
       ]),
-      v.intersect([BetaReasoningItemSchema, v.object({ type: v.literal('BetaReasoningItem') })]),
-      v.intersect([BetaProgramSchema, v.object({ type: v.literal('BetaProgram') })]),
-      v.intersect([BetaProgramOutputSchema, v.object({ type: v.literal('BetaProgramOutput') })]),
-      v.intersect([BetaCompactionBodySchema, v.object({ type: v.literal('BetaCompactionBody') })]),
+      v.intersect([BetaReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
+      v.intersect([BetaProgramSchema, v.object({ type: v.literal('program') })]),
+      v.intersect([BetaProgramOutputSchema, v.object({ type: v.literal('program_output') })]),
+      v.intersect([BetaCompactionBodySchema, v.object({ type: v.literal('compaction') })]),
       v.intersect([
         BetaImageGenToolCallSchema,
-        v.object({ type: v.literal('BetaImageGenToolCall') }),
+        v.object({ type: v.literal('image_generation_call') }),
       ]),
       v.intersect([
         BetaCodeInterpreterToolCallSchema,
-        v.object({ type: v.literal('BetaCodeInterpreterToolCall') }),
+        v.object({ type: v.literal('code_interpreter_call') }),
       ]),
       v.intersect([
         BetaLocalShellToolCallSchema,
-        v.object({ type: v.literal('BetaLocalShellToolCall') }),
+        v.object({ type: v.literal('local_shell_call') }),
       ]),
       v.intersect([
         BetaLocalShellToolCallOutputSchema,
-        v.object({ type: v.literal('BetaLocalShellToolCallOutput') }),
+        v.object({ type: v.literal('local_shell_call_output') }),
       ]),
-      v.intersect([
-        BetaFunctionShellCallSchema,
-        v.object({ type: v.literal('BetaFunctionShellCall') }),
-      ]),
+      v.intersect([BetaFunctionShellCallSchema, v.object({ type: v.literal('shell_call') })]),
       v.intersect([
         BetaFunctionShellCallOutputSchema,
-        v.object({ type: v.literal('BetaFunctionShellCallOutput') }),
+        v.object({ type: v.literal('shell_call_output') }),
       ]),
       v.intersect([
         BetaApplyPatchToolCallSchema,
-        v.object({ type: v.literal('BetaApplyPatchToolCall') }),
+        v.object({ type: v.literal('apply_patch_call') }),
       ]),
       v.intersect([
         BetaApplyPatchToolCallOutputSchema,
-        v.object({ type: v.literal('BetaApplyPatchToolCallOutput') }),
+        v.object({ type: v.literal('apply_patch_call_output') }),
       ]),
-      v.intersect([BetaMCPListToolsSchema, v.object({ type: v.literal('BetaMCPListTools') })]),
+      v.intersect([BetaMCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
       v.intersect([
         BetaMCPApprovalRequestSchema,
-        v.object({ type: v.literal('BetaMCPApprovalRequest') }),
+        v.object({ type: v.literal('mcp_approval_request') }),
       ]),
       v.intersect([
         BetaMCPApprovalResponseResourceSchema,
-        v.object({ type: v.literal('BetaMCPApprovalResponseResource') }),
+        v.object({ type: v.literal('mcp_approval_response') }),
       ]),
-      v.intersect([BetaMCPToolCallSchema, v.object({ type: v.literal('BetaMCPToolCall') })]),
+      v.intersect([BetaMCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
       v.intersect([
         BetaCustomToolCallResourceSchema,
         v.object({ type: v.literal('BetaCustomToolCallResource') }),
@@ -68325,43 +68858,37 @@ export const BetaMessageSchema = v.pipe(
             v.union([
               v.intersect([
                 BetaInputTextContentSchema,
-                v.object({ type: v.literal('BetaInputTextContent') }),
+                v.object({ type: v.literal('input_text') }),
               ]),
               v.intersect([
                 BetaOutputTextContentSchema,
-                v.object({ type: v.literal('BetaOutputTextContent') }),
+                v.object({ type: v.literal('output_text') }),
               ]),
-              v.intersect([
-                BetaTextContentSchema,
-                v.object({ type: v.literal('BetaTextContent') }),
-              ]),
+              v.intersect([BetaTextContentSchema, v.object({ type: v.literal('text') })]),
               v.intersect([
                 BetaSummaryTextContentSchema,
-                v.object({ type: v.literal('BetaSummaryTextContent') }),
+                v.object({ type: v.literal('summary_text') }),
               ]),
               v.intersect([
                 BetaReasoningTextContentSchema,
-                v.object({ type: v.literal('BetaReasoningTextContent') }),
+                v.object({ type: v.literal('reasoning_text') }),
               ]),
-              v.intersect([
-                BetaRefusalContentSchema,
-                v.object({ type: v.literal('BetaRefusalContent') }),
-              ]),
+              v.intersect([BetaRefusalContentSchema, v.object({ type: v.literal('refusal') })]),
               v.intersect([
                 BetaInputImageContentSchema,
-                v.object({ type: v.literal('BetaInputImageContent') }),
+                v.object({ type: v.literal('input_image') }),
               ]),
               v.intersect([
                 BetaComputerScreenshotContentSchema,
-                v.object({ type: v.literal('BetaComputerScreenshotContent') }),
+                v.object({ type: v.literal('computer_screenshot') }),
               ]),
               v.intersect([
                 BetaInputFileContentSchema,
-                v.object({ type: v.literal('BetaInputFileContent') }),
+                v.object({ type: v.literal('input_file') }),
               ]),
               v.intersect([
                 BetaEncryptedContentSchema,
-                v.object({ type: v.literal('BetaEncryptedContent') }),
+                v.object({ type: v.literal('encrypted_content') }),
               ]),
             ]),
             v.description('A content part that makes up an input or output item.'),
@@ -68391,96 +68918,81 @@ export type BetaMessage = v.InferOutput<typeof BetaMessageSchema>
 export const BetaItemFieldSchema = v.pipe(
   v.pipe(
     v.union([
-      v.intersect([BetaMessageSchema, v.object({ type: v.literal('BetaMessage') })]),
-      v.intersect([BetaProgramSchema, v.object({ type: v.literal('BetaProgram') })]),
-      v.intersect([BetaProgramOutputSchema, v.object({ type: v.literal('BetaProgramOutput') })]),
-      v.intersect([
-        BetaFunctionToolCallSchema,
-        v.object({ type: v.literal('BetaFunctionToolCall') }),
-      ]),
-      v.intersect([BetaMultiAgentCallSchema, v.object({ type: v.literal('BetaMultiAgentCall') })]),
+      v.intersect([BetaMessageSchema, v.object({ type: v.literal('message') })]),
+      v.intersect([BetaProgramSchema, v.object({ type: v.literal('program') })]),
+      v.intersect([BetaProgramOutputSchema, v.object({ type: v.literal('program_output') })]),
+      v.intersect([BetaFunctionToolCallSchema, v.object({ type: v.literal('function_call') })]),
+      v.intersect([BetaMultiAgentCallSchema, v.object({ type: v.literal('multi_agent_call') })]),
       v.intersect([
         BetaMultiAgentCallOutputSchema,
-        v.object({ type: v.literal('BetaMultiAgentCallOutput') }),
+        v.object({ type: v.literal('multi_agent_call_output') }),
       ]),
-      v.intersect([BetaToolSearchCallSchema, v.object({ type: v.literal('BetaToolSearchCall') })]),
+      v.intersect([BetaToolSearchCallSchema, v.object({ type: v.literal('tool_search_call') })]),
       v.intersect([
         BetaToolSearchOutputSchema,
-        v.object({ type: v.literal('BetaToolSearchOutput') }),
+        v.object({ type: v.literal('tool_search_output') }),
       ]),
-      v.intersect([
-        BetaAdditionalToolsSchema,
-        v.object({ type: v.literal('BetaAdditionalTools') }),
-      ]),
-      v.intersect([BetaAgentMessageSchema, v.object({ type: v.literal('BetaAgentMessage') })]),
+      v.intersect([BetaAdditionalToolsSchema, v.object({ type: v.literal('additional_tools') })]),
+      v.intersect([BetaAgentMessageSchema, v.object({ type: v.literal('agent_message') })]),
       v.intersect([
         BetaFunctionToolCallOutputSchema,
-        v.object({ type: v.literal('BetaFunctionToolCallOutput') }),
+        v.object({ type: v.literal('function_call_output') }),
       ]),
       v.intersect([
         BetaFileSearchToolCallSchema,
-        v.object({ type: v.literal('BetaFileSearchToolCall') }),
+        v.object({ type: v.literal('file_search_call') }),
       ]),
-      v.intersect([
-        BetaWebSearchToolCallSchema,
-        v.object({ type: v.literal('BetaWebSearchToolCall') }),
-      ]),
+      v.intersect([BetaWebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
       v.intersect([
         BetaImageGenToolCallSchema,
-        v.object({ type: v.literal('BetaImageGenToolCall') }),
+        v.object({ type: v.literal('image_generation_call') }),
       ]),
-      v.intersect([
-        BetaComputerToolCallSchema,
-        v.object({ type: v.literal('BetaComputerToolCall') }),
-      ]),
+      v.intersect([BetaComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
       v.intersect([
         BetaComputerToolCallOutputResourceSchema,
         v.object({ type: v.literal('BetaComputerToolCallOutputResource') }),
       ]),
-      v.intersect([BetaReasoningItemSchema, v.object({ type: v.literal('BetaReasoningItem') })]),
-      v.intersect([BetaCompactionBodySchema, v.object({ type: v.literal('BetaCompactionBody') })]),
+      v.intersect([BetaReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
+      v.intersect([BetaCompactionBodySchema, v.object({ type: v.literal('compaction') })]),
       v.intersect([
         BetaCodeInterpreterToolCallSchema,
-        v.object({ type: v.literal('BetaCodeInterpreterToolCall') }),
+        v.object({ type: v.literal('code_interpreter_call') }),
       ]),
       v.intersect([
         v.pipe(BetaLocalShellToolCallSchema, v.metadata({ deprecated: true })),
-        v.object({ type: v.literal('BetaLocalShellToolCall') }),
+        v.object({ type: v.literal('local_shell_call') }),
       ]),
       v.intersect([
         v.pipe(BetaLocalShellToolCallOutputSchema, v.metadata({ deprecated: true })),
-        v.object({ type: v.literal('BetaLocalShellToolCallOutput') }),
+        v.object({ type: v.literal('local_shell_call_output') }),
       ]),
-      v.intersect([
-        BetaFunctionShellCallSchema,
-        v.object({ type: v.literal('BetaFunctionShellCall') }),
-      ]),
+      v.intersect([BetaFunctionShellCallSchema, v.object({ type: v.literal('shell_call') })]),
       v.intersect([
         BetaFunctionShellCallOutputSchema,
-        v.object({ type: v.literal('BetaFunctionShellCallOutput') }),
+        v.object({ type: v.literal('shell_call_output') }),
       ]),
       v.intersect([
         BetaApplyPatchToolCallSchema,
-        v.object({ type: v.literal('BetaApplyPatchToolCall') }),
+        v.object({ type: v.literal('apply_patch_call') }),
       ]),
       v.intersect([
         BetaApplyPatchToolCallOutputSchema,
-        v.object({ type: v.literal('BetaApplyPatchToolCallOutput') }),
+        v.object({ type: v.literal('apply_patch_call_output') }),
       ]),
-      v.intersect([BetaMCPListToolsSchema, v.object({ type: v.literal('BetaMCPListTools') })]),
+      v.intersect([BetaMCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
       v.intersect([
         BetaMCPApprovalRequestSchema,
-        v.object({ type: v.literal('BetaMCPApprovalRequest') }),
+        v.object({ type: v.literal('mcp_approval_request') }),
       ]),
       v.intersect([
         BetaMCPApprovalResponseResourceSchema,
-        v.object({ type: v.literal('BetaMCPApprovalResponseResource') }),
+        v.object({ type: v.literal('mcp_approval_response') }),
       ]),
-      v.intersect([BetaMCPToolCallSchema, v.object({ type: v.literal('BetaMCPToolCall') })]),
-      v.intersect([BetaCustomToolCallSchema, v.object({ type: v.literal('BetaCustomToolCall') })]),
+      v.intersect([BetaMCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
+      v.intersect([BetaCustomToolCallSchema, v.object({ type: v.literal('custom_tool_call') })]),
       v.intersect([
         BetaCustomToolCallOutputSchema,
-        v.object({ type: v.literal('BetaCustomToolCallOutput') }),
+        v.object({ type: v.literal('custom_tool_call_output') }),
       ]),
     ]),
     v.description(
@@ -69044,90 +69556,66 @@ export type BetaReasoningInputTransformation = v.InferOutput<
 
 export const BetaOutputItemSchema = v.pipe(
   v.union([
-    v.intersect([BetaOutputMessageSchema, v.object({ type: v.literal('BetaOutputMessage') })]),
-    v.intersect([
-      BetaFileSearchToolCallSchema,
-      v.object({ type: v.literal('BetaFileSearchToolCall') }),
-    ]),
-    v.intersect([
-      BetaFunctionToolCallSchema,
-      v.object({ type: v.literal('BetaFunctionToolCall') }),
-    ]),
+    v.intersect([BetaOutputMessageSchema, v.object({ type: v.literal('message') })]),
+    v.intersect([BetaFileSearchToolCallSchema, v.object({ type: v.literal('file_search_call') })]),
+    v.intersect([BetaFunctionToolCallSchema, v.object({ type: v.literal('function_call') })]),
     v.intersect([
       BetaFunctionToolCallOutputResourceSchema,
       v.object({ type: v.literal('BetaFunctionToolCallOutputResource') }),
     ]),
-    v.intersect([BetaAgentMessageSchema, v.object({ type: v.literal('BetaAgentMessage') })]),
-    v.intersect([BetaMultiAgentCallSchema, v.object({ type: v.literal('BetaMultiAgentCall') })]),
+    v.intersect([BetaAgentMessageSchema, v.object({ type: v.literal('agent_message') })]),
+    v.intersect([BetaMultiAgentCallSchema, v.object({ type: v.literal('multi_agent_call') })]),
     v.intersect([
       BetaMultiAgentCallOutputSchema,
-      v.object({ type: v.literal('BetaMultiAgentCallOutput') }),
+      v.object({ type: v.literal('multi_agent_call_output') }),
     ]),
-    v.intersect([
-      BetaWebSearchToolCallSchema,
-      v.object({ type: v.literal('BetaWebSearchToolCall') }),
-    ]),
-    v.intersect([
-      BetaComputerToolCallSchema,
-      v.object({ type: v.literal('BetaComputerToolCall') }),
-    ]),
+    v.intersect([BetaWebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
+    v.intersect([BetaComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
     v.intersect([
       BetaComputerToolCallOutputResourceSchema,
       v.object({ type: v.literal('BetaComputerToolCallOutputResource') }),
     ]),
-    v.intersect([BetaReasoningItemSchema, v.object({ type: v.literal('BetaReasoningItem') })]),
-    v.intersect([BetaProgramSchema, v.object({ type: v.literal('BetaProgram') })]),
-    v.intersect([BetaProgramOutputSchema, v.object({ type: v.literal('BetaProgramOutput') })]),
-    v.intersect([BetaToolSearchCallSchema, v.object({ type: v.literal('BetaToolSearchCall') })]),
-    v.intersect([
-      BetaToolSearchOutputSchema,
-      v.object({ type: v.literal('BetaToolSearchOutput') }),
-    ]),
-    v.intersect([BetaAdditionalToolsSchema, v.object({ type: v.literal('BetaAdditionalTools') })]),
-    v.intersect([BetaCompactionBodySchema, v.object({ type: v.literal('BetaCompactionBody') })]),
+    v.intersect([BetaReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
+    v.intersect([BetaProgramSchema, v.object({ type: v.literal('program') })]),
+    v.intersect([BetaProgramOutputSchema, v.object({ type: v.literal('program_output') })]),
+    v.intersect([BetaToolSearchCallSchema, v.object({ type: v.literal('tool_search_call') })]),
+    v.intersect([BetaToolSearchOutputSchema, v.object({ type: v.literal('tool_search_output') })]),
+    v.intersect([BetaAdditionalToolsSchema, v.object({ type: v.literal('additional_tools') })]),
+    v.intersect([BetaCompactionBodySchema, v.object({ type: v.literal('compaction') })]),
     v.intersect([
       BetaImageGenToolCallSchema,
-      v.object({ type: v.literal('BetaImageGenToolCall') }),
+      v.object({ type: v.literal('image_generation_call') }),
     ]),
     v.intersect([
       BetaCodeInterpreterToolCallSchema,
-      v.object({ type: v.literal('BetaCodeInterpreterToolCall') }),
+      v.object({ type: v.literal('code_interpreter_call') }),
     ]),
-    v.intersect([
-      BetaLocalShellToolCallSchema,
-      v.object({ type: v.literal('BetaLocalShellToolCall') }),
-    ]),
+    v.intersect([BetaLocalShellToolCallSchema, v.object({ type: v.literal('local_shell_call') })]),
     v.intersect([
       BetaLocalShellToolCallOutputSchema,
-      v.object({ type: v.literal('BetaLocalShellToolCallOutput') }),
+      v.object({ type: v.literal('local_shell_call_output') }),
     ]),
-    v.intersect([
-      BetaFunctionShellCallSchema,
-      v.object({ type: v.literal('BetaFunctionShellCall') }),
-    ]),
+    v.intersect([BetaFunctionShellCallSchema, v.object({ type: v.literal('shell_call') })]),
     v.intersect([
       BetaFunctionShellCallOutputSchema,
-      v.object({ type: v.literal('BetaFunctionShellCallOutput') }),
+      v.object({ type: v.literal('shell_call_output') }),
     ]),
-    v.intersect([
-      BetaApplyPatchToolCallSchema,
-      v.object({ type: v.literal('BetaApplyPatchToolCall') }),
-    ]),
+    v.intersect([BetaApplyPatchToolCallSchema, v.object({ type: v.literal('apply_patch_call') })]),
     v.intersect([
       BetaApplyPatchToolCallOutputSchema,
-      v.object({ type: v.literal('BetaApplyPatchToolCallOutput') }),
+      v.object({ type: v.literal('apply_patch_call_output') }),
     ]),
-    v.intersect([BetaMCPToolCallSchema, v.object({ type: v.literal('BetaMCPToolCall') })]),
-    v.intersect([BetaMCPListToolsSchema, v.object({ type: v.literal('BetaMCPListTools') })]),
+    v.intersect([BetaMCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
+    v.intersect([BetaMCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
     v.intersect([
       BetaMCPApprovalRequestSchema,
-      v.object({ type: v.literal('BetaMCPApprovalRequest') }),
+      v.object({ type: v.literal('mcp_approval_request') }),
     ]),
     v.intersect([
       BetaMCPApprovalResponseResourceSchema,
-      v.object({ type: v.literal('BetaMCPApprovalResponseResource') }),
+      v.object({ type: v.literal('mcp_approval_response') }),
     ]),
-    v.intersect([BetaCustomToolCallSchema, v.object({ type: v.literal('BetaCustomToolCall') })]),
+    v.intersect([BetaCustomToolCallSchema, v.object({ type: v.literal('custom_tool_call') })]),
     v.intersect([
       BetaCustomToolCallOutputResourceSchema,
       v.object({ type: v.literal('BetaCustomToolCallOutputResource') }),
@@ -69363,19 +69851,19 @@ export const BetaPromptCacheDiagnosticsSchema = v.pipe(
     v.union([
       v.intersect([
         BetaPromptCacheMissDiagnosticsBodySchema,
-        v.object({ type: v.literal('BetaPromptCacheMissDiagnosticsBody') }),
+        v.object({ type: v.literal('cache_miss') }),
       ]),
       v.intersect([
         BetaPromptCacheHitDiagnosticsBodySchema,
-        v.object({ type: v.literal('BetaPromptCacheHitDiagnosticsBody') }),
+        v.object({ type: v.literal('cache_hit') }),
       ]),
       v.intersect([
         BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodySchema,
-        v.object({ type: v.literal('BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody') }),
+        v.object({ type: v.literal('comparison_response_not_found') }),
       ]),
       v.intersect([
         BetaPromptCacheUnavailableDiagnosticsBodySchema,
-        v.object({ type: v.literal('BetaPromptCacheUnavailableDiagnosticsBody') }),
+        v.object({ type: v.literal('unavailable') }),
       ]),
     ]),
     v.description('Prompt cache diagnostics requested for this response.'),
@@ -69454,12 +69942,9 @@ export const BetaModerationSchema = v.pipe(
         v.union([
           v.intersect([
             BetaModerationResultBodySchema,
-            v.object({ type: v.literal('BetaModerationResultBody') }),
+            v.object({ type: v.literal('moderation_result') }),
           ]),
-          v.intersect([
-            BetaModerationErrorBodySchema,
-            v.object({ type: v.literal('BetaModerationErrorBody') }),
-          ]),
+          v.intersect([BetaModerationErrorBodySchema, v.object({ type: v.literal('error') })]),
         ]),
         v.description('Moderation for the response input.'),
       ),
@@ -69467,12 +69952,9 @@ export const BetaModerationSchema = v.pipe(
         v.union([
           v.intersect([
             BetaModerationResultBodySchema,
-            v.object({ type: v.literal('BetaModerationResultBody') }),
+            v.object({ type: v.literal('moderation_result') }),
           ]),
-          v.intersect([
-            BetaModerationErrorBodySchema,
-            v.object({ type: v.literal('BetaModerationErrorBody') }),
-          ]),
+          v.intersect([BetaModerationErrorBodySchema, v.object({ type: v.literal('error') })]),
         ]),
         v.description('Moderation for the response output.'),
       ),
@@ -69660,8 +70142,8 @@ export const BetaResponseSchema = v.pipe(
           ),
         }),
         v.check((input) =>
-          ['model', 'tools', 'metadata', 'tool_choice', 'temperature', 'top_p'].every(
-            (key) => key in input,
+          ['model', 'tools', 'metadata', 'tool_choice', 'temperature', 'top_p'].every((key) =>
+            Object.hasOwn(input, key),
           ),
         ),
       ),
@@ -71283,15 +71765,9 @@ export type BetaResponseCreatedEvent = v.InferOutput<typeof BetaResponseCreatedE
 
 export const BetaOutputContentSchema = v.pipe(
   v.union([
-    v.intersect([
-      BetaOutputTextContentSchema,
-      v.object({ type: v.literal('BetaOutputTextContent') }),
-    ]),
-    v.intersect([BetaRefusalContentSchema, v.object({ type: v.literal('BetaRefusalContent') })]),
-    v.intersect([
-      BetaReasoningTextContentSchema,
-      v.object({ type: v.literal('BetaReasoningTextContent') }),
-    ]),
+    v.intersect([BetaOutputTextContentSchema, v.object({ type: v.literal('output_text') })]),
+    v.intersect([BetaRefusalContentSchema, v.object({ type: v.literal('refusal') })]),
+    v.intersect([BetaReasoningTextContentSchema, v.object({ type: v.literal('reasoning_text') })]),
   ]),
   v.metadata({ ref: 'BetaOutputContent' }),
 )
@@ -71657,7 +72133,7 @@ export const BetaResponseAudioTranscriptDoneEventSchema = v.pipe(
           v.description('The sequence number of this event.'),
         ),
       }),
-      v.check((input) => ['response_id'].every((key) => key in input)),
+      v.check((input) => ['response_id'].every((key) => Object.hasOwn(input, key))),
     ),
     v.description('Emitted when the full audio transcript is completed.'),
   ),
@@ -71688,7 +72164,7 @@ export const BetaResponseAudioTranscriptDeltaEventSchema = v.pipe(
           v.description('The sequence number of this event.'),
         ),
       }),
-      v.check((input) => ['response_id'].every((key) => key in input)),
+      v.check((input) => ['response_id'].every((key) => Object.hasOwn(input, key))),
     ),
     v.description('Emitted when there is a partial transcript of audio.'),
   ),
@@ -71718,7 +72194,7 @@ export const BetaResponseAudioDoneEventSchema = v.pipe(
           v.description('The sequence number of the delta.\n'),
         ),
       }),
-      v.check((input) => ['response_id'].every((key) => key in input)),
+      v.check((input) => ['response_id'].every((key) => Object.hasOwn(input, key))),
     ),
     v.description('Emitted when the audio response is complete.'),
   ),
@@ -71951,15 +72427,15 @@ export const BetaUserMessageItemParamSchema = v.pipe(
             v.union([
               v.intersect([
                 BetaInputTextContentParamSchema,
-                v.object({ type: v.literal('BetaInputTextContentParam') }),
+                v.object({ type: v.literal('input_text') }),
               ]),
               v.intersect([
                 BetaInputImageContentParamAutoParamSchema,
-                v.object({ type: v.literal('BetaInputImageContentParamAutoParam') }),
+                v.object({ type: v.literal('input_image') }),
               ]),
               v.intersect([
                 BetaInputFileContentParamSchema,
-                v.object({ type: v.literal('BetaInputFileContentParam') }),
+                v.object({ type: v.literal('input_file') }),
               ]),
             ]),
             v.description('A piece of message content, such as text, an image, or a file.'),

@@ -1579,7 +1579,11 @@ export const SetVariableModeActionSchema = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
-  .check(Schema.makeFilter((input) => ['variableId', 'variableMode'].every((key) => key in input)))
+  .check(
+    Schema.makeFilter((input) =>
+      ['variableId', 'variableMode'].every((key) => Object.hasOwn(input, key)),
+    ),
+  )
   .annotate({ description: 'Sets a variable to a specific mode.' })
 
 export type SetVariableModeAction = Schema.Schema.Type<typeof SetVariableModeActionSchema>
@@ -3310,7 +3314,9 @@ export const TextPathPropertiesTraitSchema = Schema.StructWithRest(
     }),
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
-).check(Schema.makeFilter((input) => ['textPathStartData'].every((key) => key in input)))
+).check(
+  Schema.makeFilter((input) => ['textPathStartData'].every((key) => Object.hasOwn(input, key))),
+)
 
 export type TextPathPropertiesTrait = Schema.Schema.Type<typeof TextPathPropertiesTraitSchema>
 
@@ -6895,7 +6901,7 @@ export const ActivityLogSchema = Schema.Struct({
   ).annotate({ description: 'The user who performed the action.' }),
   action: Schema.Struct({
     type: Schema.String.annotate({ description: 'The type of the action.' }),
-    details: Schema.NullOr(Schema.Unknown).annotate({
+    details: Schema.NullOr(Schema.Record(Schema.String, Schema.Unknown)).annotate({
       description: 'Metadata of the action. Each action type supports its own metadata attributes.',
     }),
   }).annotate({ description: 'The task or activity the actor performed.' }),
@@ -9534,7 +9540,9 @@ export const PutDevResourcesResponseResponse = {
           ),
         }),
         [Schema.Record(Schema.String, Schema.Unknown)],
-      ).check(Schema.makeFilter((input) => ['links_created'].every((key) => key in input))),
+      ).check(
+        Schema.makeFilter((input) => ['links_created'].every((key) => Object.hasOwn(input, key))),
+      ),
     },
   },
 }
@@ -11639,7 +11647,9 @@ export const putV1DevResourcesHandler = defineHandler({
         ),
       }),
       [Schema.Record(Schema.String, Schema.Unknown)],
-    ).check(Schema.makeFilter((input) => ['links_created'].every((key) => key in input))),
+    ).check(
+      Schema.makeFilter((input) => ['links_created'].every((key) => Object.hasOwn(input, key))),
+    ),
   ),
 })
 
@@ -12151,7 +12161,7 @@ export const putV2WebhooksWebhookIdHandler = defineHandler({
         ),
       }),
       [Schema.Record(Schema.String, Schema.Unknown)],
-    ).check(Schema.makeFilter((input) => ['team_id'].every((key) => key in input))),
+    ).check(Schema.makeFilter((input) => ['team_id'].every((key) => Object.hasOwn(input, key)))),
   ),
   response: Schema.toStandardSchemaV1(WebhookV2Schema),
 })

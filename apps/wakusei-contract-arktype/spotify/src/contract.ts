@@ -2562,7 +2562,7 @@ export const contract = {
         'uris?': type('string[]').describe(
           'Optional. A JSON array of the Spotify track URIs to play.\nFor example: `{"uris": ["spotify:track:4iV5W9uYEdYUVa79Axb7Rh", "spotify:track:1301WleyT98MSxVHPZCA6M"]}`\n',
         ),
-        'offset?': type('unknown').describe(
+        'offset?': type({}).describe(
           'Optional. Indicates from where in the context playback should start. Only available when context_uri corresponds to an album or playlist object\n"position" is zero based and can’t be negative. Example: `"offset": {"position": 5}`\n"uri" is a string representing the uri of the item to start at. Example: `"offset": {"uri": "spotify:track:1301WleyT98MSxVHPZCA6M"}`\n',
         ),
         'position_ms?': type('number.integer').describe(

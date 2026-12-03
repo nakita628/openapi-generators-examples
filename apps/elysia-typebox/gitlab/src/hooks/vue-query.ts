@@ -23625,6 +23625,399 @@ export function useApiV4ProjectsIdDependencyProxyPackagesMavenPathFileName<
   )
 }
 
+export function getApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlagsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['feature_flags']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/feature_flags',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlagsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['feature_flags']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlagsQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .feature_flags.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlags<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['feature_flags']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['feature_flags']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['feature_flags']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['feature_flags']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlagsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['feature_flags']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlagsQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .feature_flags.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlagsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['feature_flags']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/feature_flags',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlagsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['feature_flags']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlagsQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .feature_flags.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlags<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['feature_flags']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['feature_flags']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['feature_flags']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['feature_flags']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlagsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['feature_flags']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlagsQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .feature_flags.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidFeatureFlagsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['feature_flags']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/feature_flags',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidFeatureFlagsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['feature_flags']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4GroupsIdWorkItemsWorkItemIidFeatureFlagsQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .feature_flags.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItemsWorkItemIidFeatureFlags<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['feature_flags']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['feature_flags']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['feature_flags']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['feature_flags']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4GroupsIdWorkItemsWorkItemIidFeatureFlagsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['feature_flags']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4GroupsIdWorkItemsWorkItemIidFeatureFlagsQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .feature_flags.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
 export function getApiV4GroupsIdEpicBoardsQueryKey(
   params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
   options?: Parameters<ReturnType<typeof client.api.v4.groups>['epic_boards']['get']>[0],
@@ -69464,6 +69857,12783 @@ export function usePostApiV4ProjectsIdWikisAttachments<
     TError,
     TOnMutateResult
   >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipantsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['email_participants']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/email_participants',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipantsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['email_participants']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipantsQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .email_participants.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipants<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['email_participants']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['email_participants']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['email_participants']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['email_participants']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipantsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['email_participants']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipantsQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .email_participants.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipantsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['email_participants']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/email_participants',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipantsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['email_participants']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipantsQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .email_participants.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipants<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['email_participants']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['email_participants']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['email_participants']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['email_participants']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipantsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['email_participants']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipantsQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .email_participants.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidEmailParticipantsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['email_participants']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/email_participants',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidEmailParticipantsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['email_participants']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4GroupsIdWorkItemsWorkItemIidEmailParticipantsQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .email_participants.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItemsWorkItemIidEmailParticipants<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['email_participants']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['email_participants']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['email_participants']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['email_participants']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4GroupsIdWorkItemsWorkItemIidEmailParticipantsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['email_participants']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4GroupsIdWorkItemsWorkItemIidEmailParticipantsQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .email_participants.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >['notes']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    toValue(params),
+    toValue(params2),
+    toValue(params3),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >['notes']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQueryKey(
+        params,
+        params2,
+        params3,
+        options,
+      ),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .notes.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['notes']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['discussions']
+                >['notes']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['discussions']
+                >['notes']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<
+            typeof getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+      >['notes']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQueryKey(
+          params,
+          params2,
+          params3,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .discussions(toValue(params3))
+          .notes.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesMutationKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    'POST',
+  ] as const
+}
+
+export function getPostApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['notes']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['notes']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .notes.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['discussions']
+                >['notes']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']
+              >['notes']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']
+              >['notes']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getPostApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+) {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    toValue(params),
+    toValue(params2),
+    toValue(params3),
+    toValue(params4),
+  ] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+      >['notes']
+    >['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdQueryKey(
+        params,
+        params2,
+        params3,
+        params4,
+      ),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .notes(toValue(params4))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<
+                      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                    >['discussions']
+                  >['notes']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<
+                      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                    >['discussions']
+                  >['notes']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<
+            typeof getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['notes']
+      >['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdQueryKey(
+          params,
+          params2,
+          params3,
+          params4,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .discussions(toValue(params3))
+          .notes(toValue(params4))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    'PUT',
+  ] as const
+}
+
+export function getPutApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['put']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']
+        >['put']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']
+        >['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .notes(toValue(params4))
+        .put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<
+                      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                    >['discussions']
+                  >['notes']
+                >['put']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getPutApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2, params3, params4)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']
+        >['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']
+        >['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .notes(toValue(params4))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<
+                      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                    >['discussions']
+                  >['notes']
+                >['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getDeleteApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2, params3, params4)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >['notes']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    toValue(params),
+    toValue(params2),
+    toValue(params3),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >['notes']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQueryKey(
+        params,
+        params2,
+        params3,
+        options,
+      ),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .notes.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['notes']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                  >['discussions']
+                >['notes']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                  >['discussions']
+                >['notes']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<
+            typeof getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+      >['notes']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQueryKey(
+          params,
+          params2,
+          params3,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .discussions(toValue(params3))
+          .notes.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesMutationKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    'POST',
+  ] as const
+}
+
+export function getPostApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['notes']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['notes']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .notes.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                  >['discussions']
+                >['notes']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']
+              >['notes']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']
+              >['notes']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getPostApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+) {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    toValue(params),
+    toValue(params2),
+    toValue(params3),
+    toValue(params4),
+  ] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+      >['notes']
+    >['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdQueryKey(
+        params,
+        params2,
+        params3,
+        params4,
+      ),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .notes(toValue(params4))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<
+                      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                    >['discussions']
+                  >['notes']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<
+                      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                    >['discussions']
+                  >['notes']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<
+            typeof getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['notes']
+      >['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdQueryKey(
+          params,
+          params2,
+          params3,
+          params4,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .discussions(toValue(params3))
+          .notes(toValue(params4))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    'PUT',
+  ] as const
+}
+
+export function getPutApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['put']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']
+        >['put']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']
+        >['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .notes(toValue(params4))
+        .put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<
+                      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                    >['discussions']
+                  >['notes']
+                >['put']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getPutApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2, params3, params4)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']
+        >['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']
+        >['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .notes(toValue(params4))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<
+                      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                    >['discussions']
+                  >['notes']
+                >['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getDeleteApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2, params3, params4)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >['notes']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    toValue(params),
+    toValue(params2),
+    toValue(params3),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >['notes']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQueryKey(
+        params,
+        params2,
+        params3,
+        options,
+      ),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .notes.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['notes']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                  >['discussions']
+                >['notes']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                  >['discussions']
+                >['notes']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<
+            typeof getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+      >['notes']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQueryKey(
+          params,
+          params2,
+          params3,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .discussions(toValue(params3))
+          .notes.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesMutationKey() {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    'POST',
+  ] as const
+}
+
+export function getPostApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['notes']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['notes']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .notes.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                  >['discussions']
+                >['notes']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']
+              >['notes']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']
+              >['notes']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getPostApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+) {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    toValue(params),
+    toValue(params2),
+    toValue(params3),
+    toValue(params4),
+  ] as const
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+      >['notes']
+    >['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdQueryKey(
+        params,
+        params2,
+        params3,
+        params4,
+      ),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .notes(toValue(params4))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<
+                      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                    >['discussions']
+                  >['notes']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<
+                      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                    >['discussions']
+                  >['notes']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<
+            typeof getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['notes']
+      >['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdQueryKey(
+          params,
+          params2,
+          params3,
+          params4,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .discussions(toValue(params3))
+          .notes(toValue(params4))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    'PUT',
+  ] as const
+}
+
+export function getPutApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['notes']
+          >['put']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']
+        >['put']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']
+        >['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .notes(toValue(params4))
+        .put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<
+                      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                    >['discussions']
+                  >['notes']
+                >['put']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getPutApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2, params3, params4)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['notes']
+          >['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']
+        >['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']
+        >['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .notes(toValue(params4))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  params4: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+      >['notes']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<
+                      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                    >['discussions']
+                  >['notes']
+                >['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getDeleteApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2, params3, params4)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItemsWorkItemIidDiscussions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['discussions']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['discussions']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['discussions']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .discussions.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsMutationKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions',
+    'POST',
+  ] as const
+}
+
+export function getPostApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['discussions']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+          >['discussions']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['discussions']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['discussions']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostApiV4NamespacesIdWorkItemsWorkItemIidDiscussions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['discussions']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >[0]
+  >,
+) {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    toValue(params),
+    toValue(params2),
+    toValue(params3),
+  ] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdQueryKey(
+        params,
+        params2,
+        params3,
+      ),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['discussions']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['discussions']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+      >['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdQueryKey(
+          params,
+          params2,
+          params3,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .discussions(toValue(params3))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    'PUT',
+  ] as const
+}
+
+export function getPutApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['put']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['put']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['discussions']
+                >['put']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']
+              >['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getPutApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItemsWorkItemIidDiscussions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['discussions']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['discussions']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .discussions.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsMutationKey() {
+  return ['api', '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions', 'POST'] as const
+}
+
+export function getPostApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['discussions']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<typeof client.api.v4.projects>['-']['work_items']
+          >['discussions']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['discussions']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['discussions']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostApiV4ProjectsIdWorkItemsWorkItemIidDiscussions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['discussions']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >[0]
+  >,
+) {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    toValue(params),
+    toValue(params2),
+    toValue(params3),
+  ] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdQueryKey(
+        params,
+        params2,
+        params3,
+      ),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                  >['discussions']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                  >['discussions']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+      >['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdQueryKey(
+          params,
+          params2,
+          params3,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .discussions(toValue(params3))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    'PUT',
+  ] as const
+}
+
+export function getPutApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['put']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['put']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                  >['discussions']
+                >['put']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']
+              >['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getPutApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItemsWorkItemIidDiscussions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .discussions.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV4GroupsIdWorkItemsWorkItemIidDiscussionsMutationKey() {
+  return ['api', '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions', 'POST'] as const
+}
+
+export function getPostApiV4GroupsIdWorkItemsWorkItemIidDiscussionsMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['discussions']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<typeof client.api.v4.groups>['-']['work_items']
+          >['discussions']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['discussions']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['discussions']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV4GroupsIdWorkItemsWorkItemIidDiscussionsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostApiV4GroupsIdWorkItemsWorkItemIidDiscussions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['discussions']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.groups>['-']['work_items']
+              >['discussions']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.groups>['-']['work_items']
+              >['discussions']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostApiV4GroupsIdWorkItemsWorkItemIidDiscussionsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >[0]
+  >,
+) {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    toValue(params),
+    toValue(params2),
+    toValue(params3),
+  ] as const
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdQueryKey(params, params2, params3),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                  >['discussions']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                  >['discussions']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+      >['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdQueryKey(
+          params,
+          params2,
+          params3,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .discussions(toValue(params3))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    'PUT',
+  ] as const
+}
+
+export function getPutApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['put']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['put']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .discussions(toValue(params3))
+        .put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                  >['discussions']
+                >['put']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']
+              >['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getPutApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidNotesQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidNotesQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4NamespacesIdWorkItemsWorkItemIidNotesQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .notes.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItemsWorkItemIidNotes<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['notes']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['notes']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4NamespacesIdWorkItemsWorkItemIidNotesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4NamespacesIdWorkItemsWorkItemIidNotesQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .notes.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV4NamespacesIdWorkItemsWorkItemIidNotesMutationKey() {
+  return ['api', '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes', 'POST'] as const
+}
+
+export function getPostApiV4NamespacesIdWorkItemsWorkItemIidNotesMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+          >['notes']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV4NamespacesIdWorkItemsWorkItemIidNotesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .notes.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostApiV4NamespacesIdWorkItemsWorkItemIidNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['notes']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['notes']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['notes']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostApiV4NamespacesIdWorkItemsWorkItemIidNotesMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+    >[0]
+  >,
+) {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    toValue(params),
+    toValue(params2),
+    toValue(params3),
+  ] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+    >[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+    >['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdQueryKey(params, params2, params3),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .notes(toValue(params3))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+    >[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['notes']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['notes']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+      >['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdQueryKey(params, params2, params3),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .notes(toValue(params3))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    'PUT',
+  ] as const
+}
+
+export function getPutApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+          >['put']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+        >['put']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+        >['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .notes(toValue(params3))
+        .put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['notes']
+                >['put']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+              >['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+          >['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+        >['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+        >['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .notes(toValue(params3))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['notes']
+                >['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+              >['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidNotesQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidNotesQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4ProjectsIdWorkItemsWorkItemIidNotesQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .notes.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItemsWorkItemIidNotes<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['notes']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['notes']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4ProjectsIdWorkItemsWorkItemIidNotesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4ProjectsIdWorkItemsWorkItemIidNotesQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .notes.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV4ProjectsIdWorkItemsWorkItemIidNotesMutationKey() {
+  return ['api', '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes', 'POST'] as const
+}
+
+export function getPostApiV4ProjectsIdWorkItemsWorkItemIidNotesMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV4ProjectsIdWorkItemsWorkItemIidNotesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .notes.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostApiV4ProjectsIdWorkItemsWorkItemIidNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['notes']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['notes']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['notes']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostApiV4ProjectsIdWorkItemsWorkItemIidNotesMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']>[0]
+  >,
+) {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    toValue(params),
+    toValue(params2),
+    toValue(params3),
+  ] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+    >['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdQueryKey(params, params2, params3),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .notes(toValue(params3))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+      >['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdQueryKey(params, params2, params3),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .notes(toValue(params3))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    'PUT',
+  ] as const
+}
+
+export function getPutApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+          >['put']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+        >['put']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+        >['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .notes(toValue(params3))
+        .put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+                >['put']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+              >['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+          >['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+        >['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+        >['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .notes(toValue(params3))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+                >['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+              >['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidNotesQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidNotesQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4GroupsIdWorkItemsWorkItemIidNotesQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .notes.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItemsWorkItemIidNotes<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['notes']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['notes']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4GroupsIdWorkItemsWorkItemIidNotesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4GroupsIdWorkItemsWorkItemIidNotesQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .notes.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV4GroupsIdWorkItemsWorkItemIidNotesMutationKey() {
+  return ['api', '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes', 'POST'] as const
+}
+
+export function getPostApiV4GroupsIdWorkItemsWorkItemIidNotesMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV4GroupsIdWorkItemsWorkItemIidNotesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .notes.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostApiV4GroupsIdWorkItemsWorkItemIidNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['notes']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.groups>['-']['work_items']
+              >['notes']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.groups>['-']['work_items']
+              >['notes']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostApiV4GroupsIdWorkItemsWorkItemIidNotesMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']>[0]
+  >,
+) {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    toValue(params),
+    toValue(params2),
+    toValue(params3),
+  ] as const
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+    >['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdQueryKey(params, params2, params3),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .notes(toValue(params3))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+      >['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdQueryKey(params, params2, params3),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .notes(toValue(params3))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdMutationKey() {
+  return ['api', '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}', 'PUT'] as const
+}
+
+export function getPutApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+          >['put']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+        >['put']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+        >['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .notes(toValue(params3))
+        .put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+                >['put']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+              >['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+          >['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+        >['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+        >['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .notes(toValue(params3))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+                >['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+              >['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodosQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['current_user_todos']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/current_user_todos',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodosQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['current_user_todos']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodosQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .current_user_todos.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodos<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['current_user_todos']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['current_user_todos']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['current_user_todos']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['current_user_todos']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodosQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['current_user_todos']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodosQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .current_user_todos.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodosQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['current_user_todos']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/current_user_todos',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodosQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['current_user_todos']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodosQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .current_user_todos.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodos<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['current_user_todos']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['current_user_todos']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['current_user_todos']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['current_user_todos']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodosQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['current_user_todos']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodosQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .current_user_todos.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodosQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['current_user_todos']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/current_user_todos',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodosQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['current_user_todos']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodosQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .current_user_todos.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodos<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['current_user_todos']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['current_user_todos']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['current_user_todos']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['current_user_todos']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodosQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['current_user_todos']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodosQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .current_user_todos.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequestsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['related_merge_requests']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_merge_requests',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequestsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['related_merge_requests']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequestsQueryKey(
+        params,
+        params2,
+        options,
+      ),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .related_merge_requests.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequests<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['related_merge_requests']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['related_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['related_merge_requests']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['related_merge_requests']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequestsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['related_merge_requests']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequestsQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .related_merge_requests.get({
+            ...clientOptions,
+            fetch: { ...clientOptions?.fetch, signal },
+          })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequestsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['related_merge_requests']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_merge_requests',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequestsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['related_merge_requests']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequestsQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .related_merge_requests.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequests<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['related_merge_requests']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['related_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['related_merge_requests']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['related_merge_requests']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequestsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['related_merge_requests']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequestsQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .related_merge_requests.get({
+            ...clientOptions,
+            fetch: { ...clientOptions?.fetch, signal },
+          })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequestsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['related_merge_requests']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/related_merge_requests',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequestsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['related_merge_requests']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequestsQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .related_merge_requests.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequests<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['related_merge_requests']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['related_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['related_merge_requests']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['related_merge_requests']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequestsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['related_merge_requests']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequestsQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .related_merge_requests.get({
+            ...clientOptions,
+            fetch: { ...clientOptions?.fetch, signal },
+          })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranchesQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['related_branches']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_branches',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranchesQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['related_branches']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranchesQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .related_branches.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranches<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['related_branches']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['related_branches']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['related_branches']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['related_branches']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranchesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['related_branches']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranchesQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .related_branches.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranchesQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['related_branches']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_branches',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranchesQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['related_branches']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranchesQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .related_branches.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranches<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['related_branches']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['related_branches']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['related_branches']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['related_branches']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranchesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['related_branches']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranchesQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .related_branches.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidRelatedBranchesQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['related_branches']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/related_branches',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidRelatedBranchesQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['related_branches']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4GroupsIdWorkItemsWorkItemIidRelatedBranchesQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .related_branches.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItemsWorkItemIidRelatedBranches<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['related_branches']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['related_branches']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['related_branches']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['related_branches']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4GroupsIdWorkItemsWorkItemIidRelatedBranchesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['related_branches']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4GroupsIdWorkItemsWorkItemIidRelatedBranchesQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .related_branches.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequestsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['closing_merge_requests']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/closing_merge_requests',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequestsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['closing_merge_requests']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequestsQueryKey(
+        params,
+        params2,
+        options,
+      ),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .closing_merge_requests.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequests<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['closing_merge_requests']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['closing_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['closing_merge_requests']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['closing_merge_requests']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequestsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['closing_merge_requests']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequestsQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .closing_merge_requests.get({
+            ...clientOptions,
+            fetch: { ...clientOptions?.fetch, signal },
+          })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequestsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['closing_merge_requests']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/closing_merge_requests',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequestsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['closing_merge_requests']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequestsQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .closing_merge_requests.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequests<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['closing_merge_requests']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['closing_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['closing_merge_requests']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['closing_merge_requests']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequestsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['closing_merge_requests']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequestsQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .closing_merge_requests.get({
+            ...clientOptions,
+            fetch: { ...clientOptions?.fetch, signal },
+          })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequestsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['closing_merge_requests']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/closing_merge_requests',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequestsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['closing_merge_requests']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequestsQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .closing_merge_requests.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequests<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['closing_merge_requests']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['closing_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['closing_merge_requests']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['closing_merge_requests']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequestsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['closing_merge_requests']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequestsQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .closing_merge_requests.get({
+            ...clientOptions,
+            fetch: { ...clientOptions?.fetch, signal },
+          })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidAwardEmojiQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['award_emoji']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/award_emoji',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidAwardEmojiQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['award_emoji']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4NamespacesIdWorkItemsWorkItemIidAwardEmojiQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .award_emoji.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItemsWorkItemIidAwardEmoji<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['award_emoji']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['award_emoji']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['award_emoji']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['award_emoji']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4NamespacesIdWorkItemsWorkItemIidAwardEmojiQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['award_emoji']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4NamespacesIdWorkItemsWorkItemIidAwardEmojiQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .award_emoji.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidAwardEmojiQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['award_emoji']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/award_emoji',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidAwardEmojiQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['award_emoji']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4ProjectsIdWorkItemsWorkItemIidAwardEmojiQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .award_emoji.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItemsWorkItemIidAwardEmoji<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['award_emoji']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['award_emoji']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['award_emoji']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['award_emoji']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4ProjectsIdWorkItemsWorkItemIidAwardEmojiQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['award_emoji']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4ProjectsIdWorkItemsWorkItemIidAwardEmojiQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .award_emoji.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidAwardEmojiQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['award_emoji']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/award_emoji',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidAwardEmojiQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['award_emoji']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4GroupsIdWorkItemsWorkItemIidAwardEmojiQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .award_emoji.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItemsWorkItemIidAwardEmoji<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['award_emoji']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['award_emoji']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['award_emoji']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['award_emoji']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4GroupsIdWorkItemsWorkItemIidAwardEmojiQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['award_emoji']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4GroupsIdWorkItemsWorkItemIidAwardEmojiQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .award_emoji.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidLinkedResourcesQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['linked_resources']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_resources',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidLinkedResourcesQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['linked_resources']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4NamespacesIdWorkItemsWorkItemIidLinkedResourcesQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .linked_resources.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItemsWorkItemIidLinkedResources<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['linked_resources']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['linked_resources']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['linked_resources']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['linked_resources']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4NamespacesIdWorkItemsWorkItemIidLinkedResourcesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['linked_resources']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4NamespacesIdWorkItemsWorkItemIidLinkedResourcesQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .linked_resources.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidLinkedResourcesQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['linked_resources']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/linked_resources',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidLinkedResourcesQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['linked_resources']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4ProjectsIdWorkItemsWorkItemIidLinkedResourcesQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .linked_resources.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItemsWorkItemIidLinkedResources<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['linked_resources']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['linked_resources']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['linked_resources']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['linked_resources']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4ProjectsIdWorkItemsWorkItemIidLinkedResourcesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['linked_resources']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4ProjectsIdWorkItemsWorkItemIidLinkedResourcesQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .linked_resources.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidLinkedResourcesQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['linked_resources']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/linked_resources',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidLinkedResourcesQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['linked_resources']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4GroupsIdWorkItemsWorkItemIidLinkedResourcesQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .linked_resources.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItemsWorkItemIidLinkedResources<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['linked_resources']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['linked_resources']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['linked_resources']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['linked_resources']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4GroupsIdWorkItemsWorkItemIidLinkedResourcesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['linked_resources']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4GroupsIdWorkItemsWorkItemIidLinkedResourcesQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .linked_resources.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidLinkedItemsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['linked_items']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_items',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidLinkedItemsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['linked_items']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4NamespacesIdWorkItemsWorkItemIidLinkedItemsQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .linked_items.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItemsWorkItemIidLinkedItems<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['linked_items']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['linked_items']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['linked_items']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['linked_items']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4NamespacesIdWorkItemsWorkItemIidLinkedItemsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['linked_items']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4NamespacesIdWorkItemsWorkItemIidLinkedItemsQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .linked_items.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidLinkedItemsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['linked_items']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/linked_items',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidLinkedItemsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['linked_items']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4ProjectsIdWorkItemsWorkItemIidLinkedItemsQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .linked_items.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItemsWorkItemIidLinkedItems<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['linked_items']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['linked_items']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['linked_items']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['linked_items']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4ProjectsIdWorkItemsWorkItemIidLinkedItemsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['linked_items']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4ProjectsIdWorkItemsWorkItemIidLinkedItemsQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .linked_items.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidLinkedItemsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['linked_items']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/linked_items',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidLinkedItemsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['linked_items']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4GroupsIdWorkItemsWorkItemIidLinkedItemsQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .linked_items.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItemsWorkItemIidLinkedItems<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['linked_items']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['linked_items']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['linked_items']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['linked_items']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4GroupsIdWorkItemsWorkItemIidLinkedItemsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['linked_items']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4GroupsIdWorkItemsWorkItemIidLinkedItemsQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .linked_items.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidChildrenQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidChildrenQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4NamespacesIdWorkItemsWorkItemIidChildrenQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .children.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItemsWorkItemIidChildren<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['children']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['children']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['children']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['children']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4NamespacesIdWorkItemsWorkItemIidChildrenQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4NamespacesIdWorkItemsWorkItemIidChildrenQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .children.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'PUT',
+  ] as const
+}
+
+export function getPutApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+          >['put']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+        >['put']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+        >['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .children(toValue(params3))
+        .put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['children']
+                >['put']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['children']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['children']
+              >['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getPutApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'POST',
+  ] as const
+}
+
+export function getPostApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+        >['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+          >['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+        >['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+        >['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .children(toValue(params3))
+        .post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+        >['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['children']
+                >['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['children']
+              >['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['children']
+              >['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getPostApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+          >['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+        >['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+        >['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .children(toValue(params3))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['children']
+                >['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['children']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['children']
+              >['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getDeleteApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidChildrenQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/children',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidChildrenQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4ProjectsIdWorkItemsWorkItemIidChildrenQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .children.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItemsWorkItemIidChildren<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['children']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['children']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4ProjectsIdWorkItemsWorkItemIidChildrenQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4ProjectsIdWorkItemsWorkItemIidChildrenQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .children.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'PUT',
+  ] as const
+}
+
+export function getPutApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+          >['put']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+        >['put']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+        >['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .children(toValue(params3))
+        .put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                  >['children']
+                >['put']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+              >['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'POST',
+  ] as const
+}
+
+export function getPostApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+        >['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+          >['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+        >['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+        >['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .children(toValue(params3))
+        .post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+        >['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                  >['children']
+                >['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+              >['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+              >['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+          >['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+        >['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+        >['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .children(toValue(params3))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                  >['children']
+                >['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+              >['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getDeleteApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidChildrenQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/children',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidChildrenQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4GroupsIdWorkItemsWorkItemIidChildrenQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .children.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItemsWorkItemIidChildren<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['children']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['children']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4GroupsIdWorkItemsWorkItemIidChildrenQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4GroupsIdWorkItemsWorkItemIidChildrenQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .children.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'PUT',
+  ] as const
+}
+
+export function getPutApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+          >['put']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+        >['put']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+        >['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .children(toValue(params3))
+        .put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+                >['put']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+              >['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'POST',
+  ] as const
+}
+
+export function getPostApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+        >['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+          >['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+        >['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+        >['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .children(toValue(params3))
+        .post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+        >['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+                >['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+              >['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+              >['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdMutationKey() {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+    >[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+          >['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+        >['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+        >['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .children(toValue(params3))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  params3: MaybeRefOrGetter<
+    Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+    >[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+                >['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+              >['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsWorkItemIidQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4NamespacesIdWorkItemsWorkItemIidQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItemsWorkItemIid<
+  TData = Extract<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4NamespacesIdWorkItemsWorkItemIidQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4NamespacesIdWorkItemsWorkItemIidQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteApiV4NamespacesIdWorkItemsWorkItemIidMutationKey() {
+  return ['api', '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}', 'DELETE'] as const
+}
+
+export function getDeleteApiV4NamespacesIdWorkItemsWorkItemIidMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV4NamespacesIdWorkItemsWorkItemIidMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteApiV4NamespacesIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteApiV4NamespacesIdWorkItemsWorkItemIidMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchApiV4NamespacesIdWorkItemsWorkItemIidMutationKey() {
+  return ['api', '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}', 'PATCH'] as const
+}
+
+export function getPatchApiV4NamespacesIdWorkItemsWorkItemIidMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['patch']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['patch']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['patch']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['patch']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchApiV4NamespacesIdWorkItemsWorkItemIidMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .patch(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePatchApiV4NamespacesIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['patch']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['patch']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['patch']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['patch']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPatchApiV4NamespacesIdWorkItemsWorkItemIidMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsWorkItemIidQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4ProjectsIdWorkItemsWorkItemIidQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItemsWorkItemIid<
+  TData = Extract<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4ProjectsIdWorkItemsWorkItemIidQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4ProjectsIdWorkItemsWorkItemIidQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteApiV4ProjectsIdWorkItemsWorkItemIidMutationKey() {
+  return ['api', '/api/v4/projects/{id}/-/work_items/{work_item_iid}', 'DELETE'] as const
+}
+
+export function getDeleteApiV4ProjectsIdWorkItemsWorkItemIidMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV4ProjectsIdWorkItemsWorkItemIidMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteApiV4ProjectsIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteApiV4ProjectsIdWorkItemsWorkItemIidMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchApiV4ProjectsIdWorkItemsWorkItemIidMutationKey() {
+  return ['api', '/api/v4/projects/{id}/-/work_items/{work_item_iid}', 'PATCH'] as const
+}
+
+export function getPatchApiV4ProjectsIdWorkItemsWorkItemIidMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['patch']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['patch']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['patch']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['patch']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchApiV4ProjectsIdWorkItemsWorkItemIidMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .patch(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePatchApiV4ProjectsIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['patch']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['patch']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['patch']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['patch']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPatchApiV4ProjectsIdWorkItemsWorkItemIidMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getApiV4GroupsIdWorkItemsWorkItemIidQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV4GroupsIdWorkItemsWorkItemIidQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItemsWorkItemIid<
+  TData = Extract<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4GroupsIdWorkItemsWorkItemIidQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV4GroupsIdWorkItemsWorkItemIidQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items(toValue(params2))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteApiV4GroupsIdWorkItemsWorkItemIidMutationKey() {
+  return ['api', '/api/v4/groups/{id}/-/work_items/{work_item_iid}', 'DELETE'] as const
+}
+
+export function getDeleteApiV4GroupsIdWorkItemsWorkItemIidMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['delete']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV4GroupsIdWorkItemsWorkItemIidMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteApiV4GroupsIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteApiV4GroupsIdWorkItemsWorkItemIidMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchApiV4GroupsIdWorkItemsWorkItemIidMutationKey() {
+  return ['api', '/api/v4/groups/{id}/-/work_items/{work_item_iid}', 'PATCH'] as const
+}
+
+export function getPatchApiV4GroupsIdWorkItemsWorkItemIidMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['patch']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['patch']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['patch']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['patch']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchApiV4GroupsIdWorkItemsWorkItemIidMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items(toValue(params2))
+        .patch(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePatchApiV4GroupsIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['patch']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['patch']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['patch']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['patch']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPatchApiV4GroupsIdWorkItemsWorkItemIidMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4NamespacesIdWorkItemsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  options: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v4/namespaces/{id}/-/work_items', toValue(params), keyArgs] as const
+}
+
+export function getApiV4NamespacesIdWorkItemsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  options: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getApiV4NamespacesIdWorkItemsQueryKey(params, options)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4NamespacesIdWorkItems<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  options: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['get']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['get']>
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4NamespacesIdWorkItemsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getApiV4NamespacesIdWorkItemsQueryKey(params, clientOptions)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .namespaces(toValue(params))
+          ['-'].work_items.get({ ...clientOptions, fetch: { ...clientOptions.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV4NamespacesIdWorkItemsMutationKey() {
+  return ['api', '/api/v4/namespaces/{id}/-/work_items', 'POST'] as const
+}
+
+export function getPostApiV4NamespacesIdWorkItemsMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['post']>[0]
+      options?: Parameters<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV4NamespacesIdWorkItemsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .namespaces(toValue(params))
+        ['-'].work_items.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostApiV4NamespacesIdWorkItems<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.namespaces>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['post']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostApiV4NamespacesIdWorkItemsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdWorkItemsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  options: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v4/projects/{id}/-/work_items', toValue(params), keyArgs] as const
+}
+
+export function getApiV4ProjectsIdWorkItemsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  options: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getApiV4ProjectsIdWorkItemsQueryKey(params, options)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4ProjectsIdWorkItems<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  options: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']['get']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']['get']>
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4ProjectsIdWorkItemsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getApiV4ProjectsIdWorkItemsQueryKey(params, clientOptions)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .projects(toValue(params))
+          ['-'].work_items.get({ ...clientOptions, fetch: { ...clientOptions.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV4ProjectsIdWorkItemsMutationKey() {
+  return ['api', '/api/v4/projects/{id}/-/work_items', 'POST'] as const
+}
+
+export function getPostApiV4ProjectsIdWorkItemsMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']['post']>[0]
+      options?: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV4ProjectsIdWorkItemsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .projects(toValue(params))
+        ['-'].work_items.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostApiV4ProjectsIdWorkItems<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.projects>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']['post']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostApiV4ProjectsIdWorkItemsMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4GroupsIdWorkItemsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  options: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v4/groups/{id}/-/work_items', toValue(params), keyArgs] as const
+}
+
+export function getApiV4GroupsIdWorkItemsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  options: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getApiV4GroupsIdWorkItemsQueryKey(params, options)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useApiV4GroupsIdWorkItems<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  options: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getApiV4GroupsIdWorkItemsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getApiV4GroupsIdWorkItemsQueryKey(params, clientOptions)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.api.v4
+          .groups(toValue(params))
+          ['-'].work_items.get({ ...clientOptions, fetch: { ...clientOptions.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV4GroupsIdWorkItemsMutationKey() {
+  return ['api', '/api/v4/groups/{id}/-/work_items', 'POST'] as const
+}
+
+export function getPostApiV4GroupsIdWorkItemsMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']['post']>[0]
+      options?: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV4GroupsIdWorkItemsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4
+        .groups(toValue(params))
+        ['-'].work_items.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostApiV4GroupsIdWorkItems<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.api.v4.groups>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']['post']>[0]
+            options?: Parameters<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostApiV4GroupsIdWorkItemsMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
   return useMutation(
     {
       ...mutation,

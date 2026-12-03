@@ -125,7 +125,20 @@ export const patchApplicationsApplicationId = os
       ),
       integration_types_config: v.optional(
         v.nullable(
-          v.record(v.string(), v.union([v.null(), ApplicationIntegrationTypeConfigurationSchema])),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 1),
+            v.check((input) => Object.keys(input).length <= 2),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(
+                    v.union([v.null(), ApplicationIntegrationTypeConfigurationSchema]),
+                    value,
+                  ).success,
+              ),
+            ),
+          ),
         ),
       ),
       event_webhooks_status: v.optional(v.union([v.null(), ApplicationEventWebhooksStatusSchema])),
@@ -185,8 +198,12 @@ export const getApplicationsApplicationIdCommands = os
       with_localizations: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
     }),
@@ -206,13 +223,33 @@ export const postApplicationsApplicationIdCommands = os
       name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
       name_localizations: v.optional(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length <= 34),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                    .success,
+              ),
+            ),
+          ),
         ),
       ),
       description: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(100)))),
       description_localizations: v.optional(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length <= 34),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                    .success,
+              ),
+            ),
+          ),
         ),
       ),
       options: v.optional(
@@ -316,13 +353,33 @@ export const patchApplicationsApplicationIdCommandsCommandId = os
       name: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32))),
       name_localizations: v.optional(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length <= 34),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                    .success,
+              ),
+            ),
+          ),
         ),
       ),
       description: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(100)))),
       description_localizations: v.optional(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length <= 34),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                    .success,
+              ),
+            ),
+          ),
         ),
       ),
       options: v.optional(
@@ -469,6 +526,7 @@ export const getApplicationsApplicationIdEntitlements = os
                   v.union([
                     v.pipe(
                       v.unknown(),
+                      v.metadata({ type: 'null' }),
                       v.transform((input) => (input === 'null' ? null : input)),
                       v.null(),
                     ),
@@ -500,22 +558,34 @@ export const getApplicationsApplicationIdEntitlements = os
       exclude_ended: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       exclude_deleted: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       only_active: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
     }),
@@ -583,8 +653,12 @@ export const getApplicationsApplicationIdGuildsGuildIdCommands = os
       with_localizations: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
     }),
@@ -605,13 +679,33 @@ export const postApplicationsApplicationIdGuildsGuildIdCommands = os
       name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
       name_localizations: v.optional(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length <= 34),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                    .success,
+              ),
+            ),
+          ),
         ),
       ),
       description: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(100)))),
       description_localizations: v.optional(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length <= 34),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                    .success,
+              ),
+            ),
+          ),
         ),
       ),
       options: v.optional(
@@ -738,13 +832,33 @@ export const patchApplicationsApplicationIdGuildsGuildIdCommandsCommandId = os
       name: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32))),
       name_localizations: v.optional(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length <= 34),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                    .success,
+              ),
+            ),
+          ),
         ),
       ),
       description: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(100)))),
       description_localizations: v.optional(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length <= 34),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                    .success,
+              ),
+            ),
+          ),
         ),
       ),
       options: v.optional(

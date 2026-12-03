@@ -27,6 +27,7 @@ import {
   UpdateProjectServiceAccountBodySchema,
   UploadCertificateRequestSchema,
   UserRoleUpdateRequestSchema,
+  ProjectApiKeyStatusFilterSchema,
   UpdateProjectApiKeyBodySchema,
   OrderEnumSchema,
   ExternalKeyPurposeSchema,
@@ -71,7 +72,11 @@ export const organizationHandler = new Hono()
         limit: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+              Type.String({
+                description: 'Maximum number of keys to return.',
+                pattern: '^-?(?:0|[1-9]\\d*)$',
+                default: '20',
+              }),
               (value) => Number.isSafeInteger(Number(value)),
               () => 'must be a safe integer',
             ),
@@ -128,7 +133,11 @@ export const organizationHandler = new Hono()
             gt: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Return only events whose `effective_at` (Unix seconds) is greater than this value.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -139,7 +148,11 @@ export const organizationHandler = new Hono()
             gte: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Return only events whose `effective_at` (Unix seconds) is greater than or equal to this value.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -150,7 +163,11 @@ export const organizationHandler = new Hono()
             lt: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Return only events whose `effective_at` (Unix seconds) is less than this value.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -161,7 +178,11 @@ export const organizationHandler = new Hono()
             lte: Type.Optional(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Return only events whose `effective_at` (Unix seconds) is less than or equal to this value.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -567,6 +588,7 @@ export const organizationHandler = new Hono()
         owner_project_access: Type.Optional(
           Type.Union([Type.Literal('active'), Type.Literal('inactive'), Type.Literal('any')]),
         ),
+        status: Type.Optional(ProjectApiKeyStatusFilterSchema),
       }),
     ),
     (c) => { throw new Error('Not implemented') },
@@ -574,6 +596,22 @@ export const organizationHandler = new Hono()
   .get(
     '/organization/projects/:project_id/api_keys/:api_key_id',
     tbValidator('param', Type.Object({ project_id: Type.String(), api_key_id: Type.String() })),
+    tbValidator(
+      'query',
+      Type.Object({
+        include_disabled: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+              default: 'false',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+      }),
+    ),
     (c) => { throw new Error('Not implemented') },
   )
   .post(
