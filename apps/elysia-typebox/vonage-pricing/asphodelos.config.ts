@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Pricing API 0.0.3, official OpenAPI spec:
-// https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/nexmo.com/pricing/0.0.3/openapi.yaml
 export default defineConfig({
+  // Pricing API 0.0.3, official OpenAPI spec:
+  // https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/nexmo.com/pricing/0.0.3/openapi.yaml
   input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/nexmo.com/pricing/0.0.3/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

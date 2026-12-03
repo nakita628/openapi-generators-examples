@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// DRACOON API 4.42.2, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/dracoon.team/4.42.2/openapi.yaml
 export default defineConfig({
+  // DRACOON API 4.42.2, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/dracoon.team/4.42.2/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/dracoon.team/4.42.2/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

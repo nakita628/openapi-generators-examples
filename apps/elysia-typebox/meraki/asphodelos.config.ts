@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Meraki Dashboard API 1.76.0, official OpenAPI spec:
-// https://github.com/meraki/openapi/blob/666b3fa9231c31930d6eda59598267024ea92fac/openapi/spec3.json
 export default defineConfig({
+  // Meraki Dashboard API 1.76.0, official OpenAPI spec:
+  // https://github.com/meraki/openapi/blob/666b3fa9231c31930d6eda59598267024ea92fac/openapi/spec3.json
   input: 'https://raw.githubusercontent.com/meraki/openapi/master/openapi/spec3.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

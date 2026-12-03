@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// AWS Mobile 2017-07-01, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/mobile/2017-07-01/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/mobile/2017-07-01/openapi.yaml', schema: 'effect' })
+export default defineConfig({
+  // AWS Mobile 2017-07-01, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/mobile/2017-07-01/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/mobile/2017-07-01/openapi.yaml',
+  schema: 'effect',
+})

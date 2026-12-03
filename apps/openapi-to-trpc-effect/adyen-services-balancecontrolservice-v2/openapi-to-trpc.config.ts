@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Balance Control API 2, official OpenAPI spec:
-// https://github.com/Adyen/adyen-openapi/blob/7280e1fdc07c5a2464fe0b268f893df8afaa410c/json/BalanceControlService-v2.json
-export default defineConfig({ input: 'https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/BalanceControlService-v2.json', schema: 'effect' })
+export default defineConfig({
+  // Balance Control API 2, official OpenAPI spec:
+  // https://github.com/Adyen/adyen-openapi/blob/7280e1fdc07c5a2464fe0b268f893df8afaa410c/json/BalanceControlService-v2.json
+  input: 'https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/BalanceControlService-v2.json',
+  schema: 'effect',
+})

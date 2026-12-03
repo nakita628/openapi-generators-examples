@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Catalog Products 1.0, official OpenAPI spec:
-// https://github.com/paypal/paypal-rest-api-specifications/blob/90e8041ffe02d80c452d2b476bedd59a8d219bdc/openapi/catalogs_products_v1.json
-export default defineConfig({ input: 'https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/catalogs_products_v1.json', schema: 'effect' })
+export default defineConfig({
+  // Catalog Products 1.0, official OpenAPI spec:
+  // https://github.com/paypal/paypal-rest-api-specifications/blob/90e8041ffe02d80c452d2b476bedd59a8d219bdc/openapi/catalogs_products_v1.json
+  input: 'https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/catalogs_products_v1.json',
+  schema: 'effect',
+})

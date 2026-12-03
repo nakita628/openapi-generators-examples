@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// File uploading support 1.0.0, official OpenAPI spec:
-// https://github.com/readmeio/oas-examples/blob/060d4ffbbe63003f923c8cd7268ee39a495cf21f/3.0/yaml/file-uploads.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/readmeio/oas-examples/main/3.0/yaml/file-uploads.yaml', output: '.', mode: 'server', schema: 'zod' })
+export default defineConfig({
+  // File uploading support 1.0.0, official OpenAPI spec:
+  // https://github.com/readmeio/oas-examples/blob/060d4ffbbe63003f923c8cd7268ee39a495cf21f/3.0/yaml/file-uploads.yaml
+  input: 'https://raw.githubusercontent.com/readmeio/oas-examples/main/3.0/yaml/file-uploads.yaml',
+  output: '.', mode: 'server', schema: 'zod',
+})

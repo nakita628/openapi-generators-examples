@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Subscription (v1 - deprecated) 1.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/vtex.local/Recurrence-(v1-/1.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/vtex.local/Recurrence-(v1-/1.0/openapi.yaml', schema: 'arktype' })
+export default defineConfig({
+  // Subscription (v1 - deprecated) 1.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/vtex.local/Recurrence-(v1-/1.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/vtex.local/Recurrence-(v1-/1.0/openapi.yaml',
+  schema: 'arktype',
+})

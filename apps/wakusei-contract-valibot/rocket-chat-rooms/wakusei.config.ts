@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Rooms 1.0.0, official OpenAPI spec:
-// https://github.com/RocketChat/Rocket.Chat-Open-API/blob/f28b1e8f782837438914363186730ef4da0b5389/rooms.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/RocketChat/Rocket.Chat-Open-API/main/rooms.yaml', output: '.', mode: 'contract', schema: 'valibot', template: { output: 'src/handlers' } })
+export default defineConfig({
+  // Rooms 1.0.0, official OpenAPI spec:
+  // https://github.com/RocketChat/Rocket.Chat-Open-API/blob/f28b1e8f782837438914363186730ef4da0b5389/rooms.yaml
+  input: 'https://raw.githubusercontent.com/RocketChat/Rocket.Chat-Open-API/main/rooms.yaml',
+  output: '.', mode: 'contract', schema: 'valibot', template: { output: 'src/handlers' },
+})

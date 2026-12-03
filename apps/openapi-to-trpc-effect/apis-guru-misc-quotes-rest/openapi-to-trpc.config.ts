@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// They Said So Quotes API 3.1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/quotes.rest/3.1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/quotes.rest/3.1/openapi.yaml', schema: 'effect' })
+export default defineConfig({
+  // They Said So Quotes API 3.1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/quotes.rest/3.1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/quotes.rest/3.1/openapi.yaml',
+  schema: 'effect',
+})

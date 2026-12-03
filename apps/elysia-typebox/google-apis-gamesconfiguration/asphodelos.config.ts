@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Google Play Game Services Publishing API v1configuration, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/gamesConfiguration/v1configuration/openapi.yaml
 export default defineConfig({
+  // Google Play Game Services Publishing API v1configuration, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/gamesConfiguration/v1configuration/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/googleapis.com/gamesConfiguration/v1configuration/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

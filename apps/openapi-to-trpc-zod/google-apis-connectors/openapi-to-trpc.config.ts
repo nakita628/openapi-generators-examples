@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Connectors API v2, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/connectors/v2/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/connectors/v2/openapi.yaml', schema: 'zod' })
+export default defineConfig({
+  // Connectors API v2, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/connectors/v2/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/connectors/v2/openapi.yaml',
+  schema: 'zod',
+})

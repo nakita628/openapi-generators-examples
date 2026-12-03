@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// ShipEngine API 1.1.202303022103, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/shipengine.com/1.1.202303022103/openapi.yaml
 export default defineConfig({
+  // ShipEngine API 1.1.202303022103, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/shipengine.com/1.1.202303022103/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/shipengine.com/1.1.202303022103/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

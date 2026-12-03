@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Mistral AI API 1.0.0, official OpenAPI spec:
-// https://docs.mistral.ai/openapi.yaml
 export default defineConfig({
+  // Mistral AI API 1.0.0, official OpenAPI spec:
+  // https://docs.mistral.ai/openapi.yaml
   input: 'https://docs.mistral.ai/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

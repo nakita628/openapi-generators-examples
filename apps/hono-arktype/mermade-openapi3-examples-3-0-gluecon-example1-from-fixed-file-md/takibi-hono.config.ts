@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// API to upload a file 1.0.0, official OpenAPI spec:
-// https://github.com/Mermade/openapi3-examples/blob/9c2997e1a25919a8182080cc43a4db06d2dc775d/3.0/pass/gluecon/example1_from_._Fixed_file.md.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/Mermade/openapi3-examples/master/3.0/pass/gluecon/example1_from_._Fixed_file.md.yaml', schema: 'arktype' })
+export default defineConfig({
+  // API to upload a file 1.0.0, official OpenAPI spec:
+  // https://github.com/Mermade/openapi3-examples/blob/9c2997e1a25919a8182080cc43a4db06d2dc775d/3.0/pass/gluecon/example1_from_._Fixed_file.md.yaml
+  input: 'https://raw.githubusercontent.com/Mermade/openapi3-examples/master/3.0/pass/gluecon/example1_from_._Fixed_file.md.yaml',
+  schema: 'arktype',
+})

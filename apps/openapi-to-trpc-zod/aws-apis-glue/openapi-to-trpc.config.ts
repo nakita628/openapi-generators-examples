@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// AWS Glue 2017-03-31, official OpenAPI spec:
-// https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/amazonaws.com/glue/2017-03-31/openapi.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/amazonaws.com/glue/2017-03-31/openapi.yaml', schema: 'zod' })
+export default defineConfig({
+  // AWS Glue 2017-03-31, official OpenAPI spec:
+  // https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/amazonaws.com/glue/2017-03-31/openapi.yaml
+  input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/amazonaws.com/glue/2017-03-31/openapi.yaml',
+  schema: 'zod',
+})

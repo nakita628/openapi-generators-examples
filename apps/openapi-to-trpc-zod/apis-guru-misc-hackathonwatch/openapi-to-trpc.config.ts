@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// HackathonWatch 0.1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/hackathonwatch.com/0.1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/hackathonwatch.com/0.1/openapi.yaml', schema: 'zod' })
+export default defineConfig({
+  // HackathonWatch 0.1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/hackathonwatch.com/0.1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/hackathonwatch.com/0.1/openapi.yaml',
+  schema: 'zod',
+})

@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Messaging 1.0.0, official OpenAPI spec:
-// https://github.com/RocketChat/Rocket.Chat-Open-API/blob/f28b1e8f782837438914363186730ef4da0b5389/messaging.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/RocketChat/Rocket.Chat-Open-API/main/messaging.yaml', output: '.', mode: 'server', schema: 'zod' })
+export default defineConfig({
+  // Messaging 1.0.0, official OpenAPI spec:
+  // https://github.com/RocketChat/Rocket.Chat-Open-API/blob/f28b1e8f782837438914363186730ef4da0b5389/messaging.yaml
+  input: 'https://raw.githubusercontent.com/RocketChat/Rocket.Chat-Open-API/main/messaging.yaml',
+  output: '.', mode: 'server', schema: 'zod',
+})

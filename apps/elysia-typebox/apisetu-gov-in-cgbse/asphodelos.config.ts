@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Chhattisgarh State Board of Secondary Education, Chhattisgarh 3.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/apisetu.gov.in/cgbse/3.0.0/openapi.yaml
 export default defineConfig({
+  // Chhattisgarh State Board of Secondary Education, Chhattisgarh 3.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/apisetu.gov.in/cgbse/3.0.0/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/cgbse/3.0.0/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

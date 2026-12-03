@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// esse cupidatat labore aute Ut cupidatat, official OpenAPI spec:
-// https://github.com/Mermade/openapi3-examples/blob/9c2997e1a25919a8182080cc43a4db06d2dc775d/3.0/pass/fuzz1/e0c69574-9408-4c46-baac-5d3b98b46b67.yaml
 export default defineConfig({
+  // esse cupidatat labore aute Ut cupidatat, official OpenAPI spec:
+  // https://github.com/Mermade/openapi3-examples/blob/9c2997e1a25919a8182080cc43a4db06d2dc775d/3.0/pass/fuzz1/e0c69574-9408-4c46-baac-5d3b98b46b67.yaml
   input: 'https://raw.githubusercontent.com/Mermade/openapi3-examples/master/3.0/pass/fuzz1/e0c69574-9408-4c46-baac-5d3b98b46b67.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

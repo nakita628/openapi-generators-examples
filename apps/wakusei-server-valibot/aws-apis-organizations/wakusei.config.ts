@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// AWS Organizations 2016-11-28, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/organizations/2016-11-28/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/organizations/2016-11-28/openapi.yaml', output: '.', mode: 'server', schema: 'valibot' })
+export default defineConfig({
+  // AWS Organizations 2016-11-28, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/organizations/2016-11-28/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/organizations/2016-11-28/openapi.yaml',
+  output: '.', mode: 'server', schema: 'valibot',
+})

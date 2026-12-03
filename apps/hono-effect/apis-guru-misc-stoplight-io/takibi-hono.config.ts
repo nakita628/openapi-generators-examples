@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Stoplight api-v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/stoplight.io/api-v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/stoplight.io/api-v1/openapi.yaml', schema: 'effect' })
+export default defineConfig({
+  // Stoplight api-v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/stoplight.io/api-v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/stoplight.io/api-v1/openapi.yaml',
+  schema: 'effect',
+})

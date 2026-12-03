@@ -14,8 +14,7 @@ New documents are added every day by the routine in [docs/daily-routine.md](./do
 ## Layout
 
 ```text
-openapi/sources.json           where each document comes from: the URL the generators fetch, pinned commit, ETag, sha256
-apps/<app>/<spec>/             one generation: <generator>.config.ts (input is that URL) + src/
+apps/<app>/<spec>/             one generation: <generator>.config.ts (`input` is the document URL) + src/
 apps/<app>/package.json        the runtime dependencies of that app's generated code
 apps/<app>/BUILD.bazel         typecheck() from tools/typecheck.bzl
 scripts/apps.ts                the app matrix: generator, mode, validator and documents of each app
@@ -39,7 +38,7 @@ docs/                          the daily routine, its candidates, and the result
 
 ### Specs
 
-The first five came from hono-takibi-examples, and the daily routine takes the next ones from its README, in order ([docs/candidates.md](./docs/candidates.md)). Each config's `input` is the document's URL: the generators fetch and bundle it, external `$ref`s included, so the document is not committed. [openapi/sources.json](./openapi/sources.json) records the URL, the pinned commit, and the ETag and sha256, and `bun scripts/sources.ts check` lists the ones that changed upstream. The table is written by `bun scripts/results.ts write`.
+The first five came from hono-takibi-examples, and the daily routine takes the next ones from its README, in order ([docs/candidates.md](./docs/candidates.md)). Each config's `input` is the document's URL, with the pinned commit in the comment above it, the same shape as hono-takibi-examples. The generators fetch and bundle that URL, external `$ref`s included, so the document is not committed and there is no `openapi/` directory. The ETag and sha256 live on each document's `source` in [docs/results.json](./docs/results.json), and `bun scripts/sources.ts check` lists the ones that changed upstream. The table is written by `bun scripts/results.ts write`.
 
 <!-- specs:start -->
 | Spec | Document | Source | Added |

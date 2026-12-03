@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Support for request body and parameter examples 1.0.0, official OpenAPI spec:
-// https://github.com/readmeio/oas-examples/blob/060d4ffbbe63003f923c8cd7268ee39a495cf21f/3.0/yaml/request-examples.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/readmeio/oas-examples/main/3.0/yaml/request-examples.yaml', schema: 'valibot' })
+export default defineConfig({
+  // Support for request body and parameter examples 1.0.0, official OpenAPI spec:
+  // https://github.com/readmeio/oas-examples/blob/060d4ffbbe63003f923c8cd7268ee39a495cf21f/3.0/yaml/request-examples.yaml
+  input: 'https://raw.githubusercontent.com/readmeio/oas-examples/main/3.0/yaml/request-examples.yaml',
+  schema: 'valibot',
+})

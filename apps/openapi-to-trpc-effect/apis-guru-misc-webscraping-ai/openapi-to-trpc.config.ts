@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// WebScraping.AI 2.0.7, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/webscraping.ai/2.0.7/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/webscraping.ai/2.0.7/openapi.yaml', schema: 'effect' })
+export default defineConfig({
+  // WebScraping.AI 2.0.7, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/webscraping.ai/2.0.7/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/webscraping.ai/2.0.7/openapi.yaml',
+  schema: 'effect',
+})

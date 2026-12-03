@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// API Reference v0, official OpenAPI spec:
-// https://github.com/getsentry/sentry-api-schema/blob/d8e95f7f3c95b8aa5f60983f6f2239b71ac529d6/openapi-derefed.json
 export default defineConfig({
+  // API Reference v0, official OpenAPI spec:
+  // https://github.com/getsentry/sentry-api-schema/blob/d8e95f7f3c95b8aa5f60983f6f2239b71ac529d6/openapi-derefed.json
   input: 'https://raw.githubusercontent.com/getsentry/sentry-api-schema/main/openapi-derefed.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

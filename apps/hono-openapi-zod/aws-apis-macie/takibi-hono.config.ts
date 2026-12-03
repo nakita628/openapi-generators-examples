@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Amazon Macie 2017-12-19, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/macie/2017-12-19/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/macie/2017-12-19/openapi.yaml', schema: 'zod', openapi: true })
+export default defineConfig({
+  // Amazon Macie 2017-12-19, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/macie/2017-12-19/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/macie/2017-12-19/openapi.yaml',
+  schema: 'zod', openapi: true,
+})

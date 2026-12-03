@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// OpenIndex Retrieval Plugin API 1.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/openindex.ai/1.0.0/openapi.yaml
 export default defineConfig({
+  // OpenIndex Retrieval Plugin API 1.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/openindex.ai/1.0.0/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/openindex.ai/1.0.0/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

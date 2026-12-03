@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Circular reference examples 1.0.0, official OpenAPI spec:
-// https://github.com/readmeio/oas-examples/blob/060d4ffbbe63003f923c8cd7268ee39a495cf21f/3.0/yaml/schema-circular.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/readmeio/oas-examples/main/3.0/yaml/schema-circular.yaml', output: '.', mode: 'server', schema: 'arktype' })
+export default defineConfig({
+  // Circular reference examples 1.0.0, official OpenAPI spec:
+  // https://github.com/readmeio/oas-examples/blob/060d4ffbbe63003f923c8cd7268ee39a495cf21f/3.0/yaml/schema-circular.yaml
+  input: 'https://raw.githubusercontent.com/readmeio/oas-examples/main/3.0/yaml/schema-circular.yaml',
+  output: '.', mode: 'server', schema: 'arktype',
+})

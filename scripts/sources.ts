@@ -1,5 +1,6 @@
 /**
- * Where each OpenAPI document comes from, kept in openapi/sources.json. The generators read the
+ * Where each OpenAPI document comes from. The URL is the `input` of every app config, and the
+ * ETag and sha256 are the document's `source` in docs/results.json. The generators read the
  * URL themselves (oas-truth and asphodelos bundle it, external $refs included), so the document
  * is not vendored. A raw.githubusercontent.com or gitlab.com URL is pinned to the commit it was
  * taken from (`git ls-remote`). `check` asks each recorded URL with its ETag (304: unchanged),
@@ -7,7 +8,7 @@
  *
  *   bun scripts/sources.ts next [<n>]            the next candidates, `<name>\t<url>`
  *   bun scripts/sources.ts probe <url>           whether a document can be added (exit codes below)
- *   bun scripts/sources.ts add <name> <url>      record it in openapi/sources.json
+ *   bun scripts/sources.ts add <name> <url>      record it and write the URL into each config
  *   bun scripts/sources.ts sync <readme.md>      add every document in that README table
  *   bun scripts/sources.ts check [<spec> ...]    documents that changed upstream, `<spec>\t<reason>`
  *   bun scripts/sources.ts update <spec>         take the document again and record it
@@ -19,10 +20,11 @@
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { createRequire } from 'node:module'
-import { existsSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, realpathSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { root } from './apps.ts'
+import { apps, renderConfig, root, sourceComment } from './apps.ts'
+import { flushResults, loadResults, saveResults } from './results.ts'
 
 export type Fingerprint = { etag?: string; sha256: string; canonical?: string }
 
@@ -50,28 +52,49 @@ export type Source = {
 
 const sourcesPath = join(root, 'openapi', 'sources.json')
 const candidatesPath = join(root, 'docs', 'candidates.md')
+let sourceCache: Record<string, Source> | undefined
 const LIMIT = 25 * 1024 * 1024
 const METHODS = ['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace']
 
-let sourceCache: Record<string, Source> | undefined
-
 export function loadSources(): Record<string, Source> {
-  if (!sourceCache) sourceCache = existsSync(sourcesPath) ? JSON.parse(readFileSync(sourcesPath, 'utf8')) : {}
-  return sourceCache
+  if (sourceCache) return sourceCache
+  const out: Record<string, Source> = {}
+  for (const [spec, by] of Object.entries(loadResults())) {
+    const source = by.source
+    if (source?.url && source.sha256 && source.added) out[spec] = source as Source
+  }
+  sourceCache = out
+  return out
 }
 
 function saveSources(sources: Record<string, Source>): void {
-  sourceCache = sources
-  const sorted = Object.fromEntries(
-    Object.keys(sources)
-      .sort()
-      .map((k) => {
-        const { file: _file, ...rest } = sources[k] as Source & { file?: string }
-        return [k, rest] as const
-      }),
-  )
+  const sorted = Object.fromEntries(Object.keys(sources).sort().map((k) => [k, sources[k]] as const))
   sourceCache = sorted
-  writeFileSync(sourcesPath, `${JSON.stringify(sorted, null, 2)}\n`)
+  const results = loadResults()
+  for (const spec of Object.keys(results)) {
+    if (!sorted[spec]) delete results[spec].source
+  }
+  for (const [spec, source] of Object.entries(sorted)) {
+    ;(results[spec] ??= {}).source = source
+  }
+  saveResults(results)
+  flushResults()
+}
+
+/** Rewrite every app config so `input` is the document URL, in the hono-takibi shape. */
+export function writeConfigs(only?: string): number {
+  const sources = loadSources()
+  let n = 0
+  for (const [name, app] of Object.entries(apps)) {
+    for (const [spec, source] of Object.entries(sources)) {
+      if (only && spec !== only) continue
+      const dir = join(root, 'apps', name, spec)
+      mkdirSync(dir, { recursive: true })
+      writeFileSync(join(dir, `${app.generator}.config.ts`), renderConfig(name, source.url, sourceComment(source)))
+      n++
+    }
+  }
+  return n
 }
 
 const sha256 = (buf: Uint8Array | string) => createHash('sha256').update(buf).digest('hex')
@@ -352,6 +375,7 @@ async function add(name: string, url: string, added = today()): Promise<void> {
   if (taken) throw new Error(`${url} is already ${taken[0]}`)
   sources[name] = toSource(url, loaded, added)
   saveSources(sources)
+  writeConfigs(name)
   const s = sources[name]
   console.log(`${name}: ${s.title} ${s.version} (OpenAPI ${s.openapi}, ${s.operations} operations)`)
   if (s.pinned) console.log(`pinned: ${s.pinned}`)
@@ -360,7 +384,7 @@ async function add(name: string, url: string, added = today()): Promise<void> {
 async function update(spec: string): Promise<void> {
   const sources = loadSources()
   const s = sources[spec]
-  if (!s) throw new Error(`${spec} is not in openapi/sources.json`)
+  if (!s) throw new Error(`${spec} is not recorded`)
   const loaded = await loadDocument(s.url)
   const pinned = pin(s.url)
   const { etag: _e, canonical: _c, pinned: _p, refs: _r, updated: _u, ...rest } = s
@@ -374,6 +398,7 @@ async function update(spec: string): Promise<void> {
     ...(loaded.refs ? { refs: loaded.refs } : {}),
   }
   saveSources(sources)
+  writeConfigs(spec)
   console.log(`${spec}: ${sources[spec].title} ${sources[spec].version}${pinned ? ` (${pinned})` : ''}`)
 }
 
@@ -559,9 +584,23 @@ if (import.meta.main) {
     else if (command === 'check') await check(rest)
     else if (command === 'update' && rest.length === 1) await update(rest[0])
     else if (command === 'unvendor') console.log(`removed ${unvendor()} vendored document(s)`)
-    else {
+    else if (command === 'place') {
+      if (existsSync(sourcesPath)) {
+        const legacy = JSON.parse(readFileSync(sourcesPath, 'utf8')) as Record<string, Source & { file?: string }>
+        const sources: Record<string, Source> = {}
+        for (const [name, source] of Object.entries(legacy)) {
+          const { file: _file, ...rest } = source
+          sources[name] = rest
+        }
+        saveSources(sources)
+        rmSync(sourcesPath)
+        const left = existsSync(join(root, 'openapi')) ? readdirSync(join(root, 'openapi')) : []
+        if (left.length === 0) rmSync(join(root, 'openapi'), { recursive: true, force: true })
+      }
+      console.log(`wrote ${writeConfigs()} config(s)`)
+    } else {
       console.error(
-        'usage: bun scripts/sources.ts next [<n>] | probe <url> | add <name> <url> | sync [<readme.md>] | check [<spec> ...] | update <spec> | unvendor',
+        'usage: bun scripts/sources.ts next [<n>] | probe <url> | add <name> <url> | sync [<readme.md>] | check [<spec> ...] | update <spec> | place',
       )
       process.exit(2)
     }

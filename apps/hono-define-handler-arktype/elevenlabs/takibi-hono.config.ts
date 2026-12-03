@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// ElevenLabs API Documentation 1.0, official OpenAPI spec:
-// https://api.elevenlabs.io/openapi.json
-export default defineConfig({ input: 'https://api.elevenlabs.io/openapi.json', schema: 'arktype', defineHandler: { output: 'src/routes.ts', template: true } })
+export default defineConfig({
+  // ElevenLabs API Documentation 1.0, official OpenAPI spec:
+  // https://api.elevenlabs.io/openapi.json
+  input: 'https://api.elevenlabs.io/openapi.json',
+  schema: 'arktype', defineHandler: { output: 'src/routes.ts', template: true },
+})

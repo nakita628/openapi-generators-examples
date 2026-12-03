@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Amazon Kinesis Video Streams Media 2017-09-30, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/kinesis-video-media/2017-09-30/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/kinesis-video-media/2017-09-30/openapi.yaml', schema: 'zod' })
+export default defineConfig({
+  // Amazon Kinesis Video Streams Media 2017-09-30, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/kinesis-video-media/2017-09-30/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/kinesis-video-media/2017-09-30/openapi.yaml',
+  schema: 'zod',
+})

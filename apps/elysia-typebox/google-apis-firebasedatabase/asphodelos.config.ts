@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Firebase Realtime Database API v1beta, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/firebasedatabase/v1beta/openapi.yaml
 export default defineConfig({
+  // Firebase Realtime Database API v1beta, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/firebasedatabase/v1beta/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/googleapis.com/firebasedatabase/v1beta/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

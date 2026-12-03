@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Simplest Link 1.0.1, official OpenAPI spec:
-// https://github.com/Mermade/openapi3-examples/blob/9c2997e1a25919a8182080cc43a4db06d2dc775d/3.0/pass/gluecon/example1_from_._New_links.md.yaml
 export default defineConfig({
+  // Simplest Link 1.0.1, official OpenAPI spec:
+  // https://github.com/Mermade/openapi3-examples/blob/9c2997e1a25919a8182080cc43a4db06d2dc775d/3.0/pass/gluecon/example1_from_._New_links.md.yaml
   input: 'https://raw.githubusercontent.com/Mermade/openapi3-examples/master/3.0/pass/gluecon/example1_from_._New_links.md.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Numbers API 1.0.20, official OpenAPI spec:
-// https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/nexmo.com/numbers/1.0.20/openapi.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/nexmo.com/numbers/1.0.20/openapi.yaml', schema: 'valibot', openapi: true })
+export default defineConfig({
+  // Numbers API 1.0.20, official OpenAPI spec:
+  // https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/nexmo.com/numbers/1.0.20/openapi.yaml
+  input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/nexmo.com/numbers/1.0.20/openapi.yaml',
+  schema: 'valibot', openapi: true,
+})

@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Twelve Data API 0.0.1, official OpenAPI spec:
-// https://api.twelvedata.com/doc/swagger/openapi.json
 export default defineConfig({
+  // Twelve Data API 0.0.1, official OpenAPI spec:
+  // https://api.twelvedata.com/doc/swagger/openapi.json
   input: 'https://api.twelvedata.com/doc/swagger/openapi.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

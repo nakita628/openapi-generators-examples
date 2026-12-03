@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Keycloak Admin REST API 1.0, official OpenAPI spec:
-// https://www.keycloak.org/docs-api/latest/rest-api/openapi.yaml
 export default defineConfig({
+  // Keycloak Admin REST API 1.0, official OpenAPI spec:
+  // https://www.keycloak.org/docs-api/latest/rest-api/openapi.yaml
   input: 'https://www.keycloak.org/docs-api/latest/rest-api/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

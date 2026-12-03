@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Vimeo API 3.4, official OpenAPI spec:
-// https://github.com/vimeo/openapi/blob/febb90093551f9e00571c5c25230df08e9af78dd/api.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/vimeo/openapi/master/api.yaml', output: '.', mode: 'server', schema: 'zod' })
+export default defineConfig({
+  // Vimeo API 3.4, official OpenAPI spec:
+  // https://github.com/vimeo/openapi/blob/febb90093551f9e00571c5c25230df08e9af78dd/api.yaml
+  input: 'https://raw.githubusercontent.com/vimeo/openapi/master/api.yaml',
+  output: '.', mode: 'server', schema: 'zod',
+})

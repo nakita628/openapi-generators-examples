@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// AWS IoT Data Plane 2015-05-28, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/iot-data/2015-05-28/openapi.yaml
 export default defineConfig({
+  // AWS IoT Data Plane 2015-05-28, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/iot-data/2015-05-28/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/iot-data/2015-05-28/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

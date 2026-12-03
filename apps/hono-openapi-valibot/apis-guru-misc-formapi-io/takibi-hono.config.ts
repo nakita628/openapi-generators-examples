@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// API v1 v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/formapi.io/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/formapi.io/v1/openapi.yaml', schema: 'valibot', openapi: true })
+export default defineConfig({
+  // API v1 v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/formapi.io/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/formapi.io/v1/openapi.yaml',
+  schema: 'valibot', openapi: true,
+})

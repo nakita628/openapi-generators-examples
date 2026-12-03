@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Betfair: Exchange Streaming API 1.0.1423, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/betfair.com/1.0.1423/openapi.yaml
 export default defineConfig({
+  // Betfair: Exchange Streaming API 1.0.1423, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/betfair.com/1.0.1423/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/betfair.com/1.0.1423/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

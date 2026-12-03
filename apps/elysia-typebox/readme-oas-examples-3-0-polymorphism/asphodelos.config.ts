@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Polymorphism support 1.0.0, official OpenAPI spec:
-// https://github.com/readmeio/oas-examples/blob/060d4ffbbe63003f923c8cd7268ee39a495cf21f/3.0/yaml/polymorphism.yaml
 export default defineConfig({
+  // Polymorphism support 1.0.0, official OpenAPI spec:
+  // https://github.com/readmeio/oas-examples/blob/060d4ffbbe63003f923c8cd7268ee39a495cf21f/3.0/yaml/polymorphism.yaml
   input: 'https://raw.githubusercontent.com/readmeio/oas-examples/main/3.0/yaml/polymorphism.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

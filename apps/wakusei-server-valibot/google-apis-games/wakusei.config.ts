@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Google Play Game Services v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/games/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/games/v1/openapi.yaml', output: '.', mode: 'server', schema: 'valibot' })
+export default defineConfig({
+  // Google Play Game Services v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/games/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/games/v1/openapi.yaml',
+  output: '.', mode: 'server', schema: 'valibot',
+})

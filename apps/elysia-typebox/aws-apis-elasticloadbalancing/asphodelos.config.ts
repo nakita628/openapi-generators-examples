@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Elastic Load Balancing 2012-06-01, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/elasticloadbalancing/2012-06-01/openapi.yaml
 export default defineConfig({
+  // Elastic Load Balancing 2012-06-01, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/elasticloadbalancing/2012-06-01/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/elasticloadbalancing/2012-06-01/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

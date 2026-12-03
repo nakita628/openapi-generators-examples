@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// AWS Marketplace Commerce Analytics 2015-07-01, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/marketplacecommerceanalytics/2015-07-01/openapi.yaml
 export default defineConfig({
+  // AWS Marketplace Commerce Analytics 2015-07-01, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/marketplacecommerceanalytics/2015-07-01/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/marketplacecommerceanalytics/2015-07-01/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

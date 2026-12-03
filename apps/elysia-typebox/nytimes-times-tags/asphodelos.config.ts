@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// TimesTags API 1.0.0, official OpenAPI spec:
-// https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/nytimes.com/times_tags/1.0.0/openapi.yaml
 export default defineConfig({
+  // TimesTags API 1.0.0, official OpenAPI spec:
+  // https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/nytimes.com/times_tags/1.0.0/openapi.yaml
   input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/nytimes.com/times_tags/1.0.0/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

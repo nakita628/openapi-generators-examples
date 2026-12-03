@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// AWS Network Manager 2019-07-05, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/networkmanager/2019-07-05/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/networkmanager/2019-07-05/openapi.yaml', schema: 'zod' })
+export default defineConfig({
+  // AWS Network Manager 2019-07-05, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/networkmanager/2019-07-05/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/networkmanager/2019-07-05/openapi.yaml',
+  schema: 'zod',
+})

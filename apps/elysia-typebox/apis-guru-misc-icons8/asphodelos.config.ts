@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Use a [New Version](https://icons8.github.io/icons8-docs/) Instead 1.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/icons8.com/1.0.0/openapi.yaml
 export default defineConfig({
+  // Use a [New Version](https://icons8.github.io/icons8-docs/) Instead 1.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/icons8.com/1.0.0/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/icons8.com/1.0.0/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

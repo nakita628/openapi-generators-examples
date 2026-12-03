@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Render Public API 1.0.0, official OpenAPI spec:
-// https://api-docs.render.com/openapi/render-public-api-1.json
 export default defineConfig({
+  // Render Public API 1.0.0, official OpenAPI spec:
+  // https://api-docs.render.com/openapi/render-public-api-1.json
   input: 'https://api-docs.render.com/openapi/render-public-api-1.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

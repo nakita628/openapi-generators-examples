@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Shop v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/shop.app/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/shop.app/v1/openapi.yaml', output: '.', mode: 'server', schema: 'zod' })
+export default defineConfig({
+  // Shop v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/shop.app/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/shop.app/v1/openapi.yaml',
+  output: '.', mode: 'server', schema: 'zod',
+})

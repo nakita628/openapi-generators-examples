@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// 法令API Version 2 2.1.139, official OpenAPI spec:
-// https://laws.e-gov.go.jp/api/2/swagger-ui/lawapi-v2.yaml
-export default defineConfig({ input: 'https://laws.e-gov.go.jp/api/2/swagger-ui/lawapi-v2.yaml', output: '.', mode: 'contract', schema: 'arktype', template: { output: 'src/handlers' } })
+export default defineConfig({
+  // 法令API Version 2 2.1.139, official OpenAPI spec:
+  // https://laws.e-gov.go.jp/api/2/swagger-ui/lawapi-v2.yaml
+  input: 'https://laws.e-gov.go.jp/api/2/swagger-ui/lawapi-v2.yaml',
+  output: '.', mode: 'contract', schema: 'arktype', template: { output: 'src/handlers' },
+})

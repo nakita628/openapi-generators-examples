@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Velo Payments APIs 2.34.63, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/velopayments.com/2.34.63/openapi.yaml
 export default defineConfig({
+  // Velo Payments APIs 2.34.63, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/velopayments.com/2.34.63/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/velopayments.com/2.34.63/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// eDistrict Chandigarh, Chandigarh 3.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/apisetu.gov.in/ditch/3.0.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/ditch/3.0.0/openapi.yaml', output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' } })
+export default defineConfig({
+  // eDistrict Chandigarh, Chandigarh 3.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/apisetu.gov.in/ditch/3.0.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/ditch/3.0.0/openapi.yaml',
+  output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' },
+})

@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Computer Vision Client 2.1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/microsoft.com/cognitiveservices-Ocr/2.1/openapi.yaml
 export default defineConfig({
+  // Computer Vision Client 2.1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/microsoft.com/cognitiveservices-Ocr/2.1/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/microsoft.com/cognitiveservices-Ocr/2.1/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

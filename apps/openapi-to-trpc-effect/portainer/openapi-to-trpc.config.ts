@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// PortainerCE API 2.45.4, official OpenAPI spec:
-// https://raw.githubusercontent.com/portainer/portainer/release/2.45/api/docs/openapi.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/portainer/portainer/release/2.45/api/docs/openapi.yaml', schema: 'effect' })
+export default defineConfig({
+  // PortainerCE API 2.45.4, official OpenAPI spec:
+  // https://raw.githubusercontent.com/portainer/portainer/release/2.45/api/docs/openapi.yaml
+  input: 'https://raw.githubusercontent.com/portainer/portainer/release/2.45/api/docs/openapi.yaml',
+  schema: 'effect',
+})

@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// AmazonApiGatewayManagementApi 2018-11-29, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/apigatewaymanagementapi/2018-11-29/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/apigatewaymanagementapi/2018-11-29/openapi.yaml', output: '.', mode: 'server', schema: 'arktype' })
+export default defineConfig({
+  // AmazonApiGatewayManagementApi 2018-11-29, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/apigatewaymanagementapi/2018-11-29/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/apigatewaymanagementapi/2018-11-29/openapi.yaml',
+  output: '.', mode: 'server', schema: 'arktype',
+})

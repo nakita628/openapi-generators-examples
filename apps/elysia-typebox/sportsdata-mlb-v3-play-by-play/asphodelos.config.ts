@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// MLB v3 Play-by-Play 1.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/sportsdata.io/mlb-v3-play-by-play/1.0/openapi.yaml
 export default defineConfig({
+  // MLB v3 Play-by-Play 1.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/sportsdata.io/mlb-v3-play-by-play/1.0/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/sportsdata.io/mlb-v3-play-by-play/1.0/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

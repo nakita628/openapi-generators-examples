@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Asynchronous Speech-To-Text API Documentation v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/rev.ai/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/rev.ai/v1/openapi.yaml', schema: 'effect', openapi: true })
+export default defineConfig({
+  // Asynchronous Speech-To-Text API Documentation v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/rev.ai/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/rev.ai/v1/openapi.yaml',
+  schema: 'effect', openapi: true,
+})

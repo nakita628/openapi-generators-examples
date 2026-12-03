@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Payment Initiation API 3.1.7, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/openbanking.org.uk/payment-initiation-openapi/3.1.7/openapi.yaml
 export default defineConfig({
+  // Payment Initiation API 3.1.7, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/openbanking.org.uk/payment-initiation-openapi/3.1.7/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/openbanking.org.uk/payment-initiation-openapi/3.1.7/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

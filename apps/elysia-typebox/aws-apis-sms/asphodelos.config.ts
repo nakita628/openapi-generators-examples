@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// AWS Server Migration Service 2016-10-24, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/sms/2016-10-24/openapi.yaml
 export default defineConfig({
+  // AWS Server Migration Service 2016-10-24, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/sms/2016-10-24/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/sms/2016-10-24/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

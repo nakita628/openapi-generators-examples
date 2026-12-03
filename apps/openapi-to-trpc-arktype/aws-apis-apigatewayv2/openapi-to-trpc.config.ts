@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// AmazonApiGatewayV2 2018-11-29, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/apigatewayv2/2018-11-29/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/apigatewayv2/2018-11-29/openapi.yaml', schema: 'arktype' })
+export default defineConfig({
+  // AmazonApiGatewayV2 2018-11-29, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/apigatewayv2/2018-11-29/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/apigatewayv2/2018-11-29/openapi.yaml',
+  schema: 'arktype',
+})

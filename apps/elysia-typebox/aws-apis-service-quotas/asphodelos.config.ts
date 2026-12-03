@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Service Quotas 2019-06-24, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/service-quotas/2019-06-24/openapi.yaml
 export default defineConfig({
+  // Service Quotas 2019-06-24, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/service-quotas/2019-06-24/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/service-quotas/2019-06-24/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

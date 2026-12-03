@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// est in sint minim irure in pariatur, official OpenAPI spec:
-// https://github.com/Mermade/openapi3-examples/blob/9c2997e1a25919a8182080cc43a4db06d2dc775d/3.0/pass/fuzz1/2e094966-d748-42c6-a0f1-f0fa868f7428.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/Mermade/openapi3-examples/master/3.0/pass/fuzz1/2e094966-d748-42c6-a0f1-f0fa868f7428.yaml', schema: 'effect', defineHandler: { output: 'src/routes.ts', template: true } })
+export default defineConfig({
+  // est in sint minim irure in pariatur, official OpenAPI spec:
+  // https://github.com/Mermade/openapi3-examples/blob/9c2997e1a25919a8182080cc43a4db06d2dc775d/3.0/pass/fuzz1/2e094966-d748-42c6-a0f1-f0fa868f7428.yaml
+  input: 'https://raw.githubusercontent.com/Mermade/openapi3-examples/master/3.0/pass/fuzz1/2e094966-d748-42c6-a0f1-f0fa868f7428.yaml',
+  schema: 'effect', defineHandler: { output: 'src/routes.ts', template: true },
+})

@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Numbers API 1.5, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/math.tools/1.5/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/math.tools/1.5/openapi.yaml', schema: 'arktype' })
+export default defineConfig({
+  // Numbers API 1.5, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/math.tools/1.5/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/math.tools/1.5/openapi.yaml',
+  schema: 'arktype',
+})

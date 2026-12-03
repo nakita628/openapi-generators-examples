@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// HERE Tracking 2.1.191, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/here.com/tracking/2.1.191/openapi.yaml
 export default defineConfig({
+  // HERE Tracking 2.1.191, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/here.com/tracking/2.1.191/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/here.com/tracking/2.1.191/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

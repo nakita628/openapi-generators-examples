@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Support for different schema types 1.0.0, official OpenAPI spec:
-// https://github.com/readmeio/oas-examples/blob/060d4ffbbe63003f923c8cd7268ee39a495cf21f/3.1/yaml/schema-types.yaml
 export default defineConfig({
+  // Support for different schema types 1.0.0, official OpenAPI spec:
+  // https://github.com/readmeio/oas-examples/blob/060d4ffbbe63003f923c8cd7268ee39a495cf21f/3.1/yaml/schema-types.yaml
   input: 'https://raw.githubusercontent.com/readmeio/oas-examples/main/3.1/yaml/schema-types.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

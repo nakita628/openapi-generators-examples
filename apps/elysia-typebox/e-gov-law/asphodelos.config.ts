@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// 法令API Version 2 2.1.139, official OpenAPI spec:
-// https://laws.e-gov.go.jp/api/2/swagger-ui/lawapi-v2.yaml
 export default defineConfig({
+  // 法令API Version 2 2.1.139, official OpenAPI spec:
+  // https://laws.e-gov.go.jp/api/2/swagger-ui/lawapi-v2.yaml
   input: 'https://laws.e-gov.go.jp/api/2/swagger-ui/lawapi-v2.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Market Data API 1.1, official OpenAPI spec:
-// https://docs.alpaca.markets/openapi/market-data-api.json
 export default defineConfig({
+  // Market Data API 1.1, official OpenAPI spec:
+  // https://docs.alpaca.markets/openapi/market-data-api.json
   input: 'https://docs.alpaca.markets/openapi/market-data-api.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

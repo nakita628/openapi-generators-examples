@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Einstein Vision and Einstein Language 2.0.1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/salesforce.local/einstein/2.0.1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/salesforce.local/einstein/2.0.1/openapi.yaml', schema: 'zod' })
+export default defineConfig({
+  // Einstein Vision and Einstein Language 2.0.1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/salesforce.local/einstein/2.0.1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/salesforce.local/einstein/2.0.1/openapi.yaml',
+  schema: 'zod',
+})

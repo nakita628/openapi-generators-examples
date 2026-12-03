@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// OpenDota API 31.1.1, official OpenAPI spec:
-// https://api.opendota.com/api
-export default defineConfig({ input: 'https://api.opendota.com/api', output: '.', mode: 'contract', schema: 'valibot', template: { output: 'src/handlers' } })
+export default defineConfig({
+  // OpenDota API 31.1.1, official OpenAPI spec:
+  // https://api.opendota.com/api
+  input: 'https://api.opendota.com/api',
+  output: '.', mode: 'contract', schema: 'valibot', template: { output: 'src/handlers' },
+})

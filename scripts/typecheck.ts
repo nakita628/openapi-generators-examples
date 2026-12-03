@@ -23,7 +23,6 @@ import { totalmem } from 'node:os'
 import { join } from 'node:path'
 import { root } from './apps.ts'
 import { flushResults, loadResults, recordTypecheck, summarize } from './results.ts'
-import { loadSources } from './sources.ts'
 
 const timeout = Number(process.env.TC_TIMEOUT ?? 600) * 1000
 const concurrency = Number(process.env.TC_CONCURRENCY ?? 4)
@@ -49,7 +48,9 @@ for (const app of readdirSync(join(root, 'apps')).sort()) {
   }
 }
 // Small documents first, so a multi-minute program does not occupy a slot ahead of the rest.
-const bytes = loadSources()
+const bytes = Object.fromEntries(
+  Object.entries(loadResults()).map(([spec, by]) => [spec, { bytes: by.source?.bytes }]),
+)
 jobs.sort((a, b) => (bytes[a.spec]?.bytes ?? 0) - (bytes[b.spec]?.bytes ?? 0) || a.spec.localeCompare(b.spec) || a.app.localeCompare(b.app))
 
 let next = 0

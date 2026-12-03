@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// TokenJay API services 1.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/tokenjay.app/1.0.0/openapi.yaml
 export default defineConfig({
+  // TokenJay API services 1.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/tokenjay.app/1.0.0/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/tokenjay.app/1.0.0/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

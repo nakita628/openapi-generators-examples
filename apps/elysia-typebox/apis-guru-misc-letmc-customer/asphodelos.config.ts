@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// agentOS Api V2, Customer Login Call Group v2-customer, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/letmc.com/customer/v2-customer/openapi.yaml
 export default defineConfig({
+  // agentOS Api V2, Customer Login Call Group v2-customer, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/letmc.com/customer/v2-customer/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/letmc.com/customer/v2-customer/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

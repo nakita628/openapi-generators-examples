@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Cloud Key Management Service (KMS) API v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/cloudkms/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/cloudkms/v1/openapi.yaml', schema: 'zod' })
+export default defineConfig({
+  // Cloud Key Management Service (KMS) API v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/cloudkms/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/cloudkms/v1/openapi.yaml',
+  schema: 'zod',
+})

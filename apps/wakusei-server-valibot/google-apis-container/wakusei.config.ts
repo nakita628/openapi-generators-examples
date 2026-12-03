@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Kubernetes Engine API v1beta1, official OpenAPI spec:
-// https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/googleapis.com/container/v1beta1/openapi.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/googleapis.com/container/v1beta1/openapi.yaml', output: '.', mode: 'server', schema: 'valibot' })
+export default defineConfig({
+  // Kubernetes Engine API v1beta1, official OpenAPI spec:
+  // https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/googleapis.com/container/v1beta1/openapi.yaml
+  input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/googleapis.com/container/v1beta1/openapi.yaml',
+  output: '.', mode: 'server', schema: 'valibot',
+})

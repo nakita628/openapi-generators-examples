@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// PdfBroker.io API v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/pdfbroker.io/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/pdfbroker.io/v1/openapi.yaml', schema: 'typebox' })
+export default defineConfig({
+  // PdfBroker.io API v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/pdfbroker.io/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/pdfbroker.io/v1/openapi.yaml',
+  schema: 'typebox',
+})

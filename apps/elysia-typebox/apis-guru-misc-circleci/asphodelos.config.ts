@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// CircleCI REST API v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/circleci.com/v1/openapi.yaml
 export default defineConfig({
+  // CircleCI REST API v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/circleci.com/v1/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/circleci.com/v1/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

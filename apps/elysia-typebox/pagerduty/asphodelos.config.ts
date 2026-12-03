@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// PagerDuty API 2.0.0, official OpenAPI spec:
-// https://github.com/PagerDuty/api-schema/blob/229d990fd0c8916df2254340088a3e559afc055e/reference/REST/openapiv3.json
 export default defineConfig({
+  // PagerDuty API 2.0.0, official OpenAPI spec:
+  // https://github.com/PagerDuty/api-schema/blob/229d990fd0c8916df2254340088a3e559afc055e/reference/REST/openapiv3.json
   input: 'https://raw.githubusercontent.com/PagerDuty/api-schema/main/reference/REST/openapiv3.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

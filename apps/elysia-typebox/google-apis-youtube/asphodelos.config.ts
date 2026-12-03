@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// YouTube Data API v3 v3, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/youtube/v3/openapi.yaml
 export default defineConfig({
+  // YouTube Data API v3 v3, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/youtube/v3/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/googleapis.com/youtube/v3/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

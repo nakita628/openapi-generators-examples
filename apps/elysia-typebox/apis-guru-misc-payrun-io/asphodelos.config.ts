@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// PayRun.IO 22.23.10.42, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/payrun.io/22.23.10.42/openapi.yaml
 export default defineConfig({
+  // PayRun.IO 22.23.10.42, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/payrun.io/22.23.10.42/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/payrun.io/22.23.10.42/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Google Home 2.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/google.home/2.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/google.home/2.0/openapi.yaml', output: '.', mode: 'contract', schema: 'valibot', template: { output: 'src/handlers' } })
+export default defineConfig({
+  // Google Home 2.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/google.home/2.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/google.home/2.0/openapi.yaml',
+  output: '.', mode: 'contract', schema: 'valibot', template: { output: 'src/handlers' },
+})

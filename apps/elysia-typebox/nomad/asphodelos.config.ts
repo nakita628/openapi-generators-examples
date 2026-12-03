@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Nomad 1.1.4, official OpenAPI spec:
-// https://github.com/hashicorp/nomad-openapi/blob/91c4cd105ec4a5347c633633361249fb63de6391/v1/openapi.yaml
 export default defineConfig({
+  // Nomad 1.1.4, official OpenAPI spec:
+  // https://github.com/hashicorp/nomad-openapi/blob/91c4cd105ec4a5347c633633361249fb63de6391/v1/openapi.yaml
   input: 'https://raw.githubusercontent.com/hashicorp/nomad-openapi/main/v1/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Agricultural Scientists Recruitment Board 3.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/apisetu.gov.in/asrb/3.0.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/asrb/3.0.0/openapi.yaml', schema: 'effect', openapi: true })
+export default defineConfig({
+  // Agricultural Scientists Recruitment Board 3.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/apisetu.gov.in/asrb/3.0.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/asrb/3.0.0/openapi.yaml',
+  schema: 'effect', openapi: true,
+})

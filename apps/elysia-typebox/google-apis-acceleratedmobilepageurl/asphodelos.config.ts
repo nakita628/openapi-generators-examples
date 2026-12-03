@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Accelerated Mobile Pages (AMP) URL API v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/acceleratedmobilepageurl/v1/openapi.yaml
 export default defineConfig({
+  // Accelerated Mobile Pages (AMP) URL API v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/acceleratedmobilepageurl/v1/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/googleapis.com/acceleratedmobilepageurl/v1/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

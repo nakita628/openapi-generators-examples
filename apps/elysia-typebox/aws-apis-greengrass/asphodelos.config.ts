@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// AWS Greengrass 2017-06-07, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/greengrass/2017-06-07/openapi.yaml
 export default defineConfig({
+  // AWS Greengrass 2017-06-07, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/greengrass/2017-06-07/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/greengrass/2017-06-07/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

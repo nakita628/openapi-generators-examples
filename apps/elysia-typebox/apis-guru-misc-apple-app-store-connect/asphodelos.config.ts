@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// App Store Connect API 1.4.1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/apple.com/app-store-connect/1.4.1/openapi.yaml
 export default defineConfig({
+  // App Store Connect API 1.4.1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/apple.com/app-store-connect/1.4.1/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/apple.com/app-store-connect/1.4.1/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

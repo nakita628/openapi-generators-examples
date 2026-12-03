@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Rocket Services 3.730.300-ref-1-39-0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/britbox.co.uk/3.730.300-ref-1-39-0/openapi.yaml
 export default defineConfig({
+  // Rocket Services 3.730.300-ref-1-39-0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/britbox.co.uk/3.730.300-ref-1-39-0/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/britbox.co.uk/3.730.300-ref-1-39-0/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

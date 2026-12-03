@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Google Play Integrity API v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/playintegrity/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/playintegrity/v1/openapi.yaml', schema: 'arktype' })
+export default defineConfig({
+  // Google Play Integrity API v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/playintegrity/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/playintegrity/v1/openapi.yaml',
+  schema: 'arktype',
+})

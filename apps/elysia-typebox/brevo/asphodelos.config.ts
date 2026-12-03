@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Brevo API 3.0.0, official OpenAPI spec:
-// https://api.brevo.com/v3/swagger_definition_v3.yml
 export default defineConfig({
+  // Brevo API 3.0.0, official OpenAPI spec:
+  // https://api.brevo.com/v3/swagger_definition_v3.yml
   input: 'https://api.brevo.com/v3/swagger_definition_v3.yml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

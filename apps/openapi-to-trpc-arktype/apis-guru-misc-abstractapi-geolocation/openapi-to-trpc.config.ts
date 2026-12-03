@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// IP geolocation API 1.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/abstractapi.com/geolocation/1.0.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/abstractapi.com/geolocation/1.0.0/openapi.yaml', schema: 'arktype' })
+export default defineConfig({
+  // IP geolocation API 1.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/abstractapi.com/geolocation/1.0.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/abstractapi.com/geolocation/1.0.0/openapi.yaml',
+  schema: 'arktype',
+})

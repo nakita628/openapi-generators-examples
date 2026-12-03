@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// tmdb-api 3, official OpenAPI spec:
-// https://developer.themoviedb.org/openapi/tmdb-api.json
 export default defineConfig({
+  // tmdb-api 3, official OpenAPI spec:
+  // https://developer.themoviedb.org/openapi/tmdb-api.json
   input: 'https://developer.themoviedb.org/openapi/tmdb-api.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

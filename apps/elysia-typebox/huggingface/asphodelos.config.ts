@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Hub API Endpoints 0.0.1, official OpenAPI spec:
-// https://huggingface.co/.well-known/openapi.json
 export default defineConfig({
+  // Hub API Endpoints 0.0.1, official OpenAPI spec:
+  // https://huggingface.co/.well-known/openapi.json
   input: 'https://huggingface.co/.well-known/openapi.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

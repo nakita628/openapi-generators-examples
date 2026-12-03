@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// AWS WAF Regional 2016-11-28, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/waf-regional/2016-11-28/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/waf-regional/2016-11-28/openapi.yaml', schema: 'typebox', openapi: true })
+export default defineConfig({
+  // AWS WAF Regional 2016-11-28, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/waf-regional/2016-11-28/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/waf-regional/2016-11-28/openapi.yaml',
+  schema: 'typebox', openapi: true,
+})

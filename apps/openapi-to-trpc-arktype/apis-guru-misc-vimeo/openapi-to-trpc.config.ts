@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Vimeo 3.4, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/vimeo.com/3.4/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/vimeo.com/3.4/openapi.yaml', schema: 'arktype' })
+export default defineConfig({
+  // Vimeo 3.4, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/vimeo.com/3.4/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/vimeo.com/3.4/openapi.yaml',
+  schema: 'arktype',
+})

@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Adyen Checkout API 71, official OpenAPI spec:
-// https://github.com/Adyen/adyen-openapi/blob/7280e1fdc07c5a2464fe0b268f893df8afaa410c/json/CheckoutService-v71.json
 export default defineConfig({
+  // Adyen Checkout API 71, official OpenAPI spec:
+  // https://github.com/Adyen/adyen-openapi/blob/7280e1fdc07c5a2464fe0b268f893df8afaa410c/json/CheckoutService-v71.json
   input: 'https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/CheckoutService-v71.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

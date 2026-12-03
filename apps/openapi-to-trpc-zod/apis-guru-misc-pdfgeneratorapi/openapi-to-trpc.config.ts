@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// PDF Generator API 3.1.1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/pdfgeneratorapi.com/3.1.1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/pdfgeneratorapi.com/3.1.1/openapi.yaml', schema: 'zod' })
+export default defineConfig({
+  // PDF Generator API 3.1.1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/pdfgeneratorapi.com/3.1.1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/pdfgeneratorapi.com/3.1.1/openapi.yaml',
+  schema: 'zod',
+})

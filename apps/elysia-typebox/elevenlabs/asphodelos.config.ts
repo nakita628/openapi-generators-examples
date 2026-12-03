@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// ElevenLabs API Documentation 1.0, official OpenAPI spec:
-// https://api.elevenlabs.io/openapi.json
 export default defineConfig({
+  // ElevenLabs API Documentation 1.0, official OpenAPI spec:
+  // https://api.elevenlabs.io/openapi.json
   input: 'https://api.elevenlabs.io/openapi.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

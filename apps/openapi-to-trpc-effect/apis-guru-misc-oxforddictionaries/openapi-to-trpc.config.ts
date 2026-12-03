@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Oxford Dictionaries 1.11.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/oxforddictionaries.com/1.11.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/oxforddictionaries.com/1.11.0/openapi.yaml', schema: 'effect' })
+export default defineConfig({
+  // Oxford Dictionaries 1.11.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/oxforddictionaries.com/1.11.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/oxforddictionaries.com/1.11.0/openapi.yaml',
+  schema: 'effect',
+})

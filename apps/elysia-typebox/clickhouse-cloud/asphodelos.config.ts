@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// OpenAPI spec for ClickHouse Cloud 1.0, official OpenAPI spec:
-// https://api.clickhouse.cloud/v1
 export default defineConfig({
+  // OpenAPI spec for ClickHouse Cloud 1.0, official OpenAPI spec:
+  // https://api.clickhouse.cloud/v1
   input: 'https://api.clickhouse.cloud/v1',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

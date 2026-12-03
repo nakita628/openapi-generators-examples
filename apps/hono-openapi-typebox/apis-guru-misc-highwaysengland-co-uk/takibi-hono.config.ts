@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Highways England API v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/highwaysengland.co.uk/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/highwaysengland.co.uk/v1/openapi.yaml', schema: 'typebox', openapi: true })
+export default defineConfig({
+  // Highways England API v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/highwaysengland.co.uk/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/highwaysengland.co.uk/v1/openapi.yaml',
+  schema: 'typebox', openapi: true,
+})

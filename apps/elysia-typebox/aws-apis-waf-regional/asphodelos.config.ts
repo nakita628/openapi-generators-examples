@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// AWS WAF Regional 2016-11-28, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/waf-regional/2016-11-28/openapi.yaml
 export default defineConfig({
+  // AWS WAF Regional 2016-11-28, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/waf-regional/2016-11-28/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/waf-regional/2016-11-28/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

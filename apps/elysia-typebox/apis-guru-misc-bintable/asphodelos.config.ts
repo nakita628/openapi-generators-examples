@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// BIN Lookup API 1.0.0-oas3, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/bintable.com/1.0.0-oas3/openapi.yaml
 export default defineConfig({
+  // BIN Lookup API 1.0.0-oas3, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/bintable.com/1.0.0-oas3/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/bintable.com/1.0.0-oas3/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

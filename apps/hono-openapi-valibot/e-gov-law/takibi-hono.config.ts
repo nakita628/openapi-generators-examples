@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// 法令API Version 2 2.1.139, official OpenAPI spec:
-// https://laws.e-gov.go.jp/api/2/swagger-ui/lawapi-v2.yaml
-export default defineConfig({ input: 'https://laws.e-gov.go.jp/api/2/swagger-ui/lawapi-v2.yaml', schema: 'valibot', openapi: true })
+export default defineConfig({
+  // 法令API Version 2 2.1.139, official OpenAPI spec:
+  // https://laws.e-gov.go.jp/api/2/swagger-ui/lawapi-v2.yaml
+  input: 'https://laws.e-gov.go.jp/api/2/swagger-ui/lawapi-v2.yaml',
+  schema: 'valibot', openapi: true,
+})

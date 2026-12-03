@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Notifications 1.0.0, official OpenAPI spec:
-// https://github.com/RocketChat/Rocket.Chat-Open-API/blob/f28b1e8f782837438914363186730ef4da0b5389/notifications.yaml
 export default defineConfig({
+  // Notifications 1.0.0, official OpenAPI spec:
+  // https://github.com/RocketChat/Rocket.Chat-Open-API/blob/f28b1e8f782837438914363186730ef4da0b5389/notifications.yaml
   input: 'https://raw.githubusercontent.com/RocketChat/Rocket.Chat-Open-API/main/notifications.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

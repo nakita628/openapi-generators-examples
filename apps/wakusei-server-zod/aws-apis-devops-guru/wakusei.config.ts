@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Amazon DevOps Guru 2020-12-01, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/devops-guru/2020-12-01/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/devops-guru/2020-12-01/openapi.yaml', output: '.', mode: 'server', schema: 'zod' })
+export default defineConfig({
+  // Amazon DevOps Guru 2020-12-01, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/devops-guru/2020-12-01/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/devops-guru/2020-12-01/openapi.yaml',
+  output: '.', mode: 'server', schema: 'zod',
+})

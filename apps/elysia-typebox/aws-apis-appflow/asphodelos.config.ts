@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Amazon Appflow 2020-08-23, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/appflow/2020-08-23/openapi.yaml
 export default defineConfig({
+  // Amazon Appflow 2020-08-23, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/appflow/2020-08-23/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/appflow/2020-08-23/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

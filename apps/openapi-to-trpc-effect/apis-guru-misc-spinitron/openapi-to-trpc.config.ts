@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Spinitron v2 API 1.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/spinitron.com/1.0.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/spinitron.com/1.0.0/openapi.yaml', schema: 'effect' })
+export default defineConfig({
+  // Spinitron v2 API 1.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/spinitron.com/1.0.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/spinitron.com/1.0.0/openapi.yaml',
+  schema: 'effect',
+})

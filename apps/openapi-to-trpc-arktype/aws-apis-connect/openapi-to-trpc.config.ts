@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Amazon Connect Service 2017-08-08, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/connect/2017-08-08/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/connect/2017-08-08/openapi.yaml', schema: 'arktype' })
+export default defineConfig({
+  // Amazon Connect Service 2017-08-08, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/connect/2017-08-08/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/connect/2017-08-08/openapi.yaml',
+  schema: 'arktype',
+})

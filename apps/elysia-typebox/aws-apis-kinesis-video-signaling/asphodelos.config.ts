@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Amazon Kinesis Video Signaling Channels 2019-12-04, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/kinesis-video-signaling/2019-12-04/openapi.yaml
 export default defineConfig({
+  // Amazon Kinesis Video Signaling Channels 2019-12-04, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/kinesis-video-signaling/2019-12-04/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/kinesis-video-signaling/2019-12-04/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

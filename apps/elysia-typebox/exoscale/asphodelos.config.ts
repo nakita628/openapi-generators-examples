@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Exoscale API 2.0.0, official OpenAPI spec:
-// https://openapi-v2.exoscale.com/source.json
 export default defineConfig({
+  // Exoscale API 2.0.0, official OpenAPI spec:
+  // https://openapi-v2.exoscale.com/source.json
   input: 'https://openapi-v2.exoscale.com/source.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Xero Accounting API 20.1.0, official OpenAPI spec:
-// https://github.com/XeroAPI/Xero-OpenAPI/blob/cad38324682120cf646043331583cd1e146e7d63/xero_accounting.yaml
 export default defineConfig({
+  // Xero Accounting API 20.1.0, official OpenAPI spec:
+  // https://github.com/XeroAPI/Xero-OpenAPI/blob/cad38324682120cf646043331583cd1e146e7d63/xero_accounting.yaml
   input: 'https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero_accounting.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

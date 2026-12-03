@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// bunq API 1.0, official OpenAPI spec:
-// https://github.com/bunq/doc/blob/da80428ebcb5473a37af49e1d95a63bfde4e2d65/swagger.json
 export default defineConfig({
+  // bunq API 1.0, official OpenAPI spec:
+  // https://github.com/bunq/doc/blob/da80428ebcb5473a37af49e1d95a63bfde4e2d65/swagger.json
   input: 'https://raw.githubusercontent.com/bunq/doc/master/swagger.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

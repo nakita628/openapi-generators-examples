@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Apigee Registry API v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/apigeeregistry/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/apigeeregistry/v1/openapi.yaml', output: '.', mode: 'contract', schema: 'arktype', template: { output: 'src/handlers' } })
+export default defineConfig({
+  // Apigee Registry API v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/apigeeregistry/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/apigeeregistry/v1/openapi.yaml',
+  output: '.', mode: 'contract', schema: 'arktype', template: { output: 'src/handlers' },
+})

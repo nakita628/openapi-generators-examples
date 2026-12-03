@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Dialogflow API v3beta1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/dialogflow/v3beta1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/dialogflow/v3beta1/openapi.yaml', schema: 'zod' })
+export default defineConfig({
+  // Dialogflow API v3beta1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/dialogflow/v3beta1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/dialogflow/v3beta1/openapi.yaml',
+  schema: 'zod',
+})

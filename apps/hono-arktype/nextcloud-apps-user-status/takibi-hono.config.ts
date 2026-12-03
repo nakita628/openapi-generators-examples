@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// user_status 0.0.1, official OpenAPI spec:
-// https://github.com/nextcloud/server/blob/8f0475f13a7cedd436314d93374b0b32a34de753/apps/user_status/openapi.json
-export default defineConfig({ input: 'https://raw.githubusercontent.com/nextcloud/server/master/apps/user_status/openapi.json', schema: 'arktype' })
+export default defineConfig({
+  // user_status 0.0.1, official OpenAPI spec:
+  // https://github.com/nextcloud/server/blob/8f0475f13a7cedd436314d93374b0b32a34de753/apps/user_status/openapi.json
+  input: 'https://raw.githubusercontent.com/nextcloud/server/master/apps/user_status/openapi.json',
+  schema: 'arktype',
+})

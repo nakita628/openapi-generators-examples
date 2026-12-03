@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// ThreatJammer.com User API 1.2.20, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/threatjammer.com/1.2.20/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/threatjammer.com/1.2.20/openapi.yaml', output: '.', mode: 'server', schema: 'zod' })
+export default defineConfig({
+  // ThreatJammer.com User API 1.2.20, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/threatjammer.com/1.2.20/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/threatjammer.com/1.2.20/openapi.yaml',
+  output: '.', mode: 'server', schema: 'zod',
+})

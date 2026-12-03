@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// AWSKendraFrontendService 2019-02-03, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/kendra/2019-02-03/openapi.yaml
 export default defineConfig({
+  // AWSKendraFrontendService 2019-02-03, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/kendra/2019-02-03/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/kendra/2019-02-03/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

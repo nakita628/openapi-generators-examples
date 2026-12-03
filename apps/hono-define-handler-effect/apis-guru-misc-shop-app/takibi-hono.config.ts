@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Shop v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/shop.app/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/shop.app/v1/openapi.yaml', schema: 'effect', defineHandler: { output: 'src/routes.ts', template: true } })
+export default defineConfig({
+  // Shop v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/shop.app/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/shop.app/v1/openapi.yaml',
+  schema: 'effect', defineHandler: { output: 'src/routes.ts', template: true },
+})

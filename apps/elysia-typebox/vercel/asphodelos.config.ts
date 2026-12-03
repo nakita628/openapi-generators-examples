@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Vercel API 0.0.1, official OpenAPI spec:
-// https://openapi.vercel.sh/
 export default defineConfig({
+  // Vercel API 0.0.1, official OpenAPI spec:
+  // https://openapi.vercel.sh/
   input: 'https://openapi.vercel.sh/',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

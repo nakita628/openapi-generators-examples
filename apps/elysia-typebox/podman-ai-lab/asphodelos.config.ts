@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Podman Desktop AI Lab API 0.0.1, official OpenAPI spec:
-// https://github.com/containers/podman-desktop-extension-ai-lab/blob/a2ae24752276adba33568961efe0069747cf1705/api/openapi.yaml
 export default defineConfig({
+  // Podman Desktop AI Lab API 0.0.1, official OpenAPI spec:
+  // https://github.com/containers/podman-desktop-extension-ai-lab/blob/a2ae24752276adba33568961efe0069747cf1705/api/openapi.yaml
   input: 'https://raw.githubusercontent.com/containers/podman-desktop-extension-ai-lab/main/api/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

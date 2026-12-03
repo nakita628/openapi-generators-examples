@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Loket.nl API V2, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/loket.nl/V2/openapi.yaml
 export default defineConfig({
+  // Loket.nl API V2, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/loket.nl/V2/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/loket.nl/V2/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

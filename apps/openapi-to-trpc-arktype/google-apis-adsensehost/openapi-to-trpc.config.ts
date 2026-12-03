@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// AdSense Host API v4.1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/adsensehost/v4.1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/adsensehost/v4.1/openapi.yaml', schema: 'arktype' })
+export default defineConfig({
+  // AdSense Host API v4.1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/adsensehost/v4.1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/adsensehost/v4.1/openapi.yaml',
+  schema: 'arktype',
+})

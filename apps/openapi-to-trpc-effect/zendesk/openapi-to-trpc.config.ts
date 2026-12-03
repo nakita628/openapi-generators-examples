@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Support API 2.0.0, official OpenAPI spec:
-// https://developer.zendesk.com/zendesk/oas.yaml
-export default defineConfig({ input: 'https://developer.zendesk.com/zendesk/oas.yaml', schema: 'effect' })
+export default defineConfig({
+  // Support API 2.0.0, official OpenAPI spec:
+  // https://developer.zendesk.com/zendesk/oas.yaml
+  input: 'https://developer.zendesk.com/zendesk/oas.yaml',
+  schema: 'effect',
+})

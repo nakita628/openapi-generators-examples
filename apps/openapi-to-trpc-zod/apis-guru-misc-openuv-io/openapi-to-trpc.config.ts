@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// OpenUV - Global Real-Time UV Index Forecast API v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/openuv.io/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/openuv.io/v1/openapi.yaml', schema: 'zod' })
+export default defineConfig({
+  // OpenUV - Global Real-Time UV Index Forecast API v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/openuv.io/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/openuv.io/v1/openapi.yaml',
+  schema: 'zod',
+})

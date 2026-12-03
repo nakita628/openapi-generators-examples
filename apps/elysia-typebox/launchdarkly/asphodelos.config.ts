@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// LaunchDarkly REST API 2.0, official OpenAPI spec:
-// https://app.launchdarkly.com/api/v2/openapi.json
 export default defineConfig({
+  // LaunchDarkly REST API 2.0, official OpenAPI spec:
+  // https://app.launchdarkly.com/api/v2/openapi.json
   input: 'https://app.launchdarkly.com/api/v2/openapi.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

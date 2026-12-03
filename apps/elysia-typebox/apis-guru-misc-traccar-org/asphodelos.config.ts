@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Traccar 5.6, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/traccar.org/5.6/openapi.yaml
 export default defineConfig({
+  // Traccar 5.6, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/traccar.org/5.6/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/traccar.org/5.6/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

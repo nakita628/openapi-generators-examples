@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// eDistrict Himachal Pradesh, Himachal Pradesh 3.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/apisetu.gov.in/edistricthp/3.0.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/edistricthp/3.0.0/openapi.yaml', schema: 'typebox', openapi: true })
+export default defineConfig({
+  // eDistrict Himachal Pradesh, Himachal Pradesh 3.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/apisetu.gov.in/edistricthp/3.0.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/edistricthp/3.0.0/openapi.yaml',
+  schema: 'typebox', openapi: true,
+})

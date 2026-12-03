@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// departureboard.io API 2.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/departureboard.io/2.0/openapi.yaml
 export default defineConfig({
+  // departureboard.io API 2.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/departureboard.io/2.0/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/departureboard.io/2.0/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

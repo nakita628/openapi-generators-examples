@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Amazon Import/Export Snowball 2016-06-30, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/snowball/2016-06-30/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/snowball/2016-06-30/openapi.yaml', schema: 'zod', openapi: true })
+export default defineConfig({
+  // Amazon Import/Export Snowball 2016-06-30, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/snowball/2016-06-30/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/snowball/2016-06-30/openapi.yaml',
+  schema: 'zod', openapi: true,
+})

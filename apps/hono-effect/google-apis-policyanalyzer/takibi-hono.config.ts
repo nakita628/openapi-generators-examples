@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Policy Analyzer API v1beta1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/policyanalyzer/v1beta1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/policyanalyzer/v1beta1/openapi.yaml', schema: 'effect' })
+export default defineConfig({
+  // Policy Analyzer API v1beta1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/policyanalyzer/v1beta1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/policyanalyzer/v1beta1/openapi.yaml',
+  schema: 'effect',
+})

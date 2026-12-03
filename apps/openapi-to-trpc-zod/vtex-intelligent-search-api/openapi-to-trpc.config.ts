@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Intelligent Search API 0.1.12, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/vtex.local/Intelligent-Search-API/0.1.12/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/vtex.local/Intelligent-Search-API/0.1.12/openapi.yaml', schema: 'zod' })
+export default defineConfig({
+  // Intelligent Search API 0.1.12, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/vtex.local/Intelligent-Search-API/0.1.12/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/vtex.local/Intelligent-Search-API/0.1.12/openapi.yaml',
+  schema: 'zod',
+})

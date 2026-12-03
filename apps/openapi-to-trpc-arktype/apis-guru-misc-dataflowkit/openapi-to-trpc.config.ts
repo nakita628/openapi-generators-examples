@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Dataflow Kit Web Scraper 1.3, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/dataflowkit.com/1.3/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/dataflowkit.com/1.3/openapi.yaml', schema: 'arktype' })
+export default defineConfig({
+  // Dataflow Kit Web Scraper 1.3, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/dataflowkit.com/1.3/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/dataflowkit.com/1.3/openapi.yaml',
+  schema: 'arktype',
+})

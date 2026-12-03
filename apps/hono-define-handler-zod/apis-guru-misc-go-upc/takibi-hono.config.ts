@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Go-UPC Barcode-Lookup API 1.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/go-upc.com/1.0.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/go-upc.com/1.0.0/openapi.yaml', schema: 'zod', defineHandler: { output: 'src/routes.ts', template: true } })
+export default defineConfig({
+  // Go-UPC Barcode-Lookup API 1.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/go-upc.com/1.0.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/go-upc.com/1.0.0/openapi.yaml',
+  schema: 'zod', defineHandler: { output: 'src/routes.ts', template: true },
+})

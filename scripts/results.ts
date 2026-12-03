@@ -19,7 +19,6 @@
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { apps, root, specs, type Generator } from './apps.ts'
-import { loadSources } from './sources.ts'
 
 export type Typecheck =
   | { errors: 0; stale?: true }
@@ -39,8 +38,36 @@ export type Entry = {
   issue?: string
 }
 
-/** spec → app → entry */
-export type Results = Record<string, Record<string, Entry>>
+/**
+ * Where a document was fetched from. Lives on the spec in results.json (`source`), next to the
+ * app entries. The URL itself is written in each app's config; this is the fingerprint `check` uses.
+ */
+export type SourceRecord = {
+  url: string
+  pinned?: string
+  title?: string
+  version?: string
+  openapi?: string
+  operations?: number
+  bytes?: number
+  added?: string
+  updated?: string
+  etag?: string
+  sha256?: string
+  canonical?: string
+  refs?: Record<string, { etag?: string; sha256: string; canonical?: string }>
+}
+
+export type SpecResults = Record<string, Entry> & { source?: SourceRecord }
+
+/** spec → app → entry, plus an optional `source` fingerprint */
+export type Results = Record<string, SpecResults>
+
+const isApp = (app: string): boolean => app !== 'source'
+
+export function eachApp(byApp: SpecResults): [string, Entry][] {
+  return Object.entries(byApp).filter(([app]) => isApp(app)) as [string, Entry][]
+}
 
 const resultsPath = join(root, 'docs', 'results.json')
 
@@ -180,7 +207,7 @@ function todo(only: string[]): void {
   }
   for (const [spec, byApp] of Object.entries(results)) {
     if (only.length && !only.includes(spec)) continue
-    for (const [app, e] of Object.entries(byApp)) {
+    for (const [app, e] of eachApp(byApp)) {
       const t = e.typecheck
       if (e.failed && !e.issue) console.log(`${app}\t${spec}\tgeneration failed without a cause`)
       else if (!e.generator) continue
@@ -198,7 +225,7 @@ function affected(refs: string[], stale: boolean): void {
   const installed = new Map<string, string>()
   const results = loadResults()
   for (const [spec, byApp] of Object.entries(results)) {
-    for (const [app, e] of Object.entries(byApp)) {
+    for (const [app, e] of eachApp(byApp)) {
       const hit = issuesOf(e.issue).filter((i) => wanted.has(i))
       if (!hit.length) continue
       const generator = apps[app]?.generator
@@ -216,9 +243,8 @@ const escape = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' ')
 
 function write(): void {
   const results = loadResults()
-  const sources = loadSources()
   const rows = Object.entries(results).flatMap(([spec, byApp]) =>
-    Object.entries(byApp).map(([app, e]) => ({ spec, app, e })),
+    eachApp(byApp).map(([app, e]) => ({ spec, app, e })),
   )
   const generated = rows.filter((r) => r.e.generator)
   const passing = generated.filter((r) => r.e.typecheck?.errors === 0 && !r.e.typecheck.stale)
@@ -236,7 +262,7 @@ function write(): void {
     .join(', ')
 
   const doc = (spec: string) => {
-    const s = sources[spec]
+    const s = results[spec]?.source
     return `[${spec}](${s?.pinned ?? s?.url ?? spec})`
   }
   const out: string[] = []
@@ -286,14 +312,16 @@ function write(): void {
   out.push('')
   writeFileSync(join(root, 'docs', 'typecheck.md'), out.join('\n'))
 
-  // README's Specs table, from openapi/sources.json.
+  // README's Specs table, from the source fingerprint stored next to each document.
   const readmePath = join(root, 'README.md')
   const readme = readFileSync(readmePath, 'utf8')
   const start = '<!-- specs:start -->'
   const end = '<!-- specs:end -->'
   if (readme.includes(start) && readme.includes(end)) {
     const table = ['| Spec | Document | Source | Added |', '| --- | --- | --- | --- |']
-    for (const [spec, s] of Object.entries(sources)) {
+    for (const [spec, byApp] of Object.entries(results)) {
+      const s = byApp.source
+      if (!s?.url) continue
       const title = s.title ? `${escape(s.title)}${s.version ? ` ${escape(s.version)}` : ''}` : ''
       const source = s.pinned ? `<${s.url}> ([pinned](${s.pinned}))` : `<${s.url}>`
       table.push(`| [${spec}](${s.pinned ?? s.url}) | ${title} | ${source} | ${s.added} |`)

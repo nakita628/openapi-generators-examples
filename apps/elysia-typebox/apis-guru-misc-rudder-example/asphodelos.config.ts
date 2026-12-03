@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Rudder API 16, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/rudder.example.local/16/openapi.yaml
 export default defineConfig({
+  // Rudder API 16, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/rudder.example.local/16/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/rudder.example.local/16/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

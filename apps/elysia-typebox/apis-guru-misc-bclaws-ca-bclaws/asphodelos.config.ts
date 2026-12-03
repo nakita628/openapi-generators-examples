@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// BC Laws 1.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/bclaws.ca/bclaws/1.0.0/openapi.yaml
 export default defineConfig({
+  // BC Laws 1.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/bclaws.ca/bclaws/1.0.0/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/bclaws.ca/bclaws/1.0.0/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

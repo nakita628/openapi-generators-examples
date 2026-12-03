@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// AWS Performance Insights 2018-02-27, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/pi/2018-02-27/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/pi/2018-02-27/openapi.yaml', output: '.', mode: 'server', schema: 'valibot' })
+export default defineConfig({
+  // AWS Performance Insights 2018-02-27, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/pi/2018-02-27/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/pi/2018-02-27/openapi.yaml',
+  output: '.', mode: 'server', schema: 'valibot',
+})

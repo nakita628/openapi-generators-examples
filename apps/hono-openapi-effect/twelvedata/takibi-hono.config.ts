@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Twelve Data API 0.0.1, official OpenAPI spec:
-// https://api.twelvedata.com/doc/swagger/openapi.json
-export default defineConfig({ input: 'https://api.twelvedata.com/doc/swagger/openapi.json', schema: 'effect', openapi: true })
+export default defineConfig({
+  // Twelve Data API 0.0.1, official OpenAPI spec:
+  // https://api.twelvedata.com/doc/swagger/openapi.json
+  input: 'https://api.twelvedata.com/doc/swagger/openapi.json',
+  schema: 'effect', openapi: true,
+})

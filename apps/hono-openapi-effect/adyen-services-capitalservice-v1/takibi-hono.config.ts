@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Capital API 1, official OpenAPI spec:
-// https://github.com/Adyen/adyen-openapi/blob/7280e1fdc07c5a2464fe0b268f893df8afaa410c/json/CapitalService-v1.json
-export default defineConfig({ input: 'https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/CapitalService-v1.json', schema: 'effect', openapi: true })
+export default defineConfig({
+  // Capital API 1, official OpenAPI spec:
+  // https://github.com/Adyen/adyen-openapi/blob/7280e1fdc07c5a2464fe0b268f893df8afaa410c/json/CapitalService-v1.json
+  input: 'https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/CapitalService-v1.json',
+  schema: 'effect', openapi: true,
+})

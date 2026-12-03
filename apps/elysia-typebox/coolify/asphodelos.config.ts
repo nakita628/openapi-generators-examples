@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Coolify 0.1, official OpenAPI spec:
-// https://raw.githubusercontent.com/coollabsio/coolify/v4.x/openapi.yaml
 export default defineConfig({
+  // Coolify 0.1, official OpenAPI spec:
+  // https://raw.githubusercontent.com/coollabsio/coolify/v4.x/openapi.yaml
   input: 'https://raw.githubusercontent.com/coollabsio/coolify/v4.x/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

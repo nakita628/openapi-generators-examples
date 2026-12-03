@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Supabase Auth REST API latest, official OpenAPI spec:
-// https://github.com/supabase/auth/blob/0725a1d90cd9fbbb2a26f3baf18afd400a436f66/openapi.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/supabase/auth/master/openapi.yaml', output: '.', mode: 'server', schema: 'zod' })
+export default defineConfig({
+  // Supabase Auth REST API latest, official OpenAPI spec:
+  // https://github.com/supabase/auth/blob/0725a1d90cd9fbbb2a26f3baf18afd400a436f66/openapi.yaml
+  input: 'https://raw.githubusercontent.com/supabase/auth/master/openapi.yaml',
+  output: '.', mode: 'server', schema: 'zod',
+})

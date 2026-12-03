@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// obono RKSV API 1.4.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/obono.at/1.4.0.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/obono.at/1.4.0.0/openapi.yaml', schema: 'effect' })
+export default defineConfig({
+  // obono RKSV API 1.4.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/obono.at/1.4.0.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/obono.at/1.4.0.0/openapi.yaml',
+  schema: 'effect',
+})

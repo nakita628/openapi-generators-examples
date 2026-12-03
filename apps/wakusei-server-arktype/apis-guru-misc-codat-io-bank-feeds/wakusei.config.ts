@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Bank Feeds API 2.1.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/codat.io/bank-feeds/2.1.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/codat.io/bank-feeds/2.1.0/openapi.yaml', output: '.', mode: 'server', schema: 'arktype' })
+export default defineConfig({
+  // Bank Feeds API 2.1.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/codat.io/bank-feeds/2.1.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/codat.io/bank-feeds/2.1.0/openapi.yaml',
+  output: '.', mode: 'server', schema: 'arktype',
+})
