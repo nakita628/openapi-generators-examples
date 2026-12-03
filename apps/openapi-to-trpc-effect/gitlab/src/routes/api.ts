@@ -361,7 +361,14 @@ import {
   APIEntitiesWikiAttachmentSchema,
   APIEntitiesWikiPageBasicSchema,
   APIEntitiesWikiPageSchema,
+  APIEntitiesWorkItemBasicSchema,
   APIEntitiesWorkItemSchema,
+  APIEntitiesWorkItemsEmailParticipantSchema,
+  APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema,
+  APIEntitiesWorkItemsFeaturesFeatureFlagSchema,
+  APIEntitiesWorkItemsFeaturesRelatedBranchSchema,
+  APIEntitiesWorkItemsLinkedResourceSchema,
+  APIEntitiesWorkItemsLinkedWorkItemSchema,
   APIVsCodeSettingsEntitiesVsCodeManifestSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingReferenceSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingSchema,
@@ -1297,6 +1304,12 @@ export const apiRouter = t.router({
           channel_keys: Schema.optionalKey(
             Schema.NullOr(Schema.Array(Schema.String)).annotate({
               description: 'Live channel membership of the checkpoint.',
+            }),
+          ),
+          consumed_message_ids: Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.String)).annotate({
+              description:
+                'The `correlation_id` values of the mailbox messages that this checkpoint contains, at most 100. The checkpoint is stored only if each one is a `queued` or `consumed` mailbox message of the workflow.',
             }),
           ),
           channel_blobs: Schema.optionalKey(
@@ -7025,6 +7038,93 @@ export const apiRouter = t.router({
         }),
       ),
     )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlags: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemsFeaturesFeatureFlagSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlags: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemsFeaturesFeatureFlagSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidFeatureFlags: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemsFeaturesFeatureFlagSchema)))
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -16208,6 +16308,5122 @@ export const apiRouter = t.router({
       ),
     )
     .output(Schema.toStandardSchemaV1(APIEntitiesWikiAttachmentSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipants: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          fields: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemsEmailParticipantSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipants: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          fields: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemsEmailParticipantSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidEmailParticipants: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          fields: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemsEmailParticipantSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesNoteSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          body: Schema.NullOr(Schema.String).annotate({ description: 'The content of a note' }),
+          created_at: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({ description: 'The creation date of the note' }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          note_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          note_id: Schema.Number.check(Schema.isInt()),
+          body: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({
+              description:
+                'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+            }),
+          ),
+          resolved: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description:
+                'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          note_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesNoteSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          body: Schema.NullOr(Schema.String).annotate({ description: 'The content of a note' }),
+          created_at: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({ description: 'The creation date of the note' }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          note_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          note_id: Schema.Number.check(Schema.isInt()),
+          body: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({
+              description:
+                'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+            }),
+          ),
+          resolved: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description:
+                'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          note_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesNoteSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          body: Schema.NullOr(Schema.String).annotate({ description: 'The content of a note' }),
+          created_at: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({ description: 'The creation date of the note' }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          note_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          note_id: Schema.Number.check(Schema.isInt()),
+          body: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({
+              description:
+                'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+            }),
+          ),
+          resolved: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description:
+                'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          note_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          sort: Schema.NullOr(Schema.Literals(['asc', 'desc'])).pipe(
+            Schema.withDecodingDefault(Effect.succeed('asc')),
+          ),
+          activity_filter: Schema.NullOr(
+            Schema.Literals(['all_notes', 'only_comments', 'only_activity']),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed('all_notes'))),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesDiscussionSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          body: Schema.NullOr(Schema.String).annotate({ description: 'The content of a note' }),
+          internal: Schema.optionalKey(
+            Schema.NullOr(Schema.Boolean).annotate({
+              description: 'Internal note flag, default is false',
+            }),
+          ),
+          created_at: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({ description: 'The creation date of the note' }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesDiscussionSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesDiscussionSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          resolved: Schema.NullOr(Schema.Boolean).annotate({
+            description: 'Mark discussion resolved/unresolved',
+          }),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesDiscussionSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          sort: Schema.NullOr(Schema.Literals(['asc', 'desc'])).pipe(
+            Schema.withDecodingDefault(Effect.succeed('asc')),
+          ),
+          activity_filter: Schema.NullOr(
+            Schema.Literals(['all_notes', 'only_comments', 'only_activity']),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed('all_notes'))),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesDiscussionSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          body: Schema.NullOr(Schema.String).annotate({ description: 'The content of a note' }),
+          internal: Schema.optionalKey(
+            Schema.NullOr(Schema.Boolean).annotate({
+              description: 'Internal note flag, default is false',
+            }),
+          ),
+          created_at: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({ description: 'The creation date of the note' }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesDiscussionSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesDiscussionSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          resolved: Schema.NullOr(Schema.Boolean).annotate({
+            description: 'Mark discussion resolved/unresolved',
+          }),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesDiscussionSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          sort: Schema.NullOr(Schema.Literals(['asc', 'desc'])).pipe(
+            Schema.withDecodingDefault(Effect.succeed('asc')),
+          ),
+          activity_filter: Schema.NullOr(
+            Schema.Literals(['all_notes', 'only_comments', 'only_activity']),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed('all_notes'))),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesDiscussionSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          body: Schema.NullOr(Schema.String).annotate({ description: 'The content of a note' }),
+          internal: Schema.optionalKey(
+            Schema.NullOr(Schema.Boolean).annotate({
+              description: 'Internal note flag, default is false',
+            }),
+          ),
+          created_at: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({ description: 'The creation date of the note' }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesDiscussionSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesDiscussionSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          discussion_id: Schema.String,
+          resolved: Schema.NullOr(Schema.Boolean).annotate({
+            description: 'Mark discussion resolved/unresolved',
+          }),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesDiscussionSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          order_by: Schema.NullOr(Schema.Literals(['created_at', 'updated_at'])).pipe(
+            Schema.withDecodingDefault(Effect.succeed('created_at')),
+          ),
+          sort: Schema.NullOr(Schema.Literals(['asc', 'desc'])).pipe(
+            Schema.withDecodingDefault(Effect.succeed('asc')),
+          ),
+          activity_filter: Schema.NullOr(
+            Schema.Literals(['all_notes', 'only_comments', 'only_activity']),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed('all_notes'))),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesNoteSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          body: Schema.NullOr(Schema.String).annotate({ description: 'The content of a note' }),
+          internal: Schema.optionalKey(
+            Schema.NullOr(Schema.Boolean).annotate({
+              description: 'Internal note flag, default is false',
+            }),
+          ),
+          created_at: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({ description: 'The creation date of the note' }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          note_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          note_id: Schema.Number.check(Schema.isInt()),
+          body: Schema.String.check(
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+          ).annotate({ description: 'The content of a note' }),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          note_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          order_by: Schema.NullOr(Schema.Literals(['created_at', 'updated_at'])).pipe(
+            Schema.withDecodingDefault(Effect.succeed('created_at')),
+          ),
+          sort: Schema.NullOr(Schema.Literals(['asc', 'desc'])).pipe(
+            Schema.withDecodingDefault(Effect.succeed('asc')),
+          ),
+          activity_filter: Schema.NullOr(
+            Schema.Literals(['all_notes', 'only_comments', 'only_activity']),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed('all_notes'))),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesNoteSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          body: Schema.NullOr(Schema.String).annotate({ description: 'The content of a note' }),
+          internal: Schema.optionalKey(
+            Schema.NullOr(Schema.Boolean).annotate({
+              description: 'Internal note flag, default is false',
+            }),
+          ),
+          created_at: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({ description: 'The creation date of the note' }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          note_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          note_id: Schema.Number.check(Schema.isInt()),
+          body: Schema.String.check(
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+          ).annotate({ description: 'The content of a note' }),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          note_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          order_by: Schema.NullOr(Schema.Literals(['created_at', 'updated_at'])).pipe(
+            Schema.withDecodingDefault(Effect.succeed('created_at')),
+          ),
+          sort: Schema.NullOr(Schema.Literals(['asc', 'desc'])).pipe(
+            Schema.withDecodingDefault(Effect.succeed('asc')),
+          ),
+          activity_filter: Schema.NullOr(
+            Schema.Literals(['all_notes', 'only_comments', 'only_activity']),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed('all_notes'))),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesNoteSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          body: Schema.NullOr(Schema.String).annotate({ description: 'The content of a note' }),
+          internal: Schema.optionalKey(
+            Schema.NullOr(Schema.Boolean).annotate({
+              description: 'Internal note flag, default is false',
+            }),
+          ),
+          created_at: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({ description: 'The creation date of the note' }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          note_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          note_id: Schema.Number.check(Schema.isInt()),
+          body: Schema.String.check(
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+          ).annotate({ description: 'The content of a note' }),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          note_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodos: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          state: Schema.optionalKey(Schema.NullOr(Schema.Literals(['pending', 'done']))),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesTodoSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodos: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          state: Schema.optionalKey(Schema.NullOr(Schema.Literals(['pending', 'done']))),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesTodoSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodos: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          state: Schema.optionalKey(Schema.NullOr(Schema.Literals(['pending', 'done']))),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesTodoSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequests: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesMergeRequestBasicSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequests: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesMergeRequestBasicSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequests: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesMergeRequestBasicSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranches: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(
+      Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemsFeaturesRelatedBranchSchema)),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranches: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(
+      Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemsFeaturesRelatedBranchSchema)),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidRelatedBranches: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(
+      Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemsFeaturesRelatedBranchSchema)),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequests: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(
+      Schema.toStandardSchemaV1(
+        Schema.Array(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema),
+      ),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequests: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(
+      Schema.toStandardSchemaV1(
+        Schema.Array(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema),
+      ),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequests: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(
+      Schema.toStandardSchemaV1(
+        Schema.Array(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema),
+      ),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidAwardEmoji: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesAwardEmojiSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidAwardEmoji: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesAwardEmojiSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidAwardEmoji: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesAwardEmojiSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidLinkedResources: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemsLinkedResourceSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidLinkedResources: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemsLinkedResourceSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidLinkedResources: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemsLinkedResourceSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidLinkedItems: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          fields: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          features: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          state: Schema.optionalKey(Schema.NullOr(Schema.Literals(['opened', 'closed']))),
+          link_type: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['relates_to', 'blocks', 'is_blocked_by'])),
+          ),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemsLinkedWorkItemSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidLinkedItems: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          fields: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          features: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          state: Schema.optionalKey(Schema.NullOr(Schema.Literals(['opened', 'closed']))),
+          link_type: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['relates_to', 'blocks', 'is_blocked_by'])),
+          ),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemsLinkedWorkItemSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidLinkedItems: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          fields: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          features: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          state: Schema.optionalKey(Schema.NullOr(Schema.Literals(['opened', 'closed']))),
+          link_type: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['relates_to', 'blocks', 'is_blocked_by'])),
+          ),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemsLinkedWorkItemSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidChildren: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          fields: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          features: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          state: Schema.optionalKey(Schema.NullOr(Schema.Literals(['opened', 'closed']))),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemBasicSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          child_id: Schema.Number.check(Schema.isInt()),
+          move_before_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              description:
+                'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+            }),
+          ),
+          move_after_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              description:
+                'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesWorkItemBasicSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          child_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesWorkItemBasicSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          child_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidChildren: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          fields: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          features: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          state: Schema.optionalKey(Schema.NullOr(Schema.Literals(['opened', 'closed']))),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemBasicSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          child_id: Schema.Number.check(Schema.isInt()),
+          move_before_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              description:
+                'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+            }),
+          ),
+          move_after_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              description:
+                'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesWorkItemBasicSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          child_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesWorkItemBasicSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          child_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidChildren: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          fields: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          features: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          state: Schema.optionalKey(Schema.NullOr(Schema.Literals(['opened', 'closed']))),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemBasicSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          child_id: Schema.Number.check(Schema.isInt()),
+          move_before_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              description:
+                'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+            }),
+          ),
+          move_after_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              description:
+                'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesWorkItemBasicSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          child_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesWorkItemBasicSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          child_id: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          fields: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          features: Schema.optionalKey(Schema.NullOr(Schema.String)),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesWorkItemBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchApiV4NamespacesIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          title: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({ description: 'Title of the work item.' }),
+          ),
+          confidential: Schema.optionalKey(
+            Schema.NullOr(Schema.Boolean).annotate({
+              description: 'Whether the work item is confidential.',
+            }),
+          ),
+          state_event: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['close', 'reopen'])).annotate({
+              description: 'Close or reopen the work item. Supported values: close, reopen.',
+            }),
+          ),
+          lock_version: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0),
+              Schema.isLessThanOrEqualTo(2147483647),
+            ).annotate({
+              description:
+                'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+            }),
+          ),
+          features: Schema.NullOr(
+            Schema.Struct({
+              description: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    description: Schema.NullOr(Schema.String).annotate({
+                      description: 'Description text for the work item.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for description feature.' }),
+              ),
+              assignees: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    assignee_ids: Schema.NullOr(
+                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                    ).annotate({
+                      description: 'IDs of users to assign to the work item. Maximum 30.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for assignees feature.' }),
+              ),
+              labels: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    add_label_ids: Schema.optionalKey(
+                      Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))).annotate({
+                        description: 'IDs of labels to add to the work item. Maximum 30.',
+                      }),
+                    ),
+                    remove_label_ids: Schema.optionalKey(
+                      Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))).annotate({
+                        description: 'IDs of labels to remove from the work item. Maximum 30.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for labels feature.' }),
+              ),
+              milestone: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    milestone_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'ID of the milestone to assign. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for milestone feature.' }),
+              ),
+              hierarchy: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    parent_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'ID of the parent work item. Null to remove the association.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for hierarchy feature.' }),
+              ),
+              start_and_due_date: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    start_date: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.isPattern(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ).annotate({ description: 'Start date for the work item.' }),
+                    ),
+                    due_date: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.isPattern(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ).annotate({ description: 'Due date for the work item.' }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for start and due date feature.' }),
+              ),
+              crm_contacts: Schema.NullOr(
+                Schema.Struct({
+                  contact_ids: Schema.NullOr(
+                    Schema.Array(Schema.Number.check(Schema.isInt())),
+                  ).annotate({ description: 'IDs of CRM contacts to set on the work item.' }),
+                  operation_mode: Schema.NullOr(Schema.Literals(['REPLACE', 'APPEND', 'REMOVE']))
+                    .pipe(Schema.withDecodingDefault(Effect.succeed('REPLACE')))
+                    .annotate({
+                      description:
+                        'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                    }),
+                }),
+              ).annotate({ description: 'Input for CRM contacts feature.' }),
+              notes: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    discussion_locked: Schema.NullOr(Schema.Boolean).annotate({
+                      description: 'Whether discussion is locked on the work item.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for notes feature.' }),
+              ),
+              notifications: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    subscribed: Schema.NullOr(Schema.Boolean).annotate({
+                      description: 'Desired state of the subscription.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for notifications feature.' }),
+              ),
+              current_user_todos: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    action: Schema.Literals(['mark_as_done', 'add']).annotate({
+                      description:
+                        'Action for the to-do update. Supported values: mark_as_done, add.',
+                    }),
+                    todo_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description:
+                          'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for current user todos feature.' }),
+              ),
+              award_emoji: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    action: Schema.Literals(['add', 'remove', 'toggle']).annotate({
+                      description:
+                        'Action for the award emoji update. Supported values: add, remove, toggle.',
+                    }),
+                    name: Schema.NullOr(Schema.String).annotate({
+                      description: 'Name of the emoji.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for award emoji feature.' }),
+              ),
+              time_tracking: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    time_estimate: Schema.optionalKey(
+                      Schema.NullOr(Schema.String).annotate({
+                        description: 'Time estimate in human readable format. For example: 1h 30m.',
+                      }),
+                    ),
+                    timelog: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.Struct({
+                          time_spent: Schema.NullOr(Schema.String).annotate({
+                            description:
+                              'Amount of time spent in human readable format. For example: 1h 30m.',
+                          }),
+                          spent_at: Schema.optionalKey(
+                            Schema.NullOr(
+                              Schema.String.check(
+                                Schema.isPattern(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                                ),
+                              ),
+                            ).annotate({
+                              description:
+                                'Timestamp of when the time was spent. Defaults to current timestamp.',
+                            }),
+                          ),
+                          summary: Schema.optionalKey(
+                            Schema.NullOr(Schema.String).annotate({
+                              description: 'Summary of how the time was spent.',
+                            }),
+                          ),
+                        }),
+                      ).annotate({ description: 'Timelog entry for time spent.' }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for time tracking feature.' }),
+              ),
+              color: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    color: Schema.NullOr(Schema.String).annotate({
+                      description: 'Color of the work item as a hex code (for example, "#e24329").',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for color feature. Premium and Ultimate only.' }),
+              ),
+              health_status: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    health_status: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.Literals(['on_track', 'needs_attention', 'at_risk']),
+                      ).annotate({
+                        description:
+                          'Health status. Values: on_track, needs_attention, or at_risk.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for health status feature. Ultimate only.' }),
+              ),
+              iteration: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    iteration_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description:
+                          'ID of the iteration to assign to the work item. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({
+                  description: 'Input for iteration feature. Premium and Ultimate only.',
+                }),
+              ),
+              weight: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    weight: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'Weight of the work item. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for weight feature. Premium and Ultimate only.' }),
+              ),
+              progress: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    current_value: Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                      description: 'Current progress value of the work item.',
+                    }),
+                    start_value: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'Start value of the work item.',
+                      }),
+                    ),
+                    end_value: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'End value of the work item.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for progress feature. Ultimate only.' }),
+              ),
+              verification_status: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    verification_status: Schema.Literals(['passed', 'failed']).annotate({
+                      description: 'Verification status of the work item.',
+                    }),
+                  }),
+                ).annotate({
+                  description: 'Input for verification status feature. Ultimate only.',
+                }),
+              ),
+              status: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    status_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description:
+                          'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for status feature. Premium and Ultimate only.' }),
+              ),
+              agent_plan: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    content: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length <= 131072, {
+                            expected: 'a string of at most 131072 characters',
+                          }),
+                        ),
+                      ).annotate({ description: 'Content of the agent plan.' }),
+                    ),
+                    readiness_score: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'Readiness score of the agent plan (0-100).',
+                      }),
+                    ),
+                    readiness_score_feedback: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length <= 131072, {
+                            expected: 'a string of at most 131072 characters',
+                          }),
+                        ),
+                      ).annotate({
+                        description: 'Markdown feedback explaining the readiness score.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for agent plan feature.' }),
+              ),
+              custom_fields: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Array(
+                    Schema.Struct({
+                      custom_field_id: Schema.optionalKey(
+                        Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                          description: 'Numeric ID of the custom field.',
+                        }),
+                      ),
+                      text_value: Schema.optionalKey(
+                        Schema.NullOr(Schema.String).annotate({
+                          description: 'Value for custom fields with text type.',
+                        }),
+                      ),
+                      number_value: Schema.optionalKey(
+                        Schema.NullOr(Schema.Number).annotate({
+                          description: 'Value for custom fields with number type.',
+                        }),
+                      ),
+                      date_value: Schema.optionalKey(
+                        Schema.NullOr(
+                          Schema.String.check(
+                            Schema.isPattern(
+                              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                            ),
+                          ),
+                        ).annotate({ description: 'Value for custom fields with date type.' }),
+                      ),
+                      selected_option_ids: Schema.optionalKey(
+                        Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))).annotate({
+                          description:
+                            'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                        }),
+                      ),
+                    }),
+                  ),
+                ).annotate({
+                  description:
+                    'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                }),
+              ),
+            }),
+          ).annotate({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          }),
+          fields: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({
+              description:
+                'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesWorkItemBasicSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          fields: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          features: Schema.optionalKey(Schema.NullOr(Schema.String)),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesWorkItemBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchApiV4ProjectsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          title: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({ description: 'Title of the work item.' }),
+          ),
+          confidential: Schema.optionalKey(
+            Schema.NullOr(Schema.Boolean).annotate({
+              description: 'Whether the work item is confidential.',
+            }),
+          ),
+          state_event: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['close', 'reopen'])).annotate({
+              description: 'Close or reopen the work item. Supported values: close, reopen.',
+            }),
+          ),
+          lock_version: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0),
+              Schema.isLessThanOrEqualTo(2147483647),
+            ).annotate({
+              description:
+                'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+            }),
+          ),
+          features: Schema.NullOr(
+            Schema.Struct({
+              description: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    description: Schema.NullOr(Schema.String).annotate({
+                      description: 'Description text for the work item.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for description feature.' }),
+              ),
+              assignees: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    assignee_ids: Schema.NullOr(
+                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                    ).annotate({
+                      description: 'IDs of users to assign to the work item. Maximum 30.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for assignees feature.' }),
+              ),
+              labels: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    add_label_ids: Schema.optionalKey(
+                      Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))).annotate({
+                        description: 'IDs of labels to add to the work item. Maximum 30.',
+                      }),
+                    ),
+                    remove_label_ids: Schema.optionalKey(
+                      Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))).annotate({
+                        description: 'IDs of labels to remove from the work item. Maximum 30.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for labels feature.' }),
+              ),
+              milestone: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    milestone_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'ID of the milestone to assign. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for milestone feature.' }),
+              ),
+              hierarchy: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    parent_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'ID of the parent work item. Null to remove the association.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for hierarchy feature.' }),
+              ),
+              start_and_due_date: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    start_date: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.isPattern(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ).annotate({ description: 'Start date for the work item.' }),
+                    ),
+                    due_date: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.isPattern(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ).annotate({ description: 'Due date for the work item.' }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for start and due date feature.' }),
+              ),
+              crm_contacts: Schema.NullOr(
+                Schema.Struct({
+                  contact_ids: Schema.NullOr(
+                    Schema.Array(Schema.Number.check(Schema.isInt())),
+                  ).annotate({ description: 'IDs of CRM contacts to set on the work item.' }),
+                  operation_mode: Schema.NullOr(Schema.Literals(['REPLACE', 'APPEND', 'REMOVE']))
+                    .pipe(Schema.withDecodingDefault(Effect.succeed('REPLACE')))
+                    .annotate({
+                      description:
+                        'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                    }),
+                }),
+              ).annotate({ description: 'Input for CRM contacts feature.' }),
+              notes: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    discussion_locked: Schema.NullOr(Schema.Boolean).annotate({
+                      description: 'Whether discussion is locked on the work item.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for notes feature.' }),
+              ),
+              notifications: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    subscribed: Schema.NullOr(Schema.Boolean).annotate({
+                      description: 'Desired state of the subscription.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for notifications feature.' }),
+              ),
+              current_user_todos: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    action: Schema.Literals(['mark_as_done', 'add']).annotate({
+                      description:
+                        'Action for the to-do update. Supported values: mark_as_done, add.',
+                    }),
+                    todo_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description:
+                          'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for current user todos feature.' }),
+              ),
+              award_emoji: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    action: Schema.Literals(['add', 'remove', 'toggle']).annotate({
+                      description:
+                        'Action for the award emoji update. Supported values: add, remove, toggle.',
+                    }),
+                    name: Schema.NullOr(Schema.String).annotate({
+                      description: 'Name of the emoji.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for award emoji feature.' }),
+              ),
+              time_tracking: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    time_estimate: Schema.optionalKey(
+                      Schema.NullOr(Schema.String).annotate({
+                        description: 'Time estimate in human readable format. For example: 1h 30m.',
+                      }),
+                    ),
+                    timelog: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.Struct({
+                          time_spent: Schema.NullOr(Schema.String).annotate({
+                            description:
+                              'Amount of time spent in human readable format. For example: 1h 30m.',
+                          }),
+                          spent_at: Schema.optionalKey(
+                            Schema.NullOr(
+                              Schema.String.check(
+                                Schema.isPattern(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                                ),
+                              ),
+                            ).annotate({
+                              description:
+                                'Timestamp of when the time was spent. Defaults to current timestamp.',
+                            }),
+                          ),
+                          summary: Schema.optionalKey(
+                            Schema.NullOr(Schema.String).annotate({
+                              description: 'Summary of how the time was spent.',
+                            }),
+                          ),
+                        }),
+                      ).annotate({ description: 'Timelog entry for time spent.' }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for time tracking feature.' }),
+              ),
+              color: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    color: Schema.NullOr(Schema.String).annotate({
+                      description: 'Color of the work item as a hex code (for example, "#e24329").',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for color feature. Premium and Ultimate only.' }),
+              ),
+              health_status: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    health_status: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.Literals(['on_track', 'needs_attention', 'at_risk']),
+                      ).annotate({
+                        description:
+                          'Health status. Values: on_track, needs_attention, or at_risk.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for health status feature. Ultimate only.' }),
+              ),
+              iteration: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    iteration_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description:
+                          'ID of the iteration to assign to the work item. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({
+                  description: 'Input for iteration feature. Premium and Ultimate only.',
+                }),
+              ),
+              weight: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    weight: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'Weight of the work item. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for weight feature. Premium and Ultimate only.' }),
+              ),
+              progress: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    current_value: Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                      description: 'Current progress value of the work item.',
+                    }),
+                    start_value: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'Start value of the work item.',
+                      }),
+                    ),
+                    end_value: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'End value of the work item.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for progress feature. Ultimate only.' }),
+              ),
+              verification_status: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    verification_status: Schema.Literals(['passed', 'failed']).annotate({
+                      description: 'Verification status of the work item.',
+                    }),
+                  }),
+                ).annotate({
+                  description: 'Input for verification status feature. Ultimate only.',
+                }),
+              ),
+              status: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    status_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description:
+                          'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for status feature. Premium and Ultimate only.' }),
+              ),
+              agent_plan: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    content: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length <= 131072, {
+                            expected: 'a string of at most 131072 characters',
+                          }),
+                        ),
+                      ).annotate({ description: 'Content of the agent plan.' }),
+                    ),
+                    readiness_score: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'Readiness score of the agent plan (0-100).',
+                      }),
+                    ),
+                    readiness_score_feedback: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length <= 131072, {
+                            expected: 'a string of at most 131072 characters',
+                          }),
+                        ),
+                      ).annotate({
+                        description: 'Markdown feedback explaining the readiness score.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for agent plan feature.' }),
+              ),
+              custom_fields: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Array(
+                    Schema.Struct({
+                      custom_field_id: Schema.optionalKey(
+                        Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                          description: 'Numeric ID of the custom field.',
+                        }),
+                      ),
+                      text_value: Schema.optionalKey(
+                        Schema.NullOr(Schema.String).annotate({
+                          description: 'Value for custom fields with text type.',
+                        }),
+                      ),
+                      number_value: Schema.optionalKey(
+                        Schema.NullOr(Schema.Number).annotate({
+                          description: 'Value for custom fields with number type.',
+                        }),
+                      ),
+                      date_value: Schema.optionalKey(
+                        Schema.NullOr(
+                          Schema.String.check(
+                            Schema.isPattern(
+                              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                            ),
+                          ),
+                        ).annotate({ description: 'Value for custom fields with date type.' }),
+                      ),
+                      selected_option_ids: Schema.optionalKey(
+                        Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))).annotate({
+                          description:
+                            'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                        }),
+                      ),
+                    }),
+                  ),
+                ).annotate({
+                  description:
+                    'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                }),
+              ),
+            }),
+          ).annotate({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          }),
+          fields: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({
+              description:
+                'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesWorkItemBasicSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          fields: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          features: Schema.optionalKey(Schema.NullOr(Schema.String)),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesWorkItemBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4GroupsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchApiV4GroupsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          work_item_iid: Schema.Number.check(Schema.isInt()),
+          title: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({ description: 'Title of the work item.' }),
+          ),
+          confidential: Schema.optionalKey(
+            Schema.NullOr(Schema.Boolean).annotate({
+              description: 'Whether the work item is confidential.',
+            }),
+          ),
+          state_event: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['close', 'reopen'])).annotate({
+              description: 'Close or reopen the work item. Supported values: close, reopen.',
+            }),
+          ),
+          lock_version: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0),
+              Schema.isLessThanOrEqualTo(2147483647),
+            ).annotate({
+              description:
+                'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+            }),
+          ),
+          features: Schema.NullOr(
+            Schema.Struct({
+              description: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    description: Schema.NullOr(Schema.String).annotate({
+                      description: 'Description text for the work item.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for description feature.' }),
+              ),
+              assignees: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    assignee_ids: Schema.NullOr(
+                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                    ).annotate({
+                      description: 'IDs of users to assign to the work item. Maximum 30.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for assignees feature.' }),
+              ),
+              labels: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    add_label_ids: Schema.optionalKey(
+                      Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))).annotate({
+                        description: 'IDs of labels to add to the work item. Maximum 30.',
+                      }),
+                    ),
+                    remove_label_ids: Schema.optionalKey(
+                      Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))).annotate({
+                        description: 'IDs of labels to remove from the work item. Maximum 30.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for labels feature.' }),
+              ),
+              milestone: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    milestone_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'ID of the milestone to assign. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for milestone feature.' }),
+              ),
+              hierarchy: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    parent_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'ID of the parent work item. Null to remove the association.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for hierarchy feature.' }),
+              ),
+              start_and_due_date: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    start_date: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.isPattern(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ).annotate({ description: 'Start date for the work item.' }),
+                    ),
+                    due_date: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.isPattern(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ).annotate({ description: 'Due date for the work item.' }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for start and due date feature.' }),
+              ),
+              crm_contacts: Schema.NullOr(
+                Schema.Struct({
+                  contact_ids: Schema.NullOr(
+                    Schema.Array(Schema.Number.check(Schema.isInt())),
+                  ).annotate({ description: 'IDs of CRM contacts to set on the work item.' }),
+                  operation_mode: Schema.NullOr(Schema.Literals(['REPLACE', 'APPEND', 'REMOVE']))
+                    .pipe(Schema.withDecodingDefault(Effect.succeed('REPLACE')))
+                    .annotate({
+                      description:
+                        'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                    }),
+                }),
+              ).annotate({ description: 'Input for CRM contacts feature.' }),
+              notes: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    discussion_locked: Schema.NullOr(Schema.Boolean).annotate({
+                      description: 'Whether discussion is locked on the work item.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for notes feature.' }),
+              ),
+              notifications: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    subscribed: Schema.NullOr(Schema.Boolean).annotate({
+                      description: 'Desired state of the subscription.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for notifications feature.' }),
+              ),
+              current_user_todos: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    action: Schema.Literals(['mark_as_done', 'add']).annotate({
+                      description:
+                        'Action for the to-do update. Supported values: mark_as_done, add.',
+                    }),
+                    todo_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description:
+                          'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for current user todos feature.' }),
+              ),
+              award_emoji: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    action: Schema.Literals(['add', 'remove', 'toggle']).annotate({
+                      description:
+                        'Action for the award emoji update. Supported values: add, remove, toggle.',
+                    }),
+                    name: Schema.NullOr(Schema.String).annotate({
+                      description: 'Name of the emoji.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for award emoji feature.' }),
+              ),
+              time_tracking: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    time_estimate: Schema.optionalKey(
+                      Schema.NullOr(Schema.String).annotate({
+                        description: 'Time estimate in human readable format. For example: 1h 30m.',
+                      }),
+                    ),
+                    timelog: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.Struct({
+                          time_spent: Schema.NullOr(Schema.String).annotate({
+                            description:
+                              'Amount of time spent in human readable format. For example: 1h 30m.',
+                          }),
+                          spent_at: Schema.optionalKey(
+                            Schema.NullOr(
+                              Schema.String.check(
+                                Schema.isPattern(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                                ),
+                              ),
+                            ).annotate({
+                              description:
+                                'Timestamp of when the time was spent. Defaults to current timestamp.',
+                            }),
+                          ),
+                          summary: Schema.optionalKey(
+                            Schema.NullOr(Schema.String).annotate({
+                              description: 'Summary of how the time was spent.',
+                            }),
+                          ),
+                        }),
+                      ).annotate({ description: 'Timelog entry for time spent.' }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for time tracking feature.' }),
+              ),
+              color: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    color: Schema.NullOr(Schema.String).annotate({
+                      description: 'Color of the work item as a hex code (for example, "#e24329").',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for color feature. Premium and Ultimate only.' }),
+              ),
+              health_status: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    health_status: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.Literals(['on_track', 'needs_attention', 'at_risk']),
+                      ).annotate({
+                        description:
+                          'Health status. Values: on_track, needs_attention, or at_risk.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for health status feature. Ultimate only.' }),
+              ),
+              iteration: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    iteration_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description:
+                          'ID of the iteration to assign to the work item. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({
+                  description: 'Input for iteration feature. Premium and Ultimate only.',
+                }),
+              ),
+              weight: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    weight: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'Weight of the work item. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for weight feature. Premium and Ultimate only.' }),
+              ),
+              progress: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    current_value: Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                      description: 'Current progress value of the work item.',
+                    }),
+                    start_value: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'Start value of the work item.',
+                      }),
+                    ),
+                    end_value: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'End value of the work item.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for progress feature. Ultimate only.' }),
+              ),
+              verification_status: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    verification_status: Schema.Literals(['passed', 'failed']).annotate({
+                      description: 'Verification status of the work item.',
+                    }),
+                  }),
+                ).annotate({
+                  description: 'Input for verification status feature. Ultimate only.',
+                }),
+              ),
+              status: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    status_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description:
+                          'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for status feature. Premium and Ultimate only.' }),
+              ),
+              agent_plan: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    content: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length <= 131072, {
+                            expected: 'a string of at most 131072 characters',
+                          }),
+                        ),
+                      ).annotate({ description: 'Content of the agent plan.' }),
+                    ),
+                    readiness_score: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'Readiness score of the agent plan (0-100).',
+                      }),
+                    ),
+                    readiness_score_feedback: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length <= 131072, {
+                            expected: 'a string of at most 131072 characters',
+                          }),
+                        ),
+                      ).annotate({
+                        description: 'Markdown feedback explaining the readiness score.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for agent plan feature.' }),
+              ),
+              custom_fields: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Array(
+                    Schema.Struct({
+                      custom_field_id: Schema.optionalKey(
+                        Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                          description: 'Numeric ID of the custom field.',
+                        }),
+                      ),
+                      text_value: Schema.optionalKey(
+                        Schema.NullOr(Schema.String).annotate({
+                          description: 'Value for custom fields with text type.',
+                        }),
+                      ),
+                      number_value: Schema.optionalKey(
+                        Schema.NullOr(Schema.Number).annotate({
+                          description: 'Value for custom fields with number type.',
+                        }),
+                      ),
+                      date_value: Schema.optionalKey(
+                        Schema.NullOr(
+                          Schema.String.check(
+                            Schema.isPattern(
+                              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                            ),
+                          ),
+                        ).annotate({ description: 'Value for custom fields with date type.' }),
+                      ),
+                      selected_option_ids: Schema.optionalKey(
+                        Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))).annotate({
+                          description:
+                            'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                        }),
+                      ),
+                    }),
+                  ),
+                ).annotate({
+                  description:
+                    'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                }),
+              ),
+            }),
+          ).annotate({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          }),
+          fields: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({
+              description:
+                'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesWorkItemBasicSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItems: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+          ids: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt())))),
+          iids: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          state: Schema.optionalKey(Schema.NullOr(Schema.Literals(['opened', 'closed', 'all']))),
+          work_item_type_ids: Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          work_item_type_names: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          author_username: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          assignee_usernames: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          assignee_wildcard_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['None', 'Any', 'Me'])),
+          ),
+          label_name: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          milestone_title: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          milestone_wildcard_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['None', 'Any', 'Upcoming', 'Started'])),
+          ),
+          my_reaction_emoji: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          created_before: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          created_after: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          updated_before: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          updated_after: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          closed_before: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          closed_after: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          due_before: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          due_after: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          relative_date_filters: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'relative_date_filters[created_after]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[created_after][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[created_after][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[created_before]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[created_before][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[created_before][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[updated_after]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[updated_after][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[updated_after][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[updated_before]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[updated_before][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[updated_before][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[closed_after]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[closed_after][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[closed_after][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[closed_before]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[closed_before][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[closed_before][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[due_after]': Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'relative_date_filters[due_after][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[due_after][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[due_before]': Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'relative_date_filters[due_before][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[due_before][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          search: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          in: Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Literals(['title', 'description']))),
+          ),
+          timeframe: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'timeframe[start]': Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              ),
+            ),
+          ),
+          'timeframe[end]': Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              ),
+            ),
+          ),
+          confidential: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
+          subscribed: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['explicitly_subscribed', 'explicitly_unsubscribed'])),
+          ),
+          parent_ids: Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          parent_wildcard_id: Schema.optionalKey(Schema.NullOr(Schema.Literals(['None', 'Any']))),
+          include_descendant_work_items: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
+          release_tag: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          release_tag_wildcard_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['None', 'Any'])),
+          ),
+          crm_contact_id: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          crm_organization_id: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          not: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'not[assignee_usernames]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'not[author_username]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'not[label_name]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'not[milestone_title]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'not[milestone_wildcard_id]': Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['Started', 'Upcoming'])),
+          ),
+          'not[my_reaction_emoji]': Schema.optionalKey(Schema.NullOr(Schema.String)),
+          'not[parent_ids]': Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          'not[release_tag]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'not[work_item_type_ids]': Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          'not[work_item_type_names]': Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.String)),
+          ),
+          'not[iteration_id]': Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())),
+          ),
+          'not[iteration_wildcard_id]': Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['None', 'Any', 'Current'])),
+          ),
+          'not[health_status_filter]': Schema.optionalKey(
+            Schema.NullOr(
+              Schema.Array(Schema.Literals(['on_track', 'needs_attention', 'at_risk'])),
+            ),
+          ),
+          'not[weight]': Schema.optionalKey(Schema.NullOr(Schema.String)),
+          or: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'or[assignee_usernames]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'or[author_usernames]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'or[label_names]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          iteration_id: Schema.optionalKey(Schema.NullOr(Schema.Number.check(Schema.isInt()))),
+          iteration_wildcard_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['None', 'Any', 'Current'])),
+          ),
+          iteration_cadence_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          health_status_filter: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.Array(
+                Schema.Literals(['none', 'any', 'on_track', 'needs_attention', 'at_risk']),
+              ),
+            ),
+          ),
+          weight: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          weight_wildcard_id: Schema.optionalKey(Schema.NullOr(Schema.Literals(['None', 'Any']))),
+          custom_field: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.Unknown))),
+          'custom_field[custom_field_id]': Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())),
+          ),
+          'custom_field[custom_field_name]': Schema.optionalKey(Schema.NullOr(Schema.String)),
+          'custom_field[selected_option_ids]': Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          'custom_field[selected_option_values]': Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.String)),
+          ),
+          status: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'status[id]': Schema.optionalKey(Schema.NullOr(Schema.Number.check(Schema.isInt()))),
+          'status[name]': Schema.optionalKey(Schema.NullOr(Schema.String)),
+          verification_status_widget: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'verification_status_widget[verification_status]': Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['passed', 'failed', 'missing'])),
+          ),
+          order_by: Schema.NullOr(
+            Schema.Literals([
+              'closed_at',
+              'escalation_status',
+              'popularity',
+              'priority',
+              'relative_position',
+              'severity',
+              'updated_at',
+              'created_at',
+              'title',
+              'health_status',
+              'label_priority',
+              'blocking_issues',
+              'milestone_due',
+              'start_date',
+              'due_date',
+              'weight',
+              'status',
+            ]),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed('created_at'))),
+          sort: Schema.NullOr(Schema.Literals(['asc', 'desc'])).pipe(
+            Schema.withDecodingDefault(Effect.succeed('desc')),
+          ),
+          fields: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          features: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          include_ancestors: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
+          include_descendants: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
+          include_archived: Schema.NullOr(Schema.Boolean).pipe(
+            Schema.withDecodingDefault(Effect.succeed(false)),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemBasicSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItems: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          title: Schema.NullOr(Schema.String).annotate({ description: 'Title of the work item.' }),
+          work_item_type_name: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.Literals([
+                'issue',
+                'incident',
+                'test_case',
+                'requirement',
+                'task',
+                'objective',
+                'key_result',
+                'epic',
+                'ticket',
+              ]),
+            ).annotate({
+              description:
+                'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+            }),
+          ),
+          work_item_type_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              description:
+                'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+            }),
+          ),
+          confidential: Schema.optionalKey(
+            Schema.NullOr(Schema.Boolean).annotate({
+              description: 'Whether the work item is confidential.',
+            }),
+          ),
+          created_at: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ).annotate({
+              description:
+                'Timestamp for the creation. Available only for admins and project owners.',
+            }),
+          ),
+          features: Schema.NullOr(
+            Schema.Struct({
+              description: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    description: Schema.NullOr(Schema.String).annotate({
+                      description: 'Description text for the work item.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for description feature.' }),
+              ),
+              assignees: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    assignee_ids: Schema.NullOr(
+                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                    ).annotate({
+                      description: 'IDs of users to assign to the work item. Maximum 30.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for assignees feature.' }),
+              ),
+              labels: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    label_ids: Schema.NullOr(
+                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                    ).annotate({
+                      description: 'IDs of labels to add to the work item. Maximum 30.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for labels feature.' }),
+              ),
+              milestone: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    milestone_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'ID of the milestone to assign. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for milestone feature.' }),
+              ),
+              hierarchy: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    parent_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'ID of the parent work item.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for hierarchy feature.' }),
+              ),
+              start_and_due_date: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    start_date: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.isPattern(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ).annotate({ description: 'Start date for the work item.' }),
+                    ),
+                    due_date: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.isPattern(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ).annotate({ description: 'Due date for the work item.' }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for start and due date feature.' }),
+              ),
+              linked_items: Schema.NullOr(
+                Schema.Struct({
+                  work_items_ids: Schema.NullOr(
+                    Schema.Array(Schema.Number.check(Schema.isInt())),
+                  ).annotate({ description: 'IDs of work items to link. Maximum 30.' }),
+                  link_type: Schema.NullOr(Schema.Literal('relates_to'))
+                    .pipe(Schema.withDecodingDefault(Effect.succeed('relates_to')))
+                    .annotate({ description: 'Type of link. Supported values: relates_to.' }),
+                }),
+              ).annotate({ description: 'Input for linked items feature.' }),
+              crm_contacts: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    contact_ids: Schema.NullOr(
+                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                    ).annotate({ description: 'IDs of CRM contacts to set on the work item.' }),
+                  }),
+                ).annotate({ description: 'Input for CRM contacts feature.' }),
+              ),
+              color: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    color: Schema.NullOr(Schema.String).annotate({
+                      description: 'Color of the work item as a hex code (for example, "#e24329").',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for color feature. Premium and Ultimate only.' }),
+              ),
+              health_status: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    health_status: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.Literals(['on_track', 'needs_attention', 'at_risk']),
+                      ).annotate({
+                        description:
+                          'Health status. Values: on_track, needs_attention, or at_risk.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for health status feature. Ultimate only.' }),
+              ),
+              iteration: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    iteration_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description:
+                          'ID of the iteration to assign to the work item. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({
+                  description: 'Input for iteration feature. Premium and Ultimate only.',
+                }),
+              ),
+              weight: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    weight: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'Weight of the work item. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for weight feature. Premium and Ultimate only.' }),
+              ),
+              status: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    status_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description:
+                          'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for status feature. Premium and Ultimate only.' }),
+              ),
+              agent_plan: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    content: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length <= 131072, {
+                            expected: 'a string of at most 131072 characters',
+                          }),
+                        ),
+                      ).annotate({ description: 'Content of the agent plan.' }),
+                    ),
+                    readiness_score: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'Readiness score of the agent plan (0-100).',
+                      }),
+                    ),
+                    readiness_score_feedback: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length <= 131072, {
+                            expected: 'a string of at most 131072 characters',
+                          }),
+                        ),
+                      ).annotate({
+                        description: 'Markdown feedback explaining the readiness score.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for agent plan feature.' }),
+              ),
+              custom_fields: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Array(
+                    Schema.Struct({
+                      custom_field_id: Schema.optionalKey(
+                        Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                          description: 'Numeric ID of the custom field.',
+                        }),
+                      ),
+                      text_value: Schema.optionalKey(
+                        Schema.NullOr(Schema.String).annotate({
+                          description: 'Value for custom fields with text type.',
+                        }),
+                      ),
+                      number_value: Schema.optionalKey(
+                        Schema.NullOr(Schema.Number).annotate({
+                          description: 'Value for custom fields with number type.',
+                        }),
+                      ),
+                      date_value: Schema.optionalKey(
+                        Schema.NullOr(
+                          Schema.String.check(
+                            Schema.isPattern(
+                              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                            ),
+                          ),
+                        ).annotate({ description: 'Value for custom fields with date type.' }),
+                      ),
+                      selected_option_ids: Schema.optionalKey(
+                        Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))).annotate({
+                          description:
+                            'Numeric IDs of the selected options for custom fields with select type.',
+                        }),
+                      ),
+                    }),
+                  ),
+                ).annotate({
+                  description:
+                    'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                }),
+              ),
+            }),
+          ).annotate({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          }),
+          fields: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({
+              description:
+                'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesWorkItemBasicSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItems: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+          ids: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt())))),
+          iids: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          state: Schema.optionalKey(Schema.NullOr(Schema.Literals(['opened', 'closed', 'all']))),
+          work_item_type_ids: Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          work_item_type_names: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          author_username: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          assignee_usernames: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          assignee_wildcard_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['None', 'Any', 'Me'])),
+          ),
+          label_name: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          milestone_title: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          milestone_wildcard_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['None', 'Any', 'Upcoming', 'Started'])),
+          ),
+          my_reaction_emoji: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          created_before: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          created_after: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          updated_before: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          updated_after: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          closed_before: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          closed_after: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          due_before: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          due_after: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          relative_date_filters: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'relative_date_filters[created_after]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[created_after][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[created_after][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[created_before]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[created_before][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[created_before][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[updated_after]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[updated_after][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[updated_after][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[updated_before]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[updated_before][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[updated_before][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[closed_after]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[closed_after][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[closed_after][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[closed_before]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[closed_before][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[closed_before][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[due_after]': Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'relative_date_filters[due_after][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[due_after][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[due_before]': Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'relative_date_filters[due_before][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[due_before][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          search: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          in: Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Literals(['title', 'description']))),
+          ),
+          timeframe: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'timeframe[start]': Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              ),
+            ),
+          ),
+          'timeframe[end]': Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              ),
+            ),
+          ),
+          confidential: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
+          subscribed: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['explicitly_subscribed', 'explicitly_unsubscribed'])),
+          ),
+          parent_ids: Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          parent_wildcard_id: Schema.optionalKey(Schema.NullOr(Schema.Literals(['None', 'Any']))),
+          include_descendant_work_items: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
+          release_tag: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          release_tag_wildcard_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['None', 'Any'])),
+          ),
+          crm_contact_id: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          crm_organization_id: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          not: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'not[assignee_usernames]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'not[author_username]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'not[label_name]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'not[milestone_title]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'not[milestone_wildcard_id]': Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['Started', 'Upcoming'])),
+          ),
+          'not[my_reaction_emoji]': Schema.optionalKey(Schema.NullOr(Schema.String)),
+          'not[parent_ids]': Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          'not[release_tag]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'not[work_item_type_ids]': Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          'not[work_item_type_names]': Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.String)),
+          ),
+          'not[iteration_id]': Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())),
+          ),
+          'not[iteration_wildcard_id]': Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['None', 'Any', 'Current'])),
+          ),
+          'not[health_status_filter]': Schema.optionalKey(
+            Schema.NullOr(
+              Schema.Array(Schema.Literals(['on_track', 'needs_attention', 'at_risk'])),
+            ),
+          ),
+          'not[weight]': Schema.optionalKey(Schema.NullOr(Schema.String)),
+          or: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'or[assignee_usernames]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'or[author_usernames]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'or[label_names]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          iteration_id: Schema.optionalKey(Schema.NullOr(Schema.Number.check(Schema.isInt()))),
+          iteration_wildcard_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['None', 'Any', 'Current'])),
+          ),
+          iteration_cadence_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          health_status_filter: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.Array(
+                Schema.Literals(['none', 'any', 'on_track', 'needs_attention', 'at_risk']),
+              ),
+            ),
+          ),
+          weight: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          weight_wildcard_id: Schema.optionalKey(Schema.NullOr(Schema.Literals(['None', 'Any']))),
+          custom_field: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.Unknown))),
+          'custom_field[custom_field_id]': Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())),
+          ),
+          'custom_field[custom_field_name]': Schema.optionalKey(Schema.NullOr(Schema.String)),
+          'custom_field[selected_option_ids]': Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          'custom_field[selected_option_values]': Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.String)),
+          ),
+          status: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'status[id]': Schema.optionalKey(Schema.NullOr(Schema.Number.check(Schema.isInt()))),
+          'status[name]': Schema.optionalKey(Schema.NullOr(Schema.String)),
+          verification_status_widget: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'verification_status_widget[verification_status]': Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['passed', 'failed', 'missing'])),
+          ),
+          order_by: Schema.NullOr(
+            Schema.Literals([
+              'closed_at',
+              'escalation_status',
+              'popularity',
+              'priority',
+              'relative_position',
+              'severity',
+              'updated_at',
+              'created_at',
+              'title',
+              'health_status',
+              'label_priority',
+              'blocking_issues',
+              'milestone_due',
+              'start_date',
+              'due_date',
+              'weight',
+              'status',
+            ]),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed('created_at'))),
+          sort: Schema.NullOr(Schema.Literals(['asc', 'desc'])).pipe(
+            Schema.withDecodingDefault(Effect.succeed('desc')),
+          ),
+          fields: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          features: Schema.optionalKey(Schema.NullOr(Schema.String)),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemBasicSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItems: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          title: Schema.NullOr(Schema.String).annotate({ description: 'Title of the work item.' }),
+          work_item_type_name: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.Literals([
+                'issue',
+                'incident',
+                'test_case',
+                'requirement',
+                'task',
+                'objective',
+                'key_result',
+                'epic',
+                'ticket',
+              ]),
+            ).annotate({
+              description:
+                'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+            }),
+          ),
+          work_item_type_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              description:
+                'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+            }),
+          ),
+          confidential: Schema.optionalKey(
+            Schema.NullOr(Schema.Boolean).annotate({
+              description: 'Whether the work item is confidential.',
+            }),
+          ),
+          created_at: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ).annotate({
+              description:
+                'Timestamp for the creation. Available only for admins and project owners.',
+            }),
+          ),
+          features: Schema.NullOr(
+            Schema.Struct({
+              description: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    description: Schema.NullOr(Schema.String).annotate({
+                      description: 'Description text for the work item.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for description feature.' }),
+              ),
+              assignees: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    assignee_ids: Schema.NullOr(
+                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                    ).annotate({
+                      description: 'IDs of users to assign to the work item. Maximum 30.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for assignees feature.' }),
+              ),
+              labels: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    label_ids: Schema.NullOr(
+                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                    ).annotate({
+                      description: 'IDs of labels to add to the work item. Maximum 30.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for labels feature.' }),
+              ),
+              milestone: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    milestone_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'ID of the milestone to assign. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for milestone feature.' }),
+              ),
+              hierarchy: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    parent_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'ID of the parent work item.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for hierarchy feature.' }),
+              ),
+              start_and_due_date: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    start_date: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.isPattern(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ).annotate({ description: 'Start date for the work item.' }),
+                    ),
+                    due_date: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.isPattern(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ).annotate({ description: 'Due date for the work item.' }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for start and due date feature.' }),
+              ),
+              linked_items: Schema.NullOr(
+                Schema.Struct({
+                  work_items_ids: Schema.NullOr(
+                    Schema.Array(Schema.Number.check(Schema.isInt())),
+                  ).annotate({ description: 'IDs of work items to link. Maximum 30.' }),
+                  link_type: Schema.NullOr(Schema.Literal('relates_to'))
+                    .pipe(Schema.withDecodingDefault(Effect.succeed('relates_to')))
+                    .annotate({ description: 'Type of link. Supported values: relates_to.' }),
+                }),
+              ).annotate({ description: 'Input for linked items feature.' }),
+              crm_contacts: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    contact_ids: Schema.NullOr(
+                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                    ).annotate({ description: 'IDs of CRM contacts to set on the work item.' }),
+                  }),
+                ).annotate({ description: 'Input for CRM contacts feature.' }),
+              ),
+              color: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    color: Schema.NullOr(Schema.String).annotate({
+                      description: 'Color of the work item as a hex code (for example, "#e24329").',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for color feature. Premium and Ultimate only.' }),
+              ),
+              health_status: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    health_status: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.Literals(['on_track', 'needs_attention', 'at_risk']),
+                      ).annotate({
+                        description:
+                          'Health status. Values: on_track, needs_attention, or at_risk.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for health status feature. Ultimate only.' }),
+              ),
+              iteration: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    iteration_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description:
+                          'ID of the iteration to assign to the work item. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({
+                  description: 'Input for iteration feature. Premium and Ultimate only.',
+                }),
+              ),
+              weight: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    weight: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'Weight of the work item. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for weight feature. Premium and Ultimate only.' }),
+              ),
+              status: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    status_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description:
+                          'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for status feature. Premium and Ultimate only.' }),
+              ),
+              agent_plan: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    content: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length <= 131072, {
+                            expected: 'a string of at most 131072 characters',
+                          }),
+                        ),
+                      ).annotate({ description: 'Content of the agent plan.' }),
+                    ),
+                    readiness_score: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'Readiness score of the agent plan (0-100).',
+                      }),
+                    ),
+                    readiness_score_feedback: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length <= 131072, {
+                            expected: 'a string of at most 131072 characters',
+                          }),
+                        ),
+                      ).annotate({
+                        description: 'Markdown feedback explaining the readiness score.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for agent plan feature.' }),
+              ),
+              custom_fields: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Array(
+                    Schema.Struct({
+                      custom_field_id: Schema.optionalKey(
+                        Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                          description: 'Numeric ID of the custom field.',
+                        }),
+                      ),
+                      text_value: Schema.optionalKey(
+                        Schema.NullOr(Schema.String).annotate({
+                          description: 'Value for custom fields with text type.',
+                        }),
+                      ),
+                      number_value: Schema.optionalKey(
+                        Schema.NullOr(Schema.Number).annotate({
+                          description: 'Value for custom fields with number type.',
+                        }),
+                      ),
+                      date_value: Schema.optionalKey(
+                        Schema.NullOr(
+                          Schema.String.check(
+                            Schema.isPattern(
+                              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                            ),
+                          ),
+                        ).annotate({ description: 'Value for custom fields with date type.' }),
+                      ),
+                      selected_option_ids: Schema.optionalKey(
+                        Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))).annotate({
+                          description:
+                            'Numeric IDs of the selected options for custom fields with select type.',
+                        }),
+                      ),
+                    }),
+                  ),
+                ).annotate({
+                  description:
+                    'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                }),
+              ),
+            }),
+          ).annotate({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          }),
+          fields: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({
+              description:
+                'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesWorkItemBasicSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItems: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          cursor: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.makeFilter((input) => [...input].length <= 1024, {
+                  expected: 'a string of at most 1024 characters',
+                }),
+              ),
+            ),
+          ),
+          per_page: Schema.NullOr(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+          ids: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt())))),
+          iids: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          state: Schema.optionalKey(Schema.NullOr(Schema.Literals(['opened', 'closed', 'all']))),
+          work_item_type_ids: Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          work_item_type_names: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          author_username: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          assignee_usernames: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          assignee_wildcard_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['None', 'Any', 'Me'])),
+          ),
+          label_name: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          milestone_title: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          milestone_wildcard_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['None', 'Any', 'Upcoming', 'Started'])),
+          ),
+          my_reaction_emoji: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          created_before: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          created_after: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          updated_before: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          updated_after: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          closed_before: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          closed_after: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          due_before: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          due_after: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+          ),
+          relative_date_filters: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'relative_date_filters[created_after]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[created_after][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[created_after][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[created_before]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[created_before][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[created_before][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[updated_after]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[updated_after][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[updated_after][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[updated_before]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[updated_before][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[updated_before][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[closed_after]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[closed_after][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[closed_after][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[closed_before]': Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})),
+          ),
+          'relative_date_filters[closed_before][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[closed_before][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[due_after]': Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'relative_date_filters[due_after][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[due_after][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          'relative_date_filters[due_before]': Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'relative_date_filters[due_before][amount]': Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(-9999),
+            Schema.isLessThanOrEqualTo(9999),
+          ),
+          'relative_date_filters[due_before][unit]': Schema.Literals([
+            'DAY',
+            'WEEK',
+            'MONTH',
+            'YEAR',
+          ]),
+          search: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          in: Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Literals(['title', 'description']))),
+          ),
+          timeframe: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'timeframe[start]': Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              ),
+            ),
+          ),
+          'timeframe[end]': Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              ),
+            ),
+          ),
+          confidential: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
+          subscribed: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['explicitly_subscribed', 'explicitly_unsubscribed'])),
+          ),
+          parent_ids: Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          parent_wildcard_id: Schema.optionalKey(Schema.NullOr(Schema.Literals(['None', 'Any']))),
+          include_descendant_work_items: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
+          release_tag: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          release_tag_wildcard_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['None', 'Any'])),
+          ),
+          crm_contact_id: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          crm_organization_id: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          not: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'not[assignee_usernames]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'not[author_username]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'not[label_name]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'not[milestone_title]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'not[milestone_wildcard_id]': Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['Started', 'Upcoming'])),
+          ),
+          'not[my_reaction_emoji]': Schema.optionalKey(Schema.NullOr(Schema.String)),
+          'not[parent_ids]': Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          'not[release_tag]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'not[work_item_type_ids]': Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          'not[work_item_type_names]': Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.String)),
+          ),
+          'not[iteration_id]': Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())),
+          ),
+          'not[iteration_wildcard_id]': Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['None', 'Any', 'Current'])),
+          ),
+          'not[health_status_filter]': Schema.optionalKey(
+            Schema.NullOr(
+              Schema.Array(Schema.Literals(['on_track', 'needs_attention', 'at_risk'])),
+            ),
+          ),
+          'not[weight]': Schema.optionalKey(Schema.NullOr(Schema.String)),
+          or: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'or[assignee_usernames]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'or[author_usernames]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          'or[label_names]': Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+          iteration_id: Schema.optionalKey(Schema.NullOr(Schema.Number.check(Schema.isInt()))),
+          iteration_wildcard_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['None', 'Any', 'Current'])),
+          ),
+          iteration_cadence_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          health_status_filter: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.Array(
+                Schema.Literals(['none', 'any', 'on_track', 'needs_attention', 'at_risk']),
+              ),
+            ),
+          ),
+          weight: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          weight_wildcard_id: Schema.optionalKey(Schema.NullOr(Schema.Literals(['None', 'Any']))),
+          custom_field: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.Unknown))),
+          'custom_field[custom_field_id]': Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())),
+          ),
+          'custom_field[custom_field_name]': Schema.optionalKey(Schema.NullOr(Schema.String)),
+          'custom_field[selected_option_ids]': Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))),
+          ),
+          'custom_field[selected_option_values]': Schema.optionalKey(
+            Schema.NullOr(Schema.Array(Schema.String)),
+          ),
+          status: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'status[id]': Schema.optionalKey(Schema.NullOr(Schema.Number.check(Schema.isInt()))),
+          'status[name]': Schema.optionalKey(Schema.NullOr(Schema.String)),
+          verification_status_widget: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'verification_status_widget[verification_status]': Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['passed', 'failed', 'missing'])),
+          ),
+          order_by: Schema.NullOr(
+            Schema.Literals([
+              'closed_at',
+              'escalation_status',
+              'popularity',
+              'priority',
+              'relative_position',
+              'severity',
+              'updated_at',
+              'created_at',
+              'title',
+              'health_status',
+              'label_priority',
+              'blocking_issues',
+              'milestone_due',
+              'start_date',
+              'due_date',
+              'weight',
+              'status',
+            ]),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed('created_at'))),
+          sort: Schema.NullOr(Schema.Literals(['asc', 'desc'])).pipe(
+            Schema.withDecodingDefault(Effect.succeed('desc')),
+          ),
+          fields: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          features: Schema.optionalKey(Schema.NullOr(Schema.String)),
+          include_ancestors: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
+          include_descendants: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
+          include_archived: Schema.NullOr(Schema.Boolean).pipe(
+            Schema.withDecodingDefault(Effect.succeed(false)),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesWorkItemBasicSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItems: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          title: Schema.NullOr(Schema.String).annotate({ description: 'Title of the work item.' }),
+          work_item_type_name: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.Literals([
+                'issue',
+                'incident',
+                'test_case',
+                'requirement',
+                'task',
+                'objective',
+                'key_result',
+                'epic',
+                'ticket',
+              ]),
+            ).annotate({
+              description:
+                'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+            }),
+          ),
+          work_item_type_id: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              description:
+                'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+            }),
+          ),
+          confidential: Schema.optionalKey(
+            Schema.NullOr(Schema.Boolean).annotate({
+              description: 'Whether the work item is confidential.',
+            }),
+          ),
+          created_at: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.String.check(
+                Schema.isPattern(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ).annotate({
+              description:
+                'Timestamp for the creation. Available only for admins and project owners.',
+            }),
+          ),
+          features: Schema.NullOr(
+            Schema.Struct({
+              description: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    description: Schema.NullOr(Schema.String).annotate({
+                      description: 'Description text for the work item.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for description feature.' }),
+              ),
+              assignees: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    assignee_ids: Schema.NullOr(
+                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                    ).annotate({
+                      description: 'IDs of users to assign to the work item. Maximum 30.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for assignees feature.' }),
+              ),
+              labels: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    label_ids: Schema.NullOr(
+                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                    ).annotate({
+                      description: 'IDs of labels to add to the work item. Maximum 30.',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for labels feature.' }),
+              ),
+              milestone: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    milestone_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'ID of the milestone to assign. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for milestone feature.' }),
+              ),
+              hierarchy: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    parent_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'ID of the parent work item.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for hierarchy feature.' }),
+              ),
+              start_and_due_date: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    start_date: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.isPattern(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ).annotate({ description: 'Start date for the work item.' }),
+                    ),
+                    due_date: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.isPattern(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ).annotate({ description: 'Due date for the work item.' }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for start and due date feature.' }),
+              ),
+              linked_items: Schema.NullOr(
+                Schema.Struct({
+                  work_items_ids: Schema.NullOr(
+                    Schema.Array(Schema.Number.check(Schema.isInt())),
+                  ).annotate({ description: 'IDs of work items to link. Maximum 30.' }),
+                  link_type: Schema.NullOr(Schema.Literal('relates_to'))
+                    .pipe(Schema.withDecodingDefault(Effect.succeed('relates_to')))
+                    .annotate({ description: 'Type of link. Supported values: relates_to.' }),
+                }),
+              ).annotate({ description: 'Input for linked items feature.' }),
+              crm_contacts: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    contact_ids: Schema.NullOr(
+                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                    ).annotate({ description: 'IDs of CRM contacts to set on the work item.' }),
+                  }),
+                ).annotate({ description: 'Input for CRM contacts feature.' }),
+              ),
+              color: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    color: Schema.NullOr(Schema.String).annotate({
+                      description: 'Color of the work item as a hex code (for example, "#e24329").',
+                    }),
+                  }),
+                ).annotate({ description: 'Input for color feature. Premium and Ultimate only.' }),
+              ),
+              health_status: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    health_status: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.Literals(['on_track', 'needs_attention', 'at_risk']),
+                      ).annotate({
+                        description:
+                          'Health status. Values: on_track, needs_attention, or at_risk.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for health status feature. Ultimate only.' }),
+              ),
+              iteration: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    iteration_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description:
+                          'ID of the iteration to assign to the work item. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({
+                  description: 'Input for iteration feature. Premium and Ultimate only.',
+                }),
+              ),
+              weight: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    weight: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'Weight of the work item. Null to unset.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for weight feature. Premium and Ultimate only.' }),
+              ),
+              status: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    status_id: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description:
+                          'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for status feature. Premium and Ultimate only.' }),
+              ),
+              agent_plan: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Struct({
+                    content: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length <= 131072, {
+                            expected: 'a string of at most 131072 characters',
+                          }),
+                        ),
+                      ).annotate({ description: 'Content of the agent plan.' }),
+                    ),
+                    readiness_score: Schema.optionalKey(
+                      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                        description: 'Readiness score of the agent plan (0-100).',
+                      }),
+                    ),
+                    readiness_score_feedback: Schema.optionalKey(
+                      Schema.NullOr(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length <= 131072, {
+                            expected: 'a string of at most 131072 characters',
+                          }),
+                        ),
+                      ).annotate({
+                        description: 'Markdown feedback explaining the readiness score.',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'Input for agent plan feature.' }),
+              ),
+              custom_fields: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.Array(
+                    Schema.Struct({
+                      custom_field_id: Schema.optionalKey(
+                        Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+                          description: 'Numeric ID of the custom field.',
+                        }),
+                      ),
+                      text_value: Schema.optionalKey(
+                        Schema.NullOr(Schema.String).annotate({
+                          description: 'Value for custom fields with text type.',
+                        }),
+                      ),
+                      number_value: Schema.optionalKey(
+                        Schema.NullOr(Schema.Number).annotate({
+                          description: 'Value for custom fields with number type.',
+                        }),
+                      ),
+                      date_value: Schema.optionalKey(
+                        Schema.NullOr(
+                          Schema.String.check(
+                            Schema.isPattern(
+                              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                            ),
+                          ),
+                        ).annotate({ description: 'Value for custom fields with date type.' }),
+                      ),
+                      selected_option_ids: Schema.optionalKey(
+                        Schema.NullOr(Schema.Array(Schema.Number.check(Schema.isInt()))).annotate({
+                          description:
+                            'Numeric IDs of the selected options for custom fields with select type.',
+                        }),
+                      ),
+                    }),
+                  ),
+                ).annotate({
+                  description:
+                    'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                }),
+              ),
+            }),
+          ).annotate({
+            description:
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          }),
+          fields: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({
+              description:
+                'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesWorkItemBasicSchema))
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -29623,29 +34839,31 @@ export const apiRouter = t.router({
           ),
           jira_check_enabled: Schema.optionalKey(
             Schema.NullOr(Schema.Boolean).annotate({
-              description:
-                'Verify Jira issues referenced in commit messages exist before allowing the push.',
+              description: 'Check commits against the selected rules before allowing the push.',
             }),
           ),
           jira_exists_check_enabled: Schema.optionalKey(
             Schema.NullOr(Schema.Boolean).annotate({
-              description: 'Verify the Jira issues referenced in commit messages exist in Jira.',
+              description:
+                'Require every commit message to reference a Jira issue that exists in Jira.',
             }),
           ),
           jira_assignee_check_enabled: Schema.optionalKey(
             Schema.NullOr(Schema.Boolean).annotate({
               description:
-                'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+                'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
             }),
           ),
           jira_status_check_enabled: Schema.optionalKey(
             Schema.NullOr(Schema.Boolean).annotate({
-              description: 'Verify the status of Jira issues referenced in commit messages.',
+              description:
+                'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
             }),
           ),
           jira_allowed_statuses_as_string: Schema.optionalKey(
             Schema.NullOr(Schema.String).annotate({
-              description: 'Comma-separated list of allowed Jira issue statuses.',
+              description:
+                'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
             }),
           ),
           comment_on_event_enabled: Schema.optionalKey(
@@ -30826,6 +36044,11 @@ export const apiRouter = t.router({
             Schema.NullOr(Schema.String).annotate({
               description:
                 'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
+            }),
+          ),
+          disable_link_previews: Schema.optionalKey(
+            Schema.NullOr(Schema.Boolean).annotate({
+              description: 'Send notifications without link previews.',
             }),
           ),
           push_events: Schema.optionalKey(
@@ -32718,29 +37941,31 @@ export const apiRouter = t.router({
           ),
           jira_check_enabled: Schema.optionalKey(
             Schema.NullOr(Schema.Boolean).annotate({
-              description:
-                'Verify Jira issues referenced in commit messages exist before allowing the push.',
+              description: 'Check commits against the selected rules before allowing the push.',
             }),
           ),
           jira_exists_check_enabled: Schema.optionalKey(
             Schema.NullOr(Schema.Boolean).annotate({
-              description: 'Verify the Jira issues referenced in commit messages exist in Jira.',
+              description:
+                'Require every commit message to reference a Jira issue that exists in Jira.',
             }),
           ),
           jira_assignee_check_enabled: Schema.optionalKey(
             Schema.NullOr(Schema.Boolean).annotate({
               description:
-                'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+                'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
             }),
           ),
           jira_status_check_enabled: Schema.optionalKey(
             Schema.NullOr(Schema.Boolean).annotate({
-              description: 'Verify the status of Jira issues referenced in commit messages.',
+              description:
+                'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
             }),
           ),
           jira_allowed_statuses_as_string: Schema.optionalKey(
             Schema.NullOr(Schema.String).annotate({
-              description: 'Comma-separated list of allowed Jira issue statuses.',
+              description:
+                'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
             }),
           ),
           comment_on_event_enabled: Schema.optionalKey(
@@ -33921,6 +39146,11 @@ export const apiRouter = t.router({
             Schema.NullOr(Schema.String).annotate({
               description:
                 'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
+            }),
+          ),
+          disable_link_previews: Schema.optionalKey(
+            Schema.NullOr(Schema.Boolean).annotate({
+              description: 'Send notifications without link previews.',
             }),
           ),
           push_events: Schema.optionalKey(
@@ -35813,29 +41043,31 @@ export const apiRouter = t.router({
           ),
           jira_check_enabled: Schema.optionalKey(
             Schema.NullOr(Schema.Boolean).annotate({
-              description:
-                'Verify Jira issues referenced in commit messages exist before allowing the push.',
+              description: 'Check commits against the selected rules before allowing the push.',
             }),
           ),
           jira_exists_check_enabled: Schema.optionalKey(
             Schema.NullOr(Schema.Boolean).annotate({
-              description: 'Verify the Jira issues referenced in commit messages exist in Jira.',
+              description:
+                'Require every commit message to reference a Jira issue that exists in Jira.',
             }),
           ),
           jira_assignee_check_enabled: Schema.optionalKey(
             Schema.NullOr(Schema.Boolean).annotate({
               description:
-                'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+                'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
             }),
           ),
           jira_status_check_enabled: Schema.optionalKey(
             Schema.NullOr(Schema.Boolean).annotate({
-              description: 'Verify the status of Jira issues referenced in commit messages.',
+              description:
+                'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
             }),
           ),
           jira_allowed_statuses_as_string: Schema.optionalKey(
             Schema.NullOr(Schema.String).annotate({
-              description: 'Comma-separated list of allowed Jira issue statuses.',
+              description:
+                'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
             }),
           ),
           comment_on_event_enabled: Schema.optionalKey(
@@ -37016,6 +42248,11 @@ export const apiRouter = t.router({
             Schema.NullOr(Schema.String).annotate({
               description:
                 'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
+            }),
+          ),
+          disable_link_previews: Schema.optionalKey(
+            Schema.NullOr(Schema.Boolean).annotate({
+              description: 'Send notifications without link previews.',
             }),
           ),
           push_events: Schema.optionalKey(
@@ -41355,13 +46592,13 @@ export const apiRouter = t.router({
       Schema.toStandardSchemaV1(
         Schema.Struct({
           database_name: Schema.Literals([
-            'main',
             'ci',
-            'sec',
-            'mr_diff',
-            'pm',
             'embedding',
             'geo',
+            'main',
+            'mr_diff',
+            'pm',
+            'sec',
           ]),
           table_size: Schema.optionalKey(
             Schema.NullOr(Schema.Literals(['small', 'medium', 'large', 'over_limit'])),
@@ -47275,7 +52512,7 @@ export const apiRouter = t.router({
       Schema.toStandardSchemaV1(
         Schema.Struct({
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           ).pipe(Schema.withDecodingDefault(Effect.succeed('main'))),
         }),
       ),
@@ -47289,7 +52526,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           timestamp: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           )
             .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
             .annotate({ description: 'Database name for which the migration is skipped.' }),
@@ -47626,7 +52863,7 @@ export const apiRouter = t.router({
       Schema.toStandardSchemaV1(
         Schema.Struct({
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           ).pipe(Schema.withDecodingDefault(Effect.succeed('main'))),
           job_class_name: Schema.optionalKey(Schema.NullOr(Schema.String)),
         }),
@@ -47642,7 +52879,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           ).pipe(Schema.withDecodingDefault(Effect.succeed('main'))),
         }),
       ),
@@ -47657,7 +52894,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           )
             .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
             .annotate({ description: 'Name of the database.' }),
@@ -47674,7 +52911,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           )
             .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
             .annotate({ description: 'Name of the database.' }),
@@ -47691,7 +52928,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           ).pipe(Schema.withDecodingDefault(Effect.succeed('main'))),
         }),
       ),
@@ -47705,7 +52942,7 @@ export const apiRouter = t.router({
       Schema.toStandardSchemaV1(
         Schema.Struct({
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           ).pipe(Schema.withDecodingDefault(Effect.succeed('main'))),
           job_class_name: Schema.optionalKey(Schema.NullOr(Schema.String)),
         }),
@@ -47721,7 +52958,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           )
             .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
             .annotate({ description: 'Name of the database.' }),
@@ -47738,7 +52975,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           )
             .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
             .annotate({ description: 'Name of the database.' }),

@@ -13,6 +13,18 @@
     "etag": "W/\"3dd217b4a22029740ca7519f51d5d69383f227765b9ed2debed3695a0b4229ee\"",
     "canonical": "945d12e0506a05897465ff1710742a188d7e446bdc53eda6631a7c1b4b744f11"
   },
+  "figma": {
+    "url": "https://raw.githubusercontent.com/figma/rest-api-spec/main/openapi/openapi.yaml",
+    "pinned": "https://github.com/figma/rest-api-spec/blob/af027cd20aca8326a41115e4d15bbdf875158e81/openapi/openapi.yaml",
+    "file": "figma.yaml",
+    "title": "Figma API",
+    "version": "0.47.0",
+    "openapi": "3.1.0",
+    "operations": 59,
+    "added": "2026-12-03",
+    "etag": "W/\"586b7aa51cae60cd64880cb79cb7bff42a0e954cbb1f0de371360415e24fedf9\"",
+    "sha256": "490cc17e98f72b8e5eff8f3cfcf8df2e059a67d89993c607761c2e9d6234fb7f"
+  },
   "freee-accounting": {
     "url": "https://raw.githubusercontent.com/freee/freee-api-schema/master/v2020_06_15/open-api-3/api-schema.json",
     "pinned": "https://github.com/freee/freee-api-schema/blob/0f61528c2dceb5c14e4fb84f0fa377550da0156d/v2020_06_15/open-api-3/api-schema.json",
@@ -51,18 +63,30 @@
     "etag": "W/\"dbb451710020d1256eda2def5a10322515a8d1f9dd313e0e2a0b2041a4a094fd\"",
     "sha256": "ffb3c6abf6f3af8165bddac6cd62197c28b4fade58525787c3def3755723a7e2"
   },
+  "freee-sm": {
+    "url": "https://raw.githubusercontent.com/freee/freee-api-schema/master/sm/open-api-3/api-schema.yml",
+    "pinned": "https://github.com/freee/freee-api-schema/blob/0f61528c2dceb5c14e4fb84f0fa377550da0156d/sm/open-api-3/api-schema.yml",
+    "file": "freee-sm.yaml",
+    "title": "freee販売 API",
+    "version": "2026-02-16",
+    "openapi": "3.0.1",
+    "operations": 79,
+    "added": "2026-12-03",
+    "etag": "W/\"0f7f2121ca1f5eaa98433b075bc9af0fa015a1d40f7cf0dfe1fb7e76f529419a\"",
+    "sha256": "8fd2204b9edfde2ca79b5a2e4bc9d0243aabcea3dd54096550465002f16e651a"
+  },
   "gitlab": {
     "url": "https://gitlab.com/gitlab-org/gitlab/-/raw/master/doc/api/openapi/openapi_v3.yaml",
-    "pinned": "https://gitlab.com/gitlab-org/gitlab/-/blob/8d5a8b2b0e446a15789dfbe06544b93c63e83a64/doc/api/openapi/openapi_v3.yaml",
+    "pinned": "https://gitlab.com/gitlab-org/gitlab/-/blob/62176ddfe68402d99ff8ae3ae107c7fe2838e8ea/doc/api/openapi/openapi_v3.yaml",
     "file": "gitlab.yaml",
     "title": "GitLab REST API",
     "version": "19.7",
     "openapi": "3.0.0",
-    "operations": 1873,
+    "operations": 1969,
     "added": "2026-11-26",
-    "sha256": "18d3d69d792e3fc72251e7cfb830890469f3e7f1a8d6a1af49ecab04db9faeaf",
-    "updated": "2026-12-02",
-    "etag": "\"c10feb9b49e9cde4ec70534223763ffb\""
+    "sha256": "ab5d05879877f0a6a198b990618d2344f34e40f37c6fbdb2e8c4f38391e9d40b",
+    "updated": "2026-12-03",
+    "etag": "\"204c4ae2494de6be9724a48224ea95fa\""
   },
   "line-channel-access-token": {
     "url": "https://raw.githubusercontent.com/line/line-openapi/main/channel-access-token.yml",
@@ -180,10 +204,23 @@
     "openapi": "3.1.0",
     "operations": 400,
     "added": "2026-11-21",
-    "sha256": "2a4d08dec61e30f9fa31a16c3a8d5e30a9953e92f41a137005684bc56f6fd9c7",
-    "updated": "2026-12-02",
-    "pinned": "https://github.com/openai/openai-openapi/blob/b5670078671a665ea4dbfea3d61c9053efd7f339/openapi.yaml",
-    "etag": "W/\"a09df06a9028130a38dd050356a571adf8de2d7ef524420f27d0e7ca24f81916\""
+    "sha256": "1cebb446b5a4b1fc18f3732b78ccab6db41098a125f091affb22824f0ffa3a0c",
+    "updated": "2026-12-03",
+    "pinned": "https://github.com/openai/openai-openapi/blob/ae233e02e5dcfcefb434cc3b55b5749e28b4c005/openapi.yaml",
+    "etag": "W/\"2af6781fa6642013a2aff68afad8e37e6c92b475e5b0d01e69ec01e776e5ccc4\""
+  },
+  "paypal-billing-subscriptions-v1": {
+    "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/billing_subscriptions_v1.json",
+    "pinned": "https://github.com/paypal/paypal-rest-api-specifications/blob/90e8041ffe02d80c452d2b476bedd59a8d219bdc/openapi/billing_subscriptions_v1.json",
+    "file": "paypal-billing-subscriptions-v1.json",
+    "title": "Subscriptions",
+    "version": "1.8",
+    "openapi": "3.0.3",
+    "operations": 16,
+    "added": "2026-12-03",
+    "etag": "W/\"4a81613377cf28193133adab6d3159c8a3b9d657258cebc01d13e560138b5d80\"",
+    "sha256": "ef9d5dd5d81fba9d951c2dba2d76cf958ab1cd9d0a2dc6b8415df7fac5829a8b",
+    "canonical": "bc84b1f549e203e70914b1770fcea1174ef94166e4a0f19232a2043e3b8c0a63"
   },
   "petstore": {
     "url": "https://petstore3.swagger.io/api/v3/openapi.json",

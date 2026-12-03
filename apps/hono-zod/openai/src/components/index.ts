@@ -23869,6 +23869,72 @@ export const ProjectSchema = z
 
 export type Project = z.infer<typeof ProjectSchema>
 
+export const ApiKeySpendLimitEnforcementStatusSchema = z.enum(['inactive', 'enforcing'])
+
+export type ApiKeySpendLimitEnforcementStatus = z.infer<
+  typeof ApiKeySpendLimitEnforcementStatusSchema
+>
+
+export const ApiKeySpendLimitEnforcementBodySchema = z.object({
+  status: ApiKeySpendLimitEnforcementStatusSchema.meta({
+    description:
+      'The status is `enforcing` while the spend limit is blocking requests made with this API key, and `inactive` otherwise.',
+  }),
+})
+
+export type ApiKeySpendLimitEnforcementBody = z.infer<typeof ApiKeySpendLimitEnforcementBodySchema>
+
+export const ApiKeySpendLimitBodySchema = z
+  .object({
+    threshold_amount: z
+      .int()
+      .meta({ description: 'The monthly hard spend limit amount, in USD cents.' }),
+    currency: z
+      .literal('USD')
+      .default('USD')
+      .meta({
+        description: 'The currency for the threshold amount. Currently, only `USD` is supported.',
+      }),
+    interval: z
+      .literal('month')
+      .default('month')
+      .meta({
+        description:
+          'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+      }),
+    enforcement: ApiKeySpendLimitEnforcementBodySchema.meta({
+      description: 'The current enforcement state of the hard spend limit.',
+    }),
+  })
+  .meta({ description: 'Represents a hard spend limit configured for a project API key.' })
+
+export type ApiKeySpendLimitBody = z.infer<typeof ApiKeySpendLimitBodySchema>
+
+export const SpendLimitSchema = z.union([
+  ApiKeySpendLimitBodySchema.meta({
+    description: 'The hard spend limit for this API key, or null if no limit is configured.',
+  }),
+  z.null(),
+])
+
+export type SpendLimit = z.infer<typeof SpendLimitSchema>
+
+export const ProjectApiKeyStatusSchema = z.enum(['active', 'inactive'])
+
+export type ProjectApiKeyStatus = z.infer<typeof ProjectApiKeyStatusSchema>
+
+export const DeletedAtSchema = z.union([
+  z
+    .int()
+    .meta({
+      description:
+        'The Unix timestamp (in seconds) when the key was revoked, or null if unavailable.',
+    }),
+  z.null(),
+])
+
+export type DeletedAt = z.infer<typeof DeletedAtSchema>
+
 export const ProjectApiKeyOwnerUserSchema = z
   .object({
     id: z
@@ -23906,6 +23972,7 @@ export type ProjectApiKeyOwnerServiceAccount = z.infer<
 
 export const ProjectApiKeySchema = z
   .object({
+    spend_limit: SpendLimitSchema.exactOptional(),
     object: z
       .literal('organization.project.api_key')
       .meta({ description: 'The object type, which is always `organization.project.api_key`' }),
@@ -23914,6 +23981,8 @@ export const ProjectApiKeySchema = z
     created_at: z
       .int()
       .meta({ description: 'The Unix timestamp (in seconds) of when the API key was created' }),
+    status: ProjectApiKeyStatusSchema,
+    deleted_at: DeletedAtSchema.exactOptional(),
     expires_at: z
       .union([z.int(), z.null()])
       .meta({
@@ -24259,6 +24328,7 @@ export const ProjectServiceAccountSchema = z
 export type ProjectServiceAccount = z.infer<typeof ProjectServiceAccountSchema>
 
 export const ProjectServiceAccountApiKeySchema = z.object({
+  spend_limit: SpendLimitSchema.exactOptional(),
   object: z
     .literal('organization.project.service_account.api_key')
     .meta({
@@ -24280,7 +24350,42 @@ export const ProjectServiceAccountApiKeySchema = z.object({
 
 export type ProjectServiceAccountApiKey = z.infer<typeof ProjectServiceAccountApiKeySchema>
 
+export const CreateSpendLimitParamsSchema = z
+  .object({
+    threshold_amount: z
+      .int()
+      .min(1)
+      .meta({ description: 'The monthly hard spend limit amount, in USD cents.' }),
+    currency: z
+      .literal('USD')
+      .default('USD')
+      .meta({
+        description: 'The currency for the threshold amount. Currently, only `USD` is supported.',
+      }),
+    interval: z
+      .literal('month')
+      .default('month')
+      .meta({
+        description:
+          'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+      }),
+  })
+  .meta({ description: 'The monthly hard spend limit to set on the API key.' })
+
+export type CreateSpendLimitParams = z.infer<typeof CreateSpendLimitParamsSchema>
+
+export const PropertiesSpendLimitSchema = z.union([
+  CreateSpendLimitParamsSchema.meta({
+    description:
+      'The monthly hard spend limit for the initial API key. You cannot set a spend limit when `create_service_account_only` is `true`.',
+  }),
+  z.null(),
+])
+
+export type PropertiesSpendLimit = z.infer<typeof PropertiesSpendLimitSchema>
+
 export const ProjectServiceAccountCreateRequestSchema = z.object({
+  spend_limit: PropertiesSpendLimitSchema.exactOptional(),
   name: z.string().meta({ description: 'The name of the service account being created.' }),
   create_service_account_only: z
     .union([
@@ -36377,7 +36482,131 @@ export const CreateCSAMModerationResponseSchema = z.object({
 
 export type CreateCSAMModerationResponse = z.infer<typeof CreateCSAMModerationResponseSchema>
 
-export const UpdateProjectApiKeyBodySchema = z.union([z.any(), z.any()])
+export const OrganizationCostAmountModelSchema = z.object({
+  value: z.number(),
+  currency: z.string(),
+})
+
+export type OrganizationCostAmountModel = z.infer<typeof OrganizationCostAmountModelSchema>
+
+export const OrganizationCostQuantityUnitSchema = z.union([
+  z.string(),
+  z.enum([
+    'tokens',
+    '1000_tokens',
+    'duration_seconds',
+    'duration_minutes',
+    'duration_hours',
+    'gibibyte_hours',
+    'images',
+    'characters',
+  ]),
+])
+
+export type OrganizationCostQuantityUnit = z.infer<typeof OrganizationCostQuantityUnitSchema>
+
+export const PublicOrganizationCostResultModelSchema = z.object({
+  api_source: z
+    .union([
+      z
+        .string()
+        .meta({
+          description:
+            'API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.',
+        }),
+      z.null(),
+    ])
+    .exactOptional(),
+  object: z.literal('organization.costs.result').default('organization.costs.result'),
+  amount: OrganizationCostAmountModelSchema,
+  line_item: z.union([z.string(), z.null()]),
+  model: z
+    .union([
+      z
+        .string()
+        .meta({
+          description:
+            'The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.',
+        }),
+      z.null(),
+    ])
+    .exactOptional(),
+  token_type: z
+    .union([
+      z
+        .string()
+        .meta({
+          description:
+            'The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future.',
+        }),
+      z.null(),
+    ])
+    .exactOptional(),
+  project_id: z.union([z.string(), z.null()]),
+  user_id: z.union([z.string(), z.null()]).exactOptional(),
+  api_key_id: z.union([z.string(), z.null()]).exactOptional(),
+  quantity: z.union([z.number(), z.null()]).exactOptional(),
+  quantity_unit: z.union([OrganizationCostQuantityUnitSchema, z.null()]).exactOptional(),
+})
+
+export type PublicOrganizationCostResultModel = z.infer<
+  typeof PublicOrganizationCostResultModelSchema
+>
+
+export const PublicOrganizationCostBucketModelSchema = z.object({
+  object: z.literal('bucket').default('bucket'),
+  start_time: z.int(),
+  end_time: z.int(),
+  results: z.array(PublicOrganizationCostResultModelSchema),
+})
+
+export type PublicOrganizationCostBucketModel = z.infer<
+  typeof PublicOrganizationCostBucketModelSchema
+>
+
+export const PublicOrganizationCostsResourceSchema = z.object({
+  object: z.literal('page').default('page'),
+  data: z.array(PublicOrganizationCostBucketModelSchema),
+  has_more: z.boolean(),
+  next_page: z.union([z.string(), z.null()]),
+})
+
+export type PublicOrganizationCostsResource = z.infer<typeof PublicOrganizationCostsResourceSchema>
+
+export const ProjectApiKeyStatusFilterSchema = z.enum(['active', 'inactive', 'all'])
+
+export type ProjectApiKeyStatusFilter = z.infer<typeof ProjectApiKeyStatusFilterSchema>
+
+export const UpdateProjectKeySpendLimitParamsSchema = z
+  .object({
+    threshold_amount: z
+      .int()
+      .min(1)
+      .meta({ description: 'The monthly hard spend limit amount, in USD cents.' }),
+    currency: z
+      .literal('USD')
+      .default('USD')
+      .meta({
+        description: 'The currency for the threshold amount. Currently, only `USD` is supported.',
+      }),
+    interval: z
+      .literal('month')
+      .default('month')
+      .meta({
+        description:
+          'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+      }),
+  })
+  .meta({
+    description:
+      'The monthly hard spend limit for this API key. Set to `null` to remove the limit.',
+  })
+
+export type UpdateProjectKeySpendLimitParams = z.infer<
+  typeof UpdateProjectKeySpendLimitParamsSchema
+>
+
+export const UpdateProjectApiKeyBodySchema = z.union([z.any(), z.any(), z.any()])
 
 export type UpdateProjectApiKeyBody = z.infer<typeof UpdateProjectApiKeyBodySchema>
 
@@ -37540,6 +37769,14 @@ export const CreateProjectServiceAccountApiKeyBodySchema = z
         z.null(),
       ])
       .exactOptional(),
+    spend_limit: z
+      .union([
+        CreateSpendLimitParamsSchema.meta({
+          description: 'The monthly hard spend limit for the new API key.',
+        }),
+        z.null(),
+      ])
+      .exactOptional(),
   })
   .meta({ description: 'The service account API key create request payload.' })
 
@@ -37548,6 +37785,14 @@ export type CreateProjectServiceAccountApiKeyBody = z.infer<
 >
 
 export const ServiceAccountApiKeyBodySchema = z.object({
+  spend_limit: z
+    .union([
+      ApiKeySpendLimitBodySchema.meta({
+        description: 'The hard spend limit for this API key, or null if no limit is configured.',
+      }),
+      z.null(),
+    ])
+    .exactOptional(),
   object: z
     .literal('organization.project.service_account.api_key')
     .default('organization.project.service_account.api_key')
@@ -43306,6 +43551,60 @@ export const EnvironmentFileListResourceSchema = z
 
 export type EnvironmentFileListResource = z.infer<typeof EnvironmentFileListResourceSchema>
 
+export const InputTokensDetailsResource2Schema = z
+  .strictObject({
+    cached_tokens: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'The number of input tokens retrieved from the prompt cache.' }),
+  })
+  .meta({ description: 'A breakdown of input token usage for a session or turn.' })
+
+export type InputTokensDetailsResource2 = z.infer<typeof InputTokensDetailsResource2Schema>
+
+export const OutputTokensDetailsResource2Schema = z
+  .strictObject({
+    reasoning_tokens: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'The number of output tokens used for reasoning.' }),
+  })
+  .meta({ description: 'A breakdown of output token usage for a session or turn.' })
+
+export type OutputTokensDetailsResource2 = z.infer<typeof OutputTokensDetailsResource2Schema>
+
+export const TokenUsageResourceSchema = z
+  .strictObject({
+    input_tokens: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'The number of input tokens used by the agent.' }),
+    input_tokens_details: InputTokensDetailsResource2Schema.meta({
+      description: "A breakdown of the agent's input token usage.",
+    }),
+    output_tokens: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'The number of output tokens generated by the agent.' }),
+    output_tokens_details: OutputTokensDetailsResource2Schema.meta({
+      description: "A breakdown of the agent's output token usage.",
+    }),
+    total_tokens: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'The total number of input and output tokens used by the agent.' }),
+  })
+  .meta({
+    description: 'Recorded token usage for a session or turn. Usage is best effort and may change.',
+  })
+
+export type TokenUsageResource = z.infer<typeof TokenUsageResourceSchema>
+
 export const SubagentObjectResourceSchema = z
   .literal('agent.session.subagent')
   .default('agent.session.subagent')
@@ -43357,6 +43656,13 @@ export type SubagentStatusResource = z.infer<typeof SubagentStatusResourceSchema
 
 export const SubagentResourceSchema = z
   .strictObject({
+    usage: z
+      .union([TokenUsageResourceSchema, z.null()])
+      .meta({
+        description:
+          "Best-effort token usage across this subagent's own turns, including turns after a resume. On list and retrieve, null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage already includes these tokens.",
+      })
+      .exactOptional(),
     id: z.string().min(0).meta({ description: 'The ID of the subagent.' }),
     object: SubagentObjectResourceSchema.meta({
       description: 'The object type. Always `agent.session.subagent`.',
@@ -44324,60 +44630,6 @@ export const SessionTurnErrorResourceSchema = z
 
 export type SessionTurnErrorResource = z.infer<typeof SessionTurnErrorResourceSchema>
 
-export const InputTokensDetailsResource2Schema = z
-  .strictObject({
-    cached_tokens: z
-      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
-      .transform((val) => BigInt(val))
-      .pipe(z.int64())
-      .meta({ description: 'The number of input tokens retrieved from the prompt cache.' }),
-  })
-  .meta({ description: 'A breakdown of input token usage for a session or turn.' })
-
-export type InputTokensDetailsResource2 = z.infer<typeof InputTokensDetailsResource2Schema>
-
-export const OutputTokensDetailsResource2Schema = z
-  .strictObject({
-    reasoning_tokens: z
-      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
-      .transform((val) => BigInt(val))
-      .pipe(z.int64())
-      .meta({ description: 'The number of output tokens used for reasoning.' }),
-  })
-  .meta({ description: 'A breakdown of output token usage for a session or turn.' })
-
-export type OutputTokensDetailsResource2 = z.infer<typeof OutputTokensDetailsResource2Schema>
-
-export const TokenUsageResourceSchema = z
-  .strictObject({
-    input_tokens: z
-      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
-      .transform((val) => BigInt(val))
-      .pipe(z.int64())
-      .meta({ description: 'The number of input tokens used by the agent.' }),
-    input_tokens_details: InputTokensDetailsResource2Schema.meta({
-      description: "A breakdown of the agent's input token usage.",
-    }),
-    output_tokens: z
-      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
-      .transform((val) => BigInt(val))
-      .pipe(z.int64())
-      .meta({ description: 'The number of output tokens generated by the agent.' }),
-    output_tokens_details: OutputTokensDetailsResource2Schema.meta({
-      description: "A breakdown of the agent's output token usage.",
-    }),
-    total_tokens: z
-      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
-      .transform((val) => BigInt(val))
-      .pipe(z.int64())
-      .meta({ description: 'The total number of input and output tokens used by the agent.' }),
-  })
-  .meta({
-    description: 'Recorded token usage for a session or turn. Usage is best effort and may change.',
-  })
-
-export type TokenUsageResource = z.infer<typeof TokenUsageResourceSchema>
-
 export const TurnResourceSchema = z
   .strictObject({
     prompt_cache_options: z
@@ -44431,7 +44683,7 @@ export const TurnResourceSchema = z
       .union([TokenUsageResourceSchema, z.null()])
       .meta({
         description:
-          'Best-effort token usage for the turn, or null if unknown. Recorded usage may change.',
+          'Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.',
       }),
   })
   .meta({ description: 'The canonical public representation of a session turn.' })
@@ -45715,7 +45967,7 @@ export const SessionBudgetControlResourceSchema = z
       .nullable()
       .meta({
         description:
-          'Best-effort recorded spend floored to whole USD cents, or null when unavailable.',
+          'Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable.',
       }),
   })
   .meta({
@@ -46163,7 +46415,7 @@ export const SessionResourceSchema = z
       .union([TokenUsageResourceSchema, z.null()])
       .meta({
         description:
-          'Best-effort token usage for the session, or null if unknown. Recorded usage may change.',
+          'Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.',
       }),
   })
   .meta({ description: 'A Managed Agents session.' })

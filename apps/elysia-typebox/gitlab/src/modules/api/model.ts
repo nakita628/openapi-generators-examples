@@ -198,6 +198,13 @@ import {
   APIEntitiesWebHookLogSchema,
   APIEntitiesWikiPageBasicSchema,
   APIEntitiesWorkItemSchema,
+  APIEntitiesWorkItemBasicSchema,
+  APIEntitiesWorkItemsEmailParticipantSchema,
+  APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema,
+  APIEntitiesWorkItemsFeaturesFeatureFlagSchema,
+  APIEntitiesWorkItemsFeaturesRelatedBranchSchema,
+  APIEntitiesWorkItemsLinkedResourceSchema,
+  APIEntitiesWorkItemsLinkedWorkItemSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingReferenceSchema,
   VulnerabilitiesFindingEntitySchema,
 } from '../../components/schemas'
@@ -2201,6 +2208,69 @@ export const ApiModel = {
     file_name: t.String(),
     path: t.String(),
   }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlagsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlagsQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlagsResponse200: t.Array(
+    APIEntitiesWorkItemsFeaturesFeatureFlagSchema,
+  ),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidFeatureFlagsParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidFeatureFlagsQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidFeatureFlagsResponse200: t.Array(
+    APIEntitiesWorkItemsFeaturesFeatureFlagSchema,
+  ),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidFeatureFlagsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidFeatureFlagsQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidFeatureFlagsResponse200: t.Array(
+    APIEntitiesWorkItemsFeaturesFeatureFlagSchema,
+  ),
   getApiV4GroupsIdEpicBoardsParams: t.Object({ id: t.String() }),
   getApiV4GroupsIdEpicBoardsQuery: t.Object({
     page: t.Optional(
@@ -7027,6 +7097,1958 @@ export const ApiModel = {
         t.Null(),
       ]),
     ),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidEmailParticipantsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidEmailParticipantsQuery: t.Object({
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidEmailParticipantsResponse200: t.Array(
+    APIEntitiesWorkItemsEmailParticipantSchema,
+  ),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidEmailParticipantsParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidEmailParticipantsQuery: t.Object({
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidEmailParticipantsResponse200: t.Array(
+    APIEntitiesWorkItemsEmailParticipantSchema,
+  ),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidEmailParticipantsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidEmailParticipantsQuery: t.Object({
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidEmailParticipantsResponse200: t.Array(
+    APIEntitiesWorkItemsEmailParticipantSchema,
+  ),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesResponse200:
+    t.Array(APIEntitiesNoteSchema),
+  postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+    note_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+    note_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  deleteApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams: t.Object(
+    {
+      id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+      work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+      discussion_id: t.String(),
+      note_id: t.Integer({ maximum: 9007199254740991 }),
+    },
+  ),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesResponse200:
+    t.Array(APIEntitiesNoteSchema),
+  postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+    note_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+    note_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  deleteApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+    note_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesResponse200:
+    t.Array(APIEntitiesNoteSchema),
+  postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+    note_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+    note_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  deleteApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+    note_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsQuery: t.Object({
+    sort: t.Optional(t.Union([t.UnionEnum(['asc', 'desc'], { default: 'asc' }), t.Null()])),
+    activity_filter: t.Optional(
+      t.Union([
+        t.UnionEnum(['all_notes', 'only_comments', 'only_activity'], { default: 'all_notes' }),
+        t.Null(),
+      ]),
+    ),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsResponse200: t.Array(
+    APIEntitiesDiscussionSchema,
+  ),
+  postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+  }),
+  putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsQuery: t.Object({
+    sort: t.Optional(t.Union([t.UnionEnum(['asc', 'desc'], { default: 'asc' }), t.Null()])),
+    activity_filter: t.Optional(
+      t.Union([
+        t.UnionEnum(['all_notes', 'only_comments', 'only_activity'], { default: 'all_notes' }),
+        t.Null(),
+      ]),
+    ),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsResponse200: t.Array(
+    APIEntitiesDiscussionSchema,
+  ),
+  postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+  }),
+  putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsQuery: t.Object({
+    sort: t.Optional(t.Union([t.UnionEnum(['asc', 'desc'], { default: 'asc' }), t.Null()])),
+    activity_filter: t.Optional(
+      t.Union([
+        t.UnionEnum(['all_notes', 'only_comments', 'only_activity'], { default: 'all_notes' }),
+        t.Null(),
+      ]),
+    ),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsResponse200: t.Array(
+    APIEntitiesDiscussionSchema,
+  ),
+  postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+  }),
+  putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    discussion_id: t.String(),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidNotesParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidNotesQuery: t.Object({
+    order_by: t.Optional(
+      t.Union([t.UnionEnum(['created_at', 'updated_at'], { default: 'created_at' }), t.Null()]),
+    ),
+    sort: t.Optional(t.Union([t.UnionEnum(['asc', 'desc'], { default: 'asc' }), t.Null()])),
+    activity_filter: t.Optional(
+      t.Union([
+        t.UnionEnum(['all_notes', 'only_comments', 'only_activity'], { default: 'all_notes' }),
+        t.Null(),
+      ]),
+    ),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidNotesResponse200: t.Array(APIEntitiesNoteSchema),
+  postApiV4NamespacesIdDashWorkItemsWorkItemIidNotesParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    note_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  putApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    note_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  deleteApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    note_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidNotesParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidNotesQuery: t.Object({
+    order_by: t.Optional(
+      t.Union([t.UnionEnum(['created_at', 'updated_at'], { default: 'created_at' }), t.Null()]),
+    ),
+    sort: t.Optional(t.Union([t.UnionEnum(['asc', 'desc'], { default: 'asc' }), t.Null()])),
+    activity_filter: t.Optional(
+      t.Union([
+        t.UnionEnum(['all_notes', 'only_comments', 'only_activity'], { default: 'all_notes' }),
+        t.Null(),
+      ]),
+    ),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidNotesResponse200: t.Array(APIEntitiesNoteSchema),
+  postApiV4ProjectsIdDashWorkItemsWorkItemIidNotesParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    note_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  putApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    note_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  deleteApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    note_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidNotesParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidNotesQuery: t.Object({
+    order_by: t.Optional(
+      t.Union([t.UnionEnum(['created_at', 'updated_at'], { default: 'created_at' }), t.Null()]),
+    ),
+    sort: t.Optional(t.Union([t.UnionEnum(['asc', 'desc'], { default: 'asc' }), t.Null()])),
+    activity_filter: t.Optional(
+      t.Union([
+        t.UnionEnum(['all_notes', 'only_comments', 'only_activity'], { default: 'all_notes' }),
+        t.Null(),
+      ]),
+    ),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidNotesResponse200: t.Array(APIEntitiesNoteSchema),
+  postApiV4GroupsIdDashWorkItemsWorkItemIidNotesParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    note_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  putApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    note_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  deleteApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    note_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidCurrentUserTodosParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidCurrentUserTodosQuery: t.Object({
+    state: t.Optional(
+      t.Union([t.UnionEnum(['pending', 'done'], { default: undefined }), t.Null()]),
+    ),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidCurrentUserTodosResponse200:
+    t.Array(APIEntitiesTodoSchema),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidCurrentUserTodosParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidCurrentUserTodosQuery: t.Object({
+    state: t.Optional(
+      t.Union([t.UnionEnum(['pending', 'done'], { default: undefined }), t.Null()]),
+    ),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidCurrentUserTodosResponse200:
+    t.Array(APIEntitiesTodoSchema),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidCurrentUserTodosParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidCurrentUserTodosQuery: t.Object({
+    state: t.Optional(
+      t.Union([t.UnionEnum(['pending', 'done'], { default: undefined }), t.Null()]),
+    ),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidCurrentUserTodosResponse200:
+    t.Array(APIEntitiesTodoSchema),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequestsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequestsQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequestsResponse200: t.Array(
+    APIEntitiesMergeRequestBasicSchema,
+  ),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequestsParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequestsQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequestsResponse200: t.Array(
+    APIEntitiesMergeRequestBasicSchema,
+  ),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequestsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequestsQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequestsResponse200: t.Array(
+    APIEntitiesMergeRequestBasicSchema,
+  ),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranchesParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranchesQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranchesResponse200: t.Array(
+    APIEntitiesWorkItemsFeaturesRelatedBranchSchema,
+  ),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedBranchesParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedBranchesQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedBranchesResponse200: t.Array(
+    APIEntitiesWorkItemsFeaturesRelatedBranchSchema,
+  ),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedBranchesParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedBranchesQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedBranchesResponse200: t.Array(
+    APIEntitiesWorkItemsFeaturesRelatedBranchSchema,
+  ),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidClosingMergeRequestsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidClosingMergeRequestsQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidClosingMergeRequestsResponse200: t.Array(
+    APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema,
+  ),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidClosingMergeRequestsParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidClosingMergeRequestsQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidClosingMergeRequestsResponse200: t.Array(
+    APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema,
+  ),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidClosingMergeRequestsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidClosingMergeRequestsQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidClosingMergeRequestsResponse200: t.Array(
+    APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema,
+  ),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmojiParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmojiQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmojiResponse200: t.Array(
+    APIEntitiesAwardEmojiSchema,
+  ),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidAwardEmojiParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidAwardEmojiQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidAwardEmojiResponse200: t.Array(
+    APIEntitiesAwardEmojiSchema,
+  ),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmojiParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmojiQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmojiResponse200: t.Array(
+    APIEntitiesAwardEmojiSchema,
+  ),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedResourcesParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedResourcesQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedResourcesResponse200: t.Array(
+    APIEntitiesWorkItemsLinkedResourceSchema,
+  ),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedResourcesParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedResourcesQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedResourcesResponse200: t.Array(
+    APIEntitiesWorkItemsLinkedResourceSchema,
+  ),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedResourcesParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedResourcesQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedResourcesResponse200: t.Array(
+    APIEntitiesWorkItemsLinkedResourceSchema,
+  ),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItemsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItemsQuery: t.Object({
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+    features: t.Optional(t.Union([t.String(), t.Null()])),
+    state: t.Optional(
+      t.Union([t.UnionEnum(['opened', 'closed'], { default: undefined }), t.Null()]),
+    ),
+    link_type: t.Optional(
+      t.Union([
+        t.UnionEnum(['relates_to', 'blocks', 'is_blocked_by'], { default: undefined }),
+        t.Null(),
+      ]),
+    ),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItemsResponse200: t.Array(
+    APIEntitiesWorkItemsLinkedWorkItemSchema,
+  ),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedItemsParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedItemsQuery: t.Object({
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+    features: t.Optional(t.Union([t.String(), t.Null()])),
+    state: t.Optional(
+      t.Union([t.UnionEnum(['opened', 'closed'], { default: undefined }), t.Null()]),
+    ),
+    link_type: t.Optional(
+      t.Union([
+        t.UnionEnum(['relates_to', 'blocks', 'is_blocked_by'], { default: undefined }),
+        t.Null(),
+      ]),
+    ),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedItemsResponse200: t.Array(
+    APIEntitiesWorkItemsLinkedWorkItemSchema,
+  ),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItemsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItemsQuery: t.Object({
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+    features: t.Optional(t.Union([t.String(), t.Null()])),
+    state: t.Optional(
+      t.Union([t.UnionEnum(['opened', 'closed'], { default: undefined }), t.Null()]),
+    ),
+    link_type: t.Optional(
+      t.Union([
+        t.UnionEnum(['relates_to', 'blocks', 'is_blocked_by'], { default: undefined }),
+        t.Null(),
+      ]),
+    ),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItemsResponse200: t.Array(
+    APIEntitiesWorkItemsLinkedWorkItemSchema,
+  ),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenQuery: t.Object({
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+    features: t.Optional(t.Union([t.String(), t.Null()])),
+    state: t.Optional(
+      t.Union([t.UnionEnum(['opened', 'closed'], { default: undefined }), t.Null()]),
+    ),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenResponse200: t.Array(
+    APIEntitiesWorkItemBasicSchema,
+  ),
+  putApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    child_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  postApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    child_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  deleteApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    child_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenQuery: t.Object({
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+    features: t.Optional(t.Union([t.String(), t.Null()])),
+    state: t.Optional(
+      t.Union([t.UnionEnum(['opened', 'closed'], { default: undefined }), t.Null()]),
+    ),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenResponse200: t.Array(
+    APIEntitiesWorkItemBasicSchema,
+  ),
+  putApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    child_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  postApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    child_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  deleteApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    child_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidChildrenParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidChildrenQuery: t.Object({
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+    features: t.Optional(t.Union([t.String(), t.Null()])),
+    state: t.Optional(
+      t.Union([t.UnionEnum(['opened', 'closed'], { default: undefined }), t.Null()]),
+    ),
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidChildrenResponse200: t.Array(
+    APIEntitiesWorkItemBasicSchema,
+  ),
+  putApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    child_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  postApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    child_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  deleteApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+    child_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsWorkItemIidQuery: t.Object({
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+    features: t.Optional(t.Union([t.String(), t.Null()])),
+  }),
+  deleteApiV4NamespacesIdDashWorkItemsWorkItemIidParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  patchApiV4NamespacesIdDashWorkItemsWorkItemIidParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdDashWorkItemsWorkItemIidQuery: t.Object({
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+    features: t.Optional(t.Union([t.String(), t.Null()])),
+  }),
+  deleteApiV4ProjectsIdDashWorkItemsWorkItemIidParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  patchApiV4ProjectsIdDashWorkItemsWorkItemIidParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4GroupsIdDashWorkItemsWorkItemIidQuery: t.Object({
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+    features: t.Optional(t.Union([t.String(), t.Null()])),
+  }),
+  deleteApiV4GroupsIdDashWorkItemsWorkItemIidParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  patchApiV4GroupsIdDashWorkItemsWorkItemIidParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+    work_item_iid: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4NamespacesIdDashWorkItemsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+  }),
+  getApiV4NamespacesIdDashWorkItemsQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    ids: t.Optional(t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()])),
+    iids: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    state: t.Optional(
+      t.Union([t.UnionEnum(['opened', 'closed', 'all'], { default: undefined }), t.Null()]),
+    ),
+    work_item_type_ids: t.Optional(
+      t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()]),
+    ),
+    work_item_type_names: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    author_username: t.Optional(t.Union([t.String(), t.Null()])),
+    assignee_usernames: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    assignee_wildcard_id: t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any', 'Me'], { default: undefined }), t.Null()]),
+    ),
+    label_name: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    milestone_title: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    milestone_wildcard_id: t.Optional(
+      t.Union([
+        t.UnionEnum(['None', 'Any', 'Upcoming', 'Started'], { default: undefined }),
+        t.Null(),
+      ]),
+    ),
+    my_reaction_emoji: t.Optional(t.Union([t.String(), t.Null()])),
+    created_before: t.Optional(t.Union([t.Date(), t.Null()])),
+    created_after: t.Optional(t.Union([t.Date(), t.Null()])),
+    updated_before: t.Optional(t.Union([t.Date(), t.Null()])),
+    updated_after: t.Optional(t.Union([t.Date(), t.Null()])),
+    closed_before: t.Optional(t.Union([t.Date(), t.Null()])),
+    closed_after: t.Optional(t.Union([t.Date(), t.Null()])),
+    due_before: t.Optional(t.Union([t.Date(), t.Null()])),
+    due_after: t.Optional(t.Union([t.Date(), t.Null()])),
+    relative_date_filters: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[created_after]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[created_after][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[created_after][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[created_before]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[created_before][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[created_before][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[updated_after]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[updated_after][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[updated_after][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[updated_before]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[updated_before][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[updated_before][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[closed_after]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[closed_after][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[closed_after][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[closed_before]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[closed_before][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[closed_before][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[due_after]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[due_after][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[due_after][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[due_before]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[due_before][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[due_before][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    search: t.Optional(t.Union([t.String(), t.Null()])),
+    in: t.Optional(
+      t.Union([t.Array(t.UnionEnum(['title', 'description'], { default: undefined })), t.Null()]),
+    ),
+    timeframe: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'timeframe[start]': t.Optional(t.Union([t.Date(), t.Null()])),
+    'timeframe[end]': t.Optional(t.Union([t.Date(), t.Null()])),
+    confidential: t.Optional(
+      t
+        .Transform(t.Union([t.Literal('null'), t.Union([t.Boolean(), t.Null()])]))
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    subscribed: t.Optional(
+      t.Union([
+        t.UnionEnum(['explicitly_subscribed', 'explicitly_unsubscribed'], { default: undefined }),
+        t.Null(),
+      ]),
+    ),
+    parent_ids: t.Optional(t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()])),
+    parent_wildcard_id: t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any'], { default: undefined }), t.Null()]),
+    ),
+    include_descendant_work_items: t.Optional(
+      t
+        .Transform(t.Union([t.Literal('null'), t.Union([t.Boolean(), t.Null()])]))
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    release_tag: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    release_tag_wildcard_id: t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any'], { default: undefined }), t.Null()]),
+    ),
+    crm_contact_id: t.Optional(t.Union([t.String(), t.Null()])),
+    crm_organization_id: t.Optional(t.Union([t.String(), t.Null()])),
+    not: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'not[assignee_usernames]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[author_username]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[label_name]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[milestone_title]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[milestone_wildcard_id]': t.Optional(
+      t.Union([t.UnionEnum(['Started', 'Upcoming'], { default: undefined }), t.Null()]),
+    ),
+    'not[my_reaction_emoji]': t.Optional(t.Union([t.String(), t.Null()])),
+    'not[parent_ids]': t.Optional(
+      t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()]),
+    ),
+    'not[release_tag]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[work_item_type_ids]': t.Optional(
+      t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()]),
+    ),
+    'not[work_item_type_names]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[iteration_id]': t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    'not[iteration_wildcard_id]': t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any', 'Current'], { default: undefined }), t.Null()]),
+    ),
+    'not[health_status_filter]': t.Optional(
+      t.Union([
+        t.Array(t.UnionEnum(['on_track', 'needs_attention', 'at_risk'], { default: undefined })),
+        t.Null(),
+      ]),
+    ),
+    'not[weight]': t.Optional(t.Union([t.String(), t.Null()])),
+    or: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'or[assignee_usernames]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'or[author_usernames]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'or[label_names]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    iteration_id: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    iteration_wildcard_id: t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any', 'Current'], { default: undefined }), t.Null()]),
+    ),
+    iteration_cadence_id: t.Optional(
+      t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()]),
+    ),
+    health_status_filter: t.Optional(
+      t.Union([
+        t.Array(
+          t.UnionEnum(['none', 'any', 'on_track', 'needs_attention', 'at_risk'], {
+            default: undefined,
+          }),
+        ),
+        t.Null(),
+      ]),
+    ),
+    weight: t.Optional(t.Union([t.String(), t.Null()])),
+    weight_wildcard_id: t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any'], { default: undefined }), t.Null()]),
+    ),
+    custom_field: t.Optional(t.Union([t.Array(t.Unknown()), t.Null()])),
+    'custom_field[custom_field_id]': t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    'custom_field[custom_field_name]': t.Optional(t.Union([t.String(), t.Null()])),
+    'custom_field[selected_option_ids]': t.Optional(
+      t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()]),
+    ),
+    'custom_field[selected_option_values]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    status: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'status[id]': t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    'status[name]': t.Optional(t.Union([t.String(), t.Null()])),
+    verification_status_widget: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'verification_status_widget[verification_status]': t.Optional(
+      t.Union([t.UnionEnum(['passed', 'failed', 'missing'], { default: undefined }), t.Null()]),
+    ),
+    order_by: t.Optional(
+      t.Union([
+        t.UnionEnum(
+          [
+            'closed_at',
+            'escalation_status',
+            'popularity',
+            'priority',
+            'relative_position',
+            'severity',
+            'updated_at',
+            'created_at',
+            'title',
+            'health_status',
+            'label_priority',
+            'blocking_issues',
+            'milestone_due',
+            'start_date',
+            'due_date',
+            'weight',
+            'status',
+          ],
+          { default: 'created_at' },
+        ),
+        t.Null(),
+      ]),
+    ),
+    sort: t.Optional(t.Union([t.UnionEnum(['asc', 'desc'], { default: 'desc' }), t.Null()])),
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+    features: t.Optional(t.Union([t.String(), t.Null()])),
+    include_ancestors: t.Optional(
+      t
+        .Transform(t.Union([t.Literal('null'), t.Union([t.Boolean(), t.Null()])]))
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    include_descendants: t.Optional(
+      t
+        .Transform(t.Union([t.Literal('null'), t.Union([t.Boolean(), t.Null()])]))
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    include_archived: t.Optional(
+      t
+        .Transform(t.Union([t.Literal('null'), t.Union([t.Boolean({ default: false }), t.Null()])]))
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4NamespacesIdDashWorkItemsResponse200: t.Array(APIEntitiesWorkItemBasicSchema),
+  postApiV4NamespacesIdDashWorkItemsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+  }),
+  getApiV4ProjectsIdDashWorkItemsParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+  }),
+  getApiV4ProjectsIdDashWorkItemsQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    ids: t.Optional(t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()])),
+    iids: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    state: t.Optional(
+      t.Union([t.UnionEnum(['opened', 'closed', 'all'], { default: undefined }), t.Null()]),
+    ),
+    work_item_type_ids: t.Optional(
+      t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()]),
+    ),
+    work_item_type_names: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    author_username: t.Optional(t.Union([t.String(), t.Null()])),
+    assignee_usernames: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    assignee_wildcard_id: t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any', 'Me'], { default: undefined }), t.Null()]),
+    ),
+    label_name: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    milestone_title: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    milestone_wildcard_id: t.Optional(
+      t.Union([
+        t.UnionEnum(['None', 'Any', 'Upcoming', 'Started'], { default: undefined }),
+        t.Null(),
+      ]),
+    ),
+    my_reaction_emoji: t.Optional(t.Union([t.String(), t.Null()])),
+    created_before: t.Optional(t.Union([t.Date(), t.Null()])),
+    created_after: t.Optional(t.Union([t.Date(), t.Null()])),
+    updated_before: t.Optional(t.Union([t.Date(), t.Null()])),
+    updated_after: t.Optional(t.Union([t.Date(), t.Null()])),
+    closed_before: t.Optional(t.Union([t.Date(), t.Null()])),
+    closed_after: t.Optional(t.Union([t.Date(), t.Null()])),
+    due_before: t.Optional(t.Union([t.Date(), t.Null()])),
+    due_after: t.Optional(t.Union([t.Date(), t.Null()])),
+    relative_date_filters: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[created_after]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[created_after][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[created_after][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[created_before]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[created_before][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[created_before][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[updated_after]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[updated_after][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[updated_after][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[updated_before]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[updated_before][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[updated_before][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[closed_after]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[closed_after][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[closed_after][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[closed_before]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[closed_before][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[closed_before][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[due_after]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[due_after][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[due_after][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[due_before]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[due_before][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[due_before][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    search: t.Optional(t.Union([t.String(), t.Null()])),
+    in: t.Optional(
+      t.Union([t.Array(t.UnionEnum(['title', 'description'], { default: undefined })), t.Null()]),
+    ),
+    timeframe: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'timeframe[start]': t.Optional(t.Union([t.Date(), t.Null()])),
+    'timeframe[end]': t.Optional(t.Union([t.Date(), t.Null()])),
+    confidential: t.Optional(
+      t
+        .Transform(t.Union([t.Literal('null'), t.Union([t.Boolean(), t.Null()])]))
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    subscribed: t.Optional(
+      t.Union([
+        t.UnionEnum(['explicitly_subscribed', 'explicitly_unsubscribed'], { default: undefined }),
+        t.Null(),
+      ]),
+    ),
+    parent_ids: t.Optional(t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()])),
+    parent_wildcard_id: t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any'], { default: undefined }), t.Null()]),
+    ),
+    include_descendant_work_items: t.Optional(
+      t
+        .Transform(t.Union([t.Literal('null'), t.Union([t.Boolean(), t.Null()])]))
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    release_tag: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    release_tag_wildcard_id: t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any'], { default: undefined }), t.Null()]),
+    ),
+    crm_contact_id: t.Optional(t.Union([t.String(), t.Null()])),
+    crm_organization_id: t.Optional(t.Union([t.String(), t.Null()])),
+    not: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'not[assignee_usernames]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[author_username]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[label_name]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[milestone_title]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[milestone_wildcard_id]': t.Optional(
+      t.Union([t.UnionEnum(['Started', 'Upcoming'], { default: undefined }), t.Null()]),
+    ),
+    'not[my_reaction_emoji]': t.Optional(t.Union([t.String(), t.Null()])),
+    'not[parent_ids]': t.Optional(
+      t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()]),
+    ),
+    'not[release_tag]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[work_item_type_ids]': t.Optional(
+      t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()]),
+    ),
+    'not[work_item_type_names]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[iteration_id]': t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    'not[iteration_wildcard_id]': t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any', 'Current'], { default: undefined }), t.Null()]),
+    ),
+    'not[health_status_filter]': t.Optional(
+      t.Union([
+        t.Array(t.UnionEnum(['on_track', 'needs_attention', 'at_risk'], { default: undefined })),
+        t.Null(),
+      ]),
+    ),
+    'not[weight]': t.Optional(t.Union([t.String(), t.Null()])),
+    or: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'or[assignee_usernames]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'or[author_usernames]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'or[label_names]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    iteration_id: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    iteration_wildcard_id: t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any', 'Current'], { default: undefined }), t.Null()]),
+    ),
+    iteration_cadence_id: t.Optional(
+      t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()]),
+    ),
+    health_status_filter: t.Optional(
+      t.Union([
+        t.Array(
+          t.UnionEnum(['none', 'any', 'on_track', 'needs_attention', 'at_risk'], {
+            default: undefined,
+          }),
+        ),
+        t.Null(),
+      ]),
+    ),
+    weight: t.Optional(t.Union([t.String(), t.Null()])),
+    weight_wildcard_id: t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any'], { default: undefined }), t.Null()]),
+    ),
+    custom_field: t.Optional(t.Union([t.Array(t.Unknown()), t.Null()])),
+    'custom_field[custom_field_id]': t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    'custom_field[custom_field_name]': t.Optional(t.Union([t.String(), t.Null()])),
+    'custom_field[selected_option_ids]': t.Optional(
+      t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()]),
+    ),
+    'custom_field[selected_option_values]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    status: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'status[id]': t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    'status[name]': t.Optional(t.Union([t.String(), t.Null()])),
+    verification_status_widget: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'verification_status_widget[verification_status]': t.Optional(
+      t.Union([t.UnionEnum(['passed', 'failed', 'missing'], { default: undefined }), t.Null()]),
+    ),
+    order_by: t.Optional(
+      t.Union([
+        t.UnionEnum(
+          [
+            'closed_at',
+            'escalation_status',
+            'popularity',
+            'priority',
+            'relative_position',
+            'severity',
+            'updated_at',
+            'created_at',
+            'title',
+            'health_status',
+            'label_priority',
+            'blocking_issues',
+            'milestone_due',
+            'start_date',
+            'due_date',
+            'weight',
+            'status',
+          ],
+          { default: 'created_at' },
+        ),
+        t.Null(),
+      ]),
+    ),
+    sort: t.Optional(t.Union([t.UnionEnum(['asc', 'desc'], { default: 'desc' }), t.Null()])),
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+    features: t.Optional(t.Union([t.String(), t.Null()])),
+  }),
+  getApiV4ProjectsIdDashWorkItemsResponse200: t.Array(APIEntitiesWorkItemBasicSchema),
+  postApiV4ProjectsIdDashWorkItemsParams: t.Object({
+    project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+  }),
+  getApiV4GroupsIdDashWorkItemsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
+  }),
+  getApiV4GroupsIdDashWorkItemsQuery: t.Object({
+    cursor: t.Optional(t.Union([t.String({ maxLength: 1024 }), t.Null()])),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ minimum: 1, maximum: 100, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    ids: t.Optional(t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()])),
+    iids: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    state: t.Optional(
+      t.Union([t.UnionEnum(['opened', 'closed', 'all'], { default: undefined }), t.Null()]),
+    ),
+    work_item_type_ids: t.Optional(
+      t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()]),
+    ),
+    work_item_type_names: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    author_username: t.Optional(t.Union([t.String(), t.Null()])),
+    assignee_usernames: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    assignee_wildcard_id: t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any', 'Me'], { default: undefined }), t.Null()]),
+    ),
+    label_name: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    milestone_title: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    milestone_wildcard_id: t.Optional(
+      t.Union([
+        t.UnionEnum(['None', 'Any', 'Upcoming', 'Started'], { default: undefined }),
+        t.Null(),
+      ]),
+    ),
+    my_reaction_emoji: t.Optional(t.Union([t.String(), t.Null()])),
+    created_before: t.Optional(t.Union([t.Date(), t.Null()])),
+    created_after: t.Optional(t.Union([t.Date(), t.Null()])),
+    updated_before: t.Optional(t.Union([t.Date(), t.Null()])),
+    updated_after: t.Optional(t.Union([t.Date(), t.Null()])),
+    closed_before: t.Optional(t.Union([t.Date(), t.Null()])),
+    closed_after: t.Optional(t.Union([t.Date(), t.Null()])),
+    due_before: t.Optional(t.Union([t.Date(), t.Null()])),
+    due_after: t.Optional(t.Union([t.Date(), t.Null()])),
+    relative_date_filters: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[created_after]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[created_after][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[created_after][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[created_before]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[created_before][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[created_before][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[updated_after]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[updated_after][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[updated_after][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[updated_before]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[updated_before][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[updated_before][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[closed_after]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[closed_after][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[closed_after][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[closed_before]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[closed_before][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[closed_before][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[due_after]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[due_after][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[due_after][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    'relative_date_filters[due_before]': t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'relative_date_filters[due_before][amount]': t.Integer({ minimum: -9999, maximum: 9999 }),
+    'relative_date_filters[due_before][unit]': t.UnionEnum(['DAY', 'WEEK', 'MONTH', 'YEAR'], {
+      default: undefined,
+    }),
+    search: t.Optional(t.Union([t.String(), t.Null()])),
+    in: t.Optional(
+      t.Union([t.Array(t.UnionEnum(['title', 'description'], { default: undefined })), t.Null()]),
+    ),
+    timeframe: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'timeframe[start]': t.Optional(t.Union([t.Date(), t.Null()])),
+    'timeframe[end]': t.Optional(t.Union([t.Date(), t.Null()])),
+    confidential: t.Optional(
+      t
+        .Transform(t.Union([t.Literal('null'), t.Union([t.Boolean(), t.Null()])]))
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    subscribed: t.Optional(
+      t.Union([
+        t.UnionEnum(['explicitly_subscribed', 'explicitly_unsubscribed'], { default: undefined }),
+        t.Null(),
+      ]),
+    ),
+    parent_ids: t.Optional(t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()])),
+    parent_wildcard_id: t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any'], { default: undefined }), t.Null()]),
+    ),
+    include_descendant_work_items: t.Optional(
+      t
+        .Transform(t.Union([t.Literal('null'), t.Union([t.Boolean(), t.Null()])]))
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    release_tag: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    release_tag_wildcard_id: t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any'], { default: undefined }), t.Null()]),
+    ),
+    crm_contact_id: t.Optional(t.Union([t.String(), t.Null()])),
+    crm_organization_id: t.Optional(t.Union([t.String(), t.Null()])),
+    not: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'not[assignee_usernames]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[author_username]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[label_name]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[milestone_title]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[milestone_wildcard_id]': t.Optional(
+      t.Union([t.UnionEnum(['Started', 'Upcoming'], { default: undefined }), t.Null()]),
+    ),
+    'not[my_reaction_emoji]': t.Optional(t.Union([t.String(), t.Null()])),
+    'not[parent_ids]': t.Optional(
+      t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()]),
+    ),
+    'not[release_tag]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[work_item_type_ids]': t.Optional(
+      t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()]),
+    ),
+    'not[work_item_type_names]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'not[iteration_id]': t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    'not[iteration_wildcard_id]': t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any', 'Current'], { default: undefined }), t.Null()]),
+    ),
+    'not[health_status_filter]': t.Optional(
+      t.Union([
+        t.Array(t.UnionEnum(['on_track', 'needs_attention', 'at_risk'], { default: undefined })),
+        t.Null(),
+      ]),
+    ),
+    'not[weight]': t.Optional(t.Union([t.String(), t.Null()])),
+    or: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'or[assignee_usernames]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'or[author_usernames]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    'or[label_names]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    iteration_id: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    iteration_wildcard_id: t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any', 'Current'], { default: undefined }), t.Null()]),
+    ),
+    iteration_cadence_id: t.Optional(
+      t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()]),
+    ),
+    health_status_filter: t.Optional(
+      t.Union([
+        t.Array(
+          t.UnionEnum(['none', 'any', 'on_track', 'needs_attention', 'at_risk'], {
+            default: undefined,
+          }),
+        ),
+        t.Null(),
+      ]),
+    ),
+    weight: t.Optional(t.Union([t.String(), t.Null()])),
+    weight_wildcard_id: t.Optional(
+      t.Union([t.UnionEnum(['None', 'Any'], { default: undefined }), t.Null()]),
+    ),
+    custom_field: t.Optional(t.Union([t.Array(t.Unknown()), t.Null()])),
+    'custom_field[custom_field_id]': t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    'custom_field[custom_field_name]': t.Optional(t.Union([t.String(), t.Null()])),
+    'custom_field[selected_option_ids]': t.Optional(
+      t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()]),
+    ),
+    'custom_field[selected_option_values]': t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+    status: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'status[id]': t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    'status[name]': t.Optional(t.Union([t.String(), t.Null()])),
+    verification_status_widget: t.Optional(t.Union([t.ObjectString({}), t.Null()])),
+    'verification_status_widget[verification_status]': t.Optional(
+      t.Union([t.UnionEnum(['passed', 'failed', 'missing'], { default: undefined }), t.Null()]),
+    ),
+    order_by: t.Optional(
+      t.Union([
+        t.UnionEnum(
+          [
+            'closed_at',
+            'escalation_status',
+            'popularity',
+            'priority',
+            'relative_position',
+            'severity',
+            'updated_at',
+            'created_at',
+            'title',
+            'health_status',
+            'label_priority',
+            'blocking_issues',
+            'milestone_due',
+            'start_date',
+            'due_date',
+            'weight',
+            'status',
+          ],
+          { default: 'created_at' },
+        ),
+        t.Null(),
+      ]),
+    ),
+    sort: t.Optional(t.Union([t.UnionEnum(['asc', 'desc'], { default: 'desc' }), t.Null()])),
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+    features: t.Optional(t.Union([t.String(), t.Null()])),
+    include_ancestors: t.Optional(
+      t
+        .Transform(t.Union([t.Literal('null'), t.Union([t.Boolean(), t.Null()])]))
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    include_descendants: t.Optional(
+      t
+        .Transform(t.Union([t.Literal('null'), t.Union([t.Boolean(), t.Null()])]))
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    include_archived: t.Optional(
+      t
+        .Transform(t.Union([t.Literal('null'), t.Union([t.Boolean({ default: false }), t.Null()])]))
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+  }),
+  getApiV4GroupsIdDashWorkItemsResponse200: t.Array(APIEntitiesWorkItemBasicSchema),
+  postApiV4GroupsIdDashWorkItemsParams: t.Object({
+    id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
   }),
   getApiV4UsageDataMetricDefinitionsQuery: t.Object({
     include_paths: t.Optional(
@@ -23989,7 +26011,7 @@ export const ApiModel = {
     }),
   }),
   getApiV4DatabasesDatabaseNameDictionaryTablesParams: t.Object({
-    database_name: t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
+    database_name: t.UnionEnum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'], {
       default: undefined,
     }),
   }),
@@ -30934,7 +32956,7 @@ export const ApiModel = {
   getApiV4AdminMigrationsPendingQuery: t.Object({
     database: t.Optional(
       t.Union([
-        t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
+        t.UnionEnum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'], {
           default: 'main',
         }),
         t.Null(),
@@ -31017,7 +33039,7 @@ export const ApiModel = {
   getApiV4AdminBatchedBackgroundOperationsQuery: t.Object({
     database: t.Optional(
       t.Union([
-        t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
+        t.UnionEnum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'], {
           default: 'main',
         }),
         t.Null(),
@@ -31034,7 +33056,7 @@ export const ApiModel = {
   getApiV4AdminBatchedBackgroundOperationsIdQuery: t.Object({
     database: t.Optional(
       t.Union([
-        t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
+        t.UnionEnum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'], {
           default: 'main',
         }),
         t.Null(),
@@ -31053,7 +33075,7 @@ export const ApiModel = {
   getApiV4AdminBatchedBackgroundMigrationsIdQuery: t.Object({
     database: t.Optional(
       t.Union([
-        t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
+        t.UnionEnum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'], {
           default: 'main',
         }),
         t.Null(),
@@ -31063,7 +33085,7 @@ export const ApiModel = {
   getApiV4AdminBatchedBackgroundMigrationsQuery: t.Object({
     database: t.Optional(
       t.Union([
-        t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
+        t.UnionEnum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'], {
           default: 'main',
         }),
         t.Null(),

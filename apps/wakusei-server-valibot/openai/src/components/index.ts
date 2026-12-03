@@ -25426,6 +25426,77 @@ export const ProjectSchema = v.pipe(
 
 export type ProjectSchema = v.InferOutput<typeof ProjectSchema>
 
+export const ApiKeySpendLimitEnforcementStatusSchema = v.picklist(['inactive', 'enforcing'])
+
+export type ApiKeySpendLimitEnforcementStatusSchema = v.InferOutput<
+  typeof ApiKeySpendLimitEnforcementStatusSchema
+>
+
+export const ApiKeySpendLimitEnforcementBodySchema = v.object({
+  status: v.pipe(
+    ApiKeySpendLimitEnforcementStatusSchema,
+    v.description(
+      'The status is `enforcing` while the spend limit is blocking requests made with this API key, and `inactive` otherwise.',
+    ),
+  ),
+})
+
+export type ApiKeySpendLimitEnforcementBodySchema = v.InferOutput<
+  typeof ApiKeySpendLimitEnforcementBodySchema
+>
+
+export const ApiKeySpendLimitBodySchema = v.pipe(
+  v.object({
+    threshold_amount: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('The monthly hard spend limit amount, in USD cents.'),
+    ),
+    currency: v.pipe(
+      v.optional(v.literal('USD'), 'USD'),
+      v.description('The currency for the threshold amount. Currently, only `USD` is supported.'),
+    ),
+    interval: v.pipe(
+      v.optional(v.literal('month'), 'month'),
+      v.description(
+        'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+      ),
+    ),
+    enforcement: v.pipe(
+      ApiKeySpendLimitEnforcementBodySchema,
+      v.description('The current enforcement state of the hard spend limit.'),
+    ),
+  }),
+  v.description('Represents a hard spend limit configured for a project API key.'),
+)
+
+export type ApiKeySpendLimitBodySchema = v.InferOutput<typeof ApiKeySpendLimitBodySchema>
+
+export const SpendLimitSchema = v.union([
+  v.pipe(
+    ApiKeySpendLimitBodySchema,
+    v.description('The hard spend limit for this API key, or null if no limit is configured.'),
+  ),
+  v.null(),
+])
+
+export type SpendLimitSchema = v.InferOutput<typeof SpendLimitSchema>
+
+export const ProjectApiKeyStatusSchema = v.picklist(['active', 'inactive'])
+
+export type ProjectApiKeyStatusSchema = v.InferOutput<typeof ProjectApiKeyStatusSchema>
+
+export const DeletedAtSchema = v.union([
+  v.pipe(
+    v.pipe(v.number(), v.integer()),
+    v.description(
+      'The Unix timestamp (in seconds) when the key was revoked, or null if unavailable.',
+    ),
+  ),
+  v.null(),
+])
+
+export type DeletedAtSchema = v.InferOutput<typeof DeletedAtSchema>
+
 export const ProjectApiKeyOwnerUserSchema = v.pipe(
   v.object({
     id: v.pipe(
@@ -25467,6 +25538,7 @@ export type ProjectApiKeyOwnerServiceAccountSchema = v.InferOutput<
 
 export const ProjectApiKeySchema = v.pipe(
   v.object({
+    spend_limit: v.optional(SpendLimitSchema),
     object: v.pipe(
       v.literal('organization.project.api_key'),
       v.description('The object type, which is always `organization.project.api_key`'),
@@ -25477,6 +25549,8 @@ export const ProjectApiKeySchema = v.pipe(
       v.pipe(v.number(), v.integer()),
       v.description('The Unix timestamp (in seconds) of when the API key was created'),
     ),
+    status: ProjectApiKeyStatusSchema,
+    deleted_at: v.optional(DeletedAtSchema),
     expires_at: v.optional(
       v.pipe(
         v.union([v.pipe(v.number(), v.integer()), v.null()]),
@@ -25879,6 +25953,7 @@ export const ProjectServiceAccountSchema = v.pipe(
 export type ProjectServiceAccountSchema = v.InferOutput<typeof ProjectServiceAccountSchema>
 
 export const ProjectServiceAccountApiKeySchema = v.object({
+  spend_limit: v.optional(SpendLimitSchema),
   object: v.pipe(
     v.literal('organization.project.service_account.api_key'),
     v.description(
@@ -25903,7 +25978,42 @@ export type ProjectServiceAccountApiKeySchema = v.InferOutput<
   typeof ProjectServiceAccountApiKeySchema
 >
 
+export const CreateSpendLimitParamsSchema = v.pipe(
+  v.object({
+    threshold_amount: v.pipe(
+      v.pipe(v.number(), v.integer(), v.minValue(1)),
+      v.description('The monthly hard spend limit amount, in USD cents.'),
+    ),
+    currency: v.pipe(
+      v.optional(v.literal('USD'), 'USD'),
+      v.description('The currency for the threshold amount. Currently, only `USD` is supported.'),
+    ),
+    interval: v.pipe(
+      v.optional(v.literal('month'), 'month'),
+      v.description(
+        'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+      ),
+    ),
+  }),
+  v.description('The monthly hard spend limit to set on the API key.'),
+)
+
+export type CreateSpendLimitParamsSchema = v.InferOutput<typeof CreateSpendLimitParamsSchema>
+
+export const PropertiesSpendLimitSchema = v.union([
+  v.pipe(
+    CreateSpendLimitParamsSchema,
+    v.description(
+      'The monthly hard spend limit for the initial API key. You cannot set a spend limit when `create_service_account_only` is `true`.',
+    ),
+  ),
+  v.null(),
+])
+
+export type PropertiesSpendLimitSchema = v.InferOutput<typeof PropertiesSpendLimitSchema>
+
 export const ProjectServiceAccountCreateRequestSchema = v.object({
+  spend_limit: v.optional(PropertiesSpendLimitSchema),
   name: v.pipe(v.string(), v.description('The name of the service account being created.')),
   create_service_account_only: v.optional(
     v.union([
@@ -39423,7 +39533,134 @@ export type CreateCSAMModerationResponseSchema = v.InferOutput<
   typeof CreateCSAMModerationResponseSchema
 >
 
-export const UpdateProjectApiKeyBodySchema = v.union([v.any(), v.any()])
+export const OrganizationCostAmountModelSchema = v.object({
+  value: v.number(),
+  currency: v.string(),
+})
+
+export type OrganizationCostAmountModelSchema = v.InferOutput<
+  typeof OrganizationCostAmountModelSchema
+>
+
+export const OrganizationCostQuantityUnitSchema = v.union([
+  v.string(),
+  v.picklist([
+    'tokens',
+    '1000_tokens',
+    'duration_seconds',
+    'duration_minutes',
+    'duration_hours',
+    'gibibyte_hours',
+    'images',
+    'characters',
+  ]),
+])
+
+export type OrganizationCostQuantityUnitSchema = v.InferOutput<
+  typeof OrganizationCostQuantityUnitSchema
+>
+
+export const PublicOrganizationCostResultModelSchema = v.object({
+  api_source: v.optional(
+    v.union([
+      v.pipe(
+        v.string(),
+        v.description(
+          'API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.',
+        ),
+      ),
+      v.null(),
+    ]),
+  ),
+  object: v.optional(v.literal('organization.costs.result'), 'organization.costs.result'),
+  amount: OrganizationCostAmountModelSchema,
+  line_item: v.union([v.string(), v.null()]),
+  model: v.optional(
+    v.union([
+      v.pipe(
+        v.string(),
+        v.description(
+          'The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.',
+        ),
+      ),
+      v.null(),
+    ]),
+  ),
+  token_type: v.optional(
+    v.union([
+      v.pipe(
+        v.string(),
+        v.description(
+          'The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future.',
+        ),
+      ),
+      v.null(),
+    ]),
+  ),
+  project_id: v.union([v.string(), v.null()]),
+  user_id: v.optional(v.union([v.string(), v.null()])),
+  api_key_id: v.optional(v.union([v.string(), v.null()])),
+  quantity: v.optional(v.union([v.number(), v.null()])),
+  quantity_unit: v.optional(v.union([OrganizationCostQuantityUnitSchema, v.null()])),
+})
+
+export type PublicOrganizationCostResultModelSchema = v.InferOutput<
+  typeof PublicOrganizationCostResultModelSchema
+>
+
+export const PublicOrganizationCostBucketModelSchema = v.object({
+  object: v.optional(v.literal('bucket'), 'bucket'),
+  start_time: v.pipe(v.number(), v.integer()),
+  end_time: v.pipe(v.number(), v.integer()),
+  results: v.array(PublicOrganizationCostResultModelSchema),
+})
+
+export type PublicOrganizationCostBucketModelSchema = v.InferOutput<
+  typeof PublicOrganizationCostBucketModelSchema
+>
+
+export const PublicOrganizationCostsResourceSchema = v.object({
+  object: v.optional(v.literal('page'), 'page'),
+  data: v.array(PublicOrganizationCostBucketModelSchema),
+  has_more: v.boolean(),
+  next_page: v.union([v.string(), v.null()]),
+})
+
+export type PublicOrganizationCostsResourceSchema = v.InferOutput<
+  typeof PublicOrganizationCostsResourceSchema
+>
+
+export const ProjectApiKeyStatusFilterSchema = v.picklist(['active', 'inactive', 'all'])
+
+export type ProjectApiKeyStatusFilterSchema = v.InferOutput<typeof ProjectApiKeyStatusFilterSchema>
+
+export const UpdateProjectKeySpendLimitParamsSchema = v.pipe(
+  v.object({
+    threshold_amount: v.pipe(
+      v.pipe(v.number(), v.integer(), v.minValue(1)),
+      v.description('The monthly hard spend limit amount, in USD cents.'),
+    ),
+    currency: v.pipe(
+      v.optional(v.literal('USD'), 'USD'),
+      v.description('The currency for the threshold amount. Currently, only `USD` is supported.'),
+    ),
+    interval: v.pipe(
+      v.optional(v.literal('month'), 'month'),
+      v.description(
+        'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+      ),
+    ),
+  }),
+  v.description(
+    'The monthly hard spend limit for this API key. Set to `null` to remove the limit.',
+  ),
+)
+
+export type UpdateProjectKeySpendLimitParamsSchema = v.InferOutput<
+  typeof UpdateProjectKeySpendLimitParamsSchema
+>
+
+export const UpdateProjectApiKeyBodySchema = v.union([v.any(), v.any(), v.any()])
 
 export type UpdateProjectApiKeyBodySchema = v.InferOutput<typeof UpdateProjectApiKeyBodySchema>
 
@@ -40690,6 +40927,13 @@ export const CreateProjectServiceAccountApiKeyBodySchema = v.pipe(
         ),
         v.null(),
       ]),
+      spend_limit: v.union([
+        v.pipe(
+          CreateSpendLimitParamsSchema,
+          v.description('The monthly hard spend limit for the new API key.'),
+        ),
+        v.null(),
+      ]),
     }),
   ),
   v.description('The service account API key create request payload.'),
@@ -40700,6 +40944,15 @@ export type CreateProjectServiceAccountApiKeyBodySchema = v.InferOutput<
 >
 
 export const ServiceAccountApiKeyBodySchema = v.object({
+  spend_limit: v.optional(
+    v.union([
+      v.pipe(
+        ApiKeySpendLimitBodySchema,
+        v.description('The hard spend limit for this API key, or null if no limit is configured.'),
+      ),
+      v.null(),
+    ]),
+  ),
   object: v.pipe(
     v.optional(
       v.literal('organization.project.service_account.api_key'),
@@ -47266,6 +47519,107 @@ export type EnvironmentFileListResourceSchema = v.InferOutput<
   typeof EnvironmentFileListResourceSchema
 >
 
+export const InputTokensDetailsResource2Schema = v.pipe(
+  v.strictObject({
+    cached_tokens: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('The number of input tokens retrieved from the prompt cache.'),
+    ),
+  }),
+  v.description('A breakdown of input token usage for a session or turn.'),
+)
+
+export type InputTokensDetailsResource2Schema = v.InferOutput<
+  typeof InputTokensDetailsResource2Schema
+>
+
+export const OutputTokensDetailsResource2Schema = v.pipe(
+  v.strictObject({
+    reasoning_tokens: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('The number of output tokens used for reasoning.'),
+    ),
+  }),
+  v.description('A breakdown of output token usage for a session or turn.'),
+)
+
+export type OutputTokensDetailsResource2Schema = v.InferOutput<
+  typeof OutputTokensDetailsResource2Schema
+>
+
+export const TokenUsageResourceSchema = v.pipe(
+  v.strictObject({
+    input_tokens: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('The number of input tokens used by the agent.'),
+    ),
+    input_tokens_details: v.pipe(
+      InputTokensDetailsResource2Schema,
+      v.description("A breakdown of the agent's input token usage."),
+    ),
+    output_tokens: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('The number of output tokens generated by the agent.'),
+    ),
+    output_tokens_details: v.pipe(
+      OutputTokensDetailsResource2Schema,
+      v.description("A breakdown of the agent's output token usage."),
+    ),
+    total_tokens: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('The total number of input and output tokens used by the agent.'),
+    ),
+  }),
+  v.description('Recorded token usage for a session or turn. Usage is best effort and may change.'),
+)
+
+export type TokenUsageResourceSchema = v.InferOutput<typeof TokenUsageResourceSchema>
+
 export const SubagentObjectResourceSchema = v.pipe(
   v.optional(v.literal('agent.session.subagent'), 'agent.session.subagent'),
   v.description('The object type for a subagent.'),
@@ -47327,6 +47681,14 @@ export type SubagentStatusResourceSchema = v.InferOutput<typeof SubagentStatusRe
 
 export const SubagentResourceSchema = v.pipe(
   v.strictObject({
+    usage: v.optional(
+      v.pipe(
+        v.union([TokenUsageResourceSchema, v.null()]),
+        v.description(
+          "Best-effort token usage across this subagent's own turns, including turns after a resume. On list and retrieve, null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage already includes these tokens.",
+        ),
+      ),
+    ),
     id: v.pipe(v.pipe(v.string(), v.minCodePoints(0)), v.description('The ID of the subagent.')),
     object: v.pipe(
       SubagentObjectResourceSchema,
@@ -48529,107 +48891,6 @@ export const SessionTurnErrorResourceSchema = v.pipe(
 
 export type SessionTurnErrorResourceSchema = v.InferOutput<typeof SessionTurnErrorResourceSchema>
 
-export const InputTokensDetailsResource2Schema = v.pipe(
-  v.strictObject({
-    cached_tokens: v.pipe(
-      v.pipe(
-        v.union([
-          v.bigint(),
-          v.pipe(v.number(), v.integer()),
-          v.pipe(v.string(), v.regex(/^-?\d+$/)),
-        ]),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-      ),
-      v.description('The number of input tokens retrieved from the prompt cache.'),
-    ),
-  }),
-  v.description('A breakdown of input token usage for a session or turn.'),
-)
-
-export type InputTokensDetailsResource2Schema = v.InferOutput<
-  typeof InputTokensDetailsResource2Schema
->
-
-export const OutputTokensDetailsResource2Schema = v.pipe(
-  v.strictObject({
-    reasoning_tokens: v.pipe(
-      v.pipe(
-        v.union([
-          v.bigint(),
-          v.pipe(v.number(), v.integer()),
-          v.pipe(v.string(), v.regex(/^-?\d+$/)),
-        ]),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-      ),
-      v.description('The number of output tokens used for reasoning.'),
-    ),
-  }),
-  v.description('A breakdown of output token usage for a session or turn.'),
-)
-
-export type OutputTokensDetailsResource2Schema = v.InferOutput<
-  typeof OutputTokensDetailsResource2Schema
->
-
-export const TokenUsageResourceSchema = v.pipe(
-  v.strictObject({
-    input_tokens: v.pipe(
-      v.pipe(
-        v.union([
-          v.bigint(),
-          v.pipe(v.number(), v.integer()),
-          v.pipe(v.string(), v.regex(/^-?\d+$/)),
-        ]),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-      ),
-      v.description('The number of input tokens used by the agent.'),
-    ),
-    input_tokens_details: v.pipe(
-      InputTokensDetailsResource2Schema,
-      v.description("A breakdown of the agent's input token usage."),
-    ),
-    output_tokens: v.pipe(
-      v.pipe(
-        v.union([
-          v.bigint(),
-          v.pipe(v.number(), v.integer()),
-          v.pipe(v.string(), v.regex(/^-?\d+$/)),
-        ]),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-      ),
-      v.description('The number of output tokens generated by the agent.'),
-    ),
-    output_tokens_details: v.pipe(
-      OutputTokensDetailsResource2Schema,
-      v.description("A breakdown of the agent's output token usage."),
-    ),
-    total_tokens: v.pipe(
-      v.pipe(
-        v.union([
-          v.bigint(),
-          v.pipe(v.number(), v.integer()),
-          v.pipe(v.string(), v.regex(/^-?\d+$/)),
-        ]),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-      ),
-      v.description('The total number of input and output tokens used by the agent.'),
-    ),
-  }),
-  v.description('Recorded token usage for a session or turn. Usage is best effort and may change.'),
-)
-
-export type TokenUsageResourceSchema = v.InferOutput<typeof TokenUsageResourceSchema>
-
 export const TurnResourceSchema = v.pipe(
   v.strictObject({
     prompt_cache_options: v.optional(
@@ -48710,7 +48971,7 @@ export const TurnResourceSchema = v.pipe(
     usage: v.pipe(
       v.union([TokenUsageResourceSchema, v.null()]),
       v.description(
-        'Best-effort token usage for the turn, or null if unknown. Recorded usage may change.',
+        'Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.',
       ),
     ),
   }),
@@ -50151,7 +50412,7 @@ export const SessionBudgetControlResourceSchema = v.pipe(
     consumed: v.pipe(
       v.nullable(v.pipe(v.number(), v.integer(), v.minValue(0))),
       v.description(
-        'Best-effort recorded spend floored to whole USD cents, or null when unavailable.',
+        'Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable.',
       ),
     ),
   }),
@@ -50656,7 +50917,7 @@ export const SessionResourceSchema = v.pipe(
     usage: v.pipe(
       v.union([TokenUsageResourceSchema, v.null()]),
       v.description(
-        'Best-effort token usage for the session, or null if unknown. Recorded usage may change.',
+        'Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.',
       ),
     ),
   }),

@@ -25800,6 +25800,76 @@ export const ProjectSchema = Type.Object(
 
 export type Project = Static<typeof ProjectSchema>
 
+export const ApiKeySpendLimitEnforcementStatusSchema = Type.Union(
+  [Type.Literal('inactive'), Type.Literal('enforcing')],
+  { ref: 'ApiKeySpendLimitEnforcementStatus' },
+)
+
+export type ApiKeySpendLimitEnforcementStatus = Static<
+  typeof ApiKeySpendLimitEnforcementStatusSchema
+>
+
+export const ApiKeySpendLimitEnforcementBodySchema = Type.Object(
+  { status: ApiKeySpendLimitEnforcementStatusSchema },
+  { ref: 'ApiKeySpendLimitEnforcementBody' },
+)
+
+export type ApiKeySpendLimitEnforcementBody = Static<typeof ApiKeySpendLimitEnforcementBodySchema>
+
+export const ApiKeySpendLimitBodySchema = Type.Object(
+  {
+    threshold_amount: Type.Integer({
+      description: 'The monthly hard spend limit amount, in USD cents.',
+    }),
+    currency: Type.Optional(
+      Type.Literal('USD', {
+        description: 'The currency for the threshold amount. Currently, only `USD` is supported.',
+        default: 'USD',
+      }),
+    ),
+    interval: Type.Optional(
+      Type.Literal('month', {
+        description:
+          'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+        default: 'month',
+      }),
+    ),
+    enforcement: ApiKeySpendLimitEnforcementBodySchema,
+  },
+  {
+    ref: 'ApiKeySpendLimitBody',
+    description: 'Represents a hard spend limit configured for a project API key.',
+  },
+)
+
+export type ApiKeySpendLimitBody = Static<typeof ApiKeySpendLimitBodySchema>
+
+export const SpendLimitSchema = Type.Union([ApiKeySpendLimitBodySchema, Type.Null()], {
+  ref: 'spend_limit',
+})
+
+export type SpendLimit = Static<typeof SpendLimitSchema>
+
+export const ProjectApiKeyStatusSchema = Type.Union(
+  [Type.Literal('active'), Type.Literal('inactive')],
+  { ref: 'ProjectApiKeyStatus' },
+)
+
+export type ProjectApiKeyStatus = Static<typeof ProjectApiKeyStatusSchema>
+
+export const DeletedAtSchema = Type.Union(
+  [
+    Type.Integer({
+      description:
+        'The Unix timestamp (in seconds) when the key was revoked, or null if unavailable.',
+    }),
+    Type.Null(),
+  ],
+  { ref: 'deleted_at' },
+)
+
+export type DeletedAt = Static<typeof DeletedAtSchema>
+
 export const ProjectApiKeyOwnerUserSchema = Type.Object(
   {
     id: Type.String({ description: 'The identifier, which can be referenced in API endpoints' }),
@@ -25834,6 +25904,7 @@ export type ProjectApiKeyOwnerServiceAccount = Static<typeof ProjectApiKeyOwnerS
 
 export const ProjectApiKeySchema = Type.Object(
   {
+    spend_limit: Type.Optional(SpendLimitSchema),
     object: Type.Literal('organization.project.api_key', {
       description: 'The object type, which is always `organization.project.api_key`',
     }),
@@ -25842,6 +25913,8 @@ export const ProjectApiKeySchema = Type.Object(
     created_at: Type.Integer({
       description: 'The Unix timestamp (in seconds) of when the API key was created',
     }),
+    status: ProjectApiKeyStatusSchema,
+    deleted_at: Type.Optional(DeletedAtSchema),
     expires_at: Type.Optional(
       Type.Union([Type.Integer(), Type.Null()], {
         description:
@@ -26230,6 +26303,7 @@ export type ProjectServiceAccount = Static<typeof ProjectServiceAccountSchema>
 
 export const ProjectServiceAccountApiKeySchema = Type.Object(
   {
+    spend_limit: Type.Optional(SpendLimitSchema),
     object: Type.Literal('organization.project.service_account.api_key', {
       description:
         'The object type, which is always `organization.project.service_account.api_key`',
@@ -26250,8 +26324,43 @@ export const ProjectServiceAccountApiKeySchema = Type.Object(
 
 export type ProjectServiceAccountApiKey = Static<typeof ProjectServiceAccountApiKeySchema>
 
+export const CreateSpendLimitParamsSchema = Type.Object(
+  {
+    threshold_amount: Type.Integer({
+      minimum: 1,
+      description: 'The monthly hard spend limit amount, in USD cents.',
+    }),
+    currency: Type.Optional(
+      Type.Literal('USD', {
+        description: 'The currency for the threshold amount. Currently, only `USD` is supported.',
+        default: 'USD',
+      }),
+    ),
+    interval: Type.Optional(
+      Type.Literal('month', {
+        description:
+          'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+        default: 'month',
+      }),
+    ),
+  },
+  {
+    ref: 'CreateSpendLimitParams',
+    description: 'The monthly hard spend limit to set on the API key.',
+  },
+)
+
+export type CreateSpendLimitParams = Static<typeof CreateSpendLimitParamsSchema>
+
+export const PropertiesSpendLimitSchema = Type.Union([CreateSpendLimitParamsSchema, Type.Null()], {
+  ref: 'properties-spend_limit',
+})
+
+export type PropertiesSpendLimit = Static<typeof PropertiesSpendLimitSchema>
+
 export const ProjectServiceAccountCreateRequestSchema = Type.Object(
   {
+    spend_limit: Type.Optional(PropertiesSpendLimitSchema),
     name: Type.String({ description: 'The name of the service account being created.' }),
     create_service_account_only: Type.Optional(
       Type.Union([
@@ -38940,7 +39049,142 @@ export const CreateCSAMModerationResponseSchema = Type.Object(
 
 export type CreateCSAMModerationResponse = Static<typeof CreateCSAMModerationResponseSchema>
 
-export const UpdateProjectApiKeyBodySchema = Type.Union([Type.Any(), Type.Any()], {
+export const OrganizationCostAmountModelSchema = Type.Object(
+  { value: Type.Number(), currency: Type.String() },
+  { ref: 'OrganizationCostAmountModel' },
+)
+
+export type OrganizationCostAmountModel = Static<typeof OrganizationCostAmountModelSchema>
+
+export const OrganizationCostQuantityUnitSchema = Type.Union(
+  [
+    Type.String(),
+    Type.Union([
+      Type.Literal('tokens'),
+      Type.Literal('1000_tokens'),
+      Type.Literal('duration_seconds'),
+      Type.Literal('duration_minutes'),
+      Type.Literal('duration_hours'),
+      Type.Literal('gibibyte_hours'),
+      Type.Literal('images'),
+      Type.Literal('characters'),
+    ]),
+  ],
+  { ref: 'OrganizationCostQuantityUnit' },
+)
+
+export type OrganizationCostQuantityUnit = Static<typeof OrganizationCostQuantityUnitSchema>
+
+export const PublicOrganizationCostResultModelSchema = Type.Object(
+  {
+    api_source: Type.Optional(
+      Type.Union([
+        Type.String({
+          description:
+            'API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.',
+        }),
+        Type.Null(),
+      ]),
+    ),
+    object: Type.Optional(
+      Type.Literal('organization.costs.result', { default: 'organization.costs.result' }),
+    ),
+    amount: OrganizationCostAmountModelSchema,
+    line_item: Type.Union([Type.String(), Type.Null()]),
+    model: Type.Optional(
+      Type.Union([
+        Type.String({
+          description:
+            'The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.',
+        }),
+        Type.Null(),
+      ]),
+    ),
+    token_type: Type.Optional(
+      Type.Union([
+        Type.String({
+          description:
+            'The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future.',
+        }),
+        Type.Null(),
+      ]),
+    ),
+    project_id: Type.Union([Type.String(), Type.Null()]),
+    user_id: Type.Optional(Type.Union([Type.String(), Type.Null()])),
+    api_key_id: Type.Optional(Type.Union([Type.String(), Type.Null()])),
+    quantity: Type.Optional(Type.Union([Type.Number(), Type.Null()])),
+    quantity_unit: Type.Optional(Type.Union([OrganizationCostQuantityUnitSchema, Type.Null()])),
+  },
+  { ref: 'PublicOrganizationCostResultModel' },
+)
+
+export type PublicOrganizationCostResultModel = Static<
+  typeof PublicOrganizationCostResultModelSchema
+>
+
+export const PublicOrganizationCostBucketModelSchema = Type.Object(
+  {
+    object: Type.Optional(Type.Literal('bucket', { default: 'bucket' })),
+    start_time: Type.Integer(),
+    end_time: Type.Integer(),
+    results: Type.Array(PublicOrganizationCostResultModelSchema),
+  },
+  { ref: 'PublicOrganizationCostBucketModel' },
+)
+
+export type PublicOrganizationCostBucketModel = Static<
+  typeof PublicOrganizationCostBucketModelSchema
+>
+
+export const PublicOrganizationCostsResourceSchema = Type.Object(
+  {
+    object: Type.Optional(Type.Literal('page', { default: 'page' })),
+    data: Type.Array(PublicOrganizationCostBucketModelSchema),
+    has_more: Type.Boolean(),
+    next_page: Type.Union([Type.String(), Type.Null()]),
+  },
+  { ref: 'PublicOrganizationCostsResource' },
+)
+
+export type PublicOrganizationCostsResource = Static<typeof PublicOrganizationCostsResourceSchema>
+
+export const ProjectApiKeyStatusFilterSchema = Type.Union(
+  [Type.Literal('active'), Type.Literal('inactive'), Type.Literal('all')],
+  { ref: 'ProjectApiKeyStatusFilter' },
+)
+
+export type ProjectApiKeyStatusFilter = Static<typeof ProjectApiKeyStatusFilterSchema>
+
+export const UpdateProjectKeySpendLimitParamsSchema = Type.Object(
+  {
+    threshold_amount: Type.Integer({
+      minimum: 1,
+      description: 'The monthly hard spend limit amount, in USD cents.',
+    }),
+    currency: Type.Optional(
+      Type.Literal('USD', {
+        description: 'The currency for the threshold amount. Currently, only `USD` is supported.',
+        default: 'USD',
+      }),
+    ),
+    interval: Type.Optional(
+      Type.Literal('month', {
+        description:
+          'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+        default: 'month',
+      }),
+    ),
+  },
+  {
+    ref: 'UpdateProjectKeySpendLimitParams',
+    description:
+      'The monthly hard spend limit for this API key. Set to `null` to remove the limit.',
+  },
+)
+
+export type UpdateProjectKeySpendLimitParams = Static<typeof UpdateProjectKeySpendLimitParamsSchema>
+
+export const UpdateProjectApiKeyBodySchema = Type.Union([Type.Any(), Type.Any(), Type.Any()], {
   ref: 'UpdateProjectApiKeyBody',
 })
 
@@ -40261,6 +40505,7 @@ export const CreateProjectServiceAccountApiKeyBodySchema = Type.Object(
         Type.Null(),
       ]),
     ),
+    spend_limit: Type.Optional(Type.Union([CreateSpendLimitParamsSchema, Type.Null()])),
   },
   {
     ref: 'CreateProjectServiceAccountApiKeyBody',
@@ -40274,6 +40519,7 @@ export type CreateProjectServiceAccountApiKeyBody = Static<
 
 export const ServiceAccountApiKeyBodySchema = Type.Object(
   {
+    spend_limit: Type.Optional(Type.Union([ApiKeySpendLimitBodySchema, Type.Null()])),
     object: Type.Optional(
       Type.Literal('organization.project.service_account.api_key', {
         description:
@@ -47130,6 +47376,57 @@ export const EnvironmentFileListResourceSchema = Type.Object(
 
 export type EnvironmentFileListResource = Static<typeof EnvironmentFileListResourceSchema>
 
+export const InputTokensDetailsResource2Schema = Type.Object(
+  {
+    cached_tokens: Type.Integer({
+      description: 'The number of input tokens retrieved from the prompt cache.',
+    }),
+  },
+  {
+    ref: 'InputTokensDetailsResource-2',
+    additionalProperties: false,
+    description: 'A breakdown of input token usage for a session or turn.',
+  },
+)
+
+export type InputTokensDetailsResource2 = Static<typeof InputTokensDetailsResource2Schema>
+
+export const OutputTokensDetailsResource2Schema = Type.Object(
+  {
+    reasoning_tokens: Type.Integer({
+      description: 'The number of output tokens used for reasoning.',
+    }),
+  },
+  {
+    ref: 'OutputTokensDetailsResource-2',
+    additionalProperties: false,
+    description: 'A breakdown of output token usage for a session or turn.',
+  },
+)
+
+export type OutputTokensDetailsResource2 = Static<typeof OutputTokensDetailsResource2Schema>
+
+export const TokenUsageResourceSchema = Type.Object(
+  {
+    input_tokens: Type.Integer({ description: 'The number of input tokens used by the agent.' }),
+    input_tokens_details: InputTokensDetailsResource2Schema,
+    output_tokens: Type.Integer({
+      description: 'The number of output tokens generated by the agent.',
+    }),
+    output_tokens_details: OutputTokensDetailsResource2Schema,
+    total_tokens: Type.Integer({
+      description: 'The total number of input and output tokens used by the agent.',
+    }),
+  },
+  {
+    ref: 'TokenUsageResource',
+    additionalProperties: false,
+    description: 'Recorded token usage for a session or turn. Usage is best effort and may change.',
+  },
+)
+
+export type TokenUsageResource = Static<typeof TokenUsageResourceSchema>
+
 export const SubagentObjectResourceSchema = Type.Optional(
   Type.Literal('agent.session.subagent', {
     ref: 'SubagentObjectResource',
@@ -47203,6 +47500,12 @@ export type SubagentStatusResource = Static<typeof SubagentStatusResourceSchema>
 
 export const SubagentResourceSchema = Type.Object(
   {
+    usage: Type.Optional(
+      Type.Union([TokenUsageResourceSchema, Type.Null()], {
+        description:
+          "Best-effort token usage across this subagent's own turns, including turns after a resume. On list and retrieve, null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage already includes these tokens.",
+      }),
+    ),
     id: Type.String({ minLength: 0, description: 'The ID of the subagent.' }),
     object: SubagentObjectResourceSchema,
     session_id: Type.String({
@@ -48479,57 +48782,6 @@ export const SessionTurnErrorResourceSchema = Type.Object(
 
 export type SessionTurnErrorResource = Static<typeof SessionTurnErrorResourceSchema>
 
-export const InputTokensDetailsResource2Schema = Type.Object(
-  {
-    cached_tokens: Type.Integer({
-      description: 'The number of input tokens retrieved from the prompt cache.',
-    }),
-  },
-  {
-    ref: 'InputTokensDetailsResource-2',
-    additionalProperties: false,
-    description: 'A breakdown of input token usage for a session or turn.',
-  },
-)
-
-export type InputTokensDetailsResource2 = Static<typeof InputTokensDetailsResource2Schema>
-
-export const OutputTokensDetailsResource2Schema = Type.Object(
-  {
-    reasoning_tokens: Type.Integer({
-      description: 'The number of output tokens used for reasoning.',
-    }),
-  },
-  {
-    ref: 'OutputTokensDetailsResource-2',
-    additionalProperties: false,
-    description: 'A breakdown of output token usage for a session or turn.',
-  },
-)
-
-export type OutputTokensDetailsResource2 = Static<typeof OutputTokensDetailsResource2Schema>
-
-export const TokenUsageResourceSchema = Type.Object(
-  {
-    input_tokens: Type.Integer({ description: 'The number of input tokens used by the agent.' }),
-    input_tokens_details: InputTokensDetailsResource2Schema,
-    output_tokens: Type.Integer({
-      description: 'The number of output tokens generated by the agent.',
-    }),
-    output_tokens_details: OutputTokensDetailsResource2Schema,
-    total_tokens: Type.Integer({
-      description: 'The total number of input and output tokens used by the agent.',
-    }),
-  },
-  {
-    ref: 'TokenUsageResource',
-    additionalProperties: false,
-    description: 'Recorded token usage for a session or turn. Usage is best effort and may change.',
-  },
-)
-
-export type TokenUsageResource = Static<typeof TokenUsageResourceSchema>
-
 export const TurnResourceSchema = Type.Object(
   {
     prompt_cache_options: Type.Optional(
@@ -48572,7 +48824,7 @@ export const TurnResourceSchema = Type.Object(
     }),
     usage: Type.Union([TokenUsageResourceSchema, Type.Null()], {
       description:
-        'Best-effort token usage for the turn, or null if unknown. Recorded usage may change.',
+        'Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.',
     }),
   },
   {
@@ -50029,7 +50281,7 @@ export const SessionBudgetControlResourceSchema = Type.Object(
       Type.Integer({
         minimum: 0,
         description:
-          'Best-effort recorded spend floored to whole USD cents, or null when unavailable.',
+          'Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable.',
       }),
       Type.Null(),
     ]),
@@ -50528,7 +50780,7 @@ export const SessionResourceSchema = Type.Object(
     }),
     usage: Type.Union([TokenUsageResourceSchema, Type.Null()], {
       description:
-        'Best-effort token usage for the session, or null if unknown. Recorded usage may change.',
+        'Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.',
     }),
   },
   { ref: 'SessionResource', additionalProperties: false, description: 'A Managed Agents session.' },

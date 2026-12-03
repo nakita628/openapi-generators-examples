@@ -85,6 +85,7 @@ import {
   CreateSkillBodySchema,
   CreateSpeechRequestSchema,
   CreateSpendAlertBodySchema,
+  CreateSpendLimitParamsSchema,
   CreateThreadAndRunRequestSchema,
   CreateThreadRequestSchema,
   CreateTranscriptionResponseDiarizedJsonSchema,
@@ -233,6 +234,7 @@ import {
   ProjectApiKeyDeleteResponseSchema,
   ProjectApiKeyListResponseSchema,
   ProjectApiKeySchema,
+  ProjectApiKeyStatusFilterSchema,
   ProjectCreateRequestSchema,
   ProjectDataRetentionSchema,
   ProjectDefaultServiceTierSchema,
@@ -264,11 +266,13 @@ import {
   PromptCacheHitRateConditionParamsSchema,
   PromptCacheOptionsParam2Schema,
   PromptSchema,
+  PropertiesSpendLimitSchema,
   ProvenanceResourceSchema,
   PublicCreateEndpointBodySchema,
   PublicCreateOrganizationRoleBodySchema,
   PublicDecisionsUsageResponseResourceSchema,
   PublicEnvironmentResourceSchema,
+  PublicOrganizationCostsResourceSchema,
   PublicRoleListResourceSchema,
   RateLimitUtilizationConditionParamsSchema,
   RealtimeAudioFormatsSchema,
@@ -340,6 +344,7 @@ import {
   UpdateAlertRuleNotificationsParamsSchema,
   UpdateOrganizationDataRetentionBodySchema,
   UpdateOrganizationSpendLimitBodySchema,
+  UpdateProjectKeySpendLimitParamsSchema,
   UpdateSessionAgentParamSchema,
   UploadCertificateRequestSchema,
   UploadPartSchema,
@@ -2230,7 +2235,7 @@ export const contract = {
         page: z.string().exactOptional(),
       }),
     )
-    .output(UsageResponseSchema),
+    .output(PublicOrganizationCostsResourceSchema),
   getOrganizationDataRetention: oc
     .route({
       method: 'GET',
@@ -2592,7 +2597,8 @@ export const contract = {
       path: '/organization/projects/{project_id}/api_keys',
       tags: ['Projects'],
       summary: 'List project API keys',
-      description: 'Returns a list of API keys in the project.',
+      description:
+        "Returns a list of API keys in the project. Use `status` to list active,\ninactive, or all retained keys. Inactive keys include expired, disabled,\nand revoked keys. Omitting `status` preserves the existing results and\nordering, which can include expired keys.\n\nStatus-filtered lists may take time to reflect changes, including revocations.\nKeep filters unchanged between pages; each page is a separate read. To check\na known key's current retained metadata, use the retrieve endpoint with\n`include_disabled=true`. Keys whose owner or redacted value is no longer\nretained are omitted.\n",
       successDescription: 'Project API keys listed successfully.',
     })
     .input(
@@ -2608,6 +2614,7 @@ export const contract = {
           .exactOptional(),
         after: z.string().exactOptional(),
         owner_project_access: z.enum(['active', 'inactive', 'any']).exactOptional(),
+        status: ProjectApiKeyStatusFilterSchema.exactOptional(),
       }),
     )
     .output(ProjectApiKeyListResponseSchema),
@@ -2617,10 +2624,17 @@ export const contract = {
       path: '/organization/projects/{project_id}/api_keys/{api_key_id}',
       tags: ['Projects'],
       summary: 'Retrieve project API key',
-      description: 'Retrieves an API key in the project.',
+      description:
+        'Retrieves an API key\'s current retained metadata in the project.\n\nSet `include_disabled=true` to retrieve disabled or revoked keys, or active\nkeys whose owners have lost project access. Revoked keys return\n`status: "inactive"`. Without this option, existing not-found responses are\npreserved. Keys whose owner or redacted value is no longer retained return\n`404` even when `include_disabled=true`.\n',
       successDescription: 'Project API key retrieved successfully.',
     })
-    .input(z.object({ project_id: z.string(), api_key_id: z.string() }))
+    .input(
+      z.object({
+        project_id: z.string(),
+        api_key_id: z.string(),
+        include_disabled: z.stringbool().default(false).exactOptional(),
+      }),
+    )
     .output(ProjectApiKeySchema),
   postOrganizationProjectsProjectIdApiKeysApiKeyId: oc
     .route({
@@ -2629,13 +2643,22 @@ export const contract = {
       tags: ['Projects'],
       summary: 'Update project API key',
       description:
-        'Updates the scopes and/or expiration of an existing API key in the project, including a\nservice-account-owned key. Requires permission to write project API keys.\n\nProvide at least one of `scopes` or `expires_in_seconds`. Omitted fields stay\nunchanged; neither field accepts `null`. Both changes are saved together.\n\n`scopes` replaces the key\'s scope restrictions using the same scope identifiers\nas the dashboard. An empty array means All permissions, subject to the owner\'s\neffective access; it does not mean no access. Use `["api.all.read"]` for read-only\naccess or specific scopes such as `["api.files.read"]` for restricted access.\nThis does not change user or service-account roles or grant admin permissions.\nScope changes follow the same authentication-cache propagation as dashboard edits.\n\nProvide `expires_in_seconds` to set the expiration relative to this request.\nThe value must satisfy the organization\'s and project\'s expiry policies.\nExpired keys cannot be updated. Retrying resets the expiration relative to\nthe new request. The response contains only the redacted key, not its secret.\n',
+        'Updates the scopes, expiration, or monthly hard spend limit of an existing\nproject API key, including keys owned by service accounts. Requires\npermission to write project API keys.\n\nProvide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`.\nOmitted fields stay unchanged. Set `spend_limit` to `null` to remove the limit.\n\n`scopes` replaces the key\'s scope restrictions using the same scope identifiers\nas the dashboard. An empty array means All permissions, subject to the owner\'s\neffective access; it does not mean no access. Use `["api.all.read"]` for read-only\naccess or specific scopes such as `["api.files.read"]` for restricted access.\nThis does not change user or service-account roles or grant admin permissions.\nScope changes follow the same authentication-cache propagation as dashboard edits.\n\nProvide `expires_in_seconds` to set the expiration relative to this request.\nThe value must satisfy the organization\'s and project\'s expiry policies.\nExpired keys cannot be updated. Retrying resets the expiration relative to\nthe new request. The response contains only the redacted key, not its secret.\n',
       successDescription: 'Project API key updated successfully.',
     })
     .input(
       z.object({
         project_id: z.string(),
         api_key_id: z.string(),
+        spend_limit: z
+          .union([
+            UpdateProjectKeySpendLimitParamsSchema.meta({
+              description:
+                'The monthly hard spend limit for this API key. Set to `null` to remove the limit.',
+            }),
+            z.null(),
+          ])
+          .exactOptional(),
         expires_in_seconds: z
           .int()
           .min(1)
@@ -3051,6 +3074,7 @@ export const contract = {
     .input(
       z.object({
         project_id: z.string(),
+        spend_limit: PropertiesSpendLimitSchema.exactOptional(),
         name: z.string().meta({ description: 'The name of the service account being created.' }),
         create_service_account_only: z
           .union([
@@ -6513,6 +6537,14 @@ export const contract = {
             z.null(),
           ])
           .exactOptional(),
+        spend_limit: z
+          .union([
+            CreateSpendLimitParamsSchema.meta({
+              description: 'The monthly hard spend limit for the new API key.',
+            }),
+            z.null(),
+          ])
+          .exactOptional(),
       }),
     )
     .output(ServiceAccountApiKeyBodySchema),
@@ -8248,7 +8280,7 @@ export const contract = {
       tags: ['Agents'],
       summary: 'Delete an agent session',
       description:
-        'Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Running execution must be cancelled first. Physical cleanup may continue asynchronously. See [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).',
+        'Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Deletion may stop an active turn. If an active turn prevents deletion, cancel it or wait for it to finish, then retry. Physical cleanup may continue asynchronously. See [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).',
       successDescription: 'The deleted session.',
     })
     .input(z.object({ session_id: z.string().min(0).max(1048576) }))

@@ -27,6 +27,7 @@ import {
   UpdateProjectServiceAccountBodySchema,
   UploadCertificateRequestSchema,
   UserRoleUpdateRequestSchema,
+  ProjectApiKeyStatusFilterSchema,
   UpdateProjectApiKeyBodySchema,
   OrderEnumSchema,
   ExternalKeyPurposeSchema,
@@ -424,6 +425,7 @@ export const organizationHandler = new Hono()
         }),
         'after?': 'string',
         'owner_project_access?': "'active' | 'inactive' | 'any'",
+        'status?': ProjectApiKeyStatusFilterSchema,
       }),
     ),
     (c) => { throw new Error('Not implemented') },
@@ -431,6 +433,14 @@ export const organizationHandler = new Hono()
   .get(
     '/organization/projects/:project_id/api_keys/:api_key_id',
     sValidator('param', type({ project_id: 'string', api_key_id: 'string' })),
+    sValidator(
+      'query',
+      type({
+        'include_disabled?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+          (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+      }),
+    ),
     (c) => { throw new Error('Not implemented') },
   )
   .post(

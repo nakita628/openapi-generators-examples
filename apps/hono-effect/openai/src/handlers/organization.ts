@@ -27,6 +27,7 @@ import {
   UpdateProjectServiceAccountBodySchema,
   UploadCertificateRequestSchema,
   UserRoleUpdateRequestSchema,
+  ProjectApiKeyStatusFilterSchema,
   UpdateProjectApiKeyBodySchema,
   OrderEnumSchema,
   ExternalKeyPurposeSchema,
@@ -781,6 +782,7 @@ export const organizationHandler = new Hono()
             .pipe(Schema.withDecodingDefaultType(Effect.succeed(20))),
           after: Schema.optionalKey(Schema.String),
           owner_project_access: Schema.optionalKey(Schema.Literals(['active', 'inactive', 'any'])),
+          status: Schema.optionalKey(ProjectApiKeyStatusFilterSchema),
         }),
       ),
     ),
@@ -792,6 +794,26 @@ export const organizationHandler = new Hono()
       'param',
       Schema.toStandardSchemaV1(
         Schema.Struct({ project_id: Schema.String, api_key_id: Schema.String }),
+      ),
+    ),
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          include_disabled: Schema.String.check(
+            Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Boolean,
+                SchemaTransformation.transform({
+                  decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                  encode: (output) => (output ? 'true' : 'false'),
+                }),
+              ),
+            )
+            .pipe(Schema.withDecodingDefaultType(Effect.succeed(false))),
+        }),
       ),
     ),
     (c) => { throw new Error('Not implemented') },

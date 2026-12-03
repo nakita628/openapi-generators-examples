@@ -14,6 +14,7 @@ import {
   CreateHealthAlertRuleBodySchema,
   CreatePlatformWorkloadIdentityProviderBodySchema,
   CreateSpendAlertBodySchema,
+  CreateSpendLimitParamsSchema,
   DecisionsUsageBucketWidthSchema,
   DecisionsUsageGroupBySchema,
   DefaultPermissionsParamSchema,
@@ -68,6 +69,7 @@ import {
   ProjectApiKeyDeleteResponseSchema,
   ProjectApiKeyListResponseSchema,
   ProjectApiKeySchema,
+  ProjectApiKeyStatusFilterSchema,
   ProjectCreateRequestSchema,
   ProjectDataRetentionSchema,
   ProjectDefaultServiceTierSchema,
@@ -96,8 +98,10 @@ import {
   ProjectUserListResponseSchema,
   ProjectUserSchema,
   PromptCacheHitRateConditionParamsSchema,
+  PropertiesSpendLimitSchema,
   PublicCreateOrganizationRoleBodySchema,
   PublicDecisionsUsageResponseResourceSchema,
+  PublicOrganizationCostsResourceSchema,
   PublicRoleListResourceSchema,
   RateLimitUtilizationConditionParamsSchema,
   RestrictedPermissionsParamSchema,
@@ -114,6 +118,7 @@ import {
   UpdateAlertRuleNotificationsParamsSchema,
   UpdateOrganizationDataRetentionBodySchema,
   UpdateOrganizationSpendLimitBodySchema,
+  UpdateProjectKeySpendLimitParamsSchema,
   UploadCertificateRequestSchema,
   UploadedJwksVerificationParamSchema,
   UsageResponseSchema,
@@ -350,7 +355,7 @@ export const organizationRouter = t.router({
         }),
       ),
     )
-    .output(Schema.toStandardSchemaV1(UsageResponseSchema))
+    .output(Schema.toStandardSchemaV1(PublicOrganizationCostsResourceSchema))
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -625,6 +630,7 @@ export const organizationRouter = t.router({
           ),
           after: Schema.optionalKey(Schema.String),
           owner_project_access: Schema.optionalKey(Schema.Literals(['active', 'inactive', 'any'])),
+          status: Schema.optionalKey(ProjectApiKeyStatusFilterSchema),
         }),
       ),
     )
@@ -635,7 +641,11 @@ export const organizationRouter = t.router({
   getOrganizationProjectsProjectIdApiKeysApiKeyId: t.procedure
     .input(
       Schema.toStandardSchemaV1(
-        Schema.Struct({ project_id: Schema.String, api_key_id: Schema.String }),
+        Schema.Struct({
+          project_id: Schema.String,
+          api_key_id: Schema.String,
+          include_disabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+        }),
       ),
     )
     .output(Schema.toStandardSchemaV1(ProjectApiKeySchema))
@@ -648,6 +658,15 @@ export const organizationRouter = t.router({
         Schema.Struct({
           project_id: Schema.String,
           api_key_id: Schema.String,
+          spend_limit: Schema.optionalKey(
+            Schema.Union([
+              UpdateProjectKeySpendLimitParamsSchema.annotate({
+                description:
+                  'The monthly hard spend limit for this API key. Set to `null` to remove the limit.',
+              }),
+              Schema.Null,
+            ]),
+          ),
           expires_in_seconds: Schema.optionalKey(
             Schema.Number.check(
               Schema.isInt(),
@@ -983,6 +1002,7 @@ export const organizationRouter = t.router({
       Schema.toStandardSchemaV1(
         Schema.Struct({
           project_id: Schema.String,
+          spend_limit: Schema.optionalKey(PropertiesSpendLimitSchema),
           name: Schema.String.annotate({
             description: 'The name of the service account being created.',
           }),
@@ -2336,6 +2356,14 @@ export const organizationRouter = t.router({
                 Schema.isGreaterThanOrEqualTo(1),
                 Schema.isLessThanOrEqualTo(31536000),
               ).annotate({ description: 'Number of seconds until the API key expires.' }),
+              Schema.Null,
+            ]),
+          ),
+          spend_limit: Schema.optionalKey(
+            Schema.Union([
+              CreateSpendLimitParamsSchema.annotate({
+                description: 'The monthly hard spend limit for the new API key.',
+              }),
               Schema.Null,
             ]),
           ),

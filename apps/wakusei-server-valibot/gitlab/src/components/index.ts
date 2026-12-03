@@ -4030,7 +4030,7 @@ export const APIEntitiesMergeRequestBasicSchema = v.partial(
         ),
       ),
       v.description(
-        'Timestamp of when the merge request was prepared. Set one time, after the diff is created, pipeline creation and the mergeability check are started, Git LFS objects are linked, and notifications are sent. Not updated when more changes are added.',
+        'Timestamp of when the merge request was prepared. Set one time, after the diff is created and Git LFS objects are linked. Pipeline creation, the mergeability check, and notifications can still be running in the background when it is set. To check pipeline creation and mergeability, use `detailed_merge_status`, and `head_pipeline` when retrieving a single merge request. Not updated when more changes are added.',
       ),
       v.metadata({ examples: ['2022-01-31T15:10:45.080Z'] }),
     ),
@@ -5262,486 +5262,695 @@ export type StorageShardEntitySchema = v.InferOutput<typeof StorageShardEntitySc
 
 export const APIEntitiesGeoSiteStatusSchema = v.partial(
   v.object({
-    geo_node_id: v.string(),
-    projects_count: v.string(),
-    container_repositories_replication_enabled: v.string(),
-    abuse_report_uploads_count: v.string(),
-    abuse_report_uploads_checksum_total_count: v.string(),
-    abuse_report_uploads_checksummed_count: v.string(),
-    abuse_report_uploads_checksum_failed_count: v.string(),
-    abuse_report_uploads_synced_count: v.string(),
-    abuse_report_uploads_failed_count: v.string(),
-    abuse_report_uploads_registry_count: v.string(),
-    abuse_report_uploads_verification_total_count: v.string(),
-    abuse_report_uploads_verified_count: v.string(),
-    abuse_report_uploads_verification_failed_count: v.string(),
-    abuse_report_uploads_oldest_unsynced_time: v.string(),
-    achievement_uploads_count: v.string(),
-    achievement_uploads_checksum_total_count: v.string(),
-    achievement_uploads_checksummed_count: v.string(),
-    achievement_uploads_checksum_failed_count: v.string(),
-    achievement_uploads_synced_count: v.string(),
-    achievement_uploads_failed_count: v.string(),
-    achievement_uploads_registry_count: v.string(),
-    achievement_uploads_verification_total_count: v.string(),
-    achievement_uploads_verified_count: v.string(),
-    achievement_uploads_verification_failed_count: v.string(),
-    achievement_uploads_oldest_unsynced_time: v.string(),
-    alert_management_metric_image_uploads_count: v.string(),
-    alert_management_metric_image_uploads_checksum_total_count: v.string(),
-    alert_management_metric_image_uploads_checksummed_count: v.string(),
-    alert_management_metric_image_uploads_checksum_failed_count: v.string(),
-    alert_management_metric_image_uploads_synced_count: v.string(),
-    alert_management_metric_image_uploads_failed_count: v.string(),
-    alert_management_metric_image_uploads_registry_count: v.string(),
-    alert_management_metric_image_uploads_verification_total_count: v.string(),
-    alert_management_metric_image_uploads_verified_count: v.string(),
-    alert_management_metric_image_uploads_verification_failed_count: v.string(),
-    alert_management_metric_image_uploads_oldest_unsynced_time: v.string(),
-    appearance_uploads_count: v.string(),
-    appearance_uploads_checksum_total_count: v.string(),
-    appearance_uploads_checksummed_count: v.string(),
-    appearance_uploads_checksum_failed_count: v.string(),
-    appearance_uploads_synced_count: v.string(),
-    appearance_uploads_failed_count: v.string(),
-    appearance_uploads_registry_count: v.string(),
-    appearance_uploads_verification_total_count: v.string(),
-    appearance_uploads_verified_count: v.string(),
-    appearance_uploads_verification_failed_count: v.string(),
-    appearance_uploads_oldest_unsynced_time: v.string(),
-    bulk_import_export_upload_uploads_count: v.string(),
-    bulk_import_export_upload_uploads_checksum_total_count: v.string(),
-    bulk_import_export_upload_uploads_checksummed_count: v.string(),
-    bulk_import_export_upload_uploads_checksum_failed_count: v.string(),
-    bulk_import_export_upload_uploads_synced_count: v.string(),
-    bulk_import_export_upload_uploads_failed_count: v.string(),
-    bulk_import_export_upload_uploads_registry_count: v.string(),
-    bulk_import_export_upload_uploads_verification_total_count: v.string(),
-    bulk_import_export_upload_uploads_verified_count: v.string(),
-    bulk_import_export_upload_uploads_verification_failed_count: v.string(),
-    bulk_import_export_upload_uploads_oldest_unsynced_time: v.string(),
-    ci_secure_files_count: v.string(),
-    ci_secure_files_checksum_total_count: v.string(),
-    ci_secure_files_checksummed_count: v.string(),
-    ci_secure_files_checksum_failed_count: v.string(),
-    ci_secure_files_synced_count: v.string(),
-    ci_secure_files_failed_count: v.string(),
-    ci_secure_files_registry_count: v.string(),
-    ci_secure_files_verification_total_count: v.string(),
-    ci_secure_files_verified_count: v.string(),
-    ci_secure_files_verification_failed_count: v.string(),
-    ci_secure_files_oldest_unsynced_time: v.string(),
-    container_repositories_count: v.string(),
-    container_repositories_checksum_total_count: v.string(),
-    container_repositories_checksummed_count: v.string(),
-    container_repositories_checksum_failed_count: v.string(),
-    container_repositories_synced_count: v.string(),
-    container_repositories_failed_count: v.string(),
-    container_repositories_registry_count: v.string(),
-    container_repositories_verification_total_count: v.string(),
-    container_repositories_verified_count: v.string(),
-    container_repositories_verification_failed_count: v.string(),
-    container_repositories_oldest_unsynced_time: v.string(),
-    dependency_list_export_part_uploads_count: v.string(),
-    dependency_list_export_part_uploads_checksum_total_count: v.string(),
-    dependency_list_export_part_uploads_checksummed_count: v.string(),
-    dependency_list_export_part_uploads_checksum_failed_count: v.string(),
-    dependency_list_export_part_uploads_synced_count: v.string(),
-    dependency_list_export_part_uploads_failed_count: v.string(),
-    dependency_list_export_part_uploads_registry_count: v.string(),
-    dependency_list_export_part_uploads_verification_total_count: v.string(),
-    dependency_list_export_part_uploads_verified_count: v.string(),
-    dependency_list_export_part_uploads_verification_failed_count: v.string(),
-    dependency_list_export_part_uploads_oldest_unsynced_time: v.string(),
-    dependency_list_export_uploads_count: v.string(),
-    dependency_list_export_uploads_checksum_total_count: v.string(),
-    dependency_list_export_uploads_checksummed_count: v.string(),
-    dependency_list_export_uploads_checksum_failed_count: v.string(),
-    dependency_list_export_uploads_synced_count: v.string(),
-    dependency_list_export_uploads_failed_count: v.string(),
-    dependency_list_export_uploads_registry_count: v.string(),
-    dependency_list_export_uploads_verification_total_count: v.string(),
-    dependency_list_export_uploads_verified_count: v.string(),
-    dependency_list_export_uploads_verification_failed_count: v.string(),
-    dependency_list_export_uploads_oldest_unsynced_time: v.string(),
-    dependency_proxy_blobs_count: v.string(),
-    dependency_proxy_blobs_checksum_total_count: v.string(),
-    dependency_proxy_blobs_checksummed_count: v.string(),
-    dependency_proxy_blobs_checksum_failed_count: v.string(),
-    dependency_proxy_blobs_synced_count: v.string(),
-    dependency_proxy_blobs_failed_count: v.string(),
-    dependency_proxy_blobs_registry_count: v.string(),
-    dependency_proxy_blobs_verification_total_count: v.string(),
-    dependency_proxy_blobs_verified_count: v.string(),
-    dependency_proxy_blobs_verification_failed_count: v.string(),
-    dependency_proxy_blobs_oldest_unsynced_time: v.string(),
-    dependency_proxy_manifests_count: v.string(),
-    dependency_proxy_manifests_checksum_total_count: v.string(),
-    dependency_proxy_manifests_checksummed_count: v.string(),
-    dependency_proxy_manifests_checksum_failed_count: v.string(),
-    dependency_proxy_manifests_synced_count: v.string(),
-    dependency_proxy_manifests_failed_count: v.string(),
-    dependency_proxy_manifests_registry_count: v.string(),
-    dependency_proxy_manifests_verification_total_count: v.string(),
-    dependency_proxy_manifests_verified_count: v.string(),
-    dependency_proxy_manifests_verification_failed_count: v.string(),
-    dependency_proxy_manifests_oldest_unsynced_time: v.string(),
-    design_management_action_uploads_count: v.string(),
-    design_management_action_uploads_checksum_total_count: v.string(),
-    design_management_action_uploads_checksummed_count: v.string(),
-    design_management_action_uploads_checksum_failed_count: v.string(),
-    design_management_action_uploads_synced_count: v.string(),
-    design_management_action_uploads_failed_count: v.string(),
-    design_management_action_uploads_registry_count: v.string(),
-    design_management_action_uploads_verification_total_count: v.string(),
-    design_management_action_uploads_verified_count: v.string(),
-    design_management_action_uploads_verification_failed_count: v.string(),
-    design_management_action_uploads_oldest_unsynced_time: v.string(),
-    design_management_repositories_count: v.string(),
-    design_management_repositories_checksum_total_count: v.string(),
-    design_management_repositories_checksummed_count: v.string(),
-    design_management_repositories_checksum_failed_count: v.string(),
-    design_management_repositories_synced_count: v.string(),
-    design_management_repositories_failed_count: v.string(),
-    design_management_repositories_registry_count: v.string(),
-    design_management_repositories_verification_total_count: v.string(),
-    design_management_repositories_verified_count: v.string(),
-    design_management_repositories_verification_failed_count: v.string(),
-    design_management_repositories_oldest_unsynced_time: v.string(),
-    group_uploads_count: v.string(),
-    group_uploads_checksum_total_count: v.string(),
-    group_uploads_checksummed_count: v.string(),
-    group_uploads_checksum_failed_count: v.string(),
-    group_uploads_synced_count: v.string(),
-    group_uploads_failed_count: v.string(),
-    group_uploads_registry_count: v.string(),
-    group_uploads_verification_total_count: v.string(),
-    group_uploads_verified_count: v.string(),
-    group_uploads_verification_failed_count: v.string(),
-    group_uploads_oldest_unsynced_time: v.string(),
-    group_wiki_repositories_count: v.string(),
-    group_wiki_repositories_checksum_total_count: v.string(),
-    group_wiki_repositories_checksummed_count: v.string(),
-    group_wiki_repositories_checksum_failed_count: v.string(),
-    group_wiki_repositories_synced_count: v.string(),
-    group_wiki_repositories_failed_count: v.string(),
-    group_wiki_repositories_registry_count: v.string(),
-    group_wiki_repositories_verification_total_count: v.string(),
-    group_wiki_repositories_verified_count: v.string(),
-    group_wiki_repositories_verification_failed_count: v.string(),
-    group_wiki_repositories_oldest_unsynced_time: v.string(),
-    import_export_upload_uploads_count: v.string(),
-    import_export_upload_uploads_checksum_total_count: v.string(),
-    import_export_upload_uploads_checksummed_count: v.string(),
-    import_export_upload_uploads_checksum_failed_count: v.string(),
-    import_export_upload_uploads_synced_count: v.string(),
-    import_export_upload_uploads_failed_count: v.string(),
-    import_export_upload_uploads_registry_count: v.string(),
-    import_export_upload_uploads_verification_total_count: v.string(),
-    import_export_upload_uploads_verified_count: v.string(),
-    import_export_upload_uploads_verification_failed_count: v.string(),
-    import_export_upload_uploads_oldest_unsynced_time: v.string(),
-    issuable_metric_image_uploads_count: v.string(),
-    issuable_metric_image_uploads_checksum_total_count: v.string(),
-    issuable_metric_image_uploads_checksummed_count: v.string(),
-    issuable_metric_image_uploads_checksum_failed_count: v.string(),
-    issuable_metric_image_uploads_synced_count: v.string(),
-    issuable_metric_image_uploads_failed_count: v.string(),
-    issuable_metric_image_uploads_registry_count: v.string(),
-    issuable_metric_image_uploads_verification_total_count: v.string(),
-    issuable_metric_image_uploads_verified_count: v.string(),
-    issuable_metric_image_uploads_verification_failed_count: v.string(),
-    issuable_metric_image_uploads_oldest_unsynced_time: v.string(),
-    job_artifacts_count: v.string(),
-    job_artifacts_checksum_total_count: v.string(),
-    job_artifacts_checksummed_count: v.string(),
-    job_artifacts_checksum_failed_count: v.string(),
-    job_artifacts_synced_count: v.string(),
-    job_artifacts_failed_count: v.string(),
-    job_artifacts_registry_count: v.string(),
-    job_artifacts_verification_total_count: v.string(),
-    job_artifacts_verified_count: v.string(),
-    job_artifacts_verification_failed_count: v.string(),
-    job_artifacts_oldest_unsynced_time: v.string(),
-    lfs_objects_count: v.string(),
-    lfs_objects_checksum_total_count: v.string(),
-    lfs_objects_checksummed_count: v.string(),
-    lfs_objects_checksum_failed_count: v.string(),
-    lfs_objects_synced_count: v.string(),
-    lfs_objects_failed_count: v.string(),
-    lfs_objects_registry_count: v.string(),
-    lfs_objects_verification_total_count: v.string(),
-    lfs_objects_verified_count: v.string(),
-    lfs_objects_verification_failed_count: v.string(),
-    lfs_objects_oldest_unsynced_time: v.string(),
-    merge_request_diffs_count: v.string(),
-    merge_request_diffs_checksum_total_count: v.string(),
-    merge_request_diffs_checksummed_count: v.string(),
-    merge_request_diffs_checksum_failed_count: v.string(),
-    merge_request_diffs_synced_count: v.string(),
-    merge_request_diffs_failed_count: v.string(),
-    merge_request_diffs_registry_count: v.string(),
-    merge_request_diffs_verification_total_count: v.string(),
-    merge_request_diffs_verified_count: v.string(),
-    merge_request_diffs_verification_failed_count: v.string(),
-    merge_request_diffs_oldest_unsynced_time: v.string(),
-    organization_detail_uploads_count: v.string(),
-    organization_detail_uploads_checksum_total_count: v.string(),
-    organization_detail_uploads_checksummed_count: v.string(),
-    organization_detail_uploads_checksum_failed_count: v.string(),
-    organization_detail_uploads_synced_count: v.string(),
-    organization_detail_uploads_failed_count: v.string(),
-    organization_detail_uploads_registry_count: v.string(),
-    organization_detail_uploads_verification_total_count: v.string(),
-    organization_detail_uploads_verified_count: v.string(),
-    organization_detail_uploads_verification_failed_count: v.string(),
-    organization_detail_uploads_oldest_unsynced_time: v.string(),
-    package_files_count: v.string(),
-    package_files_checksum_total_count: v.string(),
-    package_files_checksummed_count: v.string(),
-    package_files_checksum_failed_count: v.string(),
-    package_files_synced_count: v.string(),
-    package_files_failed_count: v.string(),
-    package_files_registry_count: v.string(),
-    package_files_verification_total_count: v.string(),
-    package_files_verified_count: v.string(),
-    package_files_verification_failed_count: v.string(),
-    package_files_oldest_unsynced_time: v.string(),
-    packages_debian_project_component_files_count: v.string(),
-    packages_debian_project_component_files_checksum_total_count: v.string(),
-    packages_debian_project_component_files_checksummed_count: v.string(),
-    packages_debian_project_component_files_checksum_failed_count: v.string(),
-    packages_debian_project_component_files_synced_count: v.string(),
-    packages_debian_project_component_files_failed_count: v.string(),
-    packages_debian_project_component_files_registry_count: v.string(),
-    packages_debian_project_component_files_verification_total_count: v.string(),
-    packages_debian_project_component_files_verified_count: v.string(),
-    packages_debian_project_component_files_verification_failed_count: v.string(),
-    packages_debian_project_component_files_oldest_unsynced_time: v.string(),
-    packages_helm_metadata_caches_count: v.string(),
-    packages_helm_metadata_caches_checksum_total_count: v.string(),
-    packages_helm_metadata_caches_checksummed_count: v.string(),
-    packages_helm_metadata_caches_checksum_failed_count: v.string(),
-    packages_helm_metadata_caches_synced_count: v.string(),
-    packages_helm_metadata_caches_failed_count: v.string(),
-    packages_helm_metadata_caches_registry_count: v.string(),
-    packages_helm_metadata_caches_verification_total_count: v.string(),
-    packages_helm_metadata_caches_verified_count: v.string(),
-    packages_helm_metadata_caches_verification_failed_count: v.string(),
-    packages_helm_metadata_caches_oldest_unsynced_time: v.string(),
-    packages_nuget_symbols_count: v.string(),
-    packages_nuget_symbols_checksum_total_count: v.string(),
-    packages_nuget_symbols_checksummed_count: v.string(),
-    packages_nuget_symbols_checksum_failed_count: v.string(),
-    packages_nuget_symbols_synced_count: v.string(),
-    packages_nuget_symbols_failed_count: v.string(),
-    packages_nuget_symbols_registry_count: v.string(),
-    packages_nuget_symbols_verification_total_count: v.string(),
-    packages_nuget_symbols_verified_count: v.string(),
-    packages_nuget_symbols_verification_failed_count: v.string(),
-    packages_nuget_symbols_oldest_unsynced_time: v.string(),
-    pages_deployments_count: v.string(),
-    pages_deployments_checksum_total_count: v.string(),
-    pages_deployments_checksummed_count: v.string(),
-    pages_deployments_checksum_failed_count: v.string(),
-    pages_deployments_synced_count: v.string(),
-    pages_deployments_failed_count: v.string(),
-    pages_deployments_registry_count: v.string(),
-    pages_deployments_verification_total_count: v.string(),
-    pages_deployments_verified_count: v.string(),
-    pages_deployments_verification_failed_count: v.string(),
-    pages_deployments_oldest_unsynced_time: v.string(),
-    personal_snippet_uploads_count: v.string(),
-    personal_snippet_uploads_checksum_total_count: v.string(),
-    personal_snippet_uploads_checksummed_count: v.string(),
-    personal_snippet_uploads_checksum_failed_count: v.string(),
-    personal_snippet_uploads_synced_count: v.string(),
-    personal_snippet_uploads_failed_count: v.string(),
-    personal_snippet_uploads_registry_count: v.string(),
-    personal_snippet_uploads_verification_total_count: v.string(),
-    personal_snippet_uploads_verified_count: v.string(),
-    personal_snippet_uploads_verification_failed_count: v.string(),
-    personal_snippet_uploads_oldest_unsynced_time: v.string(),
-    pipeline_artifacts_count: v.string(),
-    pipeline_artifacts_checksum_total_count: v.string(),
-    pipeline_artifacts_checksummed_count: v.string(),
-    pipeline_artifacts_checksum_failed_count: v.string(),
-    pipeline_artifacts_synced_count: v.string(),
-    pipeline_artifacts_failed_count: v.string(),
-    pipeline_artifacts_registry_count: v.string(),
-    pipeline_artifacts_verification_total_count: v.string(),
-    pipeline_artifacts_verified_count: v.string(),
-    pipeline_artifacts_verification_failed_count: v.string(),
-    pipeline_artifacts_oldest_unsynced_time: v.string(),
-    project_import_export_relation_export_upload_uploads_count: v.string(),
-    project_import_export_relation_export_upload_uploads_checksum_total_count: v.string(),
-    project_import_export_relation_export_upload_uploads_checksummed_count: v.string(),
-    project_import_export_relation_export_upload_uploads_checksum_failed_count: v.string(),
-    project_import_export_relation_export_upload_uploads_synced_count: v.string(),
-    project_import_export_relation_export_upload_uploads_failed_count: v.string(),
-    project_import_export_relation_export_upload_uploads_registry_count: v.string(),
-    project_import_export_relation_export_upload_uploads_verification_total_count: v.string(),
-    project_import_export_relation_export_upload_uploads_verified_count: v.string(),
-    project_import_export_relation_export_upload_uploads_verification_failed_count: v.string(),
-    project_import_export_relation_export_upload_uploads_oldest_unsynced_time: v.string(),
-    project_repositories_count: v.string(),
-    project_repositories_checksum_total_count: v.string(),
-    project_repositories_checksummed_count: v.string(),
-    project_repositories_checksum_failed_count: v.string(),
-    project_repositories_synced_count: v.string(),
-    project_repositories_failed_count: v.string(),
-    project_repositories_registry_count: v.string(),
-    project_repositories_verification_total_count: v.string(),
-    project_repositories_verified_count: v.string(),
-    project_repositories_verification_failed_count: v.string(),
-    project_repositories_oldest_unsynced_time: v.string(),
-    project_topic_uploads_count: v.string(),
-    project_topic_uploads_checksum_total_count: v.string(),
-    project_topic_uploads_checksummed_count: v.string(),
-    project_topic_uploads_checksum_failed_count: v.string(),
-    project_topic_uploads_synced_count: v.string(),
-    project_topic_uploads_failed_count: v.string(),
-    project_topic_uploads_registry_count: v.string(),
-    project_topic_uploads_verification_total_count: v.string(),
-    project_topic_uploads_verified_count: v.string(),
-    project_topic_uploads_verification_failed_count: v.string(),
-    project_topic_uploads_oldest_unsynced_time: v.string(),
-    project_uploads_count: v.string(),
-    project_uploads_checksum_total_count: v.string(),
-    project_uploads_checksummed_count: v.string(),
-    project_uploads_checksum_failed_count: v.string(),
-    project_uploads_synced_count: v.string(),
-    project_uploads_failed_count: v.string(),
-    project_uploads_registry_count: v.string(),
-    project_uploads_verification_total_count: v.string(),
-    project_uploads_verified_count: v.string(),
-    project_uploads_verification_failed_count: v.string(),
-    project_uploads_oldest_unsynced_time: v.string(),
-    project_wiki_repositories_count: v.string(),
-    project_wiki_repositories_checksum_total_count: v.string(),
-    project_wiki_repositories_checksummed_count: v.string(),
-    project_wiki_repositories_checksum_failed_count: v.string(),
-    project_wiki_repositories_synced_count: v.string(),
-    project_wiki_repositories_failed_count: v.string(),
-    project_wiki_repositories_registry_count: v.string(),
-    project_wiki_repositories_verification_total_count: v.string(),
-    project_wiki_repositories_verified_count: v.string(),
-    project_wiki_repositories_verification_failed_count: v.string(),
-    project_wiki_repositories_oldest_unsynced_time: v.string(),
-    snippet_repositories_count: v.string(),
-    snippet_repositories_checksum_total_count: v.string(),
-    snippet_repositories_checksummed_count: v.string(),
-    snippet_repositories_checksum_failed_count: v.string(),
-    snippet_repositories_synced_count: v.string(),
-    snippet_repositories_failed_count: v.string(),
-    snippet_repositories_registry_count: v.string(),
-    snippet_repositories_verification_total_count: v.string(),
-    snippet_repositories_verified_count: v.string(),
-    snippet_repositories_verification_failed_count: v.string(),
-    snippet_repositories_oldest_unsynced_time: v.string(),
-    supply_chain_attestations_count: v.string(),
-    supply_chain_attestations_checksum_total_count: v.string(),
-    supply_chain_attestations_checksummed_count: v.string(),
-    supply_chain_attestations_checksum_failed_count: v.string(),
-    supply_chain_attestations_synced_count: v.string(),
-    supply_chain_attestations_failed_count: v.string(),
-    supply_chain_attestations_registry_count: v.string(),
-    supply_chain_attestations_verification_total_count: v.string(),
-    supply_chain_attestations_verified_count: v.string(),
-    supply_chain_attestations_verification_failed_count: v.string(),
-    supply_chain_attestations_oldest_unsynced_time: v.string(),
-    terraform_state_versions_count: v.string(),
-    terraform_state_versions_checksum_total_count: v.string(),
-    terraform_state_versions_checksummed_count: v.string(),
-    terraform_state_versions_checksum_failed_count: v.string(),
-    terraform_state_versions_synced_count: v.string(),
-    terraform_state_versions_failed_count: v.string(),
-    terraform_state_versions_registry_count: v.string(),
-    terraform_state_versions_verification_total_count: v.string(),
-    terraform_state_versions_verified_count: v.string(),
-    terraform_state_versions_verification_failed_count: v.string(),
-    terraform_state_versions_oldest_unsynced_time: v.string(),
-    uploads_count: v.string(),
-    uploads_checksum_total_count: v.string(),
-    uploads_checksummed_count: v.string(),
-    uploads_checksum_failed_count: v.string(),
-    uploads_synced_count: v.string(),
-    uploads_failed_count: v.string(),
-    uploads_registry_count: v.string(),
-    uploads_verification_total_count: v.string(),
-    uploads_verified_count: v.string(),
-    uploads_verification_failed_count: v.string(),
-    uploads_oldest_unsynced_time: v.string(),
-    user_permission_export_upload_uploads_count: v.string(),
-    user_permission_export_upload_uploads_checksum_total_count: v.string(),
-    user_permission_export_upload_uploads_checksummed_count: v.string(),
-    user_permission_export_upload_uploads_checksum_failed_count: v.string(),
-    user_permission_export_upload_uploads_synced_count: v.string(),
-    user_permission_export_upload_uploads_failed_count: v.string(),
-    user_permission_export_upload_uploads_registry_count: v.string(),
-    user_permission_export_upload_uploads_verification_total_count: v.string(),
-    user_permission_export_upload_uploads_verified_count: v.string(),
-    user_permission_export_upload_uploads_verification_failed_count: v.string(),
-    user_permission_export_upload_uploads_oldest_unsynced_time: v.string(),
-    user_uploads_count: v.string(),
-    user_uploads_checksum_total_count: v.string(),
-    user_uploads_checksummed_count: v.string(),
-    user_uploads_checksum_failed_count: v.string(),
-    user_uploads_synced_count: v.string(),
-    user_uploads_failed_count: v.string(),
-    user_uploads_registry_count: v.string(),
-    user_uploads_verification_total_count: v.string(),
-    user_uploads_verified_count: v.string(),
-    user_uploads_verification_failed_count: v.string(),
-    user_uploads_oldest_unsynced_time: v.string(),
-    vulnerability_archive_export_uploads_count: v.string(),
-    vulnerability_archive_export_uploads_checksum_total_count: v.string(),
-    vulnerability_archive_export_uploads_checksummed_count: v.string(),
-    vulnerability_archive_export_uploads_checksum_failed_count: v.string(),
-    vulnerability_archive_export_uploads_synced_count: v.string(),
-    vulnerability_archive_export_uploads_failed_count: v.string(),
-    vulnerability_archive_export_uploads_registry_count: v.string(),
-    vulnerability_archive_export_uploads_verification_total_count: v.string(),
-    vulnerability_archive_export_uploads_verified_count: v.string(),
-    vulnerability_archive_export_uploads_verification_failed_count: v.string(),
-    vulnerability_archive_export_uploads_oldest_unsynced_time: v.string(),
-    vulnerability_export_part_uploads_count: v.string(),
-    vulnerability_export_part_uploads_checksum_total_count: v.string(),
-    vulnerability_export_part_uploads_checksummed_count: v.string(),
-    vulnerability_export_part_uploads_checksum_failed_count: v.string(),
-    vulnerability_export_part_uploads_synced_count: v.string(),
-    vulnerability_export_part_uploads_failed_count: v.string(),
-    vulnerability_export_part_uploads_registry_count: v.string(),
-    vulnerability_export_part_uploads_verification_total_count: v.string(),
-    vulnerability_export_part_uploads_verified_count: v.string(),
-    vulnerability_export_part_uploads_verification_failed_count: v.string(),
-    vulnerability_export_part_uploads_oldest_unsynced_time: v.string(),
-    vulnerability_export_uploads_count: v.string(),
-    vulnerability_export_uploads_checksum_total_count: v.string(),
-    vulnerability_export_uploads_checksummed_count: v.string(),
-    vulnerability_export_uploads_checksum_failed_count: v.string(),
-    vulnerability_export_uploads_synced_count: v.string(),
-    vulnerability_export_uploads_failed_count: v.string(),
-    vulnerability_export_uploads_registry_count: v.string(),
-    vulnerability_export_uploads_verification_total_count: v.string(),
-    vulnerability_export_uploads_verified_count: v.string(),
-    vulnerability_export_uploads_verification_failed_count: v.string(),
-    vulnerability_export_uploads_oldest_unsynced_time: v.string(),
-    vulnerability_remediation_uploads_count: v.string(),
-    vulnerability_remediation_uploads_checksum_total_count: v.string(),
-    vulnerability_remediation_uploads_checksummed_count: v.string(),
-    vulnerability_remediation_uploads_checksum_failed_count: v.string(),
-    vulnerability_remediation_uploads_synced_count: v.string(),
-    vulnerability_remediation_uploads_failed_count: v.string(),
-    vulnerability_remediation_uploads_registry_count: v.string(),
-    vulnerability_remediation_uploads_verification_total_count: v.string(),
-    vulnerability_remediation_uploads_verified_count: v.string(),
-    vulnerability_remediation_uploads_verification_failed_count: v.string(),
-    vulnerability_remediation_uploads_oldest_unsynced_time: v.string(),
-    git_fetch_event_count_weekly: v.string(),
-    git_push_event_count_weekly: v.string(),
-    proxy_remote_requests_event_count_weekly: v.string(),
-    proxy_local_requests_event_count_weekly: v.string(),
+    geo_node_id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+    projects_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_replication_enabled: v.nullable(v.boolean()),
+    abuse_report_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    alert_management_metric_image_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    alert_management_metric_image_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    alert_management_metric_image_uploads_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    alert_management_metric_image_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    alert_management_metric_image_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    alert_management_metric_image_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    alert_management_metric_image_uploads_registry_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    alert_management_metric_image_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    alert_management_metric_image_uploads_verified_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    alert_management_metric_image_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    alert_management_metric_image_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    appearance_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    bulk_import_export_upload_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    bulk_import_export_upload_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    bulk_import_export_upload_uploads_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    bulk_import_export_upload_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    bulk_import_export_upload_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    bulk_import_export_upload_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    bulk_import_export_upload_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    bulk_import_export_upload_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    bulk_import_export_upload_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    bulk_import_export_upload_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    bulk_import_export_upload_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    ci_secure_files_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_part_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_part_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_part_uploads_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_part_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_part_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_part_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_part_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_part_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_part_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_part_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_part_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_proxy_blobs_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_proxy_manifests_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_proxy_manifests_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_action_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_action_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_action_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_action_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_action_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_action_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_action_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_action_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_action_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_action_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_action_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_repositories_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_repositories_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_repositories_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_repositories_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_repositories_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_repositories_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_repositories_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_repositories_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_repositories_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_repositories_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_repositories_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    group_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    import_export_upload_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    import_export_upload_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    issuable_metric_image_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    issuable_metric_image_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    issuable_metric_image_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    issuable_metric_image_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    issuable_metric_image_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    issuable_metric_image_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    issuable_metric_image_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    issuable_metric_image_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    issuable_metric_image_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    issuable_metric_image_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    issuable_metric_image_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    organization_detail_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    organization_detail_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_debian_project_component_files_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_debian_project_component_files_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_synced_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_registry_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_verified_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_helm_metadata_caches_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_helm_metadata_caches_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_helm_metadata_caches_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_helm_metadata_caches_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_helm_metadata_caches_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_helm_metadata_caches_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_helm_metadata_caches_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_helm_metadata_caches_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_helm_metadata_caches_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_helm_metadata_caches_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_helm_metadata_caches_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    project_import_export_relation_export_upload_uploads_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_synced_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_registry_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_verified_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_repositories_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_wiki_repositories_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    supply_chain_attestations_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    user_permission_export_upload_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_permission_export_upload_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    user_permission_export_upload_uploads_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    user_permission_export_upload_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    user_permission_export_upload_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_permission_export_upload_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_permission_export_upload_uploads_registry_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    user_permission_export_upload_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    user_permission_export_upload_uploads_verified_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    user_permission_export_upload_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    user_permission_export_upload_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    user_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_archive_export_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_archive_export_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_archive_export_uploads_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_archive_export_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_archive_export_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_archive_export_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_archive_export_uploads_registry_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_archive_export_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_archive_export_uploads_verified_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_archive_export_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_archive_export_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_part_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_part_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_part_uploads_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_part_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_part_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_part_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_part_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_part_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_part_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_part_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_part_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_remediation_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_remediation_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_remediation_uploads_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_remediation_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_remediation_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_remediation_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_remediation_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_remediation_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_remediation_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_remediation_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_remediation_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    git_fetch_event_count_weekly: v.nullable(v.pipe(v.number(), v.integer())),
+    git_push_event_count_weekly: v.nullable(v.pipe(v.number(), v.integer())),
+    proxy_remote_requests_event_count_weekly: v.nullable(v.pipe(v.number(), v.integer())),
+    proxy_local_requests_event_count_weekly: v.nullable(v.pipe(v.number(), v.integer())),
     repositories_checked_in_percentage: v.string(),
     replication_slots_used_in_percentage: v.string(),
     abuse_report_uploads_synced_in_percentage: v.string(),
@@ -5853,29 +6062,51 @@ export const APIEntitiesGeoSiteStatusSchema = v.partial(
       v.string(),
       v.metadata({ examples: ['0.00%'] }),
     ),
-    repositories_count: v.string(),
-    replication_slots_count: v.string(),
-    replication_slots_used_count: v.string(),
-    healthy: v.string(),
+    repositories_count: v.pipe(v.number(), v.integer()),
+    replication_slots_count: v.nullable(v.pipe(v.number(), v.integer())),
+    replication_slots_used_count: v.nullable(v.pipe(v.number(), v.integer())),
+    healthy: v.boolean(),
     health: v.string(),
     health_status: v.string(),
-    missing_oauth_application: v.string(),
-    db_replication_lag_seconds: v.string(),
-    replication_slots_max_retained_wal_bytes: v.string(),
-    repositories_checked_count: v.string(),
-    repositories_checked_failed_count: v.string(),
-    last_event_id: v.string(),
-    last_event_timestamp: v.string(),
-    cursor_last_event_id: v.string(),
-    cursor_last_event_timestamp: v.string(),
-    last_successful_status_check_timestamp: v.string(),
+    missing_oauth_application: v.boolean(),
+    db_replication_lag_seconds: v.nullable(v.pipe(v.number(), v.integer())),
+    replication_slots_max_retained_wal_bytes: v.nullable(v.pipe(v.number(), v.integer())),
+    repositories_checked_count: v.nullable(v.pipe(v.number(), v.integer())),
+    repositories_checked_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    last_event_id: v.nullable(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+    ),
+    last_event_timestamp: v.nullable(v.pipe(v.number(), v.integer())),
+    cursor_last_event_id: v.nullable(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+    ),
+    cursor_last_event_timestamp: v.nullable(v.pipe(v.number(), v.integer())),
+    last_successful_status_check_timestamp: v.nullable(v.pipe(v.number(), v.integer())),
     version: v.string(),
     revision: v.string(),
     selective_sync_type: v.string(),
     namespaces: v.array(APIEntitiesNamespaceBasicSchema),
     updated_at: v.string(),
     storage_shards: v.array(StorageShardEntitySchema),
-    storage_shards_match: v.string(),
+    storage_shards_match: v.boolean(),
     _links: v.partial(v.object({ self: v.string(), site: v.string() })),
   }),
 )
@@ -5923,486 +6154,695 @@ export type APIEntitiesGeoNodeSchema = v.InferOutput<typeof APIEntitiesGeoNodeSc
 
 export const APIEntitiesGeoNodeStatusSchema = v.partial(
   v.object({
-    geo_node_id: v.string(),
-    projects_count: v.string(),
-    container_repositories_replication_enabled: v.string(),
-    abuse_report_uploads_count: v.string(),
-    abuse_report_uploads_checksum_total_count: v.string(),
-    abuse_report_uploads_checksummed_count: v.string(),
-    abuse_report_uploads_checksum_failed_count: v.string(),
-    abuse_report_uploads_synced_count: v.string(),
-    abuse_report_uploads_failed_count: v.string(),
-    abuse_report_uploads_registry_count: v.string(),
-    abuse_report_uploads_verification_total_count: v.string(),
-    abuse_report_uploads_verified_count: v.string(),
-    abuse_report_uploads_verification_failed_count: v.string(),
-    abuse_report_uploads_oldest_unsynced_time: v.string(),
-    achievement_uploads_count: v.string(),
-    achievement_uploads_checksum_total_count: v.string(),
-    achievement_uploads_checksummed_count: v.string(),
-    achievement_uploads_checksum_failed_count: v.string(),
-    achievement_uploads_synced_count: v.string(),
-    achievement_uploads_failed_count: v.string(),
-    achievement_uploads_registry_count: v.string(),
-    achievement_uploads_verification_total_count: v.string(),
-    achievement_uploads_verified_count: v.string(),
-    achievement_uploads_verification_failed_count: v.string(),
-    achievement_uploads_oldest_unsynced_time: v.string(),
-    alert_management_metric_image_uploads_count: v.string(),
-    alert_management_metric_image_uploads_checksum_total_count: v.string(),
-    alert_management_metric_image_uploads_checksummed_count: v.string(),
-    alert_management_metric_image_uploads_checksum_failed_count: v.string(),
-    alert_management_metric_image_uploads_synced_count: v.string(),
-    alert_management_metric_image_uploads_failed_count: v.string(),
-    alert_management_metric_image_uploads_registry_count: v.string(),
-    alert_management_metric_image_uploads_verification_total_count: v.string(),
-    alert_management_metric_image_uploads_verified_count: v.string(),
-    alert_management_metric_image_uploads_verification_failed_count: v.string(),
-    alert_management_metric_image_uploads_oldest_unsynced_time: v.string(),
-    appearance_uploads_count: v.string(),
-    appearance_uploads_checksum_total_count: v.string(),
-    appearance_uploads_checksummed_count: v.string(),
-    appearance_uploads_checksum_failed_count: v.string(),
-    appearance_uploads_synced_count: v.string(),
-    appearance_uploads_failed_count: v.string(),
-    appearance_uploads_registry_count: v.string(),
-    appearance_uploads_verification_total_count: v.string(),
-    appearance_uploads_verified_count: v.string(),
-    appearance_uploads_verification_failed_count: v.string(),
-    appearance_uploads_oldest_unsynced_time: v.string(),
-    bulk_import_export_upload_uploads_count: v.string(),
-    bulk_import_export_upload_uploads_checksum_total_count: v.string(),
-    bulk_import_export_upload_uploads_checksummed_count: v.string(),
-    bulk_import_export_upload_uploads_checksum_failed_count: v.string(),
-    bulk_import_export_upload_uploads_synced_count: v.string(),
-    bulk_import_export_upload_uploads_failed_count: v.string(),
-    bulk_import_export_upload_uploads_registry_count: v.string(),
-    bulk_import_export_upload_uploads_verification_total_count: v.string(),
-    bulk_import_export_upload_uploads_verified_count: v.string(),
-    bulk_import_export_upload_uploads_verification_failed_count: v.string(),
-    bulk_import_export_upload_uploads_oldest_unsynced_time: v.string(),
-    ci_secure_files_count: v.string(),
-    ci_secure_files_checksum_total_count: v.string(),
-    ci_secure_files_checksummed_count: v.string(),
-    ci_secure_files_checksum_failed_count: v.string(),
-    ci_secure_files_synced_count: v.string(),
-    ci_secure_files_failed_count: v.string(),
-    ci_secure_files_registry_count: v.string(),
-    ci_secure_files_verification_total_count: v.string(),
-    ci_secure_files_verified_count: v.string(),
-    ci_secure_files_verification_failed_count: v.string(),
-    ci_secure_files_oldest_unsynced_time: v.string(),
-    container_repositories_count: v.string(),
-    container_repositories_checksum_total_count: v.string(),
-    container_repositories_checksummed_count: v.string(),
-    container_repositories_checksum_failed_count: v.string(),
-    container_repositories_synced_count: v.string(),
-    container_repositories_failed_count: v.string(),
-    container_repositories_registry_count: v.string(),
-    container_repositories_verification_total_count: v.string(),
-    container_repositories_verified_count: v.string(),
-    container_repositories_verification_failed_count: v.string(),
-    container_repositories_oldest_unsynced_time: v.string(),
-    dependency_list_export_part_uploads_count: v.string(),
-    dependency_list_export_part_uploads_checksum_total_count: v.string(),
-    dependency_list_export_part_uploads_checksummed_count: v.string(),
-    dependency_list_export_part_uploads_checksum_failed_count: v.string(),
-    dependency_list_export_part_uploads_synced_count: v.string(),
-    dependency_list_export_part_uploads_failed_count: v.string(),
-    dependency_list_export_part_uploads_registry_count: v.string(),
-    dependency_list_export_part_uploads_verification_total_count: v.string(),
-    dependency_list_export_part_uploads_verified_count: v.string(),
-    dependency_list_export_part_uploads_verification_failed_count: v.string(),
-    dependency_list_export_part_uploads_oldest_unsynced_time: v.string(),
-    dependency_list_export_uploads_count: v.string(),
-    dependency_list_export_uploads_checksum_total_count: v.string(),
-    dependency_list_export_uploads_checksummed_count: v.string(),
-    dependency_list_export_uploads_checksum_failed_count: v.string(),
-    dependency_list_export_uploads_synced_count: v.string(),
-    dependency_list_export_uploads_failed_count: v.string(),
-    dependency_list_export_uploads_registry_count: v.string(),
-    dependency_list_export_uploads_verification_total_count: v.string(),
-    dependency_list_export_uploads_verified_count: v.string(),
-    dependency_list_export_uploads_verification_failed_count: v.string(),
-    dependency_list_export_uploads_oldest_unsynced_time: v.string(),
-    dependency_proxy_blobs_count: v.string(),
-    dependency_proxy_blobs_checksum_total_count: v.string(),
-    dependency_proxy_blobs_checksummed_count: v.string(),
-    dependency_proxy_blobs_checksum_failed_count: v.string(),
-    dependency_proxy_blobs_synced_count: v.string(),
-    dependency_proxy_blobs_failed_count: v.string(),
-    dependency_proxy_blobs_registry_count: v.string(),
-    dependency_proxy_blobs_verification_total_count: v.string(),
-    dependency_proxy_blobs_verified_count: v.string(),
-    dependency_proxy_blobs_verification_failed_count: v.string(),
-    dependency_proxy_blobs_oldest_unsynced_time: v.string(),
-    dependency_proxy_manifests_count: v.string(),
-    dependency_proxy_manifests_checksum_total_count: v.string(),
-    dependency_proxy_manifests_checksummed_count: v.string(),
-    dependency_proxy_manifests_checksum_failed_count: v.string(),
-    dependency_proxy_manifests_synced_count: v.string(),
-    dependency_proxy_manifests_failed_count: v.string(),
-    dependency_proxy_manifests_registry_count: v.string(),
-    dependency_proxy_manifests_verification_total_count: v.string(),
-    dependency_proxy_manifests_verified_count: v.string(),
-    dependency_proxy_manifests_verification_failed_count: v.string(),
-    dependency_proxy_manifests_oldest_unsynced_time: v.string(),
-    design_management_action_uploads_count: v.string(),
-    design_management_action_uploads_checksum_total_count: v.string(),
-    design_management_action_uploads_checksummed_count: v.string(),
-    design_management_action_uploads_checksum_failed_count: v.string(),
-    design_management_action_uploads_synced_count: v.string(),
-    design_management_action_uploads_failed_count: v.string(),
-    design_management_action_uploads_registry_count: v.string(),
-    design_management_action_uploads_verification_total_count: v.string(),
-    design_management_action_uploads_verified_count: v.string(),
-    design_management_action_uploads_verification_failed_count: v.string(),
-    design_management_action_uploads_oldest_unsynced_time: v.string(),
-    design_management_repositories_count: v.string(),
-    design_management_repositories_checksum_total_count: v.string(),
-    design_management_repositories_checksummed_count: v.string(),
-    design_management_repositories_checksum_failed_count: v.string(),
-    design_management_repositories_synced_count: v.string(),
-    design_management_repositories_failed_count: v.string(),
-    design_management_repositories_registry_count: v.string(),
-    design_management_repositories_verification_total_count: v.string(),
-    design_management_repositories_verified_count: v.string(),
-    design_management_repositories_verification_failed_count: v.string(),
-    design_management_repositories_oldest_unsynced_time: v.string(),
-    group_uploads_count: v.string(),
-    group_uploads_checksum_total_count: v.string(),
-    group_uploads_checksummed_count: v.string(),
-    group_uploads_checksum_failed_count: v.string(),
-    group_uploads_synced_count: v.string(),
-    group_uploads_failed_count: v.string(),
-    group_uploads_registry_count: v.string(),
-    group_uploads_verification_total_count: v.string(),
-    group_uploads_verified_count: v.string(),
-    group_uploads_verification_failed_count: v.string(),
-    group_uploads_oldest_unsynced_time: v.string(),
-    group_wiki_repositories_count: v.string(),
-    group_wiki_repositories_checksum_total_count: v.string(),
-    group_wiki_repositories_checksummed_count: v.string(),
-    group_wiki_repositories_checksum_failed_count: v.string(),
-    group_wiki_repositories_synced_count: v.string(),
-    group_wiki_repositories_failed_count: v.string(),
-    group_wiki_repositories_registry_count: v.string(),
-    group_wiki_repositories_verification_total_count: v.string(),
-    group_wiki_repositories_verified_count: v.string(),
-    group_wiki_repositories_verification_failed_count: v.string(),
-    group_wiki_repositories_oldest_unsynced_time: v.string(),
-    import_export_upload_uploads_count: v.string(),
-    import_export_upload_uploads_checksum_total_count: v.string(),
-    import_export_upload_uploads_checksummed_count: v.string(),
-    import_export_upload_uploads_checksum_failed_count: v.string(),
-    import_export_upload_uploads_synced_count: v.string(),
-    import_export_upload_uploads_failed_count: v.string(),
-    import_export_upload_uploads_registry_count: v.string(),
-    import_export_upload_uploads_verification_total_count: v.string(),
-    import_export_upload_uploads_verified_count: v.string(),
-    import_export_upload_uploads_verification_failed_count: v.string(),
-    import_export_upload_uploads_oldest_unsynced_time: v.string(),
-    issuable_metric_image_uploads_count: v.string(),
-    issuable_metric_image_uploads_checksum_total_count: v.string(),
-    issuable_metric_image_uploads_checksummed_count: v.string(),
-    issuable_metric_image_uploads_checksum_failed_count: v.string(),
-    issuable_metric_image_uploads_synced_count: v.string(),
-    issuable_metric_image_uploads_failed_count: v.string(),
-    issuable_metric_image_uploads_registry_count: v.string(),
-    issuable_metric_image_uploads_verification_total_count: v.string(),
-    issuable_metric_image_uploads_verified_count: v.string(),
-    issuable_metric_image_uploads_verification_failed_count: v.string(),
-    issuable_metric_image_uploads_oldest_unsynced_time: v.string(),
-    job_artifacts_count: v.string(),
-    job_artifacts_checksum_total_count: v.string(),
-    job_artifacts_checksummed_count: v.string(),
-    job_artifacts_checksum_failed_count: v.string(),
-    job_artifacts_synced_count: v.string(),
-    job_artifacts_failed_count: v.string(),
-    job_artifacts_registry_count: v.string(),
-    job_artifacts_verification_total_count: v.string(),
-    job_artifacts_verified_count: v.string(),
-    job_artifacts_verification_failed_count: v.string(),
-    job_artifacts_oldest_unsynced_time: v.string(),
-    lfs_objects_count: v.string(),
-    lfs_objects_checksum_total_count: v.string(),
-    lfs_objects_checksummed_count: v.string(),
-    lfs_objects_checksum_failed_count: v.string(),
-    lfs_objects_synced_count: v.string(),
-    lfs_objects_failed_count: v.string(),
-    lfs_objects_registry_count: v.string(),
-    lfs_objects_verification_total_count: v.string(),
-    lfs_objects_verified_count: v.string(),
-    lfs_objects_verification_failed_count: v.string(),
-    lfs_objects_oldest_unsynced_time: v.string(),
-    merge_request_diffs_count: v.string(),
-    merge_request_diffs_checksum_total_count: v.string(),
-    merge_request_diffs_checksummed_count: v.string(),
-    merge_request_diffs_checksum_failed_count: v.string(),
-    merge_request_diffs_synced_count: v.string(),
-    merge_request_diffs_failed_count: v.string(),
-    merge_request_diffs_registry_count: v.string(),
-    merge_request_diffs_verification_total_count: v.string(),
-    merge_request_diffs_verified_count: v.string(),
-    merge_request_diffs_verification_failed_count: v.string(),
-    merge_request_diffs_oldest_unsynced_time: v.string(),
-    organization_detail_uploads_count: v.string(),
-    organization_detail_uploads_checksum_total_count: v.string(),
-    organization_detail_uploads_checksummed_count: v.string(),
-    organization_detail_uploads_checksum_failed_count: v.string(),
-    organization_detail_uploads_synced_count: v.string(),
-    organization_detail_uploads_failed_count: v.string(),
-    organization_detail_uploads_registry_count: v.string(),
-    organization_detail_uploads_verification_total_count: v.string(),
-    organization_detail_uploads_verified_count: v.string(),
-    organization_detail_uploads_verification_failed_count: v.string(),
-    organization_detail_uploads_oldest_unsynced_time: v.string(),
-    package_files_count: v.string(),
-    package_files_checksum_total_count: v.string(),
-    package_files_checksummed_count: v.string(),
-    package_files_checksum_failed_count: v.string(),
-    package_files_synced_count: v.string(),
-    package_files_failed_count: v.string(),
-    package_files_registry_count: v.string(),
-    package_files_verification_total_count: v.string(),
-    package_files_verified_count: v.string(),
-    package_files_verification_failed_count: v.string(),
-    package_files_oldest_unsynced_time: v.string(),
-    packages_debian_project_component_files_count: v.string(),
-    packages_debian_project_component_files_checksum_total_count: v.string(),
-    packages_debian_project_component_files_checksummed_count: v.string(),
-    packages_debian_project_component_files_checksum_failed_count: v.string(),
-    packages_debian_project_component_files_synced_count: v.string(),
-    packages_debian_project_component_files_failed_count: v.string(),
-    packages_debian_project_component_files_registry_count: v.string(),
-    packages_debian_project_component_files_verification_total_count: v.string(),
-    packages_debian_project_component_files_verified_count: v.string(),
-    packages_debian_project_component_files_verification_failed_count: v.string(),
-    packages_debian_project_component_files_oldest_unsynced_time: v.string(),
-    packages_helm_metadata_caches_count: v.string(),
-    packages_helm_metadata_caches_checksum_total_count: v.string(),
-    packages_helm_metadata_caches_checksummed_count: v.string(),
-    packages_helm_metadata_caches_checksum_failed_count: v.string(),
-    packages_helm_metadata_caches_synced_count: v.string(),
-    packages_helm_metadata_caches_failed_count: v.string(),
-    packages_helm_metadata_caches_registry_count: v.string(),
-    packages_helm_metadata_caches_verification_total_count: v.string(),
-    packages_helm_metadata_caches_verified_count: v.string(),
-    packages_helm_metadata_caches_verification_failed_count: v.string(),
-    packages_helm_metadata_caches_oldest_unsynced_time: v.string(),
-    packages_nuget_symbols_count: v.string(),
-    packages_nuget_symbols_checksum_total_count: v.string(),
-    packages_nuget_symbols_checksummed_count: v.string(),
-    packages_nuget_symbols_checksum_failed_count: v.string(),
-    packages_nuget_symbols_synced_count: v.string(),
-    packages_nuget_symbols_failed_count: v.string(),
-    packages_nuget_symbols_registry_count: v.string(),
-    packages_nuget_symbols_verification_total_count: v.string(),
-    packages_nuget_symbols_verified_count: v.string(),
-    packages_nuget_symbols_verification_failed_count: v.string(),
-    packages_nuget_symbols_oldest_unsynced_time: v.string(),
-    pages_deployments_count: v.string(),
-    pages_deployments_checksum_total_count: v.string(),
-    pages_deployments_checksummed_count: v.string(),
-    pages_deployments_checksum_failed_count: v.string(),
-    pages_deployments_synced_count: v.string(),
-    pages_deployments_failed_count: v.string(),
-    pages_deployments_registry_count: v.string(),
-    pages_deployments_verification_total_count: v.string(),
-    pages_deployments_verified_count: v.string(),
-    pages_deployments_verification_failed_count: v.string(),
-    pages_deployments_oldest_unsynced_time: v.string(),
-    personal_snippet_uploads_count: v.string(),
-    personal_snippet_uploads_checksum_total_count: v.string(),
-    personal_snippet_uploads_checksummed_count: v.string(),
-    personal_snippet_uploads_checksum_failed_count: v.string(),
-    personal_snippet_uploads_synced_count: v.string(),
-    personal_snippet_uploads_failed_count: v.string(),
-    personal_snippet_uploads_registry_count: v.string(),
-    personal_snippet_uploads_verification_total_count: v.string(),
-    personal_snippet_uploads_verified_count: v.string(),
-    personal_snippet_uploads_verification_failed_count: v.string(),
-    personal_snippet_uploads_oldest_unsynced_time: v.string(),
-    pipeline_artifacts_count: v.string(),
-    pipeline_artifacts_checksum_total_count: v.string(),
-    pipeline_artifacts_checksummed_count: v.string(),
-    pipeline_artifacts_checksum_failed_count: v.string(),
-    pipeline_artifacts_synced_count: v.string(),
-    pipeline_artifacts_failed_count: v.string(),
-    pipeline_artifacts_registry_count: v.string(),
-    pipeline_artifacts_verification_total_count: v.string(),
-    pipeline_artifacts_verified_count: v.string(),
-    pipeline_artifacts_verification_failed_count: v.string(),
-    pipeline_artifacts_oldest_unsynced_time: v.string(),
-    project_import_export_relation_export_upload_uploads_count: v.string(),
-    project_import_export_relation_export_upload_uploads_checksum_total_count: v.string(),
-    project_import_export_relation_export_upload_uploads_checksummed_count: v.string(),
-    project_import_export_relation_export_upload_uploads_checksum_failed_count: v.string(),
-    project_import_export_relation_export_upload_uploads_synced_count: v.string(),
-    project_import_export_relation_export_upload_uploads_failed_count: v.string(),
-    project_import_export_relation_export_upload_uploads_registry_count: v.string(),
-    project_import_export_relation_export_upload_uploads_verification_total_count: v.string(),
-    project_import_export_relation_export_upload_uploads_verified_count: v.string(),
-    project_import_export_relation_export_upload_uploads_verification_failed_count: v.string(),
-    project_import_export_relation_export_upload_uploads_oldest_unsynced_time: v.string(),
-    project_repositories_count: v.string(),
-    project_repositories_checksum_total_count: v.string(),
-    project_repositories_checksummed_count: v.string(),
-    project_repositories_checksum_failed_count: v.string(),
-    project_repositories_synced_count: v.string(),
-    project_repositories_failed_count: v.string(),
-    project_repositories_registry_count: v.string(),
-    project_repositories_verification_total_count: v.string(),
-    project_repositories_verified_count: v.string(),
-    project_repositories_verification_failed_count: v.string(),
-    project_repositories_oldest_unsynced_time: v.string(),
-    project_topic_uploads_count: v.string(),
-    project_topic_uploads_checksum_total_count: v.string(),
-    project_topic_uploads_checksummed_count: v.string(),
-    project_topic_uploads_checksum_failed_count: v.string(),
-    project_topic_uploads_synced_count: v.string(),
-    project_topic_uploads_failed_count: v.string(),
-    project_topic_uploads_registry_count: v.string(),
-    project_topic_uploads_verification_total_count: v.string(),
-    project_topic_uploads_verified_count: v.string(),
-    project_topic_uploads_verification_failed_count: v.string(),
-    project_topic_uploads_oldest_unsynced_time: v.string(),
-    project_uploads_count: v.string(),
-    project_uploads_checksum_total_count: v.string(),
-    project_uploads_checksummed_count: v.string(),
-    project_uploads_checksum_failed_count: v.string(),
-    project_uploads_synced_count: v.string(),
-    project_uploads_failed_count: v.string(),
-    project_uploads_registry_count: v.string(),
-    project_uploads_verification_total_count: v.string(),
-    project_uploads_verified_count: v.string(),
-    project_uploads_verification_failed_count: v.string(),
-    project_uploads_oldest_unsynced_time: v.string(),
-    project_wiki_repositories_count: v.string(),
-    project_wiki_repositories_checksum_total_count: v.string(),
-    project_wiki_repositories_checksummed_count: v.string(),
-    project_wiki_repositories_checksum_failed_count: v.string(),
-    project_wiki_repositories_synced_count: v.string(),
-    project_wiki_repositories_failed_count: v.string(),
-    project_wiki_repositories_registry_count: v.string(),
-    project_wiki_repositories_verification_total_count: v.string(),
-    project_wiki_repositories_verified_count: v.string(),
-    project_wiki_repositories_verification_failed_count: v.string(),
-    project_wiki_repositories_oldest_unsynced_time: v.string(),
-    snippet_repositories_count: v.string(),
-    snippet_repositories_checksum_total_count: v.string(),
-    snippet_repositories_checksummed_count: v.string(),
-    snippet_repositories_checksum_failed_count: v.string(),
-    snippet_repositories_synced_count: v.string(),
-    snippet_repositories_failed_count: v.string(),
-    snippet_repositories_registry_count: v.string(),
-    snippet_repositories_verification_total_count: v.string(),
-    snippet_repositories_verified_count: v.string(),
-    snippet_repositories_verification_failed_count: v.string(),
-    snippet_repositories_oldest_unsynced_time: v.string(),
-    supply_chain_attestations_count: v.string(),
-    supply_chain_attestations_checksum_total_count: v.string(),
-    supply_chain_attestations_checksummed_count: v.string(),
-    supply_chain_attestations_checksum_failed_count: v.string(),
-    supply_chain_attestations_synced_count: v.string(),
-    supply_chain_attestations_failed_count: v.string(),
-    supply_chain_attestations_registry_count: v.string(),
-    supply_chain_attestations_verification_total_count: v.string(),
-    supply_chain_attestations_verified_count: v.string(),
-    supply_chain_attestations_verification_failed_count: v.string(),
-    supply_chain_attestations_oldest_unsynced_time: v.string(),
-    terraform_state_versions_count: v.string(),
-    terraform_state_versions_checksum_total_count: v.string(),
-    terraform_state_versions_checksummed_count: v.string(),
-    terraform_state_versions_checksum_failed_count: v.string(),
-    terraform_state_versions_synced_count: v.string(),
-    terraform_state_versions_failed_count: v.string(),
-    terraform_state_versions_registry_count: v.string(),
-    terraform_state_versions_verification_total_count: v.string(),
-    terraform_state_versions_verified_count: v.string(),
-    terraform_state_versions_verification_failed_count: v.string(),
-    terraform_state_versions_oldest_unsynced_time: v.string(),
-    uploads_count: v.string(),
-    uploads_checksum_total_count: v.string(),
-    uploads_checksummed_count: v.string(),
-    uploads_checksum_failed_count: v.string(),
-    uploads_synced_count: v.string(),
-    uploads_failed_count: v.string(),
-    uploads_registry_count: v.string(),
-    uploads_verification_total_count: v.string(),
-    uploads_verified_count: v.string(),
-    uploads_verification_failed_count: v.string(),
-    uploads_oldest_unsynced_time: v.string(),
-    user_permission_export_upload_uploads_count: v.string(),
-    user_permission_export_upload_uploads_checksum_total_count: v.string(),
-    user_permission_export_upload_uploads_checksummed_count: v.string(),
-    user_permission_export_upload_uploads_checksum_failed_count: v.string(),
-    user_permission_export_upload_uploads_synced_count: v.string(),
-    user_permission_export_upload_uploads_failed_count: v.string(),
-    user_permission_export_upload_uploads_registry_count: v.string(),
-    user_permission_export_upload_uploads_verification_total_count: v.string(),
-    user_permission_export_upload_uploads_verified_count: v.string(),
-    user_permission_export_upload_uploads_verification_failed_count: v.string(),
-    user_permission_export_upload_uploads_oldest_unsynced_time: v.string(),
-    user_uploads_count: v.string(),
-    user_uploads_checksum_total_count: v.string(),
-    user_uploads_checksummed_count: v.string(),
-    user_uploads_checksum_failed_count: v.string(),
-    user_uploads_synced_count: v.string(),
-    user_uploads_failed_count: v.string(),
-    user_uploads_registry_count: v.string(),
-    user_uploads_verification_total_count: v.string(),
-    user_uploads_verified_count: v.string(),
-    user_uploads_verification_failed_count: v.string(),
-    user_uploads_oldest_unsynced_time: v.string(),
-    vulnerability_archive_export_uploads_count: v.string(),
-    vulnerability_archive_export_uploads_checksum_total_count: v.string(),
-    vulnerability_archive_export_uploads_checksummed_count: v.string(),
-    vulnerability_archive_export_uploads_checksum_failed_count: v.string(),
-    vulnerability_archive_export_uploads_synced_count: v.string(),
-    vulnerability_archive_export_uploads_failed_count: v.string(),
-    vulnerability_archive_export_uploads_registry_count: v.string(),
-    vulnerability_archive_export_uploads_verification_total_count: v.string(),
-    vulnerability_archive_export_uploads_verified_count: v.string(),
-    vulnerability_archive_export_uploads_verification_failed_count: v.string(),
-    vulnerability_archive_export_uploads_oldest_unsynced_time: v.string(),
-    vulnerability_export_part_uploads_count: v.string(),
-    vulnerability_export_part_uploads_checksum_total_count: v.string(),
-    vulnerability_export_part_uploads_checksummed_count: v.string(),
-    vulnerability_export_part_uploads_checksum_failed_count: v.string(),
-    vulnerability_export_part_uploads_synced_count: v.string(),
-    vulnerability_export_part_uploads_failed_count: v.string(),
-    vulnerability_export_part_uploads_registry_count: v.string(),
-    vulnerability_export_part_uploads_verification_total_count: v.string(),
-    vulnerability_export_part_uploads_verified_count: v.string(),
-    vulnerability_export_part_uploads_verification_failed_count: v.string(),
-    vulnerability_export_part_uploads_oldest_unsynced_time: v.string(),
-    vulnerability_export_uploads_count: v.string(),
-    vulnerability_export_uploads_checksum_total_count: v.string(),
-    vulnerability_export_uploads_checksummed_count: v.string(),
-    vulnerability_export_uploads_checksum_failed_count: v.string(),
-    vulnerability_export_uploads_synced_count: v.string(),
-    vulnerability_export_uploads_failed_count: v.string(),
-    vulnerability_export_uploads_registry_count: v.string(),
-    vulnerability_export_uploads_verification_total_count: v.string(),
-    vulnerability_export_uploads_verified_count: v.string(),
-    vulnerability_export_uploads_verification_failed_count: v.string(),
-    vulnerability_export_uploads_oldest_unsynced_time: v.string(),
-    vulnerability_remediation_uploads_count: v.string(),
-    vulnerability_remediation_uploads_checksum_total_count: v.string(),
-    vulnerability_remediation_uploads_checksummed_count: v.string(),
-    vulnerability_remediation_uploads_checksum_failed_count: v.string(),
-    vulnerability_remediation_uploads_synced_count: v.string(),
-    vulnerability_remediation_uploads_failed_count: v.string(),
-    vulnerability_remediation_uploads_registry_count: v.string(),
-    vulnerability_remediation_uploads_verification_total_count: v.string(),
-    vulnerability_remediation_uploads_verified_count: v.string(),
-    vulnerability_remediation_uploads_verification_failed_count: v.string(),
-    vulnerability_remediation_uploads_oldest_unsynced_time: v.string(),
-    git_fetch_event_count_weekly: v.string(),
-    git_push_event_count_weekly: v.string(),
-    proxy_remote_requests_event_count_weekly: v.string(),
-    proxy_local_requests_event_count_weekly: v.string(),
+    geo_node_id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+    projects_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_replication_enabled: v.nullable(v.boolean()),
+    abuse_report_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    abuse_report_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    achievement_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    alert_management_metric_image_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    alert_management_metric_image_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    alert_management_metric_image_uploads_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    alert_management_metric_image_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    alert_management_metric_image_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    alert_management_metric_image_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    alert_management_metric_image_uploads_registry_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    alert_management_metric_image_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    alert_management_metric_image_uploads_verified_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    alert_management_metric_image_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    alert_management_metric_image_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    appearance_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    appearance_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    bulk_import_export_upload_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    bulk_import_export_upload_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    bulk_import_export_upload_uploads_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    bulk_import_export_upload_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    bulk_import_export_upload_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    bulk_import_export_upload_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    bulk_import_export_upload_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    bulk_import_export_upload_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    bulk_import_export_upload_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    bulk_import_export_upload_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    bulk_import_export_upload_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    ci_secure_files_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ci_secure_files_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    container_repositories_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_part_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_part_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_part_uploads_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_part_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_part_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_part_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_part_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_part_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_part_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_part_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_part_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_list_export_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_list_export_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_proxy_blobs_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_blobs_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_proxy_manifests_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    dependency_proxy_manifests_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    dependency_proxy_manifests_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_action_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_action_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_action_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_action_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_action_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_action_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_action_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_action_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_action_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_action_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_action_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_repositories_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_repositories_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_repositories_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_repositories_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_repositories_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_repositories_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_repositories_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_repositories_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_repositories_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    design_management_repositories_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    design_management_repositories_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    group_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    group_wiki_repositories_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    import_export_upload_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    import_export_upload_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    import_export_upload_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    issuable_metric_image_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    issuable_metric_image_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    issuable_metric_image_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    issuable_metric_image_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    issuable_metric_image_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    issuable_metric_image_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    issuable_metric_image_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    issuable_metric_image_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    issuable_metric_image_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    issuable_metric_image_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    issuable_metric_image_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    job_artifacts_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    lfs_objects_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    merge_request_diffs_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    organization_detail_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    organization_detail_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    organization_detail_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    package_files_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_debian_project_component_files_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_debian_project_component_files_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_synced_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_registry_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_verified_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_debian_project_component_files_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_helm_metadata_caches_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_helm_metadata_caches_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_helm_metadata_caches_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_helm_metadata_caches_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_helm_metadata_caches_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_helm_metadata_caches_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_helm_metadata_caches_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_helm_metadata_caches_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_helm_metadata_caches_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_helm_metadata_caches_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    packages_helm_metadata_caches_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    packages_nuget_symbols_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pages_deployments_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    personal_snippet_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    pipeline_artifacts_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    project_import_export_relation_export_upload_uploads_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_synced_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_registry_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_verified_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_import_export_relation_export_upload_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_repositories_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_repositories_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_topic_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    project_wiki_repositories_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    project_wiki_repositories_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    snippet_repositories_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    supply_chain_attestations_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    supply_chain_attestations_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    terraform_state_versions_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    user_permission_export_upload_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_permission_export_upload_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    user_permission_export_upload_uploads_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    user_permission_export_upload_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    user_permission_export_upload_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_permission_export_upload_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_permission_export_upload_uploads_registry_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    user_permission_export_upload_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    user_permission_export_upload_uploads_verified_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    user_permission_export_upload_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    user_permission_export_upload_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    user_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_verification_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_verification_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    user_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_archive_export_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_archive_export_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_archive_export_uploads_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_archive_export_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_archive_export_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_archive_export_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_archive_export_uploads_registry_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_archive_export_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_archive_export_uploads_verified_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_archive_export_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_archive_export_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_part_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_part_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_part_uploads_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_part_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_part_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_part_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_part_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_part_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_part_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_part_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_part_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_export_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_export_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_remediation_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_remediation_uploads_checksum_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_remediation_uploads_checksummed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_remediation_uploads_checksum_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_remediation_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_remediation_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_remediation_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_remediation_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_remediation_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    vulnerability_remediation_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    vulnerability_remediation_uploads_oldest_unsynced_time: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    git_fetch_event_count_weekly: v.nullable(v.pipe(v.number(), v.integer())),
+    git_push_event_count_weekly: v.nullable(v.pipe(v.number(), v.integer())),
+    proxy_remote_requests_event_count_weekly: v.nullable(v.pipe(v.number(), v.integer())),
+    proxy_local_requests_event_count_weekly: v.nullable(v.pipe(v.number(), v.integer())),
     repositories_checked_in_percentage: v.string(),
     replication_slots_used_in_percentage: v.string(),
     abuse_report_uploads_synced_in_percentage: v.string(),
@@ -6514,29 +6954,51 @@ export const APIEntitiesGeoNodeStatusSchema = v.partial(
       v.string(),
       v.metadata({ examples: ['0.00%'] }),
     ),
-    repositories_count: v.string(),
-    replication_slots_count: v.string(),
-    replication_slots_used_count: v.string(),
-    healthy: v.string(),
+    repositories_count: v.pipe(v.number(), v.integer()),
+    replication_slots_count: v.nullable(v.pipe(v.number(), v.integer())),
+    replication_slots_used_count: v.nullable(v.pipe(v.number(), v.integer())),
+    healthy: v.boolean(),
     health: v.string(),
     health_status: v.string(),
-    missing_oauth_application: v.string(),
-    db_replication_lag_seconds: v.string(),
-    replication_slots_max_retained_wal_bytes: v.string(),
-    repositories_checked_count: v.string(),
-    repositories_checked_failed_count: v.string(),
-    last_event_id: v.string(),
-    last_event_timestamp: v.string(),
-    cursor_last_event_id: v.string(),
-    cursor_last_event_timestamp: v.string(),
-    last_successful_status_check_timestamp: v.string(),
+    missing_oauth_application: v.boolean(),
+    db_replication_lag_seconds: v.nullable(v.pipe(v.number(), v.integer())),
+    replication_slots_max_retained_wal_bytes: v.nullable(v.pipe(v.number(), v.integer())),
+    repositories_checked_count: v.nullable(v.pipe(v.number(), v.integer())),
+    repositories_checked_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    last_event_id: v.nullable(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+    ),
+    last_event_timestamp: v.nullable(v.pipe(v.number(), v.integer())),
+    cursor_last_event_id: v.nullable(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+    ),
+    cursor_last_event_timestamp: v.nullable(v.pipe(v.number(), v.integer())),
+    last_successful_status_check_timestamp: v.nullable(v.pipe(v.number(), v.integer())),
     version: v.string(),
     revision: v.string(),
     selective_sync_type: v.string(),
     namespaces: v.array(APIEntitiesNamespaceBasicSchema),
     updated_at: v.string(),
     storage_shards: v.array(StorageShardEntitySchema),
-    storage_shards_match: v.string(),
+    storage_shards_match: v.boolean(),
     _links: v.partial(v.object({ self: v.string(), node: v.string() })),
   }),
 )
@@ -7094,6 +7556,42 @@ export type APIEntitiesRelatedEpicLinkSchema = v.InferOutput<
   typeof APIEntitiesRelatedEpicLinkSchema
 >
 
+export const APIEntitiesWorkItemsFeaturesFeatureFlagSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('ID of the feature flag, unique across the instance.'),
+      v.metadata({ examples: [1] }),
+    ),
+    name: v.pipe(
+      v.string(),
+      v.description('Name of the feature flag.'),
+      v.metadata({ examples: ['my_feature_flag'] }),
+    ),
+    active: v.pipe(
+      v.boolean(),
+      v.description('Whether the feature flag is active.'),
+      v.metadata({ examples: [true] }),
+    ),
+    path: v.pipe(
+      v.string(),
+      v.description('Relative path to the edit page of the feature flag.'),
+      v.metadata({ examples: ['/group/project/-/feature_flags/1/edit'] }),
+    ),
+    reference: v.pipe(
+      v.string(),
+      v.description(
+        "Reference to the feature flag, using its internal ID. Includes the project path when the feature flag's project differs from the work item's namespace.",
+      ),
+      v.metadata({ examples: ['[feature_flag:1]'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesFeatureFlagSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesFeatureFlagSchema
+>
+
 export const APIEntitiesLabelBasicSchema = v.partial(
   v.object({
     id: v.pipe(
@@ -7646,18 +8144,36 @@ export type APIEntitiesExternalStatusCheckSchema = v.InferOutput<
 
 export const DetailedStatusEntitySchema = v.partial(
   v.object({
-    icon: v.pipe(v.string(), v.metadata({ examples: ['status_success'] })),
-    text: v.pipe(v.string(), v.metadata({ examples: ['passed'] })),
-    label: v.pipe(v.string(), v.metadata({ examples: ['passed'] })),
-    group: v.pipe(v.string(), v.metadata({ examples: ['success'] })),
-    tooltip: v.pipe(v.string(), v.metadata({ examples: ['passed'] })),
-    has_details: v.pipe(v.boolean(), v.metadata({ examples: [true] })),
+    icon: v.pipe(
+      v.string(),
+      v.description('Name of the status icon.'),
+      v.metadata({ examples: ['status_success'] }),
+    ),
+    text: v.pipe(v.string(), v.description('Status text.'), v.metadata({ examples: ['passed'] })),
+    label: v.pipe(v.string(), v.description('Status label.'), v.metadata({ examples: ['passed'] })),
+    group: v.pipe(
+      v.string(),
+      v.description('Status group.'),
+      v.metadata({ examples: ['success'] }),
+    ),
+    tooltip: v.pipe(
+      v.string(),
+      v.description('Status tooltip text.'),
+      v.metadata({ examples: ['passed'] }),
+    ),
+    has_details: v.pipe(
+      v.boolean(),
+      v.description('If `true`, a detailed view is available.'),
+      v.metadata({ examples: [true] }),
+    ),
     details_path: v.pipe(
       v.string(),
+      v.description('Path to the detailed view.'),
       v.metadata({ examples: ['/test-group/test-project/-/pipelines/287'] }),
     ),
     illustration: v.pipe(
       v.object({}),
+      v.description('Illustration for the status, with `image`, `size`, `title` and `content`.'),
       v.metadata({
         examples: [
           {
@@ -7672,19 +8188,41 @@ export const DetailedStatusEntitySchema = v.partial(
     ),
     favicon: v.pipe(
       v.string(),
+      v.description('Path to the status favicon.'),
       v.metadata({ examples: ['/assets/ci_favicons/favicon_status_success.png'] }),
     ),
     action: v.partial(
       v.object({
-        icon: v.pipe(v.string(), v.metadata({ examples: ['cancel'] })),
-        title: v.pipe(v.string(), v.metadata({ examples: ['Cancel'] })),
+        icon: v.pipe(
+          v.string(),
+          v.description('Icon of the action.'),
+          v.metadata({ examples: ['cancel'] }),
+        ),
+        title: v.pipe(
+          v.string(),
+          v.description('Title of the action.'),
+          v.metadata({ examples: ['Cancel'] }),
+        ),
         path: v.pipe(
           v.string(),
+          v.description('Path of the action.'),
           v.metadata({ examples: ['/namespace1/project1/-/jobs/2/cancel'] }),
         ),
-        method: v.pipe(v.string(), v.metadata({ examples: ['post'] })),
-        button_title: v.pipe(v.string(), v.metadata({ examples: ['Cancel this job'] })),
-        confirmation_message: v.pipe(v.string(), v.metadata({ examples: ['Are you sure?'] })),
+        method: v.pipe(
+          v.string(),
+          v.description('HTTP method of the action.'),
+          v.metadata({ examples: ['post'] }),
+        ),
+        button_title: v.pipe(
+          v.string(),
+          v.description('Button title of the action.'),
+          v.metadata({ examples: ['Cancel this job'] }),
+        ),
+        confirmation_message: v.pipe(
+          v.string(),
+          v.description('Confirmation message of the action.'),
+          v.metadata({ examples: ['Are you sure?'] }),
+        ),
       }),
     ),
   }),
@@ -8124,7 +8662,7 @@ export const APIEntitiesMergeRequestSchema = v.partial(
         ),
       ),
       v.description(
-        'Timestamp of when the merge request was prepared. Set one time, after the diff is created, pipeline creation and the mergeability check are started, Git LFS objects are linked, and notifications are sent. Not updated when more changes are added.',
+        'Timestamp of when the merge request was prepared. Set one time, after the diff is created and Git LFS objects are linked. Pipeline creation, the mergeability check, and notifications can still be running in the background when it is set. To check pipeline creation and mergeability, use `detailed_merge_status`, and `head_pipeline` when retrieving a single merge request. Not updated when more changes are added.',
       ),
       v.metadata({ examples: ['2022-01-31T15:10:45.080Z'] }),
     ),
@@ -11943,6 +12481,7 @@ export const APIEntitiesApplicationSettingSchema = v.partial(
     merge_request_diffs_page_request_limit: v.string(),
     merge_request_diff_resources_request_limit: v.string(),
     graphql_participant_fields_request_limit: v.string(),
+    participant_walk_seconds_limit: v.string(),
     work_item_hierarchy_add_children_limit: v.string(),
     work_item_move_limit: v.string(),
     work_item_update_limit: v.string(),
@@ -13061,6 +13600,1833 @@ export const APIEntitiesWikiAttachmentSchema = v.partial(
 )
 
 export type APIEntitiesWikiAttachmentSchema = v.InferOutput<typeof APIEntitiesWikiAttachmentSchema>
+
+export const APIEntitiesWorkItemsEmailParticipantSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('ID of the email participant.'),
+      v.metadata({ examples: [42] }),
+    ),
+    email: v.pipe(
+      v.string(),
+      v.description(
+        "Email address of the participant. Obfuscated unless the current user has at least the Reporter role in the work item's project. Always obfuscated for work items in groups.",
+      ),
+      v.metadata({ examples: ['us**@ex*****.com'] }),
+    ),
+    created_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Time the email participant was added to the work item.'),
+      v.metadata({ examples: ['2024-01-15T10:00:00.000Z'] }),
+    ),
+    updated_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Time the email participant was last updated.'),
+      v.metadata({ examples: ['2024-01-15T10:00:00.000Z'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsEmailParticipantSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsEmailParticipantSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesRelatedBranchSchema = v.partial(
+  v.object({
+    name: v.pipe(
+      v.string(),
+      v.description('Name of the branch. Starts with the work item IID followed by a hyphen.'),
+      v.metadata({ examples: ['1-my-feature-branch'] }),
+    ),
+    compare_path: v.pipe(
+      v.string(),
+      v.description("Path to compare the branch with the project's default branch."),
+      v.metadata({ examples: ['/group/project/-/compare/master...1-fix'] }),
+    ),
+    pipeline_status: v.pipe(
+      DetailedStatusEntitySchema,
+      v.description(
+        'Status of the latest pipeline for the branch. Null if the branch has no pipeline or the current user cannot view it. A fine-grained token without Pipeline: Read on the project gets the status an anonymous user would see.',
+      ),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesRelatedBranchSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesRelatedBranchSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'ID of the link between the work item and the closing merge request. Not the merge request ID.',
+      ),
+      v.metadata({ examples: [1] }),
+    ),
+    from_mr_description: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the link comes from a closing pattern, such as `Closes #1`, in the merge request description. False if a user linked the merge request manually.',
+      ),
+      v.metadata({ examples: [true] }),
+    ),
+    merge_request: v.pipe(
+      APIEntitiesMergeRequestBasicSchema,
+      v.description('Merge request that closes the work item when merged.'),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema
+>
+
+export const APIEntitiesAwardEmojiSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.metadata({ examples: [1] }),
+    ),
+    name: v.pipe(v.string(), v.metadata({ examples: ['lizard'] })),
+    user: APIEntitiesUserBasicSchema,
+    created_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2019-01-10T13:39:08Z'] }),
+    ),
+    updated_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2020-06-28T10:52:04Z'] }),
+    ),
+    awardable_id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.metadata({ examples: [42] }),
+    ),
+    awardable_type: v.pipe(v.string(), v.metadata({ examples: ['Issue'] })),
+    url: v.pipe(v.string(), v.metadata({ examples: ['https://example.com/emojis/example.gif'] })),
+  }),
+)
+
+export type APIEntitiesAwardEmojiSchema = v.InferOutput<typeof APIEntitiesAwardEmojiSchema>
+
+export const APIEntitiesWorkItemsLinkedResourceSchema = v.partial(
+  v.object({
+    url: v.pipe(
+      v.string(),
+      v.description('URL of a Zoom meeting linked to the work item.'),
+      v.metadata({ examples: ['https://example.zoom.us/j/123456789'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsLinkedResourceSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsLinkedResourceSchema
+>
+
+export const APIEntitiesWorkItemsAuthorSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('ID of the user.'),
+      v.metadata({ examples: [1] }),
+    ),
+    username: v.pipe(
+      v.string(),
+      v.description('Username of the user.'),
+      v.metadata({ examples: ['admin'] }),
+    ),
+    public_email: v.pipe(
+      v.string(),
+      v.description('Public email address of the user.'),
+      v.metadata({ examples: ['john@example.com'] }),
+    ),
+    name: v.pipe(
+      v.string(),
+      v.description(
+        "Name of the user. For a bot user, `****` if the current user cannot read the bot's project or group.",
+      ),
+      v.metadata({ examples: ['Administrator'] }),
+    ),
+    state: v.pipe(
+      v.string(),
+      v.description(
+        'State of the user account. Possible values: `active`, `blocked`, `ldap_blocked`, `blocked_pending_approval`, `banned`, or `deactivated`.',
+      ),
+      v.metadata({ examples: ['active'] }),
+    ),
+    locked: v.pipe(
+      v.boolean(),
+      v.description(
+        'If `true`, the user account is locked, and the user cannot sign in until the lock expires or an administrator unlocks the account.',
+      ),
+    ),
+    avatar_url: v.pipe(
+      v.string(),
+      v.description("URL of the user's avatar."),
+      v.metadata({ examples: ['https://gravatar.com/avatar/1'] }),
+    ),
+    avatar_path: v.pipe(
+      v.string(),
+      v.metadata({ examples: ['/user/avatar/28/The-Big-Lebowski-400-400.png'] }),
+    ),
+    custom_attributes: v.array(APIEntitiesCustomAttributeSchema),
+    web_url: v.pipe(
+      v.string(),
+      v.description("URL of the user's profile."),
+      v.metadata({ examples: ['https://gitlab.example.com/root'] }),
+    ),
+    web_path: v.pipe(
+      v.string(),
+      v.description("Path of the user's profile, without the GitLab host."),
+      v.metadata({ examples: ['/root'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsAuthorSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsAuthorSchema
+>
+
+export const APIEntitiesWorkItemsTypeSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('ID of the work item type.'),
+      v.metadata({ examples: [1] }),
+    ),
+    name: v.pipe(
+      v.string(),
+      v.description('Name of the work item type, for example `Issue`.'),
+      v.metadata({ examples: ['Issue'] }),
+    ),
+    icon_name: v.pipe(
+      v.string(),
+      v.description('Name of the icon for the work item type.'),
+      v.metadata({ examples: ['work-item-issue'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsTypeSchema = v.InferOutput<typeof APIEntitiesWorkItemsTypeSchema>
+
+export const APIEntitiesWorkItemsPermissionsSchema = v.partial(
+  v.object({
+    read_work_item: v.pipe(
+      v.boolean(),
+      v.description('Whether the current user can view the work item.'),
+      v.metadata({ examples: [true] }),
+    ),
+    update_work_item: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the current user can edit the work item, for example its title and description.',
+      ),
+      v.metadata({ examples: [true] }),
+    ),
+    delete_work_item: v.pipe(
+      v.boolean(),
+      v.description('Whether the current user can delete the work item.'),
+      v.metadata({ examples: [true] }),
+    ),
+    admin_work_item: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the current user can manage the work item, for example set its weight, iteration, health status, or severity.',
+      ),
+      v.metadata({ examples: [true] }),
+    ),
+    admin_parent_link: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the current user can add or remove the parent and child items of the work item.',
+      ),
+      v.metadata({ examples: [true] }),
+    ),
+    set_work_item_metadata: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the current user can set metadata on the work item, for example assignees, start and due dates, and status.',
+      ),
+      v.metadata({ examples: [true] }),
+    ),
+    create_note: v.pipe(
+      v.boolean(),
+      v.description('Whether the current user can comment on the work item.'),
+      v.metadata({ examples: [true] }),
+    ),
+    admin_work_item_link: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the current user can add or remove links between the work item and related items.',
+      ),
+      v.metadata({ examples: [true] }),
+    ),
+    mark_note_as_internal: v.pipe(
+      v.boolean(),
+      v.description('Whether the current user can make comments on the work item internal.'),
+      v.metadata({ examples: [true] }),
+    ),
+    report_spam: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the current user can report the work item as spam to Akismet. True only for administrators, when Akismet is enabled and the work item has user agent details that were not submitted yet.',
+      ),
+      v.metadata({ examples: [true] }),
+    ),
+    move_work_item: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the current user can move the work item to another project, or to another group for group work items. False for work item types other than issue, incident, ticket, test case, and epic.',
+      ),
+      v.metadata({ examples: [true] }),
+    ),
+    clone_work_item: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the current user can copy the work item to another project, or to another group for group work items. False for work item types other than issue, incident, ticket, test case, and epic.',
+      ),
+      v.metadata({ examples: [true] }),
+    ),
+    summarize_comments: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the current user can generate an AI summary of the comments on the work item.',
+      ),
+      v.metadata({ examples: [true] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsPermissionsSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsPermissionsSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesDescriptionSchema = v.partial(
+  v.object({
+    description: v.pipe(
+      v.string(),
+      v.description(
+        'Description of the work item in Markdown. Null or empty if the work item has no description.',
+      ),
+      v.metadata({ examples: ['Repellendus impedit et vel velit dignissimos.'] }),
+    ),
+    description_html: v.pipe(
+      v.string(),
+      v.description(
+        'Description of the work item rendered as HTML. Empty if the work item has no description.',
+      ),
+      v.metadata({ examples: ['<p>Repellendus impedit et vel velit dignissimos.</p>'] }),
+    ),
+    edited: v.pipe(
+      v.boolean(),
+      v.description('Whether the description was edited since the work item was created.'),
+      v.metadata({ examples: [false] }),
+    ),
+    last_edited_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Time the description was last edited. Null if it was never edited.'),
+      v.metadata({ examples: ['2022-11-15T08:30:55.232Z'] }),
+    ),
+    last_edited_by: v.pipe(
+      APIEntitiesUserBasicSchema,
+      v.description(
+        'User who last edited the description. Null if the description was not edited. A ghost user if the editor was deleted.',
+      ),
+    ),
+    task_completion_status: v.pipe(
+      APIEntitiesTaskCompletionStatusSchema,
+      v.description(
+        'Number of task list items in the description, and how many of them are completed.',
+      ),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesDescriptionSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesDescriptionSchema
+>
+
+export const APIEntitiesWorkItemsLabelSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('ID of the label.'),
+      v.metadata({ examples: [1] }),
+    ),
+    title: v.pipe(
+      v.string(),
+      v.description('Title of the label.'),
+      v.metadata({ examples: ['bug'] }),
+    ),
+    description: v.pipe(
+      v.string(),
+      v.description('Description of the label. Null or empty if the label has no description.'),
+      v.metadata({ examples: ['Bug reports'] }),
+    ),
+    color: v.pipe(
+      v.string(),
+      v.description(
+        'Background color of the label, as a hex code. Defaults to `#6699cc` if no color is set.',
+      ),
+      v.metadata({ examples: ['#FF0000'] }),
+    ),
+    text_color: v.pipe(
+      v.string(),
+      v.description(
+        'Text color that contrasts with the label color: `#1F1E24` for a light color, `#FFFFFF` for a dark color.',
+      ),
+      v.metadata({ examples: ['#FFFFFF'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsLabelSchema = v.InferOutput<typeof APIEntitiesWorkItemsLabelSchema>
+
+export const APIEntitiesWorkItemsFeaturesLabelsSchema = v.partial(
+  v.object({
+    allows_scoped_labels: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether scoped labels are available in the project or group. With scoped labels, a work item can have only one label per key, such as one `priority::` label.',
+      ),
+      v.metadata({ examples: [true] }),
+    ),
+    labels: v.pipe(
+      v.array(APIEntitiesWorkItemsLabelSchema),
+      v.description('Labels applied to the work item. Empty if it has no labels.'),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesLabelsSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesLabelsSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('ID of the work item, unique across the instance.'),
+      v.metadata({ examples: [1] }),
+    ),
+    global_id: v.pipe(
+      v.string(),
+      v.description('Global ID of the work item, as used by the GraphQL API.'),
+      v.metadata({ examples: ['gid://gitlab/WorkItem/1'] }),
+    ),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Internal ID of the work item, unique within its project or group. Used in work item URLs.',
+      ),
+      v.metadata({ examples: [42] }),
+    ),
+    title: v.pipe(
+      v.string(),
+      v.description('Title of the work item.'),
+      v.metadata({ examples: ['Plan first milestone'] }),
+    ),
+    title_html: v.pipe(
+      v.string(),
+      v.description('Title of the work item rendered as HTML.'),
+      v.metadata({ examples: ['<p>Plan first milestone</p>'] }),
+    ),
+    state: v.pipe(
+      v.string(),
+      v.description('State of the work item: `opened` or `closed`.'),
+      v.metadata({ examples: ['opened'] }),
+    ),
+    confidential: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the work item is confidential. Confidential work items are visible only to the author, assignees, and members with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role.',
+      ),
+      v.metadata({ examples: [false] }),
+    ),
+    work_item_type: v.pipe(
+      APIEntitiesWorkItemsTypeSchema,
+      v.description('Type of the work item, for example issue, task, or epic.'),
+    ),
+    reference: v.pipe(
+      v.string(),
+      v.description('Full reference of the work item, including the path of its project or group.'),
+      v.metadata({ examples: ['gitlab-org/example#42'] }),
+    ),
+    web_url: v.pipe(
+      v.string(),
+      v.description('URL of the work item.'),
+      v.metadata({ examples: ['https://gitlab.example.com/groups/example/-/work_items/42'] }),
+    ),
+    web_path: v.pipe(
+      v.string(),
+      v.description('Path of the work item, without the GitLab host.'),
+      v.metadata({ examples: ['/groups/example/-/work_items/42'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesStartAndDueDateSchema = v.partial(
+  v.object({
+    start_date: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ),
+      v.description(
+        'Start date of the work item. When `roll_up` is `true` and the dates are not fixed, this is the earliest start date of its child items and their milestones. Null if no start date is set.',
+      ),
+      v.metadata({ examples: ['2022-08-17'] }),
+    ),
+    due_date: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ),
+      v.description(
+        'Due date of the work item. When `roll_up` is `true` and the dates are not fixed, this is the latest due date of its child items and their milestones. Null if no due date is set.',
+      ),
+      v.metadata({ examples: ['2022-08-30'] }),
+    ),
+    roll_up: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the start and due dates can be inherited from child items and their milestones. True if the work item type can have child items and date roll-up is available.',
+      ),
+      v.metadata({ examples: [false] }),
+    ),
+    is_fixed: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the dates are set on the work item itself instead of rolled up from its child work items and their milestones. Always `true` for work item types that cannot have children.',
+      ),
+      v.metadata({ examples: [true] }),
+    ),
+    start_date_sourcing_work_item: v.pipe(
+      APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema,
+      v.description(
+        'Child work item whose start date is used as the rolled-up start date. Null if the dates are fixed, the start date does not come from a child work item, or the current user cannot view the work item.',
+      ),
+    ),
+    start_date_sourcing_milestone: v.pipe(
+      APIEntitiesMilestoneSchema,
+      v.description(
+        'Milestone of a child work item whose start date is used as the rolled-up start date. Null if the dates are fixed, the start date does not come from a milestone, or the current user cannot view the milestone.',
+      ),
+    ),
+    due_date_sourcing_work_item: v.pipe(
+      APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema,
+      v.description(
+        'Child work item whose due date is used as the rolled-up due date. Null if the dates are fixed, the due date does not come from a child work item, or the current user cannot view the work item.',
+      ),
+    ),
+    due_date_sourcing_milestone: v.pipe(
+      APIEntitiesMilestoneSchema,
+      v.description(
+        'Milestone of a child work item whose due date is used as the rolled-up due date. Null if the dates are fixed, the due date does not come from a milestone, or the current user cannot view the milestone.',
+      ),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesStartAndDueDateSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesStartAndDueDateSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesDesignsDesignCollectionSchema = v.partial(
+  v.object({
+    copy_state: v.pipe(
+      v.picklist(['ready', 'in_progress', 'error']),
+      v.description(
+        'State of copying designs into this work item after it was moved or cloned: `ready` if no copy is running, `in_progress` while designs are being copied, or `error` if the copy failed.',
+      ),
+      v.metadata({ examples: ['ready'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesDesignsDesignCollectionSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesDesignsDesignCollectionSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesDesignsSchema = v.partial(
+  v.object({
+    design_collection: v.pipe(
+      APIEntitiesWorkItemsFeaturesDesignsDesignCollectionSchema,
+      v.description('Design collection of the work item.'),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesDesignsSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesDesignsSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesTimeTrackingHumanReadableAttributesSchema = v.partial(
+  v.object({
+    time_estimate: v.pipe(
+      v.string(),
+      v.description(
+        'Time estimate in human-readable format, such as `3h 30m`. Null if the estimate is 0.',
+      ),
+      v.metadata({ examples: ['3h 30m'] }),
+    ),
+    total_time_spent: v.pipe(
+      v.string(),
+      v.description(
+        'Total time spent in human-readable format, such as `1h 15m`. Null if the total is 0.',
+      ),
+      v.metadata({ examples: ['1h 15m'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesTimeTrackingHumanReadableAttributesSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesTimeTrackingHumanReadableAttributesSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesTimeTrackingTimelogSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('ID of the time log.'),
+      v.metadata({ examples: [1] }),
+    ),
+    spent_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description(
+        'When the time was spent. Defaults to when the time log was created if no date was given.',
+      ),
+      v.metadata({ examples: ['2024-01-15T10:00:00.000Z'] }),
+    ),
+    time_spent: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Time logged, in seconds. Negative if the log subtracts time.'),
+      v.metadata({ examples: [3600] }),
+    ),
+    user: v.pipe(APIEntitiesUserBasicSchema, v.description('User who logged the time.')),
+    summary: v.pipe(
+      v.string(),
+      v.description('Summary of the time log. Null if none was given.'),
+      v.metadata({ examples: ['Reviewed MR'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesTimeTrackingTimelogSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesTimeTrackingTimelogSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesTimeTrackingSchema = v.partial(
+  v.object({
+    time_estimate: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Time estimate, in seconds. 0 if no estimate is set.'),
+      v.metadata({ examples: [12600] }),
+    ),
+    total_time_spent: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Total time spent, in seconds: the sum of `time_spent` across all `timelogs`.'),
+      v.metadata({ examples: [4500] }),
+    ),
+    human_readable_attributes: v.pipe(
+      APIEntitiesWorkItemsFeaturesTimeTrackingHumanReadableAttributesSchema,
+      v.description(
+        'Time estimate and total time spent in human-readable format. A day is 8 hours and a month is 20 days. Only hours are used if the instance limits time tracking units to hours.',
+      ),
+    ),
+    timelogs: v.pipe(
+      v.array(APIEntitiesWorkItemsFeaturesTimeTrackingTimelogSchema),
+      v.description(
+        'All time logs of the work item, in no guaranteed order. Empty if no time is logged.',
+      ),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesTimeTrackingSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesTimeTrackingSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesErrorTrackingSchema = v.partial(
+  v.object({
+    identifier: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'ID of the Sentry issue (error) linked to the work item. Null if the work item is not linked to a Sentry error.',
+      ),
+      v.metadata({ examples: [12345] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesErrorTrackingSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesErrorTrackingSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesHierarchyParentSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('ID of the work item, unique across the instance.'),
+      v.metadata({ examples: [1] }),
+    ),
+    global_id: v.pipe(
+      v.string(),
+      v.description('Global ID of the work item, as used by the GraphQL API.'),
+      v.metadata({ examples: ['gid://gitlab/WorkItem/1'] }),
+    ),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Internal ID of the work item, unique within its project or group. Used in work item URLs.',
+      ),
+      v.metadata({ examples: [42] }),
+    ),
+    title: v.pipe(
+      v.string(),
+      v.description('Title of the work item.'),
+      v.metadata({ examples: ['Plan first milestone'] }),
+    ),
+    title_html: v.pipe(
+      v.string(),
+      v.description('Title of the work item rendered as HTML.'),
+      v.metadata({ examples: ['<p>Plan first milestone</p>'] }),
+    ),
+    state: v.pipe(
+      v.string(),
+      v.description('State of the work item: `opened` or `closed`.'),
+      v.metadata({ examples: ['opened'] }),
+    ),
+    confidential: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the work item is confidential. Confidential work items are visible only to the author, assignees, and members with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role.',
+      ),
+      v.metadata({ examples: [false] }),
+    ),
+    work_item_type: v.pipe(
+      APIEntitiesWorkItemsTypeSchema,
+      v.description('Type of the work item, for example issue, task, or epic.'),
+    ),
+    reference: v.pipe(
+      v.string(),
+      v.description('Full reference of the work item, including the path of its project or group.'),
+      v.metadata({ examples: ['gitlab-org/example#42'] }),
+    ),
+    web_url: v.pipe(
+      v.string(),
+      v.description('URL of the work item.'),
+      v.metadata({ examples: ['https://gitlab.example.com/groups/example/-/work_items/42'] }),
+    ),
+    web_path: v.pipe(
+      v.string(),
+      v.description('Path of the work item, without the GitLab host.'),
+      v.metadata({ examples: ['/groups/example/-/work_items/42'] }),
+    ),
+    namespace: v.pipe(
+      APIEntitiesNamespaceBasicSchema,
+      v.description('Project or group namespace the parent work item belongs to.'),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesHierarchyParentSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesHierarchyParentSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesHierarchySchema = v.partial(
+  v.object({
+    parent: v.pipe(
+      APIEntitiesWorkItemsFeaturesHierarchyParentSchema,
+      v.description(
+        'Parent of the work item. Null if the work item has no parent, or if the current user cannot view the parent.',
+      ),
+    ),
+    has_parent: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the work item has a parent. Can be `true` even if the current user cannot view the parent.',
+      ),
+      v.metadata({ examples: [false] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesHierarchySchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesHierarchySchema
+>
+
+export const APIEntitiesWorkItemsFeaturesAwardEmojiSchema = v.partial(
+  v.object({
+    upvotes: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of upvotes (thumbs up emoji reactions) on the work item.'),
+      v.metadata({ examples: [5] }),
+    ),
+    downvotes: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of downvotes (thumbs down emoji reactions) on the work item.'),
+      v.metadata({ examples: [1] }),
+    ),
+    new_custom_emoji_path: v.pipe(
+      v.string(),
+      v.description(
+        "Path to the page for adding a custom emoji to the work item's group. Null if the work item is not in a group or the current user cannot create custom emoji there.",
+      ),
+      v.metadata({ examples: ['/groups/gitlab-org/-/custom_emoji/new'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesAwardEmojiSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesAwardEmojiSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesDevelopmentSchema = v.partial(
+  v.object({
+    closing_merge_requests_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Number of merge requests, in any state, that close the work item when merged. Excludes merge requests in projects where merge requests are disabled or private, unless the current user has at least the Reporter role there.',
+      ),
+      v.metadata({ examples: [2] }),
+    ),
+    will_auto_close_by_merge_request: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether merging an open merge request closes the work item. True if the work item is open, belongs to a project that closes referenced issues automatically, and has at least one open closing merge request, even one the current user cannot see. Can be `true` when `closing_merge_requests_count` is 0.',
+      ),
+      v.metadata({ examples: [false] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesDevelopmentSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesDevelopmentSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesNotificationsSchema = v.partial(
+  v.object({
+    subscribed: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the current user gets notifications about the work item. An explicit subscribe or unsubscribe takes priority. Otherwise, `true` for the author and assignees. When one work item is returned, also `true` if the user commented, was mentioned, or reacted with an emoji. False if unauthenticated.',
+      ),
+      v.metadata({ examples: [true] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesNotificationsSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesNotificationsSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesColorSchema = v.partial(
+  v.object({
+    color: v.pipe(
+      v.string(),
+      v.description(
+        'Color of the work item as a hex code. Defaults to `#1068bf` if no color is set.',
+      ),
+      v.metadata({ examples: ['#A8DADC'] }),
+    ),
+    text_color: v.pipe(
+      v.picklist(['#1F1E24', '#FFFFFF']),
+      v.description(
+        'Text color that contrasts with `color`: `#1F1E24` for a light color, `#FFFFFF` for a dark color.',
+      ),
+      v.metadata({ examples: ['#1F1E24'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesColorSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesColorSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesProgressSchema = v.partial(
+  v.object({
+    progress: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        "Progress as a percentage from 0 to 100, calculated from where `current_value` lies between `start_value` and `end_value`. When a child work item's progress changes, it is set to the average progress of all child work items, counting children without progress as 0. Null if progress was never set.",
+      ),
+      v.metadata({ examples: [65] }),
+    ),
+    updated_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description(
+        'Time the progress or its values were last changed. Null if progress was never set.',
+      ),
+      v.metadata({ examples: ['2024-02-12T09:45:00Z'] }),
+    ),
+    current_value: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Current value. If it is outside the range from `start_value` to `end_value`, progress is capped at 0 or 100. Null if progress was never set.',
+      ),
+      v.metadata({ examples: [13] }),
+    ),
+    start_value: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Value at which progress is 0. Defaults to 0. Null if progress was never set.'),
+      v.metadata({ examples: [0] }),
+    ),
+    end_value: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Value at which progress is 100. Defaults to 100. Null if progress was never set.',
+      ),
+      v.metadata({ examples: [20] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesProgressSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesProgressSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesIterationSchema = v.partial(
+  v.object({
+    iteration: v.pipe(
+      APIEntitiesIterationSchema,
+      v.description(
+        'Iteration the work item is assigned to. Null if none is assigned or the current user cannot view it.',
+      ),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesIterationSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesIterationSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesHealthStatusSchema = v.partial(
+  v.object({
+    health_status: v.pipe(
+      v.picklist(['on_track', 'needs_attention', 'at_risk']),
+      v.description(
+        'Health status of the work item: `on_track`, `needs_attention`, or `at_risk`. Null if not set.',
+      ),
+      v.metadata({ examples: ['needs_attention'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesHealthStatusSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesHealthStatusSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesWeightSchema = v.partial(
+  v.object({
+    weight: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Weight of the work item. Null if not set.'),
+      v.metadata({ examples: [3] }),
+    ),
+    rolled_up_weight: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Total weight of the child work items, open and closed. A child that has its own rolled-up weight counts with that instead of its own weight. Null if no child has a weight or the rollup has not been calculated.',
+      ),
+      v.metadata({ examples: [8] }),
+    ),
+    rolled_up_completed_weight: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Part of `rolled_up_weight` that is completed. A closed child counts with its rolled-up weight, or its own weight if it has none. An open child counts with its own `rolled_up_completed_weight`. 0 if nothing is completed. Null if the rollup has not been calculated.',
+      ),
+      v.metadata({ examples: [5] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesWeightSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesWeightSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesRequirementLegacySchema = v.partial(
+  v.object({
+    legacy_iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Internal ID of the legacy requirement linked to the work item. Null if none is linked.',
+      ),
+      v.metadata({ examples: [1] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesRequirementLegacySchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesRequirementLegacySchema
+>
+
+export const APIEntitiesWorkItemsFeaturesStatusStatusObjectSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.string(),
+      v.description(
+        'Global ID of the status. Shows whether the status is a default or a custom status.',
+      ),
+      v.metadata({ examples: ['gid://gitlab/WorkItems::Statuses::SystemDefined::Status/1'] }),
+    ),
+    name: v.pipe(
+      v.string(),
+      v.description('Name of the status.'),
+      v.metadata({ examples: ['To do'] }),
+    ),
+    icon_name: v.pipe(
+      v.picklist([
+        'status-neutral',
+        'status-waiting',
+        'status-running',
+        'status-success',
+        'status-cancelled',
+      ]),
+      v.description('Name of the icon for the status, set by its category.'),
+      v.metadata({ examples: ['status-waiting'] }),
+    ),
+    color: v.pipe(
+      v.string(),
+      v.description('Color of the status as a hex code.'),
+      v.metadata({ examples: ['#737278'] }),
+    ),
+    position: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Position of the status in its category. Always 0 for custom statuses.'),
+      v.metadata({ examples: [0] }),
+    ),
+    description: v.pipe(
+      v.string(),
+      v.description('Description of the status. Always null for default statuses.'),
+    ),
+    category: v.pipe(
+      v.picklist(['triage', 'to_do', 'in_progress', 'done', 'canceled']),
+      v.description(
+        'Category of the status. Open categories are `triage`, `to_do`, and `in_progress`. Closed categories are `done` and `canceled`.',
+      ),
+      v.metadata({ examples: ['to_do'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesStatusStatusObjectSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesStatusStatusObjectSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesStatusSchema = v.partial(
+  v.object({
+    status: v.pipe(
+      APIEntitiesWorkItemsFeaturesStatusStatusObjectSchema,
+      v.description(
+        "Current status of the work item. If none is set, the lifecycle's open or closed default status, depending on the work item's state. Null if the work item type has no status lifecycle.",
+      ),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesStatusSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesStatusSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesVerificationStatusSchema = v.partial(
+  v.object({
+    verification_status: v.pipe(
+      v.picklist(['satisfied', 'failed', 'unverified']),
+      v.description(
+        "Result of the requirement's latest test report: `satisfied` if it passed, `failed` if it failed, or `unverified` if there is no test report.",
+      ),
+      v.metadata({ examples: ['satisfied'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesVerificationStatusSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesVerificationStatusSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesLinkedItemsSchema = v.partial(
+  v.object({
+    blocking_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of work items this work item blocks.'),
+      v.metadata({ examples: [2] }),
+    ),
+    blocked_by_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of work items that block this work item.'),
+      v.metadata({ examples: [1] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesLinkedItemsSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesLinkedItemsSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesAgentPlanSchema = v.partial(
+  v.object({
+    ai_planning_enabled: v.pipe(v.boolean(), v.metadata({ examples: [true] })),
+    has_content: v.pipe(v.boolean(), v.metadata({ examples: [true] })),
+    readiness_score: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Readiness score of the agent plan, from 0 to 100. Requires the `workplan` feature flag for the root namespace.',
+      ),
+      v.metadata({ examples: [85] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesAgentPlanSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesAgentPlanSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('ID of the select option.'),
+      v.metadata({ examples: [1] }),
+    ),
+    value: v.pipe(
+      v.string(),
+      v.description('Text of the select option.'),
+      v.metadata({ examples: ['High'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('ID of the custom field.'),
+      v.metadata({ examples: [1] }),
+    ),
+    name: v.pipe(
+      v.string(),
+      v.description('Name of the custom field.'),
+      v.metadata({ examples: ['Priority'] }),
+    ),
+    field_type: v.pipe(
+      v.picklist(['single_select', 'multi_select', 'number', 'text', 'date']),
+      v.description(
+        'Type of the custom field. Select fields return their value in `selected_options`, other types in `value`.',
+      ),
+      v.metadata({ examples: ['single_select'] }),
+    ),
+    active: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the custom field is active, that is, not archived. Always `true` in work item responses, which list only active fields.',
+      ),
+      v.metadata({ examples: [true] }),
+    ),
+    created_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Time the custom field was created.'),
+      v.metadata({ examples: ['2024-02-12T09:45:00Z'] }),
+    ),
+    updated_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Time the custom field was last updated.'),
+      v.metadata({ examples: ['2024-02-12T09:45:00Z'] }),
+    ),
+    created_by: v.pipe(
+      APIEntitiesUserBasicSchema,
+      v.description('User who created the custom field. Null if unknown.'),
+    ),
+    updated_by: v.pipe(
+      APIEntitiesUserBasicSchema,
+      v.description(
+        'User who last updated the custom field. Null if it was never updated or the user is unknown.',
+      ),
+    ),
+    select_options: v.pipe(
+      v.array(APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema),
+      v.description('Options of a select field, in display order. Omitted for other field types.'),
+    ),
+    work_item_types: v.pipe(
+      v.array(APIEntitiesWorkItemsTypeSchema),
+      v.description('Work item types the custom field is available for, sorted by name.'),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValueSchema = v.partial(
+  v.object({
+    custom_field: v.pipe(
+      APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldSchema,
+      v.description('Custom field the value is for.'),
+    ),
+    value: v.pipe(
+      v.string(),
+      v.description(
+        'Value of a number, text, or date field: a number, a string, or a date in `YYYY-MM-DD` format. Null if not set. Omitted for select fields.',
+      ),
+      v.metadata({ examples: ['In progress'] }),
+    ),
+    selected_options: v.pipe(
+      v.array(APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema),
+      v.description(
+        'Selected options of a `single_select` or `multi_select` field, in display order. Null if no option is selected. Omitted for other field types.',
+      ),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValueSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValueSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesCustomFieldsSchema = v.partial(
+  v.object({
+    custom_field_values: v.pipe(
+      v.array(APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValueSchema),
+      v.description(
+        "Active custom fields of the top-level group that are available for the work item's type, each with its value on this work item. Includes fields that have no value.",
+      ),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesCustomFieldsSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesCustomFieldsSchema
+>
+
+export const APIEntitiesWorkItemsFeaturesEntitySchema = v.partial(
+  v.object({
+    description: v.pipe(
+      APIEntitiesWorkItemsFeaturesDescriptionSchema,
+      v.description('Description of the work item, its edit history, and task list progress.'),
+    ),
+    assignees: v.pipe(
+      v.array(APIEntitiesUserBasicSchema),
+      v.description('Users assigned to the work item. Empty if no one is assigned.'),
+    ),
+    labels: v.pipe(
+      APIEntitiesWorkItemsFeaturesLabelsSchema,
+      v.description('Labels applied to the work item, and whether scoped labels are available.'),
+    ),
+    milestone: v.pipe(
+      APIEntitiesMilestoneSchema,
+      v.description('Milestone the work item belongs to. Null if no milestone is set.'),
+    ),
+    start_and_due_date: v.pipe(
+      APIEntitiesWorkItemsFeaturesStartAndDueDateSchema,
+      v.description(
+        'Start and due dates of the work item, and whether they roll up from child items.',
+      ),
+    ),
+    designs: v.pipe(
+      APIEntitiesWorkItemsFeaturesDesignsSchema,
+      v.description('State of the design collection attached to the work item.'),
+    ),
+    time_tracking: v.pipe(
+      APIEntitiesWorkItemsFeaturesTimeTrackingSchema,
+      v.description('Time estimate, total time spent, and time logs of the work item.'),
+    ),
+    error_tracking: v.pipe(
+      APIEntitiesWorkItemsFeaturesErrorTrackingSchema,
+      v.description('Sentry error linked to the work item.'),
+    ),
+    hierarchy: v.pipe(
+      APIEntitiesWorkItemsFeaturesHierarchySchema,
+      v.description('Parent of the work item and whether it has a parent.'),
+    ),
+    award_emoji: v.pipe(
+      APIEntitiesWorkItemsFeaturesAwardEmojiSchema,
+      v.description('Number of upvotes and downvotes on the work item.'),
+    ),
+    development: v.pipe(
+      APIEntitiesWorkItemsFeaturesDevelopmentSchema,
+      v.description(
+        'Number of merge requests that close the work item, and whether merging one closes it.',
+      ),
+    ),
+    notifications: v.pipe(
+      APIEntitiesWorkItemsFeaturesNotificationsSchema,
+      v.description('Whether the current user receives notifications for the work item.'),
+    ),
+    color: v.pipe(
+      APIEntitiesWorkItemsFeaturesColorSchema,
+      v.description('Display color of the work item. Premium and Ultimate only.'),
+    ),
+    progress: v.pipe(
+      APIEntitiesWorkItemsFeaturesProgressSchema,
+      v.description('Progress of the work item toward a target value. Ultimate only.'),
+    ),
+    iteration: v.pipe(
+      APIEntitiesWorkItemsFeaturesIterationSchema,
+      v.description('Iteration the work item is assigned to. Premium and Ultimate only.'),
+    ),
+    health_status: v.pipe(
+      APIEntitiesWorkItemsFeaturesHealthStatusSchema,
+      v.description('Health status of the work item. Ultimate only.'),
+    ),
+    weight: v.pipe(
+      APIEntitiesWorkItemsFeaturesWeightSchema,
+      v.description(
+        'Weight of the work item and the weight rolled up from its child work items. Premium and Ultimate only.',
+      ),
+    ),
+    requirement_legacy: v.pipe(
+      APIEntitiesWorkItemsFeaturesRequirementLegacySchema,
+      v.description('Legacy requirement linked to the requirement work item. Ultimate only.'),
+    ),
+    status: v.pipe(
+      APIEntitiesWorkItemsFeaturesStatusSchema,
+      v.description('Status of the work item. Premium and Ultimate only.'),
+    ),
+    verification_status: v.pipe(
+      APIEntitiesWorkItemsFeaturesVerificationStatusSchema,
+      v.description(
+        'Verification status of the requirement, from its latest test report. Ultimate only.',
+      ),
+    ),
+    linked_items: v.pipe(
+      APIEntitiesWorkItemsFeaturesLinkedItemsSchema,
+      v.description(
+        'Counts of blocking links. Blocking links are available in Premium and Ultimate only. To list the linked items, use the `linked_items` endpoint.',
+      ),
+    ),
+    agent_plan: APIEntitiesWorkItemsFeaturesAgentPlanSchema,
+    custom_fields: v.pipe(
+      APIEntitiesWorkItemsFeaturesCustomFieldsSchema,
+      v.description(
+        'Custom fields available for the work item type and their values on this work item. Premium and Ultimate only.',
+      ),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsFeaturesEntitySchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsFeaturesEntitySchema
+>
+
+export const APIEntitiesWorkItemsLinkedWorkItemSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('ID of the work item, unique across the instance.'),
+      v.metadata({ examples: [1] }),
+    ),
+    global_id: v.pipe(
+      v.string(),
+      v.description('Global ID of the work item, as used by the GraphQL API.'),
+      v.metadata({ examples: ['gid://gitlab/WorkItem/1'] }),
+    ),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Internal ID of the work item, unique within its project or group. Used in work item URLs.',
+      ),
+      v.metadata({ examples: [1] }),
+    ),
+    title: v.pipe(v.string(), v.metadata({ examples: ['Fix the bug'] })),
+    state: v.pipe(
+      v.string(),
+      v.description('State of the work item: `opened` or `closed`.'),
+      v.metadata({ examples: ['opened'] }),
+    ),
+    confidential: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the work item is confidential. Confidential work items are visible only to the author, assignees, and members with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role.',
+      ),
+      v.metadata({ examples: [false] }),
+    ),
+    imported: v.pipe(
+      v.boolean(),
+      v.description('Whether the work item was created by an import.'),
+      v.metadata({ examples: [false] }),
+    ),
+    hidden: v.pipe(
+      v.boolean(),
+      v.description('Whether the work item is hidden because its author is banned.'),
+      v.metadata({ examples: [false] }),
+    ),
+    lock_version: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Lock version of the work item. Incremented each time the work item is updated.',
+      ),
+      v.metadata({ examples: [0] }),
+    ),
+    created_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2022-08-17T12:46:35.053Z'] }),
+    ),
+    updated_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2022-11-14T17:22:01.470Z'] }),
+    ),
+    closed_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Time the work item was closed. Null if the work item is open.'),
+      v.metadata({ examples: ['2022-11-15T08:30:55.232Z'] }),
+    ),
+    title_html: v.pipe(
+      v.string(),
+      v.description('Title of the work item rendered as HTML.'),
+      v.metadata({ examples: ['<p>Fix the bug</p>'] }),
+    ),
+    author: APIEntitiesWorkItemsAuthorSchema,
+    external_author: v.pipe(
+      v.string(),
+      v.description(
+        'Email address of the non-GitLab user who created the work item through Service Desk. Obfuscated for users without at least the Reporter role. Null if not created through Service Desk.',
+      ),
+      v.metadata({ examples: ['user@example.com'] }),
+    ),
+    closed_by: v.pipe(
+      APIEntitiesWorkItemsAuthorSchema,
+      v.description(
+        'User who closed the work item. Null if the work item is open or the user is unknown.',
+      ),
+    ),
+    work_item_type: v.pipe(
+      APIEntitiesWorkItemsTypeSchema,
+      v.description('Type of the work item, for example issue, task, or epic.'),
+    ),
+    namespace: v.pipe(
+      APIEntitiesNamespaceBasicSchema,
+      v.description('Project or group namespace the work item belongs to.'),
+    ),
+    create_note_email: v.pipe(
+      v.string(),
+      v.description(
+        'Email address the current user can send email to, in order to add a comment to the work item. Null if adding comments by email is not available, for example for work items in groups, when the token does not have the `api` scope, for CI/CD job tokens, or when a fine-grained personal access token cannot add comments to work items in the project.',
+      ),
+      v.metadata({ examples: ['issue-1@example.com'] }),
+    ),
+    duplicated_to_work_item_url: v.pipe(
+      v.string(),
+      v.description(
+        'URL of the work item this work item was marked as a duplicate of. Null if it is not a duplicate, or if the current user cannot view that work item.',
+      ),
+      v.metadata({ examples: ['https://gitlab.example.com/groups/gitlab-org/-/work_items/2'] }),
+    ),
+    moved_to_work_item_url: v.pipe(
+      v.string(),
+      v.description(
+        'URL of the work item this work item was moved to. Null if it was not moved, or if the current user cannot view that work item.',
+      ),
+      v.metadata({ examples: ['https://gitlab.example.com/groups/gitlab-org/-/work_items/3'] }),
+    ),
+    moved_to_id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.metadata({ examples: [3] }),
+    ),
+    reference: v.pipe(
+      v.string(),
+      v.description('Full reference of the work item, including the path of its project or group.'),
+      v.metadata({ examples: ['gitlab-org#1'] }),
+    ),
+    web_url: v.pipe(
+      v.string(),
+      v.description('URL of the work item.'),
+      v.metadata({ examples: ['https://gitlab.example.com/groups/gitlab-org/-/work_items/1'] }),
+    ),
+    web_path: v.pipe(
+      v.string(),
+      v.description('Path of the work item, without the GitLab host.'),
+      v.metadata({ examples: ['/groups/gitlab-org/-/work_items/1'] }),
+    ),
+    user_permissions: v.pipe(
+      APIEntitiesWorkItemsPermissionsSchema,
+      v.description(
+        "Actions the current user can perform on the work item. Does not take the token's scopes or permissions into account. For example, a token with only the `read_api` scope can show `update_work_item: true`, but cannot update the work item.",
+      ),
+    ),
+    user_discussions_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of discussions on the work item, not counting system notes.'),
+      v.metadata({ examples: [3] }),
+    ),
+    has_children: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the work item has child items. Can be `true` when the current user cannot view any of the children.',
+      ),
+      v.metadata({ examples: [true] }),
+    ),
+    features: APIEntitiesWorkItemsFeaturesEntitySchema,
+    link_id: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('ID of the link between the two work items.'),
+      v.metadata({ examples: [1] }),
+    ),
+    link_type: v.pipe(
+      v.picklist(['relates_to', 'blocks', 'is_blocked_by']),
+      v.description(
+        'Type of link, from the side of the work item in the request. For example, `blocks` means the requested work item blocks this linked item.',
+      ),
+      v.metadata({ examples: ['relates_to'] }),
+    ),
+    link_created_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Time the link was created.'),
+      v.metadata({ examples: ['2022-01-31T15:10:44.988Z'] }),
+    ),
+    link_updated_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Time the link was last updated.'),
+      v.metadata({ examples: ['2022-01-31T15:10:44.988Z'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesWorkItemsLinkedWorkItemSchema = v.InferOutput<
+  typeof APIEntitiesWorkItemsLinkedWorkItemSchema
+>
+
+export const APIEntitiesWorkItemBasicSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('ID of the work item, unique across the instance.'),
+      v.metadata({ examples: [1] }),
+    ),
+    global_id: v.pipe(
+      v.string(),
+      v.description('Global ID of the work item, as used by the GraphQL API.'),
+      v.metadata({ examples: ['gid://gitlab/WorkItem/1'] }),
+    ),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Internal ID of the work item, unique within its project or group. Used in work item URLs.',
+      ),
+      v.metadata({ examples: [1] }),
+    ),
+    title: v.pipe(v.string(), v.metadata({ examples: ['Fix the bug'] })),
+    state: v.pipe(
+      v.string(),
+      v.description('State of the work item: `opened` or `closed`.'),
+      v.metadata({ examples: ['opened'] }),
+    ),
+    confidential: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the work item is confidential. Confidential work items are visible only to the author, assignees, and members with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role.',
+      ),
+      v.metadata({ examples: [false] }),
+    ),
+    imported: v.pipe(
+      v.boolean(),
+      v.description('Whether the work item was created by an import.'),
+      v.metadata({ examples: [false] }),
+    ),
+    hidden: v.pipe(
+      v.boolean(),
+      v.description('Whether the work item is hidden because its author is banned.'),
+      v.metadata({ examples: [false] }),
+    ),
+    lock_version: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Lock version of the work item. Incremented each time the work item is updated.',
+      ),
+      v.metadata({ examples: [0] }),
+    ),
+    created_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2022-08-17T12:46:35.053Z'] }),
+    ),
+    updated_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2022-11-14T17:22:01.470Z'] }),
+    ),
+    closed_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Time the work item was closed. Null if the work item is open.'),
+      v.metadata({ examples: ['2022-11-15T08:30:55.232Z'] }),
+    ),
+    title_html: v.pipe(
+      v.string(),
+      v.description('Title of the work item rendered as HTML.'),
+      v.metadata({ examples: ['<p>Fix the bug</p>'] }),
+    ),
+    author: APIEntitiesWorkItemsAuthorSchema,
+    external_author: v.pipe(
+      v.string(),
+      v.description(
+        'Email address of the non-GitLab user who created the work item through Service Desk. Obfuscated for users without at least the Reporter role. Null if not created through Service Desk.',
+      ),
+      v.metadata({ examples: ['user@example.com'] }),
+    ),
+    closed_by: v.pipe(
+      APIEntitiesWorkItemsAuthorSchema,
+      v.description(
+        'User who closed the work item. Null if the work item is open or the user is unknown.',
+      ),
+    ),
+    work_item_type: v.pipe(
+      APIEntitiesWorkItemsTypeSchema,
+      v.description('Type of the work item, for example issue, task, or epic.'),
+    ),
+    namespace: v.pipe(
+      APIEntitiesNamespaceBasicSchema,
+      v.description('Project or group namespace the work item belongs to.'),
+    ),
+    create_note_email: v.pipe(
+      v.string(),
+      v.description(
+        'Email address the current user can send email to, in order to add a comment to the work item. Null if adding comments by email is not available, for example for work items in groups, when the token does not have the `api` scope, for CI/CD job tokens, or when a fine-grained personal access token cannot add comments to work items in the project.',
+      ),
+      v.metadata({ examples: ['issue-1@example.com'] }),
+    ),
+    duplicated_to_work_item_url: v.pipe(
+      v.string(),
+      v.description(
+        'URL of the work item this work item was marked as a duplicate of. Null if it is not a duplicate, or if the current user cannot view that work item.',
+      ),
+      v.metadata({ examples: ['https://gitlab.example.com/groups/gitlab-org/-/work_items/2'] }),
+    ),
+    moved_to_work_item_url: v.pipe(
+      v.string(),
+      v.description(
+        'URL of the work item this work item was moved to. Null if it was not moved, or if the current user cannot view that work item.',
+      ),
+      v.metadata({ examples: ['https://gitlab.example.com/groups/gitlab-org/-/work_items/3'] }),
+    ),
+    moved_to_id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.metadata({ examples: [3] }),
+    ),
+    reference: v.pipe(
+      v.string(),
+      v.description('Full reference of the work item, including the path of its project or group.'),
+      v.metadata({ examples: ['gitlab-org#1'] }),
+    ),
+    web_url: v.pipe(
+      v.string(),
+      v.description('URL of the work item.'),
+      v.metadata({ examples: ['https://gitlab.example.com/groups/gitlab-org/-/work_items/1'] }),
+    ),
+    web_path: v.pipe(
+      v.string(),
+      v.description('Path of the work item, without the GitLab host.'),
+      v.metadata({ examples: ['/groups/gitlab-org/-/work_items/1'] }),
+    ),
+    user_permissions: v.pipe(
+      APIEntitiesWorkItemsPermissionsSchema,
+      v.description(
+        "Actions the current user can perform on the work item. Does not take the token's scopes or permissions into account. For example, a token with only the `read_api` scope can show `update_work_item: true`, but cannot update the work item.",
+      ),
+    ),
+    user_discussions_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of discussions on the work item, not counting system notes.'),
+      v.metadata({ examples: [3] }),
+    ),
+    has_children: v.pipe(
+      v.boolean(),
+      v.description(
+        'Whether the work item has child items. Can be `true` when the current user cannot view any of the children.',
+      ),
+      v.metadata({ examples: [true] }),
+    ),
+    features: APIEntitiesWorkItemsFeaturesEntitySchema,
+  }),
+)
+
+export type APIEntitiesWorkItemBasicSchema = v.InferOutput<typeof APIEntitiesWorkItemBasicSchema>
 
 export const APIEntitiesCiRunnerRegistrationDetailsSchema = v.partial(
   v.object({
@@ -23307,7 +25673,7 @@ export const APIEntitiesMergeRequestChangesSchema = v.partial(
         ),
       ),
       v.description(
-        'Timestamp of when the merge request was prepared. Set one time, after the diff is created, pipeline creation and the mergeability check are started, Git LFS objects are linked, and notifications are sent. Not updated when more changes are added.',
+        'Timestamp of when the merge request was prepared. Set one time, after the diff is created and Git LFS objects are linked. Pipeline creation, the mergeability check, and notifications can still be running in the background when it is set. To check pipeline creation and mergeability, use `detailed_merge_status`, and `head_pipeline` when retrieving a single merge request. Not updated when more changes are added.',
       ),
       v.metadata({ examples: ['2022-01-31T15:10:45.080Z'] }),
     ),
@@ -27893,6 +30259,12 @@ export const APIEntitiesCiJobRequestResponseSchema = v.partial(
       v.maxValue(9223372036854775807n),
     ),
     token: v.string(),
+    job_scoped_runner_token: v.pipe(
+      v.string(),
+      v.description(
+        'Token issued for this job. Absent unless the runner supports `job_scoped_runner_token` and the `ci_job_scoped_runner_token` feature flag is enabled for the runner.',
+      ),
+    ),
     allow_git_fetch: v.boolean(),
     job_info: APIEntitiesCiJobRequestJobInfoSchema,
     git_info: APIEntitiesCiJobRequestGitInfoSchema,
@@ -28842,61 +31214,6 @@ export const APIEntitiesBasicBadgeDetailsSchema = v.partial(
 export type APIEntitiesBasicBadgeDetailsSchema = v.InferOutput<
   typeof APIEntitiesBasicBadgeDetailsSchema
 >
-
-export const APIEntitiesAwardEmojiSchema = v.partial(
-  v.object({
-    id: v.pipe(
-      v.pipe(
-        v.union([
-          v.bigint(),
-          v.pipe(v.number(), v.integer()),
-          v.pipe(v.string(), v.regex(/^-?\d+$/)),
-        ]),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-      ),
-      v.metadata({ examples: [1] }),
-    ),
-    name: v.pipe(v.string(), v.metadata({ examples: ['lizard'] })),
-    user: APIEntitiesUserBasicSchema,
-    created_at: v.pipe(
-      v.pipe(
-        v.string(),
-        v.regex(
-          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-        ),
-      ),
-      v.metadata({ examples: ['2019-01-10T13:39:08Z'] }),
-    ),
-    updated_at: v.pipe(
-      v.pipe(
-        v.string(),
-        v.regex(
-          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-        ),
-      ),
-      v.metadata({ examples: ['2020-06-28T10:52:04Z'] }),
-    ),
-    awardable_id: v.pipe(
-      v.pipe(
-        v.union([
-          v.bigint(),
-          v.pipe(v.number(), v.integer()),
-          v.pipe(v.string(), v.regex(/^-?\d+$/)),
-        ]),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-      ),
-      v.metadata({ examples: [42] }),
-    ),
-    awardable_type: v.pipe(v.string(), v.metadata({ examples: ['Issue'] })),
-    url: v.pipe(v.string(), v.metadata({ examples: ['https://example.com/emojis/example.gif'] })),
-  }),
-)
-
-export type APIEntitiesAwardEmojiSchema = v.InferOutput<typeof APIEntitiesAwardEmojiSchema>
 
 export const APIEntitiesAppearanceSchema = v.partial(
   v.object({
@@ -30288,6 +32605,14 @@ export const PostApiV4AiDuoWorkflowsWorkflowsIdCheckpointsRequestSchema = v.obje
     v.pipe(
       v.nullable(v.array(v.string())),
       v.description('Live channel membership of the checkpoint.'),
+    ),
+  ),
+  consumed_message_ids: v.optional(
+    v.pipe(
+      v.nullable(v.array(v.string())),
+      v.description(
+        'The `correlation_id` values of the mailbox messages that this checkpoint contains, at most 100. The checkpoint is stored only if each one is a `queued` or `consumed` mailbox message of the workflow.',
+      ),
     ),
   ),
   channel_blobs: v.optional(
@@ -35435,10 +37760,16 @@ export type PutApiV4AdminActiveContextCollectionsIdRequestSchema = v.InferOutput
 >
 
 export const PostApiV4AdminActiveContextDeadQueueReplayRequestSchema = v.object({
-  queue: v.pipe(
+  source_queue: v.pipe(
+    v.picklist(['dead_queue', 'retry_queue']),
+    v.description(
+      'Name of the source queue to take the items from: `dead_queue` or `retry_queue`.',
+    ),
+  ),
+  target_queue: v.pipe(
     v.nullable(v.string()),
     v.description(
-      'Name of the target queue, for example `retry_queue`, `second_retry_queue`, `code`, or `code_backfill`.',
+      'Name of the target queue that receives the items, for example `retry_queue`, `second_retry_queue`, `code`, or `code_backfill`.',
     ),
   ),
 })
@@ -37408,6 +39739,12 @@ export const PutApiV4ApplicationSettingsRequestSchema = v.partial(
         'Maximum number of Pages custom domain verification requests per minute for each user. Default: `5`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268633) in GitLab 19.6.',
       ),
     ),
+    participant_walk_seconds_limit: v.pipe(
+      v.nullable(v.pipe(v.number(), v.integer())),
+      v.description(
+        'Maximum number of seconds per minute that each user, or each IP address for unauthenticated requests, can spend finding the participants of issues and work items in REST API requests. Default: `60`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276027) in GitLab 19.7.',
+      ),
+    ),
     password_authentication_enabled: v.pipe(
       v.nullable(v.boolean()),
       v.description(
@@ -39067,7 +41404,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = v.partial(
     runner_manager_creation_limit: v.pipe(
       v.nullable(v.string()),
       v.description(
-        'Maximum number of runner managers each runner can create every 10 minutes. Applies only when the `log_runner_manager_creation_limit` or `enforce_runner_manager_creation_limit` feature flag is enabled. Default: `1000`. To disable the limit, set to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267108) in GitLab 19.6.',
+        'Maximum number of runner managers each runner can create every 10 minutes. Default: `1000`. To disable the limit, set to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267108) in GitLab 19.6.',
       ),
     ),
     search_rate_limit: v.pipe(
@@ -39921,7 +42258,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = v.partial(
     subscriptions_payment_form_per_hour_limit: v.pipe(
       v.nullable(v.pipe(v.number(), v.integer())),
       v.description(
-        'Maximum number of payment form requests per hour per authenticated user, or per IP address during identity verification. Default: `20`. Set to `0` to disable the rate limit.',
+        'Maximum number of payment form requests per hour per authenticated user, or per IP address during identity verification. Default: `35`. Set to `0` to disable the rate limit.',
       ),
     ),
     subscriptions_validate_payment_method_per_hour_limit: v.pipe(
@@ -43137,6 +45474,2541 @@ export const PostApiV4ProjectsIdWikisAttachmentsRequestSchema = v.object({
 
 export type PostApiV4ProjectsIdWikisAttachmentsRequestSchema = v.InferOutput<
   typeof PostApiV4ProjectsIdWikisAttachmentsRequestSchema
+>
+
+export const PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  v.object({
+    body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+    created_at: v.optional(
+      v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+    ),
+  })
+
+export type PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  v.InferOutput<
+    typeof PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema
+  >
+
+export const PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  v.partial(
+    v.object({
+      body: v.pipe(
+        v.nullable(v.string()),
+        v.description('The content of a note. Exactly one of `body`, `resolved` must be provided.'),
+      ),
+      resolved: v.pipe(
+        v.boolean(),
+        v.description(
+          'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+        ),
+      ),
+    }),
+  )
+
+export type PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  v.InferOutput<
+    typeof PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema
+  >
+
+export const PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  v.object({
+    body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+    created_at: v.optional(
+      v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+    ),
+  })
+
+export type PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  v.InferOutput<
+    typeof PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema
+  >
+
+export const PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  v.partial(
+    v.object({
+      body: v.pipe(
+        v.nullable(v.string()),
+        v.description('The content of a note. Exactly one of `body`, `resolved` must be provided.'),
+      ),
+      resolved: v.pipe(
+        v.boolean(),
+        v.description(
+          'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+        ),
+      ),
+    }),
+  )
+
+export type PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  v.InferOutput<
+    typeof PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema
+  >
+
+export const PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  v.object({
+    body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+    created_at: v.optional(
+      v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+    ),
+  })
+
+export type PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema =
+  v.InferOutput<
+    typeof PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema
+  >
+
+export const PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  v.partial(
+    v.object({
+      body: v.pipe(
+        v.nullable(v.string()),
+        v.description('The content of a note. Exactly one of `body`, `resolved` must be provided.'),
+      ),
+      resolved: v.pipe(
+        v.boolean(),
+        v.description(
+          'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+        ),
+      ),
+    }),
+  )
+
+export type PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema =
+  v.InferOutput<
+    typeof PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema
+  >
+
+export const PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = v.object({
+  body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+  internal: v.optional(
+    v.pipe(v.nullable(v.boolean()), v.description('Internal note flag, default is false')),
+  ),
+  created_at: v.optional(
+    v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+  ),
+})
+
+export type PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = v.InferOutput<
+  typeof PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequestSchema
+>
+
+export const PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  v.object({
+    resolved: v.pipe(v.nullable(v.boolean()), v.description('Mark discussion resolved/unresolved')),
+  })
+
+export type PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  v.InferOutput<
+    typeof PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema
+  >
+
+export const PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = v.object({
+  body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+  internal: v.optional(
+    v.pipe(v.nullable(v.boolean()), v.description('Internal note flag, default is false')),
+  ),
+  created_at: v.optional(
+    v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+  ),
+})
+
+export type PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = v.InferOutput<
+  typeof PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema
+>
+
+export const PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  v.object({
+    resolved: v.pipe(v.nullable(v.boolean()), v.description('Mark discussion resolved/unresolved')),
+  })
+
+export type PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  v.InferOutput<
+    typeof PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema
+  >
+
+export const PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = v.object({
+  body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+  internal: v.optional(
+    v.pipe(v.nullable(v.boolean()), v.description('Internal note flag, default is false')),
+  ),
+  created_at: v.optional(
+    v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+  ),
+})
+
+export type PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema = v.InferOutput<
+  typeof PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema
+>
+
+export const PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  v.object({
+    resolved: v.pipe(v.nullable(v.boolean()), v.description('Mark discussion resolved/unresolved')),
+  })
+
+export type PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema =
+  v.InferOutput<typeof PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema>
+
+export const PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequestSchema = v.object({
+  body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+  internal: v.optional(
+    v.pipe(v.nullable(v.boolean()), v.description('Internal note flag, default is false')),
+  ),
+  created_at: v.optional(
+    v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+  ),
+})
+
+export type PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequestSchema = v.InferOutput<
+  typeof PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequestSchema
+>
+
+export const PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = v.object({
+  body: v.pipe(v.pipe(v.string(), v.minCodePoints(1)), v.description('The content of a note')),
+})
+
+export type PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = v.InferOutput<
+  typeof PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema
+>
+
+export const PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequestSchema = v.object({
+  body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+  internal: v.optional(
+    v.pipe(v.nullable(v.boolean()), v.description('Internal note flag, default is false')),
+  ),
+  created_at: v.optional(
+    v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+  ),
+})
+
+export type PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequestSchema = v.InferOutput<
+  typeof PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequestSchema
+>
+
+export const PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = v.object({
+  body: v.pipe(v.pipe(v.string(), v.minCodePoints(1)), v.description('The content of a note')),
+})
+
+export type PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = v.InferOutput<
+  typeof PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema
+>
+
+export const PostApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequestSchema = v.object({
+  body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+  internal: v.optional(
+    v.pipe(v.nullable(v.boolean()), v.description('Internal note flag, default is false')),
+  ),
+  created_at: v.optional(
+    v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+  ),
+})
+
+export type PostApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequestSchema = v.InferOutput<
+  typeof PostApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequestSchema
+>
+
+export const PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = v.object({
+  body: v.pipe(v.pipe(v.string(), v.minCodePoints(1)), v.description('The content of a note')),
+})
+
+export type PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema = v.InferOutput<
+  typeof PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema
+>
+
+export const PutApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema = v.partial(
+  v.object({
+    move_before_id: v.pipe(
+      v.nullable(v.pipe(v.number(), v.integer())),
+      v.description(
+        'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+      ),
+    ),
+    move_after_id: v.pipe(
+      v.nullable(v.pipe(v.number(), v.integer())),
+      v.description(
+        'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+      ),
+    ),
+  }),
+)
+
+export type PutApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema =
+  v.InferOutput<typeof PutApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema>
+
+export const PutApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema = v.partial(
+  v.object({
+    move_before_id: v.pipe(
+      v.nullable(v.pipe(v.number(), v.integer())),
+      v.description(
+        'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+      ),
+    ),
+    move_after_id: v.pipe(
+      v.nullable(v.pipe(v.number(), v.integer())),
+      v.description(
+        'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+      ),
+    ),
+  }),
+)
+
+export type PutApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema = v.InferOutput<
+  typeof PutApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema
+>
+
+export const PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema = v.partial(
+  v.object({
+    move_before_id: v.pipe(
+      v.nullable(v.pipe(v.number(), v.integer())),
+      v.description(
+        'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+      ),
+    ),
+    move_after_id: v.pipe(
+      v.nullable(v.pipe(v.number(), v.integer())),
+      v.description(
+        'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+      ),
+    ),
+  }),
+)
+
+export type PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema = v.InferOutput<
+  typeof PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema
+>
+
+export const PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequestSchema = v.partial(
+  v.object({
+    title: v.pipe(v.nullable(v.string()), v.description('Title of the work item.')),
+    confidential: v.pipe(
+      v.nullable(v.boolean()),
+      v.description('Whether the work item is confidential.'),
+    ),
+    state_event: v.pipe(
+      v.nullable(v.picklist(['close', 'reopen'])),
+      v.description('Close or reopen the work item. Supported values: close, reopen.'),
+    ),
+    lock_version: v.pipe(
+      v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647)),
+      v.description(
+        'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+      ),
+    ),
+    features: v.pipe(
+      v.nullable(
+        v.partial(
+          v.object({
+            description: v.pipe(
+              v.nullable(
+                v.object({
+                  description: v.pipe(
+                    v.nullable(v.string()),
+                    v.description('Description text for the work item.'),
+                  ),
+                }),
+              ),
+              v.description('Input for description feature.'),
+            ),
+            assignees: v.pipe(
+              v.nullable(
+                v.object({
+                  assignee_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of users to assign to the work item. Maximum 30.'),
+                  ),
+                }),
+              ),
+              v.description('Input for assignees feature.'),
+            ),
+            labels: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    add_label_ids: v.pipe(
+                      v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                      v.description('IDs of labels to add to the work item. Maximum 30.'),
+                    ),
+                    remove_label_ids: v.pipe(
+                      v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                      v.description('IDs of labels to remove from the work item. Maximum 30.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for labels feature.'),
+            ),
+            milestone: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    milestone_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('ID of the milestone to assign. Null to unset.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for milestone feature.'),
+            ),
+            hierarchy: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    parent_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('ID of the parent work item. Null to remove the association.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for hierarchy feature.'),
+            ),
+            start_and_due_date: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    start_date: v.pipe(
+                      v.nullable(
+                        v.pipe(
+                          v.string(),
+                          v.regex(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ),
+                      v.description('Start date for the work item.'),
+                    ),
+                    due_date: v.pipe(
+                      v.nullable(
+                        v.pipe(
+                          v.string(),
+                          v.regex(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ),
+                      v.description('Due date for the work item.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for start and due date feature.'),
+            ),
+            crm_contacts: v.pipe(
+              v.nullable(
+                v.object({
+                  contact_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of CRM contacts to set on the work item.'),
+                  ),
+                  operation_mode: v.pipe(
+                    v.optional(v.nullable(v.picklist(['REPLACE', 'APPEND', 'REMOVE'])), 'REPLACE'),
+                    v.description(
+                      'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                    ),
+                  ),
+                }),
+              ),
+              v.description('Input for CRM contacts feature.'),
+            ),
+            notes: v.pipe(
+              v.nullable(
+                v.object({
+                  discussion_locked: v.pipe(
+                    v.nullable(v.boolean()),
+                    v.description('Whether discussion is locked on the work item.'),
+                  ),
+                }),
+              ),
+              v.description('Input for notes feature.'),
+            ),
+            notifications: v.pipe(
+              v.nullable(
+                v.object({
+                  subscribed: v.pipe(
+                    v.nullable(v.boolean()),
+                    v.description('Desired state of the subscription.'),
+                  ),
+                }),
+              ),
+              v.description('Input for notifications feature.'),
+            ),
+            current_user_todos: v.pipe(
+              v.nullable(
+                v.object({
+                  action: v.pipe(
+                    v.picklist(['mark_as_done', 'add']),
+                    v.description(
+                      'Action for the to-do update. Supported values: mark_as_done, add.',
+                    ),
+                  ),
+                  todo_id: v.optional(
+                    v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description(
+                        'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                      ),
+                    ),
+                  ),
+                }),
+              ),
+              v.description('Input for current user todos feature.'),
+            ),
+            award_emoji: v.pipe(
+              v.nullable(
+                v.object({
+                  action: v.pipe(
+                    v.picklist(['add', 'remove', 'toggle']),
+                    v.description(
+                      'Action for the award emoji update. Supported values: add, remove, toggle.',
+                    ),
+                  ),
+                  name: v.pipe(v.nullable(v.string()), v.description('Name of the emoji.')),
+                }),
+              ),
+              v.description('Input for award emoji feature.'),
+            ),
+            time_tracking: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    time_estimate: v.pipe(
+                      v.nullable(v.string()),
+                      v.description('Time estimate in human readable format. For example: 1h 30m.'),
+                    ),
+                    timelog: v.pipe(
+                      v.nullable(
+                        v.object({
+                          time_spent: v.pipe(
+                            v.nullable(v.string()),
+                            v.description(
+                              'Amount of time spent in human readable format. For example: 1h 30m.',
+                            ),
+                          ),
+                          spent_at: v.optional(
+                            v.pipe(
+                              v.nullable(
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(
+                                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                                  ),
+                                ),
+                              ),
+                              v.description(
+                                'Timestamp of when the time was spent. Defaults to current timestamp.',
+                              ),
+                            ),
+                          ),
+                          summary: v.optional(
+                            v.pipe(
+                              v.nullable(v.string()),
+                              v.description('Summary of how the time was spent.'),
+                            ),
+                          ),
+                        }),
+                      ),
+                      v.description('Timelog entry for time spent.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for time tracking feature.'),
+            ),
+            color: v.pipe(
+              v.nullable(
+                v.object({
+                  color: v.pipe(
+                    v.nullable(v.string()),
+                    v.description('Color of the work item as a hex code (for example, "#e24329").'),
+                  ),
+                }),
+              ),
+              v.description('Input for color feature. Premium and Ultimate only.'),
+            ),
+            health_status: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    health_status: v.pipe(
+                      v.nullable(v.picklist(['on_track', 'needs_attention', 'at_risk'])),
+                      v.description(
+                        'Health status. Values: on_track, needs_attention, or at_risk.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for health status feature. Ultimate only.'),
+            ),
+            iteration: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    iteration_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description(
+                        'ID of the iteration to assign to the work item. Null to unset.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for iteration feature. Premium and Ultimate only.'),
+            ),
+            weight: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    weight: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('Weight of the work item. Null to unset.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for weight feature. Premium and Ultimate only.'),
+            ),
+            progress: v.pipe(
+              v.nullable(
+                v.object({
+                  current_value: v.pipe(
+                    v.nullable(v.pipe(v.number(), v.integer())),
+                    v.description('Current progress value of the work item.'),
+                  ),
+                  start_value: v.optional(
+                    v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('Start value of the work item.'),
+                    ),
+                  ),
+                  end_value: v.optional(
+                    v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('End value of the work item.'),
+                    ),
+                  ),
+                }),
+              ),
+              v.description('Input for progress feature. Ultimate only.'),
+            ),
+            verification_status: v.pipe(
+              v.nullable(
+                v.object({
+                  verification_status: v.pipe(
+                    v.picklist(['passed', 'failed']),
+                    v.description('Verification status of the work item.'),
+                  ),
+                }),
+              ),
+              v.description('Input for verification status feature. Ultimate only.'),
+            ),
+            status: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    status_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description(
+                        'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for status feature. Premium and Ultimate only.'),
+            ),
+            agent_plan: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    content: v.pipe(
+                      v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                      v.description('Content of the agent plan.'),
+                    ),
+                    readiness_score: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('Readiness score of the agent plan (0-100).'),
+                    ),
+                    readiness_score_feedback: v.pipe(
+                      v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                      v.description('Markdown feedback explaining the readiness score.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for agent plan feature.'),
+            ),
+            custom_fields: v.pipe(
+              v.nullable(
+                v.array(
+                  v.partial(
+                    v.object({
+                      custom_field_id: v.pipe(
+                        v.nullable(v.pipe(v.number(), v.integer())),
+                        v.description('Numeric ID of the custom field.'),
+                      ),
+                      text_value: v.pipe(
+                        v.nullable(v.string()),
+                        v.description('Value for custom fields with text type.'),
+                      ),
+                      number_value: v.pipe(
+                        v.nullable(v.number()),
+                        v.description('Value for custom fields with number type.'),
+                      ),
+                      date_value: v.pipe(
+                        v.nullable(
+                          v.pipe(
+                            v.string(),
+                            v.regex(
+                              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                            ),
+                          ),
+                        ),
+                        v.description('Value for custom fields with date type.'),
+                      ),
+                      selected_option_ids: v.pipe(
+                        v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                        v.description(
+                          'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                        ),
+                      ),
+                    }),
+                  ),
+                ),
+              ),
+              v.description(
+                'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              ),
+            ),
+          }),
+        ),
+      ),
+      v.description(
+        'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+      ),
+    ),
+    fields: v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+      ),
+    ),
+  }),
+)
+
+export type PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequestSchema = v.InferOutput<
+  typeof PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequestSchema
+>
+
+export const PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequestSchema = v.partial(
+  v.object({
+    title: v.pipe(v.nullable(v.string()), v.description('Title of the work item.')),
+    confidential: v.pipe(
+      v.nullable(v.boolean()),
+      v.description('Whether the work item is confidential.'),
+    ),
+    state_event: v.pipe(
+      v.nullable(v.picklist(['close', 'reopen'])),
+      v.description('Close or reopen the work item. Supported values: close, reopen.'),
+    ),
+    lock_version: v.pipe(
+      v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647)),
+      v.description(
+        'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+      ),
+    ),
+    features: v.pipe(
+      v.nullable(
+        v.partial(
+          v.object({
+            description: v.pipe(
+              v.nullable(
+                v.object({
+                  description: v.pipe(
+                    v.nullable(v.string()),
+                    v.description('Description text for the work item.'),
+                  ),
+                }),
+              ),
+              v.description('Input for description feature.'),
+            ),
+            assignees: v.pipe(
+              v.nullable(
+                v.object({
+                  assignee_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of users to assign to the work item. Maximum 30.'),
+                  ),
+                }),
+              ),
+              v.description('Input for assignees feature.'),
+            ),
+            labels: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    add_label_ids: v.pipe(
+                      v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                      v.description('IDs of labels to add to the work item. Maximum 30.'),
+                    ),
+                    remove_label_ids: v.pipe(
+                      v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                      v.description('IDs of labels to remove from the work item. Maximum 30.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for labels feature.'),
+            ),
+            milestone: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    milestone_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('ID of the milestone to assign. Null to unset.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for milestone feature.'),
+            ),
+            hierarchy: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    parent_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('ID of the parent work item. Null to remove the association.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for hierarchy feature.'),
+            ),
+            start_and_due_date: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    start_date: v.pipe(
+                      v.nullable(
+                        v.pipe(
+                          v.string(),
+                          v.regex(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ),
+                      v.description('Start date for the work item.'),
+                    ),
+                    due_date: v.pipe(
+                      v.nullable(
+                        v.pipe(
+                          v.string(),
+                          v.regex(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ),
+                      v.description('Due date for the work item.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for start and due date feature.'),
+            ),
+            crm_contacts: v.pipe(
+              v.nullable(
+                v.object({
+                  contact_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of CRM contacts to set on the work item.'),
+                  ),
+                  operation_mode: v.pipe(
+                    v.optional(v.nullable(v.picklist(['REPLACE', 'APPEND', 'REMOVE'])), 'REPLACE'),
+                    v.description(
+                      'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                    ),
+                  ),
+                }),
+              ),
+              v.description('Input for CRM contacts feature.'),
+            ),
+            notes: v.pipe(
+              v.nullable(
+                v.object({
+                  discussion_locked: v.pipe(
+                    v.nullable(v.boolean()),
+                    v.description('Whether discussion is locked on the work item.'),
+                  ),
+                }),
+              ),
+              v.description('Input for notes feature.'),
+            ),
+            notifications: v.pipe(
+              v.nullable(
+                v.object({
+                  subscribed: v.pipe(
+                    v.nullable(v.boolean()),
+                    v.description('Desired state of the subscription.'),
+                  ),
+                }),
+              ),
+              v.description('Input for notifications feature.'),
+            ),
+            current_user_todos: v.pipe(
+              v.nullable(
+                v.object({
+                  action: v.pipe(
+                    v.picklist(['mark_as_done', 'add']),
+                    v.description(
+                      'Action for the to-do update. Supported values: mark_as_done, add.',
+                    ),
+                  ),
+                  todo_id: v.optional(
+                    v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description(
+                        'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                      ),
+                    ),
+                  ),
+                }),
+              ),
+              v.description('Input for current user todos feature.'),
+            ),
+            award_emoji: v.pipe(
+              v.nullable(
+                v.object({
+                  action: v.pipe(
+                    v.picklist(['add', 'remove', 'toggle']),
+                    v.description(
+                      'Action for the award emoji update. Supported values: add, remove, toggle.',
+                    ),
+                  ),
+                  name: v.pipe(v.nullable(v.string()), v.description('Name of the emoji.')),
+                }),
+              ),
+              v.description('Input for award emoji feature.'),
+            ),
+            time_tracking: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    time_estimate: v.pipe(
+                      v.nullable(v.string()),
+                      v.description('Time estimate in human readable format. For example: 1h 30m.'),
+                    ),
+                    timelog: v.pipe(
+                      v.nullable(
+                        v.object({
+                          time_spent: v.pipe(
+                            v.nullable(v.string()),
+                            v.description(
+                              'Amount of time spent in human readable format. For example: 1h 30m.',
+                            ),
+                          ),
+                          spent_at: v.optional(
+                            v.pipe(
+                              v.nullable(
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(
+                                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                                  ),
+                                ),
+                              ),
+                              v.description(
+                                'Timestamp of when the time was spent. Defaults to current timestamp.',
+                              ),
+                            ),
+                          ),
+                          summary: v.optional(
+                            v.pipe(
+                              v.nullable(v.string()),
+                              v.description('Summary of how the time was spent.'),
+                            ),
+                          ),
+                        }),
+                      ),
+                      v.description('Timelog entry for time spent.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for time tracking feature.'),
+            ),
+            color: v.pipe(
+              v.nullable(
+                v.object({
+                  color: v.pipe(
+                    v.nullable(v.string()),
+                    v.description('Color of the work item as a hex code (for example, "#e24329").'),
+                  ),
+                }),
+              ),
+              v.description('Input for color feature. Premium and Ultimate only.'),
+            ),
+            health_status: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    health_status: v.pipe(
+                      v.nullable(v.picklist(['on_track', 'needs_attention', 'at_risk'])),
+                      v.description(
+                        'Health status. Values: on_track, needs_attention, or at_risk.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for health status feature. Ultimate only.'),
+            ),
+            iteration: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    iteration_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description(
+                        'ID of the iteration to assign to the work item. Null to unset.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for iteration feature. Premium and Ultimate only.'),
+            ),
+            weight: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    weight: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('Weight of the work item. Null to unset.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for weight feature. Premium and Ultimate only.'),
+            ),
+            progress: v.pipe(
+              v.nullable(
+                v.object({
+                  current_value: v.pipe(
+                    v.nullable(v.pipe(v.number(), v.integer())),
+                    v.description('Current progress value of the work item.'),
+                  ),
+                  start_value: v.optional(
+                    v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('Start value of the work item.'),
+                    ),
+                  ),
+                  end_value: v.optional(
+                    v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('End value of the work item.'),
+                    ),
+                  ),
+                }),
+              ),
+              v.description('Input for progress feature. Ultimate only.'),
+            ),
+            verification_status: v.pipe(
+              v.nullable(
+                v.object({
+                  verification_status: v.pipe(
+                    v.picklist(['passed', 'failed']),
+                    v.description('Verification status of the work item.'),
+                  ),
+                }),
+              ),
+              v.description('Input for verification status feature. Ultimate only.'),
+            ),
+            status: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    status_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description(
+                        'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for status feature. Premium and Ultimate only.'),
+            ),
+            agent_plan: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    content: v.pipe(
+                      v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                      v.description('Content of the agent plan.'),
+                    ),
+                    readiness_score: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('Readiness score of the agent plan (0-100).'),
+                    ),
+                    readiness_score_feedback: v.pipe(
+                      v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                      v.description('Markdown feedback explaining the readiness score.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for agent plan feature.'),
+            ),
+            custom_fields: v.pipe(
+              v.nullable(
+                v.array(
+                  v.partial(
+                    v.object({
+                      custom_field_id: v.pipe(
+                        v.nullable(v.pipe(v.number(), v.integer())),
+                        v.description('Numeric ID of the custom field.'),
+                      ),
+                      text_value: v.pipe(
+                        v.nullable(v.string()),
+                        v.description('Value for custom fields with text type.'),
+                      ),
+                      number_value: v.pipe(
+                        v.nullable(v.number()),
+                        v.description('Value for custom fields with number type.'),
+                      ),
+                      date_value: v.pipe(
+                        v.nullable(
+                          v.pipe(
+                            v.string(),
+                            v.regex(
+                              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                            ),
+                          ),
+                        ),
+                        v.description('Value for custom fields with date type.'),
+                      ),
+                      selected_option_ids: v.pipe(
+                        v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                        v.description(
+                          'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                        ),
+                      ),
+                    }),
+                  ),
+                ),
+              ),
+              v.description(
+                'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              ),
+            ),
+          }),
+        ),
+      ),
+      v.description(
+        'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+      ),
+    ),
+    fields: v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+      ),
+    ),
+  }),
+)
+
+export type PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequestSchema = v.InferOutput<
+  typeof PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequestSchema
+>
+
+export const PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestSchema = v.partial(
+  v.object({
+    title: v.pipe(v.nullable(v.string()), v.description('Title of the work item.')),
+    confidential: v.pipe(
+      v.nullable(v.boolean()),
+      v.description('Whether the work item is confidential.'),
+    ),
+    state_event: v.pipe(
+      v.nullable(v.picklist(['close', 'reopen'])),
+      v.description('Close or reopen the work item. Supported values: close, reopen.'),
+    ),
+    lock_version: v.pipe(
+      v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647)),
+      v.description(
+        'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+      ),
+    ),
+    features: v.pipe(
+      v.nullable(
+        v.partial(
+          v.object({
+            description: v.pipe(
+              v.nullable(
+                v.object({
+                  description: v.pipe(
+                    v.nullable(v.string()),
+                    v.description('Description text for the work item.'),
+                  ),
+                }),
+              ),
+              v.description('Input for description feature.'),
+            ),
+            assignees: v.pipe(
+              v.nullable(
+                v.object({
+                  assignee_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of users to assign to the work item. Maximum 30.'),
+                  ),
+                }),
+              ),
+              v.description('Input for assignees feature.'),
+            ),
+            labels: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    add_label_ids: v.pipe(
+                      v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                      v.description('IDs of labels to add to the work item. Maximum 30.'),
+                    ),
+                    remove_label_ids: v.pipe(
+                      v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                      v.description('IDs of labels to remove from the work item. Maximum 30.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for labels feature.'),
+            ),
+            milestone: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    milestone_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('ID of the milestone to assign. Null to unset.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for milestone feature.'),
+            ),
+            hierarchy: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    parent_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('ID of the parent work item. Null to remove the association.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for hierarchy feature.'),
+            ),
+            start_and_due_date: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    start_date: v.pipe(
+                      v.nullable(
+                        v.pipe(
+                          v.string(),
+                          v.regex(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ),
+                      v.description('Start date for the work item.'),
+                    ),
+                    due_date: v.pipe(
+                      v.nullable(
+                        v.pipe(
+                          v.string(),
+                          v.regex(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ),
+                      v.description('Due date for the work item.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for start and due date feature.'),
+            ),
+            crm_contacts: v.pipe(
+              v.nullable(
+                v.object({
+                  contact_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of CRM contacts to set on the work item.'),
+                  ),
+                  operation_mode: v.pipe(
+                    v.optional(v.nullable(v.picklist(['REPLACE', 'APPEND', 'REMOVE'])), 'REPLACE'),
+                    v.description(
+                      'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                    ),
+                  ),
+                }),
+              ),
+              v.description('Input for CRM contacts feature.'),
+            ),
+            notes: v.pipe(
+              v.nullable(
+                v.object({
+                  discussion_locked: v.pipe(
+                    v.nullable(v.boolean()),
+                    v.description('Whether discussion is locked on the work item.'),
+                  ),
+                }),
+              ),
+              v.description('Input for notes feature.'),
+            ),
+            notifications: v.pipe(
+              v.nullable(
+                v.object({
+                  subscribed: v.pipe(
+                    v.nullable(v.boolean()),
+                    v.description('Desired state of the subscription.'),
+                  ),
+                }),
+              ),
+              v.description('Input for notifications feature.'),
+            ),
+            current_user_todos: v.pipe(
+              v.nullable(
+                v.object({
+                  action: v.pipe(
+                    v.picklist(['mark_as_done', 'add']),
+                    v.description(
+                      'Action for the to-do update. Supported values: mark_as_done, add.',
+                    ),
+                  ),
+                  todo_id: v.optional(
+                    v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description(
+                        'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                      ),
+                    ),
+                  ),
+                }),
+              ),
+              v.description('Input for current user todos feature.'),
+            ),
+            award_emoji: v.pipe(
+              v.nullable(
+                v.object({
+                  action: v.pipe(
+                    v.picklist(['add', 'remove', 'toggle']),
+                    v.description(
+                      'Action for the award emoji update. Supported values: add, remove, toggle.',
+                    ),
+                  ),
+                  name: v.pipe(v.nullable(v.string()), v.description('Name of the emoji.')),
+                }),
+              ),
+              v.description('Input for award emoji feature.'),
+            ),
+            time_tracking: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    time_estimate: v.pipe(
+                      v.nullable(v.string()),
+                      v.description('Time estimate in human readable format. For example: 1h 30m.'),
+                    ),
+                    timelog: v.pipe(
+                      v.nullable(
+                        v.object({
+                          time_spent: v.pipe(
+                            v.nullable(v.string()),
+                            v.description(
+                              'Amount of time spent in human readable format. For example: 1h 30m.',
+                            ),
+                          ),
+                          spent_at: v.optional(
+                            v.pipe(
+                              v.nullable(
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(
+                                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                                  ),
+                                ),
+                              ),
+                              v.description(
+                                'Timestamp of when the time was spent. Defaults to current timestamp.',
+                              ),
+                            ),
+                          ),
+                          summary: v.optional(
+                            v.pipe(
+                              v.nullable(v.string()),
+                              v.description('Summary of how the time was spent.'),
+                            ),
+                          ),
+                        }),
+                      ),
+                      v.description('Timelog entry for time spent.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for time tracking feature.'),
+            ),
+            color: v.pipe(
+              v.nullable(
+                v.object({
+                  color: v.pipe(
+                    v.nullable(v.string()),
+                    v.description('Color of the work item as a hex code (for example, "#e24329").'),
+                  ),
+                }),
+              ),
+              v.description('Input for color feature. Premium and Ultimate only.'),
+            ),
+            health_status: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    health_status: v.pipe(
+                      v.nullable(v.picklist(['on_track', 'needs_attention', 'at_risk'])),
+                      v.description(
+                        'Health status. Values: on_track, needs_attention, or at_risk.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for health status feature. Ultimate only.'),
+            ),
+            iteration: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    iteration_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description(
+                        'ID of the iteration to assign to the work item. Null to unset.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for iteration feature. Premium and Ultimate only.'),
+            ),
+            weight: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    weight: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('Weight of the work item. Null to unset.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for weight feature. Premium and Ultimate only.'),
+            ),
+            progress: v.pipe(
+              v.nullable(
+                v.object({
+                  current_value: v.pipe(
+                    v.nullable(v.pipe(v.number(), v.integer())),
+                    v.description('Current progress value of the work item.'),
+                  ),
+                  start_value: v.optional(
+                    v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('Start value of the work item.'),
+                    ),
+                  ),
+                  end_value: v.optional(
+                    v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('End value of the work item.'),
+                    ),
+                  ),
+                }),
+              ),
+              v.description('Input for progress feature. Ultimate only.'),
+            ),
+            verification_status: v.pipe(
+              v.nullable(
+                v.object({
+                  verification_status: v.pipe(
+                    v.picklist(['passed', 'failed']),
+                    v.description('Verification status of the work item.'),
+                  ),
+                }),
+              ),
+              v.description('Input for verification status feature. Ultimate only.'),
+            ),
+            status: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    status_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description(
+                        'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for status feature. Premium and Ultimate only.'),
+            ),
+            agent_plan: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    content: v.pipe(
+                      v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                      v.description('Content of the agent plan.'),
+                    ),
+                    readiness_score: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('Readiness score of the agent plan (0-100).'),
+                    ),
+                    readiness_score_feedback: v.pipe(
+                      v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                      v.description('Markdown feedback explaining the readiness score.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for agent plan feature.'),
+            ),
+            custom_fields: v.pipe(
+              v.nullable(
+                v.array(
+                  v.partial(
+                    v.object({
+                      custom_field_id: v.pipe(
+                        v.nullable(v.pipe(v.number(), v.integer())),
+                        v.description('Numeric ID of the custom field.'),
+                      ),
+                      text_value: v.pipe(
+                        v.nullable(v.string()),
+                        v.description('Value for custom fields with text type.'),
+                      ),
+                      number_value: v.pipe(
+                        v.nullable(v.number()),
+                        v.description('Value for custom fields with number type.'),
+                      ),
+                      date_value: v.pipe(
+                        v.nullable(
+                          v.pipe(
+                            v.string(),
+                            v.regex(
+                              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                            ),
+                          ),
+                        ),
+                        v.description('Value for custom fields with date type.'),
+                      ),
+                      selected_option_ids: v.pipe(
+                        v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                        v.description(
+                          'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                        ),
+                      ),
+                    }),
+                  ),
+                ),
+              ),
+              v.description(
+                'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              ),
+            ),
+          }),
+        ),
+      ),
+      v.description(
+        'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+      ),
+    ),
+    fields: v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+      ),
+    ),
+  }),
+)
+
+export type PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestSchema = v.InferOutput<
+  typeof PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestSchema
+>
+
+export const PostApiV4NamespacesIdDashWorkItemsRequestSchema = v.object({
+  title: v.pipe(v.nullable(v.string()), v.description('Title of the work item.')),
+  work_item_type_name: v.optional(
+    v.pipe(
+      v.nullable(
+        v.picklist([
+          'issue',
+          'incident',
+          'test_case',
+          'requirement',
+          'task',
+          'objective',
+          'key_result',
+          'epic',
+          'ticket',
+        ]),
+      ),
+      v.description(
+        'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+      ),
+    ),
+  ),
+  work_item_type_id: v.optional(
+    v.pipe(
+      v.nullable(v.pipe(v.number(), v.integer())),
+      v.description(
+        'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+      ),
+    ),
+  ),
+  confidential: v.optional(
+    v.pipe(v.nullable(v.boolean()), v.description('Whether the work item is confidential.')),
+  ),
+  created_at: v.optional(
+    v.pipe(
+      v.nullable(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+      ),
+      v.description('Timestamp for the creation. Available only for admins and project owners.'),
+    ),
+  ),
+  features: v.optional(
+    v.pipe(
+      v.nullable(
+        v.partial(
+          v.object({
+            description: v.pipe(
+              v.nullable(
+                v.object({
+                  description: v.pipe(
+                    v.nullable(v.string()),
+                    v.description('Description text for the work item.'),
+                  ),
+                }),
+              ),
+              v.description('Input for description feature.'),
+            ),
+            assignees: v.pipe(
+              v.nullable(
+                v.object({
+                  assignee_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of users to assign to the work item. Maximum 30.'),
+                  ),
+                }),
+              ),
+              v.description('Input for assignees feature.'),
+            ),
+            labels: v.pipe(
+              v.nullable(
+                v.object({
+                  label_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of labels to add to the work item. Maximum 30.'),
+                  ),
+                }),
+              ),
+              v.description('Input for labels feature.'),
+            ),
+            milestone: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    milestone_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('ID of the milestone to assign. Null to unset.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for milestone feature.'),
+            ),
+            hierarchy: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    parent_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('ID of the parent work item.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for hierarchy feature.'),
+            ),
+            start_and_due_date: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    start_date: v.pipe(
+                      v.nullable(
+                        v.pipe(
+                          v.string(),
+                          v.regex(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ),
+                      v.description('Start date for the work item.'),
+                    ),
+                    due_date: v.pipe(
+                      v.nullable(
+                        v.pipe(
+                          v.string(),
+                          v.regex(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ),
+                      v.description('Due date for the work item.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for start and due date feature.'),
+            ),
+            linked_items: v.pipe(
+              v.nullable(
+                v.object({
+                  work_items_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of work items to link. Maximum 30.'),
+                  ),
+                  link_type: v.pipe(
+                    v.optional(v.nullable(v.literal('relates_to')), 'relates_to'),
+                    v.description('Type of link. Supported values: relates_to.'),
+                  ),
+                }),
+              ),
+              v.description('Input for linked items feature.'),
+            ),
+            crm_contacts: v.pipe(
+              v.nullable(
+                v.object({
+                  contact_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of CRM contacts to set on the work item.'),
+                  ),
+                }),
+              ),
+              v.description('Input for CRM contacts feature.'),
+            ),
+            color: v.pipe(
+              v.nullable(
+                v.object({
+                  color: v.pipe(
+                    v.nullable(v.string()),
+                    v.description('Color of the work item as a hex code (for example, "#e24329").'),
+                  ),
+                }),
+              ),
+              v.description('Input for color feature. Premium and Ultimate only.'),
+            ),
+            health_status: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    health_status: v.pipe(
+                      v.nullable(v.picklist(['on_track', 'needs_attention', 'at_risk'])),
+                      v.description(
+                        'Health status. Values: on_track, needs_attention, or at_risk.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for health status feature. Ultimate only.'),
+            ),
+            iteration: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    iteration_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description(
+                        'ID of the iteration to assign to the work item. Null to unset.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for iteration feature. Premium and Ultimate only.'),
+            ),
+            weight: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    weight: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('Weight of the work item. Null to unset.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for weight feature. Premium and Ultimate only.'),
+            ),
+            status: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    status_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description(
+                        'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for status feature. Premium and Ultimate only.'),
+            ),
+            agent_plan: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    content: v.pipe(
+                      v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                      v.description('Content of the agent plan.'),
+                    ),
+                    readiness_score: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('Readiness score of the agent plan (0-100).'),
+                    ),
+                    readiness_score_feedback: v.pipe(
+                      v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                      v.description('Markdown feedback explaining the readiness score.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for agent plan feature.'),
+            ),
+            custom_fields: v.pipe(
+              v.nullable(
+                v.array(
+                  v.partial(
+                    v.object({
+                      custom_field_id: v.pipe(
+                        v.nullable(v.pipe(v.number(), v.integer())),
+                        v.description('Numeric ID of the custom field.'),
+                      ),
+                      text_value: v.pipe(
+                        v.nullable(v.string()),
+                        v.description('Value for custom fields with text type.'),
+                      ),
+                      number_value: v.pipe(
+                        v.nullable(v.number()),
+                        v.description('Value for custom fields with number type.'),
+                      ),
+                      date_value: v.pipe(
+                        v.nullable(
+                          v.pipe(
+                            v.string(),
+                            v.regex(
+                              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                            ),
+                          ),
+                        ),
+                        v.description('Value for custom fields with date type.'),
+                      ),
+                      selected_option_ids: v.pipe(
+                        v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                        v.description(
+                          'Numeric IDs of the selected options for custom fields with select type.',
+                        ),
+                      ),
+                    }),
+                  ),
+                ),
+              ),
+              v.description(
+                'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              ),
+            ),
+          }),
+        ),
+      ),
+      v.description(
+        'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+      ),
+    ),
+  ),
+  fields: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+      ),
+    ),
+  ),
+})
+
+export type PostApiV4NamespacesIdDashWorkItemsRequestSchema = v.InferOutput<
+  typeof PostApiV4NamespacesIdDashWorkItemsRequestSchema
+>
+
+export const PostApiV4ProjectsIdDashWorkItemsRequestSchema = v.object({
+  title: v.pipe(v.nullable(v.string()), v.description('Title of the work item.')),
+  work_item_type_name: v.optional(
+    v.pipe(
+      v.nullable(
+        v.picklist([
+          'issue',
+          'incident',
+          'test_case',
+          'requirement',
+          'task',
+          'objective',
+          'key_result',
+          'epic',
+          'ticket',
+        ]),
+      ),
+      v.description(
+        'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+      ),
+    ),
+  ),
+  work_item_type_id: v.optional(
+    v.pipe(
+      v.nullable(v.pipe(v.number(), v.integer())),
+      v.description(
+        'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+      ),
+    ),
+  ),
+  confidential: v.optional(
+    v.pipe(v.nullable(v.boolean()), v.description('Whether the work item is confidential.')),
+  ),
+  created_at: v.optional(
+    v.pipe(
+      v.nullable(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+      ),
+      v.description('Timestamp for the creation. Available only for admins and project owners.'),
+    ),
+  ),
+  features: v.optional(
+    v.pipe(
+      v.nullable(
+        v.partial(
+          v.object({
+            description: v.pipe(
+              v.nullable(
+                v.object({
+                  description: v.pipe(
+                    v.nullable(v.string()),
+                    v.description('Description text for the work item.'),
+                  ),
+                }),
+              ),
+              v.description('Input for description feature.'),
+            ),
+            assignees: v.pipe(
+              v.nullable(
+                v.object({
+                  assignee_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of users to assign to the work item. Maximum 30.'),
+                  ),
+                }),
+              ),
+              v.description('Input for assignees feature.'),
+            ),
+            labels: v.pipe(
+              v.nullable(
+                v.object({
+                  label_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of labels to add to the work item. Maximum 30.'),
+                  ),
+                }),
+              ),
+              v.description('Input for labels feature.'),
+            ),
+            milestone: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    milestone_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('ID of the milestone to assign. Null to unset.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for milestone feature.'),
+            ),
+            hierarchy: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    parent_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('ID of the parent work item.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for hierarchy feature.'),
+            ),
+            start_and_due_date: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    start_date: v.pipe(
+                      v.nullable(
+                        v.pipe(
+                          v.string(),
+                          v.regex(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ),
+                      v.description('Start date for the work item.'),
+                    ),
+                    due_date: v.pipe(
+                      v.nullable(
+                        v.pipe(
+                          v.string(),
+                          v.regex(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ),
+                      v.description('Due date for the work item.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for start and due date feature.'),
+            ),
+            linked_items: v.pipe(
+              v.nullable(
+                v.object({
+                  work_items_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of work items to link. Maximum 30.'),
+                  ),
+                  link_type: v.pipe(
+                    v.optional(v.nullable(v.literal('relates_to')), 'relates_to'),
+                    v.description('Type of link. Supported values: relates_to.'),
+                  ),
+                }),
+              ),
+              v.description('Input for linked items feature.'),
+            ),
+            crm_contacts: v.pipe(
+              v.nullable(
+                v.object({
+                  contact_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of CRM contacts to set on the work item.'),
+                  ),
+                }),
+              ),
+              v.description('Input for CRM contacts feature.'),
+            ),
+            color: v.pipe(
+              v.nullable(
+                v.object({
+                  color: v.pipe(
+                    v.nullable(v.string()),
+                    v.description('Color of the work item as a hex code (for example, "#e24329").'),
+                  ),
+                }),
+              ),
+              v.description('Input for color feature. Premium and Ultimate only.'),
+            ),
+            health_status: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    health_status: v.pipe(
+                      v.nullable(v.picklist(['on_track', 'needs_attention', 'at_risk'])),
+                      v.description(
+                        'Health status. Values: on_track, needs_attention, or at_risk.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for health status feature. Ultimate only.'),
+            ),
+            iteration: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    iteration_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description(
+                        'ID of the iteration to assign to the work item. Null to unset.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for iteration feature. Premium and Ultimate only.'),
+            ),
+            weight: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    weight: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('Weight of the work item. Null to unset.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for weight feature. Premium and Ultimate only.'),
+            ),
+            status: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    status_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description(
+                        'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for status feature. Premium and Ultimate only.'),
+            ),
+            agent_plan: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    content: v.pipe(
+                      v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                      v.description('Content of the agent plan.'),
+                    ),
+                    readiness_score: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('Readiness score of the agent plan (0-100).'),
+                    ),
+                    readiness_score_feedback: v.pipe(
+                      v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                      v.description('Markdown feedback explaining the readiness score.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for agent plan feature.'),
+            ),
+            custom_fields: v.pipe(
+              v.nullable(
+                v.array(
+                  v.partial(
+                    v.object({
+                      custom_field_id: v.pipe(
+                        v.nullable(v.pipe(v.number(), v.integer())),
+                        v.description('Numeric ID of the custom field.'),
+                      ),
+                      text_value: v.pipe(
+                        v.nullable(v.string()),
+                        v.description('Value for custom fields with text type.'),
+                      ),
+                      number_value: v.pipe(
+                        v.nullable(v.number()),
+                        v.description('Value for custom fields with number type.'),
+                      ),
+                      date_value: v.pipe(
+                        v.nullable(
+                          v.pipe(
+                            v.string(),
+                            v.regex(
+                              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                            ),
+                          ),
+                        ),
+                        v.description('Value for custom fields with date type.'),
+                      ),
+                      selected_option_ids: v.pipe(
+                        v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                        v.description(
+                          'Numeric IDs of the selected options for custom fields with select type.',
+                        ),
+                      ),
+                    }),
+                  ),
+                ),
+              ),
+              v.description(
+                'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              ),
+            ),
+          }),
+        ),
+      ),
+      v.description(
+        'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+      ),
+    ),
+  ),
+  fields: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+      ),
+    ),
+  ),
+})
+
+export type PostApiV4ProjectsIdDashWorkItemsRequestSchema = v.InferOutput<
+  typeof PostApiV4ProjectsIdDashWorkItemsRequestSchema
+>
+
+export const PostApiV4GroupsIdDashWorkItemsRequestSchema = v.object({
+  title: v.pipe(v.nullable(v.string()), v.description('Title of the work item.')),
+  work_item_type_name: v.optional(
+    v.pipe(
+      v.nullable(
+        v.picklist([
+          'issue',
+          'incident',
+          'test_case',
+          'requirement',
+          'task',
+          'objective',
+          'key_result',
+          'epic',
+          'ticket',
+        ]),
+      ),
+      v.description(
+        'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+      ),
+    ),
+  ),
+  work_item_type_id: v.optional(
+    v.pipe(
+      v.nullable(v.pipe(v.number(), v.integer())),
+      v.description(
+        'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+      ),
+    ),
+  ),
+  confidential: v.optional(
+    v.pipe(v.nullable(v.boolean()), v.description('Whether the work item is confidential.')),
+  ),
+  created_at: v.optional(
+    v.pipe(
+      v.nullable(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+      ),
+      v.description('Timestamp for the creation. Available only for admins and project owners.'),
+    ),
+  ),
+  features: v.optional(
+    v.pipe(
+      v.nullable(
+        v.partial(
+          v.object({
+            description: v.pipe(
+              v.nullable(
+                v.object({
+                  description: v.pipe(
+                    v.nullable(v.string()),
+                    v.description('Description text for the work item.'),
+                  ),
+                }),
+              ),
+              v.description('Input for description feature.'),
+            ),
+            assignees: v.pipe(
+              v.nullable(
+                v.object({
+                  assignee_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of users to assign to the work item. Maximum 30.'),
+                  ),
+                }),
+              ),
+              v.description('Input for assignees feature.'),
+            ),
+            labels: v.pipe(
+              v.nullable(
+                v.object({
+                  label_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of labels to add to the work item. Maximum 30.'),
+                  ),
+                }),
+              ),
+              v.description('Input for labels feature.'),
+            ),
+            milestone: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    milestone_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('ID of the milestone to assign. Null to unset.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for milestone feature.'),
+            ),
+            hierarchy: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    parent_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('ID of the parent work item.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for hierarchy feature.'),
+            ),
+            start_and_due_date: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    start_date: v.pipe(
+                      v.nullable(
+                        v.pipe(
+                          v.string(),
+                          v.regex(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ),
+                      v.description('Start date for the work item.'),
+                    ),
+                    due_date: v.pipe(
+                      v.nullable(
+                        v.pipe(
+                          v.string(),
+                          v.regex(
+                            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                          ),
+                        ),
+                      ),
+                      v.description('Due date for the work item.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for start and due date feature.'),
+            ),
+            linked_items: v.pipe(
+              v.nullable(
+                v.object({
+                  work_items_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of work items to link. Maximum 30.'),
+                  ),
+                  link_type: v.pipe(
+                    v.optional(v.nullable(v.literal('relates_to')), 'relates_to'),
+                    v.description('Type of link. Supported values: relates_to.'),
+                  ),
+                }),
+              ),
+              v.description('Input for linked items feature.'),
+            ),
+            crm_contacts: v.pipe(
+              v.nullable(
+                v.object({
+                  contact_ids: v.pipe(
+                    v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                    v.description('IDs of CRM contacts to set on the work item.'),
+                  ),
+                }),
+              ),
+              v.description('Input for CRM contacts feature.'),
+            ),
+            color: v.pipe(
+              v.nullable(
+                v.object({
+                  color: v.pipe(
+                    v.nullable(v.string()),
+                    v.description('Color of the work item as a hex code (for example, "#e24329").'),
+                  ),
+                }),
+              ),
+              v.description('Input for color feature. Premium and Ultimate only.'),
+            ),
+            health_status: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    health_status: v.pipe(
+                      v.nullable(v.picklist(['on_track', 'needs_attention', 'at_risk'])),
+                      v.description(
+                        'Health status. Values: on_track, needs_attention, or at_risk.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for health status feature. Ultimate only.'),
+            ),
+            iteration: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    iteration_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description(
+                        'ID of the iteration to assign to the work item. Null to unset.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for iteration feature. Premium and Ultimate only.'),
+            ),
+            weight: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    weight: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('Weight of the work item. Null to unset.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for weight feature. Premium and Ultimate only.'),
+            ),
+            status: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    status_id: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description(
+                        'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                      ),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for status feature. Premium and Ultimate only.'),
+            ),
+            agent_plan: v.pipe(
+              v.nullable(
+                v.partial(
+                  v.object({
+                    content: v.pipe(
+                      v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                      v.description('Content of the agent plan.'),
+                    ),
+                    readiness_score: v.pipe(
+                      v.nullable(v.pipe(v.number(), v.integer())),
+                      v.description('Readiness score of the agent plan (0-100).'),
+                    ),
+                    readiness_score_feedback: v.pipe(
+                      v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                      v.description('Markdown feedback explaining the readiness score.'),
+                    ),
+                  }),
+                ),
+              ),
+              v.description('Input for agent plan feature.'),
+            ),
+            custom_fields: v.pipe(
+              v.nullable(
+                v.array(
+                  v.partial(
+                    v.object({
+                      custom_field_id: v.pipe(
+                        v.nullable(v.pipe(v.number(), v.integer())),
+                        v.description('Numeric ID of the custom field.'),
+                      ),
+                      text_value: v.pipe(
+                        v.nullable(v.string()),
+                        v.description('Value for custom fields with text type.'),
+                      ),
+                      number_value: v.pipe(
+                        v.nullable(v.number()),
+                        v.description('Value for custom fields with number type.'),
+                      ),
+                      date_value: v.pipe(
+                        v.nullable(
+                          v.pipe(
+                            v.string(),
+                            v.regex(
+                              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                            ),
+                          ),
+                        ),
+                        v.description('Value for custom fields with date type.'),
+                      ),
+                      selected_option_ids: v.pipe(
+                        v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                        v.description(
+                          'Numeric IDs of the selected options for custom fields with select type.',
+                        ),
+                      ),
+                    }),
+                  ),
+                ),
+              ),
+              v.description(
+                'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              ),
+            ),
+          }),
+        ),
+      ),
+      v.description(
+        'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+      ),
+    ),
+  ),
+  fields: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+      ),
+    ),
+  ),
+})
+
+export type PostApiV4GroupsIdDashWorkItemsRequestSchema = v.InferOutput<
+  typeof PostApiV4GroupsIdDashWorkItemsRequestSchema
 >
 
 export const PostApiV4UserRunnersRequestSchema = v.object({
@@ -52763,35 +57635,37 @@ export const PutApiV4ProjectsIdServicesJiraRequestSchema = v.object({
   jira_check_enabled: v.optional(
     v.pipe(
       v.nullable(v.boolean()),
-      v.description(
-        'Verify Jira issues referenced in commit messages exist before allowing the push.',
-      ),
+      v.description('Check commits against the selected rules before allowing the push.'),
     ),
   ),
   jira_exists_check_enabled: v.optional(
     v.pipe(
       v.nullable(v.boolean()),
-      v.description('Verify the Jira issues referenced in commit messages exist in Jira.'),
+      v.description('Require every commit message to reference a Jira issue that exists in Jira.'),
     ),
   ),
   jira_assignee_check_enabled: v.optional(
     v.pipe(
       v.nullable(v.boolean()),
       v.description(
-        'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+        'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
       ),
     ),
   ),
   jira_status_check_enabled: v.optional(
     v.pipe(
       v.nullable(v.boolean()),
-      v.description('Verify the status of Jira issues referenced in commit messages.'),
+      v.description(
+        'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+      ),
     ),
   ),
   jira_allowed_statuses_as_string: v.optional(
     v.pipe(
       v.nullable(v.string()),
-      v.description('Comma-separated list of allowed Jira issue statuses.'),
+      v.description(
+        'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+      ),
     ),
   ),
   comment_on_event_enabled: v.optional(
@@ -53899,6 +58773,9 @@ export const PutApiV4ProjectsIdServicesTelegramRequestSchema = v.object({
         'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
       ),
     ),
+  ),
+  disable_link_previews: v.optional(
+    v.pipe(v.nullable(v.boolean()), v.description('Send notifications without link previews.')),
   ),
   push_events: v.optional(
     v.pipe(v.nullable(v.boolean()), v.description('Trigger event for pushes to the repository.')),
@@ -55496,35 +60373,37 @@ export const PutApiV4ProjectsIdIntegrationsJiraRequestSchema = v.object({
   jira_check_enabled: v.optional(
     v.pipe(
       v.nullable(v.boolean()),
-      v.description(
-        'Verify Jira issues referenced in commit messages exist before allowing the push.',
-      ),
+      v.description('Check commits against the selected rules before allowing the push.'),
     ),
   ),
   jira_exists_check_enabled: v.optional(
     v.pipe(
       v.nullable(v.boolean()),
-      v.description('Verify the Jira issues referenced in commit messages exist in Jira.'),
+      v.description('Require every commit message to reference a Jira issue that exists in Jira.'),
     ),
   ),
   jira_assignee_check_enabled: v.optional(
     v.pipe(
       v.nullable(v.boolean()),
       v.description(
-        'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+        'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
       ),
     ),
   ),
   jira_status_check_enabled: v.optional(
     v.pipe(
       v.nullable(v.boolean()),
-      v.description('Verify the status of Jira issues referenced in commit messages.'),
+      v.description(
+        'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+      ),
     ),
   ),
   jira_allowed_statuses_as_string: v.optional(
     v.pipe(
       v.nullable(v.string()),
-      v.description('Comma-separated list of allowed Jira issue statuses.'),
+      v.description(
+        'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+      ),
     ),
   ),
   comment_on_event_enabled: v.optional(
@@ -56632,6 +61511,9 @@ export const PutApiV4ProjectsIdIntegrationsTelegramRequestSchema = v.object({
         'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
       ),
     ),
+  ),
+  disable_link_previews: v.optional(
+    v.pipe(v.nullable(v.boolean()), v.description('Send notifications without link previews.')),
   ),
   push_events: v.optional(
     v.pipe(v.nullable(v.boolean()), v.description('Trigger event for pushes to the repository.')),
@@ -58231,35 +63113,37 @@ export const PutApiV4GroupsIdIntegrationsJiraRequestSchema = v.object({
   jira_check_enabled: v.optional(
     v.pipe(
       v.nullable(v.boolean()),
-      v.description(
-        'Verify Jira issues referenced in commit messages exist before allowing the push.',
-      ),
+      v.description('Check commits against the selected rules before allowing the push.'),
     ),
   ),
   jira_exists_check_enabled: v.optional(
     v.pipe(
       v.nullable(v.boolean()),
-      v.description('Verify the Jira issues referenced in commit messages exist in Jira.'),
+      v.description('Require every commit message to reference a Jira issue that exists in Jira.'),
     ),
   ),
   jira_assignee_check_enabled: v.optional(
     v.pipe(
       v.nullable(v.boolean()),
       v.description(
-        'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+        'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
       ),
     ),
   ),
   jira_status_check_enabled: v.optional(
     v.pipe(
       v.nullable(v.boolean()),
-      v.description('Verify the status of Jira issues referenced in commit messages.'),
+      v.description(
+        'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+      ),
     ),
   ),
   jira_allowed_statuses_as_string: v.optional(
     v.pipe(
       v.nullable(v.string()),
-      v.description('Comma-separated list of allowed Jira issue statuses.'),
+      v.description(
+        'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+      ),
     ),
   ),
   comment_on_event_enabled: v.optional(
@@ -59367,6 +64251,9 @@ export const PutApiV4GroupsIdIntegrationsTelegramRequestSchema = v.object({
         'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
       ),
     ),
+  ),
+  disable_link_previews: v.optional(
+    v.pipe(v.nullable(v.boolean()), v.description('Send notifications without link previews.')),
   ),
   push_events: v.optional(
     v.pipe(v.nullable(v.boolean()), v.description('Trigger event for pushes to the repository.')),
@@ -65618,7 +70505,7 @@ export type PutApiV4ApplicationPlanLimitsRequestSchema = v.InferOutput<
 export const PostApiV4AdminMigrationsTimestampMarkRequestSchema = v.object({
   database: v.pipe(
     v.optional(
-      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+      v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
       'main',
     ),
     v.description('Database name for which the migration is skipped.'),
@@ -66057,7 +70944,7 @@ export type PutApiV4BroadcastMessagesIdRequestSchema = v.InferOutput<
 export const PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = v.object({
   database: v.pipe(
     v.optional(
-      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+      v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
       'main',
     ),
     v.description('Name of the database.'),
@@ -66071,7 +70958,7 @@ export type PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = v.Infe
 export const PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = v.object({
   database: v.pipe(
     v.optional(
-      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+      v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
       'main',
     ),
     v.description('Name of the database.'),
@@ -66085,7 +70972,7 @@ export type PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = v.I
 export const PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = v.object({
   database: v.pipe(
     v.optional(
-      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+      v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
       'main',
     ),
     v.description('Name of the database.'),
@@ -66099,7 +70986,7 @@ export type PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = v.In
 export const PutApiV4AdminBatchedBackgroundMigrationsIdPauseRequestSchema = v.object({
   database: v.pipe(
     v.optional(
-      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+      v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
       'main',
     ),
     v.description('Name of the database.'),

@@ -463,7 +463,49 @@ import {
   APIEntitiesWikiPageSchema,
   APIEntitiesWikiPageBasicSchema,
   APIEntitiesWorkItemSchema,
+  APIEntitiesWorkItemBasicSchema,
+  APIEntitiesWorkItemsAuthorSchema,
+  APIEntitiesWorkItemsEmailParticipantSchema,
+  APIEntitiesWorkItemsFeaturesAgentPlanSchema,
+  APIEntitiesWorkItemsFeaturesAwardEmojiSchema,
+  APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema,
+  APIEntitiesWorkItemsFeaturesColorSchema,
+  APIEntitiesWorkItemsFeaturesCustomFieldsSchema,
+  APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldSchema,
+  APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValueSchema,
+  APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema,
+  APIEntitiesWorkItemsFeaturesDescriptionSchema,
+  APIEntitiesWorkItemsFeaturesDesignsSchema,
+  APIEntitiesWorkItemsFeaturesDesignsDesignCollectionSchema,
+  APIEntitiesWorkItemsFeaturesDevelopmentSchema,
+  APIEntitiesWorkItemsFeaturesEntitySchema,
+  APIEntitiesWorkItemsFeaturesErrorTrackingSchema,
+  APIEntitiesWorkItemsFeaturesFeatureFlagSchema,
+  APIEntitiesWorkItemsFeaturesHealthStatusSchema,
+  APIEntitiesWorkItemsFeaturesHierarchySchema,
+  APIEntitiesWorkItemsFeaturesHierarchyParentSchema,
+  APIEntitiesWorkItemsFeaturesIterationSchema,
+  APIEntitiesWorkItemsFeaturesLabelsSchema,
+  APIEntitiesWorkItemsFeaturesLinkedItemsSchema,
+  APIEntitiesWorkItemsFeaturesNotificationsSchema,
+  APIEntitiesWorkItemsFeaturesProgressSchema,
+  APIEntitiesWorkItemsFeaturesRelatedBranchSchema,
+  APIEntitiesWorkItemsFeaturesRequirementLegacySchema,
+  APIEntitiesWorkItemsFeaturesStartAndDueDateSchema,
+  APIEntitiesWorkItemsFeaturesStatusSchema,
+  APIEntitiesWorkItemsFeaturesStatusStatusObjectSchema,
+  APIEntitiesWorkItemsFeaturesTimeTrackingSchema,
+  APIEntitiesWorkItemsFeaturesTimeTrackingHumanReadableAttributesSchema,
+  APIEntitiesWorkItemsFeaturesTimeTrackingTimelogSchema,
+  APIEntitiesWorkItemsFeaturesVerificationStatusSchema,
+  APIEntitiesWorkItemsFeaturesWeightSchema,
+  APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema,
+  APIEntitiesWorkItemsLabelSchema,
+  APIEntitiesWorkItemsLinkedResourceSchema,
+  APIEntitiesWorkItemsLinkedWorkItemSchema,
+  APIEntitiesWorkItemsPermissionsSchema,
   APIEntitiesWorkItemsStatusSchema,
+  APIEntitiesWorkItemsTypeSchema,
   APIVsCodeSettingsEntitiesVsCodeManifestSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingReferenceSchema,
@@ -498,14 +540,17 @@ import {
   HeadApiV4ProjectsIdRepositoryFilesFilePathRequestSchema,
   PatchApiV4AdminZoektNamespacesIdRequestSchema,
   PatchApiV4AiDuoWorkflowsWorkflowsIdRequestSchema,
+  PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestSchema,
   PatchApiV4GroupsIdEnterpriseUsersUserIdRequestSchema,
   PatchApiV4GroupsIdProtectedBranchesNameRequestSchema,
   PatchApiV4GroupsIdSamlUidRequestSchema,
   PatchApiV4GroupsIdScimUidRequestSchema,
   PatchApiV4GroupsIdServiceAccountsUserIdRequestSchema,
   PatchApiV4JobsIdTraceRequestSchema,
+  PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequestSchema,
   PatchApiV4ProjectsIdAiAgentSessionsSessionIdRequestSchema,
   PatchApiV4ProjectsIdComplianceExternalControlsControlIdStatusRequestSchema,
+  PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequestSchema,
   PatchApiV4ProjectsIdErrorTrackingSettingsRequestSchema,
   PatchApiV4ProjectsIdJobTokenScopeRequestSchema,
   PatchApiV4ProjectsIdManagedLicensesManagedLicenseIdRequestSchema,
@@ -569,6 +614,10 @@ import {
   PostApiV4GroupsIdDashDebianDistributionsRequestSchema,
   PostApiV4GroupsIdDashEpicsEpicIidEpicsRequestSchema,
   PostApiV4GroupsIdDashEpicsRequestSchema,
+  PostApiV4GroupsIdDashWorkItemsRequestSchema,
+  PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema,
+  PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema,
+  PostApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequestSchema,
   PostApiV4GroupsIdDependencyListExportsRequestSchema,
   PostApiV4GroupsIdDeployTokensRequestSchema,
   PostApiV4GroupsIdEpicsEpicIidAwardEmojiRequestSchema,
@@ -620,6 +669,10 @@ import {
   PostApiV4MarkdownRequestSchema,
   PostApiV4McpRequestSchema,
   PostApiV4MemberRolesRequestSchema,
+  PostApiV4NamespacesIdDashWorkItemsRequestSchema,
+  PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema,
+  PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequestSchema,
+  PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequestSchema,
   PostApiV4NamespacesIdStorageLimitExclusionRequestSchema,
   PostApiV4OfflineExportsRequestSchema,
   PostApiV4OfflineImportsRequestSchema,
@@ -651,6 +704,10 @@ import {
   PostApiV4ProjectsIdClusterAgentsAgentIdUrlConfigurationsRequestSchema,
   PostApiV4ProjectsIdClusterAgentsRequestSchema,
   PostApiV4ProjectsIdClustersUserRequestSchema,
+  PostApiV4ProjectsIdDashWorkItemsRequestSchema,
+  PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema,
+  PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema,
+  PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequestSchema,
   PostApiV4ProjectsIdDebianDistributionsRequestSchema,
   PostApiV4ProjectsIdDependencyListExportsRequestSchema,
   PostApiV4ProjectsIdDeployKeysRequestSchema,
@@ -849,6 +906,10 @@ import {
   PutApiV4GroupsIdDashEpicsEpicIidEpicsChildEpicIdRequestSchema,
   PutApiV4GroupsIdDashEpicsEpicIidIssuesEpicIssueIdRequestSchema,
   PutApiV4GroupsIdDashEpicsEpicIidRequestSchema,
+  PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema,
+  PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema,
+  PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema,
+  PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema,
   PutApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionIdNotesNoteIdRequestSchema,
   PutApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionIdRequestSchema,
   PutApiV4GroupsIdEpicsNoteableIdNotesNoteIdRequestSchema,
@@ -926,6 +987,10 @@ import {
   PutApiV4HooksHookIdUrlVariablesKeyRequestSchema,
   PutApiV4IntegrationsJiraForgeInstallationRequestSchema,
   PutApiV4JobsIdRequestSchema,
+  PutApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema,
+  PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema,
+  PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema,
+  PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema,
   PutApiV4NamespacesIdRequestSchema,
   PutApiV4NotificationSettingsRequestSchema,
   PutApiV4OrganizationsIdUsersUserIdRequestSchema,
@@ -937,6 +1002,10 @@ import {
   PutApiV4ProjectsIdBoardsBoardIdRequestSchema,
   PutApiV4ProjectsIdClustersClusterIdRequestSchema,
   PutApiV4ProjectsIdCustomAttributesKeyRequestSchema,
+  PutApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema,
+  PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema,
+  PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema,
+  PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema,
   PutApiV4ProjectsIdDebianDistributionsCodenameRequestSchema,
   PutApiV4ProjectsIdDeployKeysKeyIdRequestSchema,
   PutApiV4ProjectsIdDeploymentsDeploymentIdRequestSchema,
@@ -1601,7 +1670,60 @@ export const api = new Elysia()
     APIEntitiesWikiPage: APIEntitiesWikiPageSchema,
     APIEntitiesWikiPageBasic: APIEntitiesWikiPageBasicSchema,
     APIEntitiesWorkItem: APIEntitiesWorkItemSchema,
+    APIEntitiesWorkItemBasic: APIEntitiesWorkItemBasicSchema,
+    APIEntitiesWorkItemsAuthor: APIEntitiesWorkItemsAuthorSchema,
+    APIEntitiesWorkItemsEmailParticipant: APIEntitiesWorkItemsEmailParticipantSchema,
+    APIEntitiesWorkItemsFeaturesAgentPlan: APIEntitiesWorkItemsFeaturesAgentPlanSchema,
+    APIEntitiesWorkItemsFeaturesAwardEmoji: APIEntitiesWorkItemsFeaturesAwardEmojiSchema,
+    APIEntitiesWorkItemsFeaturesClosingMergeRequest:
+      APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema,
+    APIEntitiesWorkItemsFeaturesColor: APIEntitiesWorkItemsFeaturesColorSchema,
+    APIEntitiesWorkItemsFeaturesCustomFields: APIEntitiesWorkItemsFeaturesCustomFieldsSchema,
+    APIEntitiesWorkItemsFeaturesCustomFieldsCustomField:
+      APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldSchema,
+    APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValue:
+      APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValueSchema,
+    APIEntitiesWorkItemsFeaturesCustomFieldsSelectOption:
+      APIEntitiesWorkItemsFeaturesCustomFieldsSelectOptionSchema,
+    APIEntitiesWorkItemsFeaturesDescription: APIEntitiesWorkItemsFeaturesDescriptionSchema,
+    APIEntitiesWorkItemsFeaturesDesigns: APIEntitiesWorkItemsFeaturesDesignsSchema,
+    APIEntitiesWorkItemsFeaturesDesignsDesignCollection:
+      APIEntitiesWorkItemsFeaturesDesignsDesignCollectionSchema,
+    APIEntitiesWorkItemsFeaturesDevelopment: APIEntitiesWorkItemsFeaturesDevelopmentSchema,
+    APIEntitiesWorkItemsFeaturesEntity: APIEntitiesWorkItemsFeaturesEntitySchema,
+    APIEntitiesWorkItemsFeaturesErrorTracking: APIEntitiesWorkItemsFeaturesErrorTrackingSchema,
+    APIEntitiesWorkItemsFeaturesFeatureFlag: APIEntitiesWorkItemsFeaturesFeatureFlagSchema,
+    APIEntitiesWorkItemsFeaturesHealthStatus: APIEntitiesWorkItemsFeaturesHealthStatusSchema,
+    APIEntitiesWorkItemsFeaturesHierarchy: APIEntitiesWorkItemsFeaturesHierarchySchema,
+    APIEntitiesWorkItemsFeaturesHierarchyParent: APIEntitiesWorkItemsFeaturesHierarchyParentSchema,
+    APIEntitiesWorkItemsFeaturesIteration: APIEntitiesWorkItemsFeaturesIterationSchema,
+    APIEntitiesWorkItemsFeaturesLabels: APIEntitiesWorkItemsFeaturesLabelsSchema,
+    APIEntitiesWorkItemsFeaturesLinkedItems: APIEntitiesWorkItemsFeaturesLinkedItemsSchema,
+    APIEntitiesWorkItemsFeaturesNotifications: APIEntitiesWorkItemsFeaturesNotificationsSchema,
+    APIEntitiesWorkItemsFeaturesProgress: APIEntitiesWorkItemsFeaturesProgressSchema,
+    APIEntitiesWorkItemsFeaturesRelatedBranch: APIEntitiesWorkItemsFeaturesRelatedBranchSchema,
+    APIEntitiesWorkItemsFeaturesRequirementLegacy:
+      APIEntitiesWorkItemsFeaturesRequirementLegacySchema,
+    APIEntitiesWorkItemsFeaturesStartAndDueDate: APIEntitiesWorkItemsFeaturesStartAndDueDateSchema,
+    APIEntitiesWorkItemsFeaturesStatus: APIEntitiesWorkItemsFeaturesStatusSchema,
+    APIEntitiesWorkItemsFeaturesStatusStatusObject:
+      APIEntitiesWorkItemsFeaturesStatusStatusObjectSchema,
+    APIEntitiesWorkItemsFeaturesTimeTracking: APIEntitiesWorkItemsFeaturesTimeTrackingSchema,
+    APIEntitiesWorkItemsFeaturesTimeTrackingHumanReadableAttributes:
+      APIEntitiesWorkItemsFeaturesTimeTrackingHumanReadableAttributesSchema,
+    APIEntitiesWorkItemsFeaturesTimeTrackingTimelog:
+      APIEntitiesWorkItemsFeaturesTimeTrackingTimelogSchema,
+    APIEntitiesWorkItemsFeaturesVerificationStatus:
+      APIEntitiesWorkItemsFeaturesVerificationStatusSchema,
+    APIEntitiesWorkItemsFeaturesWeight: APIEntitiesWorkItemsFeaturesWeightSchema,
+    APIEntitiesWorkItemsFeaturesWorkItemReference:
+      APIEntitiesWorkItemsFeaturesWorkItemReferenceSchema,
+    APIEntitiesWorkItemsLabel: APIEntitiesWorkItemsLabelSchema,
+    APIEntitiesWorkItemsLinkedResource: APIEntitiesWorkItemsLinkedResourceSchema,
+    APIEntitiesWorkItemsLinkedWorkItem: APIEntitiesWorkItemsLinkedWorkItemSchema,
+    APIEntitiesWorkItemsPermissions: APIEntitiesWorkItemsPermissionsSchema,
     APIEntitiesWorkItemsStatus: APIEntitiesWorkItemsStatusSchema,
+    APIEntitiesWorkItemsType: APIEntitiesWorkItemsTypeSchema,
     APIVsCodeSettingsEntitiesVsCodeManifest: APIVsCodeSettingsEntitiesVsCodeManifestSchema,
     APIVsCodeSettingsEntitiesVsCodeSetting: APIVsCodeSettingsEntitiesVsCodeSettingSchema,
     APIVsCodeSettingsEntitiesVsCodeSettingReference:
@@ -1640,6 +1762,8 @@ export const api = new Elysia()
       HeadApiV4ProjectsIdRepositoryFilesFilePathRequestSchema,
     PatchApiV4AdminZoektNamespacesIdRequest: PatchApiV4AdminZoektNamespacesIdRequestSchema,
     PatchApiV4AiDuoWorkflowsWorkflowsIdRequest: PatchApiV4AiDuoWorkflowsWorkflowsIdRequestSchema,
+    PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequest:
+      PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestSchema,
     PatchApiV4GroupsIdEnterpriseUsersUserIdRequest:
       PatchApiV4GroupsIdEnterpriseUsersUserIdRequestSchema,
     PatchApiV4GroupsIdProtectedBranchesNameRequest:
@@ -1649,10 +1773,14 @@ export const api = new Elysia()
     PatchApiV4GroupsIdServiceAccountsUserIdRequest:
       PatchApiV4GroupsIdServiceAccountsUserIdRequestSchema,
     PatchApiV4JobsIdTraceRequest: PatchApiV4JobsIdTraceRequestSchema,
+    PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequest:
+      PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequestSchema,
     PatchApiV4ProjectsIdAiAgentSessionsSessionIdRequest:
       PatchApiV4ProjectsIdAiAgentSessionsSessionIdRequestSchema,
     PatchApiV4ProjectsIdComplianceExternalControlsControlIdStatusRequest:
       PatchApiV4ProjectsIdComplianceExternalControlsControlIdStatusRequestSchema,
+    PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequest:
+      PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequestSchema,
     PatchApiV4ProjectsIdErrorTrackingSettingsRequest:
       PatchApiV4ProjectsIdErrorTrackingSettingsRequestSchema,
     PatchApiV4ProjectsIdJobTokenScopeRequest: PatchApiV4ProjectsIdJobTokenScopeRequestSchema,
@@ -1744,6 +1872,13 @@ export const api = new Elysia()
     PostApiV4GroupsIdDashEpicsEpicIidEpicsRequest:
       PostApiV4GroupsIdDashEpicsEpicIidEpicsRequestSchema,
     PostApiV4GroupsIdDashEpicsRequest: PostApiV4GroupsIdDashEpicsRequestSchema,
+    PostApiV4GroupsIdDashWorkItemsRequest: PostApiV4GroupsIdDashWorkItemsRequestSchema,
+    PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequest:
+      PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema,
+    PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequest:
+      PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema,
+    PostApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequest:
+      PostApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequestSchema,
     PostApiV4GroupsIdDependencyListExportsRequest:
       PostApiV4GroupsIdDependencyListExportsRequestSchema,
     PostApiV4GroupsIdDeployTokensRequest: PostApiV4GroupsIdDeployTokensRequestSchema,
@@ -1813,6 +1948,13 @@ export const api = new Elysia()
     PostApiV4MarkdownRequest: PostApiV4MarkdownRequestSchema,
     PostApiV4McpRequest: PostApiV4McpRequestSchema,
     PostApiV4MemberRolesRequest: PostApiV4MemberRolesRequestSchema,
+    PostApiV4NamespacesIdDashWorkItemsRequest: PostApiV4NamespacesIdDashWorkItemsRequestSchema,
+    PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequest:
+      PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema,
+    PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequest:
+      PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequestSchema,
+    PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequest:
+      PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequestSchema,
     PostApiV4NamespacesIdStorageLimitExclusionRequest:
       PostApiV4NamespacesIdStorageLimitExclusionRequestSchema,
     PostApiV4OfflineExportsRequest: PostApiV4OfflineExportsRequestSchema,
@@ -1857,6 +1999,13 @@ export const api = new Elysia()
       PostApiV4ProjectsIdClusterAgentsAgentIdUrlConfigurationsRequestSchema,
     PostApiV4ProjectsIdClusterAgentsRequest: PostApiV4ProjectsIdClusterAgentsRequestSchema,
     PostApiV4ProjectsIdClustersUserRequest: PostApiV4ProjectsIdClustersUserRequestSchema,
+    PostApiV4ProjectsIdDashWorkItemsRequest: PostApiV4ProjectsIdDashWorkItemsRequestSchema,
+    PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequest:
+      PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequestSchema,
+    PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequest:
+      PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequestSchema,
+    PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequest:
+      PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequestSchema,
     PostApiV4ProjectsIdDebianDistributionsRequest:
       PostApiV4ProjectsIdDebianDistributionsRequestSchema,
     PostApiV4ProjectsIdDependencyListExportsRequest:
@@ -2172,6 +2321,14 @@ export const api = new Elysia()
     PutApiV4GroupsIdDashEpicsEpicIidIssuesEpicIssueIdRequest:
       PutApiV4GroupsIdDashEpicsEpicIidIssuesEpicIssueIdRequestSchema,
     PutApiV4GroupsIdDashEpicsEpicIidRequest: PutApiV4GroupsIdDashEpicsEpicIidRequestSchema,
+    PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequest:
+      PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema,
+    PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest:
+      PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema,
+    PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequest:
+      PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema,
+    PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequest:
+      PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema,
     PutApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionIdNotesNoteIdRequest:
       PutApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionIdNotesNoteIdRequestSchema,
     PutApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionIdRequest:
@@ -2282,6 +2439,14 @@ export const api = new Elysia()
     PutApiV4IntegrationsJiraForgeInstallationRequest:
       PutApiV4IntegrationsJiraForgeInstallationRequestSchema,
     PutApiV4JobsIdRequest: PutApiV4JobsIdRequestSchema,
+    PutApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequest:
+      PutApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema,
+    PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest:
+      PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema,
+    PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequest:
+      PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema,
+    PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequest:
+      PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema,
     PutApiV4NamespacesIdRequest: PutApiV4NamespacesIdRequestSchema,
     PutApiV4NotificationSettingsRequest: PutApiV4NotificationSettingsRequestSchema,
     PutApiV4OrganizationsIdUsersUserIdRequest: PutApiV4OrganizationsIdUsersUserIdRequestSchema,
@@ -2298,6 +2463,14 @@ export const api = new Elysia()
     PutApiV4ProjectsIdClustersClusterIdRequest: PutApiV4ProjectsIdClustersClusterIdRequestSchema,
     PutApiV4ProjectsIdCustomAttributesKeyRequest:
       PutApiV4ProjectsIdCustomAttributesKeyRequestSchema,
+    PutApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequest:
+      PutApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequestSchema,
+    PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest:
+      PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequestSchema,
+    PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequest:
+      PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequestSchema,
+    PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequest:
+      PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequestSchema,
     PutApiV4ProjectsIdDebianDistributionsCodenameRequest:
       PutApiV4ProjectsIdDebianDistributionsCodenameRequestSchema,
     PutApiV4ProjectsIdDeployKeysKeyIdRequest: PutApiV4ProjectsIdDeployKeysKeyIdRequestSchema,
@@ -3258,6 +3431,8 @@ export const api = new Elysia()
       401: t.Void(),
       403: t.Void(),
       404: t.Void(),
+      409: t.Void(),
+      503: t.Void(),
     },
     detail: {
       tags: ['GitLab Duo workflows', 'Internal operations'],
@@ -3460,7 +3635,7 @@ export const api = new Elysia()
       tags: ['GitLab Duo workflows'],
       summary: 'Create a flow',
       description:
-        "Creates and starts a flow. Returns `403 Forbidden` if the user must complete identity verification before using GitLab Duo Agent Platform. If `start_workflow` is `true` and the project has an empty repository, returns `422 Unprocessable entity` with `reason` set to `repository_empty`. If `start_workflow` is `true`, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request's composite identity. This requirement is behind a feature flag named `enforce_composite_identity_for_api_started_workflows`, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns `409 Conflict` with `reason` set to `resolution_in_progress` or `resolution_merge_request_open`. This check is behind a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`, disabled by default.",
+        "Creates and starts a flow. Returns `403 Forbidden` if the user must complete identity verification before using GitLab Duo Agent Platform. If `start_workflow` is `true` and the project has an empty repository, returns `422 Unprocessable entity` with `reason` set to `repository_empty`. If `start_workflow` is `true`, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request's composite identity. This requirement is behind a feature flag named `enforce_composite_identity_for_api_started_workflows`, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns `409 Conflict` with `reason` set to `resolution_in_progress` or `resolution_merge_request_open`. This check is behind a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`, enabled by default.",
       operationId: 'postApiV4AiDuoWorkflowsWorkflows',
     },
   })
@@ -3563,13 +3738,15 @@ export const api = new Elysia()
       401: t.Void(),
       403: t.Void(),
       404: t.Void(),
+      409: t.Void(),
       422: t.Void(),
       429: t.Void(),
     },
     detail: {
       tags: ['GitLab Duo workflows'],
-      summary: 'Resume a paused workflow',
-      description: 'Resumes execution of a previously paused workflow.',
+      summary: 'Resume a paused or idle workflow',
+      description:
+        'Resumes execution of a previously paused workflow. If the workflow is idle, a `human_message` starts its next turn. If a turn is still running, the endpoint returns `409 Conflict`.',
       operationId: 'postApiV4AiDuoWorkflowsWorkflowsWorkflowIdResume',
     },
   })
@@ -6445,6 +6622,68 @@ export const api = new Elysia()
       },
     },
   )
+  .get(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/feature_flags',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlagsParams,
+      query: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlagsQuery,
+      response: {
+        200: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlagsResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List feature flags of a work item.',
+        description:
+          'This feature was introduced in GitLab 19.3. Get a paginated list of feature flags associated with a work item in a namespace. Project and group namespaces are supported.',
+        operationId: 'getApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlags',
+      },
+    },
+  )
+  .get(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/feature_flags',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidFeatureFlagsParams,
+      query: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidFeatureFlagsQuery,
+      response: {
+        200: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidFeatureFlagsResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List feature flags of a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.3. Get a paginated list of feature flags associated with a work item in a project.',
+        operationId: 'getApiV4ProjectsIdDashWorkItemsWorkItemIidFeatureFlags',
+      },
+    },
+  )
+  .get('/api/v4/groups/:id/-/work_items/:work_item_iid/feature_flags', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidFeatureFlagsParams,
+    query: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidFeatureFlagsQuery,
+    response: {
+      200: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidFeatureFlagsResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'List feature flags of a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.3. Get a paginated list of feature flags associated with a work item in a group.',
+      operationId: 'getApiV4GroupsIdDashWorkItemsWorkItemIidFeatureFlags',
+    },
+  })
   .get('/api/v4/groups/:id/epic_boards', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4GroupsIdEpicBoardsParams,
     query: ApiModel.getApiV4GroupsIdEpicBoardsQuery,
@@ -7856,9 +8095,9 @@ export const api = new Elysia()
     response: { 201: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void() },
     detail: {
       tags: ['Active context'],
-      summary: 'Replay items from the dead queue into another queue',
+      summary: 'Replay items from a queue into another queue',
       description:
-        'Enqueues a background task that replays dead queue items into the specified target queue.',
+        'Enqueues a background task that replays items of the source queue into the target queue.',
       operationId: 'postApiV4AdminActiveContextDeadQueueReplay',
     },
   })
@@ -12699,6 +12938,1916 @@ export const api = new Elysia()
       operationId: 'postApiV4ProjectsIdWikisAttachments',
     },
   })
+  .get(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/email_participants',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidEmailParticipantsParams,
+      query: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidEmailParticipantsQuery,
+      response: {
+        200: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidEmailParticipantsResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List email participants of a work item.',
+        description:
+          'This feature was introduced in GitLab 19.1. Get a paginated list of email participants for a work item in a namespace. Project and group namespaces are supported.',
+        operationId: 'getApiV4NamespacesIdDashWorkItemsWorkItemIidEmailParticipants',
+      },
+    },
+  )
+  .get(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/email_participants',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidEmailParticipantsParams,
+      query: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidEmailParticipantsQuery,
+      response: {
+        200: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidEmailParticipantsResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List email participants of a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.1. Get a paginated list of email participants for a work item in a project.',
+        operationId: 'getApiV4ProjectsIdDashWorkItemsWorkItemIidEmailParticipants',
+      },
+    },
+  )
+  .get(
+    '/api/v4/groups/:id/-/work_items/:work_item_iid/email_participants',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidEmailParticipantsParams,
+      query: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidEmailParticipantsQuery,
+      response: {
+        200: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidEmailParticipantsResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List email participants of a work item in a group.',
+        description:
+          'This feature was introduced in GitLab 19.1. Get a paginated list of email participants for a work item in a group.',
+        operationId: 'getApiV4GroupsIdDashWorkItemsWorkItemIidEmailParticipants',
+      },
+    },
+  )
+  .get(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/discussions/:discussion_id/notes',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params:
+        ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesParams,
+      query: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQuery,
+      response: {
+        200: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List notes in a discussion on a work item.',
+        description:
+          'This feature was introduced in GitLab 19.5. Get a paginated list of notes in a single discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+        operationId: 'getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes',
+      },
+    },
+  )
+  .post(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/discussions/:discussion_id/notes',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params:
+        ApiModel.postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesParams,
+      body: 'PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequest',
+      response: {
+        201: 'APIEntitiesNote',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Create a note in a discussion on a work item.',
+        description:
+          'This feature was introduced in GitLab 19.5. Adds a reply to an existing discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+        operationId: 'postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes',
+      },
+    },
+  )
+  .get(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/discussions/:discussion_id/notes/:note_id',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params:
+        ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams,
+      response: {
+        200: 'APIEntitiesNote',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Get a note in a discussion on a work item.',
+        description:
+          'This feature was introduced in GitLab 19.5. Get a single note from a discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+        operationId:
+          'getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId',
+      },
+    },
+  )
+  .put(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/discussions/:discussion_id/notes/:note_id',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params:
+        ApiModel.putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams,
+      body: 'PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest',
+      response: {
+        200: 'APIEntitiesNote',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Update a note in a discussion on a work item.',
+        description:
+          'This feature was introduced in GitLab 19.5. Edit the body of a note or resolve/unresolve a single note in a discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+        operationId:
+          'putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId',
+      },
+    },
+  )
+  .delete(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/discussions/:discussion_id/notes/:note_id',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params:
+        ApiModel.deleteApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams,
+      response: {
+        204: t.Void(),
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+        412: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Delete a note from a discussion on a work item.',
+        description:
+          'This feature was introduced in GitLab 19.5. Deletes a single note from a discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+        operationId:
+          'deleteApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId',
+      },
+    },
+  )
+  .get(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/discussions/:discussion_id/notes',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesParams,
+      query: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQuery,
+      response: {
+        200: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List notes in a discussion on a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.5. Get a paginated list of notes in a single discussion thread on a work item in a project.',
+        operationId: 'getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes',
+      },
+    },
+  )
+  .post(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/discussions/:discussion_id/notes',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params:
+        ApiModel.postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesParams,
+      body: 'PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequest',
+      response: {
+        201: 'APIEntitiesNote',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Create a note in a discussion on a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.5. Adds a reply to an existing discussion thread on a work item in a project.',
+        operationId: 'postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes',
+      },
+    },
+  )
+  .get(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/discussions/:discussion_id/notes/:note_id',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params:
+        ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams,
+      response: {
+        200: 'APIEntitiesNote',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Get a note in a discussion on a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.5. Get a single note from a discussion thread on a work item in a project.',
+        operationId: 'getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId',
+      },
+    },
+  )
+  .put(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/discussions/:discussion_id/notes/:note_id',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params:
+        ApiModel.putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams,
+      body: 'PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest',
+      response: {
+        200: 'APIEntitiesNote',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Update a note in a discussion on a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.5. Edit the body of a note or resolve/unresolve a single note in a discussion thread on a work item in a project.',
+        operationId: 'putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId',
+      },
+    },
+  )
+  .delete(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/discussions/:discussion_id/notes/:note_id',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params:
+        ApiModel.deleteApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams,
+      response: {
+        204: t.Void(),
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+        412: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Delete a note from a discussion on a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.5. Deletes a single note from a discussion thread on a work item in a project.',
+        operationId:
+          'deleteApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId',
+      },
+    },
+  )
+  .get(
+    '/api/v4/groups/:id/-/work_items/:work_item_iid/discussions/:discussion_id/notes',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesParams,
+      query: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesQuery,
+      response: {
+        200: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List notes in a discussion on a work item in a group.',
+        description:
+          'This feature was introduced in GitLab 19.5. Get a paginated list of notes in a single discussion thread on a work item in a group.',
+        operationId: 'getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes',
+      },
+    },
+  )
+  .post(
+    '/api/v4/groups/:id/-/work_items/:work_item_iid/discussions/:discussion_id/notes',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesParams,
+      body: 'PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequest',
+      response: {
+        201: 'APIEntitiesNote',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Create a note in a discussion on a work item in a group.',
+        description:
+          'This feature was introduced in GitLab 19.5. Adds a reply to an existing discussion thread on a work item in a group.',
+        operationId: 'postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes',
+      },
+    },
+  )
+  .get(
+    '/api/v4/groups/:id/-/work_items/:work_item_iid/discussions/:discussion_id/notes/:note_id',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params:
+        ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams,
+      response: {
+        200: 'APIEntitiesNote',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Get a note in a discussion on a work item in a group.',
+        description:
+          'This feature was introduced in GitLab 19.5. Get a single note from a discussion thread on a work item in a group.',
+        operationId: 'getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId',
+      },
+    },
+  )
+  .put(
+    '/api/v4/groups/:id/-/work_items/:work_item_iid/discussions/:discussion_id/notes/:note_id',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params:
+        ApiModel.putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams,
+      body: 'PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest',
+      response: {
+        200: 'APIEntitiesNote',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Update a note in a discussion on a work item in a group.',
+        description:
+          'This feature was introduced in GitLab 19.5. Edit the body of a note or resolve/unresolve a single note in a discussion thread on a work item in a group.',
+        operationId: 'putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId',
+      },
+    },
+  )
+  .delete(
+    '/api/v4/groups/:id/-/work_items/:work_item_iid/discussions/:discussion_id/notes/:note_id',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params:
+        ApiModel.deleteApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdParams,
+      response: {
+        204: t.Void(),
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+        412: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Delete a note from a discussion on a work item in a group.',
+        description:
+          'This feature was introduced in GitLab 19.5. Deletes a single note from a discussion thread on a work item in a group.',
+        operationId:
+          'deleteApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId',
+      },
+    },
+  )
+  .get(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/discussions',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsParams,
+      query: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsQuery,
+      response: {
+        200: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List discussions on a work item.',
+        description:
+          'This feature was introduced in GitLab 19.2. Get a paginated list of discussions for a work item in a namespace. Project and group namespaces are supported.',
+        operationId: 'getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions',
+      },
+    },
+  )
+  .post(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/discussions',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsParams,
+      body: 'PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequest',
+      response: {
+        201: 'APIEntitiesDiscussion',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Create a discussion on a work item.',
+        description:
+          'This feature was introduced in GitLab 19.5. Create a new discussion thread on a work item in a namespace. Project and group namespaces are supported.',
+        operationId: 'postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions',
+      },
+    },
+  )
+  .get(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/discussions/:discussion_id',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdParams,
+      response: {
+        200: 'APIEntitiesDiscussion',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Get a discussion on a work item.',
+        description:
+          'This feature was introduced in GitLab 19.4. Get a single discussion (thread of notes) for a work item in a namespace. Project and group namespaces are supported.',
+        operationId: 'getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId',
+      },
+    },
+  )
+  .put(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/discussions/:discussion_id',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdParams,
+      body: 'PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequest',
+      response: {
+        200: 'APIEntitiesDiscussion',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Resolve or unresolve a discussion on a work item.',
+        description:
+          'This feature was introduced in GitLab 19.5. Resolves or unresolves all resolvable notes in a discussion on a work item in a namespace. Project and group namespaces are supported.',
+        operationId: 'putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId',
+      },
+    },
+  )
+  .get(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/discussions',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsParams,
+      query: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsQuery,
+      response: {
+        200: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List discussions on a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.2. Get a paginated list of discussions for a work item in a project.',
+        operationId: 'getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussions',
+      },
+    },
+  )
+  .post(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/discussions',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsParams,
+      body: 'PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequest',
+      response: {
+        201: 'APIEntitiesDiscussion',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Create a discussion on a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.5. Create a new discussion thread on a work item in a project.',
+        operationId: 'postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussions',
+      },
+    },
+  )
+  .get(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/discussions/:discussion_id',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdParams,
+      response: {
+        200: 'APIEntitiesDiscussion',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Get a discussion on a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.4. Get a single discussion (thread of notes) for a work item in a project.',
+        operationId: 'getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId',
+      },
+    },
+  )
+  .put(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/discussions/:discussion_id',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdParams,
+      body: 'PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequest',
+      response: {
+        200: 'APIEntitiesDiscussion',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Resolve or unresolve a discussion on a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.5. Resolves or unresolves all resolvable notes in a discussion on a work item in a project.',
+        operationId: 'putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId',
+      },
+    },
+  )
+  .get('/api/v4/groups/:id/-/work_items/:work_item_iid/discussions', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsParams,
+    query: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsQuery,
+    response: {
+      200: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'List discussions on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.2. Get a paginated list of discussions for a work item in a group.',
+      operationId: 'getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussions',
+    },
+  })
+  .post('/api/v4/groups/:id/-/work_items/:work_item_iid/discussions', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsParams,
+    body: 'PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequest',
+    response: {
+      201: 'APIEntitiesDiscussion',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Create a discussion on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.5. Create a new discussion thread on a work item in a group.',
+      operationId: 'postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussions',
+    },
+  })
+  .get(
+    '/api/v4/groups/:id/-/work_items/:work_item_iid/discussions/:discussion_id',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdParams,
+      response: {
+        200: 'APIEntitiesDiscussion',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Get a discussion on a work item in a group.',
+        description:
+          'This feature was introduced in GitLab 19.4. Get a single discussion (thread of notes) for a work item in a group.',
+        operationId: 'getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId',
+      },
+    },
+  )
+  .put(
+    '/api/v4/groups/:id/-/work_items/:work_item_iid/discussions/:discussion_id',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdParams,
+      body: 'PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequest',
+      response: {
+        200: 'APIEntitiesDiscussion',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Resolve or unresolve a discussion on a work item in a group.',
+        description:
+          'This feature was introduced in GitLab 19.5. Resolves or unresolves all resolvable notes in a discussion on a work item in a group.',
+        operationId: 'putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId',
+      },
+    },
+  )
+  .get('/api/v4/namespaces/:id/-/work_items/:work_item_iid/notes', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidNotesParams,
+    query: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidNotesQuery,
+    response: {
+      200: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidNotesResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'List notes on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of notes for a work item in a namespace. Project and group namespaces are supported.',
+      operationId: 'getApiV4NamespacesIdDashWorkItemsWorkItemIidNotes',
+    },
+  })
+  .post('/api/v4/namespaces/:id/-/work_items/:work_item_iid/notes', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.postApiV4NamespacesIdDashWorkItemsWorkItemIidNotesParams,
+    body: 'PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequest',
+    response: {
+      201: 'APIEntitiesNote',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Create a note on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.4. Create a new note on a work item in a namespace. Project and group namespaces are supported.',
+      operationId: 'postApiV4NamespacesIdDashWorkItemsWorkItemIidNotes',
+    },
+  })
+  .get('/api/v4/namespaces/:id/-/work_items/:work_item_iid/notes/:note_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdParams,
+    response: {
+      200: 'APIEntitiesNote',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Get a note on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.4. Get a single note for a work item in a namespace. Project and group namespaces are supported.',
+      operationId: 'getApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId',
+    },
+  })
+  .put(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/notes/:note_id',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.putApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdParams,
+      body: 'PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequest',
+      response: {
+        200: 'APIEntitiesNote',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Update a note on a work item.',
+        description:
+          'This feature was introduced in GitLab 19.6. Update an existing note on a work item in a namespace. Project and group namespaces are supported.',
+        operationId: 'putApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId',
+      },
+    },
+  )
+  .delete('/api/v4/namespaces/:id/-/work_items/:work_item_iid/notes/:note_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.deleteApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdParams,
+    response: {
+      204: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      412: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Delete a note on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.6. Delete a note from a work item in a namespace. Project and group namespaces are supported.',
+      operationId: 'deleteApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId',
+    },
+  })
+  .get(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/notes',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidNotesParams,
+      query: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidNotesQuery,
+      response: {
+        200: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidNotesResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List notes on a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.1. Get a paginated list of notes for a work item in a project.',
+        operationId: 'getApiV4ProjectsIdDashWorkItemsWorkItemIidNotes',
+      },
+    },
+  )
+  .post(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/notes',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.postApiV4ProjectsIdDashWorkItemsWorkItemIidNotesParams,
+      body: 'PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequest',
+      response: {
+        201: 'APIEntitiesNote',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Create a note on a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.4. Create a new note on a work item in a project.',
+        operationId: 'postApiV4ProjectsIdDashWorkItemsWorkItemIidNotes',
+      },
+    },
+  )
+  .get(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/notes/:note_id',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdParams,
+      response: {
+        200: 'APIEntitiesNote',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Get a note on a work item.',
+        description:
+          'This feature was introduced in GitLab 19.4. Get a single note for a work item in a project.',
+        operationId: 'getApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId',
+      },
+    },
+  )
+  .put(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/notes/:note_id',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.putApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdParams,
+      body: 'PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequest',
+      response: {
+        200: 'APIEntitiesNote',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Update a note on a work item.',
+        description:
+          'This feature was introduced in GitLab 19.6. Update an existing note on a work item in a project.',
+        operationId: 'putApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId',
+      },
+    },
+  )
+  .delete(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/notes/:note_id',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.deleteApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdParams,
+      response: {
+        204: t.Void(),
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+        412: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Delete a note on a work item.',
+        description:
+          'This feature was introduced in GitLab 19.6. Delete a note from a work item in a project.',
+        operationId: 'deleteApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId',
+      },
+    },
+  )
+  .get('/api/v4/groups/:id/-/work_items/:work_item_iid/notes', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidNotesParams,
+    query: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidNotesQuery,
+    response: {
+      200: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidNotesResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'List notes on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of notes for a work item in a group.',
+      operationId: 'getApiV4GroupsIdDashWorkItemsWorkItemIidNotes',
+    },
+  })
+  .post('/api/v4/groups/:id/-/work_items/:work_item_iid/notes', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.postApiV4GroupsIdDashWorkItemsWorkItemIidNotesParams,
+    body: 'PostApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequest',
+    response: {
+      201: 'APIEntitiesNote',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Create a note on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.4. Create a new note on a work item in a group.',
+      operationId: 'postApiV4GroupsIdDashWorkItemsWorkItemIidNotes',
+    },
+  })
+  .get('/api/v4/groups/:id/-/work_items/:work_item_iid/notes/:note_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdParams,
+    response: {
+      200: 'APIEntitiesNote',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Get a note on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.4. Get a single note for a work item in a group.',
+      operationId: 'getApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId',
+    },
+  })
+  .put('/api/v4/groups/:id/-/work_items/:work_item_iid/notes/:note_id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.putApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdParams,
+    body: 'PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequest',
+    response: {
+      200: 'APIEntitiesNote',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Update a note on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.6. Update an existing note on a work item in a group.',
+      operationId: 'putApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId',
+    },
+  })
+  .delete('/api/v4/groups/:id/-/work_items/:work_item_iid/notes/:note_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.deleteApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdParams,
+    response: {
+      204: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      412: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Delete a note on a work item.',
+      description:
+        'This feature was introduced in GitLab 19.6. Delete a note from a work item in a group.',
+      operationId: 'deleteApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId',
+    },
+  })
+  .get(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/current_user_todos',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidCurrentUserTodosParams,
+      query: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidCurrentUserTodosQuery,
+      response: {
+        200: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidCurrentUserTodosResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List current user to-do items on a work item.',
+        description:
+          'This feature was introduced in GitLab 19.2. Get a paginated list of the current user to-do items for a work item in a namespace. Project and group namespaces are supported.',
+        operationId: 'getApiV4NamespacesIdDashWorkItemsWorkItemIidCurrentUserTodos',
+      },
+    },
+  )
+  .get(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/current_user_todos',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidCurrentUserTodosParams,
+      query: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidCurrentUserTodosQuery,
+      response: {
+        200: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidCurrentUserTodosResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List current user to-do items on a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.2. Get a paginated list of the current user to-do items for a work item in a project.',
+        operationId: 'getApiV4ProjectsIdDashWorkItemsWorkItemIidCurrentUserTodos',
+      },
+    },
+  )
+  .get(
+    '/api/v4/groups/:id/-/work_items/:work_item_iid/current_user_todos',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidCurrentUserTodosParams,
+      query: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidCurrentUserTodosQuery,
+      response: {
+        200: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidCurrentUserTodosResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List current user to-do items on a work item in a group.',
+        description:
+          'This feature was introduced in GitLab 19.2. Get a paginated list of the current user to-do items for a work item in a group.',
+        operationId: 'getApiV4GroupsIdDashWorkItemsWorkItemIidCurrentUserTodos',
+      },
+    },
+  )
+  .get(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/related_merge_requests',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequestsParams,
+      query: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequestsQuery,
+      response: {
+        200: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequestsResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List related merge requests of a work item.',
+        description:
+          'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests related to a work item in a namespace. Project and group namespaces are supported.',
+        operationId: 'getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequests',
+      },
+    },
+  )
+  .get(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/related_merge_requests',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequestsParams,
+      query: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequestsQuery,
+      response: {
+        200: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequestsResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List related merge requests of a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests related to a work item in a project.',
+        operationId: 'getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequests',
+      },
+    },
+  )
+  .get(
+    '/api/v4/groups/:id/-/work_items/:work_item_iid/related_merge_requests',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequestsParams,
+      query: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequestsQuery,
+      response: {
+        200: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequestsResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List related merge requests of a work item in a group.',
+        description:
+          'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests related to a work item in a group.',
+        operationId: 'getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequests',
+      },
+    },
+  )
+  .get(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/related_branches',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranchesParams,
+      query: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranchesQuery,
+      response: {
+        200: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranchesResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List related branches of a work item.',
+        description:
+          'This feature was introduced in GitLab 19.4. Get a paginated list of branches that reference a work item in a namespace. Project and group namespaces are supported. Group-level work items have no repository to search, so they always return an empty list.',
+        operationId: 'getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranches',
+      },
+    },
+  )
+  .get(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/related_branches',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedBranchesParams,
+      query: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedBranchesQuery,
+      response: {
+        200: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedBranchesResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List related branches of a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.4. Get a paginated list of branches that reference a work item in a project.',
+        operationId: 'getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedBranches',
+      },
+    },
+  )
+  .get(
+    '/api/v4/groups/:id/-/work_items/:work_item_iid/related_branches',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedBranchesParams,
+      query: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedBranchesQuery,
+      response: {
+        200: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedBranchesResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List related branches of a work item in a group.',
+        description:
+          'This feature was introduced in GitLab 19.4. Get a paginated list of branches that reference a work item in a group.',
+        operationId: 'getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedBranches',
+      },
+    },
+  )
+  .get(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/closing_merge_requests',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidClosingMergeRequestsParams,
+      query: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidClosingMergeRequestsQuery,
+      response: {
+        200: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidClosingMergeRequestsResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List closing merge requests of a work item.',
+        description:
+          'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests that close a work item in a namespace. Project and group namespaces are supported.',
+        operationId: 'getApiV4NamespacesIdDashWorkItemsWorkItemIidClosingMergeRequests',
+      },
+    },
+  )
+  .get(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/closing_merge_requests',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidClosingMergeRequestsParams,
+      query: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidClosingMergeRequestsQuery,
+      response: {
+        200: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidClosingMergeRequestsResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List closing merge requests of a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests that close a work item in a project.',
+        operationId: 'getApiV4ProjectsIdDashWorkItemsWorkItemIidClosingMergeRequests',
+      },
+    },
+  )
+  .get(
+    '/api/v4/groups/:id/-/work_items/:work_item_iid/closing_merge_requests',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidClosingMergeRequestsParams,
+      query: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidClosingMergeRequestsQuery,
+      response: {
+        200: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidClosingMergeRequestsResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List closing merge requests of a work item in a group.',
+        description:
+          'This feature was introduced in GitLab 19.3. Get a paginated list of merge requests that close a work item in a group.',
+        operationId: 'getApiV4GroupsIdDashWorkItemsWorkItemIidClosingMergeRequests',
+      },
+    },
+  )
+  .get(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/award_emoji',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmojiParams,
+      query: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmojiQuery,
+      response: {
+        200: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmojiResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List emoji reactions on a work item.',
+        description:
+          'This feature was introduced in GitLab 19.1. Get a paginated list of emoji reactions for a work item in a namespace. Project and group namespaces are supported.',
+        operationId: 'getApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmoji',
+      },
+    },
+  )
+  .get(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/award_emoji',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidAwardEmojiParams,
+      query: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidAwardEmojiQuery,
+      response: {
+        200: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidAwardEmojiResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List emoji reactions on a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.1. Get a paginated list of emoji reactions for a work item in a project.',
+        operationId: 'getApiV4ProjectsIdDashWorkItemsWorkItemIidAwardEmoji',
+      },
+    },
+  )
+  .get('/api/v4/groups/:id/-/work_items/:work_item_iid/award_emoji', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmojiParams,
+    query: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmojiQuery,
+    response: {
+      200: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmojiResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'List emoji reactions on a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of emoji reactions for a work item in a group.',
+      operationId: 'getApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmoji',
+    },
+  })
+  .get(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/linked_resources',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedResourcesParams,
+      query: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedResourcesQuery,
+      response: {
+        200: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedResourcesResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List linked resources of a work item.',
+        description:
+          'This feature was introduced in GitLab 19.1. Get a paginated list of resources linked to a work item in a namespace. Project and group namespaces are supported.',
+        operationId: 'getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedResources',
+      },
+    },
+  )
+  .get(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/linked_resources',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedResourcesParams,
+      query: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedResourcesQuery,
+      response: {
+        200: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedResourcesResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List linked resources of a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.1. Get a paginated list of resources linked to a work item in a project.',
+        operationId: 'getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedResources',
+      },
+    },
+  )
+  .get(
+    '/api/v4/groups/:id/-/work_items/:work_item_iid/linked_resources',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedResourcesParams,
+      query: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedResourcesQuery,
+      response: {
+        200: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedResourcesResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List linked resources of a work item in a group.',
+        description:
+          'This feature was introduced in GitLab 19.1. Get a paginated list of resources linked to a work item in a group.',
+        operationId: 'getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedResources',
+      },
+    },
+  )
+  .get(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/linked_items',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItemsParams,
+      query: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItemsQuery,
+      response: {
+        200: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItemsResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List linked items of a work item.',
+        description:
+          'This feature was introduced in GitLab 19.1. Get a paginated list of items linked to a work item in a namespace. Project and group namespaces are supported.',
+        operationId: 'getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItems',
+      },
+    },
+  )
+  .get(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/linked_items',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedItemsParams,
+      query: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedItemsQuery,
+      response: {
+        200: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedItemsResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List linked items of a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.1. Get a paginated list of items linked to a work item in a project.',
+        operationId: 'getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedItems',
+      },
+    },
+  )
+  .get('/api/v4/groups/:id/-/work_items/:work_item_iid/linked_items', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItemsParams,
+    query: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItemsQuery,
+    response: {
+      200: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItemsResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'List linked items of a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of items linked to a work item in a group.',
+      operationId: 'getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItems',
+    },
+  })
+  .get('/api/v4/namespaces/:id/-/work_items/:work_item_iid/children', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenParams,
+    query: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenQuery,
+    response: {
+      200: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'List child work items of a work item.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of child work items for a work item in a namespace. Project and group namespaces are supported. Opened child work items are listed before closed child work items, each in the order set on the parent work item.',
+      operationId: 'getApiV4NamespacesIdDashWorkItemsWorkItemIidChildren',
+    },
+  })
+  .put(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/children/:child_id',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.putApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdParams,
+      body: 'PutApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequest',
+      response: {
+        200: 'APIEntitiesWorkItemBasic',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+        422: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Reorder a child work item.',
+        description:
+          'This feature was introduced in GitLab 19.4. Reorder a child work item in the list of child work items of its parent work item in a namespace. Project and group namespaces are supported. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. The work item in `move_before_id` or `move_after_id` must be another child work item of the same parent work item that the current user can view.',
+        operationId: 'putApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId',
+      },
+    },
+  )
+  .post(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/children/:child_id',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.postApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdParams,
+      response: {
+        201: 'APIEntitiesWorkItemBasic',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+        409: t.Void(),
+        422: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Attach a child work item.',
+        description:
+          'This feature was introduced in GitLab 19.3. Attach an existing work item as a child work item of a work item in a namespace. Project and group namespaces are supported. The child work item is placed first. A work item that already has a different parent work item is moved to this parent work item. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. If the parent work item is an epic in a group, only the child work item needs that membership.',
+        operationId: 'postApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId',
+      },
+    },
+  )
+  .delete(
+    '/api/v4/namespaces/:id/-/work_items/:work_item_iid/children/:child_id',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.deleteApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdParams,
+      response: {
+        204: t.Void(),
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+        422: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Detach a child work item.',
+        description:
+          'This feature was introduced in GitLab 19.4. Remove a child work item from its parent work item in a namespace. Project and group namespaces are supported. The child work item is not deleted. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found.',
+        operationId: 'deleteApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId',
+      },
+    },
+  )
+  .get(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/children',
+    ({ params, query }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenParams,
+      query: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenQuery,
+      response: {
+        200: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenResponse200,
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'List child work items of a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.1. Get a paginated list of child work items for a work item in a project. Opened child work items are listed before closed child work items, each in the order set on the parent work item.',
+        operationId: 'getApiV4ProjectsIdDashWorkItemsWorkItemIidChildren',
+      },
+    },
+  )
+  .put(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/children/:child_id',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.putApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdParams,
+      body: 'PutApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequest',
+      response: {
+        200: 'APIEntitiesWorkItemBasic',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+        422: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Reorder a child work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.4. Reorder a child work item in the list of child work items of its parent work item in a project. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. The work item in `move_before_id` or `move_after_id` must be another child work item of the same parent work item that the current user can view.',
+        operationId: 'putApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId',
+      },
+    },
+  )
+  .post(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/children/:child_id',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.postApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdParams,
+      response: {
+        201: 'APIEntitiesWorkItemBasic',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+        409: t.Void(),
+        422: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Attach a child work item to a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.3. Attach an existing work item as a child work item of a work item in a project. The child work item is placed first. A work item that already has a different parent work item is moved to this parent work item. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. If the parent work item is an epic in a group, only the child work item needs that membership.',
+        operationId: 'postApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId',
+      },
+    },
+  )
+  .delete(
+    '/api/v4/projects/:project_id/-/work_items/:work_item_iid/children/:child_id',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.deleteApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdParams,
+      response: {
+        204: t.Void(),
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+        422: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Detach a child work item from a work item in a project.',
+        description:
+          'This feature was introduced in GitLab 19.4. Remove a child work item from its parent work item in a project. The child work item is not deleted. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found.',
+        operationId: 'deleteApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId',
+      },
+    },
+  )
+  .get('/api/v4/groups/:id/-/work_items/:work_item_iid/children', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidChildrenParams,
+    query: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidChildrenQuery,
+    response: {
+      200: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidChildrenResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'List child work items of a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.1. Get a paginated list of child work items for a work item in a group. Opened child work items are listed before closed child work items, each in the order set on the parent work item.',
+      operationId: 'getApiV4GroupsIdDashWorkItemsWorkItemIidChildren',
+    },
+  })
+  .put(
+    '/api/v4/groups/:id/-/work_items/:work_item_iid/children/:child_id',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.putApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdParams,
+      body: 'PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequest',
+      response: {
+        200: 'APIEntitiesWorkItemBasic',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+        422: t.Void(),
+      },
+      detail: {
+        tags: ['Work items'],
+        summary: 'Reorder a child work item in a group.',
+        description:
+          'This feature was introduced in GitLab 19.4. Reorder a child work item in the list of child work items of its parent work item in a group. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. The work item in `move_before_id` or `move_after_id` must be another child work item of the same parent work item that the current user can view.',
+        operationId: 'putApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId',
+      },
+    },
+  )
+  .post('/api/v4/groups/:id/-/work_items/:work_item_iid/children/:child_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.postApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdParams,
+    response: {
+      201: 'APIEntitiesWorkItemBasic',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      409: t.Void(),
+      422: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Attach a child work item to a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.3. Attach an existing work item as a child work item of a work item in a group. The child work item is placed first. A work item that already has a different parent work item is moved to this parent work item. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found. If the parent work item is an epic in a group, only the child work item needs that membership.',
+      operationId: 'postApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId',
+    },
+  })
+  .delete('/api/v4/groups/:id/-/work_items/:work_item_iid/children/:child_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.deleteApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdParams,
+    response: {
+      204: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Detach a child work item from a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 19.4. Remove a child work item from its parent work item in a group. The child work item is not deleted. The current user must be able to update the parent work item. The current user must also be a member of the project or group of each work item. If not, the child work item is not found.',
+      operationId: 'deleteApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId',
+    },
+  })
+  .get('/api/v4/namespaces/:id/-/work_items/:work_item_iid', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidParams,
+    query: ApiModel.getApiV4NamespacesIdDashWorkItemsWorkItemIidQuery,
+    response: {
+      200: 'APIEntitiesWorkItemBasic',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Get a work item.',
+      description:
+        'This feature was introduced in GitLab 18.10. Get a single work item in a namespace. Project and group namespaces are supported.',
+      operationId: 'getApiV4NamespacesIdDashWorkItemsWorkItemIid',
+    },
+  })
+  .delete('/api/v4/namespaces/:id/-/work_items/:work_item_iid', ({ params }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.deleteApiV4NamespacesIdDashWorkItemsWorkItemIidParams,
+    response: { 204: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Delete a work item.',
+      description:
+        'This feature was introduced in GitLab 18.11. Delete a work item in a namespace. Project and group namespaces are supported. Requires administrator access or the Planner or Owner role. Authors who are members of the project or group can also delete their own work items. Only administrators and users with the Owner role can delete incidents.',
+      operationId: 'deleteApiV4NamespacesIdDashWorkItemsWorkItemIid',
+    },
+  })
+  .patch('/api/v4/namespaces/:id/-/work_items/:work_item_iid', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.patchApiV4NamespacesIdDashWorkItemsWorkItemIidParams,
+    body: 'PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequest',
+    response: {
+      200: 'APIEntitiesWorkItemBasic',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      409: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Update a work item.',
+      description:
+        'This feature was introduced in GitLab 19.0. Update a work item in a namespace. Project and group namespaces are supported.',
+      operationId: 'patchApiV4NamespacesIdDashWorkItemsWorkItemIid',
+    },
+  })
+  .get('/api/v4/projects/:project_id/-/work_items/:work_item_iid', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidParams,
+    query: ApiModel.getApiV4ProjectsIdDashWorkItemsWorkItemIidQuery,
+    response: {
+      200: 'APIEntitiesWorkItemBasic',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Get a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 18.10. Get a single work item in a project.',
+      operationId: 'getApiV4ProjectsIdDashWorkItemsWorkItemIid',
+    },
+  })
+  .delete('/api/v4/projects/:project_id/-/work_items/:work_item_iid', ({ params }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.deleteApiV4ProjectsIdDashWorkItemsWorkItemIidParams,
+    response: { 204: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Delete a work item in a project.',
+      description:
+        'This feature was introduced in GitLab 18.11. Delete a work item in a project. Requires administrator access or the Planner or Owner role. Authors who are members of the project or group can also delete their own work items. Only administrators and users with the Owner role can delete incidents.',
+      operationId: 'deleteApiV4ProjectsIdDashWorkItemsWorkItemIid',
+    },
+  })
+  .patch('/api/v4/projects/:project_id/-/work_items/:work_item_iid', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.patchApiV4ProjectsIdDashWorkItemsWorkItemIidParams,
+    body: 'PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequest',
+    response: {
+      200: 'APIEntitiesWorkItemBasic',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      409: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Update a work item in a project.',
+      description: 'This feature was introduced in GitLab 19.0. Update a work item in a project.',
+      operationId: 'patchApiV4ProjectsIdDashWorkItemsWorkItemIid',
+    },
+  })
+  .get('/api/v4/groups/:id/-/work_items/:work_item_iid', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidParams,
+    query: ApiModel.getApiV4GroupsIdDashWorkItemsWorkItemIidQuery,
+    response: {
+      200: 'APIEntitiesWorkItemBasic',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Get a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 18.10. Get a single work item in a group.',
+      operationId: 'getApiV4GroupsIdDashWorkItemsWorkItemIid',
+    },
+  })
+  .delete('/api/v4/groups/:id/-/work_items/:work_item_iid', ({ params }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.deleteApiV4GroupsIdDashWorkItemsWorkItemIidParams,
+    response: { 204: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Delete a work item in a group.',
+      description:
+        'This feature was introduced in GitLab 18.11. Delete a work item in a group. Requires administrator access or the Planner or Owner role. Authors who are members of the project or group can also delete their own work items. Only administrators and users with the Owner role can delete incidents.',
+      operationId: 'deleteApiV4GroupsIdDashWorkItemsWorkItemIid',
+    },
+  })
+  .patch('/api/v4/groups/:id/-/work_items/:work_item_iid', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.patchApiV4GroupsIdDashWorkItemsWorkItemIidParams,
+    body: 'PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequest',
+    response: {
+      200: 'APIEntitiesWorkItemBasic',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      409: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Update a work item in a group.',
+      description: 'This feature was introduced in GitLab 19.0. Update a work item in a group.',
+      operationId: 'patchApiV4GroupsIdDashWorkItemsWorkItemIid',
+    },
+  })
+  .get('/api/v4/namespaces/:id/-/work_items', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.getApiV4NamespacesIdDashWorkItemsParams,
+    query: ApiModel.getApiV4NamespacesIdDashWorkItemsQuery,
+    response: {
+      200: ApiModel.getApiV4NamespacesIdDashWorkItemsResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'List work items.',
+      description:
+        'This feature was introduced in GitLab 18.10. Get a list of work items in a namespace. Project and group namespaces are supported.',
+      operationId: 'getApiV4NamespacesIdDashWorkItems',
+    },
+  })
+  .post('/api/v4/namespaces/:id/-/work_items', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.postApiV4NamespacesIdDashWorkItemsParams,
+    body: 'PostApiV4NamespacesIdDashWorkItemsRequest',
+    response: {
+      201: 'APIEntitiesWorkItemBasic',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Create a work item.',
+      description:
+        'This feature was introduced in GitLab 18.11. Create a work item in a namespace. Project and group namespaces are supported.',
+      operationId: 'postApiV4NamespacesIdDashWorkItems',
+    },
+  })
+  .get('/api/v4/projects/:project_id/-/work_items', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.getApiV4ProjectsIdDashWorkItemsParams,
+    query: ApiModel.getApiV4ProjectsIdDashWorkItemsQuery,
+    response: {
+      200: ApiModel.getApiV4ProjectsIdDashWorkItemsResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'List work items in a project.',
+      description:
+        'This feature was introduced in GitLab 18.10. Get a list of work items in a project.',
+      operationId: 'getApiV4ProjectsIdDashWorkItems',
+    },
+  })
+  .post('/api/v4/projects/:project_id/-/work_items', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.postApiV4ProjectsIdDashWorkItemsParams,
+    body: 'PostApiV4ProjectsIdDashWorkItemsRequest',
+    response: {
+      201: 'APIEntitiesWorkItemBasic',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Create a work item in a project.',
+      description: 'This feature was introduced in GitLab 18.11. Create a work item in a project.',
+      operationId: 'postApiV4ProjectsIdDashWorkItems',
+    },
+  })
+  .get('/api/v4/groups/:id/-/work_items', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.getApiV4GroupsIdDashWorkItemsParams,
+    query: ApiModel.getApiV4GroupsIdDashWorkItemsQuery,
+    response: {
+      200: ApiModel.getApiV4GroupsIdDashWorkItemsResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'List work items in a group.',
+      description:
+        'This feature was introduced in GitLab 18.10. Get a list of work items in a group.',
+      operationId: 'getApiV4GroupsIdDashWorkItems',
+    },
+  })
+  .post('/api/v4/groups/:id/-/work_items', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.postApiV4GroupsIdDashWorkItemsParams,
+    body: 'PostApiV4GroupsIdDashWorkItemsRequest',
+    response: {
+      201: 'APIEntitiesWorkItemBasic',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Work items'],
+      summary: 'Create a work item in a group.',
+      description: 'This feature was introduced in GitLab 18.11. Create a work item in a group.',
+      operationId: 'postApiV4GroupsIdDashWorkItems',
+    },
+  })
   .get('/api/v4/web_commits/public_key', () => { throw new Error('Not implemented') }, {
     response: { 200: t.Void(), 404: t.Void(), 503: t.Void() },
     detail: {
@@ -14156,7 +16305,7 @@ export const api = new Elysia()
       tags: ['Repositories'],
       summary: 'Compare branches, tags, or commits',
       description:
-        'Compares branches, tags, or commits. Retrieves the differences between two branches, tags, or commits in a specified project. This endpoint can be accessed without authentication if the repository is publicly accessible. When `compare_timeout` is `true`, the comparison exceeded size limits: the `commits` array is still complete, but the `diffs` array might be incomplete, and individual diff objects might have empty `diff` strings. This endpoint is rate-limited for each authenticated user, and for each IP address for unauthenticated requests. On GitLab Self-Managed and GitLab Dedicated, an administrator can change these limits in the application settings.',
+        'Compares branches, tags, or commits. Retrieves the differences between two branches, tags, or commits in a specified project. This endpoint can be accessed without authentication if the repository is publicly accessible. For unauthenticated requests, the `commits` array contains at most the 100 most recent commits in the range. Authenticate to retrieve all commits. This commit limit is behind a feature flag named `compare_api_anonymous_commits_limit`, disabled by default. When `compare_timeout` is `true`, the comparison exceeded size limits: the `commits` array is still complete, but the `diffs` array might be incomplete, and individual diff objects might have empty `diff` strings. If computing the diff times out in Gitaly, the endpoint returns `503 Service Unavailable` with a `Retry-After` header. Requests for the same comparison return `503` without recomputing the diff until the `Retry-After` period has passed. This behavior is behind a feature flag named `compare_api_diff_timeout_cache`, disabled by default. This endpoint is rate-limited for each authenticated user, and for each IP address for unauthenticated requests. On GitLab Self-Managed and GitLab Dedicated, an administrator can change these limits in the application settings. On GitLab.com, each user can make 5,000 requests every minute, and unauthenticated requests are limited to 100 requests every minute for each IP address. On GitLab Self-Managed and GitLab Dedicated, the limits are off by default. These rate limits are behind a feature flag named `compare_api_rate_limit`, disabled by default. On GitLab.com, requests also count toward the general limit of 2,000 requests every minute for each user, which applies whether or not the flag is enabled.',
       operationId: 'getApiV4ProjectsIdRepositoryCompare',
     },
   })
@@ -14787,7 +16936,7 @@ export const api = new Elysia()
       tags: ['Protected branches'],
       summary: 'Protect repository branches',
       description:
-        'Protects a specified repository branch or several project repository branches using a wildcard protected branch. You can set multiple access levels for `allowed_to_push` and `allowed_to_merge`. The most permissive access level determines who can perform the action. Do not include `id` in the `allowed_to_push`, `allowed_to_merge`, or `allowed_to_unprotect` arrays. An `id` that does not match an existing record returns `404 Not Found`. Unlike the UI, the API does not clear other access levels when an element sets `access_level` to `0` (No access).',
+        "Protects a specified repository branch or several project repository branches using a wildcard protected branch. By default, GitLab protects a project's default branch when the branch is created, based on the initial default branch protection settings. To change an existing protection, update the protected branch instead. You can set multiple access levels for `allowed_to_push` and `allowed_to_merge`. The most permissive access level determines who can perform the action. Do not include `id` in the `allowed_to_push`, `allowed_to_merge`, or `allowed_to_unprotect` arrays. An `id` that does not match an existing record returns `404 Not Found`. Unlike the UI, the API does not clear other access levels when an element sets `access_level` to `0` (No access).",
       operationId: 'postApiV4ProjectsIdProtectedBranches',
     },
   })
@@ -18122,7 +20271,8 @@ export const api = new Elysia()
       detail: {
         tags: ['Merge requests'],
         summary: 'Retrieve a merge request diff version',
-        description: 'Retrieves a merge request diff version.',
+        description:
+          'Retrieves a merge request diff version. Requests count toward the merge request diff read rate limit. By default, the limit is 300 requests every minute for each user or IP address, set by the `merge_requests_read_diffs_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_read_diffs_rate_limit_enforce`, disabled by default.',
         operationId: 'getApiV4ProjectsIdMergeRequestsMergeRequestIidVersionsVersionId',
       },
     },
@@ -18180,7 +20330,7 @@ export const api = new Elysia()
         tags: ['Merge request approvals'],
         summary: 'Approve merge request',
         description:
-          'Approves a specified merge request. The currently authenticated user must be an eligible approver. The `sha` parameter ensures you are approving the current version of the merge request. If defined, the value must match the merge request’s HEAD commit SHA, and the diff must not have changed since a version with that SHA, for example after a target branch change. Otherwise returns a `409 Conflict` response. An approval sent immediately after the merge request is created can come before its commit is processed, and a new commit can then reset the approval. To avoid this, wait until `detailed_merge_status` is not `checking` or `approvals_syncing` and the merge request diff has a `patch_id_sha`, or send `sha`. With `sha`, GitLab records the approved version even before a diff exists, so a later push does not reset the approval. The response has the same attributes as retrieving the approval state, which depend on the edition.',
+          'Approves a specified merge request. The currently authenticated user must be an eligible approver. The `sha` parameter ensures you are approving the current version of the merge request. If defined, the value must match the merge request’s HEAD commit SHA, and the diff must not have changed since a version with that SHA, for example after a target branch change. Otherwise returns a `409 Conflict` response. If the diff changed since a version with that SHA, wait for the next commit to the source branch, or review the current diff and approve without `sha`. An approval sent immediately after the merge request is created can come before its commit is processed, and a new commit can then reset the approval. To avoid this, wait until `detailed_merge_status` is not `checking` or `approvals_syncing` and the merge request diff has a `patch_id_sha`, or send `sha`. With `sha`, GitLab records the approved version even before a diff exists, so a later push does not reset the approval. The response has the same attributes as retrieving the approval state, which depend on the edition.',
         operationId: 'postApiV4ProjectsIdMergeRequestsMergeRequestIidApprove',
       },
     },
@@ -18451,7 +20601,8 @@ export const api = new Elysia()
     detail: {
       tags: ['Merge requests'],
       summary: 'Update a merge request',
-      description: 'Updates a merge request for a specified project.',
+      description:
+        'Updates a merge request for a specified project. By default, this endpoint has a rate limit of 600 requests every minute for each user, set by the `merge_requests_update_limit` application setting. The limit is shared with other ways of updating merge requests, like GraphQL and the UI. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_update_rate_limit`, disabled by default. The `lock_version` check covers only the title and description. Changes to other attributes, like labels or reviewers, do not cause a conflict. When a request returns `409 Conflict`, label and state changes in the same request might already be applied. Retrieve the merge request again and retry with the new `lock_version`.',
       operationId: 'putApiV4ProjectsIdMergeRequestsMergeRequestIid',
     },
   })
@@ -18592,7 +20743,7 @@ export const api = new Elysia()
         tags: ['Merge requests'],
         summary: 'Retrieve merge request changes',
         description:
-          'Retrieves changes for a specified merge request. The diffs have the same size limits as other diffs returned by the API or shown in the UI. When the limits affect the results, the `overflow` field is `true`. Deprecated in GitLab 15.7 and scheduled for removal in API v5. Use GET /projects/:id/merge_requests/:merge_request_iid/diffs instead.',
+          'Retrieves changes for a specified merge request. The diffs have the same size limits as other diffs returned by the API or shown in the UI. When the limits affect the results, the `overflow` field is `true`. Requests count toward the merge request diff read rate limit. By default, the limit is 300 requests every minute for each user or IP address, set by the `merge_requests_read_diffs_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_read_diffs_rate_limit_enforce`, disabled by default. Deprecated in GitLab 15.7 and scheduled for removal in API v5. Use GET /projects/:id/merge_requests/:merge_request_iid/diffs instead.',
         operationId: 'getApiV4ProjectsIdMergeRequestsMergeRequestIidChanges',
       },
     },
@@ -18614,7 +20765,7 @@ export const api = new Elysia()
         tags: ['Merge requests'],
         summary: 'List all merge request diffs',
         description:
-          'Lists all merge request diffs. This endpoint is subject to merge request diff limits. Merge requests that exceed the diff limits return limited results.',
+          'Lists all merge request diffs. This endpoint is subject to merge request diff limits. Merge requests that exceed the diff limits return limited results. Requests count toward the merge request diff read rate limit. By default, the limit is 300 requests every minute for each user or IP address, set by the `merge_requests_read_diffs_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_read_diffs_rate_limit_enforce`, disabled by default.',
         operationId: 'getApiV4ProjectsIdMergeRequestsMergeRequestIidDiffs',
       },
     },
@@ -18628,7 +20779,8 @@ export const api = new Elysia()
       detail: {
         tags: ['Merge requests'],
         summary: 'Retrieve merge request raw diffs',
-        description: 'Retrieves the raw diffs of the files changed in a merge request.',
+        description:
+          'Retrieves the raw diffs of the files changed in a merge request. Requests count toward the merge request diff read rate limit. By default, the limit is 300 requests every minute for each user or IP address, set by the `merge_requests_read_diffs_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_read_diffs_rate_limit_enforce`, disabled by default.',
         operationId: 'getApiV4ProjectsIdMergeRequestsMergeRequestIidRawDiffs',
       },
     },
@@ -18763,7 +20915,7 @@ export const api = new Elysia()
         tags: ['Merge requests'],
         summary: 'Rebase a merge request',
         description:
-          'Rebases a merge request. Automatically rebases the `source_branch` of the merge request against its `target_branch`. The rebase runs asynchronously. To check its status, poll the retrieve merge request endpoint with `include_rebase_in_progress` set to `true`. While the rebase runs, `rebase_in_progress` is `true`. When it ends, `rebase_in_progress` is `false`, and `merge_error` holds the error if the rebase failed.',
+          'Rebases a merge request. Automatically rebases the `source_branch` of the merge request against its `target_branch`. The rebase runs asynchronously. To check its status, poll the retrieve merge request endpoint with `include_rebase_in_progress` set to `true`. While the rebase runs, `rebase_in_progress` is `true`. When it ends, `rebase_in_progress` is `false`, and `merge_error` holds the error if the rebase failed. By default, this endpoint has a rate limit of 30 requests every minute for each user, set by the `merge_requests_rebase_limit` application setting. Rebases from the UI and the `/rebase` quick action count toward the same limit. Set the limit to `0` to turn it off. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_rebase_rate_limit`, disabled by default.',
         operationId: 'putApiV4ProjectsIdMergeRequestsMergeRequestIidRebase',
       },
     },
@@ -23993,7 +26145,7 @@ export const api = new Elysia()
         tags: ['Files'],
         summary: 'Retrieve file blame history from a repository',
         description:
-          'Retrieves blame history for a specified file in a repository. Each blame range contains lines and their corresponding commit information. This endpoint is rate-limited for each authenticated user for a given project, and for each IP address for unauthenticated requests. On GitLab Self-Managed and GitLab Dedicated, an administrator can change these limits in the application settings. The default limits are 400 requests every minute for each user and project, set by `project_repositories_blame_limit`, and 400 requests every minute for each IP address, set by `project_repositories_blame_unauthenticated_limit`. A limit of `0` disables it. `HEAD` requests do not count toward these limits. The GraphQL `blame` field on `RepositoryBlob` shares these limits.',
+          'Retrieves blame history for a specified file in a repository. Each blame range contains lines and their corresponding commit information. For files larger than 300 MiB, this endpoint does not return the `X-Gitlab-Content-Sha256` header. This size limit is behind a feature flag named `files_api_content_sha_size_cap`, disabled by default. This endpoint is rate-limited for each authenticated user for a given project, and for each IP address for unauthenticated requests. On GitLab Self-Managed and GitLab Dedicated, an administrator can change these limits in the application settings. The default limits are 400 requests every minute for each user and project, set by `project_repositories_blame_limit`, and 400 requests every minute for each IP address, set by `project_repositories_blame_unauthenticated_limit`. A limit of `0` disables it. `HEAD` requests do not count toward these limits. The GraphQL `blame` field on `RepositoryBlob` shares these limits.',
         operationId: 'getApiV4ProjectsIdRepositoryFilesFilePathBlame',
       },
     },
@@ -26662,7 +28814,8 @@ export const api = new Elysia()
     detail: {
       tags: ['Commits'],
       summary: 'List all repository commits',
-      description: 'Lists all commits for a specified project repository.',
+      description:
+        'Lists all commits for a specified project repository. Requests that use the `with_stats` or `all` parameter are rate-limited for each user, or for each IP address for unauthenticated requests. A request with `with_stats` counts as the number of commits returned, and a request that uses `all` counts as `3` more. The default limit is 5,000 every minute, set by the `project_repository_commits_api_limit` application setting. A limit of `0` disables it. This rate limit is behind a feature flag named `rate_limit_project_repository_commits_api`, disabled by default.',
       operationId: 'getApiV4ProjectsIdRepositoryCommits',
     },
   })
@@ -26833,7 +28986,8 @@ export const api = new Elysia()
       detail: {
         tags: ['Commits'],
         summary: 'List all merge requests associated with a commit',
-        description: 'Lists all merge requests associated with a specified commit.',
+        description:
+          'Lists all merge requests associated with a specified commit. A merge request is associated with a commit when the commit is in the latest diff version of the merge request, when the commit is the merge commit or squash commit of the merge request, or when GitLab created the commit by rebasing the merge request before the merge. The response can include more than one merge request and does not identify which one first introduced the commit. To return only merged merge requests, set `state` to `merged`.',
         operationId: 'getApiV4ProjectsIdRepositoryCommitsShaMergeRequests',
       },
     },
@@ -29365,7 +31519,7 @@ export const api = new Elysia()
       tags: ['Branches'],
       summary: 'Delete all merged branches',
       description:
-        'Deletes all branches that are merged into the default branch for a project. Protected branches are not deleted.',
+        'Deletes all branches that are merged into the default branch for a project. Protected branches are not deleted. This endpoint is rate-limited for each user. On GitLab.com, each user can make 60 requests every minute. The limit is shared with deleting merged branches in the UI. An administrator can change the limit with the `delete_merged_branches_limit` application setting. This rate limit is behind a feature flag named `delete_merged_branches_rate_limit`, disabled by default.',
       operationId: 'deleteApiV4ProjectsIdRepositoryMergedBranches',
     },
   })

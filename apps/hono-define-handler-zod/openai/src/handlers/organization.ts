@@ -295,7 +295,7 @@ export const organizationHandler = new Hono()
   )
   .get(
     '/organization/projects/:project_id/api_keys/:api_key_id',
-    getOrganizationProjectsProjectIdApiKeysApiKeyIdHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+    getOrganizationProjectsProjectIdApiKeysApiKeyIdHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
   )
   .post(
     '/organization/projects/:project_id/api_keys/:api_key_id',

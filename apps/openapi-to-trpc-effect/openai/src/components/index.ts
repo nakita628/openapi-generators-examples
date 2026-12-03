@@ -37592,6 +37592,68 @@ export const ProjectSchema = Schema.Struct({
 
 export type ProjectSchema = Schema.Schema.Type<typeof ProjectSchema>
 
+export const ApiKeySpendLimitEnforcementStatusSchema = Schema.Literals(['inactive', 'enforcing'])
+
+export type ApiKeySpendLimitEnforcementStatusSchema = Schema.Schema.Type<
+  typeof ApiKeySpendLimitEnforcementStatusSchema
+>
+
+export const ApiKeySpendLimitEnforcementBodySchema = Schema.Struct({
+  status: ApiKeySpendLimitEnforcementStatusSchema.annotate({
+    description:
+      'The status is `enforcing` while the spend limit is blocking requests made with this API key, and `inactive` otherwise.',
+  }),
+})
+
+export type ApiKeySpendLimitEnforcementBodySchema = Schema.Schema.Type<
+  typeof ApiKeySpendLimitEnforcementBodySchema
+>
+
+export const ApiKeySpendLimitBodySchema = Schema.Struct({
+  threshold_amount: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'The monthly hard spend limit amount, in USD cents.',
+  }),
+  currency: Schema.Literal('USD')
+    .pipe(Schema.withDecodingDefault(Effect.succeed('USD')))
+    .annotate({
+      description: 'The currency for the threshold amount. Currently, only `USD` is supported.',
+    }),
+  interval: Schema.Literal('month')
+    .pipe(Schema.withDecodingDefault(Effect.succeed('month')))
+    .annotate({
+      description:
+        'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+    }),
+  enforcement: ApiKeySpendLimitEnforcementBodySchema.annotate({
+    description: 'The current enforcement state of the hard spend limit.',
+  }),
+}).annotate({ description: 'Represents a hard spend limit configured for a project API key.' })
+
+export type ApiKeySpendLimitBodySchema = Schema.Schema.Type<typeof ApiKeySpendLimitBodySchema>
+
+export const SpendLimitSchema = Schema.Union([
+  ApiKeySpendLimitBodySchema.annotate({
+    description: 'The hard spend limit for this API key, or null if no limit is configured.',
+  }),
+  Schema.Null,
+])
+
+export type SpendLimitSchema = Schema.Schema.Type<typeof SpendLimitSchema>
+
+export const ProjectApiKeyStatusSchema = Schema.Literals(['active', 'inactive'])
+
+export type ProjectApiKeyStatusSchema = Schema.Schema.Type<typeof ProjectApiKeyStatusSchema>
+
+export const DeletedAtSchema = Schema.Union([
+  Schema.Number.check(Schema.isInt()).annotate({
+    description:
+      'The Unix timestamp (in seconds) when the key was revoked, or null if unavailable.',
+  }),
+  Schema.Null,
+])
+
+export type DeletedAtSchema = Schema.Schema.Type<typeof DeletedAtSchema>
+
 export const ProjectApiKeyOwnerUserSchema = Schema.Struct({
   id: Schema.String.annotate({
     description: 'The identifier, which can be referenced in API endpoints',
@@ -37622,6 +37684,7 @@ export type ProjectApiKeyOwnerServiceAccountSchema = Schema.Schema.Type<
 >
 
 export const ProjectApiKeySchema = Schema.Struct({
+  spend_limit: Schema.optionalKey(SpendLimitSchema),
   object: Schema.Literal('organization.project.api_key').annotate({
     description: 'The object type, which is always `organization.project.api_key`',
   }),
@@ -37630,6 +37693,8 @@ export const ProjectApiKeySchema = Schema.Struct({
   created_at: Schema.Number.check(Schema.isInt()).annotate({
     description: 'The Unix timestamp (in seconds) of when the API key was created',
   }),
+  status: ProjectApiKeyStatusSchema,
+  deleted_at: Schema.optionalKey(DeletedAtSchema),
   expires_at: Schema.optionalKey(
     Schema.Union([Schema.Number.check(Schema.isInt()), Schema.Null]).annotate({
       description:
@@ -37970,6 +38035,7 @@ export const ProjectServiceAccountSchema = Schema.Struct({
 export type ProjectServiceAccountSchema = Schema.Schema.Type<typeof ProjectServiceAccountSchema>
 
 export const ProjectServiceAccountApiKeySchema = Schema.Struct({
+  spend_limit: Schema.optionalKey(SpendLimitSchema),
   object: Schema.Literal('organization.project.service_account.api_key').annotate({
     description: 'The object type, which is always `organization.project.service_account.api_key`',
   }),
@@ -37989,7 +38055,37 @@ export type ProjectServiceAccountApiKeySchema = Schema.Schema.Type<
   typeof ProjectServiceAccountApiKeySchema
 >
 
+export const CreateSpendLimitParamsSchema = Schema.Struct({
+  threshold_amount: Schema.Number.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1)).annotate({
+    description: 'The monthly hard spend limit amount, in USD cents.',
+  }),
+  currency: Schema.Literal('USD')
+    .pipe(Schema.withDecodingDefault(Effect.succeed('USD')))
+    .annotate({
+      description: 'The currency for the threshold amount. Currently, only `USD` is supported.',
+    }),
+  interval: Schema.Literal('month')
+    .pipe(Schema.withDecodingDefault(Effect.succeed('month')))
+    .annotate({
+      description:
+        'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+    }),
+}).annotate({ description: 'The monthly hard spend limit to set on the API key.' })
+
+export type CreateSpendLimitParamsSchema = Schema.Schema.Type<typeof CreateSpendLimitParamsSchema>
+
+export const PropertiesSpendLimitSchema = Schema.Union([
+  CreateSpendLimitParamsSchema.annotate({
+    description:
+      'The monthly hard spend limit for the initial API key. You cannot set a spend limit when `create_service_account_only` is `true`.',
+  }),
+  Schema.Null,
+])
+
+export type PropertiesSpendLimitSchema = Schema.Schema.Type<typeof PropertiesSpendLimitSchema>
+
 export const ProjectServiceAccountCreateRequestSchema = Schema.Struct({
+  spend_limit: Schema.optionalKey(PropertiesSpendLimitSchema),
   name: Schema.String.annotate({ description: 'The name of the service account being created.' }),
   create_service_account_only: Schema.optionalKey(
     Schema.Union([
@@ -52056,7 +52152,135 @@ export type CreateCSAMModerationResponseSchema = Schema.Schema.Type<
   typeof CreateCSAMModerationResponseSchema
 >
 
-export const UpdateProjectApiKeyBodySchema = Schema.Union([Schema.Unknown, Schema.Unknown])
+export const OrganizationCostAmountModelSchema = Schema.Struct({
+  value: Schema.Number,
+  currency: Schema.String,
+})
+
+export type OrganizationCostAmountModelSchema = Schema.Schema.Type<
+  typeof OrganizationCostAmountModelSchema
+>
+
+export const OrganizationCostQuantityUnitSchema = Schema.Union([
+  Schema.String,
+  Schema.Literals([
+    'tokens',
+    '1000_tokens',
+    'duration_seconds',
+    'duration_minutes',
+    'duration_hours',
+    'gibibyte_hours',
+    'images',
+    'characters',
+  ]),
+])
+
+export type OrganizationCostQuantityUnitSchema = Schema.Schema.Type<
+  typeof OrganizationCostQuantityUnitSchema
+>
+
+export const PublicOrganizationCostResultModelSchema = Schema.Struct({
+  api_source: Schema.optionalKey(
+    Schema.Union([
+      Schema.String.annotate({
+        description:
+          'API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.',
+      }),
+      Schema.Null,
+    ]),
+  ),
+  object: Schema.Literal('organization.costs.result').pipe(
+    Schema.withDecodingDefault(Effect.succeed('organization.costs.result')),
+  ),
+  amount: OrganizationCostAmountModelSchema,
+  line_item: Schema.Union([Schema.String, Schema.Null]),
+  model: Schema.optionalKey(
+    Schema.Union([
+      Schema.String.annotate({
+        description:
+          'The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.',
+      }),
+      Schema.Null,
+    ]),
+  ),
+  token_type: Schema.optionalKey(
+    Schema.Union([
+      Schema.String.annotate({
+        description:
+          'The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future.',
+      }),
+      Schema.Null,
+    ]),
+  ),
+  project_id: Schema.Union([Schema.String, Schema.Null]),
+  user_id: Schema.optionalKey(Schema.Union([Schema.String, Schema.Null])),
+  api_key_id: Schema.optionalKey(Schema.Union([Schema.String, Schema.Null])),
+  quantity: Schema.optionalKey(Schema.Union([Schema.Number, Schema.Null])),
+  quantity_unit: Schema.optionalKey(
+    Schema.Union([OrganizationCostQuantityUnitSchema, Schema.Null]),
+  ),
+})
+
+export type PublicOrganizationCostResultModelSchema = Schema.Schema.Type<
+  typeof PublicOrganizationCostResultModelSchema
+>
+
+export const PublicOrganizationCostBucketModelSchema = Schema.Struct({
+  object: Schema.Literal('bucket').pipe(Schema.withDecodingDefault(Effect.succeed('bucket'))),
+  start_time: Schema.Number.check(Schema.isInt()),
+  end_time: Schema.Number.check(Schema.isInt()),
+  results: Schema.Array(PublicOrganizationCostResultModelSchema),
+})
+
+export type PublicOrganizationCostBucketModelSchema = Schema.Schema.Type<
+  typeof PublicOrganizationCostBucketModelSchema
+>
+
+export const PublicOrganizationCostsResourceSchema = Schema.Struct({
+  object: Schema.Literal('page').pipe(Schema.withDecodingDefault(Effect.succeed('page'))),
+  data: Schema.Array(PublicOrganizationCostBucketModelSchema),
+  has_more: Schema.Boolean,
+  next_page: Schema.Union([Schema.String, Schema.Null]),
+})
+
+export type PublicOrganizationCostsResourceSchema = Schema.Schema.Type<
+  typeof PublicOrganizationCostsResourceSchema
+>
+
+export const ProjectApiKeyStatusFilterSchema = Schema.Literals(['active', 'inactive', 'all'])
+
+export type ProjectApiKeyStatusFilterSchema = Schema.Schema.Type<
+  typeof ProjectApiKeyStatusFilterSchema
+>
+
+export const UpdateProjectKeySpendLimitParamsSchema = Schema.Struct({
+  threshold_amount: Schema.Number.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1)).annotate({
+    description: 'The monthly hard spend limit amount, in USD cents.',
+  }),
+  currency: Schema.Literal('USD')
+    .pipe(Schema.withDecodingDefault(Effect.succeed('USD')))
+    .annotate({
+      description: 'The currency for the threshold amount. Currently, only `USD` is supported.',
+    }),
+  interval: Schema.Literal('month')
+    .pipe(Schema.withDecodingDefault(Effect.succeed('month')))
+    .annotate({
+      description:
+        'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+    }),
+}).annotate({
+  description: 'The monthly hard spend limit for this API key. Set to `null` to remove the limit.',
+})
+
+export type UpdateProjectKeySpendLimitParamsSchema = Schema.Schema.Type<
+  typeof UpdateProjectKeySpendLimitParamsSchema
+>
+
+export const UpdateProjectApiKeyBodySchema = Schema.Union([
+  Schema.Unknown,
+  Schema.Unknown,
+  Schema.Unknown,
+])
 
 export type UpdateProjectApiKeyBodySchema = Schema.Schema.Type<typeof UpdateProjectApiKeyBodySchema>
 
@@ -53661,6 +53885,14 @@ export const CreateProjectServiceAccountApiKeyBodySchema = Schema.Struct({
       Schema.Null,
     ]),
   ),
+  spend_limit: Schema.optionalKey(
+    Schema.Union([
+      CreateSpendLimitParamsSchema.annotate({
+        description: 'The monthly hard spend limit for the new API key.',
+      }),
+      Schema.Null,
+    ]),
+  ),
 }).annotate({ description: 'The service account API key create request payload.' })
 
 export type CreateProjectServiceAccountApiKeyBodySchema = Schema.Schema.Type<
@@ -53668,6 +53900,14 @@ export type CreateProjectServiceAccountApiKeyBodySchema = Schema.Schema.Type<
 >
 
 export const ServiceAccountApiKeyBodySchema = Schema.Struct({
+  spend_limit: Schema.optionalKey(
+    Schema.Union([
+      ApiKeySpendLimitBodySchema.annotate({
+        description: 'The hard spend limit for this API key, or null if no limit is configured.',
+      }),
+      Schema.Null,
+    ]),
+  ),
   object: Schema.Literal('organization.project.service_account.api_key')
     .pipe(
       Schema.withDecodingDefault(Effect.succeed('organization.project.service_account.api_key')),
@@ -65402,6 +65642,158 @@ export type EnvironmentFileListResourceSchema = Schema.Schema.Type<
   typeof EnvironmentFileListResourceSchema
 >
 
+export const InputTokensDetailsResource2Schema = Schema.StructWithRest(
+  Schema.Struct({
+    cached_tokens: Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ description: 'The number of input tokens retrieved from the prompt cache.' }),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+)
+  .check(
+    Schema.makeFilter((input) =>
+      Object.keys(input).every((key) => ['cached_tokens'].includes(key)),
+    ),
+  )
+  .annotate({ description: 'A breakdown of input token usage for a session or turn.' })
+
+export type InputTokensDetailsResource2Schema = Schema.Schema.Type<
+  typeof InputTokensDetailsResource2Schema
+>
+
+export const OutputTokensDetailsResource2Schema = Schema.StructWithRest(
+  Schema.Struct({
+    reasoning_tokens: Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ description: 'The number of output tokens used for reasoning.' }),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+)
+  .check(
+    Schema.makeFilter((input) =>
+      Object.keys(input).every((key) => ['reasoning_tokens'].includes(key)),
+    ),
+  )
+  .annotate({ description: 'A breakdown of output token usage for a session or turn.' })
+
+export type OutputTokensDetailsResource2Schema = Schema.Schema.Type<
+  typeof OutputTokensDetailsResource2Schema
+>
+
+export const TokenUsageResourceSchema = Schema.StructWithRest(
+  Schema.Struct({
+    input_tokens: Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ description: 'The number of input tokens used by the agent.' }),
+    input_tokens_details: InputTokensDetailsResource2Schema.annotate({
+      description: "A breakdown of the agent's input token usage.",
+    }),
+    output_tokens: Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ description: 'The number of output tokens generated by the agent.' }),
+    output_tokens_details: OutputTokensDetailsResource2Schema.annotate({
+      description: "A breakdown of the agent's output token usage.",
+    }),
+    total_tokens: Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ description: 'The total number of input and output tokens used by the agent.' }),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+)
+  .check(
+    Schema.makeFilter((input) =>
+      Object.keys(input).every((key) =>
+        [
+          'input_tokens',
+          'input_tokens_details',
+          'output_tokens',
+          'output_tokens_details',
+          'total_tokens',
+        ].includes(key),
+      ),
+    ),
+  )
+  .annotate({
+    description: 'Recorded token usage for a session or turn. Usage is best effort and may change.',
+  })
+
+export type TokenUsageResourceSchema = Schema.Schema.Type<typeof TokenUsageResourceSchema>
+
 export const SubagentObjectResourceSchema = Schema.Literal('agent.session.subagent')
   .pipe(Schema.withDecodingDefault(Effect.succeed('agent.session.subagent')))
   .annotate({ description: 'The object type for a subagent.' })
@@ -65523,6 +65915,12 @@ export type SubagentStatusResourceSchema = Schema.Schema.Type<typeof SubagentSta
 
 export const SubagentResourceSchema = Schema.StructWithRest(
   Schema.Struct({
+    usage: Schema.optionalKey(
+      Schema.Union([TokenUsageResourceSchema, Schema.Null]).annotate({
+        description:
+          "Best-effort token usage across this subagent's own turns, including turns after a resume. On list and retrieve, null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage already includes these tokens.",
+      }),
+    ),
     id: Schema.String.check(
       Schema.makeFilter((input) => [...input].length >= 0, {
         expected: 'a string of at least 0 characters',
@@ -65610,6 +66008,7 @@ export const SubagentResourceSchema = Schema.StructWithRest(
     Schema.makeFilter((input) =>
       Object.keys(input).every((key) =>
         [
+          'usage',
           'id',
           'object',
           'session_id',
@@ -67852,158 +68251,6 @@ export type SessionTurnErrorResourceSchema = Schema.Schema.Type<
   typeof SessionTurnErrorResourceSchema
 >
 
-export const InputTokensDetailsResource2Schema = Schema.StructWithRest(
-  Schema.Struct({
-    cached_tokens: Schema.Union([
-      Schema.BigInt,
-      Schema.Number.check(Schema.isInt()),
-      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
-    ])
-      .pipe(
-        Schema.decodeTo(
-          Schema.BigInt,
-          SchemaTransformation.transform({
-            decode: (input) => BigInt(input),
-            encode: (output) => output,
-          }),
-        ),
-      )
-      .check(
-        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
-      )
-      .annotate({ description: 'The number of input tokens retrieved from the prompt cache.' }),
-  }),
-  [Schema.Record(Schema.String, Schema.Unknown)],
-)
-  .check(
-    Schema.makeFilter((input) =>
-      Object.keys(input).every((key) => ['cached_tokens'].includes(key)),
-    ),
-  )
-  .annotate({ description: 'A breakdown of input token usage for a session or turn.' })
-
-export type InputTokensDetailsResource2Schema = Schema.Schema.Type<
-  typeof InputTokensDetailsResource2Schema
->
-
-export const OutputTokensDetailsResource2Schema = Schema.StructWithRest(
-  Schema.Struct({
-    reasoning_tokens: Schema.Union([
-      Schema.BigInt,
-      Schema.Number.check(Schema.isInt()),
-      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
-    ])
-      .pipe(
-        Schema.decodeTo(
-          Schema.BigInt,
-          SchemaTransformation.transform({
-            decode: (input) => BigInt(input),
-            encode: (output) => output,
-          }),
-        ),
-      )
-      .check(
-        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
-      )
-      .annotate({ description: 'The number of output tokens used for reasoning.' }),
-  }),
-  [Schema.Record(Schema.String, Schema.Unknown)],
-)
-  .check(
-    Schema.makeFilter((input) =>
-      Object.keys(input).every((key) => ['reasoning_tokens'].includes(key)),
-    ),
-  )
-  .annotate({ description: 'A breakdown of output token usage for a session or turn.' })
-
-export type OutputTokensDetailsResource2Schema = Schema.Schema.Type<
-  typeof OutputTokensDetailsResource2Schema
->
-
-export const TokenUsageResourceSchema = Schema.StructWithRest(
-  Schema.Struct({
-    input_tokens: Schema.Union([
-      Schema.BigInt,
-      Schema.Number.check(Schema.isInt()),
-      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
-    ])
-      .pipe(
-        Schema.decodeTo(
-          Schema.BigInt,
-          SchemaTransformation.transform({
-            decode: (input) => BigInt(input),
-            encode: (output) => output,
-          }),
-        ),
-      )
-      .check(
-        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
-      )
-      .annotate({ description: 'The number of input tokens used by the agent.' }),
-    input_tokens_details: InputTokensDetailsResource2Schema.annotate({
-      description: "A breakdown of the agent's input token usage.",
-    }),
-    output_tokens: Schema.Union([
-      Schema.BigInt,
-      Schema.Number.check(Schema.isInt()),
-      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
-    ])
-      .pipe(
-        Schema.decodeTo(
-          Schema.BigInt,
-          SchemaTransformation.transform({
-            decode: (input) => BigInt(input),
-            encode: (output) => output,
-          }),
-        ),
-      )
-      .check(
-        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
-      )
-      .annotate({ description: 'The number of output tokens generated by the agent.' }),
-    output_tokens_details: OutputTokensDetailsResource2Schema.annotate({
-      description: "A breakdown of the agent's output token usage.",
-    }),
-    total_tokens: Schema.Union([
-      Schema.BigInt,
-      Schema.Number.check(Schema.isInt()),
-      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
-    ])
-      .pipe(
-        Schema.decodeTo(
-          Schema.BigInt,
-          SchemaTransformation.transform({
-            decode: (input) => BigInt(input),
-            encode: (output) => output,
-          }),
-        ),
-      )
-      .check(
-        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
-      )
-      .annotate({ description: 'The total number of input and output tokens used by the agent.' }),
-  }),
-  [Schema.Record(Schema.String, Schema.Unknown)],
-)
-  .check(
-    Schema.makeFilter((input) =>
-      Object.keys(input).every((key) =>
-        [
-          'input_tokens',
-          'input_tokens_details',
-          'output_tokens',
-          'output_tokens_details',
-          'total_tokens',
-        ].includes(key),
-      ),
-    ),
-  )
-  .annotate({
-    description: 'Recorded token usage for a session or turn. Usage is best effort and may change.',
-  })
-
-export type TokenUsageResourceSchema = Schema.Schema.Type<typeof TokenUsageResourceSchema>
-
 export const TurnResourceSchema = Schema.StructWithRest(
   Schema.Struct({
     prompt_cache_options: Schema.optionalKey(
@@ -68104,7 +68351,7 @@ export const TurnResourceSchema = Schema.StructWithRest(
     }),
     usage: Schema.Union([TokenUsageResourceSchema, Schema.Null]).annotate({
       description:
-        'Best-effort token usage for the turn, or null if unknown. Recorded usage may change.',
+        'Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.',
     }),
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
@@ -70553,7 +70800,7 @@ export const SessionBudgetControlResourceSchema = Schema.StructWithRest(
       Schema.Number.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0)),
     ).annotate({
       description:
-        'Best-effort recorded spend floored to whole USD cents, or null when unavailable.',
+        'Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable.',
     }),
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
@@ -71483,7 +71730,7 @@ export const SessionResourceSchema = Schema.StructWithRest(
       .annotate({ description: 'The IDs of vaults made available to the session.' }),
     usage: Schema.Union([TokenUsageResourceSchema, Schema.Null]).annotate({
       description:
-        'Best-effort token usage for the session, or null if unknown. Recorded usage may change.',
+        'Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.',
     }),
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],

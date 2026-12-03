@@ -20669,6 +20669,48 @@ export const ProjectSchema = t.Object(
   { description: 'Represents an individual project.' },
 )
 
+export const ApiKeySpendLimitEnforcementStatusSchema = t.UnionEnum(['inactive', 'enforcing'], {
+  default: undefined,
+})
+
+export const ApiKeySpendLimitEnforcementBodySchema = t.Object({
+  status: ApiKeySpendLimitEnforcementStatusSchema,
+})
+
+export const ApiKeySpendLimitBodySchema = t.Object(
+  {
+    threshold_amount: t.Integer({
+      maximum: 9007199254740991,
+      description: 'The monthly hard spend limit amount, in USD cents.',
+    }),
+    currency: t.Literal('USD', {
+      description: 'The currency for the threshold amount. Currently, only `USD` is supported.',
+      default: 'USD',
+    }),
+    interval: t.Literal('month', {
+      description:
+        'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+      default: 'month',
+    }),
+    enforcement: ApiKeySpendLimitEnforcementBodySchema,
+  },
+  { description: 'Represents a hard spend limit configured for a project API key.' },
+)
+
+export const SpendLimitSchema = t.Union([ApiKeySpendLimitBodySchema, t.Null()])
+
+export const ProjectApiKeyStatusSchema = t.UnionEnum(['active', 'inactive'], { default: undefined })
+
+export const DeletedAtSchema = t.Union([
+  t.Integer({
+    format: 'unixtime',
+    maximum: 9007199254740991,
+    description:
+      'The Unix timestamp (in seconds) when the key was revoked, or null if unavailable.',
+  }),
+  t.Null(),
+])
+
 export const ProjectApiKeyOwnerUserSchema = t.Object(
   {
     id: t.String({ description: 'The identifier, which can be referenced in API endpoints' }),
@@ -20700,6 +20742,7 @@ export const ProjectApiKeyOwnerServiceAccountSchema = t.Object(
 
 export const ProjectApiKeySchema = t.Object(
   {
+    spend_limit: t.Optional(SpendLimitSchema),
     object: t.Literal('organization.project.api_key', {
       description: 'The object type, which is always `organization.project.api_key`',
     }),
@@ -20710,6 +20753,8 @@ export const ProjectApiKeySchema = t.Object(
       maximum: 9007199254740991,
       description: 'The Unix timestamp (in seconds) of when the API key was created',
     }),
+    status: ProjectApiKeyStatusSchema,
+    deleted_at: t.Optional(DeletedAtSchema),
     expires_at: t.Optional(
       t.Union([t.Integer({ format: 'unixtime', maximum: 9007199254740991 }), t.Null()], {
         description:
@@ -21029,6 +21074,7 @@ export const ProjectServiceAccountSchema = t.Object(
 )
 
 export const ProjectServiceAccountApiKeySchema = t.Object({
+  spend_limit: t.Optional(SpendLimitSchema),
   object: t.Literal('organization.project.service_account.api_key', {
     description: 'The object type, which is always `organization.project.service_account.api_key`',
   }),
@@ -21044,7 +21090,30 @@ export const ProjectServiceAccountApiKeySchema = t.Object({
   id: t.String(),
 })
 
+export const CreateSpendLimitParamsSchema = t.Object(
+  {
+    threshold_amount: t.Integer({
+      minimum: 1,
+      maximum: 9007199254740991,
+      description: 'The monthly hard spend limit amount, in USD cents.',
+    }),
+    currency: t.Literal('USD', {
+      description: 'The currency for the threshold amount. Currently, only `USD` is supported.',
+      default: 'USD',
+    }),
+    interval: t.Literal('month', {
+      description:
+        'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+      default: 'month',
+    }),
+  },
+  { description: 'The monthly hard spend limit to set on the API key.' },
+)
+
+export const PropertiesSpendLimitSchema = t.Union([CreateSpendLimitParamsSchema, t.Null()])
+
 export const ProjectServiceAccountCreateRequestSchema = t.Object({
+  spend_limit: t.Optional(PropertiesSpendLimitSchema),
   name: t.String({ description: 'The name of the service account being created.' }),
   create_service_account_only: t.Optional(
     t.Union([
@@ -32563,7 +32632,108 @@ export const CreateCSAMModerationResponseSchema = t.Object(
   { title: 'CreateCSAMModerationResponse' },
 )
 
-export const UpdateProjectApiKeyBodySchema = t.Union([t.Unknown(), t.Unknown()])
+export const OrganizationCostAmountModelSchema = t.Object({
+  value: t.Number(),
+  currency: t.String(),
+})
+
+export const OrganizationCostQuantityUnitSchema = t.Union([
+  t.String(),
+  t.UnionEnum(
+    [
+      'tokens',
+      '1000_tokens',
+      'duration_seconds',
+      'duration_minutes',
+      'duration_hours',
+      'gibibyte_hours',
+      'images',
+      'characters',
+    ],
+    { default: undefined },
+  ),
+])
+
+export const PublicOrganizationCostResultModelSchema = t.Object({
+  api_source: t.Optional(
+    t.Union([
+      t.String({
+        description:
+          'API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  object: t.Literal('organization.costs.result', { default: 'organization.costs.result' }),
+  amount: OrganizationCostAmountModelSchema,
+  line_item: t.Union([t.String(), t.Null()]),
+  model: t.Optional(
+    t.Union([
+      t.String({
+        description:
+          'The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  token_type: t.Optional(
+    t.Union([
+      t.String({
+        description:
+          'The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  project_id: t.Union([t.String(), t.Null()]),
+  user_id: t.Optional(t.Union([t.String(), t.Null()])),
+  api_key_id: t.Optional(t.Union([t.String(), t.Null()])),
+  quantity: t.Optional(t.Union([t.Number(), t.Null()])),
+  quantity_unit: t.Optional(t.Union([OrganizationCostQuantityUnitSchema, t.Null()])),
+})
+
+export const PublicOrganizationCostBucketModelSchema = t.Object({
+  object: t.Literal('bucket', { default: 'bucket' }),
+  start_time: t.Integer({ maximum: 9007199254740991 }),
+  end_time: t.Integer({ maximum: 9007199254740991 }),
+  results: t.Array(PublicOrganizationCostResultModelSchema),
+})
+
+export const PublicOrganizationCostsResourceSchema = t.Object({
+  object: t.Literal('page', { default: 'page' }),
+  data: t.Array(PublicOrganizationCostBucketModelSchema),
+  has_more: t.Boolean(),
+  next_page: t.Union([t.String(), t.Null()]),
+})
+
+export const ProjectApiKeyStatusFilterSchema = t.UnionEnum(['active', 'inactive', 'all'], {
+  default: undefined,
+})
+
+export const UpdateProjectKeySpendLimitParamsSchema = t.Object(
+  {
+    threshold_amount: t.Integer({
+      minimum: 1,
+      maximum: 9007199254740991,
+      description: 'The monthly hard spend limit amount, in USD cents.',
+    }),
+    currency: t.Literal('USD', {
+      description: 'The currency for the threshold amount. Currently, only `USD` is supported.',
+      default: 'USD',
+    }),
+    interval: t.Literal('month', {
+      description:
+        'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+      default: 'month',
+    }),
+  },
+  {
+    description:
+      'The monthly hard spend limit for this API key. Set to `null` to remove the limit.',
+  },
+)
+
+export const UpdateProjectApiKeyBodySchema = t.Union([t.Unknown(), t.Unknown(), t.Unknown()])
 
 export const CreateConversationBodySchema = t.Object({
   metadata: t.Optional(t.Union([MetadataSchema, t.Null()])),
@@ -33502,11 +33672,13 @@ export const CreateProjectServiceAccountApiKeyBodySchema = t.Object(
         t.Null(),
       ]),
     ),
+    spend_limit: t.Optional(t.Union([CreateSpendLimitParamsSchema, t.Null()])),
   },
   { description: 'The service account API key create request payload.' },
 )
 
 export const ServiceAccountApiKeyBodySchema = t.Object({
+  spend_limit: t.Optional(t.Union([ApiKeySpendLimitBodySchema, t.Null()])),
   object: t.Literal('organization.project.service_account.api_key', {
     description: 'The object type, which is always `organization.project.service_account.api_key`',
     default: 'organization.project.service_account.api_key',
@@ -38350,6 +38522,60 @@ export const EnvironmentFileListResourceSchema = t.Object(
   },
 )
 
+export const InputTokensDetailsResource2Schema = t.Object(
+  {
+    cached_tokens: t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      description: 'The number of input tokens retrieved from the prompt cache.',
+    }),
+  },
+  {
+    additionalProperties: false,
+    description: 'A breakdown of input token usage for a session or turn.',
+  },
+)
+
+export const OutputTokensDetailsResource2Schema = t.Object(
+  {
+    reasoning_tokens: t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      description: 'The number of output tokens used for reasoning.',
+    }),
+  },
+  {
+    additionalProperties: false,
+    description: 'A breakdown of output token usage for a session or turn.',
+  },
+)
+
+export const TokenUsageResourceSchema = t.Object(
+  {
+    input_tokens: t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      description: 'The number of input tokens used by the agent.',
+    }),
+    input_tokens_details: InputTokensDetailsResource2Schema,
+    output_tokens: t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      description: 'The number of output tokens generated by the agent.',
+    }),
+    output_tokens_details: OutputTokensDetailsResource2Schema,
+    total_tokens: t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      description: 'The total number of input and output tokens used by the agent.',
+    }),
+  },
+  {
+    additionalProperties: false,
+    description: 'Recorded token usage for a session or turn. Usage is best effort and may change.',
+  },
+)
+
 export const SubagentObjectResourceSchema = t.Literal('agent.session.subagent', {
   description: 'The object type for a subagent.',
   default: 'agent.session.subagent',
@@ -38389,6 +38615,12 @@ export const SubagentStatusResourceSchema = t.UnionEnum(['active', 'closed'], {
 
 export const SubagentResourceSchema = t.Object(
   {
+    usage: t.Optional(
+      t.Union([TokenUsageResourceSchema, t.Null()], {
+        description:
+          "Best-effort token usage across this subagent's own turns, including turns after a resume. On list and retrieve, null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage already includes these tokens.",
+      }),
+    ),
     id: t.String({ minLength: 0, description: 'The ID of the subagent.' }),
     object: SubagentObjectResourceSchema,
     session_id: t.String({
@@ -39228,60 +39460,6 @@ export const SessionTurnErrorResourceSchema = t.Object(
   },
 )
 
-export const InputTokensDetailsResource2Schema = t.Object(
-  {
-    cached_tokens: t.Integer({
-      format: 'int64',
-      maximum: 9007199254740991,
-      description: 'The number of input tokens retrieved from the prompt cache.',
-    }),
-  },
-  {
-    additionalProperties: false,
-    description: 'A breakdown of input token usage for a session or turn.',
-  },
-)
-
-export const OutputTokensDetailsResource2Schema = t.Object(
-  {
-    reasoning_tokens: t.Integer({
-      format: 'int64',
-      maximum: 9007199254740991,
-      description: 'The number of output tokens used for reasoning.',
-    }),
-  },
-  {
-    additionalProperties: false,
-    description: 'A breakdown of output token usage for a session or turn.',
-  },
-)
-
-export const TokenUsageResourceSchema = t.Object(
-  {
-    input_tokens: t.Integer({
-      format: 'int64',
-      maximum: 9007199254740991,
-      description: 'The number of input tokens used by the agent.',
-    }),
-    input_tokens_details: InputTokensDetailsResource2Schema,
-    output_tokens: t.Integer({
-      format: 'int64',
-      maximum: 9007199254740991,
-      description: 'The number of output tokens generated by the agent.',
-    }),
-    output_tokens_details: OutputTokensDetailsResource2Schema,
-    total_tokens: t.Integer({
-      format: 'int64',
-      maximum: 9007199254740991,
-      description: 'The total number of input and output tokens used by the agent.',
-    }),
-  },
-  {
-    additionalProperties: false,
-    description: 'Recorded token usage for a session or turn. Usage is best effort and may change.',
-  },
-)
-
 export const TurnResourceSchema = t.Object(
   {
     prompt_cache_options: t.Optional(
@@ -39332,7 +39510,7 @@ export const TurnResourceSchema = t.Object(
     }),
     usage: t.Union([TokenUsageResourceSchema, t.Null()], {
       description:
-        'Best-effort token usage for the turn, or null if unknown. Recorded usage may change.',
+        'Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.',
     }),
   },
   {
@@ -40454,7 +40632,7 @@ export const SessionBudgetControlResourceSchema = t.Object(
         minimum: 0,
         maximum: 9007199254740991,
         description:
-          'Best-effort recorded spend floored to whole USD cents, or null when unavailable.',
+          'Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable.',
       }),
       t.Null(),
     ]),
@@ -40805,7 +40983,7 @@ export const SessionResourceSchema = t.Object(
     }),
     usage: t.Union([TokenUsageResourceSchema, t.Null()], {
       description:
-        'Best-effort token usage for the session, or null if unknown. Recorded usage may change.',
+        'Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.',
     }),
   },
   { additionalProperties: false, description: 'A Managed Agents session.' },

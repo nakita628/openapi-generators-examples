@@ -10571,12 +10571,17 @@ export function useSuspenseOrganizationProjectsProjectIdApiKeys<
 export function getOrganizationProjectsProjectIdApiKeysApiKeyIdQueryKey(
   params: Parameters<typeof client.organization.projects>[0],
   params2: Parameters<ReturnType<typeof client.organization.projects>['api_keys']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.organization.projects>['api_keys']>['get']
+  >[0],
 ) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
   return [
     'organization',
     '/organization/projects/{project_id}/api_keys/{api_key_id}',
     params,
     params2,
+    keyArgs,
   ] as const
 }
 
@@ -10611,7 +10616,7 @@ export function getOrganizationProjectsProjectIdApiKeysApiKeyIdQueryOptions<
     TData,
     ReturnType<typeof getOrganizationProjectsProjectIdApiKeysApiKeyIdQueryKey>
   >({
-    queryKey: getOrganizationProjectsProjectIdApiKeysApiKeyIdQueryKey(params, params2),
+    queryKey: getOrganizationProjectsProjectIdApiKeysApiKeyIdQueryKey(params, params2, options),
     queryFn: async ({ signal }) => {
       const { data, error } = await client.organization
         .projects(params)

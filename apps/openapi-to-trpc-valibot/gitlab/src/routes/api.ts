@@ -361,7 +361,14 @@ import {
   APIEntitiesWikiAttachmentSchema,
   APIEntitiesWikiPageBasicSchema,
   APIEntitiesWikiPageSchema,
+  APIEntitiesWorkItemBasicSchema,
   APIEntitiesWorkItemSchema,
+  APIEntitiesWorkItemsEmailParticipantSchema,
+  APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema,
+  APIEntitiesWorkItemsFeaturesFeatureFlagSchema,
+  APIEntitiesWorkItemsFeaturesRelatedBranchSchema,
+  APIEntitiesWorkItemsLinkedResourceSchema,
+  APIEntitiesWorkItemsLinkedWorkItemSchema,
   APIVsCodeSettingsEntitiesVsCodeManifestSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingReferenceSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingSchema,
@@ -1133,6 +1140,14 @@ export const apiRouter = t.router({
           v.pipe(
             v.nullable(v.array(v.string())),
             v.description('Live channel membership of the checkpoint.'),
+          ),
+        ),
+        consumed_message_ids: v.optional(
+          v.pipe(
+            v.nullable(v.array(v.string())),
+            v.description(
+              'The `correlation_id` values of the mailbox messages that this checkpoint contains, at most 100. The checkpoint is stored only if each one is a `queued` or `consumed` mailbox message of the workflow.',
+            ),
           ),
         ),
         channel_blobs: v.optional(
@@ -6743,6 +6758,54 @@ export const apiRouter = t.router({
         path: v.string(),
       }),
     )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlags: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsFeaturesFeatureFlagSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlags: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsFeaturesFeatureFlagSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidFeatureFlags: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsFeaturesFeatureFlagSchema))
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -15205,6 +15268,4554 @@ export const apiRouter = t.router({
   postApiV4ProjectsIdWikisAttachments: t.procedure
     .input(v.object({ id: v.union([v.string(), v.pipe(v.number(), v.integer())]) }))
     .output(APIEntitiesWikiAttachmentSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipants: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        fields: v.optional(v.nullable(v.string())),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsEmailParticipantSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipants: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        fields: v.optional(v.nullable(v.string())),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsEmailParticipantSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidEmailParticipants: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        fields: v.optional(v.nullable(v.string())),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsEmailParticipantSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+        created_at: v.optional(
+          v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        note_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        note_id: v.pipe(v.number(), v.integer()),
+        body: v.optional(
+          v.pipe(
+            v.nullable(v.string()),
+            v.description(
+              'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+            ),
+          ),
+        ),
+        resolved: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description(
+              'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        note_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+        created_at: v.optional(
+          v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        note_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        note_id: v.pipe(v.number(), v.integer()),
+        body: v.optional(
+          v.pipe(
+            v.nullable(v.string()),
+            v.description(
+              'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+            ),
+          ),
+        ),
+        resolved: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description(
+              'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        note_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+        created_at: v.optional(
+          v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        note_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        note_id: v.pipe(v.number(), v.integer()),
+        body: v.optional(
+          v.pipe(
+            v.nullable(v.string()),
+            v.description(
+              'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+            ),
+          ),
+        ),
+        resolved: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description(
+              'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        note_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        sort: v.optional(v.nullable(v.picklist(['asc', 'desc'])), 'asc'),
+        activity_filter: v.optional(
+          v.nullable(v.picklist(['all_notes', 'only_comments', 'only_activity'])),
+          'all_notes',
+        ),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesDiscussionSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+        internal: v.optional(
+          v.pipe(v.nullable(v.boolean()), v.description('Internal note flag, default is false')),
+        ),
+        created_at: v.optional(
+          v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+        ),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        resolved: v.pipe(
+          v.nullable(v.boolean()),
+          v.description('Mark discussion resolved/unresolved'),
+        ),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        sort: v.optional(v.nullable(v.picklist(['asc', 'desc'])), 'asc'),
+        activity_filter: v.optional(
+          v.nullable(v.picklist(['all_notes', 'only_comments', 'only_activity'])),
+          'all_notes',
+        ),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesDiscussionSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+        internal: v.optional(
+          v.pipe(v.nullable(v.boolean()), v.description('Internal note flag, default is false')),
+        ),
+        created_at: v.optional(
+          v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+        ),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        resolved: v.pipe(
+          v.nullable(v.boolean()),
+          v.description('Mark discussion resolved/unresolved'),
+        ),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        sort: v.optional(v.nullable(v.picklist(['asc', 'desc'])), 'asc'),
+        activity_filter: v.optional(
+          v.nullable(v.picklist(['all_notes', 'only_comments', 'only_activity'])),
+          'all_notes',
+        ),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesDiscussionSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+        internal: v.optional(
+          v.pipe(v.nullable(v.boolean()), v.description('Internal note flag, default is false')),
+        ),
+        created_at: v.optional(
+          v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+        ),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        discussion_id: v.string(),
+        resolved: v.pipe(
+          v.nullable(v.boolean()),
+          v.description('Mark discussion resolved/unresolved'),
+        ),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        order_by: v.optional(v.nullable(v.picklist(['created_at', 'updated_at'])), 'created_at'),
+        sort: v.optional(v.nullable(v.picklist(['asc', 'desc'])), 'asc'),
+        activity_filter: v.optional(
+          v.nullable(v.picklist(['all_notes', 'only_comments', 'only_activity'])),
+          'all_notes',
+        ),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+        internal: v.optional(
+          v.pipe(v.nullable(v.boolean()), v.description('Internal note flag, default is false')),
+        ),
+        created_at: v.optional(
+          v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        note_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        note_id: v.pipe(v.number(), v.integer()),
+        body: v.pipe(
+          v.pipe(v.string(), v.minCodePoints(1)),
+          v.description('The content of a note'),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        note_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        order_by: v.optional(v.nullable(v.picklist(['created_at', 'updated_at'])), 'created_at'),
+        sort: v.optional(v.nullable(v.picklist(['asc', 'desc'])), 'asc'),
+        activity_filter: v.optional(
+          v.nullable(v.picklist(['all_notes', 'only_comments', 'only_activity'])),
+          'all_notes',
+        ),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+        internal: v.optional(
+          v.pipe(v.nullable(v.boolean()), v.description('Internal note flag, default is false')),
+        ),
+        created_at: v.optional(
+          v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        note_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        note_id: v.pipe(v.number(), v.integer()),
+        body: v.pipe(
+          v.pipe(v.string(), v.minCodePoints(1)),
+          v.description('The content of a note'),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        note_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        order_by: v.optional(v.nullable(v.picklist(['created_at', 'updated_at'])), 'created_at'),
+        sort: v.optional(v.nullable(v.picklist(['asc', 'desc'])), 'asc'),
+        activity_filter: v.optional(
+          v.nullable(v.picklist(['all_notes', 'only_comments', 'only_activity'])),
+          'all_notes',
+        ),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesNoteSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        body: v.pipe(v.nullable(v.string()), v.description('The content of a note')),
+        internal: v.optional(
+          v.pipe(v.nullable(v.boolean()), v.description('Internal note flag, default is false')),
+        ),
+        created_at: v.optional(
+          v.pipe(v.nullable(v.string()), v.description('The creation date of the note')),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        note_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        note_id: v.pipe(v.number(), v.integer()),
+        body: v.pipe(
+          v.pipe(v.string(), v.minCodePoints(1)),
+          v.description('The content of a note'),
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        note_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodos: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        state: v.optional(v.nullable(v.picklist(['pending', 'done']))),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesTodoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodos: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        state: v.optional(v.nullable(v.picklist(['pending', 'done']))),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesTodoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodos: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        state: v.optional(v.nullable(v.picklist(['pending', 'done']))),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesTodoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequests: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesMergeRequestBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequests: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesMergeRequestBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequests: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesMergeRequestBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranches: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsFeaturesRelatedBranchSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranches: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsFeaturesRelatedBranchSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidRelatedBranches: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsFeaturesRelatedBranchSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequests: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequests: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequests: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidAwardEmoji: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesAwardEmojiSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidAwardEmoji: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesAwardEmojiSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidAwardEmoji: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesAwardEmojiSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidLinkedResources: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsLinkedResourceSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidLinkedResources: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsLinkedResourceSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidLinkedResources: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsLinkedResourceSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidLinkedItems: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        fields: v.optional(v.nullable(v.string())),
+        features: v.optional(v.nullable(v.string())),
+        state: v.optional(v.nullable(v.picklist(['opened', 'closed']))),
+        link_type: v.optional(v.nullable(v.picklist(['relates_to', 'blocks', 'is_blocked_by']))),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsLinkedWorkItemSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidLinkedItems: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        fields: v.optional(v.nullable(v.string())),
+        features: v.optional(v.nullable(v.string())),
+        state: v.optional(v.nullable(v.picklist(['opened', 'closed']))),
+        link_type: v.optional(v.nullable(v.picklist(['relates_to', 'blocks', 'is_blocked_by']))),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsLinkedWorkItemSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidLinkedItems: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        fields: v.optional(v.nullable(v.string())),
+        features: v.optional(v.nullable(v.string())),
+        state: v.optional(v.nullable(v.picklist(['opened', 'closed']))),
+        link_type: v.optional(v.nullable(v.picklist(['relates_to', 'blocks', 'is_blocked_by']))),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemsLinkedWorkItemSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidChildren: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        fields: v.optional(v.nullable(v.string())),
+        features: v.optional(v.nullable(v.string())),
+        state: v.optional(v.nullable(v.picklist(['opened', 'closed']))),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        child_id: v.pipe(v.number(), v.integer()),
+        move_before_id: v.optional(
+          v.pipe(
+            v.nullable(v.pipe(v.number(), v.integer())),
+            v.description(
+              'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+            ),
+          ),
+        ),
+        move_after_id: v.optional(
+          v.pipe(
+            v.nullable(v.pipe(v.number(), v.integer())),
+            v.description(
+              'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        child_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        child_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidChildren: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        fields: v.optional(v.nullable(v.string())),
+        features: v.optional(v.nullable(v.string())),
+        state: v.optional(v.nullable(v.picklist(['opened', 'closed']))),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        child_id: v.pipe(v.number(), v.integer()),
+        move_before_id: v.optional(
+          v.pipe(
+            v.nullable(v.pipe(v.number(), v.integer())),
+            v.description(
+              'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+            ),
+          ),
+        ),
+        move_after_id: v.optional(
+          v.pipe(
+            v.nullable(v.pipe(v.number(), v.integer())),
+            v.description(
+              'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        child_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        child_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidChildren: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        fields: v.optional(v.nullable(v.string())),
+        features: v.optional(v.nullable(v.string())),
+        state: v.optional(v.nullable(v.picklist(['opened', 'closed']))),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        child_id: v.pipe(v.number(), v.integer()),
+        move_before_id: v.optional(
+          v.pipe(
+            v.nullable(v.pipe(v.number(), v.integer())),
+            v.description(
+              'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+            ),
+          ),
+        ),
+        move_after_id: v.optional(
+          v.pipe(
+            v.nullable(v.pipe(v.number(), v.integer())),
+            v.description(
+              'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        child_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        child_id: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        fields: v.optional(v.nullable(v.string())),
+        features: v.optional(v.nullable(v.string())),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchApiV4NamespacesIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        title: v.optional(v.pipe(v.nullable(v.string()), v.description('Title of the work item.'))),
+        confidential: v.optional(
+          v.pipe(v.nullable(v.boolean()), v.description('Whether the work item is confidential.')),
+        ),
+        state_event: v.optional(
+          v.pipe(
+            v.nullable(v.picklist(['close', 'reopen'])),
+            v.description('Close or reopen the work item. Supported values: close, reopen.'),
+          ),
+        ),
+        lock_version: v.optional(
+          v.pipe(
+            v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647)),
+            v.description(
+              'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+            ),
+          ),
+        ),
+        features: v.optional(
+          v.pipe(
+            v.nullable(
+              v.partial(
+                v.object({
+                  description: v.pipe(
+                    v.nullable(
+                      v.object({
+                        description: v.pipe(
+                          v.nullable(v.string()),
+                          v.description('Description text for the work item.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for description feature.'),
+                  ),
+                  assignees: v.pipe(
+                    v.nullable(
+                      v.object({
+                        assignee_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of users to assign to the work item. Maximum 30.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for assignees feature.'),
+                  ),
+                  labels: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          add_label_ids: v.pipe(
+                            v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                            v.description('IDs of labels to add to the work item. Maximum 30.'),
+                          ),
+                          remove_label_ids: v.pipe(
+                            v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                            v.description(
+                              'IDs of labels to remove from the work item. Maximum 30.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for labels feature.'),
+                  ),
+                  milestone: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          milestone_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('ID of the milestone to assign. Null to unset.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for milestone feature.'),
+                  ),
+                  hierarchy: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          parent_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the parent work item. Null to remove the association.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for hierarchy feature.'),
+                  ),
+                  start_and_due_date: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          start_date: v.pipe(
+                            v.nullable(
+                              v.pipe(
+                                v.string(),
+                                v.regex(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                ),
+                              ),
+                            ),
+                            v.description('Start date for the work item.'),
+                          ),
+                          due_date: v.pipe(
+                            v.nullable(
+                              v.pipe(
+                                v.string(),
+                                v.regex(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                ),
+                              ),
+                            ),
+                            v.description('Due date for the work item.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for start and due date feature.'),
+                  ),
+                  crm_contacts: v.pipe(
+                    v.nullable(
+                      v.object({
+                        contact_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of CRM contacts to set on the work item.'),
+                        ),
+                        operation_mode: v.pipe(
+                          v.optional(
+                            v.nullable(v.picklist(['REPLACE', 'APPEND', 'REMOVE'])),
+                            'REPLACE',
+                          ),
+                          v.description(
+                            'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for CRM contacts feature.'),
+                  ),
+                  notes: v.pipe(
+                    v.nullable(
+                      v.object({
+                        discussion_locked: v.pipe(
+                          v.nullable(v.boolean()),
+                          v.description('Whether discussion is locked on the work item.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for notes feature.'),
+                  ),
+                  notifications: v.pipe(
+                    v.nullable(
+                      v.object({
+                        subscribed: v.pipe(
+                          v.nullable(v.boolean()),
+                          v.description('Desired state of the subscription.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for notifications feature.'),
+                  ),
+                  current_user_todos: v.pipe(
+                    v.nullable(
+                      v.object({
+                        action: v.pipe(
+                          v.picklist(['mark_as_done', 'add']),
+                          v.description(
+                            'Action for the to-do update. Supported values: mark_as_done, add.',
+                          ),
+                        ),
+                        todo_id: v.optional(
+                          v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                            ),
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for current user todos feature.'),
+                  ),
+                  award_emoji: v.pipe(
+                    v.nullable(
+                      v.object({
+                        action: v.pipe(
+                          v.picklist(['add', 'remove', 'toggle']),
+                          v.description(
+                            'Action for the award emoji update. Supported values: add, remove, toggle.',
+                          ),
+                        ),
+                        name: v.pipe(v.nullable(v.string()), v.description('Name of the emoji.')),
+                      }),
+                    ),
+                    v.description('Input for award emoji feature.'),
+                  ),
+                  time_tracking: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          time_estimate: v.pipe(
+                            v.nullable(v.string()),
+                            v.description(
+                              'Time estimate in human readable format. For example: 1h 30m.',
+                            ),
+                          ),
+                          timelog: v.pipe(
+                            v.nullable(
+                              v.object({
+                                time_spent: v.pipe(
+                                  v.nullable(v.string()),
+                                  v.description(
+                                    'Amount of time spent in human readable format. For example: 1h 30m.',
+                                  ),
+                                ),
+                                spent_at: v.optional(
+                                  v.pipe(
+                                    v.nullable(
+                                      v.pipe(
+                                        v.string(),
+                                        v.regex(
+                                          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                                        ),
+                                      ),
+                                    ),
+                                    v.description(
+                                      'Timestamp of when the time was spent. Defaults to current timestamp.',
+                                    ),
+                                  ),
+                                ),
+                                summary: v.optional(
+                                  v.pipe(
+                                    v.nullable(v.string()),
+                                    v.description('Summary of how the time was spent.'),
+                                  ),
+                                ),
+                              }),
+                            ),
+                            v.description('Timelog entry for time spent.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for time tracking feature.'),
+                  ),
+                  color: v.pipe(
+                    v.nullable(
+                      v.object({
+                        color: v.pipe(
+                          v.nullable(v.string()),
+                          v.description(
+                            'Color of the work item as a hex code (for example, "#e24329").',
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for color feature. Premium and Ultimate only.'),
+                  ),
+                  health_status: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          health_status: v.pipe(
+                            v.nullable(v.picklist(['on_track', 'needs_attention', 'at_risk'])),
+                            v.description(
+                              'Health status. Values: on_track, needs_attention, or at_risk.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for health status feature. Ultimate only.'),
+                  ),
+                  iteration: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          iteration_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the iteration to assign to the work item. Null to unset.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for iteration feature. Premium and Ultimate only.'),
+                  ),
+                  weight: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          weight: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('Weight of the work item. Null to unset.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for weight feature. Premium and Ultimate only.'),
+                  ),
+                  progress: v.pipe(
+                    v.nullable(
+                      v.object({
+                        current_value: v.pipe(
+                          v.nullable(v.pipe(v.number(), v.integer())),
+                          v.description('Current progress value of the work item.'),
+                        ),
+                        start_value: v.optional(
+                          v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('Start value of the work item.'),
+                          ),
+                        ),
+                        end_value: v.optional(
+                          v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('End value of the work item.'),
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for progress feature. Ultimate only.'),
+                  ),
+                  verification_status: v.pipe(
+                    v.nullable(
+                      v.object({
+                        verification_status: v.pipe(
+                          v.picklist(['passed', 'failed']),
+                          v.description('Verification status of the work item.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for verification status feature. Ultimate only.'),
+                  ),
+                  status: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          status_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for status feature. Premium and Ultimate only.'),
+                  ),
+                  agent_plan: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          content: v.pipe(
+                            v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                            v.description('Content of the agent plan.'),
+                          ),
+                          readiness_score: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('Readiness score of the agent plan (0-100).'),
+                          ),
+                          readiness_score_feedback: v.pipe(
+                            v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                            v.description('Markdown feedback explaining the readiness score.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for agent plan feature.'),
+                  ),
+                  custom_fields: v.pipe(
+                    v.nullable(
+                      v.array(
+                        v.partial(
+                          v.object({
+                            custom_field_id: v.pipe(
+                              v.nullable(v.pipe(v.number(), v.integer())),
+                              v.description('Numeric ID of the custom field.'),
+                            ),
+                            text_value: v.pipe(
+                              v.nullable(v.string()),
+                              v.description('Value for custom fields with text type.'),
+                            ),
+                            number_value: v.pipe(
+                              v.nullable(v.number()),
+                              v.description('Value for custom fields with number type.'),
+                            ),
+                            date_value: v.pipe(
+                              v.nullable(
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(
+                                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                  ),
+                                ),
+                              ),
+                              v.description('Value for custom fields with date type.'),
+                            ),
+                            selected_option_ids: v.pipe(
+                              v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                              v.description(
+                                'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                              ),
+                            ),
+                          }),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                    ),
+                  ),
+                }),
+              ),
+            ),
+            v.description(
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+            ),
+          ),
+        ),
+        fields: v.optional(
+          v.pipe(
+            v.nullable(v.string()),
+            v.description(
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        fields: v.optional(v.nullable(v.string())),
+        features: v.optional(v.nullable(v.string())),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchApiV4ProjectsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        title: v.optional(v.pipe(v.nullable(v.string()), v.description('Title of the work item.'))),
+        confidential: v.optional(
+          v.pipe(v.nullable(v.boolean()), v.description('Whether the work item is confidential.')),
+        ),
+        state_event: v.optional(
+          v.pipe(
+            v.nullable(v.picklist(['close', 'reopen'])),
+            v.description('Close or reopen the work item. Supported values: close, reopen.'),
+          ),
+        ),
+        lock_version: v.optional(
+          v.pipe(
+            v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647)),
+            v.description(
+              'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+            ),
+          ),
+        ),
+        features: v.optional(
+          v.pipe(
+            v.nullable(
+              v.partial(
+                v.object({
+                  description: v.pipe(
+                    v.nullable(
+                      v.object({
+                        description: v.pipe(
+                          v.nullable(v.string()),
+                          v.description('Description text for the work item.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for description feature.'),
+                  ),
+                  assignees: v.pipe(
+                    v.nullable(
+                      v.object({
+                        assignee_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of users to assign to the work item. Maximum 30.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for assignees feature.'),
+                  ),
+                  labels: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          add_label_ids: v.pipe(
+                            v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                            v.description('IDs of labels to add to the work item. Maximum 30.'),
+                          ),
+                          remove_label_ids: v.pipe(
+                            v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                            v.description(
+                              'IDs of labels to remove from the work item. Maximum 30.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for labels feature.'),
+                  ),
+                  milestone: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          milestone_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('ID of the milestone to assign. Null to unset.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for milestone feature.'),
+                  ),
+                  hierarchy: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          parent_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the parent work item. Null to remove the association.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for hierarchy feature.'),
+                  ),
+                  start_and_due_date: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          start_date: v.pipe(
+                            v.nullable(
+                              v.pipe(
+                                v.string(),
+                                v.regex(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                ),
+                              ),
+                            ),
+                            v.description('Start date for the work item.'),
+                          ),
+                          due_date: v.pipe(
+                            v.nullable(
+                              v.pipe(
+                                v.string(),
+                                v.regex(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                ),
+                              ),
+                            ),
+                            v.description('Due date for the work item.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for start and due date feature.'),
+                  ),
+                  crm_contacts: v.pipe(
+                    v.nullable(
+                      v.object({
+                        contact_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of CRM contacts to set on the work item.'),
+                        ),
+                        operation_mode: v.pipe(
+                          v.optional(
+                            v.nullable(v.picklist(['REPLACE', 'APPEND', 'REMOVE'])),
+                            'REPLACE',
+                          ),
+                          v.description(
+                            'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for CRM contacts feature.'),
+                  ),
+                  notes: v.pipe(
+                    v.nullable(
+                      v.object({
+                        discussion_locked: v.pipe(
+                          v.nullable(v.boolean()),
+                          v.description('Whether discussion is locked on the work item.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for notes feature.'),
+                  ),
+                  notifications: v.pipe(
+                    v.nullable(
+                      v.object({
+                        subscribed: v.pipe(
+                          v.nullable(v.boolean()),
+                          v.description('Desired state of the subscription.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for notifications feature.'),
+                  ),
+                  current_user_todos: v.pipe(
+                    v.nullable(
+                      v.object({
+                        action: v.pipe(
+                          v.picklist(['mark_as_done', 'add']),
+                          v.description(
+                            'Action for the to-do update. Supported values: mark_as_done, add.',
+                          ),
+                        ),
+                        todo_id: v.optional(
+                          v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                            ),
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for current user todos feature.'),
+                  ),
+                  award_emoji: v.pipe(
+                    v.nullable(
+                      v.object({
+                        action: v.pipe(
+                          v.picklist(['add', 'remove', 'toggle']),
+                          v.description(
+                            'Action for the award emoji update. Supported values: add, remove, toggle.',
+                          ),
+                        ),
+                        name: v.pipe(v.nullable(v.string()), v.description('Name of the emoji.')),
+                      }),
+                    ),
+                    v.description('Input for award emoji feature.'),
+                  ),
+                  time_tracking: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          time_estimate: v.pipe(
+                            v.nullable(v.string()),
+                            v.description(
+                              'Time estimate in human readable format. For example: 1h 30m.',
+                            ),
+                          ),
+                          timelog: v.pipe(
+                            v.nullable(
+                              v.object({
+                                time_spent: v.pipe(
+                                  v.nullable(v.string()),
+                                  v.description(
+                                    'Amount of time spent in human readable format. For example: 1h 30m.',
+                                  ),
+                                ),
+                                spent_at: v.optional(
+                                  v.pipe(
+                                    v.nullable(
+                                      v.pipe(
+                                        v.string(),
+                                        v.regex(
+                                          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                                        ),
+                                      ),
+                                    ),
+                                    v.description(
+                                      'Timestamp of when the time was spent. Defaults to current timestamp.',
+                                    ),
+                                  ),
+                                ),
+                                summary: v.optional(
+                                  v.pipe(
+                                    v.nullable(v.string()),
+                                    v.description('Summary of how the time was spent.'),
+                                  ),
+                                ),
+                              }),
+                            ),
+                            v.description('Timelog entry for time spent.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for time tracking feature.'),
+                  ),
+                  color: v.pipe(
+                    v.nullable(
+                      v.object({
+                        color: v.pipe(
+                          v.nullable(v.string()),
+                          v.description(
+                            'Color of the work item as a hex code (for example, "#e24329").',
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for color feature. Premium and Ultimate only.'),
+                  ),
+                  health_status: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          health_status: v.pipe(
+                            v.nullable(v.picklist(['on_track', 'needs_attention', 'at_risk'])),
+                            v.description(
+                              'Health status. Values: on_track, needs_attention, or at_risk.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for health status feature. Ultimate only.'),
+                  ),
+                  iteration: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          iteration_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the iteration to assign to the work item. Null to unset.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for iteration feature. Premium and Ultimate only.'),
+                  ),
+                  weight: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          weight: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('Weight of the work item. Null to unset.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for weight feature. Premium and Ultimate only.'),
+                  ),
+                  progress: v.pipe(
+                    v.nullable(
+                      v.object({
+                        current_value: v.pipe(
+                          v.nullable(v.pipe(v.number(), v.integer())),
+                          v.description('Current progress value of the work item.'),
+                        ),
+                        start_value: v.optional(
+                          v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('Start value of the work item.'),
+                          ),
+                        ),
+                        end_value: v.optional(
+                          v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('End value of the work item.'),
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for progress feature. Ultimate only.'),
+                  ),
+                  verification_status: v.pipe(
+                    v.nullable(
+                      v.object({
+                        verification_status: v.pipe(
+                          v.picklist(['passed', 'failed']),
+                          v.description('Verification status of the work item.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for verification status feature. Ultimate only.'),
+                  ),
+                  status: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          status_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for status feature. Premium and Ultimate only.'),
+                  ),
+                  agent_plan: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          content: v.pipe(
+                            v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                            v.description('Content of the agent plan.'),
+                          ),
+                          readiness_score: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('Readiness score of the agent plan (0-100).'),
+                          ),
+                          readiness_score_feedback: v.pipe(
+                            v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                            v.description('Markdown feedback explaining the readiness score.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for agent plan feature.'),
+                  ),
+                  custom_fields: v.pipe(
+                    v.nullable(
+                      v.array(
+                        v.partial(
+                          v.object({
+                            custom_field_id: v.pipe(
+                              v.nullable(v.pipe(v.number(), v.integer())),
+                              v.description('Numeric ID of the custom field.'),
+                            ),
+                            text_value: v.pipe(
+                              v.nullable(v.string()),
+                              v.description('Value for custom fields with text type.'),
+                            ),
+                            number_value: v.pipe(
+                              v.nullable(v.number()),
+                              v.description('Value for custom fields with number type.'),
+                            ),
+                            date_value: v.pipe(
+                              v.nullable(
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(
+                                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                  ),
+                                ),
+                              ),
+                              v.description('Value for custom fields with date type.'),
+                            ),
+                            selected_option_ids: v.pipe(
+                              v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                              v.description(
+                                'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                              ),
+                            ),
+                          }),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                    ),
+                  ),
+                }),
+              ),
+            ),
+            v.description(
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+            ),
+          ),
+        ),
+        fields: v.optional(
+          v.pipe(
+            v.nullable(v.string()),
+            v.description(
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        fields: v.optional(v.nullable(v.string())),
+        features: v.optional(v.nullable(v.string())),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4GroupsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchApiV4GroupsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        work_item_iid: v.pipe(v.number(), v.integer()),
+        title: v.optional(v.pipe(v.nullable(v.string()), v.description('Title of the work item.'))),
+        confidential: v.optional(
+          v.pipe(v.nullable(v.boolean()), v.description('Whether the work item is confidential.')),
+        ),
+        state_event: v.optional(
+          v.pipe(
+            v.nullable(v.picklist(['close', 'reopen'])),
+            v.description('Close or reopen the work item. Supported values: close, reopen.'),
+          ),
+        ),
+        lock_version: v.optional(
+          v.pipe(
+            v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647)),
+            v.description(
+              'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+            ),
+          ),
+        ),
+        features: v.optional(
+          v.pipe(
+            v.nullable(
+              v.partial(
+                v.object({
+                  description: v.pipe(
+                    v.nullable(
+                      v.object({
+                        description: v.pipe(
+                          v.nullable(v.string()),
+                          v.description('Description text for the work item.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for description feature.'),
+                  ),
+                  assignees: v.pipe(
+                    v.nullable(
+                      v.object({
+                        assignee_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of users to assign to the work item. Maximum 30.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for assignees feature.'),
+                  ),
+                  labels: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          add_label_ids: v.pipe(
+                            v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                            v.description('IDs of labels to add to the work item. Maximum 30.'),
+                          ),
+                          remove_label_ids: v.pipe(
+                            v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                            v.description(
+                              'IDs of labels to remove from the work item. Maximum 30.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for labels feature.'),
+                  ),
+                  milestone: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          milestone_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('ID of the milestone to assign. Null to unset.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for milestone feature.'),
+                  ),
+                  hierarchy: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          parent_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the parent work item. Null to remove the association.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for hierarchy feature.'),
+                  ),
+                  start_and_due_date: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          start_date: v.pipe(
+                            v.nullable(
+                              v.pipe(
+                                v.string(),
+                                v.regex(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                ),
+                              ),
+                            ),
+                            v.description('Start date for the work item.'),
+                          ),
+                          due_date: v.pipe(
+                            v.nullable(
+                              v.pipe(
+                                v.string(),
+                                v.regex(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                ),
+                              ),
+                            ),
+                            v.description('Due date for the work item.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for start and due date feature.'),
+                  ),
+                  crm_contacts: v.pipe(
+                    v.nullable(
+                      v.object({
+                        contact_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of CRM contacts to set on the work item.'),
+                        ),
+                        operation_mode: v.pipe(
+                          v.optional(
+                            v.nullable(v.picklist(['REPLACE', 'APPEND', 'REMOVE'])),
+                            'REPLACE',
+                          ),
+                          v.description(
+                            'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for CRM contacts feature.'),
+                  ),
+                  notes: v.pipe(
+                    v.nullable(
+                      v.object({
+                        discussion_locked: v.pipe(
+                          v.nullable(v.boolean()),
+                          v.description('Whether discussion is locked on the work item.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for notes feature.'),
+                  ),
+                  notifications: v.pipe(
+                    v.nullable(
+                      v.object({
+                        subscribed: v.pipe(
+                          v.nullable(v.boolean()),
+                          v.description('Desired state of the subscription.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for notifications feature.'),
+                  ),
+                  current_user_todos: v.pipe(
+                    v.nullable(
+                      v.object({
+                        action: v.pipe(
+                          v.picklist(['mark_as_done', 'add']),
+                          v.description(
+                            'Action for the to-do update. Supported values: mark_as_done, add.',
+                          ),
+                        ),
+                        todo_id: v.optional(
+                          v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                            ),
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for current user todos feature.'),
+                  ),
+                  award_emoji: v.pipe(
+                    v.nullable(
+                      v.object({
+                        action: v.pipe(
+                          v.picklist(['add', 'remove', 'toggle']),
+                          v.description(
+                            'Action for the award emoji update. Supported values: add, remove, toggle.',
+                          ),
+                        ),
+                        name: v.pipe(v.nullable(v.string()), v.description('Name of the emoji.')),
+                      }),
+                    ),
+                    v.description('Input for award emoji feature.'),
+                  ),
+                  time_tracking: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          time_estimate: v.pipe(
+                            v.nullable(v.string()),
+                            v.description(
+                              'Time estimate in human readable format. For example: 1h 30m.',
+                            ),
+                          ),
+                          timelog: v.pipe(
+                            v.nullable(
+                              v.object({
+                                time_spent: v.pipe(
+                                  v.nullable(v.string()),
+                                  v.description(
+                                    'Amount of time spent in human readable format. For example: 1h 30m.',
+                                  ),
+                                ),
+                                spent_at: v.optional(
+                                  v.pipe(
+                                    v.nullable(
+                                      v.pipe(
+                                        v.string(),
+                                        v.regex(
+                                          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                                        ),
+                                      ),
+                                    ),
+                                    v.description(
+                                      'Timestamp of when the time was spent. Defaults to current timestamp.',
+                                    ),
+                                  ),
+                                ),
+                                summary: v.optional(
+                                  v.pipe(
+                                    v.nullable(v.string()),
+                                    v.description('Summary of how the time was spent.'),
+                                  ),
+                                ),
+                              }),
+                            ),
+                            v.description('Timelog entry for time spent.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for time tracking feature.'),
+                  ),
+                  color: v.pipe(
+                    v.nullable(
+                      v.object({
+                        color: v.pipe(
+                          v.nullable(v.string()),
+                          v.description(
+                            'Color of the work item as a hex code (for example, "#e24329").',
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for color feature. Premium and Ultimate only.'),
+                  ),
+                  health_status: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          health_status: v.pipe(
+                            v.nullable(v.picklist(['on_track', 'needs_attention', 'at_risk'])),
+                            v.description(
+                              'Health status. Values: on_track, needs_attention, or at_risk.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for health status feature. Ultimate only.'),
+                  ),
+                  iteration: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          iteration_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the iteration to assign to the work item. Null to unset.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for iteration feature. Premium and Ultimate only.'),
+                  ),
+                  weight: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          weight: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('Weight of the work item. Null to unset.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for weight feature. Premium and Ultimate only.'),
+                  ),
+                  progress: v.pipe(
+                    v.nullable(
+                      v.object({
+                        current_value: v.pipe(
+                          v.nullable(v.pipe(v.number(), v.integer())),
+                          v.description('Current progress value of the work item.'),
+                        ),
+                        start_value: v.optional(
+                          v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('Start value of the work item.'),
+                          ),
+                        ),
+                        end_value: v.optional(
+                          v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('End value of the work item.'),
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for progress feature. Ultimate only.'),
+                  ),
+                  verification_status: v.pipe(
+                    v.nullable(
+                      v.object({
+                        verification_status: v.pipe(
+                          v.picklist(['passed', 'failed']),
+                          v.description('Verification status of the work item.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for verification status feature. Ultimate only.'),
+                  ),
+                  status: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          status_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for status feature. Premium and Ultimate only.'),
+                  ),
+                  agent_plan: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          content: v.pipe(
+                            v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                            v.description('Content of the agent plan.'),
+                          ),
+                          readiness_score: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('Readiness score of the agent plan (0-100).'),
+                          ),
+                          readiness_score_feedback: v.pipe(
+                            v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                            v.description('Markdown feedback explaining the readiness score.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for agent plan feature.'),
+                  ),
+                  custom_fields: v.pipe(
+                    v.nullable(
+                      v.array(
+                        v.partial(
+                          v.object({
+                            custom_field_id: v.pipe(
+                              v.nullable(v.pipe(v.number(), v.integer())),
+                              v.description('Numeric ID of the custom field.'),
+                            ),
+                            text_value: v.pipe(
+                              v.nullable(v.string()),
+                              v.description('Value for custom fields with text type.'),
+                            ),
+                            number_value: v.pipe(
+                              v.nullable(v.number()),
+                              v.description('Value for custom fields with number type.'),
+                            ),
+                            date_value: v.pipe(
+                              v.nullable(
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(
+                                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                  ),
+                                ),
+                              ),
+                              v.description('Value for custom fields with date type.'),
+                            ),
+                            selected_option_ids: v.pipe(
+                              v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                              v.description(
+                                'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                              ),
+                            ),
+                          }),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                    ),
+                  ),
+                }),
+              ),
+            ),
+            v.description(
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+            ),
+          ),
+        ),
+        fields: v.optional(
+          v.pipe(
+            v.nullable(v.string()),
+            v.description(
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItems: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+        ids: v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        iids: v.optional(v.nullable(v.array(v.string()))),
+        state: v.optional(v.nullable(v.picklist(['opened', 'closed', 'all']))),
+        work_item_type_ids: v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        work_item_type_names: v.optional(v.nullable(v.array(v.string()))),
+        author_username: v.optional(v.nullable(v.string())),
+        assignee_usernames: v.optional(v.nullable(v.array(v.string()))),
+        assignee_wildcard_id: v.optional(v.nullable(v.picklist(['None', 'Any', 'Me']))),
+        label_name: v.optional(v.nullable(v.array(v.string()))),
+        milestone_title: v.optional(v.nullable(v.array(v.string()))),
+        milestone_wildcard_id: v.optional(
+          v.nullable(v.picklist(['None', 'Any', 'Upcoming', 'Started'])),
+        ),
+        my_reaction_emoji: v.optional(v.nullable(v.string())),
+        created_before: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        created_after: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        updated_before: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        updated_after: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        closed_before: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        closed_after: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        due_before: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        due_after: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        relative_date_filters: v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[created_after]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[created_after][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[created_after][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[created_before]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[created_before][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[created_before][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_after]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[updated_after][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[updated_after][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_before]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[updated_before][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[updated_before][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_after]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[closed_after][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[closed_after][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_before]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[closed_before][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[closed_before][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_after]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[due_after][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[due_after][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_before]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[due_before][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[due_before][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        search: v.optional(v.nullable(v.string())),
+        in: v.optional(v.nullable(v.array(v.picklist(['title', 'description'])))),
+        timeframe: v.optional(v.nullable(v.object({}))),
+        'timeframe[start]': v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            ),
+          ),
+        ),
+        'timeframe[end]': v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            ),
+          ),
+        ),
+        confidential: v.optional(v.nullable(v.boolean())),
+        subscribed: v.optional(
+          v.nullable(v.picklist(['explicitly_subscribed', 'explicitly_unsubscribed'])),
+        ),
+        parent_ids: v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        parent_wildcard_id: v.optional(v.nullable(v.picklist(['None', 'Any']))),
+        include_descendant_work_items: v.optional(v.nullable(v.boolean())),
+        release_tag: v.optional(v.nullable(v.array(v.string()))),
+        release_tag_wildcard_id: v.optional(v.nullable(v.picklist(['None', 'Any']))),
+        crm_contact_id: v.optional(v.nullable(v.string())),
+        crm_organization_id: v.optional(v.nullable(v.string())),
+        not: v.optional(v.nullable(v.object({}))),
+        'not[assignee_usernames]': v.optional(v.nullable(v.array(v.string()))),
+        'not[author_username]': v.optional(v.nullable(v.array(v.string()))),
+        'not[label_name]': v.optional(v.nullable(v.array(v.string()))),
+        'not[milestone_title]': v.optional(v.nullable(v.array(v.string()))),
+        'not[milestone_wildcard_id]': v.optional(v.nullable(v.picklist(['Started', 'Upcoming']))),
+        'not[my_reaction_emoji]': v.optional(v.nullable(v.string())),
+        'not[parent_ids]': v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        'not[release_tag]': v.optional(v.nullable(v.array(v.string()))),
+        'not[work_item_type_ids]': v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        'not[work_item_type_names]': v.optional(v.nullable(v.array(v.string()))),
+        'not[iteration_id]': v.optional(v.nullable(v.pipe(v.number(), v.integer()))),
+        'not[iteration_wildcard_id]': v.optional(
+          v.nullable(v.picklist(['None', 'Any', 'Current'])),
+        ),
+        'not[health_status_filter]': v.optional(
+          v.nullable(v.array(v.picklist(['on_track', 'needs_attention', 'at_risk']))),
+        ),
+        'not[weight]': v.optional(v.nullable(v.string())),
+        or: v.optional(v.nullable(v.object({}))),
+        'or[assignee_usernames]': v.optional(v.nullable(v.array(v.string()))),
+        'or[author_usernames]': v.optional(v.nullable(v.array(v.string()))),
+        'or[label_names]': v.optional(v.nullable(v.array(v.string()))),
+        iteration_id: v.optional(v.nullable(v.pipe(v.number(), v.integer()))),
+        iteration_wildcard_id: v.optional(v.nullable(v.picklist(['None', 'Any', 'Current']))),
+        iteration_cadence_id: v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        health_status_filter: v.optional(
+          v.nullable(
+            v.array(v.picklist(['none', 'any', 'on_track', 'needs_attention', 'at_risk'])),
+          ),
+        ),
+        weight: v.optional(v.nullable(v.string())),
+        weight_wildcard_id: v.optional(v.nullable(v.picklist(['None', 'Any']))),
+        custom_field: v.optional(v.nullable(v.array(v.any()))),
+        'custom_field[custom_field_id]': v.optional(v.nullable(v.pipe(v.number(), v.integer()))),
+        'custom_field[custom_field_name]': v.optional(v.nullable(v.string())),
+        'custom_field[selected_option_ids]': v.optional(
+          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+        ),
+        'custom_field[selected_option_values]': v.optional(v.nullable(v.array(v.string()))),
+        status: v.optional(v.nullable(v.object({}))),
+        'status[id]': v.optional(v.nullable(v.pipe(v.number(), v.integer()))),
+        'status[name]': v.optional(v.nullable(v.string())),
+        verification_status_widget: v.optional(v.nullable(v.object({}))),
+        'verification_status_widget[verification_status]': v.optional(
+          v.nullable(v.picklist(['passed', 'failed', 'missing'])),
+        ),
+        order_by: v.optional(
+          v.nullable(
+            v.picklist([
+              'closed_at',
+              'escalation_status',
+              'popularity',
+              'priority',
+              'relative_position',
+              'severity',
+              'updated_at',
+              'created_at',
+              'title',
+              'health_status',
+              'label_priority',
+              'blocking_issues',
+              'milestone_due',
+              'start_date',
+              'due_date',
+              'weight',
+              'status',
+            ]),
+          ),
+          'created_at',
+        ),
+        sort: v.optional(v.nullable(v.picklist(['asc', 'desc'])), 'desc'),
+        fields: v.optional(v.nullable(v.string())),
+        features: v.optional(v.nullable(v.string())),
+        include_ancestors: v.optional(v.nullable(v.boolean())),
+        include_descendants: v.optional(v.nullable(v.boolean())),
+        include_archived: v.optional(v.nullable(v.boolean()), false),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItems: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        title: v.pipe(v.nullable(v.string()), v.description('Title of the work item.')),
+        work_item_type_name: v.optional(
+          v.pipe(
+            v.nullable(
+              v.picklist([
+                'issue',
+                'incident',
+                'test_case',
+                'requirement',
+                'task',
+                'objective',
+                'key_result',
+                'epic',
+                'ticket',
+              ]),
+            ),
+            v.description(
+              'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+            ),
+          ),
+        ),
+        work_item_type_id: v.optional(
+          v.pipe(
+            v.nullable(v.pipe(v.number(), v.integer())),
+            v.description(
+              'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+            ),
+          ),
+        ),
+        confidential: v.optional(
+          v.pipe(v.nullable(v.boolean()), v.description('Whether the work item is confidential.')),
+        ),
+        created_at: v.optional(
+          v.pipe(
+            v.nullable(
+              v.pipe(
+                v.string(),
+                v.regex(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+            v.description(
+              'Timestamp for the creation. Available only for admins and project owners.',
+            ),
+          ),
+        ),
+        features: v.optional(
+          v.pipe(
+            v.nullable(
+              v.partial(
+                v.object({
+                  description: v.pipe(
+                    v.nullable(
+                      v.object({
+                        description: v.pipe(
+                          v.nullable(v.string()),
+                          v.description('Description text for the work item.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for description feature.'),
+                  ),
+                  assignees: v.pipe(
+                    v.nullable(
+                      v.object({
+                        assignee_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of users to assign to the work item. Maximum 30.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for assignees feature.'),
+                  ),
+                  labels: v.pipe(
+                    v.nullable(
+                      v.object({
+                        label_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of labels to add to the work item. Maximum 30.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for labels feature.'),
+                  ),
+                  milestone: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          milestone_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('ID of the milestone to assign. Null to unset.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for milestone feature.'),
+                  ),
+                  hierarchy: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          parent_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('ID of the parent work item.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for hierarchy feature.'),
+                  ),
+                  start_and_due_date: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          start_date: v.pipe(
+                            v.nullable(
+                              v.pipe(
+                                v.string(),
+                                v.regex(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                ),
+                              ),
+                            ),
+                            v.description('Start date for the work item.'),
+                          ),
+                          due_date: v.pipe(
+                            v.nullable(
+                              v.pipe(
+                                v.string(),
+                                v.regex(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                ),
+                              ),
+                            ),
+                            v.description('Due date for the work item.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for start and due date feature.'),
+                  ),
+                  linked_items: v.pipe(
+                    v.nullable(
+                      v.object({
+                        work_items_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of work items to link. Maximum 30.'),
+                        ),
+                        link_type: v.pipe(
+                          v.optional(v.nullable(v.literal('relates_to')), 'relates_to'),
+                          v.description('Type of link. Supported values: relates_to.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for linked items feature.'),
+                  ),
+                  crm_contacts: v.pipe(
+                    v.nullable(
+                      v.object({
+                        contact_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of CRM contacts to set on the work item.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for CRM contacts feature.'),
+                  ),
+                  color: v.pipe(
+                    v.nullable(
+                      v.object({
+                        color: v.pipe(
+                          v.nullable(v.string()),
+                          v.description(
+                            'Color of the work item as a hex code (for example, "#e24329").',
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for color feature. Premium and Ultimate only.'),
+                  ),
+                  health_status: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          health_status: v.pipe(
+                            v.nullable(v.picklist(['on_track', 'needs_attention', 'at_risk'])),
+                            v.description(
+                              'Health status. Values: on_track, needs_attention, or at_risk.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for health status feature. Ultimate only.'),
+                  ),
+                  iteration: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          iteration_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the iteration to assign to the work item. Null to unset.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for iteration feature. Premium and Ultimate only.'),
+                  ),
+                  weight: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          weight: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('Weight of the work item. Null to unset.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for weight feature. Premium and Ultimate only.'),
+                  ),
+                  status: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          status_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for status feature. Premium and Ultimate only.'),
+                  ),
+                  agent_plan: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          content: v.pipe(
+                            v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                            v.description('Content of the agent plan.'),
+                          ),
+                          readiness_score: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('Readiness score of the agent plan (0-100).'),
+                          ),
+                          readiness_score_feedback: v.pipe(
+                            v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                            v.description('Markdown feedback explaining the readiness score.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for agent plan feature.'),
+                  ),
+                  custom_fields: v.pipe(
+                    v.nullable(
+                      v.array(
+                        v.partial(
+                          v.object({
+                            custom_field_id: v.pipe(
+                              v.nullable(v.pipe(v.number(), v.integer())),
+                              v.description('Numeric ID of the custom field.'),
+                            ),
+                            text_value: v.pipe(
+                              v.nullable(v.string()),
+                              v.description('Value for custom fields with text type.'),
+                            ),
+                            number_value: v.pipe(
+                              v.nullable(v.number()),
+                              v.description('Value for custom fields with number type.'),
+                            ),
+                            date_value: v.pipe(
+                              v.nullable(
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(
+                                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                  ),
+                                ),
+                              ),
+                              v.description('Value for custom fields with date type.'),
+                            ),
+                            selected_option_ids: v.pipe(
+                              v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                              v.description(
+                                'Numeric IDs of the selected options for custom fields with select type.',
+                              ),
+                            ),
+                          }),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                    ),
+                  ),
+                }),
+              ),
+            ),
+            v.description(
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+            ),
+          ),
+        ),
+        fields: v.optional(
+          v.pipe(
+            v.nullable(v.string()),
+            v.description(
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItems: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+        ids: v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        iids: v.optional(v.nullable(v.array(v.string()))),
+        state: v.optional(v.nullable(v.picklist(['opened', 'closed', 'all']))),
+        work_item_type_ids: v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        work_item_type_names: v.optional(v.nullable(v.array(v.string()))),
+        author_username: v.optional(v.nullable(v.string())),
+        assignee_usernames: v.optional(v.nullable(v.array(v.string()))),
+        assignee_wildcard_id: v.optional(v.nullable(v.picklist(['None', 'Any', 'Me']))),
+        label_name: v.optional(v.nullable(v.array(v.string()))),
+        milestone_title: v.optional(v.nullable(v.array(v.string()))),
+        milestone_wildcard_id: v.optional(
+          v.nullable(v.picklist(['None', 'Any', 'Upcoming', 'Started'])),
+        ),
+        my_reaction_emoji: v.optional(v.nullable(v.string())),
+        created_before: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        created_after: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        updated_before: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        updated_after: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        closed_before: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        closed_after: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        due_before: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        due_after: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        relative_date_filters: v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[created_after]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[created_after][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[created_after][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[created_before]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[created_before][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[created_before][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_after]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[updated_after][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[updated_after][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_before]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[updated_before][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[updated_before][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_after]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[closed_after][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[closed_after][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_before]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[closed_before][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[closed_before][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_after]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[due_after][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[due_after][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_before]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[due_before][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[due_before][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        search: v.optional(v.nullable(v.string())),
+        in: v.optional(v.nullable(v.array(v.picklist(['title', 'description'])))),
+        timeframe: v.optional(v.nullable(v.object({}))),
+        'timeframe[start]': v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            ),
+          ),
+        ),
+        'timeframe[end]': v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            ),
+          ),
+        ),
+        confidential: v.optional(v.nullable(v.boolean())),
+        subscribed: v.optional(
+          v.nullable(v.picklist(['explicitly_subscribed', 'explicitly_unsubscribed'])),
+        ),
+        parent_ids: v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        parent_wildcard_id: v.optional(v.nullable(v.picklist(['None', 'Any']))),
+        include_descendant_work_items: v.optional(v.nullable(v.boolean())),
+        release_tag: v.optional(v.nullable(v.array(v.string()))),
+        release_tag_wildcard_id: v.optional(v.nullable(v.picklist(['None', 'Any']))),
+        crm_contact_id: v.optional(v.nullable(v.string())),
+        crm_organization_id: v.optional(v.nullable(v.string())),
+        not: v.optional(v.nullable(v.object({}))),
+        'not[assignee_usernames]': v.optional(v.nullable(v.array(v.string()))),
+        'not[author_username]': v.optional(v.nullable(v.array(v.string()))),
+        'not[label_name]': v.optional(v.nullable(v.array(v.string()))),
+        'not[milestone_title]': v.optional(v.nullable(v.array(v.string()))),
+        'not[milestone_wildcard_id]': v.optional(v.nullable(v.picklist(['Started', 'Upcoming']))),
+        'not[my_reaction_emoji]': v.optional(v.nullable(v.string())),
+        'not[parent_ids]': v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        'not[release_tag]': v.optional(v.nullable(v.array(v.string()))),
+        'not[work_item_type_ids]': v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        'not[work_item_type_names]': v.optional(v.nullable(v.array(v.string()))),
+        'not[iteration_id]': v.optional(v.nullable(v.pipe(v.number(), v.integer()))),
+        'not[iteration_wildcard_id]': v.optional(
+          v.nullable(v.picklist(['None', 'Any', 'Current'])),
+        ),
+        'not[health_status_filter]': v.optional(
+          v.nullable(v.array(v.picklist(['on_track', 'needs_attention', 'at_risk']))),
+        ),
+        'not[weight]': v.optional(v.nullable(v.string())),
+        or: v.optional(v.nullable(v.object({}))),
+        'or[assignee_usernames]': v.optional(v.nullable(v.array(v.string()))),
+        'or[author_usernames]': v.optional(v.nullable(v.array(v.string()))),
+        'or[label_names]': v.optional(v.nullable(v.array(v.string()))),
+        iteration_id: v.optional(v.nullable(v.pipe(v.number(), v.integer()))),
+        iteration_wildcard_id: v.optional(v.nullable(v.picklist(['None', 'Any', 'Current']))),
+        iteration_cadence_id: v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        health_status_filter: v.optional(
+          v.nullable(
+            v.array(v.picklist(['none', 'any', 'on_track', 'needs_attention', 'at_risk'])),
+          ),
+        ),
+        weight: v.optional(v.nullable(v.string())),
+        weight_wildcard_id: v.optional(v.nullable(v.picklist(['None', 'Any']))),
+        custom_field: v.optional(v.nullable(v.array(v.any()))),
+        'custom_field[custom_field_id]': v.optional(v.nullable(v.pipe(v.number(), v.integer()))),
+        'custom_field[custom_field_name]': v.optional(v.nullable(v.string())),
+        'custom_field[selected_option_ids]': v.optional(
+          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+        ),
+        'custom_field[selected_option_values]': v.optional(v.nullable(v.array(v.string()))),
+        status: v.optional(v.nullable(v.object({}))),
+        'status[id]': v.optional(v.nullable(v.pipe(v.number(), v.integer()))),
+        'status[name]': v.optional(v.nullable(v.string())),
+        verification_status_widget: v.optional(v.nullable(v.object({}))),
+        'verification_status_widget[verification_status]': v.optional(
+          v.nullable(v.picklist(['passed', 'failed', 'missing'])),
+        ),
+        order_by: v.optional(
+          v.nullable(
+            v.picklist([
+              'closed_at',
+              'escalation_status',
+              'popularity',
+              'priority',
+              'relative_position',
+              'severity',
+              'updated_at',
+              'created_at',
+              'title',
+              'health_status',
+              'label_priority',
+              'blocking_issues',
+              'milestone_due',
+              'start_date',
+              'due_date',
+              'weight',
+              'status',
+            ]),
+          ),
+          'created_at',
+        ),
+        sort: v.optional(v.nullable(v.picklist(['asc', 'desc'])), 'desc'),
+        fields: v.optional(v.nullable(v.string())),
+        features: v.optional(v.nullable(v.string())),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItems: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        title: v.pipe(v.nullable(v.string()), v.description('Title of the work item.')),
+        work_item_type_name: v.optional(
+          v.pipe(
+            v.nullable(
+              v.picklist([
+                'issue',
+                'incident',
+                'test_case',
+                'requirement',
+                'task',
+                'objective',
+                'key_result',
+                'epic',
+                'ticket',
+              ]),
+            ),
+            v.description(
+              'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+            ),
+          ),
+        ),
+        work_item_type_id: v.optional(
+          v.pipe(
+            v.nullable(v.pipe(v.number(), v.integer())),
+            v.description(
+              'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+            ),
+          ),
+        ),
+        confidential: v.optional(
+          v.pipe(v.nullable(v.boolean()), v.description('Whether the work item is confidential.')),
+        ),
+        created_at: v.optional(
+          v.pipe(
+            v.nullable(
+              v.pipe(
+                v.string(),
+                v.regex(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+            v.description(
+              'Timestamp for the creation. Available only for admins and project owners.',
+            ),
+          ),
+        ),
+        features: v.optional(
+          v.pipe(
+            v.nullable(
+              v.partial(
+                v.object({
+                  description: v.pipe(
+                    v.nullable(
+                      v.object({
+                        description: v.pipe(
+                          v.nullable(v.string()),
+                          v.description('Description text for the work item.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for description feature.'),
+                  ),
+                  assignees: v.pipe(
+                    v.nullable(
+                      v.object({
+                        assignee_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of users to assign to the work item. Maximum 30.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for assignees feature.'),
+                  ),
+                  labels: v.pipe(
+                    v.nullable(
+                      v.object({
+                        label_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of labels to add to the work item. Maximum 30.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for labels feature.'),
+                  ),
+                  milestone: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          milestone_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('ID of the milestone to assign. Null to unset.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for milestone feature.'),
+                  ),
+                  hierarchy: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          parent_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('ID of the parent work item.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for hierarchy feature.'),
+                  ),
+                  start_and_due_date: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          start_date: v.pipe(
+                            v.nullable(
+                              v.pipe(
+                                v.string(),
+                                v.regex(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                ),
+                              ),
+                            ),
+                            v.description('Start date for the work item.'),
+                          ),
+                          due_date: v.pipe(
+                            v.nullable(
+                              v.pipe(
+                                v.string(),
+                                v.regex(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                ),
+                              ),
+                            ),
+                            v.description('Due date for the work item.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for start and due date feature.'),
+                  ),
+                  linked_items: v.pipe(
+                    v.nullable(
+                      v.object({
+                        work_items_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of work items to link. Maximum 30.'),
+                        ),
+                        link_type: v.pipe(
+                          v.optional(v.nullable(v.literal('relates_to')), 'relates_to'),
+                          v.description('Type of link. Supported values: relates_to.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for linked items feature.'),
+                  ),
+                  crm_contacts: v.pipe(
+                    v.nullable(
+                      v.object({
+                        contact_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of CRM contacts to set on the work item.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for CRM contacts feature.'),
+                  ),
+                  color: v.pipe(
+                    v.nullable(
+                      v.object({
+                        color: v.pipe(
+                          v.nullable(v.string()),
+                          v.description(
+                            'Color of the work item as a hex code (for example, "#e24329").',
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for color feature. Premium and Ultimate only.'),
+                  ),
+                  health_status: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          health_status: v.pipe(
+                            v.nullable(v.picklist(['on_track', 'needs_attention', 'at_risk'])),
+                            v.description(
+                              'Health status. Values: on_track, needs_attention, or at_risk.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for health status feature. Ultimate only.'),
+                  ),
+                  iteration: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          iteration_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the iteration to assign to the work item. Null to unset.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for iteration feature. Premium and Ultimate only.'),
+                  ),
+                  weight: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          weight: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('Weight of the work item. Null to unset.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for weight feature. Premium and Ultimate only.'),
+                  ),
+                  status: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          status_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for status feature. Premium and Ultimate only.'),
+                  ),
+                  agent_plan: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          content: v.pipe(
+                            v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                            v.description('Content of the agent plan.'),
+                          ),
+                          readiness_score: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('Readiness score of the agent plan (0-100).'),
+                          ),
+                          readiness_score_feedback: v.pipe(
+                            v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                            v.description('Markdown feedback explaining the readiness score.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for agent plan feature.'),
+                  ),
+                  custom_fields: v.pipe(
+                    v.nullable(
+                      v.array(
+                        v.partial(
+                          v.object({
+                            custom_field_id: v.pipe(
+                              v.nullable(v.pipe(v.number(), v.integer())),
+                              v.description('Numeric ID of the custom field.'),
+                            ),
+                            text_value: v.pipe(
+                              v.nullable(v.string()),
+                              v.description('Value for custom fields with text type.'),
+                            ),
+                            number_value: v.pipe(
+                              v.nullable(v.number()),
+                              v.description('Value for custom fields with number type.'),
+                            ),
+                            date_value: v.pipe(
+                              v.nullable(
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(
+                                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                  ),
+                                ),
+                              ),
+                              v.description('Value for custom fields with date type.'),
+                            ),
+                            selected_option_ids: v.pipe(
+                              v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                              v.description(
+                                'Numeric IDs of the selected options for custom fields with select type.',
+                              ),
+                            ),
+                          }),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                    ),
+                  ),
+                }),
+              ),
+            ),
+            v.description(
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+            ),
+          ),
+        ),
+        fields: v.optional(
+          v.pipe(
+            v.nullable(v.string()),
+            v.description(
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItems: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        cursor: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(1024)))),
+        per_page: v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+          20,
+        ),
+        ids: v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        iids: v.optional(v.nullable(v.array(v.string()))),
+        state: v.optional(v.nullable(v.picklist(['opened', 'closed', 'all']))),
+        work_item_type_ids: v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        work_item_type_names: v.optional(v.nullable(v.array(v.string()))),
+        author_username: v.optional(v.nullable(v.string())),
+        assignee_usernames: v.optional(v.nullable(v.array(v.string()))),
+        assignee_wildcard_id: v.optional(v.nullable(v.picklist(['None', 'Any', 'Me']))),
+        label_name: v.optional(v.nullable(v.array(v.string()))),
+        milestone_title: v.optional(v.nullable(v.array(v.string()))),
+        milestone_wildcard_id: v.optional(
+          v.nullable(v.picklist(['None', 'Any', 'Upcoming', 'Started'])),
+        ),
+        my_reaction_emoji: v.optional(v.nullable(v.string())),
+        created_before: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        created_after: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        updated_before: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        updated_after: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        closed_before: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        closed_after: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        due_before: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        due_after: v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+          ),
+        ),
+        relative_date_filters: v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[created_after]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[created_after][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[created_after][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[created_before]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[created_before][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[created_before][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_after]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[updated_after][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[updated_after][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[updated_before]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[updated_before][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[updated_before][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_after]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[closed_after][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[closed_after][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[closed_before]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[closed_before][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[closed_before][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_after]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[due_after][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[due_after][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        'relative_date_filters[due_before]': v.optional(v.nullable(v.object({}))),
+        'relative_date_filters[due_before][amount]': v.pipe(
+          v.number(),
+          v.integer(),
+          v.minValue(-9999),
+          v.maxValue(9999),
+        ),
+        'relative_date_filters[due_before][unit]': v.picklist(['DAY', 'WEEK', 'MONTH', 'YEAR']),
+        search: v.optional(v.nullable(v.string())),
+        in: v.optional(v.nullable(v.array(v.picklist(['title', 'description'])))),
+        timeframe: v.optional(v.nullable(v.object({}))),
+        'timeframe[start]': v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            ),
+          ),
+        ),
+        'timeframe[end]': v.optional(
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            ),
+          ),
+        ),
+        confidential: v.optional(v.nullable(v.boolean())),
+        subscribed: v.optional(
+          v.nullable(v.picklist(['explicitly_subscribed', 'explicitly_unsubscribed'])),
+        ),
+        parent_ids: v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        parent_wildcard_id: v.optional(v.nullable(v.picklist(['None', 'Any']))),
+        include_descendant_work_items: v.optional(v.nullable(v.boolean())),
+        release_tag: v.optional(v.nullable(v.array(v.string()))),
+        release_tag_wildcard_id: v.optional(v.nullable(v.picklist(['None', 'Any']))),
+        crm_contact_id: v.optional(v.nullable(v.string())),
+        crm_organization_id: v.optional(v.nullable(v.string())),
+        not: v.optional(v.nullable(v.object({}))),
+        'not[assignee_usernames]': v.optional(v.nullable(v.array(v.string()))),
+        'not[author_username]': v.optional(v.nullable(v.array(v.string()))),
+        'not[label_name]': v.optional(v.nullable(v.array(v.string()))),
+        'not[milestone_title]': v.optional(v.nullable(v.array(v.string()))),
+        'not[milestone_wildcard_id]': v.optional(v.nullable(v.picklist(['Started', 'Upcoming']))),
+        'not[my_reaction_emoji]': v.optional(v.nullable(v.string())),
+        'not[parent_ids]': v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        'not[release_tag]': v.optional(v.nullable(v.array(v.string()))),
+        'not[work_item_type_ids]': v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        'not[work_item_type_names]': v.optional(v.nullable(v.array(v.string()))),
+        'not[iteration_id]': v.optional(v.nullable(v.pipe(v.number(), v.integer()))),
+        'not[iteration_wildcard_id]': v.optional(
+          v.nullable(v.picklist(['None', 'Any', 'Current'])),
+        ),
+        'not[health_status_filter]': v.optional(
+          v.nullable(v.array(v.picklist(['on_track', 'needs_attention', 'at_risk']))),
+        ),
+        'not[weight]': v.optional(v.nullable(v.string())),
+        or: v.optional(v.nullable(v.object({}))),
+        'or[assignee_usernames]': v.optional(v.nullable(v.array(v.string()))),
+        'or[author_usernames]': v.optional(v.nullable(v.array(v.string()))),
+        'or[label_names]': v.optional(v.nullable(v.array(v.string()))),
+        iteration_id: v.optional(v.nullable(v.pipe(v.number(), v.integer()))),
+        iteration_wildcard_id: v.optional(v.nullable(v.picklist(['None', 'Any', 'Current']))),
+        iteration_cadence_id: v.optional(v.nullable(v.array(v.pipe(v.number(), v.integer())))),
+        health_status_filter: v.optional(
+          v.nullable(
+            v.array(v.picklist(['none', 'any', 'on_track', 'needs_attention', 'at_risk'])),
+          ),
+        ),
+        weight: v.optional(v.nullable(v.string())),
+        weight_wildcard_id: v.optional(v.nullable(v.picklist(['None', 'Any']))),
+        custom_field: v.optional(v.nullable(v.array(v.any()))),
+        'custom_field[custom_field_id]': v.optional(v.nullable(v.pipe(v.number(), v.integer()))),
+        'custom_field[custom_field_name]': v.optional(v.nullable(v.string())),
+        'custom_field[selected_option_ids]': v.optional(
+          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+        ),
+        'custom_field[selected_option_values]': v.optional(v.nullable(v.array(v.string()))),
+        status: v.optional(v.nullable(v.object({}))),
+        'status[id]': v.optional(v.nullable(v.pipe(v.number(), v.integer()))),
+        'status[name]': v.optional(v.nullable(v.string())),
+        verification_status_widget: v.optional(v.nullable(v.object({}))),
+        'verification_status_widget[verification_status]': v.optional(
+          v.nullable(v.picklist(['passed', 'failed', 'missing'])),
+        ),
+        order_by: v.optional(
+          v.nullable(
+            v.picklist([
+              'closed_at',
+              'escalation_status',
+              'popularity',
+              'priority',
+              'relative_position',
+              'severity',
+              'updated_at',
+              'created_at',
+              'title',
+              'health_status',
+              'label_priority',
+              'blocking_issues',
+              'milestone_due',
+              'start_date',
+              'due_date',
+              'weight',
+              'status',
+            ]),
+          ),
+          'created_at',
+        ),
+        sort: v.optional(v.nullable(v.picklist(['asc', 'desc'])), 'desc'),
+        fields: v.optional(v.nullable(v.string())),
+        features: v.optional(v.nullable(v.string())),
+        include_ancestors: v.optional(v.nullable(v.boolean())),
+        include_descendants: v.optional(v.nullable(v.boolean())),
+        include_archived: v.optional(v.nullable(v.boolean()), false),
+      }),
+    )
+    .output(v.array(APIEntitiesWorkItemBasicSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItems: t.procedure
+    .input(
+      v.object({
+        id: v.union([v.string(), v.pipe(v.number(), v.integer())]),
+        title: v.pipe(v.nullable(v.string()), v.description('Title of the work item.')),
+        work_item_type_name: v.optional(
+          v.pipe(
+            v.nullable(
+              v.picklist([
+                'issue',
+                'incident',
+                'test_case',
+                'requirement',
+                'task',
+                'objective',
+                'key_result',
+                'epic',
+                'ticket',
+              ]),
+            ),
+            v.description(
+              'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+            ),
+          ),
+        ),
+        work_item_type_id: v.optional(
+          v.pipe(
+            v.nullable(v.pipe(v.number(), v.integer())),
+            v.description(
+              'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+            ),
+          ),
+        ),
+        confidential: v.optional(
+          v.pipe(v.nullable(v.boolean()), v.description('Whether the work item is confidential.')),
+        ),
+        created_at: v.optional(
+          v.pipe(
+            v.nullable(
+              v.pipe(
+                v.string(),
+                v.regex(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                ),
+              ),
+            ),
+            v.description(
+              'Timestamp for the creation. Available only for admins and project owners.',
+            ),
+          ),
+        ),
+        features: v.optional(
+          v.pipe(
+            v.nullable(
+              v.partial(
+                v.object({
+                  description: v.pipe(
+                    v.nullable(
+                      v.object({
+                        description: v.pipe(
+                          v.nullable(v.string()),
+                          v.description('Description text for the work item.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for description feature.'),
+                  ),
+                  assignees: v.pipe(
+                    v.nullable(
+                      v.object({
+                        assignee_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of users to assign to the work item. Maximum 30.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for assignees feature.'),
+                  ),
+                  labels: v.pipe(
+                    v.nullable(
+                      v.object({
+                        label_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of labels to add to the work item. Maximum 30.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for labels feature.'),
+                  ),
+                  milestone: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          milestone_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('ID of the milestone to assign. Null to unset.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for milestone feature.'),
+                  ),
+                  hierarchy: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          parent_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('ID of the parent work item.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for hierarchy feature.'),
+                  ),
+                  start_and_due_date: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          start_date: v.pipe(
+                            v.nullable(
+                              v.pipe(
+                                v.string(),
+                                v.regex(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                ),
+                              ),
+                            ),
+                            v.description('Start date for the work item.'),
+                          ),
+                          due_date: v.pipe(
+                            v.nullable(
+                              v.pipe(
+                                v.string(),
+                                v.regex(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                ),
+                              ),
+                            ),
+                            v.description('Due date for the work item.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for start and due date feature.'),
+                  ),
+                  linked_items: v.pipe(
+                    v.nullable(
+                      v.object({
+                        work_items_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of work items to link. Maximum 30.'),
+                        ),
+                        link_type: v.pipe(
+                          v.optional(v.nullable(v.literal('relates_to')), 'relates_to'),
+                          v.description('Type of link. Supported values: relates_to.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for linked items feature.'),
+                  ),
+                  crm_contacts: v.pipe(
+                    v.nullable(
+                      v.object({
+                        contact_ids: v.pipe(
+                          v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                          v.description('IDs of CRM contacts to set on the work item.'),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for CRM contacts feature.'),
+                  ),
+                  color: v.pipe(
+                    v.nullable(
+                      v.object({
+                        color: v.pipe(
+                          v.nullable(v.string()),
+                          v.description(
+                            'Color of the work item as a hex code (for example, "#e24329").',
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description('Input for color feature. Premium and Ultimate only.'),
+                  ),
+                  health_status: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          health_status: v.pipe(
+                            v.nullable(v.picklist(['on_track', 'needs_attention', 'at_risk'])),
+                            v.description(
+                              'Health status. Values: on_track, needs_attention, or at_risk.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for health status feature. Ultimate only.'),
+                  ),
+                  iteration: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          iteration_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the iteration to assign to the work item. Null to unset.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for iteration feature. Premium and Ultimate only.'),
+                  ),
+                  weight: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          weight: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('Weight of the work item. Null to unset.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for weight feature. Premium and Ultimate only.'),
+                  ),
+                  status: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          status_id: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description(
+                              'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                            ),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for status feature. Premium and Ultimate only.'),
+                  ),
+                  agent_plan: v.pipe(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          content: v.pipe(
+                            v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                            v.description('Content of the agent plan.'),
+                          ),
+                          readiness_score: v.pipe(
+                            v.nullable(v.pipe(v.number(), v.integer())),
+                            v.description('Readiness score of the agent plan (0-100).'),
+                          ),
+                          readiness_score_feedback: v.pipe(
+                            v.nullable(v.pipe(v.string(), v.maxCodePoints(131072))),
+                            v.description('Markdown feedback explaining the readiness score.'),
+                          ),
+                        }),
+                      ),
+                    ),
+                    v.description('Input for agent plan feature.'),
+                  ),
+                  custom_fields: v.pipe(
+                    v.nullable(
+                      v.array(
+                        v.partial(
+                          v.object({
+                            custom_field_id: v.pipe(
+                              v.nullable(v.pipe(v.number(), v.integer())),
+                              v.description('Numeric ID of the custom field.'),
+                            ),
+                            text_value: v.pipe(
+                              v.nullable(v.string()),
+                              v.description('Value for custom fields with text type.'),
+                            ),
+                            number_value: v.pipe(
+                              v.nullable(v.number()),
+                              v.description('Value for custom fields with number type.'),
+                            ),
+                            date_value: v.pipe(
+                              v.nullable(
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(
+                                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                  ),
+                                ),
+                              ),
+                              v.description('Value for custom fields with date type.'),
+                            ),
+                            selected_option_ids: v.pipe(
+                              v.nullable(v.array(v.pipe(v.number(), v.integer()))),
+                              v.description(
+                                'Numeric IDs of the selected options for custom fields with select type.',
+                              ),
+                            ),
+                          }),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+                    ),
+                  ),
+                }),
+              ),
+            ),
+            v.description(
+              'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+            ),
+          ),
+        ),
+        fields: v.optional(
+          v.pipe(
+            v.nullable(v.string()),
+            v.description(
+              'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -27509,35 +32120,39 @@ export const apiRouter = t.router({
         jira_check_enabled: v.optional(
           v.pipe(
             v.nullable(v.boolean()),
-            v.description(
-              'Verify Jira issues referenced in commit messages exist before allowing the push.',
-            ),
+            v.description('Check commits against the selected rules before allowing the push.'),
           ),
         ),
         jira_exists_check_enabled: v.optional(
           v.pipe(
             v.nullable(v.boolean()),
-            v.description('Verify the Jira issues referenced in commit messages exist in Jira.'),
+            v.description(
+              'Require every commit message to reference a Jira issue that exists in Jira.',
+            ),
           ),
         ),
         jira_assignee_check_enabled: v.optional(
           v.pipe(
             v.nullable(v.boolean()),
             v.description(
-              'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+              'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
             ),
           ),
         ),
         jira_status_check_enabled: v.optional(
           v.pipe(
             v.nullable(v.boolean()),
-            v.description('Verify the status of Jira issues referenced in commit messages.'),
+            v.description(
+              'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+            ),
           ),
         ),
         jira_allowed_statuses_as_string: v.optional(
           v.pipe(
             v.nullable(v.string()),
-            v.description('Comma-separated list of allowed Jira issue statuses.'),
+            v.description(
+              'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+            ),
           ),
         ),
         comment_on_event_enabled: v.optional(
@@ -28863,6 +33478,12 @@ export const apiRouter = t.router({
             v.description(
               'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
             ),
+          ),
+        ),
+        disable_link_previews: v.optional(
+          v.pipe(
+            v.nullable(v.boolean()),
+            v.description('Send notifications without link previews.'),
           ),
         ),
         push_events: v.optional(
@@ -30960,35 +35581,39 @@ export const apiRouter = t.router({
         jira_check_enabled: v.optional(
           v.pipe(
             v.nullable(v.boolean()),
-            v.description(
-              'Verify Jira issues referenced in commit messages exist before allowing the push.',
-            ),
+            v.description('Check commits against the selected rules before allowing the push.'),
           ),
         ),
         jira_exists_check_enabled: v.optional(
           v.pipe(
             v.nullable(v.boolean()),
-            v.description('Verify the Jira issues referenced in commit messages exist in Jira.'),
+            v.description(
+              'Require every commit message to reference a Jira issue that exists in Jira.',
+            ),
           ),
         ),
         jira_assignee_check_enabled: v.optional(
           v.pipe(
             v.nullable(v.boolean()),
             v.description(
-              'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+              'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
             ),
           ),
         ),
         jira_status_check_enabled: v.optional(
           v.pipe(
             v.nullable(v.boolean()),
-            v.description('Verify the status of Jira issues referenced in commit messages.'),
+            v.description(
+              'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+            ),
           ),
         ),
         jira_allowed_statuses_as_string: v.optional(
           v.pipe(
             v.nullable(v.string()),
-            v.description('Comma-separated list of allowed Jira issue statuses.'),
+            v.description(
+              'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+            ),
           ),
         ),
         comment_on_event_enabled: v.optional(
@@ -32314,6 +36939,12 @@ export const apiRouter = t.router({
             v.description(
               'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
             ),
+          ),
+        ),
+        disable_link_previews: v.optional(
+          v.pipe(
+            v.nullable(v.boolean()),
+            v.description('Send notifications without link previews.'),
           ),
         ),
         push_events: v.optional(
@@ -34411,35 +39042,39 @@ export const apiRouter = t.router({
         jira_check_enabled: v.optional(
           v.pipe(
             v.nullable(v.boolean()),
-            v.description(
-              'Verify Jira issues referenced in commit messages exist before allowing the push.',
-            ),
+            v.description('Check commits against the selected rules before allowing the push.'),
           ),
         ),
         jira_exists_check_enabled: v.optional(
           v.pipe(
             v.nullable(v.boolean()),
-            v.description('Verify the Jira issues referenced in commit messages exist in Jira.'),
+            v.description(
+              'Require every commit message to reference a Jira issue that exists in Jira.',
+            ),
           ),
         ),
         jira_assignee_check_enabled: v.optional(
           v.pipe(
             v.nullable(v.boolean()),
             v.description(
-              'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+              'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
             ),
           ),
         ),
         jira_status_check_enabled: v.optional(
           v.pipe(
             v.nullable(v.boolean()),
-            v.description('Verify the status of Jira issues referenced in commit messages.'),
+            v.description(
+              'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
+            ),
           ),
         ),
         jira_allowed_statuses_as_string: v.optional(
           v.pipe(
             v.nullable(v.string()),
-            v.description('Comma-separated list of allowed Jira issue statuses.'),
+            v.description(
+              'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
+            ),
           ),
         ),
         comment_on_event_enabled: v.optional(
@@ -35765,6 +40400,12 @@ export const apiRouter = t.router({
             v.description(
               'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
             ),
+          ),
+        ),
+        disable_link_previews: v.optional(
+          v.pipe(
+            v.nullable(v.boolean()),
+            v.description('Send notifications without link previews.'),
           ),
         ),
         push_events: v.optional(
@@ -39841,7 +44482,7 @@ export const apiRouter = t.router({
   getApiV4DatabasesDatabaseNameDictionaryTables: t.procedure
     .input(
       v.object({
-        database_name: v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+        database_name: v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
         table_size: v.optional(v.nullable(v.picklist(['small', 'medium', 'large', 'over_limit']))),
       }),
     )
@@ -44865,7 +49506,7 @@ export const apiRouter = t.router({
     .input(
       v.object({
         database: v.optional(
-          v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+          v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
           'main',
         ),
       }),
@@ -44879,7 +49520,7 @@ export const apiRouter = t.router({
         timestamp: v.pipe(v.number(), v.integer()),
         database: v.pipe(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
           v.description('Database name for which the migration is skipped.'),
@@ -45213,7 +49854,7 @@ export const apiRouter = t.router({
     .input(
       v.object({
         database: v.optional(
-          v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+          v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
           'main',
         ),
         job_class_name: v.optional(v.nullable(v.string())),
@@ -45228,7 +49869,7 @@ export const apiRouter = t.router({
       v.object({
         id: v.pipe(v.number(), v.integer()),
         database: v.optional(
-          v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+          v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
           'main',
         ),
       }),
@@ -45243,7 +49884,7 @@ export const apiRouter = t.router({
         id: v.pipe(v.number(), v.integer()),
         database: v.pipe(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
           v.description('Name of the database.'),
@@ -45260,7 +49901,7 @@ export const apiRouter = t.router({
         id: v.pipe(v.number(), v.integer()),
         database: v.pipe(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
           v.description('Name of the database.'),
@@ -45276,7 +49917,7 @@ export const apiRouter = t.router({
       v.object({
         id: v.pipe(v.number(), v.integer()),
         database: v.optional(
-          v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+          v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
           'main',
         ),
       }),
@@ -45289,7 +49930,7 @@ export const apiRouter = t.router({
     .input(
       v.object({
         database: v.optional(
-          v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+          v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
           'main',
         ),
         job_class_name: v.optional(v.nullable(v.string())),
@@ -45305,7 +49946,7 @@ export const apiRouter = t.router({
         id: v.pipe(v.number(), v.integer()),
         database: v.pipe(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
           v.description('Name of the database.'),
@@ -45322,7 +49963,7 @@ export const apiRouter = t.router({
         id: v.pipe(v.number(), v.integer()),
         database: v.pipe(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
           v.description('Name of the database.'),

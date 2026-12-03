@@ -15397,6 +15397,55 @@ export const ProjectSchema = type({
 
 export type Project = typeof ProjectSchema.infer
 
+export const ApiKeySpendLimitEnforcementStatusSchema = type("'inactive' | 'enforcing'")
+
+export type ApiKeySpendLimitEnforcementStatus = typeof ApiKeySpendLimitEnforcementStatusSchema.infer
+
+export const ApiKeySpendLimitEnforcementBodySchema = type({
+  status: ApiKeySpendLimitEnforcementStatusSchema.describe(
+    'The status is `enforcing` while the spend limit is blocking requests made with this API key, and `inactive` otherwise.',
+  ),
+})
+
+export type ApiKeySpendLimitEnforcementBody = typeof ApiKeySpendLimitEnforcementBodySchema.infer
+
+export const ApiKeySpendLimitBodySchema = type({
+  threshold_amount: type('number.integer').describe(
+    'The monthly hard spend limit amount, in USD cents.',
+  ),
+  currency: type("'USD'").describe(
+    'The currency for the threshold amount. Currently, only `USD` is supported.',
+  ),
+  interval: type("'month'").describe(
+    'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+  ),
+  enforcement: ApiKeySpendLimitEnforcementBodySchema.describe(
+    'The current enforcement state of the hard spend limit.',
+  ),
+}).describe('Represents a hard spend limit configured for a project API key.')
+
+export type ApiKeySpendLimitBody = typeof ApiKeySpendLimitBodySchema.infer
+
+export const SpendLimitSchema = type(
+  ApiKeySpendLimitBodySchema.describe(
+    'The hard spend limit for this API key, or null if no limit is configured.',
+  ),
+).or('null')
+
+export type SpendLimit = typeof SpendLimitSchema.infer
+
+export const ProjectApiKeyStatusSchema = type("'active' | 'inactive'")
+
+export type ProjectApiKeyStatus = typeof ProjectApiKeyStatusSchema.infer
+
+export const DeletedAtSchema = type(
+  type('number.integer').describe(
+    'The Unix timestamp (in seconds) when the key was revoked, or null if unavailable.',
+  ),
+).or('null')
+
+export type DeletedAt = typeof DeletedAtSchema.infer
+
 export const ProjectApiKeyOwnerUserSchema = type({
   id: type('string').describe('The identifier, which can be referenced in API endpoints'),
   email: type('string').describe('The email address of the user.'),
@@ -15421,6 +15470,7 @@ export const ProjectApiKeyOwnerServiceAccountSchema = type({
 export type ProjectApiKeyOwnerServiceAccount = typeof ProjectApiKeyOwnerServiceAccountSchema.infer
 
 export const ProjectApiKeySchema = type({
+  'spend_limit?': SpendLimitSchema,
   object: type("'organization.project.api_key'").describe(
     'The object type, which is always `organization.project.api_key`',
   ),
@@ -15429,6 +15479,8 @@ export const ProjectApiKeySchema = type({
   created_at: type('number.integer').describe(
     'The Unix timestamp (in seconds) of when the API key was created',
   ),
+  status: ProjectApiKeyStatusSchema,
+  'deleted_at?': DeletedAtSchema,
   'expires_at?': type('number.integer | null').describe(
     'The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.',
   ),
@@ -15664,6 +15716,7 @@ export const ProjectServiceAccountSchema = type({
 export type ProjectServiceAccount = typeof ProjectServiceAccountSchema.infer
 
 export const ProjectServiceAccountApiKeySchema = type({
+  'spend_limit?': SpendLimitSchema,
   object: type("'organization.project.service_account.api_key'").describe(
     'The object type, which is always `organization.project.service_account.api_key`',
   ),
@@ -15678,7 +15731,30 @@ export const ProjectServiceAccountApiKeySchema = type({
 
 export type ProjectServiceAccountApiKey = typeof ProjectServiceAccountApiKeySchema.infer
 
+export const CreateSpendLimitParamsSchema = type({
+  threshold_amount: type('number.integer >= 1').describe(
+    'The monthly hard spend limit amount, in USD cents.',
+  ),
+  currency: type("'USD'").describe(
+    'The currency for the threshold amount. Currently, only `USD` is supported.',
+  ),
+  interval: type("'month'").describe(
+    'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+  ),
+}).describe('The monthly hard spend limit to set on the API key.')
+
+export type CreateSpendLimitParams = typeof CreateSpendLimitParamsSchema.infer
+
+export const PropertiesSpendLimitSchema = type(
+  CreateSpendLimitParamsSchema.describe(
+    'The monthly hard spend limit for the initial API key. You cannot set a spend limit when `create_service_account_only` is `true`.',
+  ),
+).or('null')
+
+export type PropertiesSpendLimit = typeof PropertiesSpendLimitSchema.infer
+
 export const ProjectServiceAccountCreateRequestSchema = type({
+  'spend_limit?': PropertiesSpendLimitSchema,
   name: type('string').describe('The name of the service account being created.'),
   'create_service_account_only?': type(
     type('boolean').describe('Create the service account without default roles or an API key.'),
@@ -24454,7 +24530,81 @@ export const CreateCSAMModerationResponseSchema = type({
 
 export type CreateCSAMModerationResponse = typeof CreateCSAMModerationResponseSchema.infer
 
-export const UpdateProjectApiKeyBodySchema = type('unknown | unknown')
+export const OrganizationCostAmountModelSchema = type({ value: 'number', currency: 'string' })
+
+export type OrganizationCostAmountModel = typeof OrganizationCostAmountModelSchema.infer
+
+export const OrganizationCostQuantityUnitSchema = type(
+  "string | 'tokens' | '1000_tokens' | 'duration_seconds' | 'duration_minutes' | 'duration_hours' | 'gibibyte_hours' | 'images' | 'characters'",
+)
+
+export type OrganizationCostQuantityUnit = typeof OrganizationCostQuantityUnitSchema.infer
+
+export const PublicOrganizationCostResultModelSchema = type({
+  'api_source?': type(
+    type('string').describe(
+      'API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.',
+    ),
+  ).or('null'),
+  object: "'organization.costs.result'",
+  amount: OrganizationCostAmountModelSchema,
+  line_item: 'string | null',
+  'model?': type(
+    type('string').describe(
+      'The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.',
+    ),
+  ).or('null'),
+  'token_type?': type(
+    type('string').describe(
+      'The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future.',
+    ),
+  ).or('null'),
+  project_id: 'string | null',
+  'user_id?': 'string | null',
+  'api_key_id?': 'string | null',
+  'quantity?': 'number | null',
+  'quantity_unit?': type(OrganizationCostQuantityUnitSchema).or('null'),
+})
+
+export type PublicOrganizationCostResultModel = typeof PublicOrganizationCostResultModelSchema.infer
+
+export const PublicOrganizationCostBucketModelSchema = type({
+  object: "'bucket'",
+  start_time: 'number.integer',
+  end_time: 'number.integer',
+  results: type(PublicOrganizationCostResultModelSchema).array(),
+})
+
+export type PublicOrganizationCostBucketModel = typeof PublicOrganizationCostBucketModelSchema.infer
+
+export const PublicOrganizationCostsResourceSchema = type({
+  object: "'page'",
+  data: type(PublicOrganizationCostBucketModelSchema).array(),
+  has_more: 'boolean',
+  next_page: 'string | null',
+})
+
+export type PublicOrganizationCostsResource = typeof PublicOrganizationCostsResourceSchema.infer
+
+export const ProjectApiKeyStatusFilterSchema = type("'active' | 'inactive' | 'all'")
+
+export type ProjectApiKeyStatusFilter = typeof ProjectApiKeyStatusFilterSchema.infer
+
+export const UpdateProjectKeySpendLimitParamsSchema = type({
+  threshold_amount: type('number.integer >= 1').describe(
+    'The monthly hard spend limit amount, in USD cents.',
+  ),
+  currency: type("'USD'").describe(
+    'The currency for the threshold amount. Currently, only `USD` is supported.',
+  ),
+  interval: type("'month'").describe(
+    'The time interval for evaluating spend against the threshold. Currently, only `month` is supported.',
+  ),
+}).describe('The monthly hard spend limit for this API key. Set to `null` to remove the limit.')
+
+export type UpdateProjectKeySpendLimitParams = typeof UpdateProjectKeySpendLimitParamsSchema.infer
+
+export const UpdateProjectApiKeyBodySchema = type('unknown | unknown | unknown')
 
 export type UpdateProjectApiKeyBody = typeof UpdateProjectApiKeyBodySchema.infer
 
@@ -25337,12 +25487,20 @@ export const CreateProjectServiceAccountApiKeyBodySchema = type({
       'Number of seconds until the API key expires.',
     ),
   ).or('null'),
+  'spend_limit?': type(
+    CreateSpendLimitParamsSchema.describe('The monthly hard spend limit for the new API key.'),
+  ).or('null'),
 }).describe('The service account API key create request payload.')
 
 export type CreateProjectServiceAccountApiKeyBody =
   typeof CreateProjectServiceAccountApiKeyBodySchema.infer
 
 export const ServiceAccountApiKeyBodySchema = type({
+  'spend_limit?': type(
+    ApiKeySpendLimitBodySchema.describe(
+      'The hard spend limit for this API key, or null if no limit is configured.',
+    ),
+  ).or('null'),
   object: type("'organization.project.service_account.api_key'").describe(
     'The object type, which is always `organization.project.service_account.api_key`',
   ),
@@ -30133,6 +30291,70 @@ export const EnvironmentFileListResourceSchema = type({
 
 export type EnvironmentFileListResource = typeof EnvironmentFileListResourceSchema.infer
 
+export const InputTokensDetailsResource2Schema = type({
+  cached_tokens: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('The number of input tokens retrieved from the prompt cache.'),
+  '+': 'reject',
+}).describe('A breakdown of input token usage for a session or turn.')
+
+export type InputTokensDetailsResource2 = typeof InputTokensDetailsResource2Schema.infer
+
+export const OutputTokensDetailsResource2Schema = type({
+  reasoning_tokens: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('The number of output tokens used for reasoning.'),
+  '+': 'reject',
+}).describe('A breakdown of output token usage for a session or turn.')
+
+export type OutputTokensDetailsResource2 = typeof OutputTokensDetailsResource2Schema.infer
+
+export const TokenUsageResourceSchema = type({
+  input_tokens: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('The number of input tokens used by the agent.'),
+  input_tokens_details: InputTokensDetailsResource2Schema.describe(
+    "A breakdown of the agent's input token usage.",
+  ),
+  output_tokens: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('The number of output tokens generated by the agent.'),
+  output_tokens_details: OutputTokensDetailsResource2Schema.describe(
+    "A breakdown of the agent's output token usage.",
+  ),
+  total_tokens: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('The total number of input and output tokens used by the agent.'),
+  '+': 'reject',
+}).describe('Recorded token usage for a session or turn. Usage is best effort and may change.')
+
+export type TokenUsageResource = typeof TokenUsageResourceSchema.infer
+
 export const SubagentObjectResourceSchema = type("'agent.session.subagent'").describe(
   'The object type for a subagent.',
 )
@@ -30174,6 +30396,11 @@ export const SubagentStatusResourceSchema = type("'active' | 'closed'").describe
 export type SubagentStatusResource = typeof SubagentStatusResourceSchema.infer
 
 export const SubagentResourceSchema = type({
+  'usage?': type(TokenUsageResourceSchema)
+    .or('null')
+    .describe(
+      "Best-effort token usage across this subagent's own turns, including turns after a resume. On list and retrieve, null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage already includes these tokens.",
+    ),
   id: type('string')
     .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
     .describe('The ID of the subagent.'),
@@ -31091,70 +31318,6 @@ export const SessionTurnErrorResourceSchema = type({
 
 export type SessionTurnErrorResource = typeof SessionTurnErrorResourceSchema.infer
 
-export const InputTokensDetailsResource2Schema = type({
-  cached_tokens: type('bigint | number.integer')
-    .or(/^-?\d+$/)
-    .pipe((data) => BigInt(data))
-    .narrow(
-      (data, ctx) =>
-        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    )
-    .describe('The number of input tokens retrieved from the prompt cache.'),
-  '+': 'reject',
-}).describe('A breakdown of input token usage for a session or turn.')
-
-export type InputTokensDetailsResource2 = typeof InputTokensDetailsResource2Schema.infer
-
-export const OutputTokensDetailsResource2Schema = type({
-  reasoning_tokens: type('bigint | number.integer')
-    .or(/^-?\d+$/)
-    .pipe((data) => BigInt(data))
-    .narrow(
-      (data, ctx) =>
-        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    )
-    .describe('The number of output tokens used for reasoning.'),
-  '+': 'reject',
-}).describe('A breakdown of output token usage for a session or turn.')
-
-export type OutputTokensDetailsResource2 = typeof OutputTokensDetailsResource2Schema.infer
-
-export const TokenUsageResourceSchema = type({
-  input_tokens: type('bigint | number.integer')
-    .or(/^-?\d+$/)
-    .pipe((data) => BigInt(data))
-    .narrow(
-      (data, ctx) =>
-        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    )
-    .describe('The number of input tokens used by the agent.'),
-  input_tokens_details: InputTokensDetailsResource2Schema.describe(
-    "A breakdown of the agent's input token usage.",
-  ),
-  output_tokens: type('bigint | number.integer')
-    .or(/^-?\d+$/)
-    .pipe((data) => BigInt(data))
-    .narrow(
-      (data, ctx) =>
-        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    )
-    .describe('The number of output tokens generated by the agent.'),
-  output_tokens_details: OutputTokensDetailsResource2Schema.describe(
-    "A breakdown of the agent's output token usage.",
-  ),
-  total_tokens: type('bigint | number.integer')
-    .or(/^-?\d+$/)
-    .pipe((data) => BigInt(data))
-    .narrow(
-      (data, ctx) =>
-        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    )
-    .describe('The total number of input and output tokens used by the agent.'),
-  '+': 'reject',
-}).describe('Recorded token usage for a session or turn. Usage is best effort and may change.')
-
-export type TokenUsageResource = typeof TokenUsageResourceSchema.infer
-
 export const TurnResourceSchema = type({
   'prompt_cache_options?': type(PromptCacheOptionsResourceSchema)
     .or('null')
@@ -31217,7 +31380,7 @@ export const TurnResourceSchema = type({
   usage: type(TokenUsageResourceSchema)
     .or('null')
     .describe(
-      'Best-effort token usage for the turn, or null if unknown. Recorded usage may change.',
+      'Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.',
     ),
   '+': 'reject',
 }).describe('The canonical public representation of a session turn.')
@@ -32308,7 +32471,7 @@ export const SessionBudgetControlResourceSchema = type({
     .or('null')
     .describe('The configured positive limit in USD cents, or null when unlimited.'),
   consumed: type('number.integer >= 0 | null').describe(
-    'Best-effort recorded spend floored to whole USD cents, or null when unavailable.',
+    'Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable.',
   ),
   '+': 'reject',
 }).describe(
@@ -32699,7 +32862,7 @@ export const SessionResourceSchema = type({
   usage: type(TokenUsageResourceSchema)
     .or('null')
     .describe(
-      'Best-effort token usage for the session, or null if unknown. Recorded usage may change.',
+      'Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.',
     ),
   '+': 'reject',
 }).describe('A Managed Agents session.')

@@ -319,8 +319,12 @@ export const OrganizationModel = {
     owner_project_access: t.Optional(
       t.UnionEnum(['active', 'inactive', 'any'], { default: undefined }),
     ),
+    status: t.Optional(t.UnionEnum(['active', 'inactive', 'all'], { default: undefined })),
   }),
   retrieveProjectApiKeyParams: t.Object({ project_id: t.String(), api_key_id: t.String() }),
+  retrieveProjectApiKeyQuery: t.Object({
+    include_disabled: t.Optional(t.Boolean({ default: false })),
+  }),
   updateProjectApiKeyParams: t.Object({ project_id: t.String(), api_key_id: t.String() }),
   deleteProjectApiKeyParams: t.Object({ project_id: t.String(), api_key_id: t.String() }),
   archiveProjectParams: t.Object({ project_id: t.String() }),

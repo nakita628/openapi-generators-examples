@@ -9167,12 +9167,17 @@ export function getOrganizationProjectsProjectIdApiKeysApiKeyIdQueryKey(
   params2: MaybeRefOrGetter<
     Parameters<ReturnType<typeof client.organization.projects>['api_keys']>[0]
   >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.organization.projects>['api_keys']>['get']
+  >[0],
 ) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
   return [
     'organization',
     '/organization/projects/{project_id}/api_keys/{api_key_id}',
     toValue(params),
     toValue(params2),
+    keyArgs,
   ] as const
 }
 
@@ -9187,7 +9192,7 @@ export function getOrganizationProjectsProjectIdApiKeysApiKeyIdQueryOptions(
 ) {
   return {
     queryKey: computed(() =>
-      getOrganizationProjectsProjectIdApiKeysApiKeyIdQueryKey(params, params2),
+      getOrganizationProjectsProjectIdApiKeysApiKeyIdQueryKey(params, params2, options),
     ),
     queryFn: async ({ signal }: QueryFunctionContext) => {
       const { data, error } = await client.organization
@@ -9257,7 +9262,7 @@ export function useOrganizationProjectsProjectIdApiKeysApiKeyId<
     {
       ...queryOptions,
       queryKey: computed(() =>
-        getOrganizationProjectsProjectIdApiKeysApiKeyIdQueryKey(params, params2),
+        getOrganizationProjectsProjectIdApiKeysApiKeyIdQueryKey(params, params2, clientOptions),
       ),
       queryFn: async ({ signal }) => {
         const { data, error } = await client.organization

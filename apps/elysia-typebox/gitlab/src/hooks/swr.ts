@@ -24317,6 +24317,487 @@ export function useImmutableGetApiV4ProjectsIdDependencyProxyPackagesMavenPathFi
   }
 }
 
+export function getGetApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlagsKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['feature_flags']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/feature_flags',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlags<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['feature_flags']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['feature_flags']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['feature_flags']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlagsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['feature_flags']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .feature_flags.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlags<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['feature_flags']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['feature_flags']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['feature_flags']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlagsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['feature_flags']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .feature_flags.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlagsKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['feature_flags']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/feature_flags',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlags<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['feature_flags']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['feature_flags']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['feature_flags']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlagsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['feature_flags']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .feature_flags.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlags<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['feature_flags']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['feature_flags']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['feature_flags']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlagsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['feature_flags']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .feature_flags.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsWorkItemIidFeatureFlagsKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['feature_flags']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/feature_flags',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4GroupsIdWorkItemsWorkItemIidFeatureFlags<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['feature_flags']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['feature_flags']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['feature_flags']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidFeatureFlagsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['feature_flags']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .feature_flags.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItemsWorkItemIidFeatureFlags<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['feature_flags']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['feature_flags']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['feature_flags']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidFeatureFlagsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['feature_flags']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .feature_flags.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
 export function getGetApiV4GroupsIdEpicBoardsKey(
   params: Parameters<typeof client.api.v4.groups>[0],
   options?: Parameters<ReturnType<typeof client.api.v4.groups>['epic_boards']['get']>[0],
@@ -71286,6 +71767,13300 @@ export function usePostApiV4ProjectsIdWikisAttachments<
         const { data, error } = await client.api.v4
           .projects(params)
           .wikis.attachments.post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipantsKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['email_participants']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/email_participants',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipants<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['email_participants']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['email_participants']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['email_participants']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipantsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['email_participants']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .email_participants.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipants<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['email_participants']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['email_participants']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['email_participants']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipantsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['email_participants']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .email_participants.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipantsKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['email_participants']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/email_participants',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipants<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['email_participants']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['email_participants']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['email_participants']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipantsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['email_participants']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .email_participants.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipants<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['email_participants']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['email_participants']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['email_participants']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipantsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['email_participants']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .email_participants.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsWorkItemIidEmailParticipantsKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['email_participants']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/email_participants',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4GroupsIdWorkItemsWorkItemIidEmailParticipants<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['email_participants']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['email_participants']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['email_participants']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidEmailParticipantsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['email_participants']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .email_participants.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItemsWorkItemIidEmailParticipants<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['email_participants']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['email_participants']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['email_participants']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidEmailParticipantsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['email_participants']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .email_participants.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >['notes']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    params,
+    params2,
+    params3,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+      >['notes']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesKey(
+            params,
+            params2,
+            params3,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+      >['notes']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesKey(
+            params,
+            params2,
+            params3,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    'POST',
+  ] as const
+}
+
+export function usePostApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['notes']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']['post']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['notes']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']['post']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']
+              >['notes']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']
+              >['notes']['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes.post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+  >[0],
+  params4: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >['notes']
+  >[0],
+) {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    params,
+    params2,
+    params3,
+    params4,
+  ] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+  >[0],
+  params4: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >['notes']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['notes']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey(
+            params,
+            params2,
+            params3,
+            params4,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes(params4)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+  >[0],
+  params4: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >['notes']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['notes']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey(
+            params,
+            params2,
+            params3,
+            params4,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes(params4)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    'PUT',
+  ] as const
+}
+
+export function usePutApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+  >[0],
+  params4: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >['notes']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['put']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['put']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['put']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes(params4)
+          .put(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+  >[0],
+  params4: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+    >['notes']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['delete']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ??
+    getDeleteApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['delete']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['delete']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes(params4)
+          .delete(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >['notes']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    params,
+    params2,
+    params3,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+      >['notes']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesKey(
+            params,
+            params2,
+            params3,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+      >['notes']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesKey(
+            params,
+            params2,
+            params3,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    'POST',
+  ] as const
+}
+
+export function usePostApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['notes']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']['post']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['notes']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']['post']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']
+              >['notes']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']
+              >['notes']['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes.post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+  >[0],
+  params4: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >['notes']
+  >[0],
+) {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    params,
+    params2,
+    params3,
+    params4,
+  ] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+  >[0],
+  params4: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >['notes']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['notes']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey(
+            params,
+            params2,
+            params3,
+            params4,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes(params4)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+  >[0],
+  params4: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >['notes']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['notes']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey(
+            params,
+            params2,
+            params3,
+            params4,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes(params4)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    'PUT',
+  ] as const
+}
+
+export function usePutApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+  >[0],
+  params4: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >['notes']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['put']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['put']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['put']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes(params4)
+          .put(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+  >[0],
+  params4: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+    >['notes']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['delete']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getDeleteApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['notes']
+          >['delete']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['delete']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes(params4)
+          .delete(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >['notes']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    params,
+    params2,
+    params3,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+      >['notes']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesKey(
+            params,
+            params2,
+            params3,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+      >['notes']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesKey(
+            params,
+            params2,
+            params3,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesKey() {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes',
+    'POST',
+  ] as const
+}
+
+export function usePostApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['notes']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']['post']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['notes']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']['post']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']
+              >['notes']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']
+              >['notes']['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes.post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+  >[0],
+  params4: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >['notes']
+  >[0],
+) {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    params,
+    params2,
+    params3,
+    params4,
+  ] as const
+}
+
+export function useGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+  >[0],
+  params4: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >['notes']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['notes']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey(
+            params,
+            params2,
+            params3,
+            params4,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes(params4)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+  >[0],
+  params4: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >['notes']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['notes']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey(
+            params,
+            params2,
+            params3,
+            params4,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes(params4)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey() {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    'PUT',
+  ] as const
+}
+
+export function usePutApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+  >[0],
+  params4: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >['notes']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['notes']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['notes']
+          >['put']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['notes']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['notes']
+          >['put']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['put']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes(params4)
+          .put(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey() {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+  >[0],
+  params4: Parameters<
+    ReturnType<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+    >['notes']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['notes']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['notes']
+          >['delete']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getDeleteApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']
+              >['notes']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['notes']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['notes']
+          >['delete']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<
+                    ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                  >['discussions']
+                >['notes']
+              >['delete']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .notes(params4)
+          .delete(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['discussions']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['discussions']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .discussions.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['discussions']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['discussions']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .discussions.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions',
+    'POST',
+  ] as const
+}
+
+export function usePostApiV4NamespacesIdWorkItemsWorkItemIidDiscussions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['discussions']['post']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+          >['discussions']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+          >['discussions']['post']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+          >['discussions']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+          >['discussions']['post']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .discussions.post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+  >[0],
+) {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    params,
+    params2,
+    params3,
+  ] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdKey(
+            params,
+            params2,
+            params3,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdKey(
+            params,
+            params2,
+            params3,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    'PUT',
+  ] as const
+}
+
+export function usePutApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['put']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPutApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['discussions']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['discussions']
+          >['put']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['discussions']
+              >['put']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .put(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['discussions']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['discussions']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['discussions']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .discussions.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['discussions']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['discussions']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['discussions']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .discussions.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsKey() {
+  return ['api', '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions', 'POST'] as const
+}
+
+export function usePostApiV4ProjectsIdWorkItemsWorkItemIidDiscussions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['discussions']['post']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['discussions']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<typeof client.api.v4.projects>['-']['work_items']
+          >['discussions']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<typeof client.api.v4.projects>['-']['work_items']
+          >['discussions']['post']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['discussions']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<typeof client.api.v4.projects>['-']['work_items']
+          >['discussions']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<typeof client.api.v4.projects>['-']['work_items']
+          >['discussions']['post']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .discussions.post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+  >[0],
+) {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    params,
+    params2,
+    params3,
+  ] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdKey(
+            params,
+            params2,
+            params3,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdKey(
+            params,
+            params2,
+            params3,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    'PUT',
+  ] as const
+}
+
+export function usePutApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['put']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['discussions']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['discussions']
+          >['put']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.projects>['-']['work_items']
+                >['discussions']
+              >['put']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .put(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4GroupsIdWorkItemsWorkItemIidDiscussions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['discussions']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['discussions']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .discussions.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItemsWorkItemIidDiscussions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['discussions']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['discussions']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .discussions.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV4GroupsIdWorkItemsWorkItemIidDiscussionsKey() {
+  return ['api', '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions', 'POST'] as const
+}
+
+export function usePostApiV4GroupsIdWorkItemsWorkItemIidDiscussions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['discussions']['post']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['discussions']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<typeof client.api.v4.groups>['-']['work_items']
+          >['discussions']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<typeof client.api.v4.groups>['-']['work_items']
+          >['discussions']['post']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV4GroupsIdWorkItemsWorkItemIidDiscussionsKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['discussions']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<typeof client.api.v4.groups>['-']['work_items']
+          >['discussions']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<typeof client.api.v4.groups>['-']['work_items']
+          >['discussions']['post']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.groups>['-']['work_items']
+              >['discussions']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.groups>['-']['work_items']
+              >['discussions']['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .discussions.post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+  >[0],
+) {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    params,
+    params2,
+    params3,
+  ] as const
+}
+
+export function useGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdKey(
+            params,
+            params2,
+            params3,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdKey(
+            params,
+            params2,
+            params3,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdKey() {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}',
+    'PUT',
+  ] as const
+}
+
+export function usePutApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['put']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['discussions']
+          >['put']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.groups>['-']['work_items']
+                >['discussions']
+              >['put']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .discussions(params3)
+          .put(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4NamespacesIdWorkItemsWorkItemIidNotesKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItemsWorkItemIidNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidNotesKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .notes.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItemsWorkItemIidNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidNotesKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .notes.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV4NamespacesIdWorkItemsWorkItemIidNotesKey() {
+  return ['api', '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes', 'POST'] as const
+}
+
+export function usePostApiV4NamespacesIdWorkItemsWorkItemIidNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['notes']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+          >['notes']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+          >['notes']['post']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV4NamespacesIdWorkItemsWorkItemIidNotesKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['notes']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+          >['notes']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+          >['notes']['post']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['notes']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+              >['notes']['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .notes.post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+  >[0],
+) {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    params,
+    params2,
+    params3,
+  ] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdKey(params, params2, params3)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .notes(params3)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdKey(params, params2, params3)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .notes(params3)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    'PUT',
+  ] as const
+}
+
+export function usePutApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+          >['put']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+          >['put']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+              >['put']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .notes(params3)
+          .put(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+          >['delete']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+          >['delete']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['notes']
+              >['delete']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .notes(params3)
+          .delete(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsWorkItemIidNotesKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItemsWorkItemIidNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidNotesKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .notes.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItemsWorkItemIidNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidNotesKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .notes.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV4ProjectsIdWorkItemsWorkItemIidNotesKey() {
+  return ['api', '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes', 'POST'] as const
+}
+
+export function usePostApiV4ProjectsIdWorkItemsWorkItemIidNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['notes']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['post']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV4ProjectsIdWorkItemsWorkItemIidNotesKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['notes']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']['post']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['notes']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.projects>['-']['work_items']
+              >['notes']['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .notes.post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+  >[0],
+) {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    params,
+    params2,
+    params3,
+  ] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdKey(params, params2, params3)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .notes(params3)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdKey(params, params2, params3)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .notes(params3)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    'PUT',
+  ] as const
+}
+
+export function usePutApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+          >['put']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+          >['put']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+              >['put']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .notes(params3)
+          .put(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+          >['delete']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+          >['delete']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['notes']
+              >['delete']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .notes(params3)
+          .delete(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsWorkItemIidNotesKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4GroupsIdWorkItemsWorkItemIidNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidNotesKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .notes.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItemsWorkItemIidNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidNotesKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .notes.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV4GroupsIdWorkItemsWorkItemIidNotesKey() {
+  return ['api', '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes', 'POST'] as const
+}
+
+export function usePostApiV4GroupsIdWorkItemsWorkItemIidNotes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['post']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['post']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV4GroupsIdWorkItemsWorkItemIidNotesKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']['post']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.groups>['-']['work_items']
+              >['notes']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.api.v4.groups>['-']['work_items']
+              >['notes']['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .notes.post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+  >[0],
+) {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    params,
+    params2,
+    params3,
+  ] as const
+}
+
+export function useGetApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdKey(params, params2, params3)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .notes(params3)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+  >[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+      >['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdKey(params, params2, params3)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .notes(params3)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdKey() {
+  return ['api', '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}', 'PUT'] as const
+}
+
+export function usePutApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+          >['put']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+          >['put']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+              >['put']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .notes(params3)
+          .put(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdKey() {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+          >['delete']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteApiV4GroupsIdWorkItemsWorkItemIidNotesNoteIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+          >['delete']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['notes']
+              >['delete']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .notes(params3)
+          .delete(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodosKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['current_user_todos']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/current_user_todos',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodos<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['current_user_todos']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['current_user_todos']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['current_user_todos']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodosKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['current_user_todos']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .current_user_todos.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodos<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['current_user_todos']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['current_user_todos']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['current_user_todos']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodosKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['current_user_todos']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .current_user_todos.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodosKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['current_user_todos']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/current_user_todos',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodos<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['current_user_todos']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['current_user_todos']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['current_user_todos']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodosKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['current_user_todos']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .current_user_todos.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodos<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['current_user_todos']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['current_user_todos']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['current_user_todos']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodosKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['current_user_todos']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .current_user_todos.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodosKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['current_user_todos']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/current_user_todos',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodos<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['current_user_todos']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['current_user_todos']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['current_user_todos']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodosKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['current_user_todos']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .current_user_todos.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodos<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['current_user_todos']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['current_user_todos']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['current_user_todos']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodosKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['current_user_todos']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .current_user_todos.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequestsKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['related_merge_requests']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_merge_requests',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequests<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['related_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['related_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['related_merge_requests']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequestsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['related_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .related_merge_requests.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequests<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['related_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['related_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['related_merge_requests']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequestsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['related_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .related_merge_requests.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequestsKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['related_merge_requests']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_merge_requests',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequests<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['related_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['related_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['related_merge_requests']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequestsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['related_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .related_merge_requests.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequests<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['related_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['related_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['related_merge_requests']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequestsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['related_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .related_merge_requests.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequestsKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['related_merge_requests']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/related_merge_requests',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequests<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['related_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['related_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['related_merge_requests']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequestsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['related_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .related_merge_requests.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequests<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['related_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['related_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['related_merge_requests']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequestsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['related_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .related_merge_requests.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranchesKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['related_branches']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_branches',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranches<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['related_branches']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['related_branches']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['related_branches']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranchesKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['related_branches']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .related_branches.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranches<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['related_branches']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['related_branches']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['related_branches']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranchesKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['related_branches']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .related_branches.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranchesKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['related_branches']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_branches',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranches<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['related_branches']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['related_branches']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['related_branches']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranchesKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['related_branches']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .related_branches.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranches<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['related_branches']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['related_branches']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['related_branches']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranchesKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['related_branches']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .related_branches.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsWorkItemIidRelatedBranchesKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['related_branches']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/related_branches',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4GroupsIdWorkItemsWorkItemIidRelatedBranches<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['related_branches']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['related_branches']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['related_branches']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidRelatedBranchesKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['related_branches']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .related_branches.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItemsWorkItemIidRelatedBranches<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['related_branches']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['related_branches']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['related_branches']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidRelatedBranchesKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['related_branches']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .related_branches.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequestsKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['closing_merge_requests']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/closing_merge_requests',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequests<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['closing_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['closing_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['closing_merge_requests']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequestsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['closing_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .closing_merge_requests.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequests<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['closing_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['closing_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['closing_merge_requests']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequestsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['closing_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .closing_merge_requests.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequestsKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['closing_merge_requests']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/closing_merge_requests',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequests<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['closing_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['closing_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['closing_merge_requests']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequestsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['closing_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .closing_merge_requests.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequests<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['closing_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['closing_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['closing_merge_requests']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequestsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['closing_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .closing_merge_requests.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequestsKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['closing_merge_requests']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/closing_merge_requests',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequests<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['closing_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['closing_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['closing_merge_requests']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequestsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['closing_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .closing_merge_requests.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequests<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['closing_merge_requests']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['closing_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['closing_merge_requests']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequestsKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['closing_merge_requests']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .closing_merge_requests.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4NamespacesIdWorkItemsWorkItemIidAwardEmojiKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['award_emoji']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/award_emoji',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItemsWorkItemIidAwardEmoji<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['award_emoji']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['award_emoji']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['award_emoji']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidAwardEmojiKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['award_emoji']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .award_emoji.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItemsWorkItemIidAwardEmoji<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['award_emoji']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['award_emoji']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['award_emoji']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidAwardEmojiKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['award_emoji']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .award_emoji.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsWorkItemIidAwardEmojiKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['award_emoji']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/award_emoji',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItemsWorkItemIidAwardEmoji<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['award_emoji']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['award_emoji']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['award_emoji']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidAwardEmojiKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['award_emoji']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .award_emoji.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItemsWorkItemIidAwardEmoji<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['award_emoji']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['award_emoji']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['award_emoji']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidAwardEmojiKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['award_emoji']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .award_emoji.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsWorkItemIidAwardEmojiKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['award_emoji']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/award_emoji',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4GroupsIdWorkItemsWorkItemIidAwardEmoji<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['award_emoji']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['award_emoji']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['award_emoji']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidAwardEmojiKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['award_emoji']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .award_emoji.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItemsWorkItemIidAwardEmoji<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['award_emoji']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['award_emoji']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['award_emoji']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidAwardEmojiKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['award_emoji']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .award_emoji.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4NamespacesIdWorkItemsWorkItemIidLinkedResourcesKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['linked_resources']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_resources',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItemsWorkItemIidLinkedResources<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['linked_resources']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['linked_resources']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['linked_resources']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidLinkedResourcesKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['linked_resources']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .linked_resources.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItemsWorkItemIidLinkedResources<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['linked_resources']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['linked_resources']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['linked_resources']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidLinkedResourcesKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['linked_resources']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .linked_resources.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsWorkItemIidLinkedResourcesKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.projects>['-']['work_items']
+    >['linked_resources']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/linked_resources',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItemsWorkItemIidLinkedResources<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['linked_resources']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['linked_resources']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['linked_resources']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidLinkedResourcesKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['linked_resources']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .linked_resources.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItemsWorkItemIidLinkedResources<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['linked_resources']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['linked_resources']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['linked_resources']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidLinkedResourcesKey(
+            params,
+            params2,
+            clientOptions,
+          )
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['linked_resources']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .linked_resources.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsWorkItemIidLinkedResourcesKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.groups>['-']['work_items']
+    >['linked_resources']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/linked_resources',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4GroupsIdWorkItemsWorkItemIidLinkedResources<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['linked_resources']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['linked_resources']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['linked_resources']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidLinkedResourcesKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['linked_resources']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .linked_resources.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItemsWorkItemIidLinkedResources<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['linked_resources']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['linked_resources']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.groups>['-']['work_items']
+      >['linked_resources']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidLinkedResourcesKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['linked_resources']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .linked_resources.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4NamespacesIdWorkItemsWorkItemIidLinkedItemsKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+    >['linked_items']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_items',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItemsWorkItemIidLinkedItems<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['linked_items']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['linked_items']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['linked_items']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidLinkedItemsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['linked_items']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .linked_items.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItemsWorkItemIidLinkedItems<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['linked_items']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['linked_items']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+      >['linked_items']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidLinkedItemsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['linked_items']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .linked_items.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsWorkItemIidLinkedItemsKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['linked_items']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/linked_items',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItemsWorkItemIidLinkedItems<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['linked_items']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['linked_items']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['linked_items']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidLinkedItemsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['linked_items']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .linked_items.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItemsWorkItemIidLinkedItems<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']
+        >['linked_items']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['linked_items']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<
+        ReturnType<typeof client.api.v4.projects>['-']['work_items']
+      >['linked_items']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidLinkedItemsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['linked_items']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .linked_items.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsWorkItemIidLinkedItemsKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['linked_items']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/linked_items',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4GroupsIdWorkItemsWorkItemIidLinkedItems<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['linked_items']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['linked_items']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['linked_items']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidLinkedItemsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['linked_items']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .linked_items.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItemsWorkItemIidLinkedItems<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.groups>['-']['work_items']
+        >['linked_items']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['linked_items']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['linked_items']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidLinkedItemsKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['linked_items']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .linked_items.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV4NamespacesIdWorkItemsWorkItemIidChildrenKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItemsWorkItemIidChildren<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['children']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['children']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidChildrenKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['children']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .children.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItemsWorkItemIidChildren<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+        >['children']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['children']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidChildrenKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+            >['children']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .children.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'PUT',
+  ] as const
+}
+
+export function usePutApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+          >['put']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+          >['put']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['children']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['children']
+              >['put']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .children(params3)
+          .put(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'POST',
+  ] as const
+}
+
+export function usePostApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+        >['post']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+            >['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+          >['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+          >['post']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+            >['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+          >['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+          >['post']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['children']
+              >['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['children']
+              >['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .children(params3)
+          .post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdKey() {
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+          >['delete']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['children']
+          >['delete']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['children']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.api.v4.namespaces>['-']['work_items']
+                >['children']
+              >['delete']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .children(params3)
+          .delete(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsWorkItemIidChildrenKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/children',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItemsWorkItemIidChildren<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['children']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidChildrenKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['children']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .children.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItemsWorkItemIidChildren<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['children']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidChildrenKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']
+            >['children']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .children.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'PUT',
+  ] as const
+}
+
+export function usePutApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+          >['put']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+          >['put']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+              >['put']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .children(params3)
+          .put(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'POST',
+  ] as const
+}
+
+export function usePostApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+        >['post']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+            >['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+          >['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+          >['post']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+            >['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+          >['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+          >['post']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+              >['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+              >['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .children(params3)
+          .post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdKey() {
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+          >['delete']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+          >['delete']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['children']
+              >['delete']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .children(params3)
+          .delete(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsWorkItemIidChildrenKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/children',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4GroupsIdWorkItemsWorkItemIidChildren<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['children']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidChildrenKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['children']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .children.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItemsWorkItemIidChildren<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['children']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidChildrenKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']
+            >['children']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .children.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdKey() {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'PUT',
+  ] as const
+}
+
+export function usePutApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+        >['put']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+          >['put']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+            >['put']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+          >['put']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+          >['put']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+              >['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+              >['put']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .children(params3)
+          .put(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdKey() {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'POST',
+  ] as const
+}
+
+export function usePostApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+        >['post']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+            >['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+          >['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+          >['post']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+            >['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+          >['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+          >['post']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+              >['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+              >['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .children(params3)
+          .post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdKey() {
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+  >[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+          >['delete']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteApiV4GroupsIdWorkItemsWorkItemIidChildrenChildIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+          >['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+          >['delete']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['children']
+              >['delete']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .children(params3)
+          .delete(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4NamespacesIdWorkItemsWorkItemIidKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsWorkItemIidKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV4NamespacesIdWorkItemsWorkItemIidKey() {
+  return ['api', '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}', 'DELETE'] as const
+}
+
+export function useDeleteApiV4NamespacesIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['delete']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['delete']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteApiV4NamespacesIdWorkItemsWorkItemIidKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['delete']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['delete']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .delete(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPatchApiV4NamespacesIdWorkItemsWorkItemIidKey() {
+  return ['api', '/api/v4/namespaces/{id}/-/work_items/{work_item_iid}', 'PATCH'] as const
+}
+
+export function usePatchApiV4NamespacesIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['patch']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['patch']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['patch']
+        >[0]
+        options?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['patch']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPatchApiV4NamespacesIdWorkItemsWorkItemIidKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['patch']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['patch']
+        >[0]
+        options?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['patch']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['patch']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']>['patch']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items(params2)
+          .patch(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsWorkItemIidKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/projects/{id}/-/work_items/{work_item_iid}',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsWorkItemIidKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV4ProjectsIdWorkItemsWorkItemIidKey() {
+  return ['api', '/api/v4/projects/{id}/-/work_items/{work_item_iid}', 'DELETE'] as const
+}
+
+export function useDeleteApiV4ProjectsIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['delete']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['delete']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteApiV4ProjectsIdWorkItemsWorkItemIidKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['delete']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['delete']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .delete(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPatchApiV4ProjectsIdWorkItemsWorkItemIidKey() {
+  return ['api', '/api/v4/projects/{id}/-/work_items/{work_item_iid}', 'PATCH'] as const
+}
+
+export function usePatchApiV4ProjectsIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['patch']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['patch']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['patch']
+        >[0]
+        options?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['patch']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPatchApiV4ProjectsIdWorkItemsWorkItemIidKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['patch']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['patch']
+        >[0]
+        options?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['patch']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['patch']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']>['patch']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items(params2)
+          .patch(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsWorkItemIidKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'api',
+    '/api/v4/groups/{id}/-/work_items/{work_item_iid}',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function useGetApiV4GroupsIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['get']>
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['get']>
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['get']>
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsWorkItemIidKey(params, params2, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['get']>
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV4GroupsIdWorkItemsWorkItemIidKey() {
+  return ['api', '/api/v4/groups/{id}/-/work_items/{work_item_iid}', 'DELETE'] as const
+}
+
+export function useDeleteApiV4GroupsIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['delete']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['delete']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteApiV4GroupsIdWorkItemsWorkItemIidKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['delete']
+        >[0]
+        options?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['delete']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['delete']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .delete(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPatchApiV4GroupsIdWorkItemsWorkItemIidKey() {
+  return ['api', '/api/v4/groups/{id}/-/work_items/{work_item_iid}', 'PATCH'] as const
+}
+
+export function usePatchApiV4GroupsIdWorkItemsWorkItemIid<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['patch']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['patch']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['patch']
+        >[0]
+        options?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['patch']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPatchApiV4GroupsIdWorkItemsWorkItemIidKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['patch']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['patch']
+        >[0]
+        options?: Parameters<
+          ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['patch']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['patch']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']>['patch']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items(params2)
+          .patch(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4NamespacesIdWorkItemsKey(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  options: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v4/namespaces/{id}/-/work_items', params, keyArgs] as const
+}
+
+export function useGetApiV4NamespacesIdWorkItems<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  options: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['get']>[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsKey(params, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4NamespacesIdWorkItems<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  options: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['get']>[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4NamespacesIdWorkItemsKey(params, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV4NamespacesIdWorkItemsKey() {
+  return ['api', '/api/v4/namespaces/{id}/-/work_items', 'POST'] as const
+}
+
+export function usePostApiV4NamespacesIdWorkItems<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['post']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.namespaces>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['post']>>,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['post']>[0]
+        options?: Parameters<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['post']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV4NamespacesIdWorkItemsKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['post']>>,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['post']>[0]
+        options?: Parameters<
+          ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['post']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<typeof client.api.v4.namespaces>['-']['work_items']['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .namespaces(params)
+          ['-'].work_items.post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4ProjectsIdWorkItemsKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  options: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v4/projects/{id}/-/work_items', params, keyArgs] as const
+}
+
+export function useGetApiV4ProjectsIdWorkItems<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  options: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']['get']>[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsKey(params, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4ProjectsIdWorkItems<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  options: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']['get']>[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4ProjectsIdWorkItemsKey(params, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV4ProjectsIdWorkItemsKey() {
+  return ['api', '/api/v4/projects/{id}/-/work_items', 'POST'] as const
+}
+
+export function usePostApiV4ProjectsIdWorkItems<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']['post']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']['post']>>,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']['post']>[0]
+        options?: Parameters<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']['post']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV4ProjectsIdWorkItemsKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.projects>['-']['work_items']['post']>>,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<ReturnType<typeof client.api.v4.projects>['-']['work_items']['post']>[0]
+        options?: Parameters<
+          ReturnType<typeof client.api.v4.projects>['-']['work_items']['post']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<typeof client.api.v4.projects>['-']['work_items']['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .projects(params)
+          ['-'].work_items.post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV4GroupsIdWorkItemsKey(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  options: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v4/groups/{id}/-/work_items', params, keyArgs] as const
+}
+
+export function useGetApiV4GroupsIdWorkItems<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  options: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']['get']>[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsKey(params, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4GroupsIdWorkItems<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  options: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']['get']>[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4GroupsIdWorkItemsKey(params, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV4GroupsIdWorkItemsKey() {
+  return ['api', '/api/v4/groups/{id}/-/work_items', 'POST'] as const
+}
+
+export function usePostApiV4GroupsIdWorkItems<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']['post']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.groups>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']['post']>>,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']['post']>[0]
+        options?: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']['post']>[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV4GroupsIdWorkItemsKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.api.v4.groups>['-']['work_items']['post']>>,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']['post']>[0]
+        options?: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']['post']>[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<ReturnType<typeof client.api.v4.groups>['-']['work_items']['post']>[0]
+            options?: Parameters<
+              ReturnType<typeof client.api.v4.groups>['-']['work_items']['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.api.v4
+          .groups(params)
+          ['-'].work_items.post(arg.body, arg.options)
         if (error) throw error
         return data
       },

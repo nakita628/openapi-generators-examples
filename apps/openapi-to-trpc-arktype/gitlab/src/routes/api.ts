@@ -361,7 +361,14 @@ import {
   APIEntitiesWikiAttachmentSchema,
   APIEntitiesWikiPageBasicSchema,
   APIEntitiesWikiPageSchema,
+  APIEntitiesWorkItemBasicSchema,
   APIEntitiesWorkItemSchema,
+  APIEntitiesWorkItemsEmailParticipantSchema,
+  APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema,
+  APIEntitiesWorkItemsFeaturesFeatureFlagSchema,
+  APIEntitiesWorkItemsFeaturesRelatedBranchSchema,
+  APIEntitiesWorkItemsLinkedResourceSchema,
+  APIEntitiesWorkItemsLinkedWorkItemSchema,
   APIVsCodeSettingsEntitiesVsCodeManifestSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingReferenceSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingSchema,
@@ -1046,6 +1053,9 @@ export const apiRouter = t.router({
         ),
         'channel_keys?': type('string[] | null').describe(
           'Live channel membership of the checkpoint.',
+        ),
+        'consumed_message_ids?': type('string[] | null').describe(
+          'The `correlation_id` values of the mailbox messages that this checkpoint contains, at most 100. The checkpoint is stored only if each one is a `queued` or `consumed` mailbox message of the workflow.',
         ),
         'channel_blobs?': type(
           type(
@@ -4583,6 +4593,57 @@ export const apiRouter = t.router({
     }),
   getApiV4ProjectsIdDependencyProxyPackagesMavenPathFileName: t.procedure
     .input(type({ id: 'string | number.integer', file_name: 'string', path: 'string' }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidFeatureFlags: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsFeaturesFeatureFlagSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidFeatureFlags: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsFeaturesFeatureFlagSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidFeatureFlags: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsFeaturesFeatureFlagSchema).array())
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -10375,6 +10436,3402 @@ export const apiRouter = t.router({
   postApiV4ProjectsIdWikisAttachments: t.procedure
     .input(type({ id: 'string | number.integer' }))
     .output(APIEntitiesWikiAttachmentSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidEmailParticipants: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'fields?': 'string | null',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsEmailParticipantSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidEmailParticipants: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'fields?': 'string | null',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsEmailParticipantSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidEmailParticipants: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'fields?': 'string | null',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsEmailParticipantSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesNoteSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        body: type('string | null').describe('The content of a note'),
+        'created_at?': type('string | null').describe('The creation date of the note'),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        note_id: 'number.integer',
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        note_id: 'number.integer',
+        'body?': type('string | null').describe(
+          'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+        ),
+        'resolved?': type('boolean').describe(
+          'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        note_id: 'number.integer',
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesNoteSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        body: type('string | null').describe('The content of a note'),
+        'created_at?': type('string | null').describe('The creation date of the note'),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        note_id: 'number.integer',
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        note_id: 'number.integer',
+        'body?': type('string | null').describe(
+          'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+        ),
+        'resolved?': type('boolean').describe(
+          'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        note_id: 'number.integer',
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesNoteSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotes: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        body: type('string | null').describe('The content of a note'),
+        'created_at?': type('string | null').describe('The creation date of the note'),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        note_id: 'number.integer',
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        note_id: 'number.integer',
+        'body?': type('string | null').describe(
+          'The content of a note. Exactly one of `body`, `resolved` must be provided.',
+        ),
+        'resolved?': type('boolean').describe(
+          'Mark note resolved/unresolved. Exactly one of `body`, `resolved` must be provided.',
+        ),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        note_id: 'number.integer',
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'sort?': "'asc' | 'desc' | null",
+        'activity_filter?': "'all_notes' | 'only_comments' | 'only_activity' | null",
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesDiscussionSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        body: type('string | null').describe('The content of a note'),
+        'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+        'created_at?': type('string | null').describe('The creation date of the note'),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4NamespacesIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        resolved: type('boolean | null').describe('Mark discussion resolved/unresolved'),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'sort?': "'asc' | 'desc' | null",
+        'activity_filter?': "'all_notes' | 'only_comments' | 'only_activity' | null",
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesDiscussionSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        body: type('string | null').describe('The content of a note'),
+        'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+        'created_at?': type('string | null').describe('The creation date of the note'),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4ProjectsIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        resolved: type('boolean | null').describe('Mark discussion resolved/unresolved'),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'sort?': "'asc' | 'desc' | null",
+        'activity_filter?': "'all_notes' | 'only_comments' | 'only_activity' | null",
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesDiscussionSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItemsWorkItemIidDiscussions: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        body: type('string | null').describe('The content of a note'),
+        'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+        'created_at?': type('string | null').describe('The creation date of the note'),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4GroupsIdWorkItemsWorkItemIidDiscussionsDiscussionId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        discussion_id: 'string',
+        resolved: type('boolean | null').describe('Mark discussion resolved/unresolved'),
+      }),
+    )
+    .output(APIEntitiesDiscussionSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'order_by?': "'created_at' | 'updated_at' | null",
+        'sort?': "'asc' | 'desc' | null",
+        'activity_filter?': "'all_notes' | 'only_comments' | 'only_activity' | null",
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesNoteSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        body: type('string | null').describe('The content of a note'),
+        'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+        'created_at?': type('string | null').describe('The creation date of the note'),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        note_id: 'number.integer',
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        note_id: 'number.integer',
+        body: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .describe('The content of a note'),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        note_id: 'number.integer',
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'order_by?': "'created_at' | 'updated_at' | null",
+        'sort?': "'asc' | 'desc' | null",
+        'activity_filter?': "'all_notes' | 'only_comments' | 'only_activity' | null",
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesNoteSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        body: type('string | null').describe('The content of a note'),
+        'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+        'created_at?': type('string | null').describe('The creation date of the note'),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        note_id: 'number.integer',
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        note_id: 'number.integer',
+        body: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .describe('The content of a note'),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        note_id: 'number.integer',
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'order_by?': "'created_at' | 'updated_at' | null",
+        'sort?': "'asc' | 'desc' | null",
+        'activity_filter?': "'all_notes' | 'only_comments' | 'only_activity' | null",
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesNoteSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItemsWorkItemIidNotes: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        body: type('string | null').describe('The content of a note'),
+        'internal?': type('boolean | null').describe('Internal note flag, default is false'),
+        'created_at?': type('string | null').describe('The creation date of the note'),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        note_id: 'number.integer',
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        note_id: 'number.integer',
+        body: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .describe('The content of a note'),
+      }),
+    )
+    .output(APIEntitiesNoteSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4GroupsIdWorkItemsWorkItemIidNotesNoteId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        note_id: 'number.integer',
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidCurrentUserTodos: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'state?': "'pending' | 'done' | null",
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesTodoSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidCurrentUserTodos: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'state?': "'pending' | 'done' | null",
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesTodoSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidCurrentUserTodos: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'state?': "'pending' | 'done' | null",
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesTodoSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidRelatedMergeRequests: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesMergeRequestBasicSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidRelatedMergeRequests: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesMergeRequestBasicSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidRelatedMergeRequests: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesMergeRequestBasicSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidRelatedBranches: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsFeaturesRelatedBranchSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidRelatedBranches: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsFeaturesRelatedBranchSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidRelatedBranches: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsFeaturesRelatedBranchSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidClosingMergeRequests: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidClosingMergeRequests: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidClosingMergeRequests: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsFeaturesClosingMergeRequestSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidAwardEmoji: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesAwardEmojiSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidAwardEmoji: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesAwardEmojiSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidAwardEmoji: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesAwardEmojiSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidLinkedResources: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsLinkedResourceSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidLinkedResources: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsLinkedResourceSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidLinkedResources: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsLinkedResourceSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidLinkedItems: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'fields?': 'string | null',
+        'features?': 'string | null',
+        'state?': "'opened' | 'closed' | null",
+        'link_type?': "'relates_to' | 'blocks' | 'is_blocked_by' | null",
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsLinkedWorkItemSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidLinkedItems: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'fields?': 'string | null',
+        'features?': 'string | null',
+        'state?': "'opened' | 'closed' | null",
+        'link_type?': "'relates_to' | 'blocks' | 'is_blocked_by' | null",
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsLinkedWorkItemSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidLinkedItems: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'fields?': 'string | null',
+        'features?': 'string | null',
+        'state?': "'opened' | 'closed' | null",
+        'link_type?': "'relates_to' | 'blocks' | 'is_blocked_by' | null",
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemsLinkedWorkItemSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIidChildren: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'fields?': 'string | null',
+        'features?': 'string | null',
+        'state?': "'opened' | 'closed' | null",
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemBasicSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        child_id: 'number.integer',
+        'move_before_id?': type('number.integer | null').describe(
+          'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+        ),
+        'move_after_id?': type('number.integer | null').describe(
+          'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        child_id: 'number.integer',
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        child_id: 'number.integer',
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIidChildren: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'fields?': 'string | null',
+        'features?': 'string | null',
+        'state?': "'opened' | 'closed' | null",
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemBasicSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        child_id: 'number.integer',
+        'move_before_id?': type('number.integer | null').describe(
+          'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+        ),
+        'move_after_id?': type('number.integer | null').describe(
+          'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        child_id: 'number.integer',
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        child_id: 'number.integer',
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIidChildren: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'fields?': 'string | null',
+        'features?': 'string | null',
+        'state?': "'opened' | 'closed' | null",
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemBasicSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        child_id: 'number.integer',
+        'move_before_id?': type('number.integer | null').describe(
+          'The ID (not iid) of the sibling work item that should be positioned before the child work item. If `move_after_id` is also set, `move_after_id` is ignored. At least one of `move_before_id`, `move_after_id` must be provided.',
+        ),
+        'move_after_id?': type('number.integer | null').describe(
+          'The ID (not iid) of the sibling work item that should be positioned after the child work item. At least one of `move_before_id`, `move_after_id` must be provided.',
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        child_id: 'number.integer',
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4GroupsIdWorkItemsWorkItemIidChildrenChildId: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        child_id: 'number.integer',
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'fields?': 'string | null',
+        'features?': 'string | null',
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4NamespacesIdWorkItemsWorkItemIid: t.procedure
+    .input(type({ id: 'string | number.integer', work_item_iid: 'number.integer' }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchApiV4NamespacesIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'title?': type('string | null').describe('Title of the work item.'),
+        'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+        'state_event?': type("'close' | 'reopen' | null").describe(
+          'Close or reopen the work item. Supported values: close, reopen.',
+        ),
+        'lock_version?': type('number.integer >= 0 & number.integer <= 2147483647').describe(
+          'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+        ),
+        'features?': type(
+          type({
+            'description?': type(
+              type({
+                description: type('string | null').describe('Description text for the work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for description feature.'),
+            'assignees?': type(
+              type({
+                assignee_ids: type('number.integer[] | null').describe(
+                  'IDs of users to assign to the work item. Maximum 30.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for assignees feature.'),
+            'labels?': type(
+              type({
+                'add_label_ids?': type('number.integer[] | null').describe(
+                  'IDs of labels to add to the work item. Maximum 30.',
+                ),
+                'remove_label_ids?': type('number.integer[] | null').describe(
+                  'IDs of labels to remove from the work item. Maximum 30.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for labels feature.'),
+            'milestone?': type(
+              type({
+                'milestone_id?': type('number.integer | null').describe(
+                  'ID of the milestone to assign. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for milestone feature.'),
+            'hierarchy?': type(
+              type({
+                'parent_id?': type('number.integer | null').describe(
+                  'ID of the parent work item. Null to remove the association.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for hierarchy feature.'),
+            'start_and_due_date?': type(
+              type({
+                'start_date?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Start date for the work item.'),
+                'due_date?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Due date for the work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for start and due date feature.'),
+            'crm_contacts?': type(
+              type({
+                contact_ids: type('number.integer[] | null').describe(
+                  'IDs of CRM contacts to set on the work item.',
+                ),
+                'operation_mode?': type("'REPLACE' | 'APPEND' | 'REMOVE' | null").describe(
+                  'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for CRM contacts feature.'),
+            'notes?': type(
+              type({
+                discussion_locked: type('boolean | null').describe(
+                  'Whether discussion is locked on the work item.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for notes feature.'),
+            'notifications?': type(
+              type({
+                subscribed: type('boolean | null').describe('Desired state of the subscription.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for notifications feature.'),
+            'current_user_todos?': type(
+              type({
+                action: type("'mark_as_done' | 'add'").describe(
+                  'Action for the to-do update. Supported values: mark_as_done, add.',
+                ),
+                'todo_id?': type('number.integer | null').describe(
+                  'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for current user todos feature.'),
+            'award_emoji?': type(
+              type({
+                action: type("'add' | 'remove' | 'toggle'").describe(
+                  'Action for the award emoji update. Supported values: add, remove, toggle.',
+                ),
+                name: type('string | null').describe('Name of the emoji.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for award emoji feature.'),
+            'time_tracking?': type(
+              type({
+                'time_estimate?': type('string | null').describe(
+                  'Time estimate in human readable format. For example: 1h 30m.',
+                ),
+                'timelog?': type(
+                  type({
+                    time_spent: type('string | null').describe(
+                      'Amount of time spent in human readable format. For example: 1h 30m.',
+                    ),
+                    'spent_at?': type(
+                      type(
+                        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                      ),
+                    )
+                      .or('null')
+                      .describe(
+                        'Timestamp of when the time was spent. Defaults to current timestamp.',
+                      ),
+                    'summary?': type('string | null').describe(
+                      'Summary of how the time was spent.',
+                    ),
+                  }),
+                )
+                  .or('null')
+                  .describe('Timelog entry for time spent.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for time tracking feature.'),
+            'color?': type(
+              type({
+                color: type('string | null').describe(
+                  'Color of the work item as a hex code (for example, "#e24329").',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for color feature. Premium and Ultimate only.'),
+            'health_status?': type(
+              type({
+                'health_status?': type(
+                  "'on_track' | 'needs_attention' | 'at_risk' | null",
+                ).describe('Health status. Values: on_track, needs_attention, or at_risk.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for health status feature. Ultimate only.'),
+            'iteration?': type(
+              type({
+                'iteration_id?': type('number.integer | null').describe(
+                  'ID of the iteration to assign to the work item. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for iteration feature. Premium and Ultimate only.'),
+            'weight?': type(
+              type({
+                'weight?': type('number.integer | null').describe(
+                  'Weight of the work item. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for weight feature. Premium and Ultimate only.'),
+            'progress?': type(
+              type({
+                current_value: type('number.integer | null').describe(
+                  'Current progress value of the work item.',
+                ),
+                'start_value?': type('number.integer | null').describe(
+                  'Start value of the work item.',
+                ),
+                'end_value?': type('number.integer | null').describe('End value of the work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for progress feature. Ultimate only.'),
+            'verification_status?': type(
+              type({
+                verification_status: type("'passed' | 'failed'").describe(
+                  'Verification status of the work item.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for verification status feature. Ultimate only.'),
+            'status?': type(
+              type({
+                'status_id?': type('number.integer | null').describe(
+                  'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for status feature. Premium and Ultimate only.'),
+            'agent_plan?': type(
+              type({
+                'content?': type(
+                  type('string').narrow(
+                    (data, ctx) =>
+                      [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                  ),
+                )
+                  .or('null')
+                  .describe('Content of the agent plan.'),
+                'readiness_score?': type('number.integer | null').describe(
+                  'Readiness score of the agent plan (0-100).',
+                ),
+                'readiness_score_feedback?': type(
+                  type('string').narrow(
+                    (data, ctx) =>
+                      [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                  ),
+                )
+                  .or('null')
+                  .describe('Markdown feedback explaining the readiness score.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for agent plan feature.'),
+            'custom_fields?': type(
+              type(
+                type({
+                  'custom_field_id?': type('number.integer | null').describe(
+                    'Numeric ID of the custom field.',
+                  ),
+                  'text_value?': type('string | null').describe(
+                    'Value for custom fields with text type.',
+                  ),
+                  'number_value?': type('number | null').describe(
+                    'Value for custom fields with number type.',
+                  ),
+                  'date_value?': type(
+                    type(
+                      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                    ),
+                  )
+                    .or('null')
+                    .describe('Value for custom fields with date type.'),
+                  'selected_option_ids?': type('number.integer[] | null').describe(
+                    'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                  ),
+                }),
+              ).array(),
+            )
+              .or('null')
+              .describe(
+                'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              ),
+          }),
+        )
+          .or('null')
+          .describe(
+            'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          ),
+        'fields?': type('string | null').describe(
+          'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'fields?': 'string | null',
+        'features?': 'string | null',
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4ProjectsIdWorkItemsWorkItemIid: t.procedure
+    .input(type({ id: 'string | number.integer', work_item_iid: 'number.integer' }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchApiV4ProjectsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'title?': type('string | null').describe('Title of the work item.'),
+        'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+        'state_event?': type("'close' | 'reopen' | null").describe(
+          'Close or reopen the work item. Supported values: close, reopen.',
+        ),
+        'lock_version?': type('number.integer >= 0 & number.integer <= 2147483647').describe(
+          'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+        ),
+        'features?': type(
+          type({
+            'description?': type(
+              type({
+                description: type('string | null').describe('Description text for the work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for description feature.'),
+            'assignees?': type(
+              type({
+                assignee_ids: type('number.integer[] | null').describe(
+                  'IDs of users to assign to the work item. Maximum 30.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for assignees feature.'),
+            'labels?': type(
+              type({
+                'add_label_ids?': type('number.integer[] | null').describe(
+                  'IDs of labels to add to the work item. Maximum 30.',
+                ),
+                'remove_label_ids?': type('number.integer[] | null').describe(
+                  'IDs of labels to remove from the work item. Maximum 30.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for labels feature.'),
+            'milestone?': type(
+              type({
+                'milestone_id?': type('number.integer | null').describe(
+                  'ID of the milestone to assign. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for milestone feature.'),
+            'hierarchy?': type(
+              type({
+                'parent_id?': type('number.integer | null').describe(
+                  'ID of the parent work item. Null to remove the association.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for hierarchy feature.'),
+            'start_and_due_date?': type(
+              type({
+                'start_date?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Start date for the work item.'),
+                'due_date?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Due date for the work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for start and due date feature.'),
+            'crm_contacts?': type(
+              type({
+                contact_ids: type('number.integer[] | null').describe(
+                  'IDs of CRM contacts to set on the work item.',
+                ),
+                'operation_mode?': type("'REPLACE' | 'APPEND' | 'REMOVE' | null").describe(
+                  'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for CRM contacts feature.'),
+            'notes?': type(
+              type({
+                discussion_locked: type('boolean | null').describe(
+                  'Whether discussion is locked on the work item.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for notes feature.'),
+            'notifications?': type(
+              type({
+                subscribed: type('boolean | null').describe('Desired state of the subscription.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for notifications feature.'),
+            'current_user_todos?': type(
+              type({
+                action: type("'mark_as_done' | 'add'").describe(
+                  'Action for the to-do update. Supported values: mark_as_done, add.',
+                ),
+                'todo_id?': type('number.integer | null').describe(
+                  'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for current user todos feature.'),
+            'award_emoji?': type(
+              type({
+                action: type("'add' | 'remove' | 'toggle'").describe(
+                  'Action for the award emoji update. Supported values: add, remove, toggle.',
+                ),
+                name: type('string | null').describe('Name of the emoji.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for award emoji feature.'),
+            'time_tracking?': type(
+              type({
+                'time_estimate?': type('string | null').describe(
+                  'Time estimate in human readable format. For example: 1h 30m.',
+                ),
+                'timelog?': type(
+                  type({
+                    time_spent: type('string | null').describe(
+                      'Amount of time spent in human readable format. For example: 1h 30m.',
+                    ),
+                    'spent_at?': type(
+                      type(
+                        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                      ),
+                    )
+                      .or('null')
+                      .describe(
+                        'Timestamp of when the time was spent. Defaults to current timestamp.',
+                      ),
+                    'summary?': type('string | null').describe(
+                      'Summary of how the time was spent.',
+                    ),
+                  }),
+                )
+                  .or('null')
+                  .describe('Timelog entry for time spent.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for time tracking feature.'),
+            'color?': type(
+              type({
+                color: type('string | null').describe(
+                  'Color of the work item as a hex code (for example, "#e24329").',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for color feature. Premium and Ultimate only.'),
+            'health_status?': type(
+              type({
+                'health_status?': type(
+                  "'on_track' | 'needs_attention' | 'at_risk' | null",
+                ).describe('Health status. Values: on_track, needs_attention, or at_risk.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for health status feature. Ultimate only.'),
+            'iteration?': type(
+              type({
+                'iteration_id?': type('number.integer | null').describe(
+                  'ID of the iteration to assign to the work item. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for iteration feature. Premium and Ultimate only.'),
+            'weight?': type(
+              type({
+                'weight?': type('number.integer | null').describe(
+                  'Weight of the work item. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for weight feature. Premium and Ultimate only.'),
+            'progress?': type(
+              type({
+                current_value: type('number.integer | null').describe(
+                  'Current progress value of the work item.',
+                ),
+                'start_value?': type('number.integer | null').describe(
+                  'Start value of the work item.',
+                ),
+                'end_value?': type('number.integer | null').describe('End value of the work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for progress feature. Ultimate only.'),
+            'verification_status?': type(
+              type({
+                verification_status: type("'passed' | 'failed'").describe(
+                  'Verification status of the work item.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for verification status feature. Ultimate only.'),
+            'status?': type(
+              type({
+                'status_id?': type('number.integer | null').describe(
+                  'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for status feature. Premium and Ultimate only.'),
+            'agent_plan?': type(
+              type({
+                'content?': type(
+                  type('string').narrow(
+                    (data, ctx) =>
+                      [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                  ),
+                )
+                  .or('null')
+                  .describe('Content of the agent plan.'),
+                'readiness_score?': type('number.integer | null').describe(
+                  'Readiness score of the agent plan (0-100).',
+                ),
+                'readiness_score_feedback?': type(
+                  type('string').narrow(
+                    (data, ctx) =>
+                      [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                  ),
+                )
+                  .or('null')
+                  .describe('Markdown feedback explaining the readiness score.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for agent plan feature.'),
+            'custom_fields?': type(
+              type(
+                type({
+                  'custom_field_id?': type('number.integer | null').describe(
+                    'Numeric ID of the custom field.',
+                  ),
+                  'text_value?': type('string | null').describe(
+                    'Value for custom fields with text type.',
+                  ),
+                  'number_value?': type('number | null').describe(
+                    'Value for custom fields with number type.',
+                  ),
+                  'date_value?': type(
+                    type(
+                      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                    ),
+                  )
+                    .or('null')
+                    .describe('Value for custom fields with date type.'),
+                  'selected_option_ids?': type('number.integer[] | null').describe(
+                    'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                  ),
+                }),
+              ).array(),
+            )
+              .or('null')
+              .describe(
+                'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              ),
+          }),
+        )
+          .or('null')
+          .describe(
+            'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          ),
+        'fields?': type('string | null').describe(
+          'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'fields?': 'string | null',
+        'features?': 'string | null',
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4GroupsIdWorkItemsWorkItemIid: t.procedure
+    .input(type({ id: 'string | number.integer', work_item_iid: 'number.integer' }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchApiV4GroupsIdWorkItemsWorkItemIid: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        work_item_iid: 'number.integer',
+        'title?': type('string | null').describe('Title of the work item.'),
+        'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+        'state_event?': type("'close' | 'reopen' | null").describe(
+          'Close or reopen the work item. Supported values: close, reopen.',
+        ),
+        'lock_version?': type('number.integer >= 0 & number.integer <= 2147483647').describe(
+          'The `lock_version` of the work item when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+        ),
+        'features?': type(
+          type({
+            'description?': type(
+              type({
+                description: type('string | null').describe('Description text for the work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for description feature.'),
+            'assignees?': type(
+              type({
+                assignee_ids: type('number.integer[] | null').describe(
+                  'IDs of users to assign to the work item. Maximum 30.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for assignees feature.'),
+            'labels?': type(
+              type({
+                'add_label_ids?': type('number.integer[] | null').describe(
+                  'IDs of labels to add to the work item. Maximum 30.',
+                ),
+                'remove_label_ids?': type('number.integer[] | null').describe(
+                  'IDs of labels to remove from the work item. Maximum 30.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for labels feature.'),
+            'milestone?': type(
+              type({
+                'milestone_id?': type('number.integer | null').describe(
+                  'ID of the milestone to assign. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for milestone feature.'),
+            'hierarchy?': type(
+              type({
+                'parent_id?': type('number.integer | null').describe(
+                  'ID of the parent work item. Null to remove the association.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for hierarchy feature.'),
+            'start_and_due_date?': type(
+              type({
+                'start_date?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Start date for the work item.'),
+                'due_date?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Due date for the work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for start and due date feature.'),
+            'crm_contacts?': type(
+              type({
+                contact_ids: type('number.integer[] | null').describe(
+                  'IDs of CRM contacts to set on the work item.',
+                ),
+                'operation_mode?': type("'REPLACE' | 'APPEND' | 'REMOVE' | null").describe(
+                  'Operation mode for updating CRM contacts. Supported values: REPLACE, APPEND, REMOVE.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for CRM contacts feature.'),
+            'notes?': type(
+              type({
+                discussion_locked: type('boolean | null').describe(
+                  'Whether discussion is locked on the work item.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for notes feature.'),
+            'notifications?': type(
+              type({
+                subscribed: type('boolean | null').describe('Desired state of the subscription.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for notifications feature.'),
+            'current_user_todos?': type(
+              type({
+                action: type("'mark_as_done' | 'add'").describe(
+                  'Action for the to-do update. Supported values: mark_as_done, add.',
+                ),
+                'todo_id?': type('number.integer | null').describe(
+                  'ID of the to-do. If not provided, all to-dos for the work item will be updated.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for current user todos feature.'),
+            'award_emoji?': type(
+              type({
+                action: type("'add' | 'remove' | 'toggle'").describe(
+                  'Action for the award emoji update. Supported values: add, remove, toggle.',
+                ),
+                name: type('string | null').describe('Name of the emoji.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for award emoji feature.'),
+            'time_tracking?': type(
+              type({
+                'time_estimate?': type('string | null').describe(
+                  'Time estimate in human readable format. For example: 1h 30m.',
+                ),
+                'timelog?': type(
+                  type({
+                    time_spent: type('string | null').describe(
+                      'Amount of time spent in human readable format. For example: 1h 30m.',
+                    ),
+                    'spent_at?': type(
+                      type(
+                        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                      ),
+                    )
+                      .or('null')
+                      .describe(
+                        'Timestamp of when the time was spent. Defaults to current timestamp.',
+                      ),
+                    'summary?': type('string | null').describe(
+                      'Summary of how the time was spent.',
+                    ),
+                  }),
+                )
+                  .or('null')
+                  .describe('Timelog entry for time spent.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for time tracking feature.'),
+            'color?': type(
+              type({
+                color: type('string | null').describe(
+                  'Color of the work item as a hex code (for example, "#e24329").',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for color feature. Premium and Ultimate only.'),
+            'health_status?': type(
+              type({
+                'health_status?': type(
+                  "'on_track' | 'needs_attention' | 'at_risk' | null",
+                ).describe('Health status. Values: on_track, needs_attention, or at_risk.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for health status feature. Ultimate only.'),
+            'iteration?': type(
+              type({
+                'iteration_id?': type('number.integer | null').describe(
+                  'ID of the iteration to assign to the work item. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for iteration feature. Premium and Ultimate only.'),
+            'weight?': type(
+              type({
+                'weight?': type('number.integer | null').describe(
+                  'Weight of the work item. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for weight feature. Premium and Ultimate only.'),
+            'progress?': type(
+              type({
+                current_value: type('number.integer | null').describe(
+                  'Current progress value of the work item.',
+                ),
+                'start_value?': type('number.integer | null').describe(
+                  'Start value of the work item.',
+                ),
+                'end_value?': type('number.integer | null').describe('End value of the work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for progress feature. Ultimate only.'),
+            'verification_status?': type(
+              type({
+                verification_status: type("'passed' | 'failed'").describe(
+                  'Verification status of the work item.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for verification status feature. Ultimate only.'),
+            'status?': type(
+              type({
+                'status_id?': type('number.integer | null').describe(
+                  'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for status feature. Premium and Ultimate only.'),
+            'agent_plan?': type(
+              type({
+                'content?': type(
+                  type('string').narrow(
+                    (data, ctx) =>
+                      [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                  ),
+                )
+                  .or('null')
+                  .describe('Content of the agent plan.'),
+                'readiness_score?': type('number.integer | null').describe(
+                  'Readiness score of the agent plan (0-100).',
+                ),
+                'readiness_score_feedback?': type(
+                  type('string').narrow(
+                    (data, ctx) =>
+                      [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                  ),
+                )
+                  .or('null')
+                  .describe('Markdown feedback explaining the readiness score.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for agent plan feature.'),
+            'custom_fields?': type(
+              type(
+                type({
+                  'custom_field_id?': type('number.integer | null').describe(
+                    'Numeric ID of the custom field.',
+                  ),
+                  'text_value?': type('string | null').describe(
+                    'Value for custom fields with text type.',
+                  ),
+                  'number_value?': type('number | null').describe(
+                    'Value for custom fields with number type.',
+                  ),
+                  'date_value?': type(
+                    type(
+                      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                    ),
+                  )
+                    .or('null')
+                    .describe('Value for custom fields with date type.'),
+                  'selected_option_ids?': type('number.integer[] | null').describe(
+                    'Numeric IDs of the selected options for custom fields with select type. Maximum 30.',
+                  ),
+                }),
+              ).array(),
+            )
+              .or('null')
+              .describe(
+                'Input for custom fields feature. Maximum 30. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              ),
+          }),
+        )
+          .or('null')
+          .describe(
+            'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          ),
+        'fields?': type('string | null').describe(
+          'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4NamespacesIdWorkItems: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+        'ids?': 'number.integer[] | null',
+        'iids?': 'string[] | null',
+        'state?': "'opened' | 'closed' | 'all' | null",
+        'work_item_type_ids?': 'number.integer[] | null',
+        'work_item_type_names?': 'string[] | null',
+        'author_username?': 'string | null',
+        'assignee_usernames?': 'string[] | null',
+        'assignee_wildcard_id?': "'None' | 'Any' | 'Me' | null",
+        'label_name?': 'string[] | null',
+        'milestone_title?': 'string[] | null',
+        'milestone_wildcard_id?': "'None' | 'Any' | 'Upcoming' | 'Started' | null",
+        'my_reaction_emoji?': 'string | null',
+        'created_before?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'created_after?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'updated_before?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'updated_after?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'closed_before?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'closed_after?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'due_before?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'due_after?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'relative_date_filters?': type(type({})).or('null'),
+        'relative_date_filters[created_after]?': type(type({})).or('null'),
+        'relative_date_filters[created_after][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[created_after][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[created_before]?': type(type({})).or('null'),
+        'relative_date_filters[created_before][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[created_before][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[updated_after]?': type(type({})).or('null'),
+        'relative_date_filters[updated_after][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[updated_after][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[updated_before]?': type(type({})).or('null'),
+        'relative_date_filters[updated_before][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[updated_before][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[closed_after]?': type(type({})).or('null'),
+        'relative_date_filters[closed_after][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[closed_after][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[closed_before]?': type(type({})).or('null'),
+        'relative_date_filters[closed_before][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[closed_before][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[due_after]?': type(type({})).or('null'),
+        'relative_date_filters[due_after][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[due_after][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[due_before]?': type(type({})).or('null'),
+        'relative_date_filters[due_before][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[due_before][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'search?': 'string | null',
+        'in?': type(type("'title' | 'description'").array()).or('null'),
+        'timeframe?': type(type({})).or('null'),
+        'timeframe[start]?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ),
+        ).or('null'),
+        'timeframe[end]?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ),
+        ).or('null'),
+        'confidential?': 'boolean | null',
+        'subscribed?': "'explicitly_subscribed' | 'explicitly_unsubscribed' | null",
+        'parent_ids?': 'number.integer[] | null',
+        'parent_wildcard_id?': "'None' | 'Any' | null",
+        'include_descendant_work_items?': 'boolean | null',
+        'release_tag?': 'string[] | null',
+        'release_tag_wildcard_id?': "'None' | 'Any' | null",
+        'crm_contact_id?': 'string | null',
+        'crm_organization_id?': 'string | null',
+        'not?': type(type({})).or('null'),
+        'not[assignee_usernames]?': 'string[] | null',
+        'not[author_username]?': 'string[] | null',
+        'not[label_name]?': 'string[] | null',
+        'not[milestone_title]?': 'string[] | null',
+        'not[milestone_wildcard_id]?': "'Started' | 'Upcoming' | null",
+        'not[my_reaction_emoji]?': 'string | null',
+        'not[parent_ids]?': 'number.integer[] | null',
+        'not[release_tag]?': 'string[] | null',
+        'not[work_item_type_ids]?': 'number.integer[] | null',
+        'not[work_item_type_names]?': 'string[] | null',
+        'not[iteration_id]?': 'number.integer | null',
+        'not[iteration_wildcard_id]?': "'None' | 'Any' | 'Current' | null",
+        'not[health_status_filter]?': type(
+          type("'on_track' | 'needs_attention' | 'at_risk'").array(),
+        ).or('null'),
+        'not[weight]?': 'string | null',
+        'or?': type(type({})).or('null'),
+        'or[assignee_usernames]?': 'string[] | null',
+        'or[author_usernames]?': 'string[] | null',
+        'or[label_names]?': 'string[] | null',
+        'iteration_id?': 'number.integer | null',
+        'iteration_wildcard_id?': "'None' | 'Any' | 'Current' | null",
+        'iteration_cadence_id?': 'number.integer[] | null',
+        'health_status_filter?': type(
+          type("'none' | 'any' | 'on_track' | 'needs_attention' | 'at_risk'").array(),
+        ).or('null'),
+        'weight?': 'string | null',
+        'weight_wildcard_id?': "'None' | 'Any' | null",
+        'custom_field?': 'unknown[] | null',
+        'custom_field[custom_field_id]?': 'number.integer | null',
+        'custom_field[custom_field_name]?': 'string | null',
+        'custom_field[selected_option_ids]?': 'number.integer[] | null',
+        'custom_field[selected_option_values]?': 'string[] | null',
+        'status?': type(type({})).or('null'),
+        'status[id]?': 'number.integer | null',
+        'status[name]?': 'string | null',
+        'verification_status_widget?': type(type({})).or('null'),
+        'verification_status_widget[verification_status]?':
+          "'passed' | 'failed' | 'missing' | null",
+        'order_by?': type(
+          type.enumerated(
+            'closed_at',
+            'escalation_status',
+            'popularity',
+            'priority',
+            'relative_position',
+            'severity',
+            'updated_at',
+            'created_at',
+            'title',
+            'health_status',
+            'label_priority',
+            'blocking_issues',
+            'milestone_due',
+            'start_date',
+            'due_date',
+            'weight',
+            'status',
+          ),
+        ).or('null'),
+        'sort?': "'asc' | 'desc' | null",
+        'fields?': 'string | null',
+        'features?': 'string | null',
+        'include_ancestors?': 'boolean | null',
+        'include_descendants?': 'boolean | null',
+        'include_archived?': 'boolean | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemBasicSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4NamespacesIdWorkItems: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        title: type('string | null').describe('Title of the work item.'),
+        'work_item_type_name?': type(
+          "'issue' | 'incident' | 'test_case' | 'requirement' | 'task' | 'objective' | 'key_result' | 'epic' | 'ticket' | null",
+        ).describe(
+          'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+        ),
+        'work_item_type_id?': type('number.integer | null').describe(
+          'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+        ),
+        'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+        'created_at?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        )
+          .or('null')
+          .describe('Timestamp for the creation. Available only for admins and project owners.'),
+        'features?': type(
+          type({
+            'description?': type(
+              type({
+                description: type('string | null').describe('Description text for the work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for description feature.'),
+            'assignees?': type(
+              type({
+                assignee_ids: type('number.integer[] | null').describe(
+                  'IDs of users to assign to the work item. Maximum 30.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for assignees feature.'),
+            'labels?': type(
+              type({
+                label_ids: type('number.integer[] | null').describe(
+                  'IDs of labels to add to the work item. Maximum 30.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for labels feature.'),
+            'milestone?': type(
+              type({
+                'milestone_id?': type('number.integer | null').describe(
+                  'ID of the milestone to assign. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for milestone feature.'),
+            'hierarchy?': type(
+              type({
+                'parent_id?': type('number.integer | null').describe('ID of the parent work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for hierarchy feature.'),
+            'start_and_due_date?': type(
+              type({
+                'start_date?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Start date for the work item.'),
+                'due_date?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Due date for the work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for start and due date feature.'),
+            'linked_items?': type(
+              type({
+                work_items_ids: type('number.integer[] | null').describe(
+                  'IDs of work items to link. Maximum 30.',
+                ),
+                'link_type?': type("'relates_to' | null").describe(
+                  'Type of link. Supported values: relates_to.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for linked items feature.'),
+            'crm_contacts?': type(
+              type({
+                contact_ids: type('number.integer[] | null').describe(
+                  'IDs of CRM contacts to set on the work item.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for CRM contacts feature.'),
+            'color?': type(
+              type({
+                color: type('string | null').describe(
+                  'Color of the work item as a hex code (for example, "#e24329").',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for color feature. Premium and Ultimate only.'),
+            'health_status?': type(
+              type({
+                'health_status?': type(
+                  "'on_track' | 'needs_attention' | 'at_risk' | null",
+                ).describe('Health status. Values: on_track, needs_attention, or at_risk.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for health status feature. Ultimate only.'),
+            'iteration?': type(
+              type({
+                'iteration_id?': type('number.integer | null').describe(
+                  'ID of the iteration to assign to the work item. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for iteration feature. Premium and Ultimate only.'),
+            'weight?': type(
+              type({
+                'weight?': type('number.integer | null').describe(
+                  'Weight of the work item. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for weight feature. Premium and Ultimate only.'),
+            'status?': type(
+              type({
+                'status_id?': type('number.integer | null').describe(
+                  'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for status feature. Premium and Ultimate only.'),
+            'agent_plan?': type(
+              type({
+                'content?': type(
+                  type('string').narrow(
+                    (data, ctx) =>
+                      [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                  ),
+                )
+                  .or('null')
+                  .describe('Content of the agent plan.'),
+                'readiness_score?': type('number.integer | null').describe(
+                  'Readiness score of the agent plan (0-100).',
+                ),
+                'readiness_score_feedback?': type(
+                  type('string').narrow(
+                    (data, ctx) =>
+                      [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                  ),
+                )
+                  .or('null')
+                  .describe('Markdown feedback explaining the readiness score.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for agent plan feature.'),
+            'custom_fields?': type(
+              type(
+                type({
+                  'custom_field_id?': type('number.integer | null').describe(
+                    'Numeric ID of the custom field.',
+                  ),
+                  'text_value?': type('string | null').describe(
+                    'Value for custom fields with text type.',
+                  ),
+                  'number_value?': type('number | null').describe(
+                    'Value for custom fields with number type.',
+                  ),
+                  'date_value?': type(
+                    type(
+                      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                    ),
+                  )
+                    .or('null')
+                    .describe('Value for custom fields with date type.'),
+                  'selected_option_ids?': type('number.integer[] | null').describe(
+                    'Numeric IDs of the selected options for custom fields with select type.',
+                  ),
+                }),
+              ).array(),
+            )
+              .or('null')
+              .describe(
+                'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              ),
+          }),
+        )
+          .or('null')
+          .describe(
+            'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          ),
+        'fields?': type('string | null').describe(
+          'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4ProjectsIdWorkItems: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+        'ids?': 'number.integer[] | null',
+        'iids?': 'string[] | null',
+        'state?': "'opened' | 'closed' | 'all' | null",
+        'work_item_type_ids?': 'number.integer[] | null',
+        'work_item_type_names?': 'string[] | null',
+        'author_username?': 'string | null',
+        'assignee_usernames?': 'string[] | null',
+        'assignee_wildcard_id?': "'None' | 'Any' | 'Me' | null",
+        'label_name?': 'string[] | null',
+        'milestone_title?': 'string[] | null',
+        'milestone_wildcard_id?': "'None' | 'Any' | 'Upcoming' | 'Started' | null",
+        'my_reaction_emoji?': 'string | null',
+        'created_before?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'created_after?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'updated_before?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'updated_after?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'closed_before?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'closed_after?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'due_before?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'due_after?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'relative_date_filters?': type(type({})).or('null'),
+        'relative_date_filters[created_after]?': type(type({})).or('null'),
+        'relative_date_filters[created_after][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[created_after][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[created_before]?': type(type({})).or('null'),
+        'relative_date_filters[created_before][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[created_before][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[updated_after]?': type(type({})).or('null'),
+        'relative_date_filters[updated_after][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[updated_after][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[updated_before]?': type(type({})).or('null'),
+        'relative_date_filters[updated_before][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[updated_before][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[closed_after]?': type(type({})).or('null'),
+        'relative_date_filters[closed_after][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[closed_after][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[closed_before]?': type(type({})).or('null'),
+        'relative_date_filters[closed_before][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[closed_before][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[due_after]?': type(type({})).or('null'),
+        'relative_date_filters[due_after][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[due_after][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[due_before]?': type(type({})).or('null'),
+        'relative_date_filters[due_before][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[due_before][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'search?': 'string | null',
+        'in?': type(type("'title' | 'description'").array()).or('null'),
+        'timeframe?': type(type({})).or('null'),
+        'timeframe[start]?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ),
+        ).or('null'),
+        'timeframe[end]?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ),
+        ).or('null'),
+        'confidential?': 'boolean | null',
+        'subscribed?': "'explicitly_subscribed' | 'explicitly_unsubscribed' | null",
+        'parent_ids?': 'number.integer[] | null',
+        'parent_wildcard_id?': "'None' | 'Any' | null",
+        'include_descendant_work_items?': 'boolean | null',
+        'release_tag?': 'string[] | null',
+        'release_tag_wildcard_id?': "'None' | 'Any' | null",
+        'crm_contact_id?': 'string | null',
+        'crm_organization_id?': 'string | null',
+        'not?': type(type({})).or('null'),
+        'not[assignee_usernames]?': 'string[] | null',
+        'not[author_username]?': 'string[] | null',
+        'not[label_name]?': 'string[] | null',
+        'not[milestone_title]?': 'string[] | null',
+        'not[milestone_wildcard_id]?': "'Started' | 'Upcoming' | null",
+        'not[my_reaction_emoji]?': 'string | null',
+        'not[parent_ids]?': 'number.integer[] | null',
+        'not[release_tag]?': 'string[] | null',
+        'not[work_item_type_ids]?': 'number.integer[] | null',
+        'not[work_item_type_names]?': 'string[] | null',
+        'not[iteration_id]?': 'number.integer | null',
+        'not[iteration_wildcard_id]?': "'None' | 'Any' | 'Current' | null",
+        'not[health_status_filter]?': type(
+          type("'on_track' | 'needs_attention' | 'at_risk'").array(),
+        ).or('null'),
+        'not[weight]?': 'string | null',
+        'or?': type(type({})).or('null'),
+        'or[assignee_usernames]?': 'string[] | null',
+        'or[author_usernames]?': 'string[] | null',
+        'or[label_names]?': 'string[] | null',
+        'iteration_id?': 'number.integer | null',
+        'iteration_wildcard_id?': "'None' | 'Any' | 'Current' | null",
+        'iteration_cadence_id?': 'number.integer[] | null',
+        'health_status_filter?': type(
+          type("'none' | 'any' | 'on_track' | 'needs_attention' | 'at_risk'").array(),
+        ).or('null'),
+        'weight?': 'string | null',
+        'weight_wildcard_id?': "'None' | 'Any' | null",
+        'custom_field?': 'unknown[] | null',
+        'custom_field[custom_field_id]?': 'number.integer | null',
+        'custom_field[custom_field_name]?': 'string | null',
+        'custom_field[selected_option_ids]?': 'number.integer[] | null',
+        'custom_field[selected_option_values]?': 'string[] | null',
+        'status?': type(type({})).or('null'),
+        'status[id]?': 'number.integer | null',
+        'status[name]?': 'string | null',
+        'verification_status_widget?': type(type({})).or('null'),
+        'verification_status_widget[verification_status]?':
+          "'passed' | 'failed' | 'missing' | null",
+        'order_by?': type(
+          type.enumerated(
+            'closed_at',
+            'escalation_status',
+            'popularity',
+            'priority',
+            'relative_position',
+            'severity',
+            'updated_at',
+            'created_at',
+            'title',
+            'health_status',
+            'label_priority',
+            'blocking_issues',
+            'milestone_due',
+            'start_date',
+            'due_date',
+            'weight',
+            'status',
+          ),
+        ).or('null'),
+        'sort?': "'asc' | 'desc' | null",
+        'fields?': 'string | null',
+        'features?': 'string | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemBasicSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4ProjectsIdWorkItems: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        title: type('string | null').describe('Title of the work item.'),
+        'work_item_type_name?': type(
+          "'issue' | 'incident' | 'test_case' | 'requirement' | 'task' | 'objective' | 'key_result' | 'epic' | 'ticket' | null",
+        ).describe(
+          'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+        ),
+        'work_item_type_id?': type('number.integer | null').describe(
+          'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+        ),
+        'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+        'created_at?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        )
+          .or('null')
+          .describe('Timestamp for the creation. Available only for admins and project owners.'),
+        'features?': type(
+          type({
+            'description?': type(
+              type({
+                description: type('string | null').describe('Description text for the work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for description feature.'),
+            'assignees?': type(
+              type({
+                assignee_ids: type('number.integer[] | null').describe(
+                  'IDs of users to assign to the work item. Maximum 30.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for assignees feature.'),
+            'labels?': type(
+              type({
+                label_ids: type('number.integer[] | null').describe(
+                  'IDs of labels to add to the work item. Maximum 30.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for labels feature.'),
+            'milestone?': type(
+              type({
+                'milestone_id?': type('number.integer | null').describe(
+                  'ID of the milestone to assign. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for milestone feature.'),
+            'hierarchy?': type(
+              type({
+                'parent_id?': type('number.integer | null').describe('ID of the parent work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for hierarchy feature.'),
+            'start_and_due_date?': type(
+              type({
+                'start_date?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Start date for the work item.'),
+                'due_date?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Due date for the work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for start and due date feature.'),
+            'linked_items?': type(
+              type({
+                work_items_ids: type('number.integer[] | null').describe(
+                  'IDs of work items to link. Maximum 30.',
+                ),
+                'link_type?': type("'relates_to' | null").describe(
+                  'Type of link. Supported values: relates_to.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for linked items feature.'),
+            'crm_contacts?': type(
+              type({
+                contact_ids: type('number.integer[] | null').describe(
+                  'IDs of CRM contacts to set on the work item.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for CRM contacts feature.'),
+            'color?': type(
+              type({
+                color: type('string | null').describe(
+                  'Color of the work item as a hex code (for example, "#e24329").',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for color feature. Premium and Ultimate only.'),
+            'health_status?': type(
+              type({
+                'health_status?': type(
+                  "'on_track' | 'needs_attention' | 'at_risk' | null",
+                ).describe('Health status. Values: on_track, needs_attention, or at_risk.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for health status feature. Ultimate only.'),
+            'iteration?': type(
+              type({
+                'iteration_id?': type('number.integer | null').describe(
+                  'ID of the iteration to assign to the work item. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for iteration feature. Premium and Ultimate only.'),
+            'weight?': type(
+              type({
+                'weight?': type('number.integer | null').describe(
+                  'Weight of the work item. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for weight feature. Premium and Ultimate only.'),
+            'status?': type(
+              type({
+                'status_id?': type('number.integer | null').describe(
+                  'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for status feature. Premium and Ultimate only.'),
+            'agent_plan?': type(
+              type({
+                'content?': type(
+                  type('string').narrow(
+                    (data, ctx) =>
+                      [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                  ),
+                )
+                  .or('null')
+                  .describe('Content of the agent plan.'),
+                'readiness_score?': type('number.integer | null').describe(
+                  'Readiness score of the agent plan (0-100).',
+                ),
+                'readiness_score_feedback?': type(
+                  type('string').narrow(
+                    (data, ctx) =>
+                      [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                  ),
+                )
+                  .or('null')
+                  .describe('Markdown feedback explaining the readiness score.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for agent plan feature.'),
+            'custom_fields?': type(
+              type(
+                type({
+                  'custom_field_id?': type('number.integer | null').describe(
+                    'Numeric ID of the custom field.',
+                  ),
+                  'text_value?': type('string | null').describe(
+                    'Value for custom fields with text type.',
+                  ),
+                  'number_value?': type('number | null').describe(
+                    'Value for custom fields with number type.',
+                  ),
+                  'date_value?': type(
+                    type(
+                      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                    ),
+                  )
+                    .or('null')
+                    .describe('Value for custom fields with date type.'),
+                  'selected_option_ids?': type('number.integer[] | null').describe(
+                    'Numeric IDs of the selected options for custom fields with select type.',
+                  ),
+                }),
+              ).array(),
+            )
+              .or('null')
+              .describe(
+                'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              ),
+          }),
+        )
+          .or('null')
+          .describe(
+            'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          ),
+        'fields?': type('string | null').describe(
+          'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getApiV4GroupsIdWorkItems: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        'cursor?': type(
+          type('string').narrow(
+            (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          ),
+        ).or('null'),
+        'per_page?': 'number.integer >= 1 & number.integer <= 100 | null',
+        'ids?': 'number.integer[] | null',
+        'iids?': 'string[] | null',
+        'state?': "'opened' | 'closed' | 'all' | null",
+        'work_item_type_ids?': 'number.integer[] | null',
+        'work_item_type_names?': 'string[] | null',
+        'author_username?': 'string | null',
+        'assignee_usernames?': 'string[] | null',
+        'assignee_wildcard_id?': "'None' | 'Any' | 'Me' | null",
+        'label_name?': 'string[] | null',
+        'milestone_title?': 'string[] | null',
+        'milestone_wildcard_id?': "'None' | 'Any' | 'Upcoming' | 'Started' | null",
+        'my_reaction_emoji?': 'string | null',
+        'created_before?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'created_after?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'updated_before?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'updated_after?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'closed_before?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'closed_after?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'due_before?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'due_after?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ).or('null'),
+        'relative_date_filters?': type(type({})).or('null'),
+        'relative_date_filters[created_after]?': type(type({})).or('null'),
+        'relative_date_filters[created_after][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[created_after][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[created_before]?': type(type({})).or('null'),
+        'relative_date_filters[created_before][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[created_before][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[updated_after]?': type(type({})).or('null'),
+        'relative_date_filters[updated_after][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[updated_after][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[updated_before]?': type(type({})).or('null'),
+        'relative_date_filters[updated_before][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[updated_before][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[closed_after]?': type(type({})).or('null'),
+        'relative_date_filters[closed_after][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[closed_after][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[closed_before]?': type(type({})).or('null'),
+        'relative_date_filters[closed_before][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[closed_before][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[due_after]?': type(type({})).or('null'),
+        'relative_date_filters[due_after][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[due_after][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'relative_date_filters[due_before]?': type(type({})).or('null'),
+        'relative_date_filters[due_before][amount]':
+          'number.integer >= -9999 & number.integer <= 9999',
+        'relative_date_filters[due_before][unit]': "'DAY' | 'WEEK' | 'MONTH' | 'YEAR'",
+        'search?': 'string | null',
+        'in?': type(type("'title' | 'description'").array()).or('null'),
+        'timeframe?': type(type({})).or('null'),
+        'timeframe[start]?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ),
+        ).or('null'),
+        'timeframe[end]?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ),
+        ).or('null'),
+        'confidential?': 'boolean | null',
+        'subscribed?': "'explicitly_subscribed' | 'explicitly_unsubscribed' | null",
+        'parent_ids?': 'number.integer[] | null',
+        'parent_wildcard_id?': "'None' | 'Any' | null",
+        'include_descendant_work_items?': 'boolean | null',
+        'release_tag?': 'string[] | null',
+        'release_tag_wildcard_id?': "'None' | 'Any' | null",
+        'crm_contact_id?': 'string | null',
+        'crm_organization_id?': 'string | null',
+        'not?': type(type({})).or('null'),
+        'not[assignee_usernames]?': 'string[] | null',
+        'not[author_username]?': 'string[] | null',
+        'not[label_name]?': 'string[] | null',
+        'not[milestone_title]?': 'string[] | null',
+        'not[milestone_wildcard_id]?': "'Started' | 'Upcoming' | null",
+        'not[my_reaction_emoji]?': 'string | null',
+        'not[parent_ids]?': 'number.integer[] | null',
+        'not[release_tag]?': 'string[] | null',
+        'not[work_item_type_ids]?': 'number.integer[] | null',
+        'not[work_item_type_names]?': 'string[] | null',
+        'not[iteration_id]?': 'number.integer | null',
+        'not[iteration_wildcard_id]?': "'None' | 'Any' | 'Current' | null",
+        'not[health_status_filter]?': type(
+          type("'on_track' | 'needs_attention' | 'at_risk'").array(),
+        ).or('null'),
+        'not[weight]?': 'string | null',
+        'or?': type(type({})).or('null'),
+        'or[assignee_usernames]?': 'string[] | null',
+        'or[author_usernames]?': 'string[] | null',
+        'or[label_names]?': 'string[] | null',
+        'iteration_id?': 'number.integer | null',
+        'iteration_wildcard_id?': "'None' | 'Any' | 'Current' | null",
+        'iteration_cadence_id?': 'number.integer[] | null',
+        'health_status_filter?': type(
+          type("'none' | 'any' | 'on_track' | 'needs_attention' | 'at_risk'").array(),
+        ).or('null'),
+        'weight?': 'string | null',
+        'weight_wildcard_id?': "'None' | 'Any' | null",
+        'custom_field?': 'unknown[] | null',
+        'custom_field[custom_field_id]?': 'number.integer | null',
+        'custom_field[custom_field_name]?': 'string | null',
+        'custom_field[selected_option_ids]?': 'number.integer[] | null',
+        'custom_field[selected_option_values]?': 'string[] | null',
+        'status?': type(type({})).or('null'),
+        'status[id]?': 'number.integer | null',
+        'status[name]?': 'string | null',
+        'verification_status_widget?': type(type({})).or('null'),
+        'verification_status_widget[verification_status]?':
+          "'passed' | 'failed' | 'missing' | null",
+        'order_by?': type(
+          type.enumerated(
+            'closed_at',
+            'escalation_status',
+            'popularity',
+            'priority',
+            'relative_position',
+            'severity',
+            'updated_at',
+            'created_at',
+            'title',
+            'health_status',
+            'label_priority',
+            'blocking_issues',
+            'milestone_due',
+            'start_date',
+            'due_date',
+            'weight',
+            'status',
+          ),
+        ).or('null'),
+        'sort?': "'asc' | 'desc' | null",
+        'fields?': 'string | null',
+        'features?': 'string | null',
+        'include_ancestors?': 'boolean | null',
+        'include_descendants?': 'boolean | null',
+        'include_archived?': 'boolean | null',
+      }),
+    )
+    .output(type(APIEntitiesWorkItemBasicSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postApiV4GroupsIdWorkItems: t.procedure
+    .input(
+      type({
+        id: 'string | number.integer',
+        title: type('string | null').describe('Title of the work item.'),
+        'work_item_type_name?': type(
+          "'issue' | 'incident' | 'test_case' | 'requirement' | 'task' | 'objective' | 'key_result' | 'epic' | 'ticket' | null",
+        ).describe(
+          'Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+        ),
+        'work_item_type_id?': type('number.integer | null').describe(
+          'Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.',
+        ),
+        'confidential?': type('boolean | null').describe('Whether the work item is confidential.'),
+        'created_at?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        )
+          .or('null')
+          .describe('Timestamp for the creation. Available only for admins and project owners.'),
+        'features?': type(
+          type({
+            'description?': type(
+              type({
+                description: type('string | null').describe('Description text for the work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for description feature.'),
+            'assignees?': type(
+              type({
+                assignee_ids: type('number.integer[] | null').describe(
+                  'IDs of users to assign to the work item. Maximum 30.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for assignees feature.'),
+            'labels?': type(
+              type({
+                label_ids: type('number.integer[] | null').describe(
+                  'IDs of labels to add to the work item. Maximum 30.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for labels feature.'),
+            'milestone?': type(
+              type({
+                'milestone_id?': type('number.integer | null').describe(
+                  'ID of the milestone to assign. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for milestone feature.'),
+            'hierarchy?': type(
+              type({
+                'parent_id?': type('number.integer | null').describe('ID of the parent work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for hierarchy feature.'),
+            'start_and_due_date?': type(
+              type({
+                'start_date?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Start date for the work item.'),
+                'due_date?': type(
+                  type(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                )
+                  .or('null')
+                  .describe('Due date for the work item.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for start and due date feature.'),
+            'linked_items?': type(
+              type({
+                work_items_ids: type('number.integer[] | null').describe(
+                  'IDs of work items to link. Maximum 30.',
+                ),
+                'link_type?': type("'relates_to' | null").describe(
+                  'Type of link. Supported values: relates_to.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for linked items feature.'),
+            'crm_contacts?': type(
+              type({
+                contact_ids: type('number.integer[] | null').describe(
+                  'IDs of CRM contacts to set on the work item.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for CRM contacts feature.'),
+            'color?': type(
+              type({
+                color: type('string | null').describe(
+                  'Color of the work item as a hex code (for example, "#e24329").',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for color feature. Premium and Ultimate only.'),
+            'health_status?': type(
+              type({
+                'health_status?': type(
+                  "'on_track' | 'needs_attention' | 'at_risk' | null",
+                ).describe('Health status. Values: on_track, needs_attention, or at_risk.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for health status feature. Ultimate only.'),
+            'iteration?': type(
+              type({
+                'iteration_id?': type('number.integer | null').describe(
+                  'ID of the iteration to assign to the work item. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for iteration feature. Premium and Ultimate only.'),
+            'weight?': type(
+              type({
+                'weight?': type('number.integer | null').describe(
+                  'Weight of the work item. Null to unset.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for weight feature. Premium and Ultimate only.'),
+            'status?': type(
+              type({
+                'status_id?': type('number.integer | null').describe(
+                  'ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.',
+                ),
+              }),
+            )
+              .or('null')
+              .describe('Input for status feature. Premium and Ultimate only.'),
+            'agent_plan?': type(
+              type({
+                'content?': type(
+                  type('string').narrow(
+                    (data, ctx) =>
+                      [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                  ),
+                )
+                  .or('null')
+                  .describe('Content of the agent plan.'),
+                'readiness_score?': type('number.integer | null').describe(
+                  'Readiness score of the agent plan (0-100).',
+                ),
+                'readiness_score_feedback?': type(
+                  type('string').narrow(
+                    (data, ctx) =>
+                      [...data].length <= 131072 || ctx.mustBe('at most 131072 characters'),
+                  ),
+                )
+                  .or('null')
+                  .describe('Markdown feedback explaining the readiness score.'),
+              }),
+            )
+              .or('null')
+              .describe('Input for agent plan feature.'),
+            'custom_fields?': type(
+              type(
+                type({
+                  'custom_field_id?': type('number.integer | null').describe(
+                    'Numeric ID of the custom field.',
+                  ),
+                  'text_value?': type('string | null').describe(
+                    'Value for custom fields with text type.',
+                  ),
+                  'number_value?': type('number | null').describe(
+                    'Value for custom fields with number type.',
+                  ),
+                  'date_value?': type(
+                    type(
+                      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                    ),
+                  )
+                    .or('null')
+                    .describe('Value for custom fields with date type.'),
+                  'selected_option_ids?': type('number.integer[] | null').describe(
+                    'Numeric IDs of the selected options for custom fields with select type.',
+                  ),
+                }),
+              ).array(),
+            )
+              .or('null')
+              .describe(
+                'Input for custom fields feature. Each entry takes custom_field_id and the value attribute for the field type. Premium and Ultimate only.',
+              ),
+          }),
+        )
+          .or('null')
+          .describe(
+            'Input for work item features. Features that are not available in the namespace, for example because of the subscription tier, are ignored. If the work item type does not support a feature, the request returns 400 Bad Request.',
+          ),
+        'fields?': type('string | null').describe(
+          'Comma-separated list of base fields to include. Defaults to id, iid, global_id, title.',
+        ),
+      }),
+    )
+    .output(APIEntitiesWorkItemBasicSchema)
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -18375,19 +21832,19 @@ export const apiRouter = t.router({
           'When set to `true`, opens a prefilled form on the Jira instancewhen creating a Jira issue from a vulnerability.',
         ),
         'jira_check_enabled?': type('boolean | null').describe(
-          'Verify Jira issues referenced in commit messages exist before allowing the push.',
+          'Check commits against the selected rules before allowing the push.',
         ),
         'jira_exists_check_enabled?': type('boolean | null').describe(
-          'Verify the Jira issues referenced in commit messages exist in Jira.',
+          'Require every commit message to reference a Jira issue that exists in Jira.',
         ),
         'jira_assignee_check_enabled?': type('boolean | null').describe(
-          'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+          'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
         ),
         'jira_status_check_enabled?': type('boolean | null').describe(
-          'Verify the status of Jira issues referenced in commit messages.',
+          'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
         ),
         'jira_allowed_statuses_as_string?': type('string | null').describe(
-          'Comma-separated list of allowed Jira issue statuses.',
+          'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
         ),
         'comment_on_event_enabled?': type('boolean | null').describe(
           'Enable comments inside Jira issues on each GitLab event (commit / merge request)',
@@ -19122,6 +22579,9 @@ export const apiRouter = t.router({
         ),
         'branches_to_be_notified?': type('string | null').describe(
           'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
+        ),
+        'disable_link_previews?': type('boolean | null').describe(
+          'Send notifications without link previews.',
         ),
         'push_events?': type('boolean | null').describe(
           'Trigger event for pushes to the repository.',
@@ -20357,19 +23817,19 @@ export const apiRouter = t.router({
           'When set to `true`, opens a prefilled form on the Jira instancewhen creating a Jira issue from a vulnerability.',
         ),
         'jira_check_enabled?': type('boolean | null').describe(
-          'Verify Jira issues referenced in commit messages exist before allowing the push.',
+          'Check commits against the selected rules before allowing the push.',
         ),
         'jira_exists_check_enabled?': type('boolean | null').describe(
-          'Verify the Jira issues referenced in commit messages exist in Jira.',
+          'Require every commit message to reference a Jira issue that exists in Jira.',
         ),
         'jira_assignee_check_enabled?': type('boolean | null').describe(
-          'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+          'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
         ),
         'jira_status_check_enabled?': type('boolean | null').describe(
-          'Verify the status of Jira issues referenced in commit messages.',
+          'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
         ),
         'jira_allowed_statuses_as_string?': type('string | null').describe(
-          'Comma-separated list of allowed Jira issue statuses.',
+          'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
         ),
         'comment_on_event_enabled?': type('boolean | null').describe(
           'Enable comments inside Jira issues on each GitLab event (commit / merge request)',
@@ -21104,6 +24564,9 @@ export const apiRouter = t.router({
         ),
         'branches_to_be_notified?': type('string | null').describe(
           'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
+        ),
+        'disable_link_previews?': type('boolean | null').describe(
+          'Send notifications without link previews.',
         ),
         'push_events?': type('boolean | null').describe(
           'Trigger event for pushes to the repository.',
@@ -22339,19 +25802,19 @@ export const apiRouter = t.router({
           'When set to `true`, opens a prefilled form on the Jira instancewhen creating a Jira issue from a vulnerability.',
         ),
         'jira_check_enabled?': type('boolean | null').describe(
-          'Verify Jira issues referenced in commit messages exist before allowing the push.',
+          'Check commits against the selected rules before allowing the push.',
         ),
         'jira_exists_check_enabled?': type('boolean | null').describe(
-          'Verify the Jira issues referenced in commit messages exist in Jira.',
+          'Require every commit message to reference a Jira issue that exists in Jira.',
         ),
         'jira_assignee_check_enabled?': type('boolean | null').describe(
-          'Verify the committer is the assignee of the Jira issues referenced in commit messages.',
+          'Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.',
         ),
         'jira_status_check_enabled?': type('boolean | null').describe(
-          'Verify the status of Jira issues referenced in commit messages.',
+          'Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.',
         ),
         'jira_allowed_statuses_as_string?': type('string | null').describe(
-          'Comma-separated list of allowed Jira issue statuses.',
+          'Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.',
         ),
         'comment_on_event_enabled?': type('boolean | null').describe(
           'Enable comments inside Jira issues on each GitLab event (commit / merge request)',
@@ -23086,6 +26549,9 @@ export const apiRouter = t.router({
         ),
         'branches_to_be_notified?': type('string | null').describe(
           'Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.',
+        ),
+        'disable_link_previews?': type('boolean | null').describe(
+          'Send notifications without link previews.',
         ),
         'push_events?': type('boolean | null').describe(
           'Trigger event for pushes to the repository.',
@@ -25837,7 +29303,7 @@ export const apiRouter = t.router({
   getApiV4DatabasesDatabaseNameDictionaryTables: t.procedure
     .input(
       type({
-        database_name: "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo'",
+        database_name: "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec'",
         'table_size?': "'small' | 'medium' | 'large' | 'over_limit' | null",
       }),
     )
@@ -29643,7 +33109,7 @@ export const apiRouter = t.router({
   getApiV4AdminMigrationsPending: t.procedure
     .input(
       type({
-        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+        'database?': "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
       }),
     )
     .query(() => {
@@ -29654,7 +33120,7 @@ export const apiRouter = t.router({
       type({
         timestamp: 'number.integer',
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+          "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         ).describe('Database name for which the migration is skipped.'),
       }),
     )
@@ -29858,7 +33324,7 @@ export const apiRouter = t.router({
   getApiV4AdminBatchedBackgroundOperations: t.procedure
     .input(
       type({
-        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+        'database?': "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         'job_class_name?': 'string | null',
       }),
     )
@@ -29870,7 +33336,7 @@ export const apiRouter = t.router({
     .input(
       type({
         id: 'number.integer',
-        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+        'database?': "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
       }),
     )
     .output(APIEntitiesBatchedBackgroundOperationSchema)
@@ -29882,7 +33348,7 @@ export const apiRouter = t.router({
       type({
         id: 'number.integer',
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+          "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         ).describe('Name of the database.'),
       }),
     )
@@ -29895,7 +33361,7 @@ export const apiRouter = t.router({
       type({
         id: 'number.integer',
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+          "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         ).describe('Name of the database.'),
       }),
     )
@@ -29907,7 +33373,7 @@ export const apiRouter = t.router({
     .input(
       type({
         id: 'number.integer',
-        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+        'database?': "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
       }),
     )
     .output(APIEntitiesBatchedBackgroundMigrationSchema)
@@ -29917,7 +33383,7 @@ export const apiRouter = t.router({
   getApiV4AdminBatchedBackgroundMigrations: t.procedure
     .input(
       type({
-        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+        'database?': "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         'job_class_name?': 'string | null',
       }),
     )
@@ -29930,7 +33396,7 @@ export const apiRouter = t.router({
       type({
         id: 'number.integer',
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+          "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         ).describe('Name of the database.'),
       }),
     )
@@ -29943,7 +33409,7 @@ export const apiRouter = t.router({
       type({
         id: 'number.integer',
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+          "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         ).describe('Name of the database.'),
       }),
     )

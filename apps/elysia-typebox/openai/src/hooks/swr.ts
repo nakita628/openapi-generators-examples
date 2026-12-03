@@ -9203,12 +9203,17 @@ export function useImmutableGetOrganizationProjectsProjectIdApiKeys<
 export function getGetOrganizationProjectsProjectIdApiKeysApiKeyIdKey(
   params: Parameters<typeof client.organization.projects>[0],
   params2: Parameters<ReturnType<typeof client.organization.projects>['api_keys']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.organization.projects>['api_keys']>['get']
+  >[0],
 ) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
   return [
     'organization',
     '/organization/projects/{project_id}/api_keys/{api_key_id}',
     params,
     params2,
+    keyArgs,
   ] as const
 }
 
@@ -9242,7 +9247,7 @@ export function useGetOrganizationProjectsProjectIdApiKeysApiKeyId<
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetOrganizationProjectsProjectIdApiKeysApiKeyIdKey(params, params2)
+        ? getGetOrganizationProjectsProjectIdApiKeysApiKeyIdKey(params, params2, clientOptions)
         : customKey
       : null
   return {
@@ -9300,7 +9305,7 @@ export function useImmutableGetOrganizationProjectsProjectIdApiKeysApiKeyId<
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetOrganizationProjectsProjectIdApiKeysApiKeyIdKey(params, params2)
+        ? getGetOrganizationProjectsProjectIdApiKeysApiKeyIdKey(params, params2, clientOptions)
         : customKey
       : null
   return {

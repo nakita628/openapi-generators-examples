@@ -14,6 +14,7 @@ import {
   CreateHealthAlertRuleBodySchema,
   CreatePlatformWorkloadIdentityProviderBodySchema,
   CreateSpendAlertBodySchema,
+  CreateSpendLimitParamsSchema,
   DecisionsUsageBucketWidthSchema,
   DecisionsUsageGroupBySchema,
   DefaultPermissionsParamSchema,
@@ -68,6 +69,7 @@ import {
   ProjectApiKeyDeleteResponseSchema,
   ProjectApiKeyListResponseSchema,
   ProjectApiKeySchema,
+  ProjectApiKeyStatusFilterSchema,
   ProjectCreateRequestSchema,
   ProjectDataRetentionSchema,
   ProjectDefaultServiceTierSchema,
@@ -96,8 +98,10 @@ import {
   ProjectUserListResponseSchema,
   ProjectUserSchema,
   PromptCacheHitRateConditionParamsSchema,
+  PropertiesSpendLimitSchema,
   PublicCreateOrganizationRoleBodySchema,
   PublicDecisionsUsageResponseResourceSchema,
+  PublicOrganizationCostsResourceSchema,
   PublicRoleListResourceSchema,
   RateLimitUtilizationConditionParamsSchema,
   RestrictedPermissionsParamSchema,
@@ -114,6 +118,7 @@ import {
   UpdateAlertRuleNotificationsParamsSchema,
   UpdateOrganizationDataRetentionBodySchema,
   UpdateOrganizationSpendLimitBodySchema,
+  UpdateProjectKeySpendLimitParamsSchema,
   UploadCertificateRequestSchema,
   UploadedJwksVerificationParamSchema,
   UsageResponseSchema,
@@ -326,7 +331,7 @@ export const organizationRouter = t.router({
         page: z.string().exactOptional(),
       }),
     )
-    .output(UsageResponseSchema)
+    .output(PublicOrganizationCostsResourceSchema)
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -535,6 +540,7 @@ export const organizationRouter = t.router({
         limit: z.int().default(20).exactOptional(),
         after: z.string().exactOptional(),
         owner_project_access: z.enum(['active', 'inactive', 'any']).exactOptional(),
+        status: ProjectApiKeyStatusFilterSchema.exactOptional(),
       }),
     )
     .output(ProjectApiKeyListResponseSchema)
@@ -542,7 +548,13 @@ export const organizationRouter = t.router({
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
   getOrganizationProjectsProjectIdApiKeysApiKeyId: t.procedure
-    .input(z.object({ project_id: z.string(), api_key_id: z.string() }))
+    .input(
+      z.object({
+        project_id: z.string(),
+        api_key_id: z.string(),
+        include_disabled: z.boolean().default(false).exactOptional(),
+      }),
+    )
     .output(ProjectApiKeySchema)
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
@@ -552,6 +564,15 @@ export const organizationRouter = t.router({
       z.object({
         project_id: z.string(),
         api_key_id: z.string(),
+        spend_limit: z
+          .union([
+            UpdateProjectKeySpendLimitParamsSchema.meta({
+              description:
+                'The monthly hard spend limit for this API key. Set to `null` to remove the limit.',
+            }),
+            z.null(),
+          ])
+          .exactOptional(),
         expires_in_seconds: z
           .int()
           .min(1)
@@ -834,6 +855,7 @@ export const organizationRouter = t.router({
     .input(
       z.object({
         project_id: z.string(),
+        spend_limit: PropertiesSpendLimitSchema.exactOptional(),
         name: z.string().meta({ description: 'The name of the service account being created.' }),
         create_service_account_only: z
           .union([
@@ -1808,6 +1830,14 @@ export const organizationRouter = t.router({
               .min(1)
               .max(31536000)
               .meta({ description: 'Number of seconds until the API key expires.' }),
+            z.null(),
+          ])
+          .exactOptional(),
+        spend_limit: z
+          .union([
+            CreateSpendLimitParamsSchema.meta({
+              description: 'The monthly hard spend limit for the new API key.',
+            }),
             z.null(),
           ])
           .exactOptional(),
