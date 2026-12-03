@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// tmdb-api 3, official OpenAPI spec:
-// https://developer.themoviedb.org/openapi/tmdb-api.json
-export default defineConfig({ input: 'https://developer.themoviedb.org/openapi/tmdb-api.json', schema: 'zod' })
+export default defineConfig({
+  // tmdb-api 3, official OpenAPI spec:
+  // https://developer.themoviedb.org/openapi/tmdb-api.json
+  input: 'https://developer.themoviedb.org/openapi/tmdb-api.json',
+  schema: 'zod',
+})

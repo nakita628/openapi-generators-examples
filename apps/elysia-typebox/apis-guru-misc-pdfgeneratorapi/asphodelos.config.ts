@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// PDF Generator API 3.1.1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/pdfgeneratorapi.com/3.1.1/openapi.yaml
 export default defineConfig({
+  // PDF Generator API 3.1.1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/pdfgeneratorapi.com/3.1.1/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/pdfgeneratorapi.com/3.1.1/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

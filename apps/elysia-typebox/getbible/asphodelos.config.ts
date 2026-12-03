@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// getBible JSON API v2, official OpenAPI spec:
-// https://github.com/getbible/v2/blob/58ccb95982059a3aae36ebde2a84b99fa34742ab/openapi.json
 export default defineConfig({
+  // getBible JSON API v2, official OpenAPI spec:
+  // https://github.com/getbible/v2/blob/58ccb95982059a3aae36ebde2a84b99fa34742ab/openapi.json
   input: 'https://raw.githubusercontent.com/getbible/v2/master/openapi.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

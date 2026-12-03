@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Jellyfin API 12.4.0, official OpenAPI spec:
-// https://api.jellyfin.org/openapi/jellyfin-openapi-stable.json
 export default defineConfig({
+  // Jellyfin API 12.4.0, official OpenAPI spec:
+  // https://api.jellyfin.org/openapi/jellyfin-openapi-stable.json
   input: 'https://api.jellyfin.org/openapi/jellyfin-openapi-stable.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

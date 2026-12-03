@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// NetBox API 3.4, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/netbox.dev/3.4/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/netbox.dev/3.4/openapi.yaml', output: '.', mode: 'server', schema: 'valibot' })
+export default defineConfig({
+  // NetBox API 3.4, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/netbox.dev/3.4/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/netbox.dev/3.4/openapi.yaml',
+  output: '.', mode: 'server', schema: 'valibot',
+})

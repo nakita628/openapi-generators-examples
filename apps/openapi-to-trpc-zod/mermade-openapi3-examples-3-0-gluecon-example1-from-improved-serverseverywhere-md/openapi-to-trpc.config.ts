@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Servers Everywhere 1.0.0, official OpenAPI spec:
-// https://github.com/Mermade/openapi3-examples/blob/9c2997e1a25919a8182080cc43a4db06d2dc775d/3.0/pass/gluecon/example1_from_._Improved_serverseverywhere.md.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/Mermade/openapi3-examples/master/3.0/pass/gluecon/example1_from_._Improved_serverseverywhere.md.yaml', schema: 'zod' })
+export default defineConfig({
+  // Servers Everywhere 1.0.0, official OpenAPI spec:
+  // https://github.com/Mermade/openapi3-examples/blob/9c2997e1a25919a8182080cc43a4db06d2dc775d/3.0/pass/gluecon/example1_from_._Improved_serverseverywhere.md.yaml
+  input: 'https://raw.githubusercontent.com/Mermade/openapi3-examples/master/3.0/pass/gluecon/example1_from_._Improved_serverseverywhere.md.yaml',
+  schema: 'zod',
+})

@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// TV API 2.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/pressassociation.io/2.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/pressassociation.io/2.0/openapi.yaml', output: '.', mode: 'server', schema: 'valibot' })
+export default defineConfig({
+  // TV API 2.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/pressassociation.io/2.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/pressassociation.io/2.0/openapi.yaml',
+  output: '.', mode: 'server', schema: 'valibot',
+})

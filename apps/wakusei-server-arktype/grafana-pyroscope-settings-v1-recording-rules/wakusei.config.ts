@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// settings.v1 v1.0.0, official OpenAPI spec:
-// https://github.com/grafana/pyroscope/blob/1ce8b018085fa1d5d4294ff518618abc3f7cf4c3/api/connect-openapi/gen/settings/v1/recording_rules.openapi.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/grafana/pyroscope/main/api/connect-openapi/gen/settings/v1/recording_rules.openapi.yaml', output: '.', mode: 'server', schema: 'arktype' })
+export default defineConfig({
+  // settings.v1 v1.0.0, official OpenAPI spec:
+  // https://github.com/grafana/pyroscope/blob/1ce8b018085fa1d5d4294ff518618abc3f7cf4c3/api/connect-openapi/gen/settings/v1/recording_rules.openapi.yaml
+  input: 'https://raw.githubusercontent.com/grafana/pyroscope/main/api/connect-openapi/gen/settings/v1/recording_rules.openapi.yaml',
+  output: '.', mode: 'server', schema: 'arktype',
+})

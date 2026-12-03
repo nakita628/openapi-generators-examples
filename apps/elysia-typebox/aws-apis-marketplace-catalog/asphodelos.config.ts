@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// AWS Marketplace Catalog Service 2018-09-17, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/marketplace-catalog/2018-09-17/openapi.yaml
 export default defineConfig({
+  // AWS Marketplace Catalog Service 2018-09-17, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/marketplace-catalog/2018-09-17/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/marketplace-catalog/2018-09-17/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

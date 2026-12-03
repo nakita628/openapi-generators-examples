@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Xero Files API 20.1.0, official OpenAPI spec:
-// https://github.com/XeroAPI/Xero-OpenAPI/blob/cad38324682120cf646043331583cd1e146e7d63/xero_files.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero_files.yaml', schema: 'valibot', openapi: true })
+export default defineConfig({
+  // Xero Files API 20.1.0, official OpenAPI spec:
+  // https://github.com/XeroAPI/Xero-OpenAPI/blob/cad38324682120cf646043331583cd1e146e7d63/xero_files.yaml
+  input: 'https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero_files.yaml',
+  schema: 'valibot', openapi: true,
+})

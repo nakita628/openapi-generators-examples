@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Amazon Honeycode 2020-03-01, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/honeycode/2020-03-01/openapi.yaml
 export default defineConfig({
+  // Amazon Honeycode 2020-03-01, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/honeycode/2020-03-01/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/honeycode/2020-03-01/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

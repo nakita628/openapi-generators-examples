@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// AWS Directory Service 2015-04-16, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/ds/2015-04-16/openapi.yaml
 export default defineConfig({
+  // AWS Directory Service 2015-04-16, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/ds/2015-04-16/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/ds/2015-04-16/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

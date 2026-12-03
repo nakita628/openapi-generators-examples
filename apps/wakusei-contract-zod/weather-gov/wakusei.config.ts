@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// weather.gov API 3.12.2, official OpenAPI spec:
-// https://api.weather.gov/openapi.json
-export default defineConfig({ input: 'https://api.weather.gov/openapi.json', output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' } })
+export default defineConfig({
+  // weather.gov API 3.12.2, official OpenAPI spec:
+  // https://api.weather.gov/openapi.json
+  input: 'https://api.weather.gov/openapi.json',
+  output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' },
+})

@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Qakka v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/apache.org/qakka/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/apache.org/qakka/v1/openapi.yaml', output: '.', mode: 'server', schema: 'valibot' })
+export default defineConfig({
+  // Qakka v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/apache.org/qakka/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/apache.org/qakka/v1/openapi.yaml',
+  output: '.', mode: 'server', schema: 'valibot',
+})

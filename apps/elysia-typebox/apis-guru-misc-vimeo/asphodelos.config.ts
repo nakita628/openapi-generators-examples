@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Vimeo 3.4, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/vimeo.com/3.4/openapi.yaml
 export default defineConfig({
+  // Vimeo 3.4, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/vimeo.com/3.4/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/vimeo.com/3.4/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

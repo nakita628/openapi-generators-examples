@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Support for different security types 1.0.0, official OpenAPI spec:
-// https://github.com/readmeio/oas-examples/blob/060d4ffbbe63003f923c8cd7268ee39a495cf21f/3.1/yaml/security.yaml
 export default defineConfig({
+  // Support for different security types 1.0.0, official OpenAPI spec:
+  // https://github.com/readmeio/oas-examples/blob/060d4ffbbe63003f923c8cd7268ee39a495cf21f/3.1/yaml/security.yaml
   input: 'https://raw.githubusercontent.com/readmeio/oas-examples/main/3.1/yaml/security.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

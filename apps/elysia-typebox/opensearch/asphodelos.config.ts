@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// OpenSearch API Specification 0.3.0, official OpenAPI spec:
-// https://github.com/opensearch-project/opensearch-api-specification/releases/download/main-latest/opensearch-openapi.yaml
 export default defineConfig({
+  // OpenSearch API Specification 0.3.0, official OpenAPI spec:
+  // https://github.com/opensearch-project/opensearch-api-specification/releases/download/main-latest/opensearch-openapi.yaml
   input: 'https://github.com/opensearch-project/opensearch-api-specification/releases/download/main-latest/opensearch-openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

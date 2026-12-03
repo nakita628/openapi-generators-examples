@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Massive API 1.0.0, official OpenAPI spec:
-// https://api.polygon.io/openapi
 export default defineConfig({
+  // Massive API 1.0.0, official OpenAPI spec:
+  // https://api.polygon.io/openapi
   input: 'https://api.polygon.io/openapi',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

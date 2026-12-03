@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Proxy API 9.3.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/apideck.com/proxy/9.3.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/apideck.com/proxy/9.3.0/openapi.yaml', output: '.', mode: 'server', schema: 'arktype' })
+export default defineConfig({
+  // Proxy API 9.3.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/apideck.com/proxy/9.3.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/apideck.com/proxy/9.3.0/openapi.yaml',
+  output: '.', mode: 'server', schema: 'arktype',
+})

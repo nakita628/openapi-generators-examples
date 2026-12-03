@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Amazon EMR 2009-03-31, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/elasticmapreduce/2009-03-31/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/elasticmapreduce/2009-03-31/openapi.yaml', schema: 'typebox' })
+export default defineConfig({
+  // Amazon EMR 2009-03-31, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/elasticmapreduce/2009-03-31/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/elasticmapreduce/2009-03-31/openapi.yaml',
+  schema: 'typebox',
+})

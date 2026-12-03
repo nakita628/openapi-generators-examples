@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Netlify's API documentation 2.63.1, official OpenAPI spec:
-// https://open-api.netlify.com/openapi.json
-export default defineConfig({ input: 'https://open-api.netlify.com/openapi.json', schema: 'arktype' })
+export default defineConfig({
+  // Netlify's API documentation 2.63.1, official OpenAPI spec:
+  // https://open-api.netlify.com/openapi.json
+  input: 'https://open-api.netlify.com/openapi.json',
+  schema: 'arktype',
+})

@@ -1,5 +1,5 @@
 /**
- * Regenerates the apps from the OpenAPI documents recorded in openapi/sources.json.
+ * Regenerates the apps from the URL written in each config.
  *
  *   bun scripts/generate.ts                     every app, every spec
  *   bun scripts/generate.ts wakusei             the apps whose name starts with it
@@ -10,7 +10,7 @@
  * Each config's `input` is the document's URL: the generators fetch and bundle it (external
  * $refs included). wakusei and takibi-hono only accept a URL whose path ends in .yaml, .json
  * or .tsp, and openapi-to-trpc also accepts .yml; any other URL is fetched once into
- * openapi/.cache and those generators run from that file. The committed config keeps the URL.
+ * a temporary file and those generators run from that copy. The committed config keeps the URL.
  *
  * GEN_CONCURRENCY (default 4) is how many generations run at once. Empty handler stubs are
  * filled with a placeholder (see fillStubs). When a generator fails, the previous src/ is put
@@ -18,10 +18,11 @@
  */
 import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { apps, root, specs, type Generator } from './apps.ts'
+import { apps, renderConfig, root, sourceComment, specs, type Generator } from './apps.ts'
 import { flushResults, recordGeneration } from './results.ts'
-import { loadSources, type Source } from './sources.ts'
+import { loadSources } from './sources.ts'
 
 /** The body every empty handler stub gets. */
 const PLACEHOLDER = "{ throw new Error('Not implemented') }"
@@ -55,20 +56,8 @@ function fillStubs(src: string): number {
   return count
 }
 
-/** The config file: `input` and the options on one line, or one property per line. */
-function config(module: string, input: string, options: string | readonly string[], note: string): string {
-  const head = `import { defineConfig } from '${module}'\n\n${note}`
-  if (typeof options === 'string') {
-    return `${head}export default defineConfig({ input: '${input}'${options ? `, ${options}` : ''} })\n`
-  }
-  return `${head}export default defineConfig({\n${[`input: '${input}'`, ...options].map((p) => `  ${p},\n`).join('')}})\n`
-}
-
-function noteFor(source: Source | undefined, url: string): string {
-  const title = [source?.title, source?.version].filter(Boolean).join(' ')
-  const where = source?.pinned ?? url
-  const line = title ? `${title}, official OpenAPI spec:` : 'official OpenAPI spec:'
-  return `// ${line.replace(/\s+/g, ' ')}\n// ${where}\n`
+function noteFor(source: { title?: string; version?: string; pinned?: string; url: string } | undefined, url: string): string {
+  return sourceComment(source ?? { url })
 }
 
 /**
@@ -88,9 +77,9 @@ function acceptsUrl(generator: Generator, url: string): boolean {
   return extensions.some((ext) => path.endsWith(ext))
 }
 
-/** Fetch a document the config schema will not accept, as openapi/.cache/<spec>.<ext>. */
+/** Fetch a document the config schema will not accept. The committed config keeps the URL. */
 async function materialize(spec: string, url: string): Promise<string> {
-  const dir = join(root, 'openapi', '.cache')
+  const dir = join(tmpdir(), 'openapi-generators-examples')
   mkdirSync(dir, { recursive: true })
   const res = await fetch(url, { signal: AbortSignal.timeout(300_000) })
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`)
@@ -99,7 +88,7 @@ async function materialize(spec: string, url: string): Promise<string> {
   const ext = head.startsWith('{') || head.startsWith('[') ? 'json' : 'yaml'
   const file = join(dir, `${spec}.${ext}`)
   writeFileSync(file, bytes)
-  return `../../../openapi/.cache/${spec}.${ext}`
+  return file
 }
 
 function run(command: string, args: string[], cwd: string, timeout: number): Promise<{ status: number | null; signal: NodeJS.Signals | null; output: string; error?: Error }> {
@@ -144,7 +133,7 @@ for (const [name, app] of Object.entries(apps)) {
     mkdirSync(dir, { recursive: true })
     writeFileSync(
       join(dir, `${app.generator}.config.ts`),
-      config(app.configModule ?? app.generator, url, app.options, noteFor(sources[spec], url)),
+      renderConfig(name, url, noteFor(sources[spec], url)),
     )
     writeFileSync(
       join(dir, 'tsconfig.json'),
@@ -177,7 +166,7 @@ await pool(jobs, concurrency, async ({ name, spec, url }) => {
       console.log(`FAIL  ${name}/${spec}: ${reason}`)
       return
     }
-    writeFileSync(join(dir, '.generate.config.ts'), config(app.configModule ?? app.generator, local, app.options, noteFor(sources[spec], url)))
+    writeFileSync(join(dir, '.generate.config.ts'), renderConfig(name, local, noteFor(sources[spec], url)))
     args.push('-c', '.generate.config.ts')
   }
 

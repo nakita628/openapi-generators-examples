@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Amazon CodeGuru Reviewer 2019-09-19, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/codeguru-reviewer/2019-09-19/openapi.yaml
 export default defineConfig({
+  // Amazon CodeGuru Reviewer 2019-09-19, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/codeguru-reviewer/2019-09-19/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/codeguru-reviewer/2019-09-19/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

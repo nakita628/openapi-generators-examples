@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Account API 6, official OpenAPI spec:
-// https://github.com/Adyen/adyen-openapi/blob/7280e1fdc07c5a2464fe0b268f893df8afaa410c/json/AccountService-v6.json
 export default defineConfig({
+  // Account API 6, official OpenAPI spec:
+  // https://github.com/Adyen/adyen-openapi/blob/7280e1fdc07c5a2464fe0b268f893df8afaa410c/json/AccountService-v6.json
   input: 'https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/AccountService-v6.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

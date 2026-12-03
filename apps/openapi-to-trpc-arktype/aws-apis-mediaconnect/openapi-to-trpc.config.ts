@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// AWS MediaConnect 2018-11-14, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/mediaconnect/2018-11-14/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/mediaconnect/2018-11-14/openapi.yaml', schema: 'arktype' })
+export default defineConfig({
+  // AWS MediaConnect 2018-11-14, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/mediaconnect/2018-11-14/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/mediaconnect/2018-11-14/openapi.yaml',
+  schema: 'arktype',
+})

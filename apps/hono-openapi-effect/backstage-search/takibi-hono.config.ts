@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// search 1, official OpenAPI spec:
-// https://github.com/backstage/backstage/blob/4755167125b2bdd584e3e20012162469e64cfbda/plugins/search-backend/src/schema/openapi.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/backstage/backstage/master/plugins/search-backend/src/schema/openapi.yaml', schema: 'effect', openapi: true })
+export default defineConfig({
+  // search 1, official OpenAPI spec:
+  // https://github.com/backstage/backstage/blob/4755167125b2bdd584e3e20012162469e64cfbda/plugins/search-backend/src/schema/openapi.yaml
+  input: 'https://raw.githubusercontent.com/backstage/backstage/master/plugins/search-backend/src/schema/openapi.yaml',
+  schema: 'effect', openapi: true,
+})

@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// FusionAuth API 1.70.0, official OpenAPI spec:
-// https://github.com/FusionAuth/fusionauth-openapi/blob/f9889ee0457daa76749aff68213c23d6c18d1930/openapi.yaml
 export default defineConfig({
+  // FusionAuth API 1.70.0, official OpenAPI spec:
+  // https://github.com/FusionAuth/fusionauth-openapi/blob/f9889ee0457daa76749aff68213c23d6c18d1930/openapi.yaml
   input: 'https://raw.githubusercontent.com/FusionAuth/fusionauth-openapi/main/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

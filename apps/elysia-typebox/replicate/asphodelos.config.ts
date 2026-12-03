@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Replicate HTTP API 1.0.0-a1, official OpenAPI spec:
-// https://api.replicate.com/openapi.json
 export default defineConfig({
+  // Replicate HTTP API 1.0.0-a1, official OpenAPI spec:
+  // https://api.replicate.com/openapi.json
   input: 'https://api.replicate.com/openapi.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Public Api v2, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/combell.com/v2/openapi.yaml
 export default defineConfig({
+  // Public Api v2, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/combell.com/v2/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/combell.com/v2/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

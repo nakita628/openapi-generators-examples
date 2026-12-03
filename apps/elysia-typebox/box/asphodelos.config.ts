@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Box Platform API 2024.0, official OpenAPI spec:
-// https://github.com/box/box-openapi/blob/6bacaf55a34eee0000635ae3f03b02248f3cec58/openapi.json
 export default defineConfig({
+  // Box Platform API 2024.0, official OpenAPI spec:
+  // https://github.com/box/box-openapi/blob/6bacaf55a34eee0000635ae3f03b02248f3cec58/openapi.json
   input: 'https://raw.githubusercontent.com/box/box-openapi/main/openapi.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

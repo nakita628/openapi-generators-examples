@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// CS:GO v3 Stats 1.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/sportsdata.io/csgo-v3-stats/1.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/sportsdata.io/csgo-v3-stats/1.0/openapi.yaml', schema: 'zod' })
+export default defineConfig({
+  // CS:GO v3 Stats 1.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/sportsdata.io/csgo-v3-stats/1.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/sportsdata.io/csgo-v3-stats/1.0/openapi.yaml',
+  schema: 'zod',
+})

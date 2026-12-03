@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// MailboxValidator Disposable Email Checker 1.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/mailboxvalidator.com/disposable/1.0.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/mailboxvalidator.com/disposable/1.0.0/openapi.yaml', schema: 'zod' })
+export default defineConfig({
+  // MailboxValidator Disposable Email Checker 1.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/mailboxvalidator.com/disposable/1.0.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/mailboxvalidator.com/disposable/1.0.0/openapi.yaml',
+  schema: 'zod',
+})

@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Broker API 1.1.1, official OpenAPI spec:
-// https://docs.alpaca.markets/openapi/broker-api.json
 export default defineConfig({
+  // Broker API 1.1.1, official OpenAPI spec:
+  // https://docs.alpaca.markets/openapi/broker-api.json
   input: 'https://docs.alpaca.markets/openapi/broker-api.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

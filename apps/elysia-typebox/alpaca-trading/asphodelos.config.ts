@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Trading API 2.0.1, official OpenAPI spec:
-// https://docs.alpaca.markets/openapi/trading-api.json
 export default defineConfig({
+  // Trading API 2.0.1, official OpenAPI spec:
+  // https://docs.alpaca.markets/openapi/trading-api.json
   input: 'https://docs.alpaca.markets/openapi/trading-api.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

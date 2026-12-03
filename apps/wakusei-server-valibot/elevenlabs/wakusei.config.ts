@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// ElevenLabs API Documentation 1.0, official OpenAPI spec:
-// https://api.elevenlabs.io/openapi.json
-export default defineConfig({ input: 'https://api.elevenlabs.io/openapi.json', output: '.', mode: 'server', schema: 'valibot' })
+export default defineConfig({
+  // ElevenLabs API Documentation 1.0, official OpenAPI spec:
+  // https://api.elevenlabs.io/openapi.json
+  input: 'https://api.elevenlabs.io/openapi.json',
+  output: '.', mode: 'server', schema: 'valibot',
+})

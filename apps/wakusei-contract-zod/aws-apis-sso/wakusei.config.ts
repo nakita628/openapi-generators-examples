@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// AWS Single Sign-On 2019-06-10, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/sso/2019-06-10/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/sso/2019-06-10/openapi.yaml', output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' } })
+export default defineConfig({
+  // AWS Single Sign-On 2019-06-10, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/sso/2019-06-10/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/sso/2019-06-10/openapi.yaml',
+  output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' },
+})

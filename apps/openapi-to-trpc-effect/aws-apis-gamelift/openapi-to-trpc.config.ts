@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Amazon GameLift 2015-10-01, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/gamelift/2015-10-01/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/gamelift/2015-10-01/openapi.yaml', schema: 'effect' })
+export default defineConfig({
+  // Amazon GameLift 2015-10-01, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/gamelift/2015-10-01/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/gamelift/2015-10-01/openapi.yaml',
+  schema: 'effect',
+})

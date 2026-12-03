@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// sharebymail 0.0.1, official OpenAPI spec:
-// https://github.com/nextcloud/server/blob/8f0475f13a7cedd436314d93374b0b32a34de753/apps/sharebymail/openapi.json
-export default defineConfig({ input: 'https://raw.githubusercontent.com/nextcloud/server/master/apps/sharebymail/openapi.json', schema: 'valibot' })
+export default defineConfig({
+  // sharebymail 0.0.1, official OpenAPI spec:
+  // https://github.com/nextcloud/server/blob/8f0475f13a7cedd436314d93374b0b32a34de753/apps/sharebymail/openapi.json
+  input: 'https://raw.githubusercontent.com/nextcloud/server/master/apps/sharebymail/openapi.json',
+  schema: 'valibot',
+})

@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Bitbucket API 2.0, official OpenAPI spec:
-// https://developer.atlassian.com/cloud/bitbucket/swagger.v3.json
-export default defineConfig({ input: 'https://developer.atlassian.com/cloud/bitbucket/swagger.v3.json', output: '.', mode: 'server', schema: 'valibot' })
+export default defineConfig({
+  // Bitbucket API 2.0, official OpenAPI spec:
+  // https://developer.atlassian.com/cloud/bitbucket/swagger.v3.json
+  input: 'https://developer.atlassian.com/cloud/bitbucket/swagger.v3.json',
+  output: '.', mode: 'server', schema: 'valibot',
+})

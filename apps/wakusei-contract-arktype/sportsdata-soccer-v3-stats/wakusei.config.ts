@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Soccer v3 Stats 1.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/sportsdata.io/soccer-v3-stats/1.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/sportsdata.io/soccer-v3-stats/1.0/openapi.yaml', output: '.', mode: 'contract', schema: 'arktype', template: { output: 'src/handlers' } })
+export default defineConfig({
+  // Soccer v3 Stats 1.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/sportsdata.io/soccer-v3-stats/1.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/sportsdata.io/soccer-v3-stats/1.0/openapi.yaml',
+  output: '.', mode: 'contract', schema: 'arktype', template: { output: 'src/handlers' },
+})

@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// AWS Storage Gateway 2013-06-30, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/storagegateway/2013-06-30/openapi.yaml
 export default defineConfig({
+  // AWS Storage Gateway 2013-06-30, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/storagegateway/2013-06-30/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/storagegateway/2013-06-30/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

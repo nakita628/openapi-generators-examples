@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// AWSMarketplace Metering 2016-01-14, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/meteringmarketplace/2016-01-14/openapi.yaml
 export default defineConfig({
+  // AWSMarketplace Metering 2016-01-14, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/meteringmarketplace/2016-01-14/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/meteringmarketplace/2016-01-14/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

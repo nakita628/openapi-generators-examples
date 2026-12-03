@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Developer documentation 1.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/journy.io/1.0.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/journy.io/1.0.0/openapi.yaml', schema: 'zod' })
+export default defineConfig({
+  // Developer documentation 1.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/journy.io/1.0.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/journy.io/1.0.0/openapi.yaml',
+  schema: 'zod',
+})

@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// search 1, official OpenAPI spec:
-// https://github.com/backstage/backstage/blob/4755167125b2bdd584e3e20012162469e64cfbda/plugins/search-backend/src/schema/openapi.yaml
 export default defineConfig({
+  // search 1, official OpenAPI spec:
+  // https://github.com/backstage/backstage/blob/4755167125b2bdd584e3e20012162469e64cfbda/plugins/search-backend/src/schema/openapi.yaml
   input: 'https://raw.githubusercontent.com/backstage/backstage/master/plugins/search-backend/src/schema/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Growth Services v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/i-cue.solutions/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/i-cue.solutions/v1/openapi.yaml', schema: 'effect', openapi: true })
+export default defineConfig({
+  // Growth Services v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/i-cue.solutions/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/i-cue.solutions/v1/openapi.yaml',
+  schema: 'effect', openapi: true,
+})

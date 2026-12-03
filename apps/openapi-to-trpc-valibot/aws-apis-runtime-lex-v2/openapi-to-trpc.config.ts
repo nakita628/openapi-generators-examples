@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Amazon Lex Runtime V2 2020-08-07, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/runtime.lex.v2/2020-08-07/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/runtime.lex.v2/2020-08-07/openapi.yaml', schema: 'valibot' })
+export default defineConfig({
+  // Amazon Lex Runtime V2 2020-08-07, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/runtime.lex.v2/2020-08-07/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/runtime.lex.v2/2020-08-07/openapi.yaml',
+  schema: 'valibot',
+})

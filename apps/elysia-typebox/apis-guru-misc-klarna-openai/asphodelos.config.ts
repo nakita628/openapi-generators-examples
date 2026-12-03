@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Open AI Klarna product Api v0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/klarna.com/openai/v0/openapi.yaml
 export default defineConfig({
+  // Open AI Klarna product Api v0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/klarna.com/openai/v0/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/klarna.com/openai/v0/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

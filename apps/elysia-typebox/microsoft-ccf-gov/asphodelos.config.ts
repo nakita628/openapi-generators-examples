@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// CCF Governance 5.0.1, official OpenAPI spec:
-// https://github.com/microsoft/CCF/blob/5c17f9e1561819870da54ee2681c968e77a1d753/doc/schemas/gov_openapi.json
 export default defineConfig({
+  // CCF Governance 5.0.1, official OpenAPI spec:
+  // https://github.com/microsoft/CCF/blob/5c17f9e1561819870da54ee2681c968e77a1d753/doc/schemas/gov_openapi.json
   input: 'https://raw.githubusercontent.com/microsoft/CCF/main/doc/schemas/gov_openapi.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

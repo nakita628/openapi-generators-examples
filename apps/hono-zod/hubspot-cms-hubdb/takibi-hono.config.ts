@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Hubdb 2026-09, official OpenAPI spec:
-// https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/CMS/Hubdb/Rollouts/243927/2026-09/hubdb.json
-export default defineConfig({ input: 'https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CMS/Hubdb/Rollouts/243927/2026-09/hubdb.json', schema: 'zod' })
+export default defineConfig({
+  // Hubdb 2026-09, official OpenAPI spec:
+  // https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/CMS/Hubdb/Rollouts/243927/2026-09/hubdb.json
+  input: 'https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CMS/Hubdb/Rollouts/243927/2026-09/hubdb.json',
+  schema: 'zod',
+})

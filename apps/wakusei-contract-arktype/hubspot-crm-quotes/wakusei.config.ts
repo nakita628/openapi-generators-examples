@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Quotes 2026-09, official OpenAPI spec:
-// https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/CRM/Quotes/Rollouts/321895/2026-09/quotes.json
-export default defineConfig({ input: 'https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CRM/Quotes/Rollouts/321895/2026-09/quotes.json', output: '.', mode: 'contract', schema: 'arktype', template: { output: 'src/handlers' } })
+export default defineConfig({
+  // Quotes 2026-09, official OpenAPI spec:
+  // https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/CRM/Quotes/Rollouts/321895/2026-09/quotes.json
+  input: 'https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CRM/Quotes/Rollouts/321895/2026-09/quotes.json',
+  output: '.', mode: 'contract', schema: 'arktype', template: { output: 'src/handlers' },
+})

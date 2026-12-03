@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Task Execution Service 1.1.0, official OpenAPI spec:
-// https://github.com/ga4gh/task-execution-schemas/blob/8c57e049b0bbd08aab44871cf008897ce755c736/openapi/task_execution_service.openapi.yaml
 export default defineConfig({
+  // Task Execution Service 1.1.0, official OpenAPI spec:
+  // https://github.com/ga4gh/task-execution-schemas/blob/8c57e049b0bbd08aab44871cf008897ce755c736/openapi/task_execution_service.openapi.yaml
   input: 'https://raw.githubusercontent.com/ga4gh/task-execution-schemas/develop/openapi/task_execution_service.openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

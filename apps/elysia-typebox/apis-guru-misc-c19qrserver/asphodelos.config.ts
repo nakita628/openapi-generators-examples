@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// API for the COVID-19 Tracking QR Code Signin Server. 1.1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/c19qrserver.local/1.1/openapi.yaml
 export default defineConfig({
+  // API for the COVID-19 Tracking QR Code Signin Server. 1.1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/c19qrserver.local/1.1/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/c19qrserver.local/1.1/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

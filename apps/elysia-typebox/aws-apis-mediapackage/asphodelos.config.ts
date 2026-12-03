@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// AWS Elemental MediaPackage 2017-10-12, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/mediapackage/2017-10-12/openapi.yaml
 export default defineConfig({
+  // AWS Elemental MediaPackage 2017-10-12, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/mediapackage/2017-10-12/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/mediapackage/2017-10-12/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

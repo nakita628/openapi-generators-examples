@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// AdSense Management API v1.4, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/adsense/v1.4/openapi.yaml
 export default defineConfig({
+  // AdSense Management API v1.4, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/adsense/v1.4/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/googleapis.com/adsense/v1.4/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

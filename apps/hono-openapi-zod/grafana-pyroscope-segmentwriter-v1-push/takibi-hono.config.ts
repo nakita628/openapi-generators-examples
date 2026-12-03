@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// segmentwriter.v1 v1.0.0, official OpenAPI spec:
-// https://github.com/grafana/pyroscope/blob/1ce8b018085fa1d5d4294ff518618abc3f7cf4c3/api/connect-openapi/gen/segmentwriter/v1/push.openapi.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/grafana/pyroscope/main/api/connect-openapi/gen/segmentwriter/v1/push.openapi.yaml', schema: 'zod', openapi: true })
+export default defineConfig({
+  // segmentwriter.v1 v1.0.0, official OpenAPI spec:
+  // https://github.com/grafana/pyroscope/blob/1ce8b018085fa1d5d4294ff518618abc3f7cf4c3/api/connect-openapi/gen/segmentwriter/v1/push.openapi.yaml
+  input: 'https://raw.githubusercontent.com/grafana/pyroscope/main/api/connect-openapi/gen/segmentwriter/v1/push.openapi.yaml',
+  schema: 'zod', openapi: true,
+})

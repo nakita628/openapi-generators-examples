@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Tailscale API v2, official OpenAPI spec:
-// https://api.tailscale.com/api/v2?outputOpenapiSchema=true
 export default defineConfig({
+  // Tailscale API v2, official OpenAPI spec:
+  // https://api.tailscale.com/api/v2?outputOpenapiSchema=true
   input: 'https://api.tailscale.com/api/v2?outputOpenapiSchema=true',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

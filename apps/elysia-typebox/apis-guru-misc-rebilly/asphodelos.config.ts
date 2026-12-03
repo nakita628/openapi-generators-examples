@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Rebilly REST API 2.1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/rebilly.com/2.1/openapi.yaml
 export default defineConfig({
+  // Rebilly REST API 2.1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/rebilly.com/2.1/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/rebilly.com/2.1/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

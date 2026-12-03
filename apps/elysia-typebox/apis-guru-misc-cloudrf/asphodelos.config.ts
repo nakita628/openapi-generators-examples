@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Cloud-RF API 2.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/cloudrf.com/2.0.0/openapi.yaml
 export default defineConfig({
+  // Cloud-RF API 2.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/cloudrf.com/2.0.0/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/cloudrf.com/2.0.0/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

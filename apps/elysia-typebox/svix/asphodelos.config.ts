@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Svix API 1.1.1, official OpenAPI spec:
-// https://github.com/svix/svix-webhooks/blob/0f5365b17a9f090f5dfe76dacf2f53d83366dc59/server/openapi.json
 export default defineConfig({
+  // Svix API 1.1.1, official OpenAPI spec:
+  // https://github.com/svix/svix-webhooks/blob/0f5365b17a9f090f5dfe76dacf2f53d83366dc59/server/openapi.json
   input: 'https://raw.githubusercontent.com/svix/svix-webhooks/main/server/openapi.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

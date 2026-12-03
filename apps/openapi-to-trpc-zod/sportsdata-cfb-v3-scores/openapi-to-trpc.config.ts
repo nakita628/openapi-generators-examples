@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// CFB v3 Scores 1.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/sportsdata.io/cfb-v3-scores/1.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/sportsdata.io/cfb-v3-scores/1.0/openapi.yaml', schema: 'zod' })
+export default defineConfig({
+  // CFB v3 Scores 1.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/sportsdata.io/cfb-v3-scores/1.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/sportsdata.io/cfb-v3-scores/1.0/openapi.yaml',
+  schema: 'zod',
+})

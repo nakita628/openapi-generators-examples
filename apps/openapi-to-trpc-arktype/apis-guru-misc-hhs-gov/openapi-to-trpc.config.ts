@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// HHS Media Services API 2, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/hhs.gov/2/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/hhs.gov/2/openapi.yaml', schema: 'arktype' })
+export default defineConfig({
+  // HHS Media Services API 2, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/hhs.gov/2/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/hhs.gov/2/openapi.yaml',
+  schema: 'arktype',
+})

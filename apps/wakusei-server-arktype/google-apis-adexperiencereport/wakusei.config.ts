@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Ad Experience Report API v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/adexperiencereport/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/adexperiencereport/v1/openapi.yaml', output: '.', mode: 'server', schema: 'arktype' })
+export default defineConfig({
+  // Ad Experience Report API v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/adexperiencereport/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/adexperiencereport/v1/openapi.yaml',
+  output: '.', mode: 'server', schema: 'arktype',
+})

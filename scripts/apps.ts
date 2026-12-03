@@ -94,12 +94,38 @@ export const apps: Record<string, App> = {
 }
 
 /**
- * The documents in openapi/sources.json, keyed by name. The value is the URL the generators
- * read; the document itself is not stored in the repository.
+ * The documents, keyed by name. The value is the URL written in each app's config. Read from the
+ * fingerprint stored beside the typecheck results, which is filled from those configs.
  */
 export function specs(): Record<string, string> {
-  const path = join(root, 'openapi', 'sources.json')
+  const path = join(root, 'docs', 'results.json')
   if (!existsSync(path)) return {}
-  const sources = JSON.parse(readFileSync(path, 'utf8')) as Record<string, { url: string }>
-  return Object.fromEntries(Object.keys(sources).sort().map((name) => [name, sources[name].url]))
+  const results = JSON.parse(readFileSync(path, 'utf8')) as Record<string, { source?: { url?: string } }>
+  return Object.fromEntries(
+    Object.entries(results)
+      .filter((entry): entry is [string, { source: { url: string } }] => Boolean(entry[1]?.source?.url))
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([name, by]) => [name, by.source.url]),
+  )
+}
+
+/** Comment inside defineConfig, in the same shape as hono-takibi-examples. */
+export function sourceComment(source: { title?: string; version?: string; pinned?: string; url: string }): string {
+  const title = [source.title, source.version].filter(Boolean).join(' ')
+  const where = source.pinned ?? source.url
+  const line = title ? `${title}, official OpenAPI spec:` : 'official OpenAPI spec:'
+  return `  // ${line.replace(/\s+/g, ' ')}\n  // ${where}\n`
+}
+
+/** The config file: the document URL is `input`, with the pinned commit in the comment above it. */
+export function renderConfig(name: string, url: string, comment: string): string {
+  const app = apps[name]
+  if (!app) throw new Error(`unknown app ${name}`)
+  const module = app.configModule ?? app.generator
+  const note = comment.endsWith('\n') ? comment : `${comment}\n`
+  const head = `import { defineConfig } from '${module}'\n\nexport default defineConfig({\n${note}`
+  if (typeof app.options === 'string') {
+    return `${head}  input: '${url}'${app.options ? `,\n  ${app.options}` : ''},\n})\n`
+  }
+  return `${head}${[`input: '${url}'`, ...app.options].map((p) => `  ${p},\n`).join('')}})\n`
 }

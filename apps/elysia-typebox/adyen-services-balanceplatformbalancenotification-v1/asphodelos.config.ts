@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Balance webhook 1, official OpenAPI spec:
-// https://github.com/Adyen/adyen-openapi/blob/7280e1fdc07c5a2464fe0b268f893df8afaa410c/json/BalancePlatformBalanceNotification-v1.json
 export default defineConfig({
+  // Balance webhook 1, official OpenAPI spec:
+  // https://github.com/Adyen/adyen-openapi/blob/7280e1fdc07c5a2464fe0b268f893df8afaa410c/json/BalancePlatformBalanceNotification-v1.json
   input: 'https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/BalancePlatformBalanceNotification-v1.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

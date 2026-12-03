@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Support API 2.0.0, official OpenAPI spec:
-// https://developer.zendesk.com/zendesk/oas.yaml
 export default defineConfig({
+  // Support API 2.0.0, official OpenAPI spec:
+  // https://developer.zendesk.com/zendesk/oas.yaml
   input: 'https://developer.zendesk.com/zendesk/oas.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

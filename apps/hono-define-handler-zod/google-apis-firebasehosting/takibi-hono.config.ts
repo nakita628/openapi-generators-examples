@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Firebase Hosting API v1beta1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/firebasehosting/v1beta1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/firebasehosting/v1beta1/openapi.yaml', schema: 'zod', defineHandler: { output: 'src/routes.ts', template: true } })
+export default defineConfig({
+  // Firebase Hosting API v1beta1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/firebasehosting/v1beta1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/firebasehosting/v1beta1/openapi.yaml',
+  schema: 'zod', defineHandler: { output: 'src/routes.ts', template: true },
+})

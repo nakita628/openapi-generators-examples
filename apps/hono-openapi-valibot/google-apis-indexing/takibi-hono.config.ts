@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Indexing API v3, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/indexing/v3/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/indexing/v3/openapi.yaml', schema: 'valibot', openapi: true })
+export default defineConfig({
+  // Indexing API v3, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/indexing/v3/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/indexing/v3/openapi.yaml',
+  schema: 'valibot', openapi: true,
+})

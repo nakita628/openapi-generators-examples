@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Drive Labels API v2beta, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/drivelabels/v2beta/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/drivelabels/v2beta/openapi.yaml', output: '.', mode: 'server', schema: 'valibot' })
+export default defineConfig({
+  // Drive Labels API v2beta, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/drivelabels/v2beta/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/drivelabels/v2beta/openapi.yaml',
+  output: '.', mode: 'server', schema: 'valibot',
+})

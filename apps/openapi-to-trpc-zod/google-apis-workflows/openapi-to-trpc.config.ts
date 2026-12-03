@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Workflows API v1beta, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/workflows/v1beta/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/workflows/v1beta/openapi.yaml', schema: 'zod' })
+export default defineConfig({
+  // Workflows API v1beta, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/workflows/v1beta/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/workflows/v1beta/openapi.yaml',
+  schema: 'zod',
+})

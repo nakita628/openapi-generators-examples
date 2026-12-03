@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Text Embeddings Inference 1.10.0, official OpenAPI spec:
-// https://github.com/huggingface/text-embeddings-inference/blob/96053ddb5bb25d48283d0593597cf3b4a12e7bc5/docs/openapi.json
 export default defineConfig({
+  // Text Embeddings Inference 1.10.0, official OpenAPI spec:
+  // https://github.com/huggingface/text-embeddings-inference/blob/96053ddb5bb25d48283d0593597cf3b4a12e7bc5/docs/openapi.json
   input: 'https://raw.githubusercontent.com/huggingface/text-embeddings-inference/main/docs/openapi.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

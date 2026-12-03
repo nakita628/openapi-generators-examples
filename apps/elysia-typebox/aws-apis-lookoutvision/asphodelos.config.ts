@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Amazon Lookout for Vision 2020-11-20, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/lookoutvision/2020-11-20/openapi.yaml
 export default defineConfig({
+  // Amazon Lookout for Vision 2020-11-20, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/lookoutvision/2020-11-20/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/lookoutvision/2020-11-20/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

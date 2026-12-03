@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Amazon Neptune 2014-10-31, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/neptune/2014-10-31/openapi.yaml
 export default defineConfig({
+  // Amazon Neptune 2014-10-31, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/neptune/2014-10-31/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/neptune/2014-10-31/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

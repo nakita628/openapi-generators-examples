@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// AWS Performance Insights 2018-02-27, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/pi/2018-02-27/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/pi/2018-02-27/openapi.yaml', schema: 'effect', openapi: true })
+export default defineConfig({
+  // AWS Performance Insights 2018-02-27, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/pi/2018-02-27/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/pi/2018-02-27/openapi.yaml',
+  schema: 'effect', openapi: true,
+})

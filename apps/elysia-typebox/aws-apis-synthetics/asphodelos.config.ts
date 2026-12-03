@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Synthetics 2017-10-11, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/synthetics/2017-10-11/openapi.yaml
 export default defineConfig({
+  // Synthetics 2017-10-11, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/synthetics/2017-10-11/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/synthetics/2017-10-11/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

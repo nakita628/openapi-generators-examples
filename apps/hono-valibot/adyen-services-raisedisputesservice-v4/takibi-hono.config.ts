@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Raise disputes API 4, official OpenAPI spec:
-// https://github.com/Adyen/adyen-openapi/blob/7280e1fdc07c5a2464fe0b268f893df8afaa410c/json/RaiseDisputesService-v4.json
-export default defineConfig({ input: 'https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/RaiseDisputesService-v4.json', schema: 'valibot' })
+export default defineConfig({
+  // Raise disputes API 4, official OpenAPI spec:
+  // https://github.com/Adyen/adyen-openapi/blob/7280e1fdc07c5a2464fe0b268f893df8afaa410c/json/RaiseDisputesService-v4.json
+  input: 'https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/RaiseDisputesService-v4.json',
+  schema: 'valibot',
+})

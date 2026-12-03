@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// systemtags 0.0.1, official OpenAPI spec:
-// https://github.com/nextcloud/server/blob/8f0475f13a7cedd436314d93374b0b32a34de753/apps/systemtags/openapi.json
 export default defineConfig({
+  // systemtags 0.0.1, official OpenAPI spec:
+  // https://github.com/nextcloud/server/blob/8f0475f13a7cedd436314d93374b0b32a34de753/apps/systemtags/openapi.json
   input: 'https://raw.githubusercontent.com/nextcloud/server/master/apps/systemtags/openapi.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

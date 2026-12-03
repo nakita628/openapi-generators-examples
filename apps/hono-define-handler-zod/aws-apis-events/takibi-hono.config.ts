@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Amazon CloudWatch Events 2015-10-07, official OpenAPI spec:
-// https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/amazonaws.com/events/2015-10-07/openapi.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/amazonaws.com/events/2015-10-07/openapi.yaml', schema: 'zod', defineHandler: { output: 'src/routes.ts', template: true } })
+export default defineConfig({
+  // Amazon CloudWatch Events 2015-10-07, official OpenAPI spec:
+  // https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/amazonaws.com/events/2015-10-07/openapi.yaml
+  input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/amazonaws.com/events/2015-10-07/openapi.yaml',
+  schema: 'zod', defineHandler: { output: 'src/routes.ts', template: true },
+})

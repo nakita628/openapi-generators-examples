@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// AWS Config 2014-11-12, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/config/2014-11-12/openapi.yaml
 export default defineConfig({
+  // AWS Config 2014-11-12, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/config/2014-11-12/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/config/2014-11-12/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

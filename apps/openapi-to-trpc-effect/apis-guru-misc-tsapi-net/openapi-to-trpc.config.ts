@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// TSAPI v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/tsapi.net/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/tsapi.net/v1/openapi.yaml', schema: 'effect' })
+export default defineConfig({
+  // TSAPI v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/tsapi.net/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/tsapi.net/v1/openapi.yaml',
+  schema: 'effect',
+})

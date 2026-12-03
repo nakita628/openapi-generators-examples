@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Amazon AppIntegrations Service 2020-07-29, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/appintegrations/2020-07-29/openapi.yaml
 export default defineConfig({
+  // Amazon AppIntegrations Service 2020-07-29, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/appintegrations/2020-07-29/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/appintegrations/2020-07-29/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

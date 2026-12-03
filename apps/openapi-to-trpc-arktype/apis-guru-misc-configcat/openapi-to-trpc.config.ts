@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// ConfigCat Public Management API v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/configcat.com/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/configcat.com/v1/openapi.yaml', schema: 'arktype' })
+export default defineConfig({
+  // ConfigCat Public Management API v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/configcat.com/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/configcat.com/v1/openapi.yaml',
+  schema: 'arktype',
+})

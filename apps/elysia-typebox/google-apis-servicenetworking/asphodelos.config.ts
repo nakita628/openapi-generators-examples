@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Service Networking API v1beta, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/servicenetworking/v1beta/openapi.yaml
 export default defineConfig({
+  // Service Networking API v1beta, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/servicenetworking/v1beta/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/googleapis.com/servicenetworking/v1beta/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// CBB v3 Scores 1.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/sportsdata.io/cbb-v3-scores/1.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/sportsdata.io/cbb-v3-scores/1.0/openapi.yaml', output: '.', mode: 'server', schema: 'zod' })
+export default defineConfig({
+  // CBB v3 Scores 1.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/sportsdata.io/cbb-v3-scores/1.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/sportsdata.io/cbb-v3-scores/1.0/openapi.yaml',
+  output: '.', mode: 'server', schema: 'zod',
+})

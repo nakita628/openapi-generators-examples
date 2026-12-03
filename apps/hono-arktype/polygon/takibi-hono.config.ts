@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Massive API 1.0.0, official OpenAPI spec:
-// https://api.polygon.io/openapi
-export default defineConfig({ input: 'https://api.polygon.io/openapi', schema: 'arktype' })
+export default defineConfig({
+  // Massive API 1.0.0, official OpenAPI spec:
+  // https://api.polygon.io/openapi
+  input: 'https://api.polygon.io/openapi',
+  schema: 'arktype',
+})

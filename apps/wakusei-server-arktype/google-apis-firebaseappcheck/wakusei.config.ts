@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Firebase App Check API v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/firebaseappcheck/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/firebaseappcheck/v1/openapi.yaml', output: '.', mode: 'server', schema: 'arktype' })
+export default defineConfig({
+  // Firebase App Check API v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/firebaseappcheck/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/firebaseappcheck/v1/openapi.yaml',
+  output: '.', mode: 'server', schema: 'arktype',
+})

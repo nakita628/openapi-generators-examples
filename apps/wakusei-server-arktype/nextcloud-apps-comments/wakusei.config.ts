@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// comments 0.0.1, official OpenAPI spec:
-// https://github.com/nextcloud/server/blob/8f0475f13a7cedd436314d93374b0b32a34de753/apps/comments/openapi.json
-export default defineConfig({ input: 'https://raw.githubusercontent.com/nextcloud/server/master/apps/comments/openapi.json', output: '.', mode: 'server', schema: 'arktype' })
+export default defineConfig({
+  // comments 0.0.1, official OpenAPI spec:
+  // https://github.com/nextcloud/server/blob/8f0475f13a7cedd436314d93374b0b32a34de753/apps/comments/openapi.json
+  input: 'https://raw.githubusercontent.com/nextcloud/server/master/apps/comments/openapi.json',
+  output: '.', mode: 'server', schema: 'arktype',
+})

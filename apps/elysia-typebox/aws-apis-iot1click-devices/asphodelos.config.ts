@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// AWS IoT 1-Click Devices Service 2018-05-14, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/iot1click-devices/2018-05-14/openapi.yaml
 export default defineConfig({
+  // AWS IoT 1-Click Devices Service 2018-05-14, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/iot1click-devices/2018-05-14/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/iot1click-devices/2018-05-14/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Open Data API v1.3, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/openbanking.org.uk/v1.3/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/openbanking.org.uk/v1.3/openapi.yaml', schema: 'effect', openapi: true })
+export default defineConfig({
+  // Open Data API v1.3, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/openbanking.org.uk/v1.3/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/openbanking.org.uk/v1.3/openapi.yaml',
+  schema: 'effect', openapi: true,
+})

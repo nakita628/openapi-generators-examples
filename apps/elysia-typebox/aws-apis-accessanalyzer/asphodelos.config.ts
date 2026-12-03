@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Access Analyzer 2019-11-01, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/accessanalyzer/2019-11-01/openapi.yaml
 export default defineConfig({
+  // Access Analyzer 2019-11-01, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/accessanalyzer/2019-11-01/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/amazonaws.com/accessanalyzer/2019-11-01/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

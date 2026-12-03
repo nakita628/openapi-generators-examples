@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// The Confluence Cloud REST API 1.0.0, official OpenAPI spec:
-// https://developer.atlassian.com/cloud/confluence/swagger.v3.json
 export default defineConfig({
+  // The Confluence Cloud REST API 1.0.0, official OpenAPI spec:
+  // https://developer.atlassian.com/cloud/confluence/swagger.v3.json
   input: 'https://developer.atlassian.com/cloud/confluence/swagger.v3.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

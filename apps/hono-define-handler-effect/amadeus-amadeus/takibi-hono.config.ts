@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Flight Offers Search 2.2.0, official OpenAPI spec:
-// https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/amadeus.com/2.2.0/openapi.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/amadeus.com/2.2.0/openapi.yaml', schema: 'effect', defineHandler: { output: 'src/routes.ts', template: true } })
+export default defineConfig({
+  // Flight Offers Search 2.2.0, official OpenAPI spec:
+  // https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/amadeus.com/2.2.0/openapi.yaml
+  input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/amadeus.com/2.2.0/openapi.yaml',
+  schema: 'effect', defineHandler: { output: 'src/routes.ts', template: true },
+})

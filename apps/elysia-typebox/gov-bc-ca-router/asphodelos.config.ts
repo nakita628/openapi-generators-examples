@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// BC Route Planner REST API 2.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/gov.bc.ca/router/2.0.0/openapi.yaml
 export default defineConfig({
+  // BC Route Planner REST API 2.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/gov.bc.ca/router/2.0.0/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/gov.bc.ca/router/2.0.0/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

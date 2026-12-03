@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Labs64 NetLicensing RESTful API Test Center 2.x, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/netlicensing.io/2.x/openapi.yaml
 export default defineConfig({
+  // Labs64 NetLicensing RESTful API Test Center 2.x, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/netlicensing.io/2.x/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/netlicensing.io/2.x/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

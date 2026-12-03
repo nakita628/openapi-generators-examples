@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Aiven API Documentation v1, official OpenAPI spec:
-// https://api.aiven.io/doc/openapi.json
 export default defineConfig({
+  // Aiven API Documentation v1, official OpenAPI spec:
+  // https://api.aiven.io/doc/openapi.json
   input: 'https://api.aiven.io/doc/openapi.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Stripe API 2026-09-30.endive, official OpenAPI spec:
-// https://github.com/stripe/openapi/blob/5237fa08d785bc435df80fe40c2416e2848e49b7/openapi/spec3.json
-export default defineConfig({ input: 'https://raw.githubusercontent.com/stripe/openapi/master/openapi/spec3.json', output: '.', mode: 'server', schema: 'valibot' })
+export default defineConfig({
+  // Stripe API 2026-09-30.endive, official OpenAPI spec:
+  // https://github.com/stripe/openapi/blob/5237fa08d785bc435df80fe40c2416e2848e49b7/openapi/spec3.json
+  input: 'https://raw.githubusercontent.com/stripe/openapi/master/openapi/spec3.json',
+  output: '.', mode: 'server', schema: 'valibot',
+})

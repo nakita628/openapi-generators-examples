@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Gateway 0.5, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/ndhm.gov.in/ndhm-gateway/0.5/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/ndhm.gov.in/ndhm-gateway/0.5/openapi.yaml', output: '.', mode: 'contract', schema: 'arktype', template: { output: 'src/handlers' } })
+export default defineConfig({
+  // Gateway 0.5, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/ndhm.gov.in/ndhm-gateway/0.5/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/ndhm.gov.in/ndhm-gateway/0.5/openapi.yaml',
+  output: '.', mode: 'contract', schema: 'arktype', template: { output: 'src/handlers' },
+})

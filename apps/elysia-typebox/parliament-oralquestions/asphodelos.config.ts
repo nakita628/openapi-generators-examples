@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// House of Commons Oral and Written Questions API v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/parliament.uk/oralquestions/v1/openapi.yaml
 export default defineConfig({
+  // House of Commons Oral and Written Questions API v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/parliament.uk/oralquestions/v1/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/parliament.uk/oralquestions/v1/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

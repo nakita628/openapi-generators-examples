@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Personnel Data 1.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/personio.de/personnel/1.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/personio.de/personnel/1.0/openapi.yaml', output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' } })
+export default defineConfig({
+  // Personnel Data 1.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/personio.de/personnel/1.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/personio.de/personnel/1.0/openapi.yaml',
+  output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' },
+})

@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// X API v2 2.175, official OpenAPI spec:
-// https://api.twitter.com/2/openapi.json
 export default defineConfig({
+  // X API v2 2.175, official OpenAPI spec:
+  // https://api.twitter.com/2/openapi.json
   input: 'https://api.twitter.com/2/openapi.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

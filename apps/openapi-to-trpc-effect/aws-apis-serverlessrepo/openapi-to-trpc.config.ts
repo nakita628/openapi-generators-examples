@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// AWSServerlessApplicationRepository 2017-09-08, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/serverlessrepo/2017-09-08/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/serverlessrepo/2017-09-08/openapi.yaml', schema: 'effect' })
+export default defineConfig({
+  // AWSServerlessApplicationRepository 2017-09-08, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/serverlessrepo/2017-09-08/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/serverlessrepo/2017-09-08/openapi.yaml',
+  schema: 'effect',
+})

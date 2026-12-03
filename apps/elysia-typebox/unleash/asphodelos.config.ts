@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Unleash API 8.3.1, official OpenAPI spec:
-// https://app.getunleash.io/demo/docs/openapi.json
 export default defineConfig({
+  // Unleash API 8.3.1, official OpenAPI spec:
+  // https://app.getunleash.io/demo/docs/openapi.json
   input: 'https://app.getunleash.io/demo/docs/openapi.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Service Networking API v1beta, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/servicenetworking/v1beta/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/servicenetworking/v1beta/openapi.yaml', output: '.', mode: 'server', schema: 'valibot' })
+export default defineConfig({
+  // Service Networking API v1beta, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/servicenetworking/v1beta/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/servicenetworking/v1beta/openapi.yaml',
+  output: '.', mode: 'server', schema: 'valibot',
+})

@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Webhook API 9.3.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/apideck.com/webhook/9.3.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/apideck.com/webhook/9.3.0/openapi.yaml', schema: 'effect' })
+export default defineConfig({
+  // Webhook API 9.3.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/apideck.com/webhook/9.3.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/apideck.com/webhook/9.3.0/openapi.yaml',
+  schema: 'effect',
+})

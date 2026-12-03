@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Stellastra 1.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/stellastra.com/1.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/stellastra.com/1.0/openapi.yaml', schema: 'zod', openapi: true })
+export default defineConfig({
+  // Stellastra 1.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/stellastra.com/1.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/stellastra.com/1.0/openapi.yaml',
+  schema: 'zod', openapi: true,
+})

@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Replicate HTTP API 1.0.0-a1, official OpenAPI spec:
-// https://api.replicate.com/openapi.json
-export default defineConfig({ input: 'https://api.replicate.com/openapi.json', schema: 'effect' })
+export default defineConfig({
+  // Replicate HTTP API 1.0.0-a1, official OpenAPI spec:
+  // https://api.replicate.com/openapi.json
+  input: 'https://api.replicate.com/openapi.json',
+  schema: 'effect',
+})

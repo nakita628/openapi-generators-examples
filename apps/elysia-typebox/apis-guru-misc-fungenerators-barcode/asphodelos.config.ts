@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Barcode API 1.5, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/fungenerators.com/barcode/1.5/openapi.yaml
 export default defineConfig({
+  // Barcode API 1.5, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/fungenerators.com/barcode/1.5/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/fungenerators.com/barcode/1.5/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

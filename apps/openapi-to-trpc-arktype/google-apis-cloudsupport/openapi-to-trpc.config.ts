@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Google Cloud Support API v2beta, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/cloudsupport/v2beta/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/cloudsupport/v2beta/openapi.yaml', schema: 'arktype' })
+export default defineConfig({
+  // Google Cloud Support API v2beta, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/cloudsupport/v2beta/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/cloudsupport/v2beta/openapi.yaml',
+  schema: 'arktype',
+})

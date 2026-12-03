@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Cloud OS Login API v1beta, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/oslogin/v1beta/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/oslogin/v1beta/openapi.yaml', schema: 'typebox', openapi: true })
+export default defineConfig({
+  // Cloud OS Login API v1beta, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/oslogin/v1beta/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/oslogin/v1beta/openapi.yaml',
+  schema: 'typebox', openapi: true,
+})

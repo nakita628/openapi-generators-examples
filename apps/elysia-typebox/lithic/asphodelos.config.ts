@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Lithic Developer API 1.0.0, official OpenAPI spec:
-// https://github.com/lithic-com/lithic-openapi/blob/c2243912e9b99f2fb94c194ca4fb426d40b4f582/lithic-openapi.yml
 export default defineConfig({
+  // Lithic Developer API 1.0.0, official OpenAPI spec:
+  // https://github.com/lithic-com/lithic-openapi/blob/c2243912e9b99f2fb94c194ca4fb426d40b4f582/lithic-openapi.yml
   input: 'https://raw.githubusercontent.com/lithic-com/lithic-openapi/main/lithic-openapi.yml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

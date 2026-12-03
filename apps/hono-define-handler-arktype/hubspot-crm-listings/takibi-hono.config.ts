@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// CRM Listings 2026-09, official OpenAPI spec:
-// https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/CRM/Listings/Rollouts/321895/2026-09/listings.json
-export default defineConfig({ input: 'https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CRM/Listings/Rollouts/321895/2026-09/listings.json', schema: 'arktype', defineHandler: { output: 'src/routes.ts', template: true } })
+export default defineConfig({
+  // CRM Listings 2026-09, official OpenAPI spec:
+  // https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/CRM/Listings/Rollouts/321895/2026-09/listings.json
+  input: 'https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CRM/Listings/Rollouts/321895/2026-09/listings.json',
+  schema: 'arktype', defineHandler: { output: 'src/routes.ts', template: true },
+})

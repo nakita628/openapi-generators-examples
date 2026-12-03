@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// University Of Delhi 3.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/apisetu.gov.in/duexam/3.0.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/duexam/3.0.0/openapi.yaml', schema: 'arktype', openapi: true })
+export default defineConfig({
+  // University Of Delhi 3.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/apisetu.gov.in/duexam/3.0.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/duexam/3.0.0/openapi.yaml',
+  schema: 'arktype', openapi: true,
+})

@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Superset v1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/superset.apache.local/superset/v1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/superset.apache.local/superset/v1/openapi.yaml', output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' } })
+export default defineConfig({
+  // Superset v1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/superset.apache.local/superset/v1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/superset.apache.local/superset/v1/openapi.yaml',
+  output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' },
+})

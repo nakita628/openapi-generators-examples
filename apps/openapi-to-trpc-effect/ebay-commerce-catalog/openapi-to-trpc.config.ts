@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Catalog API v1_beta.5.0, official OpenAPI spec:
-// https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/ebay.com/commerce-catalog/v1_beta.5.0/openapi.yaml
-export default defineConfig({ input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/ebay.com/commerce-catalog/v1_beta.5.0/openapi.yaml', schema: 'effect' })
+export default defineConfig({
+  // Catalog API v1_beta.5.0, official OpenAPI spec:
+  // https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/ebay.com/commerce-catalog/v1_beta.5.0/openapi.yaml
+  input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/ebay.com/commerce-catalog/v1_beta.5.0/openapi.yaml',
+  schema: 'effect',
+})

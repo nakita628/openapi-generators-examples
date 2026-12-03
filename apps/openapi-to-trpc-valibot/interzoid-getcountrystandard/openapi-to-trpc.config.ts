@@ -1,5 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-// Interzoid Country Data Standardization API 1.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/interzoid.com/getcountrystandard/1.0.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/interzoid.com/getcountrystandard/1.0.0/openapi.yaml', schema: 'valibot' })
+export default defineConfig({
+  // Interzoid Country Data Standardization API 1.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/interzoid.com/getcountrystandard/1.0.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/interzoid.com/getcountrystandard/1.0.0/openapi.yaml',
+  schema: 'valibot',
+})

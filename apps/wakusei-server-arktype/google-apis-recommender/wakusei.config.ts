@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Recommender API v1beta1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/recommender/v1beta1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/recommender/v1beta1/openapi.yaml', output: '.', mode: 'server', schema: 'arktype' })
+export default defineConfig({
+  // Recommender API v1beta1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/recommender/v1beta1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/recommender/v1beta1/openapi.yaml',
+  output: '.', mode: 'server', schema: 'arktype',
+})

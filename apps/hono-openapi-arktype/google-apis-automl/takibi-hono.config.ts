@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Cloud AutoML API v1beta1, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/automl/v1beta1/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/automl/v1beta1/openapi.yaml', schema: 'arktype', openapi: true })
+export default defineConfig({
+  // Cloud AutoML API v1beta1, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/automl/v1beta1/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/automl/v1beta1/openapi.yaml',
+  schema: 'arktype', openapi: true,
+})

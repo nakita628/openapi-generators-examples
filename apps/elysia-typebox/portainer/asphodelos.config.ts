@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// PortainerCE API 2.45.4, official OpenAPI spec:
-// https://raw.githubusercontent.com/portainer/portainer/release/2.45/api/docs/openapi.yaml
 export default defineConfig({
+  // PortainerCE API 2.45.4, official OpenAPI spec:
+  // https://raw.githubusercontent.com/portainer/portainer/release/2.45/api/docs/openapi.yaml
   input: 'https://raw.githubusercontent.com/portainer/portainer/release/2.45/api/docs/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

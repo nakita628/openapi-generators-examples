@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Payouts 1.9, official OpenAPI spec:
-// https://github.com/paypal/paypal-rest-api-specifications/blob/90e8041ffe02d80c452d2b476bedd59a8d219bdc/openapi/payments_payouts_batch_v1.json
-export default defineConfig({ input: 'https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/payments_payouts_batch_v1.json', schema: 'valibot', openapi: true })
+export default defineConfig({
+  // Payouts 1.9, official OpenAPI spec:
+  // https://github.com/paypal/paypal-rest-api-specifications/blob/90e8041ffe02d80c452d2b476bedd59a8d219bdc/openapi/payments_payouts_batch_v1.json
+  input: 'https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/payments_payouts_batch_v1.json',
+  schema: 'valibot', openapi: true,
+})

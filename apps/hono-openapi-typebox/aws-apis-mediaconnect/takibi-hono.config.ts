@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// AWS MediaConnect 2018-11-14, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/amazonaws.com/mediaconnect/2018-11-14/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/mediaconnect/2018-11-14/openapi.yaml', schema: 'typebox', openapi: true })
+export default defineConfig({
+  // AWS MediaConnect 2018-11-14, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/amazonaws.com/mediaconnect/2018-11-14/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/amazonaws.com/mediaconnect/2018-11-14/openapi.yaml',
+  schema: 'typebox', openapi: true,
+})

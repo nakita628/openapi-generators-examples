@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Display & Video 360 API v2, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/googleapis.com/displayvideo/v2/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/displayvideo/v2/openapi.yaml', schema: 'effect', defineHandler: { output: 'src/routes.ts', template: true } })
+export default defineConfig({
+  // Display & Video 360 API v2, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/googleapis.com/displayvideo/v2/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/googleapis.com/displayvideo/v2/openapi.yaml',
+  schema: 'effect', defineHandler: { output: 'src/routes.ts', template: true },
+})

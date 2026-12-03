@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Aggregators API Service 0.6-99cfdac, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/zeno.fm/0.6-99cfdac/openapi.yaml
 export default defineConfig({
+  // Aggregators API Service 0.6-99cfdac, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/zeno.fm/0.6-99cfdac/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/zeno.fm/0.6-99cfdac/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

@@ -1,5 +1,8 @@
 import { defineConfig } from 'wakusei'
 
-// Historische Daten 1.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/rapidapi.com/ecowetter/1.0.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/rapidapi.com/ecowetter/1.0.0/openapi.yaml', output: '.', mode: 'server', schema: 'zod' })
+export default defineConfig({
+  // Historische Daten 1.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/rapidapi.com/ecowetter/1.0.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/rapidapi.com/ecowetter/1.0.0/openapi.yaml',
+  output: '.', mode: 'server', schema: 'zod',
+})

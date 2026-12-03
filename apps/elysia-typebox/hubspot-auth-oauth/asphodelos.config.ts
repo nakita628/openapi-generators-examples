@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Auth Oauth 2026-09, official OpenAPI spec:
-// https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/Auth/Oauth/Rollouts/279897/2026-09/oauth.json
 export default defineConfig({
+  // Auth Oauth 2026-09, official OpenAPI spec:
+  // https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/Auth/Oauth/Rollouts/279897/2026-09/oauth.json
   input: 'https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/Auth/Oauth/Rollouts/279897/2026-09/oauth.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

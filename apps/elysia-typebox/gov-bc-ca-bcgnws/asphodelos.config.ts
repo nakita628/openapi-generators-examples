@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// BC Geographical Names Web Service - REST API 3.x.x, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/gov.bc.ca/bcgnws/3.x.x/openapi.yaml
 export default defineConfig({
+  // BC Geographical Names Web Service - REST API 3.x.x, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/gov.bc.ca/bcgnws/3.x.x/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/gov.bc.ca/bcgnws/3.x.x/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

@@ -1,5 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
-// Bajaj Allianz Life Insurance Company Ltd 3.0.0, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/apisetu.gov.in/bajajallianzlife/3.0.0/openapi.yaml
-export default defineConfig({ input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/bajajallianzlife/3.0.0/openapi.yaml', schema: 'zod', defineHandler: { output: 'src/routes.ts', template: true } })
+export default defineConfig({
+  // Bajaj Allianz Life Insurance Company Ltd 3.0.0, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/apisetu.gov.in/bajajallianzlife/3.0.0/openapi.yaml
+  input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/bajajallianzlife/3.0.0/openapi.yaml',
+  schema: 'zod', defineHandler: { output: 'src/routes.ts', template: true },
+})

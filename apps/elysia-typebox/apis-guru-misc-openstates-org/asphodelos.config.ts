@@ -1,8 +1,8 @@
 import { defineConfig } from 'asphodelos'
 
-// Open States API v3 2021.11.12, official OpenAPI spec:
-// https://api.apis.guru/v2/specs/openstates.org/2021.11.12/openapi.yaml
 export default defineConfig({
+  // Open States API v3 2021.11.12, official OpenAPI spec:
+  // https://api.apis.guru/v2/specs/openstates.org/2021.11.12/openapi.yaml
   input: 'https://api.apis.guru/v2/specs/openstates.org/2021.11.12/openapi.yaml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },
