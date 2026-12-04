@@ -85,7 +85,7 @@ export const indexPhpHandler = new Hono()
     '/index.php/ocm/notifications',
     describeRoute({
       operationId: 'request_handler-receive-notification',
-      summary: 'Send a notification about an existing share',
+      summary: 'Send a notification about a known share or resource',
       tags: ['request_handler'],
       security: [{}, { bearer_auth: [] }, { basic_auth: [] }],
       responses: {
@@ -115,7 +115,7 @@ export const indexPhpHandler = new Hono()
           },
         },
         '501': {
-          description: 'The resource type is not supported',
+          description: 'The resource type or the notification type is not supported',
           content: {
             'application/json': { schema: resolver(Schema.toStandardSchemaV1(ErrorSchema)) },
           },
@@ -129,13 +129,23 @@ export const indexPhpHandler = new Hono()
           notificationType: Schema.String.annotate({
             description: 'Notification type, e.g. SHARE_ACCEPTED',
           }),
-          resourceType: Schema.String.annotate({ description: 'calendar, file, contact,...' }),
+          resourceType: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({ description: 'calendar, file, contact,...' }),
+          ),
           providerId: Schema.optionalKey(
             Schema.NullOr(Schema.String).annotate({ description: 'ID of the share' }),
           ),
           notification: Schema.optionalKey(
             Schema.NullOr(Schema.Record(Schema.String, Schema.Struct({}))).annotate({
               description: 'The actual payload of the notification',
+            }),
+          ),
+          senderDomain: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({ description: 'Domain of the sending server' }),
+          ),
+          shareType: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({
+              description: 'Type of the recipient the notification is about, e.g. user',
             }),
           ),
         }),

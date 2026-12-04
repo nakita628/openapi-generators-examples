@@ -35,17 +35,41 @@ export const MetaModel = {
       ),
     }),
   getMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdMetaNetworkOrigins202609BetaIpRangesWebhookSubscriptionsAppIdParams:
-    t.Object({ appId: t.String({ pattern: '.+', example: null }) }),
+    t.Object({
+      appId: t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        example: null,
+      }),
+    }),
   postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdMetaNetworkOrigins202609BetaIpRangesWebhookSubscriptionsAppIdParams:
-    t.Object({ appId: t.String({ pattern: '.+', example: null }) }),
+    t.Object({
+      appId: t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        example: null,
+      }),
+    }),
   deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdMetaNetworkOrigins202609BetaIpRangesWebhookSubscriptionsAppIdSubscriptionIdParams:
     t.Object({
-      appId: t.String({ pattern: '.+', example: null }),
+      appId: t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        example: null,
+      }),
       'subscription-id': t.Integer({ format: 'int64', maximum: 9007199254740991, example: null }),
     }),
   postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdTestMetaNetworkOrigins202609BetaIpRangesWebhookSubscriptionsAppIdSubscriptionIdTestParams:
     t.Object({
-      appId: t.String({ pattern: '.+', example: null }),
+      appId: t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        example: null,
+      }),
       'subscription-id': t.Integer({ format: 'int64', maximum: 9007199254740991, example: null }),
     }),
 } as const

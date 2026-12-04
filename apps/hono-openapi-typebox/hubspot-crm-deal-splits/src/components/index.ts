@@ -76,6 +76,8 @@ export const ValueWithTimestampSchema = Type.Object(
     }),
     updatedByUserId: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'An integer representing the ID of the user who last updated the value.',
         examples: [null],
       }),
@@ -330,6 +332,8 @@ export const BatchResponseDealToDealSplitsWithErrorsSchema = Type.Object(
     ),
     numErrors: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The total number of errors encountered during the batch operation.',
         examples: [null],
       }),
@@ -438,6 +442,8 @@ export type Error = Static<typeof ErrorSchema>
 export const PublicDealSplitInputSchema = Type.Object(
   {
     ownerId: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'The unique identifier of the owner receiving the deal split.',
       examples: [null],
     }),
@@ -487,11 +493,12 @@ export const Oauth2SecurityScheme = {
     authorizationCode: {
       authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
-      scopes: { 'crm.dealsplits.read_write': '' },
+      scopes: { 'crm.objects.deal_splits.read': '', 'crm.objects.deal_splits.write': '' },
     },
   },
   'x-hubspot-app-availability': {
-    'crm.dealsplits.read_write': { portal: ['public', 'private'], developer: false },
+    'crm.objects.deal_splits.read': { portal: ['public', 'private'], developer: false },
+    'crm.objects.deal_splits.write': { portal: ['public', 'private'], developer: false },
   },
 }
 

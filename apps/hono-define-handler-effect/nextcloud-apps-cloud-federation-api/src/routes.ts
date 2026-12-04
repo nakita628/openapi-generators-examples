@@ -101,13 +101,23 @@ export const postIndexPhpOcmNotificationsHandler = defineHandler({
       notificationType: Schema.String.annotate({
         description: 'Notification type, e.g. SHARE_ACCEPTED',
       }),
-      resourceType: Schema.String.annotate({ description: 'calendar, file, contact,...' }),
+      resourceType: Schema.optionalKey(
+        Schema.NullOr(Schema.String).annotate({ description: 'calendar, file, contact,...' }),
+      ),
       providerId: Schema.optionalKey(
         Schema.NullOr(Schema.String).annotate({ description: 'ID of the share' }),
       ),
       notification: Schema.optionalKey(
         Schema.NullOr(Schema.Record(Schema.String, Schema.Struct({}))).annotate({
           description: 'The actual payload of the notification',
+        }),
+      ),
+      senderDomain: Schema.optionalKey(
+        Schema.NullOr(Schema.String).annotate({ description: 'Domain of the sending server' }),
+      ),
+      shareType: Schema.optionalKey(
+        Schema.NullOr(Schema.String).annotate({
+          description: 'Type of the recipient the notification is about, e.g. user',
         }),
       ),
     }),

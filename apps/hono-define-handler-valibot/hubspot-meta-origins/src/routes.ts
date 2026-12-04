@@ -325,6 +325,11 @@ export const getMetaNetworkOrigins202609IpRangesHandler = defineHandler({
       direction: v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', enum: ['INGRESS', 'EGRESS'], examples: [null] },
+            examples: [null],
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.pipe(v.picklist(['INGRESS', 'EGRESS']), v.metadata({ examples: [null] }))),
         ),
@@ -333,6 +338,15 @@ export const getMetaNetworkOrigins202609IpRangesHandler = defineHandler({
       service: v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: {
+              type: 'string',
+              enum: ['EMAIL', 'API', 'DNS', 'WEB_SCRAPING', 'TEST_SERVICE'],
+              examples: [null],
+            },
+            examples: [null],
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(
             v.pipe(
@@ -354,6 +368,11 @@ export const getMetaNetworkOrigins202609IpRangesSimpleHandler = defineHandler({
       direction: v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', enum: ['INGRESS', 'EGRESS'], examples: [null] },
+            examples: [null],
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.pipe(v.picklist(['INGRESS', 'EGRESS']), v.metadata({ examples: [null] }))),
         ),
@@ -362,6 +381,15 @@ export const getMetaNetworkOrigins202609IpRangesSimpleHandler = defineHandler({
       service: v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: {
+              type: 'string',
+              enum: ['EMAIL', 'API', 'DNS', 'WEB_SCRAPING', 'TEST_SERVICE'],
+              examples: [null],
+            },
+            examples: [null],
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(
             v.pipe(
@@ -378,14 +406,50 @@ export const getMetaNetworkOrigins202609IpRangesSimpleHandler = defineHandler({
 
 export const getMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdHandler = defineHandler({
   param: v.object({
-    appId: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
+    appId: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({
+          type: 'integer',
+          format: 'int32',
+          minimum: -2147483648,
+          maximum: 2147483647,
+          examples: [null],
+        }),
+        v.transform((input) => Number(input)),
+        v.number(),
+        v.safeInteger(),
+        v.minValue(-2147483648),
+        v.maxValue(2147483647),
+      ),
+      v.metadata({ examples: [null] }),
+    ),
   }),
   response: CollectionResponseWebhookSubscriptionNoPagingSchema,
 })
 
 export const postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdHandler = defineHandler({
   param: v.object({
-    appId: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
+    appId: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({
+          type: 'integer',
+          format: 'int32',
+          minimum: -2147483648,
+          maximum: 2147483647,
+          examples: [null],
+        }),
+        v.transform((input) => Number(input)),
+        v.number(),
+        v.safeInteger(),
+        v.minValue(-2147483648),
+        v.maxValue(2147483647),
+      ),
+      v.metadata({ examples: [null] }),
+    ),
   }),
   json: WebhookSubscriptionRequestSchema,
   response: WebhookSubscriptionSchema,
@@ -394,14 +458,36 @@ export const postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdHandle
 export const deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdHandler =
   defineHandler({
     param: v.object({
-      appId: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
+      appId: v.pipe(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+          v.minValue(-2147483648),
+          v.maxValue(2147483647),
+        ),
+        v.metadata({ examples: [null] }),
+      ),
       'subscription-id': v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -411,14 +497,36 @@ export const deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubs
 export const postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdTestHandler =
   defineHandler({
     param: v.object({
-      appId: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
+      appId: v.pipe(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+          v.minValue(-2147483648),
+          v.maxValue(2147483647),
+        ),
+        v.metadata({ examples: [null] }),
+      ),
       'subscription-id': v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),

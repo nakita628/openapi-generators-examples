@@ -28,7 +28,7 @@ export const cmsHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [{ oauth2: ['content'] }],
+      security: [{ oauth2: ['cms.audit_logs.read'] }],
     }),
     validator(
       'query',
@@ -39,6 +39,11 @@ export const cmsHandler = new Hono()
           eventType: v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'string', examples: [null] },
+                examples: [null],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -50,7 +55,13 @@ export const cmsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.metadata({
+                type: 'integer',
+                format: 'int32',
+                minimum: -2147483648,
+                maximum: 2147483647,
+                examples: [null],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -62,6 +73,11 @@ export const cmsHandler = new Hono()
           objectId: v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'string', examples: [null] },
+                examples: [null],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -72,6 +88,11 @@ export const cmsHandler = new Hono()
           objectType: v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'string', examples: [null] },
+                examples: [null],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -82,6 +103,11 @@ export const cmsHandler = new Hono()
           sort: v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'string', examples: [null] },
+                examples: [null],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -92,6 +118,11 @@ export const cmsHandler = new Hono()
           userId: v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'string', examples: [null] },
+                examples: [null],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -113,7 +144,7 @@ export const cmsHandler = new Hono()
         'Export CMS audit logs based on specified settings. This endpoint allows users to export logs in various formats such as XLS, XLSX, or CSV. The request requires specifying details like the email, portal ID, and recipient user IDs. This is useful for auditing and monitoring changes within the CMS.',
       operationId: 'post-/cms/audit-logs/2026-09/export_/cms/audit-logs/2026-03/export',
       responses: { '204': { description: 'No content', content: {} }, default: ErrorResponse },
-      security: [{ oauth2: ['content'] }],
+      security: [{ oauth2: ['cms.audit_logs.read'] }],
     }),
     validator('json', CmsAuditLoggingExportSettingsSchema),
     (c) => { throw new Error('Not implemented') },

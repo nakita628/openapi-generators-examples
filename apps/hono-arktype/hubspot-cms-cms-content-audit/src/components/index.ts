@@ -177,10 +177,12 @@ export const Oauth2SecurityScheme = {
     authorizationCode: {
       authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
-      scopes: { content: '' },
+      scopes: { 'cms.audit_logs.read': '' },
     },
   },
-  'x-hubspot-app-availability': { content: { portal: ['public', 'private'], developer: false } },
+  'x-hubspot-app-availability': {
+    'cms.audit_logs.read': { portal: ['public', 'private'], developer: false },
+  },
 }
 
 export const ErrorResponse = {

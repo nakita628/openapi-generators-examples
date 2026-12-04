@@ -77,7 +77,7 @@ export const indexPhpHandler = new Hono()
     '/index.php/ocm/notifications',
     describeRoute({
       operationId: 'request_handler-receive-notification',
-      summary: 'Send a notification about an existing share',
+      summary: 'Send a notification about a known share or resource',
       tags: ['request_handler'],
       security: [{}, { bearer_auth: [] }, { basic_auth: [] }],
       responses: {
@@ -95,7 +95,7 @@ export const indexPhpHandler = new Hono()
           content: { 'application/json': { schema: resolver(ErrorSchema) } },
         },
         '501': {
-          description: 'The resource type is not supported',
+          description: 'The resource type or the notification type is not supported',
           content: { 'application/json': { schema: resolver(ErrorSchema) } },
         },
       },
@@ -107,12 +107,23 @@ export const indexPhpHandler = new Hono()
           v.string(),
           v.description('Notification type, e.g. SHARE_ACCEPTED'),
         ),
-        resourceType: v.pipe(v.string(), v.description('calendar, file, contact,...')),
+        resourceType: v.optional(
+          v.pipe(v.nullable(v.string()), v.description('calendar, file, contact,...')),
+        ),
         providerId: v.optional(v.pipe(v.nullable(v.string()), v.description('ID of the share'))),
         notification: v.optional(
           v.pipe(
             v.nullable(v.record(v.string(), v.object({}))),
             v.description('The actual payload of the notification'),
+          ),
+        ),
+        senderDomain: v.optional(
+          v.pipe(v.nullable(v.string()), v.description('Domain of the sending server')),
+        ),
+        shareType: v.optional(
+          v.pipe(
+            v.nullable(v.string()),
+            v.description('Type of the recipient the notification is about, e.g. user'),
           ),
         ),
       }),

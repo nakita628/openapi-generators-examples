@@ -170,7 +170,27 @@ export const metaHandler = new Hono()
     }),
     validator(
       'param',
-      toStandardSchemaV1(Type.Object({ appId: Type.String({ pattern: '.+', examples: [null] }) })),
+      toStandardSchemaV1(
+        Type.Object({
+          appId: Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.Refine(
+                  Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
+                (value) => Number(value) >= -2147483648,
+                () => 'must be >= -2147483648',
+              ),
+              (value) => Number(value) <= 2147483647,
+              () => 'must be <= 2147483647',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        }),
+      ),
     ),
     (c) => { throw new Error('Not implemented') },
   )
@@ -207,7 +227,27 @@ export const metaHandler = new Hono()
     }),
     validator(
       'param',
-      toStandardSchemaV1(Type.Object({ appId: Type.String({ pattern: '.+', examples: [null] }) })),
+      toStandardSchemaV1(
+        Type.Object({
+          appId: Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.Refine(
+                  Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
+                (value) => Number(value) >= -2147483648,
+                () => 'must be >= -2147483648',
+              ),
+              (value) => Number(value) <= 2147483647,
+              () => 'must be <= 2147483647',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        }),
+      ),
     ),
     validator('json', toStandardSchemaV1(WebhookSubscriptionRequestSchema)),
     (c) => { throw new Error('Not implemented') },
@@ -228,15 +268,35 @@ export const metaHandler = new Hono()
       'param',
       toStandardSchemaV1(
         Type.Object({
-          appId: Type.String({ pattern: '.+', examples: [null] }),
-          'subscription-id': Codec(
+          appId: Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.Refine(
+                  Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
+                (value) => Number(value) >= -2147483648,
+                () => 'must be >= -2147483648',
+              ),
+              (value) => Number(value) <= 2147483647,
+              () => 'must be <= 2147483647',
             ),
           )
             .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+          'subscription-id': Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ examples: [null], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
+            ),
+          )
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -259,15 +319,35 @@ export const metaHandler = new Hono()
       'param',
       toStandardSchemaV1(
         Type.Object({
-          appId: Type.String({ pattern: '.+', examples: [null] }),
-          'subscription-id': Codec(
+          appId: Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.Refine(
+                  Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
+                (value) => Number(value) >= -2147483648,
+                () => 'must be >= -2147483648',
+              ),
+              (value) => Number(value) <= 2147483647,
+              () => 'must be <= 2147483647',
             ),
           )
             .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+          'subscription-id': Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ examples: [null], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
+            ),
+          )
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),

@@ -193,7 +193,11 @@ export type ProblemDetails = Static<typeof ProblemDetailsSchema>
 
 export const UsageRecordSchema = Type.Object(
   {
-    quantity: Type.Integer({ description: 'The quantity recorded' }),
+    quantity: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: 'The quantity recorded',
+    }),
     subscriptionId: Type.String({ description: 'The unique identifier of the Subscription.' }),
     subscriptionItemId: Type.String({
       description: 'The unique identifier of the SubscriptionItem.',
@@ -222,6 +226,8 @@ export type UsageRecordsList = Static<typeof UsageRecordsListSchema>
 export const CreateUsageRecordSchema = Type.Object(
   {
     quantity: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'The initial quantity for the usage record. Must be a whole number that is greater than or equal to 0',
     }),
@@ -241,6 +247,8 @@ export type CreateUsageRecord = Static<typeof CreateUsageRecordSchema>
 export const UpdateUsageRecordSchema = Type.Object(
   {
     quantity: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'The new quantity for the usage record. Must be a whole number that is greater than or equal to 0',
     }),

@@ -111,7 +111,7 @@ export const indexPhpHandler = new Hono()
     '/index.php/ocm/notifications',
     describeRoute({
       operationId: 'request_handler-receive-notification',
-      summary: 'Send a notification about an existing share',
+      summary: 'Send a notification about a known share or resource',
       tags: ['request_handler'],
       security: [{}, { bearer_auth: [] }, { basic_auth: [] }],
       responses: {
@@ -135,7 +135,7 @@ export const indexPhpHandler = new Hono()
           content: { 'application/json': { schema: resolver(toStandardSchemaV1(ErrorSchema)) } },
         },
         '501': {
-          description: 'The resource type is not supported',
+          description: 'The resource type or the notification type is not supported',
           content: { 'application/json': { schema: resolver(toStandardSchemaV1(ErrorSchema)) } },
         },
       },
@@ -145,7 +145,9 @@ export const indexPhpHandler = new Hono()
       toStandardSchemaV1(
         Type.Object({
           notificationType: Type.String({ description: 'Notification type, e.g. SHARE_ACCEPTED' }),
-          resourceType: Type.String({ description: 'calendar, file, contact,...' }),
+          resourceType: Type.Optional(
+            Type.Union([Type.String({ description: 'calendar, file, contact,...' }), Type.Null()]),
+          ),
           providerId: Type.Optional(
             Type.Union([Type.String({ description: 'ID of the share' }), Type.Null()]),
           ),
@@ -153,6 +155,17 @@ export const indexPhpHandler = new Hono()
             Type.Union([
               Type.Record(Type.String(), Type.Object({}), {
                 description: 'The actual payload of the notification',
+              }),
+              Type.Null(),
+            ]),
+          ),
+          senderDomain: Type.Optional(
+            Type.Union([Type.String({ description: 'Domain of the sending server' }), Type.Null()]),
+          ),
+          shareType: Type.Optional(
+            Type.Union([
+              Type.String({
+                description: 'Type of the recipient the notification is about, e.g. user',
               }),
               Type.Null(),
             ]),

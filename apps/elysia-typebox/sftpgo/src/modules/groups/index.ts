@@ -1,0 +1,152 @@
+import { Elysia } from 'elysia'
+import {
+  ApiResponseSchema,
+  AzureBlobFsConfigSchema,
+  BandwidthLimitSchema,
+  BaseUserFiltersSchema,
+  BaseVirtualFolderSchema,
+  CryptFsConfigSchema,
+  FilesystemConfigSchema,
+  FsProvidersSchema,
+  GCSConfigSchema,
+  GroupSchema,
+  GroupUserSettingsSchema,
+  HTTPFsConfigSchema,
+  HooksFilterSchema,
+  LoginMethodsSchema,
+  MFAProtocolsSchema,
+  OSFsConfigSchema,
+  PatternsFilterSchema,
+  PermissionSchema,
+  S3ConfigSchema,
+  SFTPFsConfigSchema,
+  SecretSchema,
+  SupportedProtocolsSchema,
+  TimePeriodSchema,
+  UserTypeSchema,
+  VirtualFolderSchema,
+  WebClientOptionsSchema,
+} from '../../components/schemas'
+import { GroupsModel } from './model'
+
+export const groups = new Elysia()
+  .model({
+    ApiResponse: ApiResponseSchema,
+    AzureBlobFsConfig: AzureBlobFsConfigSchema,
+    BandwidthLimit: BandwidthLimitSchema,
+    BaseUserFilters: BaseUserFiltersSchema,
+    BaseVirtualFolder: BaseVirtualFolderSchema,
+    CryptFsConfig: CryptFsConfigSchema,
+    FilesystemConfig: FilesystemConfigSchema,
+    FsProviders: FsProvidersSchema,
+    GCSConfig: GCSConfigSchema,
+    Group: GroupSchema,
+    GroupUserSettings: GroupUserSettingsSchema,
+    HTTPFsConfig: HTTPFsConfigSchema,
+    HooksFilter: HooksFilterSchema,
+    LoginMethods: LoginMethodsSchema,
+    MFAProtocols: MFAProtocolsSchema,
+    OSFsConfig: OSFsConfigSchema,
+    PatternsFilter: PatternsFilterSchema,
+    Permission: PermissionSchema,
+    S3Config: S3ConfigSchema,
+    SFTPFsConfig: SFTPFsConfigSchema,
+    Secret: SecretSchema,
+    SupportedProtocols: SupportedProtocolsSchema,
+    TimePeriod: TimePeriodSchema,
+    UserType: UserTypeSchema,
+    VirtualFolder: VirtualFolderSchema,
+    WebClientOptions: WebClientOptionsSchema,
+  })
+  .get('/groups', ({ query }) => { throw new Error('Not implemented') }, {
+    query: GroupsModel.get_groupsQuery,
+    response: {
+      200: GroupsModel.get_groupsResponse200,
+      400: 'ApiResponse',
+      401: 'ApiResponse',
+      403: 'ApiResponse',
+      500: 'ApiResponse',
+      default: 'ApiResponse',
+    },
+    detail: {
+      tags: ['groups'],
+      summary: 'Get groups',
+      description: 'Returns an array with one or more groups',
+      operationId: 'get_groups',
+    },
+  })
+  .post('/groups', ({ query, body }) => { throw new Error('Not implemented') }, {
+    query: GroupsModel.add_groupQuery,
+    body: 'Group',
+    response: {
+      201: 'Group',
+      400: 'ApiResponse',
+      401: 'ApiResponse',
+      403: 'ApiResponse',
+      500: 'ApiResponse',
+      default: 'ApiResponse',
+    },
+    detail: {
+      tags: ['groups'],
+      summary: 'Add group',
+      description: 'Adds a new group',
+      operationId: 'add_group',
+    },
+  })
+  .get('/groups/:name', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: GroupsModel.get_group_by_nameParams,
+    query: GroupsModel.get_group_by_nameQuery,
+    response: {
+      200: 'Group',
+      400: 'ApiResponse',
+      401: 'ApiResponse',
+      403: 'ApiResponse',
+      404: 'ApiResponse',
+      500: 'ApiResponse',
+      default: 'ApiResponse',
+    },
+    detail: {
+      tags: ['groups'],
+      summary: 'Find groups by name',
+      description: 'Returns the group with the given name if it exists.',
+      operationId: 'get_group_by_name',
+    },
+  })
+  .put('/groups/:name', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: GroupsModel.update_groupParams,
+    body: 'Group',
+    response: {
+      200: 'ApiResponse',
+      400: 'ApiResponse',
+      401: 'ApiResponse',
+      403: 'ApiResponse',
+      404: 'ApiResponse',
+      500: 'ApiResponse',
+      default: 'ApiResponse',
+    },
+    detail: {
+      tags: ['groups'],
+      summary: 'Update group',
+      description: 'Updates an existing group',
+      operationId: 'update_group',
+    },
+  })
+  .delete('/groups/:name', ({ params }) => { throw new Error('Not implemented') }, {
+    params: GroupsModel.delete_groupParams,
+    response: {
+      200: 'ApiResponse',
+      400: 'ApiResponse',
+      401: 'ApiResponse',
+      403: 'ApiResponse',
+      404: 'ApiResponse',
+      500: 'ApiResponse',
+      default: 'ApiResponse',
+    },
+    detail: {
+      tags: ['groups'],
+      summary: 'Delete group',
+      description:
+        'Deletes an existing group. A group referenced by users or admins cannot be deleted, remove the references first',
+      operationId: 'delete_group',
+    },
+  })

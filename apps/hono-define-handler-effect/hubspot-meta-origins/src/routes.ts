@@ -359,7 +359,18 @@ export const getMetaNetworkOrigins202609IpRangesSimpleHandler = defineHandler({
 export const getMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdHandler = defineHandler({
   param: Schema.toStandardSchemaV1(
     Schema.Struct({
-      appId: Schema.String.check(Schema.isPattern(/.+/)).annotate({ jsonSchemaExamples: [null] }),
+      appId: Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+        .pipe(
+          Schema.decodeTo(
+            Schema.Finite,
+            SchemaTransformation.transform({
+              decode: (input) => Number(input),
+              encode: (output) => String(output),
+            }),
+          ),
+        )
+        .check(Schema.isInt32())
+        .annotate({ jsonSchemaExamples: [null] }),
     }),
   ),
   response: Schema.toStandardSchemaV1(CollectionResponseWebhookSubscriptionNoPagingSchema),
@@ -368,7 +379,18 @@ export const getMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdHandler
 export const postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdHandler = defineHandler({
   param: Schema.toStandardSchemaV1(
     Schema.Struct({
-      appId: Schema.String.check(Schema.isPattern(/.+/)).annotate({ jsonSchemaExamples: [null] }),
+      appId: Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+        .pipe(
+          Schema.decodeTo(
+            Schema.Finite,
+            SchemaTransformation.transform({
+              decode: (input) => Number(input),
+              encode: (output) => String(output),
+            }),
+          ),
+        )
+        .check(Schema.isInt32())
+        .annotate({ jsonSchemaExamples: [null] }),
     }),
   ),
   json: Schema.toStandardSchemaV1(WebhookSubscriptionRequestSchema),
@@ -379,7 +401,18 @@ export const deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubs
   defineHandler({
     param: Schema.toStandardSchemaV1(
       Schema.Struct({
-        appId: Schema.String.check(Schema.isPattern(/.+/)).annotate({ jsonSchemaExamples: [null] }),
+        appId: Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+          .pipe(
+            Schema.decodeTo(
+              Schema.Finite,
+              SchemaTransformation.transform({
+                decode: (input) => Number(input),
+                encode: (output) => String(output),
+              }),
+            ),
+          )
+          .check(Schema.isInt32())
+          .annotate({ jsonSchemaExamples: [null] }),
         'subscription-id': Schema.BigIntFromString.check(
           Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
         ).annotate({ jsonSchemaExamples: [null] }),
@@ -391,7 +424,18 @@ export const postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscr
   defineHandler({
     param: Schema.toStandardSchemaV1(
       Schema.Struct({
-        appId: Schema.String.check(Schema.isPattern(/.+/)).annotate({ jsonSchemaExamples: [null] }),
+        appId: Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+          .pipe(
+            Schema.decodeTo(
+              Schema.Finite,
+              SchemaTransformation.transform({
+                decode: (input) => Number(input),
+                encode: (output) => String(output),
+              }),
+            ),
+          )
+          .check(Schema.isInt32())
+          .annotate({ jsonSchemaExamples: [null] }),
         'subscription-id': Schema.BigIntFromString.check(
           Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
         ).annotate({ jsonSchemaExamples: [null] }),

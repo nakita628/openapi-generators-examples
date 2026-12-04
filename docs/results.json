@@ -43149,6 +43149,194 @@
       "issue": "nakita628/truth#204"
     }
   },
+  "apis-guru-misc-drchrono": {
+    "elysia-typebox": {
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-typebox": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-typebox": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-arktype": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-effect": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-valibot": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-zod": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "source": {
+      "url": "https://api.apis.guru/v2/specs/drchrono.com/v4 (Hunt Valley)/openapi.yaml",
+      "title": "",
+      "version": "v4 (Hunt Valley)",
+      "openapi": "3.0.0",
+      "operations": 263,
+      "bytes": 796476,
+      "added": "2026-12-04",
+      "etag": "\"703c0f4b83fea1356cf5e45660f78754\"",
+      "sha256": "2254d28e44ddae1ce8cfd9798e1dd7d80a7cf14038728146c363c69ebaf75f45"
+    },
+    "wakusei-contract-arktype": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-contract-valibot": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-contract-zod": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-arktype": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-valibot": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-zod": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    }
+  },
   "apis-guru-misc-easypdfserver": {
     "elysia-typebox": {
       "generator": "asphodelos@0.8.2",
@@ -72889,6 +73077,194 @@
         "where": "`src/components/index.ts`"
       },
       "issue": "nakita628/truth#204"
+    }
+  },
+  "apis-guru-misc-nordigen": {
+    "elysia-typebox": {
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-typebox": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-typebox": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-arktype": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-effect": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-valibot": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-zod": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "source": {
+      "url": "https://api.apis.guru/v2/specs/nordigen.com/2.0 (v2)/openapi.yaml",
+      "title": "Nordigen Account Information Services API",
+      "version": "2.0 (v2)",
+      "openapi": "3.0.3",
+      "operations": 28,
+      "bytes": 149872,
+      "added": "2026-12-04",
+      "etag": "\"e708ca699723a9927fbd0f0b85280f3c\"",
+      "sha256": "49fd4696ff474957aa1de384ce3ee1c918ccedef3f9e5ba644c351a9e6f20cb8"
+    },
+    "wakusei-contract-arktype": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-contract-valibot": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-contract-zod": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-arktype": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-valibot": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-zod": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
     }
   },
   "apis-guru-misc-notion": {
@@ -283656,189 +284032,190 @@
   },
   "hubspot-account-account-info": {
     "elysia-typebox": {
-      "generator": "asphodelos@0.8.2",
-      "date": "2026-12-02",
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-arktype": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-effect": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-valibot": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-zod": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "source": {
       "url": "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/Account/Account%20Info/Rollouts/318954/2026-09/accountInfo.json",
-      "pinned": "https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/Account/Account%20Info/Rollouts/318954/2026-09/accountInfo.json",
       "title": "Account Account Info",
       "version": "2026-09",
       "openapi": "3.0.1",
       "operations": 2,
-      "bytes": 14074,
+      "bytes": 14240,
       "added": "2026-12-02",
-      "etag": "W/\"9a624a47f62ea6445520b02812890e420ddbca777e73c31ddd1297285cfd8f1e\"",
-      "sha256": "daf3614b0ae7cec4b88a3b8a74c3e709a541c02c09e7f5cffa94472b69d266d2",
-      "canonical": "60ee7df99f83fa05fab7b13697c83747ee3a1f189faeb7a605533cce2e4f8ba7"
+      "sha256": "dd5e38c6a22b4f1d04c3ac6fb7874a2031234c927923ea793e792dd65f46e97b",
+      "pinned": "https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/13f6d6cf49c5e8c8e49c8d9800beba1e72578052/PublicApiSpecs/Account/Account%20Info/Rollouts/318954/2026-09/accountInfo.json",
+      "updated": "2026-12-04",
+      "etag": "W/\"fc3073735283620099e2815bd942be9d602d14de39ed840dc700d0c6cc8f6223\"",
+      "canonical": "87e8fe433f391cb99efb3d69589380818d42417318bc137a1d3015d7c008f4ba"
     },
     "wakusei-contract-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
@@ -285384,189 +285761,190 @@
   },
   "hubspot-cms-cms-content-audit": {
     "elysia-typebox": {
-      "generator": "asphodelos@0.8.2",
-      "date": "2026-12-02",
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-arktype": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-effect": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-valibot": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-zod": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "source": {
       "url": "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CMS/Cms%20Content%20Audit/Rollouts/144888/2026-09/cmsContentAudit.json",
-      "pinned": "https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/CMS/Cms%20Content%20Audit/Rollouts/144888/2026-09/cmsContentAudit.json",
       "title": "Cms Content Audit",
       "version": "2026-09",
       "openapi": "3.0.1",
       "operations": 2,
-      "bytes": 20737,
+      "bytes": 20785,
       "added": "2026-12-02",
-      "etag": "W/\"0b169540d3885c10b4b1b0190d2e6093ea4314d054d054f42b94921ffd9fd6c6\"",
-      "sha256": "8f47ddb9b03565b2670381041c36182b42ad77f1a6b1b5a4a86b3d0532ea2283",
-      "canonical": "d41232a4caf44509c4965155e16ea01f77c37532d466b4330450c2709a50966b"
+      "sha256": "b2ae07cdeaef9fb2c38cf38239bd58a8cc67d389d3ec338677ae45ca98dc5f6a",
+      "pinned": "https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/13f6d6cf49c5e8c8e49c8d9800beba1e72578052/PublicApiSpecs/CMS/Cms%20Content%20Audit/Rollouts/144888/2026-09/cmsContentAudit.json",
+      "updated": "2026-12-04",
+      "etag": "W/\"9cb925e57f6d0a952015a894959b26ce940eecde9665244d84a9a37bb051c445\"",
+      "canonical": "ba6431064d7b86fab45e3035cddf38017c95053f754f3dd5344311901c898d0f"
     },
     "wakusei-contract-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
@@ -287152,189 +287530,190 @@
   },
   "hubspot-cms-url-mappings": {
     "elysia-typebox": {
-      "generator": "asphodelos@0.8.2",
-      "date": "2026-12-02",
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-arktype": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-effect": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-valibot": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-zod": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "source": {
       "url": "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CMS/Url%20Mappings/Rollouts/149915/2026-09/urlMappings.json",
-      "pinned": "https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/CMS/Url%20Mappings/Rollouts/149915/2026-09/urlMappings.json",
       "title": "Url Mappings",
       "version": "2026-09",
       "openapi": "3.0.1",
       "operations": 4,
-      "bytes": 19097,
+      "bytes": 18758,
       "added": "2026-12-02",
-      "etag": "W/\"9b72da6b144231814288cba23dad472e6329707dc7385cf936774f4bc3e859d4\"",
-      "sha256": "1782c5ee7ff6176ea5326d0acbf2b563b668eb0112abf3e1228ce440ae9e4fc7",
-      "canonical": "50ec3db520bec1fcc544273ace6c5b1abdf139752bc524f4e68fa4ad596f5738"
+      "sha256": "45c4efc5c3b493f16421169f3c023cfd8d291428d66a29e0b990e8b85cb667da",
+      "pinned": "https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/13f6d6cf49c5e8c8e49c8d9800beba1e72578052/PublicApiSpecs/CMS/Url%20Mappings/Rollouts/149915/2026-09/urlMappings.json",
+      "updated": "2026-12-04",
+      "etag": "W/\"bc3588d29bee369cb3445f7e683fd7feeff43b778fb7661731678fc46b7eda1d\"",
+      "canonical": "d7077c42ed0ee20ea9b5dfa2eca1537c1e1a48e62d7082b1058545877fa4006d"
     },
     "wakusei-contract-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
@@ -287722,189 +288101,190 @@
   },
   "hubspot-commerce-paymentsaccounts": {
     "elysia-typebox": {
-      "generator": "asphodelos@0.8.2",
-      "date": "2026-12-02",
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-arktype": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-effect": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-valibot": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-zod": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "source": {
       "url": "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/Commerce/Paymentsaccounts/Rollouts/320893/2026-09/paymentsaccounts.json",
-      "pinned": "https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/Commerce/Paymentsaccounts/Rollouts/320893/2026-09/paymentsaccounts.json",
       "title": "Commerce Paymentsaccounts",
       "version": "2026-09",
       "openapi": "3.0.1",
       "operations": 1,
-      "bytes": 10536,
+      "bytes": 10571,
       "added": "2026-12-02",
-      "etag": "W/\"f1de5cee6572b84e7d3e14374ce98dd32a3f4cb4c2c243a555794282c51513c6\"",
-      "sha256": "9d58d20dba63fa80e908d361508da70722bc6e3f3ff3a563c05df33d0ee04636",
-      "canonical": "5acdc4dd16d11f229dac4b4d6b4abcba8ef9ce8a22ed9d9bc07117ecfe30fdeb"
+      "sha256": "dff542957bfb2714ea51ce95c61afcc0a8ef324e2b3fa43b74c0751ecd72a60d",
+      "pinned": "https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/13f6d6cf49c5e8c8e49c8d9800beba1e72578052/PublicApiSpecs/Commerce/Paymentsaccounts/Rollouts/320893/2026-09/paymentsaccounts.json",
+      "updated": "2026-12-04",
+      "etag": "W/\"1fda53985f95f8fbe640da32564ad6363c93b60661351f929c100e1ca118e7a8\"",
+      "canonical": "8b4dcae6570f783f2d2da24cbe592b18392f4c40a8c82ad790ba4796ea75eb3b"
     },
     "wakusei-contract-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
@@ -291902,189 +292282,190 @@
   },
   "hubspot-crm-deal-splits": {
     "elysia-typebox": {
-      "generator": "asphodelos@0.8.2",
-      "date": "2026-12-02",
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-arktype": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-effect": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-valibot": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-zod": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "source": {
       "url": "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CRM/Deal%20Splits/Rollouts/157885/2026-09/dealSplits.json",
-      "pinned": "https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/CRM/Deal%20Splits/Rollouts/157885/2026-09/dealSplits.json",
       "title": "CRM Deal Splits",
       "version": "2026-09",
       "openapi": "3.0.1",
       "operations": 2,
-      "bytes": 23861,
+      "bytes": 24204,
       "added": "2026-12-02",
-      "etag": "W/\"3e4b9d8e770c8f148a877a084c2b142317936506d221b5b82200575237ec49ac\"",
-      "sha256": "a6e4367d4367658bad8f7de20de375db5653666b5e072e4229fd5dfbcb0ee3b9",
-      "canonical": "0ef254d430f9028d1d4c9d17ba98370283184ab65216534a542cbf643a27d0a5"
+      "sha256": "7d1c8b7f3d412bac5dbed6aa097644b90a568c6f74854024b2072d3a22a5909d",
+      "pinned": "https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/13f6d6cf49c5e8c8e49c8d9800beba1e72578052/PublicApiSpecs/CRM/Deal%20Splits/Rollouts/157885/2026-09/dealSplits.json",
+      "updated": "2026-12-04",
+      "etag": "W/\"4e60bfe73a8abaf94f6bdc29d48652e191d5f2fc2869f7f6f7e9db0cb32ba831\"",
+      "canonical": "1e20f07c5d38d747e904e4c0e330b905e443845cc78afae426160c26727d7d33"
     },
     "wakusei-contract-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
@@ -303184,189 +303565,190 @@
   },
   "hubspot-meta-origins": {
     "elysia-typebox": {
-      "generator": "asphodelos@0.8.2",
-      "date": "2026-12-02",
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-arktype": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-effect": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-valibot": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-zod": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "source": {
       "url": "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/Meta/Origins/Rollouts/302900/2026-09/origins.json",
-      "pinned": "https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/Meta/Origins/Rollouts/302900/2026-09/origins.json",
       "title": "Meta Origins",
       "version": "2026-09",
       "openapi": "3.0.1",
       "operations": 6,
-      "bytes": 22071,
+      "bytes": 22319,
       "added": "2026-12-02",
-      "etag": "W/\"217504086c7a7d4b255ce83a567426f683630bae14f7c38c55588ea02e49655f\"",
-      "sha256": "bf7f0f793cba22a857d6aa3ca03285a79b0b150b9ab39718f553a240ab3f84c3",
-      "canonical": "b4d62722b77155ebb2332cbc05aaa4a26c43686b07107046b255ca66899b25e7"
+      "sha256": "c6f6a8e879b5468d9a93814f9a5a080df3a2e0fc2ac2d889a20d828c6a846c9e",
+      "pinned": "https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/13f6d6cf49c5e8c8e49c8d9800beba1e72578052/PublicApiSpecs/Meta/Origins/Rollouts/302900/2026-09/origins.json",
+      "updated": "2026-12-04",
+      "etag": "W/\"f82f7f7b9090d096a200c7a34ad9671157f7632742084eefaf318cbb3133ed80\"",
+      "canonical": "70c9dc9d45489ba4105fe1b131d2b42017244bc2eca5bd85b1a4e1b809937877"
     },
     "wakusei-contract-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
@@ -303754,189 +304136,190 @@
   },
   "hubspot-settings-tax-rates": {
     "elysia-typebox": {
-      "generator": "asphodelos@0.8.2",
-      "date": "2026-12-02",
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-arktype": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-effect": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-valibot": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-zod": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "source": {
       "url": "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/Settings/Tax%20Rates/Rollouts/207908/2026-09/taxRates.json",
-      "pinned": "https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/Settings/Tax%20Rates/Rollouts/207908/2026-09/taxRates.json",
       "title": "Settings Tax Rates",
       "version": "2026-09",
       "openapi": "3.0.1",
       "operations": 2,
-      "bytes": 13695,
+      "bytes": 13442,
       "added": "2026-12-02",
-      "etag": "W/\"ab13de1dccfd3c1ef0b3d363a74ead3c990c3ea9139bb64b76def19c4cbbdbeb\"",
-      "sha256": "f0b6d4e1cbb88b1328f6444fa3c93a93f578186751a9b7f5e51de582d6d45353",
-      "canonical": "56f0a4858f42ee1e1df21d49c204c3d14464e8111d264a3b1d88c35e14a96914"
+      "sha256": "34ad7c9e19923cd14534c06f29929f50a638982342f9858d2926e6aa084fc77d",
+      "pinned": "https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/13f6d6cf49c5e8c8e49c8d9800beba1e72578052/PublicApiSpecs/Settings/Tax%20Rates/Rollouts/207908/2026-09/taxRates.json",
+      "updated": "2026-12-04",
+      "etag": "W/\"b1ff8fe1482180d9ff3d77b69152d2796101dd6dd11557e745e8a89e04c39b19\"",
+      "canonical": "e4934a12e71d663bb16c24032059e43f6b3c41232dc7c8fc985177ed7b82d203"
     },
     "wakusei-contract-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
@@ -341260,29 +341643,29 @@
   },
   "nextcloud-apps-cloud-federation-api": {
     "elysia-typebox": {
-      "generator": "asphodelos@0.8.2",
-      "date": "2026-12-02",
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 4,
         "codes": "TS2304 ×3, TS7006 ×1",
@@ -341291,22 +341674,22 @@
       "issue": "nakita628/takibi-hono#96"
     },
     "hono-define-handler-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 4,
         "codes": "TS2304 ×3, TS7006 ×1",
@@ -341315,15 +341698,15 @@
       "issue": "nakita628/takibi-hono#96"
     },
     "hono-openapi-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 4,
         "codes": "TS2304 ×3, TS7006 ×1",
@@ -341332,126 +341715,127 @@
       "issue": "nakita628/takibi-hono#96"
     },
     "hono-openapi-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-arktype": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-effect": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-valibot": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-zod": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "source": {
       "url": "https://raw.githubusercontent.com/nextcloud/server/master/apps/cloud_federation_api/openapi.json",
-      "pinned": "https://github.com/nextcloud/server/blob/8f0475f13a7cedd436314d93374b0b32a34de753/apps/cloud_federation_api/openapi.json",
       "title": "cloud_federation_api",
       "version": "0.0.1",
       "openapi": "3.0.3",
       "operations": 2,
-      "bytes": 14570,
+      "bytes": 15226,
       "added": "2026-12-02",
-      "etag": "W/\"2e0ff2929cd14057e0498aedaa27063b41a7d6786ab4e8c3b7835505eada8f1b\"",
-      "sha256": "86aad55dc6a2ee32122be2544266de8309f7c58426f4e5619d491c426cd10c52",
-      "canonical": "f3691013834d0d51933e7b8ef6fc2129099f0fa6cb875f87ae43eef3c85648e0"
+      "sha256": "3e9b295e1ed921c63390e8a14e3c1b87bdca5e8421d374c78404b289f223af9b",
+      "pinned": "https://github.com/nextcloud/server/blob/576765a4f77327b497a8af5203abd256deaa33b9/apps/cloud_federation_api/openapi.json",
+      "updated": "2026-12-04",
+      "etag": "W/\"f82b0b2474adb777b25de8599f15c8a6c8664288791dbbe66470e68aa893d01b\"",
+      "canonical": "85a35abdd1ace62419863903305e4893865110038c14ae6d14813803a087cf6f"
     },
     "wakusei-contract-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
@@ -353529,6 +353913,196 @@
       }
     }
   },
+  "ory-oathkeeper": {
+    "elysia-typebox": {
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-typebox": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-typebox": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-arktype": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-effect": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-valibot": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-zod": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "source": {
+      "url": "https://raw.githubusercontent.com/ory/oathkeeper/master/spec/api.json",
+      "pinned": "https://github.com/ory/oathkeeper/blob/ab46001dc7d772710066c544aeb4e1a4f78e5f6f/spec/api.json",
+      "title": "Ory Oathkeeper API",
+      "version": "",
+      "openapi": "3.0.3",
+      "operations": 7,
+      "bytes": 21133,
+      "added": "2026-12-04",
+      "etag": "W/\"d14c334ba979eb64f72cf3ed0bee86c1aa7245d1c9ccc22d69973c495487744b\"",
+      "sha256": "3a8f56666af1fa418649bc2d56f2c84bd2010638381c05a70a18b7af344121f9",
+      "canonical": "fe95d79bacc28ed82a22af7991e75ec1cc0ddbae5546f1f7c9d3cd781ceaac79"
+    },
+    "wakusei-contract-arktype": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-contract-valibot": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-contract-zod": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-arktype": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-valibot": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-zod": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    }
+  },
   "ote-godaddy-abuse": {
     "elysia-typebox": {
       "generator": "asphodelos@0.8.2",
@@ -364725,6 +365299,247 @@
       "typecheck": {
         "errors": 0
       }
+    }
+  },
+  "readarr": {
+    "elysia-typebox": {
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 1,
+        "codes": "TS2307 ×1",
+        "where": "`src/components/schemas.ts`"
+      },
+      "issue": "nakita628/asphodelos#109"
+    },
+    "hono-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 1,
+        "codes": "TS2322 ×1",
+        "where": "`src/routes.ts`"
+      },
+      "issue": "nakita628/truth#219"
+    },
+    "hono-define-handler-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 1,
+        "codes": "TS2322 ×1",
+        "where": "`src/routes.ts`"
+      },
+      "issue": "nakita628/truth#219"
+    },
+    "hono-define-handler-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 1,
+        "codes": "TS2322 ×1",
+        "where": "`src/routes.ts`"
+      },
+      "issue": "nakita628/truth#219"
+    },
+    "hono-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 1,
+        "codes": "TS2322 ×1",
+        "where": "`src/components/index.ts`"
+      },
+      "issue": "nakita628/truth#219"
+    },
+    "hono-openapi-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 1,
+        "codes": "TS2322 ×1",
+        "where": "`src/components/index.ts`"
+      },
+      "issue": "nakita628/truth#219"
+    },
+    "hono-openapi-typebox": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 1,
+        "codes": "TS2322 ×1",
+        "where": "`src/components/index.ts`"
+      },
+      "issue": "nakita628/truth#219"
+    },
+    "hono-openapi-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 1,
+        "codes": "TS2322 ×1",
+        "where": "`src/components/index.ts`"
+      },
+      "issue": "nakita628/truth#219"
+    },
+    "hono-typebox": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 1,
+        "codes": "TS2322 ×1",
+        "where": "`src/components/index.ts`"
+      },
+      "issue": "nakita628/truth#219"
+    },
+    "hono-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 1,
+        "codes": "TS2322 ×1",
+        "where": "`src/components/index.ts`"
+      },
+      "issue": "nakita628/truth#219"
+    },
+    "openapi-to-trpc-arktype": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-effect": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 1,
+        "codes": "TS2322 ×1",
+        "where": "`src/components/index.ts`"
+      },
+      "issue": "nakita628/truth#219"
+    },
+    "openapi-to-trpc-valibot": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 1,
+        "codes": "TS2322 ×1",
+        "where": "`src/components/index.ts`"
+      },
+      "issue": "nakita628/truth#219"
+    },
+    "openapi-to-trpc-zod": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 1,
+        "codes": "TS2322 ×1",
+        "where": "`src/components/index.ts`"
+      },
+      "issue": "nakita628/truth#219"
+    },
+    "source": {
+      "url": "https://raw.githubusercontent.com/Readarr/Readarr/develop/src/Readarr.Api.V1/openapi.json",
+      "pinned": "https://github.com/Readarr/Readarr/blob/0b79d3000d4e5f8425f499970b0190e2c421fceb/src/Readarr.Api.V1/openapi.json",
+      "title": "Readarr",
+      "version": "1.0.0",
+      "openapi": "3.0.1",
+      "operations": 234,
+      "bytes": 333863,
+      "added": "2026-12-04",
+      "etag": "W/\"70dd0eec14957e7155741e16309b0457e62cfe2f4add0c9b5b991997404ecbba\"",
+      "sha256": "67816240e90b225d897fa713bd3f842f90d26d4c73cb522d8a8b59d32391cad8",
+      "canonical": "59bcff46cc5e00404c454422d44c716ee1bed1f0288566bd7f2edce532dcce06"
+    },
+    "wakusei-contract-arktype": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-contract-valibot": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 1,
+        "codes": "TS2322 ×1",
+        "where": "`src/components/index.ts`"
+      },
+      "issue": "nakita628/truth#219"
+    },
+    "wakusei-contract-zod": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 1,
+        "codes": "TS2322 ×1",
+        "where": "`src/components/index.ts`"
+      },
+      "issue": "nakita628/truth#219"
+    },
+    "wakusei-server-arktype": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-valibot": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 1,
+        "codes": "TS2322 ×1",
+        "where": "`src/components/index.ts`"
+      },
+      "issue": "nakita628/truth#219"
+    },
+    "wakusei-server-zod": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 1,
+        "codes": "TS2322 ×1",
+        "where": "`src/components/index.ts`"
+      },
+      "issue": "nakita628/truth#219"
     }
   },
   "readme-oas-examples-3-0-callbacks": {
@@ -378360,6 +379175,207 @@
     "wakusei-server-zod": {
       "generator": "wakusei@0.1.1",
       "date": "2026-12-02",
+      "typecheck": {
+        "errors": 0
+      }
+    }
+  },
+  "sftpgo": {
+    "elysia-typebox": {
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 14,
+        "codes": "TS2345 ×14",
+        "where": "`src/hooks/*`"
+      },
+      "issue": "nakita628/asphodelos#110"
+    },
+    "hono-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 28,
+        "codes": "TS2304 ×21, TS7006 ×7",
+        "where": "`src/routes.ts`"
+      },
+      "issue": "nakita628/takibi-hono#96"
+    },
+    "hono-define-handler-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 28,
+        "codes": "TS2304 ×21, TS7006 ×7",
+        "where": "`src/components/index.ts`"
+      },
+      "issue": "nakita628/takibi-hono#96"
+    },
+    "hono-openapi-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 28,
+        "codes": "TS2304 ×21, TS7006 ×7",
+        "where": "`src/components/index.ts`"
+      },
+      "issue": "nakita628/takibi-hono#96"
+    },
+    "hono-openapi-typebox": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-typebox": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-arktype": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-effect": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-valibot": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-zod": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "source": {
+      "url": "https://raw.githubusercontent.com/drakkan/sftpgo/main/openapi/openapi.yaml",
+      "pinned": "https://github.com/drakkan/sftpgo/blob/b1d9a566d2a1c68769fb8468ad5a041dc0244f39/openapi/openapi.yaml",
+      "title": "SFTPGo",
+      "version": "v2.7.0",
+      "openapi": "3.0.3",
+      "operations": 119,
+      "bytes": 254261,
+      "added": "2026-12-04",
+      "etag": "W/\"68d24e729abda5080a8b5b5cf33511fdda24c7671cffc5c22877157c997c4914\"",
+      "sha256": "fc1f7b3e47ad99f00955bcefe2339d12d4252a2a558f5cfd6ebf5991b645f71d"
+    },
+    "wakusei-contract-arktype": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-contract-valibot": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-contract-zod": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-arktype": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-valibot": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-zod": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
@@ -398491,6 +399507,194 @@
       }
     }
   },
+  "vtex-orders-api-pii-version": {
+    "elysia-typebox": {
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-typebox": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-typebox": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-arktype": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-effect": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-valibot": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-zod": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "source": {
+      "url": "https://api.apis.guru/v2/specs/vtex.local/Orders-API-(PII-version)/1.0/openapi.yaml",
+      "title": "Orders API (PII version)",
+      "version": "1.0",
+      "openapi": "3.0.0",
+      "operations": 6,
+      "bytes": 208420,
+      "added": "2026-12-04",
+      "etag": "\"27056a265f220d47162c39ecfe006cfe\"",
+      "sha256": "b4642baf10f505c623a40662697199351abf300c1e1c9eb18ceba4e14f113b22"
+    },
+    "wakusei-contract-arktype": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-contract-valibot": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-contract-zod": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-arktype": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-valibot": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-zod": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    }
+  },
   "vtex-payments-gateway-api": {
     "elysia-typebox": {
       "generator": "asphodelos@0.8.2",
@@ -400798,6 +402002,382 @@
       }
     }
   },
+  "vtex-subscriptions-api-v2": {
+    "elysia-typebox": {
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-typebox": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-typebox": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-arktype": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-effect": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-valibot": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-zod": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "source": {
+      "url": "https://api.apis.guru/v2/specs/vtex.local/Subscriptions-API-(v2)/1.0/openapi.yaml",
+      "title": "Subscriptions API (v2 - DEPRECATED)",
+      "version": "1.0",
+      "openapi": "3.0.0",
+      "operations": 31,
+      "bytes": 69291,
+      "added": "2026-12-04",
+      "etag": "\"d3a98b6ce4116ac43dad505a03d857ad\"",
+      "sha256": "649dcb7ada8c5bccdee07adfd33e2354de1fb386ff8cc510472ac3fc27904168"
+    },
+    "wakusei-contract-arktype": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-contract-valibot": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-contract-zod": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-arktype": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-valibot": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-zod": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    }
+  },
+  "vtex-subscriptions-api-v3": {
+    "elysia-typebox": {
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-define-handler-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-arktype": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-effect": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-typebox": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-openapi-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-typebox": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-valibot": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "hono-zod": {
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-arktype": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-effect": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-valibot": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "openapi-to-trpc-zod": {
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "source": {
+      "url": "https://api.apis.guru/v2/specs/vtex.local/Subscriptions-API-(v3)/1.0/openapi.yaml",
+      "title": "Subscriptions API (v3)",
+      "version": "1.0",
+      "openapi": "3.0.0",
+      "operations": 20,
+      "bytes": 74282,
+      "added": "2026-12-04",
+      "etag": "\"ff263124ab02d08a6de7685a1ed48527\"",
+      "sha256": "a4fd53549a557fca726f3e3385691e8d30ea0929f363b03a99ab97091f2a7532"
+    },
+    "wakusei-contract-arktype": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-contract-valibot": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-contract-zod": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-arktype": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-valibot": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    },
+    "wakusei-server-zod": {
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
+      "typecheck": {
+        "errors": 0
+      }
+    }
+  },
   "vtex-vtex-do-api": {
     "elysia-typebox": {
       "generator": "asphodelos@0.8.2",
@@ -402406,188 +403986,189 @@
   },
   "xero-xero-app-store": {
     "elysia-typebox": {
-      "generator": "asphodelos@0.8.2",
-      "date": "2026-12-02",
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-arktype": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-effect": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-valibot": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-zod": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "source": {
       "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero-app-store.yaml",
-      "pinned": "https://github.com/XeroAPI/Xero-OpenAPI/blob/cad38324682120cf646043331583cd1e146e7d63/xero-app-store.yaml",
       "title": "Xero AppStore API",
-      "version": "20.1.0",
+      "version": "21.0.0",
       "openapi": "3.0.0",
       "operations": 4,
       "bytes": 18936,
       "added": "2026-12-02",
-      "etag": "W/\"9c90ca3f87e8cc3ab2504d7e7cb5c741684910f543ce6ea9bb7fd8c10b594e3d\"",
-      "sha256": "bb369c97a5ff122b8b277284c3647bdc1228b5c7c5f673aa175ee83e13a6b5df"
+      "sha256": "1c6a17373d4fc71bcea95e606b070c6887a9d29eb5b15f1eff5eb4adc1cea96d",
+      "pinned": "https://github.com/XeroAPI/Xero-OpenAPI/blob/154bf85f474d233d4d65d224690774e5e2504b95/xero-app-store.yaml",
+      "updated": "2026-12-04",
+      "etag": "W/\"42fec267a78d9939d872a0f3b34c857b2ffdb708a59a62bacbcd140635218fd1\""
     },
     "wakusei-contract-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
@@ -403592,188 +405173,189 @@
   },
   "xero-xero-identity": {
     "elysia-typebox": {
-      "generator": "asphodelos@0.8.2",
-      "date": "2026-12-02",
+      "generator": "asphodelos@0.8.3",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-define-handler-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-arktype": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-effect": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-openapi-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-typebox": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-valibot": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "hono-zod": {
-      "generator": "takibi-hono@0.11.1",
-      "date": "2026-12-02",
+      "generator": "takibi-hono@0.11.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-arktype": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-effect": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-valibot": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "openapi-to-trpc-zod": {
-      "generator": "openapi-to-trpc@0.4.0",
-      "date": "2026-12-02",
+      "generator": "openapi-to-trpc@0.4.1",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "source": {
       "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero-identity.yaml",
-      "pinned": "https://github.com/XeroAPI/Xero-OpenAPI/blob/cad38324682120cf646043331583cd1e146e7d63/xero-identity.yaml",
       "title": "Xero OAuth 2 Identity Service API",
-      "version": "20.1.0",
+      "version": "21.0.0",
       "openapi": "3.0.0",
       "operations": 2,
       "bytes": 5329,
       "added": "2026-12-02",
-      "etag": "W/\"c60c1af5f4d4e89893dcb072e003c64698d04da3c5ac198fd208378a114e814c\"",
-      "sha256": "6038b643d83904f31eb2bf7d1f843548428c1b084a1e628da79370b4e8949f06"
+      "sha256": "3d19481febfc55c534a09c44e68943a449c51bbf278be7105432e2b3c8e8b38f",
+      "pinned": "https://github.com/XeroAPI/Xero-OpenAPI/blob/154bf85f474d233d4d65d224690774e5e2504b95/xero-identity.yaml",
+      "updated": "2026-12-04",
+      "etag": "W/\"05c115a6220a8146c0667431736173c48ccbf17c8380953c879d8c7f0bcf1f08\""
     },
     "wakusei-contract-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-contract-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-arktype": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-valibot": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }
     },
     "wakusei-server-zod": {
-      "generator": "wakusei@0.1.1",
-      "date": "2026-12-02",
+      "generator": "wakusei@0.1.2",
+      "date": "2026-12-04",
       "typecheck": {
         "errors": 0
       }

@@ -28,7 +28,7 @@ export const cmsHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [{ oauth2: ['content'] }],
+      security: [{ oauth2: ['cms.audit_logs.read'] }],
     }),
     validator(
       'query',
@@ -129,7 +129,7 @@ export const cmsHandler = new Hono()
         'Export CMS audit logs based on specified settings. This endpoint allows users to export logs in various formats such as XLS, XLSX, or CSV. The request requires specifying details like the email, portal ID, and recipient user IDs. This is useful for auditing and monitoring changes within the CMS.',
       operationId: 'post-/cms/audit-logs/2026-09/export_/cms/audit-logs/2026-03/export',
       responses: { '204': { description: 'No content', content: {} }, default: ErrorResponse },
-      security: [{ oauth2: ['content'] }],
+      security: [{ oauth2: ['cms.audit_logs.read'] }],
     }),
     validator('json', Schema.toStandardSchemaV1(CmsAuditLoggingExportSettingsSchema)),
     (c) => { throw new Error('Not implemented') },

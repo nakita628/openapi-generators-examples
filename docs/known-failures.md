@@ -4,7 +4,7 @@ Every failed generation and every typecheck error on `main`, after the URL-in-co
 grouped by the cause that was filed. The same text is on each row of [results.json](./results.json)
 as `issue`, and [typecheck.md](./typecheck.md) repeats it in the Cause column.
 
-4821 outputs fail `tsc`. 1918 generations fail, and GitLab's `elysia-typebox` output is
+4842 outputs fail `tsc`. 1919 generations fail, and GitLab's `elysia-typebox` output is
 counted in both (it still typechecks as [asphodelos#96](https://github.com/nakita628/asphodelos/issues/96),
 and a later generation attempt also failed). 19 outputs were killed for memory or time
 even when run alone. Six more (petstore and line-shop, regenerated earlier) are stale
@@ -21,7 +21,7 @@ error codes is not counted twice.
 
 | Apps | Cause |
 | ---: | --- |
-| 1572 | [nakita628/takibi-hono#96](https://github.com/nakita628/takibi-hono/issues/96) |
+| 1575 | [nakita628/takibi-hono#96](https://github.com/nakita628/takibi-hono/issues/96) |
 | 546 | [nakita628/truth#204](https://github.com/nakita628/truth/issues/204) |
 | 489 | [nakita628/truth#206](https://github.com/nakita628/truth/issues/206) |
 | 448 | [nakita628/takibi-hono#108](https://github.com/nakita628/takibi-hono/issues/108) |
@@ -50,6 +50,7 @@ error codes is not counted twice.
 | 28 | [nakita628/takibi-hono#102](https://github.com/nakita628/takibi-hono/issues/102) |
 | 20 | [nakita628/takibi-hono#111](https://github.com/nakita628/takibi-hono/issues/111) |
 | 19 | not a bug: tsc was killed for memory or time on this one output |
+| 16 | [nakita628/truth#219](https://github.com/nakita628/truth/issues/219) |
 | 16 | [nakita628/wakusei#46](https://github.com/nakita628/wakusei/issues/46) |
 | 14 | [nakita628/takibi-hono#112](https://github.com/nakita628/takibi-hono/issues/112) |
 | 14 | [nakita628/takibi-hono#113](https://github.com/nakita628/takibi-hono/issues/113) |
@@ -72,10 +73,12 @@ error codes is not counted twice.
 | 1 | not a bug: the run was killed for time, not by the generator |
 | 1 | [nakita628/asphodelos#107](https://github.com/nakita628/asphodelos/issues/107) |
 | 1 | unclassified typecheck: TS1215 ×1 |
+| 1 | [nakita628/asphodelos#109](https://github.com/nakita628/asphodelos/issues/109) |
+| 1 | [nakita628/asphodelos#110](https://github.com/nakita628/asphodelos/issues/110) |
 
 ## [nakita628/takibi-hono#96](https://github.com/nakita628/takibi-hono/issues/96)
 
-1572 apps. Example: hono-define-handler-effect/ably-platform, hono-effect/ably-platform, hono-openapi-effect/ably-platform.
+1575 apps. Example: hono-define-handler-effect/ably-platform, hono-effect/ably-platform, hono-openapi-effect/ably-platform.
 
 - `apis-guru-misc-fulfillment` (4)
 - `ethereum-beacon-api` (4)
@@ -576,6 +579,7 @@ error codes is not counted twice.
 - `revolut-business` (3)
 - `revolut-merchant` (3)
 - `spotify` (3)
+- `sftpgo` (3)
 - `supertokens` (3)
 - `tailscale` (3)
 - `teampass` (3)
@@ -1659,3 +1663,27 @@ error codes is not counted twice.
 1 apps. Example: elysia-typebox/vapi.
 
 - `vapi` (1)
+
+## [nakita628/truth#219](https://github.com/nakita628/truth/issues/219)
+
+16 apps. Example: hono-zod/readarr, wakusei-contract-zod/readarr, openapi-to-trpc-zod/readarr.
+
+A cyclic schema's helper type annotates `format: int64` as `number` while the Zod, Valibot and Effect schemas decode it to `bigint` (`TS2322`).
+
+- `readarr` (16)
+
+## [nakita628/asphodelos#109](https://github.com/nakita628/asphodelos/issues/109)
+
+1 apps. Example: elysia-typebox/readarr.
+
+A schema whose name ends in `Link` is imported from `./links`, which is not generated (`TS2307`).
+
+- `readarr` (1)
+
+## [nakita628/asphodelos#110](https://github.com/nakita628/asphodelos/issues/110)
+
+1 apps. Example: elysia-typebox/sftpgo.
+
+Hooks pass an optional `options` argument into a client call whose query parameters are required (`TS2345`, 14 errors).
+
+- `sftpgo` (1)

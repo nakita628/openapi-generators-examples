@@ -54,7 +54,7 @@ export const cmsHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [{ oauth2: ['content'] }],
+      security: [{ oauth2: ['cms.audit_logs.read'] }],
     }),
     validator(
       'query',
@@ -68,9 +68,17 @@ export const cmsHandler = new Hono()
           limit: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.Refine(
+                    Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
+                  (value) => Number(value) >= -2147483648,
+                  () => 'must be >= -2147483648',
+                ),
+                (value) => Number(value) <= 2147483647,
+                () => 'must be <= 2147483647',
               ),
             )
               .Decode((value) => Number(value))
@@ -100,7 +108,7 @@ export const cmsHandler = new Hono()
         'Export CMS audit logs based on specified settings. This endpoint allows users to export logs in various formats such as XLS, XLSX, or CSV. The request requires specifying details like the email, portal ID, and recipient user IDs. This is useful for auditing and monitoring changes within the CMS.',
       operationId: 'post-/cms/audit-logs/2026-09/export_/cms/audit-logs/2026-03/export',
       responses: { '204': { description: 'No content', content: {} }, default: ErrorResponse },
-      security: [{ oauth2: ['content'] }],
+      security: [{ oauth2: ['cms.audit_logs.read'] }],
     }),
     validator('json', toStandardSchemaV1(CmsAuditLoggingExportSettingsSchema)),
     (c) => { throw new Error('Not implemented') },

@@ -60,7 +60,9 @@ export const indexPhpHandler = new Hono()
       'json',
       Type.Object({
         notificationType: Type.String({ description: 'Notification type, e.g. SHARE_ACCEPTED' }),
-        resourceType: Type.String({ description: 'calendar, file, contact,...' }),
+        resourceType: Type.Optional(
+          Type.Union([Type.String({ description: 'calendar, file, contact,...' }), Type.Null()]),
+        ),
         providerId: Type.Optional(
           Type.Union([Type.String({ description: 'ID of the share' }), Type.Null()]),
         ),
@@ -68,6 +70,17 @@ export const indexPhpHandler = new Hono()
           Type.Union([
             Type.Record(Type.String(), Type.Object({}), {
               description: 'The actual payload of the notification',
+            }),
+            Type.Null(),
+          ]),
+        ),
+        senderDomain: Type.Optional(
+          Type.Union([Type.String({ description: 'Domain of the sending server' }), Type.Null()]),
+        ),
+        shareType: Type.Optional(
+          Type.Union([
+            Type.String({
+              description: 'Type of the recipient the notification is about, e.g. user',
             }),
             Type.Null(),
           ]),

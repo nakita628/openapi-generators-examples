@@ -1,0 +1,433 @@
+import { oc } from '@orpc/contract'
+import { type } from 'arktype'
+import {
+  AdditionalComponentSchema,
+  Item1Schema,
+  ItemSchema,
+  MetadatumSchema,
+  PlanSchema,
+  PurchaseSettingsSchema,
+  SettingsSchema,
+  ShippingAddressSchema,
+  SkuSchema,
+} from './components'
+
+export const contract = {
+  getReportReportStatusReportId: oc
+    .route({
+      method: 'GET',
+      path: '/report/reportStatus/{reportId}',
+      tags: ['Report'],
+      summary: 'Get report status by ID',
+      description: "Retrieves the Subscription's report status, filtering by its reportId.",
+    })
+    .input(type({ reportId: type('string') })),
+  getReportSubscriptionsByDate: oc
+    .route({
+      method: 'GET',
+      path: '/report/subscriptionsByDate',
+      tags: ['Report'],
+      summary: 'Retrieve Subscription report by date',
+      description:
+        'Retrieves a report with the subscriptions created at the date interval requested',
+    })
+    .input(
+      type({
+        requesterEmail: type('string'),
+        beginDate: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        endDate: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+  getReportSubscriptionsByStatus: oc
+    .route({
+      method: 'GET',
+      path: '/report/subscriptionsByStatus',
+      tags: ['Report'],
+      summary: 'Retrieve Subscription report by Status',
+      description:
+        "Retrieves Subscriptions' reports, filtering by status. The report will be sent by email, to the address inserted in the API's path.",
+    })
+    .input(
+      type({
+        requesterEmail: type('string'),
+        status: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+  getReportSubscriptionsOrderByDate: oc
+    .route({
+      method: 'GET',
+      path: '/report/subscriptionsOrderByDate',
+      tags: ['Report'],
+      summary: 'Retrieve Subscription report by order date',
+      description:
+        'Retrieves a report regarding the Subscriptions created during the date interval of orders.',
+    })
+    .input(
+      type({
+        requesterEmail: type('string'),
+        beginDate: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        endDate: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+  getReportSubscriptionsScheduled: oc
+    .route({
+      method: 'GET',
+      path: '/report/subscriptionsScheduled',
+      tags: ['Report'],
+      summary: 'Retrieve Subscription report by schedule',
+      description:
+        'Retrieves a report regarding the Subscriptions scheduled to execute at the date interval requested',
+    })
+    .input(
+      type({
+        requesterEmail: type('string'),
+        beginDate: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        endDate: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+  getReportSubscriptionsUpdated: oc
+    .route({
+      method: 'GET',
+      path: '/report/subscriptionsUpdated',
+      tags: ['Report'],
+      summary: 'Request report by update',
+      description:
+        "Retrieves a report regarding Subscriptions updated in the date interval chosen. The report will be sent by email, to the address inserted in the API's path.",
+    })
+    .input(
+      type({
+        requesterEmail: type('string'),
+        beginDate: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        endDate: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+  getSettings: oc
+    .route({
+      method: 'GET',
+      path: '/settings',
+      tags: ['Settings'],
+      summary: 'Get Subscriptions Settings',
+      description: 'Lists the current Subscriptions settings in your store.',
+    })
+    .output(SettingsSchema),
+  postSettings: oc
+    .route({
+      method: 'POST',
+      path: '/settings',
+      tags: ['Settings'],
+      summary: 'Edit Subscriptions settings',
+      description: 'Edits Subscriptions settings in your store.',
+    })
+    .input(SettingsSchema)
+    .output(SettingsSchema),
+  getSubscriptions: oc
+    .route({
+      method: 'GET',
+      path: '/subscriptions',
+      tags: ['Subscriptions'],
+      summary: "Retrieve customer's subscriptions",
+      description:
+        "Retrieves details of a given customer's subscriptions, searching by that customer's `customerId`.",
+    })
+    .input(type({ customerId: type('string') })),
+  getSubscriptionsGroup: oc.route({
+    method: 'GET',
+    path: '/subscriptions-group',
+    tags: ['Subscription Group'],
+    summary: 'List All subscription groups',
+    description: 'Retrieves all subscription groups in your store.',
+  }),
+  getSubscriptionsGroupList: oc.route({
+    method: 'GET',
+    path: '/subscriptions-group/list',
+    tags: ['Subscription Group'],
+    summary: 'Get subscription group list',
+    description: 'Retrieves a list of Subscription groups in your store.',
+  }),
+  getSubscriptionsGroupNextPurchaseDateStr: oc
+    .route({
+      method: 'GET',
+      path: '/subscriptions-group/nextPurchase/{dateStr}',
+      tags: ['Subscription Group'],
+      summary: 'Get Next purchase',
+      description:
+        "Lists details of a given subscription group's next purchase, filtering by dateStr.",
+    })
+    .input(type({ dateStr: type('string') })),
+  getSubscriptionsGroupSimulateGroupId: oc
+    .route({
+      method: 'GET',
+      path: '/subscriptions-group/simulate/{groupId}',
+      tags: ['Subscription Group'],
+      summary: 'Get Simulation by subscription-group',
+      description: 'Retrieves Subscription simulations, filtering by groupId.',
+    })
+    .input(type({ groupId: type('string') })),
+  getSubscriptionsGroupGroupId: oc
+    .route({
+      method: 'GET',
+      path: '/subscriptions-group/{groupId}',
+      tags: ['Subscription Group'],
+      summary: 'Get Subscription by groupId',
+      description: 'Lists Subscription details, filtering by `groupId`.',
+    })
+    .input(type({ groupId: type('string') })),
+  patchSubscriptionsGroupGroupId: oc
+    .route({
+      method: 'PATCH',
+      path: '/subscriptions-group/{groupId}',
+      tags: ['Subscription Group'],
+      summary: 'Update Subscription by groupId',
+      description: 'Updates a Subscription by `groupId`.',
+    })
+    .input(
+      type({
+        groupId: type('string'),
+        isSkipped: type('boolean'),
+        item: type(Item1Schema).array().describe(''),
+        metadata: type(MetadatumSchema).array().describe(''),
+        plan: PlanSchema,
+        purchaseSettings: PurchaseSettingsSchema,
+        shippingAddress: ShippingAddressSchema,
+        status: type('string'),
+      }),
+    ),
+  postSubscriptionsGroupGroupIdAdditem: oc
+    .route({
+      method: 'POST',
+      path: '/subscriptions-group/{groupId}/additem',
+      tags: ['Subscription Group'],
+      summary: 'Add Subscription item by groupId',
+      description: 'Adds an SKU to a given Subscription, filtering by groupId.',
+    })
+    .input(
+      type({
+        groupId: type('string'),
+        endpoint: type('string'),
+        priceAtSubscriptionDate: type(
+          'number.integer >= -2147483648 & number.integer <= 2147483647',
+        ),
+        quantity: type('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        sellingPrice: type('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        sku: SkuSchema,
+      }),
+    ),
+  getSubscriptionsGroupGroupIdAddresses: oc
+    .route({
+      method: 'GET',
+      path: '/subscriptions-group/{groupId}/addresses',
+      tags: ['Subscription Group'],
+      summary: 'Get addresses by groupId',
+      description: 'Lists addresses linked to a given Subscription group, filtering by groupId.',
+    })
+    .input(type({ groupId: type('string') })),
+  postSubscriptionsGroupGroupIdAddresses: oc
+    .route({
+      method: 'POST',
+      path: '/subscriptions-group/{groupId}/addresses',
+      tags: ['Subscription Group'],
+      summary: 'Insert Addresses by groupId',
+      description:
+        'Insert address information of a given Subscription group, filtering by groupId.',
+    })
+    .input(
+      type({
+        groupId: type('string'),
+        additionalComponents: type(AdditionalComponentSchema).array().describe(''),
+        addressId: type('string'),
+        addressName: type('string'),
+        addressType: type('string'),
+        city: type('string'),
+        complement: type('string'),
+        country: type('string'),
+        formattedAddress: type('string'),
+        geoCoordinate: type('number.integer >= -2147483648 & number.integer <= 2147483647')
+          .array()
+          .describe(''),
+        neighborhood: type('string'),
+        number: type('string'),
+        postalCode: type('string'),
+        receiverName: type('string'),
+        reference: type('string'),
+        state: type('string'),
+        street: type('string'),
+      }),
+    ),
+  patchSubscriptionsGroupGroupIdCancel: oc
+    .route({
+      method: 'PATCH',
+      path: '/subscriptions-group/{groupId}/cancel',
+      tags: ['Subscription Group'],
+      summary: 'Cancel Subscription by groupId',
+      description: 'Cancels Subscription by `groupId`',
+    })
+    .input(type({ groupId: type('string') })),
+  getSubscriptionsGroupGroupIdConfig: oc
+    .route({
+      method: 'GET',
+      path: '/subscriptions-group/{groupId}/config',
+      tags: ['Subscription Group'],
+      summary: "List Subscription group's Configuration",
+      description:
+        "Retrieves details about a given subscription group's configuration, filtering by groupId.",
+    })
+    .input(type({ groupId: type('string') })),
+  getSubscriptionsGroupGroupIdConversationMessage: oc
+    .route({
+      method: 'GET',
+      path: '/subscriptions-group/{groupId}/conversation-message',
+      tags: ['Subscription Group'],
+      summary: 'Get Conversation Message by groupId',
+      description:
+        'Retrieves the conversation of a given Subscription group, filtering by groupId.',
+    })
+    .input(type({ groupId: type('string') })),
+  getSubscriptionsGroupGroupIdFrequencyOptions: oc
+    .route({
+      method: 'GET',
+      path: '/subscriptions-group/{groupId}/frequency-options',
+      tags: ['Subscription Group'],
+      summary: 'Get frequency options by groupId',
+      description: 'Lists frequency options of a given Subscription group, filtering by groupId.',
+    })
+    .input(type({ groupId: type('string') })),
+  getSubscriptionsGroupGroupIdPaymentSystems: oc
+    .route({
+      method: 'GET',
+      path: '/subscriptions-group/{groupId}/payment-systems',
+      tags: ['Subscription Group'],
+      summary: 'Get payment System by groupId',
+      description:
+        "Retrieves payment system's information of a given Subscription group, filtering by groupId.",
+    })
+    .input(type({ groupId: type('string') })),
+  getSubscriptionsGroupGroupIdWillCreate: oc
+    .route({
+      method: 'GET',
+      path: '/subscriptions-group/{groupId}/will-create',
+      tags: ['Subscription Group'],
+      summary: "List 'Will create' by groupId",
+      description: "Retrieves Subscription groups listed as 'will create', filtering by groupId.",
+    })
+    .input(type({ groupId: type('string') })),
+  postSubscriptionsGroupGroupidInstancesInstanceIdRetry: oc
+    .route({
+      method: 'POST',
+      path: '/subscriptions-group/{groupid}/instances/{instanceId}/retry',
+      tags: ['Subscription Group'],
+      summary: 'Retry subscription by groupId',
+      description:
+        'Permits the retry of a Subscription group, via API, filtering by groupId and instanceId.',
+    })
+    .input(type({ groupid: type('string'), instanceId: type('string') })),
+  getSubscriptionsList: oc.route({
+    method: 'GET',
+    path: '/subscriptions/list',
+    tags: ['Subscriptions'],
+    summary: 'Get Subscription List',
+    description: 'Retrieves a list of Subscriptions linked to your store.',
+  }),
+  getSubscriptionsSubscriptionId: oc
+    .route({
+      method: 'GET',
+      path: '/subscriptions/{subscriptionId}',
+      tags: ['Subscriptions'],
+      summary: 'Retrieve subscription by ID',
+      description: "Lists Subscription's details, searching by `subscriptionId`.",
+    })
+    .input(type({ subscriptionId: type('string') })),
+  patchSubscriptionsSubscriptionId: oc
+    .route({
+      method: 'PATCH',
+      path: '/subscriptions/{subscriptionId}',
+      tags: ['Subscriptions'],
+      summary: 'Update Subscriptions by SubscriptionId',
+      description:
+        'Update, add or alter information of a given Subscription, filtering by `subscriptionId`.',
+    })
+    .input(
+      type({
+        subscriptionId: type('string'),
+        isSkipped: type('boolean'),
+        item: ItemSchema,
+        metadata: type(MetadatumSchema).array().describe(''),
+        plan: PlanSchema,
+        purchaseSettings: PurchaseSettingsSchema,
+        shippingAddress: ShippingAddressSchema,
+        status: type('string'),
+      }),
+    ),
+  postSubscriptionsSubscriptionIdAddresses: oc
+    .route({
+      method: 'POST',
+      path: '/subscriptions/{subscriptionId}/addresses',
+      tags: ['Subscriptions'],
+      summary: 'Insert Addresses for Subscription',
+      description: "Inserts address's information to complement the Subscription details.",
+    })
+    .input(type({ subscriptionId: type('string') })),
+  patchSubscriptionsSubscriptionIdCancel: oc
+    .route({
+      method: 'PATCH',
+      path: '/subscriptions/{subscriptionId}/cancel',
+      tags: ['Subscriptions'],
+      summary: 'Cancel Subscriptions by SubscriptionId',
+      description:
+        'Cancels all Subscriptions of a subscription group. This operation does not have a rollback. Once cancelled, it cannot be re-activated',
+    })
+    .input(type({ subscriptionId: type('string') })),
+  getSubscriptionsSubscriptionIdFrequencyOptions: oc
+    .route({
+      method: 'GET',
+      path: '/subscriptions/{subscriptionId}/frequency-options',
+      tags: ['Subscriptions'],
+      summary: 'Get frequency options by subscriptionId',
+      description: 'Lists frequency options for the Subscription, filtering by `subscriptionId`.',
+    })
+    .input(type({ subscriptionId: type('string') })),
+}

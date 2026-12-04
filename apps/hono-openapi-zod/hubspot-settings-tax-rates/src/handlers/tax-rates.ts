@@ -33,7 +33,6 @@ export const taxRatesHandler = new Hono()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['tax_rates.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     }),
     validator(
@@ -80,7 +79,6 @@ export const taxRatesHandler = new Hono()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['tax_rates.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     }),
     validator('param', z.object({ taxRateGroupId: z.string().meta({ examples: [null] }) })),

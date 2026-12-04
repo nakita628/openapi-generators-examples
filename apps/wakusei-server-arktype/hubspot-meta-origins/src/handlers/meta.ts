@@ -65,7 +65,16 @@ export const getMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppId = os
       'Retrieve the list of webhook subscriptions for a specific app identified by the appId. This endpoint returns the webhook subscription details associated with the provided appId, allowing you to manage and monitor webhook integrations effectively.',
     successDescription: 'successful operation',
   })
-  .input(type({ appId: type('string').and(/.+/) }))
+  .input(
+    type({
+      appId: type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+    }),
+  )
   .output(CollectionResponseWebhookSubscriptionNoPagingSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
@@ -82,7 +91,12 @@ export const postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppId = os
   })
   .input(
     type({
-      appId: type('string').and(/.+/),
+      appId: type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
       webhookUrl: type('string').describe(
         'The URL to which webhook events will be sent. This must be a valid URL in string format.',
       ),
@@ -104,7 +118,12 @@ export const deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubs
   })
   .input(
     type({
-      appId: type('string').and(/.+/),
+      appId: type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
       'subscription-id': type('string')
         .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
         .narrow(
@@ -129,7 +148,12 @@ export const postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscr
   })
   .input(
     type({
-      appId: type('string').and(/.+/),
+      appId: type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
       'subscription-id': type('string')
         .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
         .narrow(

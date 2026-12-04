@@ -14,7 +14,7 @@ export const Oauth2SecurityScheme = {
     },
   },
   'x-hubspot-app-availability': {
-    'commerce.payment_accounts.read': { portal: ['public'], developer: false },
+    'commerce.payment_accounts.read': { portal: ['public'], user: ['public'], developer: false },
     'cpq.quotes.write': { portal: ['public'], user: ['public'], developer: false },
   },
 } as const

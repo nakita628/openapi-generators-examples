@@ -29,7 +29,6 @@ export const taxRates = new Elysia()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['tax_rates.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     },
   })
@@ -46,7 +45,6 @@ export const taxRates = new Elysia()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['tax_rates.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     },
   })

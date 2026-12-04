@@ -41,13 +41,24 @@ export const IndexPhpModel = {
   }),
   requestHandlerReceiveNotificationBody: t.Object({
     notificationType: t.String({ description: 'Notification type, e.g. SHARE_ACCEPTED' }),
-    resourceType: t.String({ description: 'calendar, file, contact,...' }),
+    resourceType: t.Optional(
+      t.Union([t.String({ description: 'calendar, file, contact,...' }), t.Null()]),
+    ),
     providerId: t.Optional(t.Union([t.String({ description: 'ID of the share' }), t.Null()])),
     notification: t.Optional(
       t.Union([
         t.Record(t.String(), t.Object({}), {
           description: 'The actual payload of the notification',
         }),
+        t.Null(),
+      ]),
+    ),
+    senderDomain: t.Optional(
+      t.Union([t.String({ description: 'Domain of the sending server' }), t.Null()]),
+    ),
+    shareType: t.Optional(
+      t.Union([
+        t.String({ description: 'Type of the recipient the notification is about, e.g. user' }),
         t.Null(),
       ]),
     ),

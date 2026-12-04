@@ -8,6 +8,8 @@ export const ApiUsageSchema = Type.Object(
       examples: [null],
     }),
     currentUsage: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'An integer indicating the current usage count of the API resource.',
       examples: [null],
     }),
@@ -37,6 +39,8 @@ export const ApiUsageSchema = Type.Object(
       }),
     ),
     usageLimit: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'An integer representing the maximum allowable usage for the API resource.',
       examples: [null],
     }),
@@ -211,6 +215,8 @@ export const PortalInformationResponseSeptember2026Schema = Type.Object(
       examples: [null],
     }),
     portalId: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'The unique identifier for the HubSpot portal, represented as an integer.',
       examples: [null],
     }),
@@ -252,11 +258,12 @@ export const Oauth2SecurityScheme = {
     authorizationCode: {
       authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
-      scopes: { 'account-info.security.read': '', oauth: '' },
+      scopes: { 'account-info.security.read': '', 'account.audit_logs.read': '', oauth: '' },
     },
   },
   'x-hubspot-app-availability': {
     'account-info.security.read': { portal: ['public', 'private'], developer: false },
+    'account.audit_logs.read': { user: ['public'], developer: false },
     oauth: { portal: ['public', 'private'], user: ['public', 'private'], developer: false },
   },
 }

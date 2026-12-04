@@ -43,10 +43,14 @@ export const getUrlMappings202609UrlMappingsId = os
       id: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ pattern: '\\d+', type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -71,10 +75,14 @@ export const deleteUrlMappings202609UrlMappingsId = os
       id: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ pattern: '\\d+', type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),

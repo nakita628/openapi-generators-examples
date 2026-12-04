@@ -10,10 +10,11 @@ export const Oauth2SecurityScheme = {
     authorizationCode: {
       authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
-      scopes: { 'crm.dealsplits.read_write': '' },
+      scopes: { 'crm.objects.deal_splits.read': '', 'crm.objects.deal_splits.write': '' },
     },
   },
   'x-hubspot-app-availability': {
-    'crm.dealsplits.read_write': { portal: ['public', 'private'], developer: false },
+    'crm.objects.deal_splits.read': { portal: ['public', 'private'], developer: false },
+    'crm.objects.deal_splits.write': { portal: ['public', 'private'], developer: false },
   },
 } as const

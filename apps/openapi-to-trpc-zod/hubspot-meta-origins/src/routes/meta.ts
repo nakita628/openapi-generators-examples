@@ -51,14 +51,7 @@ export const metaRouter = t.router({
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
   getMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppId: t.procedure
-    .input(
-      z.object({
-        appId: z
-          .string()
-          .regex(/.+/)
-          .meta({ examples: [null] }),
-      }),
-    )
+    .input(z.object({ appId: z.int32().meta({ examples: [null] }) }))
     .output(CollectionResponseWebhookSubscriptionNoPagingSchema)
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
@@ -66,10 +59,7 @@ export const metaRouter = t.router({
   postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppId: t.procedure
     .input(
       z.object({
-        appId: z
-          .string()
-          .regex(/.+/)
-          .meta({ examples: [null] }),
+        appId: z.int32().meta({ examples: [null] }),
         webhookUrl: z
           .string()
           .meta({
@@ -86,10 +76,7 @@ export const metaRouter = t.router({
   deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionId: t.procedure
     .input(
       z.object({
-        appId: z
-          .string()
-          .regex(/.+/)
-          .meta({ examples: [null] }),
+        appId: z.int32().meta({ examples: [null] }),
         'subscription-id': z
           .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
           .transform((val) => BigInt(val))
@@ -103,10 +90,7 @@ export const metaRouter = t.router({
   postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdTest: t.procedure
     .input(
       z.object({
-        appId: z
-          .string()
-          .regex(/.+/)
-          .meta({ examples: [null] }),
+        appId: z.int32().meta({ examples: [null] }),
         'subscription-id': z
           .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
           .transform((val) => BigInt(val))

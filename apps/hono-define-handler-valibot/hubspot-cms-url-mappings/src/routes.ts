@@ -436,13 +436,12 @@ export const Oauth2SecurityScheme = {
     authorizationCode: {
       authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
-      scopes: { 'cms.url_redirects.read': '', 'cms.url_redirects.write': '', content: '' },
+      scopes: { 'cms.url_redirects.read': '', 'cms.url_redirects.write': '' },
     },
   },
   'x-hubspot-app-availability': {
     'cms.url_redirects.read': { portal: ['public', 'private'], developer: false },
     'cms.url_redirects.write': { portal: ['public', 'private'], developer: false },
-    content: { portal: ['public', 'private'], developer: false },
   },
 }
 
@@ -462,10 +461,14 @@ export const getUrlMappings202609UrlMappingsIdHandler = defineHandler({
     id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ pattern: '\\d+', type: 'integer', format: 'int64', examples: [null] }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       v.metadata({ examples: [null] }),
     ),
@@ -478,10 +481,14 @@ export const deleteUrlMappings202609UrlMappingsIdHandler = defineHandler({
     id: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ pattern: '\\d+', type: 'integer', format: 'int64', examples: [null] }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       v.metadata({ examples: [null] }),
     ),

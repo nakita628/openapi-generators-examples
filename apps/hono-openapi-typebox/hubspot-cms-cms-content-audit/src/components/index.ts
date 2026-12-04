@@ -55,20 +55,27 @@ export const CmsAuditLoggingExportSettingsSchema = Type.Object(
     }),
     partition: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'An integer used for partitioning the export data, if applicable.',
         examples: [null],
       }),
     ),
     portalId: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'An integer representing the ID of the portal from which the audit logs are being exported.',
       examples: [null],
     }),
-    recipientUserIds: Type.Array(Type.Integer({ examples: [null] }), {
-      description:
-        'An array of integers specifying the IDs of users who should receive the exported file.',
-      examples: [null],
-    }),
+    recipientUserIds: Type.Array(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, examples: [null] }),
+      {
+        description:
+          'An array of integers specifying the IDs of users who should receive the exported file.',
+        examples: [null],
+      },
+    ),
     shouldMarkExportFileAsSensitive: Type.Boolean({
       description: 'A boolean indicating whether the export file should be marked as sensitive.',
       examples: [null],
@@ -79,6 +86,8 @@ export const CmsAuditLoggingExportSettingsSchema = Type.Object(
     }),
     userId: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'An integer representing the ID of the user initiating the export.',
         examples: [null],
       }),
@@ -366,10 +375,12 @@ export const Oauth2SecurityScheme = {
     authorizationCode: {
       authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
-      scopes: { content: '' },
+      scopes: { 'cms.audit_logs.read': '' },
     },
   },
-  'x-hubspot-app-availability': { content: { portal: ['public', 'private'], developer: false } },
+  'x-hubspot-app-availability': {
+    'cms.audit_logs.read': { portal: ['public', 'private'], developer: false },
+  },
 }
 
 export const ErrorResponse = {

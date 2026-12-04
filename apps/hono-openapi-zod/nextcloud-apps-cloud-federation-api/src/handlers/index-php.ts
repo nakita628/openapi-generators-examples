@@ -77,7 +77,7 @@ export const indexPhpHandler = new Hono()
     '/index.php/ocm/notifications',
     describeRoute({
       operationId: 'request_handler-receive-notification',
-      summary: 'Send a notification about an existing share',
+      summary: 'Send a notification about a known share or resource',
       tags: ['request_handler'],
       security: [{}, { bearer_auth: [] }, { basic_auth: [] }],
       responses: {
@@ -95,7 +95,7 @@ export const indexPhpHandler = new Hono()
           content: { 'application/json': { schema: resolver(ErrorSchema) } },
         },
         '501': {
-          description: 'The resource type is not supported',
+          description: 'The resource type or the notification type is not supported',
           content: { 'application/json': { schema: resolver(ErrorSchema) } },
         },
       },
@@ -106,12 +106,26 @@ export const indexPhpHandler = new Hono()
         notificationType: z
           .string()
           .meta({ description: 'Notification type, e.g. SHARE_ACCEPTED' }),
-        resourceType: z.string().meta({ description: 'calendar, file, contact,...' }),
+        resourceType: z
+          .string()
+          .nullable()
+          .meta({ description: 'calendar, file, contact,...' })
+          .exactOptional(),
         providerId: z.string().nullable().meta({ description: 'ID of the share' }).exactOptional(),
         notification: z
           .record(z.string(), z.object({}))
           .nullable()
           .meta({ description: 'The actual payload of the notification' })
+          .exactOptional(),
+        senderDomain: z
+          .string()
+          .nullable()
+          .meta({ description: 'Domain of the sending server' })
+          .exactOptional(),
+        shareType: z
+          .string()
+          .nullable()
+          .meta({ description: 'Type of the recipient the notification is about, e.g. user' })
           .exactOptional(),
       }),
     ),

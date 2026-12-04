@@ -40,12 +40,32 @@ export const metaHandler = new Hono()
   )
   .get(
     '/meta/network-origins/2026-09/ip-ranges/webhook-subscriptions/:appId',
-    sValidator('param', type({ appId: type('string').and(/.+/) })),
+    sValidator(
+      'param',
+      type({
+        appId: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
     (c) => { throw new Error('Not implemented') },
   )
   .post(
     '/meta/network-origins/2026-09/ip-ranges/webhook-subscriptions/:appId',
-    sValidator('param', type({ appId: type('string').and(/.+/) })),
+    sValidator(
+      'param',
+      type({
+        appId: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
     sValidator('json', WebhookSubscriptionRequestSchema),
     (c) => { throw new Error('Not implemented') },
   )
@@ -54,7 +74,12 @@ export const metaHandler = new Hono()
     sValidator(
       'param',
       type({
-        appId: type('string').and(/.+/),
+        appId: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
         'subscription-id': type('string')
           .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
           .narrow(
@@ -71,7 +96,12 @@ export const metaHandler = new Hono()
     sValidator(
       'param',
       type({
-        appId: type('string').and(/.+/),
+        appId: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
         'subscription-id': type('string')
           .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
           .narrow(

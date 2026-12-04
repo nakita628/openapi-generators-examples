@@ -42,7 +42,10 @@ export const dealSplits = new Elysia()
       summary: 'Read a batch of deal split objects by their associated deal object internal ID',
       description: 'Read a batch of deal split objects by their associated deal object internal ID',
       operationId: 'post-/deal-splits/2026-09/batch/read_/crm/objects/v3/deals/splits/batch/read',
-      security: [{ oauth2: ['crm.dealsplits.read_write'] }],
+      security: [
+        { oauth2: ['crm.objects.deal_splits.read'] },
+        { oauth2: ['crm.objects.deal_splits.write'] },
+      ],
     },
   })
   .post('/deal-splits/2026-09/batch/upsert', ({ body }) => { throw new Error('Not implemented') }, {
@@ -60,6 +63,9 @@ export const dealSplits = new Elysia()
         'Create or replace deal splits for deals with the provided IDs. Deal split percentages for each deal must sum up to 1.0 (100%) and may have up to 8 decimal places',
       operationId:
         'post-/deal-splits/2026-09/batch/upsert_/crm/objects/v3/deals/splits/batch/upsert',
-      security: [{ oauth2: ['crm.dealsplits.read_write'] }],
+      security: [
+        { oauth2: ['crm.objects.deal_splits.read'] },
+        { oauth2: ['crm.objects.deal_splits.write'] },
+      ],
     },
   })

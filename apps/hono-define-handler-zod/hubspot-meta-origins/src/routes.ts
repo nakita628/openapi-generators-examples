@@ -308,8 +308,10 @@ export const getMetaNetworkOrigins202609IpRangesSimpleHandler = defineHandler({
 export const getMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdHandler = defineHandler({
   param: z.object({
     appId: z
-      .string()
-      .regex(/.+/)
+      .preprocess(
+        (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+        z.int32(),
+      )
       .meta({ examples: [null] }),
   }),
   response: CollectionResponseWebhookSubscriptionNoPagingSchema,
@@ -318,8 +320,10 @@ export const getMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdHandler
 export const postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdHandler = defineHandler({
   param: z.object({
     appId: z
-      .string()
-      .regex(/.+/)
+      .preprocess(
+        (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+        z.int32(),
+      )
       .meta({ examples: [null] }),
   }),
   json: WebhookSubscriptionRequestSchema,
@@ -330,8 +334,10 @@ export const deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubs
   defineHandler({
     param: z.object({
       appId: z
-        .string()
-        .regex(/.+/)
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        )
         .meta({ examples: [null] }),
       'subscription-id': z.coerce
         .bigint()
@@ -344,8 +350,10 @@ export const postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscr
   defineHandler({
     param: z.object({
       appId: z
-        .string()
-        .regex(/.+/)
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        )
         .meta({ examples: [null] }),
       'subscription-id': z.coerce
         .bigint()

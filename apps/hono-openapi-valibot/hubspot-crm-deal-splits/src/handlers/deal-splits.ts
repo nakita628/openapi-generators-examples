@@ -37,7 +37,10 @@ export const dealSplitsHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [{ oauth2: ['crm.dealsplits.read_write'] }],
+      security: [
+        { oauth2: ['crm.objects.deal_splits.read'] },
+        { oauth2: ['crm.objects.deal_splits.write'] },
+      ],
     }),
     validator('json', BatchInputPublicObjectIdSchema),
     (c) => { throw new Error('Not implemented') },
@@ -73,7 +76,10 @@ export const dealSplitsHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [{ oauth2: ['crm.dealsplits.read_write'] }],
+      security: [
+        { oauth2: ['crm.objects.deal_splits.read'] },
+        { oauth2: ['crm.objects.deal_splits.write'] },
+      ],
     }),
     validator('json', PublicDealSplitsBatchCreateRequestSchema),
     (c) => { throw new Error('Not implemented') },

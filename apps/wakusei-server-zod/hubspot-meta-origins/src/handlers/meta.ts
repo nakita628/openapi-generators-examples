@@ -88,8 +88,10 @@ export const getMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppId = os
   .input(
     z.object({
       appId: z
-        .string()
-        .regex(/.+/)
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        )
         .meta({ examples: [null] }),
     }),
   )
@@ -110,8 +112,10 @@ export const postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppId = os
   .input(
     z.object({
       appId: z
-        .string()
-        .regex(/.+/)
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        )
         .meta({ examples: [null] }),
       webhookUrl: z
         .string()
@@ -139,8 +143,10 @@ export const deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubs
   .input(
     z.object({
       appId: z
-        .string()
-        .regex(/.+/)
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        )
         .meta({ examples: [null] }),
       'subscription-id': z.coerce
         .bigint()
@@ -164,8 +170,10 @@ export const postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscr
   .input(
     z.object({
       appId: z
-        .string()
-        .regex(/.+/)
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        )
         .meta({ examples: [null] }),
       'subscription-id': z.coerce
         .bigint()

@@ -61,7 +61,7 @@ export const contract = {
       method: 'POST',
       path: '/index.php/ocm/notifications',
       tags: ['request_handler'],
-      summary: 'Send a notification about an existing share',
+      summary: 'Send a notification about a known share or resource',
       successStatus: 201,
       successDescription: 'The notification was successfully received',
     })
@@ -71,12 +71,23 @@ export const contract = {
           v.string(),
           v.description('Notification type, e.g. SHARE_ACCEPTED'),
         ),
-        resourceType: v.pipe(v.string(), v.description('calendar, file, contact,...')),
+        resourceType: v.optional(
+          v.pipe(v.nullable(v.string()), v.description('calendar, file, contact,...')),
+        ),
         providerId: v.optional(v.pipe(v.nullable(v.string()), v.description('ID of the share'))),
         notification: v.optional(
           v.pipe(
             v.nullable(v.record(v.string(), v.object({}))),
             v.description('The actual payload of the notification'),
+          ),
+        ),
+        senderDomain: v.optional(
+          v.pipe(v.nullable(v.string()), v.description('Domain of the sending server')),
+        ),
+        shareType: v.optional(
+          v.pipe(
+            v.nullable(v.string()),
+            v.description('Type of the recipient the notification is about, e.g. user'),
           ),
         ),
       }),

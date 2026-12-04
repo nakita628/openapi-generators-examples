@@ -15,7 +15,7 @@ export const urlMappings = new Elysia()
       description:
         'Retrieve a list of URL mappings from the HubSpot account. This endpoint provides access to URL mapping configurations, which can be used to manage and redirect URLs within the HubSpot CMS. It is useful for understanding how URLs are structured and redirected in your content management setup.',
       operationId: 'get-/url-mappings/2026-09/url-mappings_/url-mappings/v3/url-mappings',
-      security: [{ oauth2: ['content'] }, { oauth2: ['cms.url_redirects.read'] }],
+      security: [{ oauth2: ['cms.url_redirects.read'] }],
     },
   })
   .post('/url-mappings/2026-09/url-mappings', ({ body }) => { throw new Error('Not implemented') }, {
@@ -27,7 +27,7 @@ export const urlMappings = new Elysia()
       description:
         'Create a new URL mapping in your HubSpot account. This endpoint allows you to define URL redirections and mappings, which can be useful for managing site navigation and SEO. The request body must include all required properties of the UrlMapping schema.',
       operationId: 'post-/url-mappings/2026-09/url-mappings_/url-mappings/v3/url-mappings',
-      security: [{ oauth2: ['cms.url_redirects.write'] }, { oauth2: ['content'] }],
+      security: [{ oauth2: ['cms.url_redirects.write'] }],
     },
   })
   .get('/url-mappings/2026-09/url-mappings/:id', ({ params }) => { throw new Error('Not implemented') }, {
@@ -39,7 +39,7 @@ export const urlMappings = new Elysia()
       description:
         'Retrieve a specific URL mapping by its unique identifier. This endpoint is useful for obtaining details about a particular URL mapping configuration within your HubSpot account. It requires the ID of the URL mapping as a path parameter.',
       operationId: 'get-/url-mappings/2026-09/url-mappings/{id}_/url-mappings/v3/url-mappings/{id}',
-      security: [{ oauth2: ['content'] }, { oauth2: ['cms.url_redirects.read'] }],
+      security: [{ oauth2: ['cms.url_redirects.read'] }],
     },
   })
   .delete('/url-mappings/2026-09/url-mappings/:id', ({ params }) => { throw new Error('Not implemented') }, {
@@ -52,6 +52,6 @@ export const urlMappings = new Elysia()
         'Delete a specific URL mapping in your HubSpot account using its unique identifier. This operation will remove the URL mapping permanently, and it requires appropriate write and delete permissions.',
       operationId:
         'delete-/url-mappings/2026-09/url-mappings/{id}_/url-mappings/v3/url-mappings/{id}',
-      security: [{ oauth2: ['cms.url_redirects.write'] }, { oauth2: ['content'] }],
+      security: [{ oauth2: ['cms.url_redirects.write'] }],
     },
   })

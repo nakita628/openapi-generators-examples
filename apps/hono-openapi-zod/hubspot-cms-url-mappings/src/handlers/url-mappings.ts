@@ -24,7 +24,7 @@ export const urlMappingsHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [{ oauth2: ['content'] }, { oauth2: ['cms.url_redirects.read'] }],
+      security: [{ oauth2: ['cms.url_redirects.read'] }],
     }),
     (c) => { throw new Error('Not implemented') },
   )
@@ -37,7 +37,7 @@ export const urlMappingsHandler = new Hono()
         'Create a new URL mapping in your HubSpot account. This endpoint allows you to define URL redirections and mappings, which can be useful for managing site navigation and SEO. The request body must include all required properties of the UrlMapping schema.',
       operationId: 'post-/url-mappings/2026-09/url-mappings_/url-mappings/v3/url-mappings',
       responses: { default: ErrorResponse },
-      security: [{ oauth2: ['cms.url_redirects.write'] }, { oauth2: ['content'] }],
+      security: [{ oauth2: ['cms.url_redirects.write'] }],
     }),
     validator('json', UrlMappingSchema),
     (c) => { throw new Error('Not implemented') },
@@ -57,7 +57,7 @@ export const urlMappingsHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [{ oauth2: ['content'] }, { oauth2: ['cms.url_redirects.read'] }],
+      security: [{ oauth2: ['cms.url_redirects.read'] }],
     }),
     validator(
       'param',
@@ -80,7 +80,7 @@ export const urlMappingsHandler = new Hono()
       operationId:
         'delete-/url-mappings/2026-09/url-mappings/{id}_/url-mappings/v3/url-mappings/{id}',
       responses: { '204': { description: 'No content', content: {} }, default: ErrorResponse },
-      security: [{ oauth2: ['cms.url_redirects.write'] }, { oauth2: ['content'] }],
+      security: [{ oauth2: ['cms.url_redirects.write'] }],
     }),
     validator(
       'param',

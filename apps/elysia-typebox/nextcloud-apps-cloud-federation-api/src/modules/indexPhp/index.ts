@@ -24,7 +24,7 @@ export const indexPhp = new Elysia()
     },
     detail: {
       tags: ['request_handler'],
-      summary: 'Send a notification about an existing share',
+      summary: 'Send a notification about a known share or resource',
       operationId: 'request_handler-receive-notification',
       security: [{}, { bearer_auth: [] }, { basic_auth: [] }],
     },

@@ -62,7 +62,7 @@ export const indexPhpHandler = new Hono()
     '/index.php/ocm/notifications',
     describeRoute({
       operationId: 'request_handler-receive-notification',
-      summary: 'Send a notification about an existing share',
+      summary: 'Send a notification about a known share or resource',
       tags: ['request_handler'],
       security: [{}, { bearer_auth: [] }, { basic_auth: [] }],
       responses: {
@@ -80,7 +80,7 @@ export const indexPhpHandler = new Hono()
           content: { 'application/json': { schema: resolver(ErrorSchema) } },
         },
         '501': {
-          description: 'The resource type is not supported',
+          description: 'The resource type or the notification type is not supported',
           content: { 'application/json': { schema: resolver(ErrorSchema) } },
         },
       },
@@ -89,11 +89,15 @@ export const indexPhpHandler = new Hono()
       'json',
       type({
         notificationType: type('string').describe('Notification type, e.g. SHARE_ACCEPTED'),
-        resourceType: type('string').describe('calendar, file, contact,...'),
+        'resourceType?': type('string | null').describe('calendar, file, contact,...'),
         'providerId?': type('string | null').describe('ID of the share'),
         'notification?': type(type({ '[string]': type({}) }))
           .or('null')
           .describe('The actual payload of the notification'),
+        'senderDomain?': type('string | null').describe('Domain of the sending server'),
+        'shareType?': type('string | null').describe(
+          'Type of the recipient the notification is about, e.g. user',
+        ),
       }),
     ),
     (c) => { throw new Error('Not implemented') },

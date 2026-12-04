@@ -58,9 +58,7 @@ export const metaRouter = t.router({
     .input(
       Schema.toStandardSchemaV1(
         Schema.Struct({
-          appId: Schema.String.check(Schema.isPattern(/.+/)).annotate({
-            jsonSchemaExamples: [null],
-          }),
+          appId: Schema.Number.check(Schema.isInt32()).annotate({ jsonSchemaExamples: [null] }),
         }),
       ),
     )
@@ -72,9 +70,7 @@ export const metaRouter = t.router({
     .input(
       Schema.toStandardSchemaV1(
         Schema.Struct({
-          appId: Schema.String.check(Schema.isPattern(/.+/)).annotate({
-            jsonSchemaExamples: [null],
-          }),
+          appId: Schema.Number.check(Schema.isInt32()).annotate({ jsonSchemaExamples: [null] }),
           webhookUrl: Schema.String.annotate({
             description:
               'The URL to which webhook events will be sent. This must be a valid URL in string format.',
@@ -91,9 +87,7 @@ export const metaRouter = t.router({
     .input(
       Schema.toStandardSchemaV1(
         Schema.Struct({
-          appId: Schema.String.check(Schema.isPattern(/.+/)).annotate({
-            jsonSchemaExamples: [null],
-          }),
+          appId: Schema.Number.check(Schema.isInt32()).annotate({ jsonSchemaExamples: [null] }),
           'subscription-id': Schema.Union([
             Schema.BigInt,
             Schema.Number.check(Schema.isInt()),
@@ -125,9 +119,7 @@ export const metaRouter = t.router({
     .input(
       Schema.toStandardSchemaV1(
         Schema.Struct({
-          appId: Schema.String.check(Schema.isPattern(/.+/)).annotate({
-            jsonSchemaExamples: [null],
-          }),
+          appId: Schema.Number.check(Schema.isInt32()).annotate({ jsonSchemaExamples: [null] }),
           'subscription-id': Schema.Union([
             Schema.BigInt,
             Schema.Number.check(Schema.isInt()),

@@ -333,11 +333,12 @@ export const Oauth2SecurityScheme = {
     authorizationCode: {
       authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
-      scopes: { 'account-info.security.read': '', oauth: '' },
+      scopes: { 'account-info.security.read': '', 'account.audit_logs.read': '', oauth: '' },
     },
   },
   'x-hubspot-app-availability': {
     'account-info.security.read': { portal: ['public', 'private'], developer: false },
+    'account.audit_logs.read': { user: ['public'], developer: false },
     oauth: { portal: ['public', 'private'], user: ['public', 'private'], developer: false },
   },
 }

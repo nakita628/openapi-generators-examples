@@ -58,12 +58,26 @@ export const indexPhpRouter = t.router({
         notificationType: z
           .string()
           .meta({ description: 'Notification type, e.g. SHARE_ACCEPTED' }),
-        resourceType: z.string().meta({ description: 'calendar, file, contact,...' }),
+        resourceType: z
+          .string()
+          .nullable()
+          .meta({ description: 'calendar, file, contact,...' })
+          .exactOptional(),
         providerId: z.string().nullable().meta({ description: 'ID of the share' }).exactOptional(),
         notification: z
           .record(z.string(), z.object({}))
           .nullable()
           .meta({ description: 'The actual payload of the notification' })
+          .exactOptional(),
+        senderDomain: z
+          .string()
+          .nullable()
+          .meta({ description: 'Domain of the sending server' })
+          .exactOptional(),
+        shareType: z
+          .string()
+          .nullable()
+          .meta({ description: 'Type of the recipient the notification is about, e.g. user' })
           .exactOptional(),
       }),
     )

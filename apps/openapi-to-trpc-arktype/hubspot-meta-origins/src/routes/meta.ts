@@ -31,7 +31,7 @@ export const metaRouter = t.router({
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
   getMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppId: t.procedure
-    .input(type({ appId: type('string').and(/.+/) }))
+    .input(type({ appId: 'number.integer >= -2147483648 & number.integer <= 2147483647' }))
     .output(CollectionResponseWebhookSubscriptionNoPagingSchema)
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
@@ -39,7 +39,7 @@ export const metaRouter = t.router({
   postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppId: t.procedure
     .input(
       type({
-        appId: type('string').and(/.+/),
+        appId: 'number.integer >= -2147483648 & number.integer <= 2147483647',
         webhookUrl: type('string').describe(
           'The URL to which webhook events will be sent. This must be a valid URL in string format.',
         ),
@@ -52,7 +52,7 @@ export const metaRouter = t.router({
   deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionId: t.procedure
     .input(
       type({
-        appId: type('string').and(/.+/),
+        appId: 'number.integer >= -2147483648 & number.integer <= 2147483647',
         'subscription-id': type('bigint | number.integer')
           .or(/^-?\d+$/)
           .pipe((data) => BigInt(data))
@@ -69,7 +69,7 @@ export const metaRouter = t.router({
   postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdTest: t.procedure
     .input(
       type({
-        appId: type('string').and(/.+/),
+        appId: 'number.integer >= -2147483648 & number.integer <= 2147483647',
         'subscription-id': type('bigint | number.integer')
           .or(/^-?\d+$/)
           .pipe((data) => BigInt(data))

@@ -105,7 +105,17 @@ export const metaHandler = new Hono()
         { oauth2: ['origins.ip_ranges.webhook.write'] },
       ],
     }),
-    validator('param', type({ appId: type('string').and(/.+/) })),
+    validator(
+      'param',
+      type({
+        appId: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
     (c) => { throw new Error('Not implemented') },
   )
   .post(
@@ -136,7 +146,17 @@ export const metaHandler = new Hono()
       },
       security: [{ oauth2: ['origins.ip_ranges.webhook.write'] }],
     }),
-    validator('param', type({ appId: type('string').and(/.+/) })),
+    validator(
+      'param',
+      type({
+        appId: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
     validator('json', WebhookSubscriptionRequestSchema),
     (c) => { throw new Error('Not implemented') },
   )
@@ -155,7 +175,12 @@ export const metaHandler = new Hono()
     validator(
       'param',
       type({
-        appId: type('string').and(/.+/),
+        appId: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
         'subscription-id': type('string')
           .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
           .narrow(
@@ -182,7 +207,12 @@ export const metaHandler = new Hono()
     validator(
       'param',
       type({
-        appId: type('string').and(/.+/),
+        appId: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
         'subscription-id': type('string')
           .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
           .narrow(

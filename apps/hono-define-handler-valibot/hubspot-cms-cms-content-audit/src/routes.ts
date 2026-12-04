@@ -396,10 +396,12 @@ export const Oauth2SecurityScheme = {
     authorizationCode: {
       authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
-      scopes: { content: '' },
+      scopes: { 'cms.audit_logs.read': '' },
     },
   },
-  'x-hubspot-app-availability': { content: { portal: ['public', 'private'], developer: false } },
+  'x-hubspot-app-availability': {
+    'cms.audit_logs.read': { portal: ['public', 'private'], developer: false },
+  },
 }
 
 export const ErrorResponse = {
@@ -415,6 +417,11 @@ export const getCmsAuditLogs202609Handler = defineHandler({
       eventType: v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', examples: [null] },
+            examples: [null],
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
         ),
@@ -424,7 +431,13 @@ export const getCmsAuditLogs202609Handler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -436,6 +449,11 @@ export const getCmsAuditLogs202609Handler = defineHandler({
       objectId: v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', examples: [null] },
+            examples: [null],
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
         ),
@@ -444,6 +462,11 @@ export const getCmsAuditLogs202609Handler = defineHandler({
       objectType: v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', examples: [null] },
+            examples: [null],
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
         ),
@@ -452,6 +475,11 @@ export const getCmsAuditLogs202609Handler = defineHandler({
       sort: v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', examples: [null] },
+            examples: [null],
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
         ),
@@ -460,6 +488,11 @@ export const getCmsAuditLogs202609Handler = defineHandler({
       userId: v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', examples: [null] },
+            examples: [null],
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
         ),

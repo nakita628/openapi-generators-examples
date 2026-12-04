@@ -183,12 +183,30 @@ export const getMetaNetworkOrigins202609IpRangesSimpleHandler = defineHandler({
 })
 
 export const getMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdHandler = defineHandler({
-  param: { '~standard': type({ appId: type('string').and(/.+/) })['~standard'] },
+  param: {
+    '~standard': type({
+      appId: type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+    })['~standard'],
+  },
   response: { '~standard': CollectionResponseWebhookSubscriptionNoPagingSchema['~standard'] },
 })
 
 export const postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdHandler = defineHandler({
-  param: { '~standard': type({ appId: type('string').and(/.+/) })['~standard'] },
+  param: {
+    '~standard': type({
+      appId: type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+    })['~standard'],
+  },
   json: { '~standard': WebhookSubscriptionRequestSchema['~standard'] },
   response: { '~standard': WebhookSubscriptionSchema['~standard'] },
 })
@@ -197,7 +215,12 @@ export const deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubs
   defineHandler({
     param: {
       '~standard': type({
-        appId: type('string').and(/.+/),
+        appId: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
         'subscription-id': type('string')
           .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
           .narrow(
@@ -213,7 +236,12 @@ export const postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscr
   defineHandler({
     param: {
       '~standard': type({
-        appId: type('string').and(/.+/),
+        appId: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
         'subscription-id': type('string')
           .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
           .narrow(

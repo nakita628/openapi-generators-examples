@@ -59,7 +59,10 @@ export const metaRouter = t.router({
   getMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppId: t.procedure
     .input(
       v.object({
-        appId: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
+        appId: v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.metadata({ examples: [null] }),
+        ),
       }),
     )
     .output(CollectionResponseWebhookSubscriptionNoPagingSchema)
@@ -69,7 +72,10 @@ export const metaRouter = t.router({
   postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppId: t.procedure
     .input(
       v.object({
-        appId: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
+        appId: v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.metadata({ examples: [null] }),
+        ),
         webhookUrl: v.pipe(
           v.string(),
           v.description(
@@ -86,7 +92,10 @@ export const metaRouter = t.router({
   deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionId: t.procedure
     .input(
       v.object({
-        appId: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
+        appId: v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.metadata({ examples: [null] }),
+        ),
         'subscription-id': v.pipe(
           v.pipe(
             v.union([
@@ -108,7 +117,10 @@ export const metaRouter = t.router({
   postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdTest: t.procedure
     .input(
       v.object({
-        appId: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
+        appId: v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.metadata({ examples: [null] }),
+        ),
         'subscription-id': v.pipe(
           v.pipe(
             v.union([

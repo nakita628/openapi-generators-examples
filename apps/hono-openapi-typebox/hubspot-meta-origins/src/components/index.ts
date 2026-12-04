@@ -76,6 +76,8 @@ export type CollectionResponseIpRangeNoPaging = Static<
 export const WebhookSubscriptionSchema = Type.Object(
   {
     appId: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'The unique identifier of the application that owns the webhook subscription. It is an integer.',
       examples: [null],
@@ -87,6 +89,8 @@ export const WebhookSubscriptionSchema = Type.Object(
     }),
     createdByUserId: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           'The unique identifier of the user who created the webhook subscription. It is an integer.',
         examples: [null],
@@ -98,6 +102,8 @@ export const WebhookSubscriptionSchema = Type.Object(
       examples: [null],
     }),
     portalId: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'The unique identifier of the HubSpot portal associated with the webhook subscription. It is an integer.',
       examples: [null],

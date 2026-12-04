@@ -134,8 +134,11 @@ export const metaHandler = new Hono()
       'param',
       z.object({
         appId: z
-          .string()
-          .regex(/.+/)
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
           .meta({ examples: [null] }),
       }),
     ),
@@ -173,8 +176,11 @@ export const metaHandler = new Hono()
       'param',
       z.object({
         appId: z
-          .string()
-          .regex(/.+/)
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
           .meta({ examples: [null] }),
       }),
     ),
@@ -197,8 +203,11 @@ export const metaHandler = new Hono()
       'param',
       z.object({
         appId: z
-          .string()
-          .regex(/.+/)
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
           .meta({ examples: [null] }),
         'subscription-id': z.coerce
           .bigint()
@@ -224,8 +233,11 @@ export const metaHandler = new Hono()
       'param',
       z.object({
         appId: z
-          .string()
-          .regex(/.+/)
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
           .meta({ examples: [null] }),
         'subscription-id': z.coerce
           .bigint()

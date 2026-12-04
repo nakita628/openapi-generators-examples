@@ -247,7 +247,6 @@ export const Oauth2SecurityScheme = {
       authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
       scopes: {
-        'cpq.quotes.read': '',
         'cpq.quotes.write': '',
         'crm.objects.quotes.read': '',
         'crm.objects.quotes.write': '',
@@ -256,7 +255,6 @@ export const Oauth2SecurityScheme = {
     },
   },
   'x-hubspot-app-availability': {
-    'cpq.quotes.read': { portal: ['public'], user: ['public'], developer: false },
     'cpq.quotes.write': { portal: ['public'], user: ['public'], developer: false },
     'crm.objects.quotes.read': {
       portal: ['public', 'private'],
@@ -264,7 +262,11 @@ export const Oauth2SecurityScheme = {
       developer: false,
     },
     'crm.objects.quotes.write': { portal: ['public', 'private'], developer: false },
-    'tax_rates.read': { portal: ['public', 'private'], developer: false },
+    'tax_rates.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
   },
 }
 
@@ -279,8 +281,12 @@ export const getTaxRates202609TaxRatesHandler = defineHandler({
       active: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -289,7 +295,13 @@ export const getTaxRates202609TaxRatesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),

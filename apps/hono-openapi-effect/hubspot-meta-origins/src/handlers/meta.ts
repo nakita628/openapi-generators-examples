@@ -178,9 +178,18 @@ export const metaHandler = new Hono()
       'param',
       Schema.toStandardSchemaV1(
         Schema.Struct({
-          appId: Schema.String.check(Schema.isPattern(/.+/)).annotate({
-            jsonSchemaExamples: [null],
-          }),
+          appId: Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .check(Schema.isInt32())
+            .annotate({ jsonSchemaExamples: [null] }),
         }),
       ),
     ),
@@ -221,9 +230,18 @@ export const metaHandler = new Hono()
       'param',
       Schema.toStandardSchemaV1(
         Schema.Struct({
-          appId: Schema.String.check(Schema.isPattern(/.+/)).annotate({
-            jsonSchemaExamples: [null],
-          }),
+          appId: Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .check(Schema.isInt32())
+            .annotate({ jsonSchemaExamples: [null] }),
         }),
       ),
     ),
@@ -246,9 +264,18 @@ export const metaHandler = new Hono()
       'param',
       Schema.toStandardSchemaV1(
         Schema.Struct({
-          appId: Schema.String.check(Schema.isPattern(/.+/)).annotate({
-            jsonSchemaExamples: [null],
-          }),
+          appId: Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .check(Schema.isInt32())
+            .annotate({ jsonSchemaExamples: [null] }),
           'subscription-id': Schema.BigIntFromString.check(
             Schema.isBetweenBigInt({
               minimum: -9223372036854775808n,
@@ -276,9 +303,18 @@ export const metaHandler = new Hono()
       'param',
       Schema.toStandardSchemaV1(
         Schema.Struct({
-          appId: Schema.String.check(Schema.isPattern(/.+/)).annotate({
-            jsonSchemaExamples: [null],
-          }),
+          appId: Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .check(Schema.isInt32())
+            .annotate({ jsonSchemaExamples: [null] }),
           'subscription-id': Schema.BigIntFromString.check(
             Schema.isBetweenBigInt({
               minimum: -9223372036854775808n,

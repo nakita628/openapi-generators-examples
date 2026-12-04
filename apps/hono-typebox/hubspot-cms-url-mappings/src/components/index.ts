@@ -194,6 +194,8 @@ export const UrlMappingSchema = Type.Object(
       examples: [null],
     }),
     createdById: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'The identifier of the user who created the URL mapping.',
       examples: [null],
     }),
@@ -260,15 +262,21 @@ export const UrlMappingSchema = Type.Object(
       examples: [null],
     }),
     portalId: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'The identifier for the HubSpot portal associated with this URL mapping.',
       examples: [null],
     }),
     precedence: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'An integer representing the precedence of the URL mapping, used to determine order of evaluation.',
       examples: [null],
     }),
     redirectStyle: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'An integer representing the style of redirection used.',
       examples: [null],
     }),
@@ -282,6 +290,8 @@ export const UrlMappingSchema = Type.Object(
       examples: [null],
     }),
     updatedById: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'The identifier of the user who last updated the URL mapping.',
       examples: [null],
     }),
@@ -298,13 +308,12 @@ export const Oauth2SecurityScheme = {
     authorizationCode: {
       authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
-      scopes: { 'cms.url_redirects.read': '', 'cms.url_redirects.write': '', content: '' },
+      scopes: { 'cms.url_redirects.read': '', 'cms.url_redirects.write': '' },
     },
   },
   'x-hubspot-app-availability': {
     'cms.url_redirects.read': { portal: ['public', 'private'], developer: false },
     'cms.url_redirects.write': { portal: ['public', 'private'], developer: false },
-    content: { portal: ['public', 'private'], developer: false },
   },
 }
 
