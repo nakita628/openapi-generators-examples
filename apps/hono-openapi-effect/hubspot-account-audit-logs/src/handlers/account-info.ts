@@ -33,7 +33,10 @@ export const accountInfoHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [{ oauth2: ['account-info.security.read'] }],
+      security: [
+        { oauth2: ['account-info.security.read'] },
+        { oauth2: ['account.audit_logs.read'] },
+      ],
     }),
     validator(
       'query',

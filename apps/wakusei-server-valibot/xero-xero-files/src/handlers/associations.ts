@@ -27,7 +27,7 @@ export const getAssociationsObjectId = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', maximum: 100 }),
+            v.metadata({ type: 'integer', maximum: 100, examples: [50] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -41,7 +41,7 @@ export const getAssociationsObjectId = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1 }),
+            v.metadata({ type: 'integer', minimum: 1, examples: [2] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -84,6 +84,14 @@ export const getAssociationsCount = os
     v.object({
       ObjectIds: v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            format: 'uuid',
+            examples: ['1270bf7c-5d18-473a-9231-1e36c4bd33ed'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(

@@ -5,7 +5,7 @@ export const AmountSchema = v.pipe(
     currency: v.pipe(
       v.string(),
       v.description(
-        'The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes).',
+        'The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes) of the amount.',
       ),
     ),
     value: v.pipe(
@@ -20,7 +20,7 @@ export const AmountSchema = v.pipe(
         v.maxValue(9223372036854775807n),
       ),
       v.description(
-        'The amount of the transaction, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).',
+        'The numeric value of the amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).',
       ),
     ),
   }),
@@ -37,7 +37,7 @@ export const ExchangeSideSchema = v.pipe(
 export type ExchangeSide = v.InferOutput<typeof ExchangeSideSchema>
 
 export const RateTypeSchema = v.pipe(
-  v.picklist(['splitPayment', 'balanceConversion', 'transfer', 'splitRefund']),
+  v.picklist(['splitPayment', 'balanceConversion', 'transfer', 'splitRefund', 'mcpDirect']),
   v.metadata({ ref: 'RateType' }),
 )
 
@@ -159,9 +159,9 @@ export type CalculateRateResponse = v.InferOutput<typeof CalculateRateResponseSc
 
 export const InvalidFieldSchema = v.pipe(
   v.object({
+    message: v.pipe(v.string(), v.description('Description of the validation error.')),
     name: v.pipe(v.string(), v.description('The field that has an invalid value.')),
     value: v.pipe(v.string(), v.description('The invalid value.')),
-    message: v.pipe(v.string(), v.description('Description of the validation error.')),
   }),
   v.metadata({ ref: 'InvalidField' }),
 )

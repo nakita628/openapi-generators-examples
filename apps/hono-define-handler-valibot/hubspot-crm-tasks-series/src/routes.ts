@@ -328,8 +328,6 @@ export const Oauth2SecurityScheme = {
         'crm.objects.tickets.write': '',
         'crm.schemas.tasks.read': '',
         'crm.schemas.tasks.write': '',
-        'tickets.highly_sensitive.v2': '',
-        'tickets.sensitive.v2': '',
       },
     },
   },
@@ -486,8 +484,6 @@ export const Oauth2SecurityScheme = {
     },
     'crm.schemas.tasks.read': { user: ['public', 'private'], developer: false },
     'crm.schemas.tasks.write': { user: ['public', 'private'], developer: false },
-    'tickets.highly_sensitive.v2': { portal: ['private'], developer: false },
-    'tickets.sensitive.v2': { portal: ['private'], developer: false },
   },
 }
 
@@ -506,10 +502,14 @@ export const getCrmTaskSeries202609TaskIdHandler = defineHandler({
     taskId: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       v.metadata({ examples: [null] }),
     ),
@@ -519,6 +519,11 @@ export const getCrmTaskSeries202609TaskIdHandler = defineHandler({
       properties: v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', examples: [null] },
+            examples: [null],
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
         ),
@@ -534,10 +539,14 @@ export const deleteCrmTaskSeries202609TaskIdHandler = defineHandler({
     taskId: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       v.metadata({ examples: [null] }),
     ),
@@ -549,10 +558,14 @@ export const patchCrmTaskSeries202609TaskIdHandler = defineHandler({
     taskId: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       v.metadata({ examples: [null] }),
     ),

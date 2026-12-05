@@ -25,7 +25,7 @@ export const ValidatorStatusSchema = v.pipe(
     'withdrawal_done',
   ]),
   v.description(
-    "Possible statuses:\n- **pending_initialized** - When the first deposit is processed, but not enough funds are available (or not yet the end of the first epoch) to get validator into the activation queue.\n- **pending_queued** - When validator is waiting to get activated, and have enough funds etc. while in the queue, validator activation epoch keeps changing until it gets to the front and make it through (finalization is a requirement here too).\n- **active_ongoing** - When validator must be attesting, and have not initiated any exit.\n- **active_exiting** - When validator is still active, but filed a voluntary request to exit.\n- **active_slashed** - When validator is still active, but have a slashed status and is scheduled to exit.\n- **exited_unslashed** - When validator has reached regular exit epoch, not being slashed, and doesn't have to attest any more, but cannot withdraw yet.\n- **exited_slashed** - When validator has reached regular exit epoch, but was slashed, have to wait for a longer withdrawal period.\n- **withdrawal_possible** - After validator has exited, a while later is permitted to move funds, and is truly out of the system.\n- **withdrawal_done** - (not possible in phase0, except slashing full balance) - actually having moved funds away\n\n[Validator status specification](https://hackmd.io/ofFJ5gOmQpu1jjHilHbdQQ)\n",
+    "Possible statuses, where `current_epoch` is the epoch of the state and `balance` is `state.balances[index]`:\n- **pending_initialized** - When the first deposit is processed, but not enough funds are available (or not yet the end of the first epoch) to get validator into the activation queue; `validator.activation_eligibility_epoch == FAR_FUTURE_EPOCH`.\n- **pending_queued** - When validator is waiting to get activated, and have enough funds etc. while in the queue, validator activation epoch keeps changing until it gets to the front and make it through (finalization is a requirement here too); `validator.activation_eligibility_epoch < FAR_FUTURE_EPOCH` and `validator.activation_epoch > current_epoch`.\n- **active_ongoing** - When validator must be attesting, and have not initiated any exit; `validator.activation_epoch <= current_epoch` and `validator.exit_epoch == FAR_FUTURE_EPOCH`.\n- **active_exiting** - When validator is still active, but filed a voluntary request to exit; `validator.activation_epoch <= current_epoch < validator.exit_epoch < FAR_FUTURE_EPOCH` and `not validator.slashed`.\n- **active_slashed** - When validator is still active, but have a slashed status and is scheduled to exit; `validator.activation_epoch <= current_epoch < validator.exit_epoch < FAR_FUTURE_EPOCH` and `validator.slashed`.\n- **exited_unslashed** - When validator has reached regular exit epoch, not being slashed, and doesn't have to attest any more, but cannot withdraw yet; `validator.exit_epoch <= current_epoch < validator.withdrawable_epoch` and `not validator.slashed`.\n- **exited_slashed** - When validator has reached regular exit epoch, but was slashed, have to wait for a longer withdrawal period; `validator.exit_epoch <= current_epoch < validator.withdrawable_epoch` and `validator.slashed`.\n- **withdrawal_possible** - After validator has exited, a while later is permitted to move funds, and is truly out of the system; `validator.withdrawable_epoch <= current_epoch` and `balance != 0`.\n- **withdrawal_done** - (not possible in phase0, except slashing full balance) - actually having moved funds away; `validator.withdrawable_epoch <= current_epoch` and `balance == 0`.\n",
   ),
   v.metadata({ examples: ['active_ongoing'] }),
 )
@@ -3163,7 +3163,7 @@ export const GloasSignedExecutionPayloadEnvelopeContentsSchema = v.pipe(
         ),
       ),
       v.minLength(0),
-      v.maxLength(33554432),
+      v.maxLength(524288),
     ),
     blobs: BlobsSchema,
   }),
@@ -3830,6 +3830,7 @@ export const BlockIdParamsSchema = v.string()
 export const BlockRootParamsSchema = RootSchema
 export const SkipRandaoVerificationParamsSchema = v.pipe(
   v.unknown(),
+  v.metadata({ type: 'string', minLength: 0, maxLength: 0 }),
   v.transform((input) => (input === '' ? undefined : input)),
   v.string(),
   v.codePoints(0),
@@ -4064,6 +4065,16 @@ export const getEthV1BeaconStatesStateIdValidatorsHandler = defineHandler({
     v.object({
       id: v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          maxItems: 64,
+          uniqueItems: true,
+          items: {
+            description:
+              'Either hex encoded public key (any bytes48 with 0x prefix) or validator index',
+            type: 'string',
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -4147,6 +4158,16 @@ export const getEthV1BeaconStatesStateIdValidatorBalancesHandler = defineHandler
     v.object({
       id: v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          maxItems: 64,
+          uniqueItems: true,
+          items: {
+            description:
+              'Either hex encoded public key (any bytes48 with 0x prefix) or validator index',
+            type: 'string',
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -4421,8 +4442,12 @@ export const postEthV1BeaconExecutionPayloadEnvelopesHandler = defineHandler({
     'eth-consensus-version': ConsensusVersionSchema,
     'eth-blob-data-included': v.pipe(
       v.string(),
-      v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-      v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+      v.metadata({ type: 'boolean' }),
+      v.pipe(
+        v.string(),
+        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+      ),
     ),
   }),
   json: v.union([
@@ -5050,8 +5075,12 @@ export const postEthV4ValidatorBlocksSlotHandler = defineHandler({
     skip_randao_verification: v.optional(v.pipe(v.string(), v.codePoints(0))),
     include_payload: v.pipe(
       v.string(),
-      v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-      v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+      v.metadata({ type: 'boolean' }),
+      v.pipe(
+        v.string(),
+        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+      ),
     ),
   }),
   header: v.object({ 'eth-consensus-version': ConsensusVersionSchema }),
@@ -5204,6 +5233,39 @@ export const getEthV1EventsHandler = defineHandler({
   query: v.object({
     topics: v.pipe(
       v.unknown(),
+      v.metadata({
+        type: 'array',
+        uniqueItems: true,
+        items: {
+          type: 'string',
+          enum: [
+            'head',
+            'head_v2',
+            'block',
+            'block_gossip',
+            'attestation',
+            'single_attestation',
+            'voluntary_exit',
+            'bls_to_execution_change',
+            'proposer_slashing',
+            'attester_slashing',
+            'finalized_checkpoint',
+            'chain_reorg',
+            'contribution_and_proof',
+            'light_client_finality_update',
+            'light_client_optimistic_update',
+            'payload_attributes',
+            'data_column_sidecar',
+            'execution_payload',
+            'execution_payload_gossip',
+            'execution_payload_available',
+            'execution_payload_bid',
+            'payload_attestation_message',
+            'fast_confirmation',
+            'proposer_preferences',
+          ],
+        },
+      }),
       v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
       v.array(
         v.picklist([

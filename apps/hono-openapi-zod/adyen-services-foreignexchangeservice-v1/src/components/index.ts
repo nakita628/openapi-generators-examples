@@ -6,7 +6,7 @@ export const AmountSchema = z
       .string()
       .meta({
         description:
-          'The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes).',
+          'The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes) of the amount.',
       }),
     value: z
       .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
@@ -14,7 +14,7 @@ export const AmountSchema = z
       .pipe(z.int64())
       .meta({
         description:
-          'The amount of the transaction, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).',
+          'The numeric value of the amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).',
       }),
   })
   .meta({ ref: 'Amount' })
@@ -26,7 +26,7 @@ export const ExchangeSideSchema = z.enum(['buy', 'sell']).meta({ ref: 'ExchangeS
 export type ExchangeSide = z.infer<typeof ExchangeSideSchema>
 
 export const RateTypeSchema = z
-  .enum(['splitPayment', 'balanceConversion', 'transfer', 'splitRefund'])
+  .enum(['splitPayment', 'balanceConversion', 'transfer', 'splitRefund', 'mcpDirect'])
   .meta({ ref: 'RateType' })
 
 export type RateType = z.infer<typeof RateTypeSchema>
@@ -130,9 +130,9 @@ export type CalculateRateResponse = z.infer<typeof CalculateRateResponseSchema>
 
 export const InvalidFieldSchema = z
   .object({
+    message: z.string().meta({ description: 'Description of the validation error.' }),
     name: z.string().meta({ description: 'The field that has an invalid value.' }),
     value: z.string().meta({ description: 'The invalid value.' }),
-    message: z.string().meta({ description: 'Description of the validation error.' }),
   })
   .meta({ ref: 'InvalidField' })
 

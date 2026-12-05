@@ -18,7 +18,7 @@ export const merchantsHandler = new Hono()
       operationId: 'get-merchants-merchantAccount-connectedDevices',
       responses: {
         '200': {
-          description: 'Successful operation',
+          description: 'OK - the request has succeeded.',
           content: {
             'application/json': {
               schema: resolver(ConnectedDevicesResponseSchema),
@@ -42,8 +42,19 @@ export const merchantsHandler = new Hono()
             },
           },
         },
+        '308': {
+          description: 'Redirection - the resource is located in a different region',
+          headers: {
+            Location: {
+              description: 'The URL to redirect the request to the correct region.',
+              style: 'simple',
+              explode: false,
+              schema: { format: 'uri' },
+            },
+          },
+        },
         '401': {
-          description: 'Unauthorized',
+          description: 'Unauthorized - Authentication required.',
           content: {
             'application/json': {
               schema: resolver(DefaultErrorResponseEntitySchema),
@@ -63,7 +74,7 @@ export const merchantsHandler = new Hono()
           },
         },
         '403': {
-          description: 'Forbidden',
+          description: 'Forbidden - insufficient permissions to process the request.',
           content: {
             'application/json': {
               schema: resolver(DefaultErrorResponseEntitySchema),
@@ -104,6 +115,17 @@ export const merchantsHandler = new Hono()
           description: 'OK - the request has succeeded.',
           content: { 'application/json': { schema: resolver(v.string()) } },
         },
+        '308': {
+          description: 'Redirection - the resource is located in a different region',
+          headers: {
+            Location: {
+              description: 'The URL to redirect the request to the correct region.',
+              style: 'simple',
+              explode: false,
+              schema: { format: 'uri' },
+            },
+          },
+        },
       },
     }),
     validator('param', v.object({ merchantAccount: v.string(), deviceId: v.string() })),
@@ -120,7 +142,7 @@ export const merchantsHandler = new Hono()
       operationId: 'get-merchants-merchantAccount-devices-deviceId-status',
       responses: {
         '200': {
-          description: 'Successful operation',
+          description: 'OK - the request has succeeded.',
           content: {
             'application/json': {
               schema: resolver(DeviceStatusResponseSchema),
@@ -135,8 +157,19 @@ export const merchantsHandler = new Hono()
             },
           },
         },
+        '308': {
+          description: 'Redirection - the resource is located in a different region',
+          headers: {
+            Location: {
+              description: 'The URL to redirect the request to the correct region.',
+              style: 'simple',
+              explode: false,
+              schema: { format: 'uri' },
+            },
+          },
+        },
         '401': {
-          description: 'Unauthorized',
+          description: 'Unauthorized - authentication required.',
           content: {
             'application/json': {
               schema: resolver(DefaultErrorResponseEntitySchema),
@@ -156,7 +189,7 @@ export const merchantsHandler = new Hono()
           },
         },
         '403': {
-          description: 'Forbidden',
+          description: 'Forbidden - insufficient permissions to process the request.',
           content: {
             'application/json': {
               schema: resolver(DefaultErrorResponseEntitySchema),
@@ -195,6 +228,17 @@ export const merchantsHandler = new Hono()
         '200': {
           description: 'OK - the request has succeeded.',
           content: { 'application/json': { schema: resolver(v.string()) } },
+        },
+        '308': {
+          description: 'Redirection - the resource is located in a different region',
+          headers: {
+            Location: {
+              description: 'The URL to redirect the request to the correct region.',
+              style: 'simple',
+              explode: false,
+              schema: { format: 'uri' },
+            },
+          },
         },
       },
     }),

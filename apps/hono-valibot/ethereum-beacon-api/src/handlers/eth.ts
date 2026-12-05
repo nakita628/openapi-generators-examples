@@ -79,6 +79,16 @@ export const ethHandler = new Hono()
         v.object({
           id: v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              maxItems: 64,
+              uniqueItems: true,
+              items: {
+                description:
+                  'Either hex encoded public key (any bytes48 with 0x prefix) or validator index',
+                type: 'string',
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -156,6 +166,16 @@ export const ethHandler = new Hono()
         v.object({
           id: v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              maxItems: 64,
+              uniqueItems: true,
+              items: {
+                description:
+                  'Either hex encoded public key (any bytes48 with 0x prefix) or validator index',
+                type: 'string',
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -378,8 +398,12 @@ export const ethHandler = new Hono()
         'eth-consensus-version': ConsensusVersionSchema,
         'eth-blob-data-included': v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       }),
     ),
@@ -700,8 +724,12 @@ export const ethHandler = new Hono()
         skip_randao_verification: v.optional(v.pipe(v.string(), v.codePoints(0))),
         include_payload: v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       }),
     ),
@@ -849,6 +877,39 @@ export const ethHandler = new Hono()
       v.object({
         topics: v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            uniqueItems: true,
+            items: {
+              type: 'string',
+              enum: [
+                'head',
+                'head_v2',
+                'block',
+                'block_gossip',
+                'attestation',
+                'single_attestation',
+                'voluntary_exit',
+                'bls_to_execution_change',
+                'proposer_slashing',
+                'attester_slashing',
+                'finalized_checkpoint',
+                'chain_reorg',
+                'contribution_and_proof',
+                'light_client_finality_update',
+                'light_client_optimistic_update',
+                'payload_attributes',
+                'data_column_sidecar',
+                'execution_payload',
+                'execution_payload_gossip',
+                'execution_payload_available',
+                'execution_payload_bid',
+                'payload_attestation_message',
+                'fast_confirmation',
+                'proposer_preferences',
+              ],
+            },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(
             v.picklist([

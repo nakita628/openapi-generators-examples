@@ -3,7 +3,7 @@ import { Schema, SchemaTransformation } from 'effect'
 export const AmountSchema = Schema.Struct({
   currency: Schema.String.annotate({
     description:
-      'The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes).',
+      'The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes) of the amount.',
   }),
   value: Schema.Union([
     Schema.BigInt,
@@ -24,7 +24,7 @@ export const AmountSchema = Schema.Struct({
     )
     .annotate({
       description:
-        'The amount of the transaction, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).',
+        'The numeric value of the amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).',
     }),
 }).annotate({ identifier: 'Amount' })
 
@@ -41,6 +41,7 @@ export const RateTypeSchema = Schema.Literals([
   'balanceConversion',
   'transfer',
   'splitRefund',
+  'mcpDirect',
 ]).annotate({ identifier: 'RateType' })
 
 export type RateType = Schema.Schema.Type<typeof RateTypeSchema>
@@ -137,9 +138,9 @@ export const CalculateRateResponseSchema = Schema.Struct({
 export type CalculateRateResponse = Schema.Schema.Type<typeof CalculateRateResponseSchema>
 
 export const InvalidFieldSchema = Schema.Struct({
+  message: Schema.String.annotate({ description: 'Description of the validation error.' }),
   name: Schema.String.annotate({ description: 'The field that has an invalid value.' }),
   value: Schema.String.annotate({ description: 'The invalid value.' }),
-  message: Schema.String.annotate({ description: 'Description of the validation error.' }),
 }).annotate({ identifier: 'InvalidField' })
 
 export type InvalidField = Schema.Schema.Type<typeof InvalidFieldSchema>

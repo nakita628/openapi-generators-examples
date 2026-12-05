@@ -277,8 +277,6 @@ export const Oauth2SecurityScheme = {
         'crm.objects.tickets.write': '',
         'crm.schemas.tasks.read': '',
         'crm.schemas.tasks.write': '',
-        'tickets.highly_sensitive.v2': '',
-        'tickets.sensitive.v2': '',
       },
     },
   },
@@ -435,8 +433,6 @@ export const Oauth2SecurityScheme = {
     },
     'crm.schemas.tasks.read': { user: ['public', 'private'], developer: false },
     'crm.schemas.tasks.write': { user: ['public', 'private'], developer: false },
-    'tickets.highly_sensitive.v2': { portal: ['private'], developer: false },
-    'tickets.sensitive.v2': { portal: ['private'], developer: false },
   },
 }
 

@@ -772,7 +772,7 @@ export const ethHandler = new Hono()
             'application/octet-stream': {
               schema: {
                 description:
-                  'SSZ serialized results. Use Accept header to choose this response type',
+                  'SSZ serialized `List[Container{index: uint64, pubkey: BLSPubkey, activation_epoch: uint64}, VALIDATOR_REGISTRY_LIMIT]` bytes. Use Accept header to choose this response type',
               },
             },
           },
@@ -949,7 +949,7 @@ export const ethHandler = new Hono()
       operationId: 'getEpochSyncCommittees',
       summary: 'Get sync committees for a state.',
       description:
-        'Retrieves the current sync committee for the given state. Also returns the subcommittee assignments.',
+        'Retrieves the sync committee of the requested epoch for the given state, which is the current or the next sync committee of the state. Also returns the subcommittee assignments.',
       tags: ['Beacon'],
       responses: {
         '200': {
@@ -4594,11 +4594,12 @@ export const ethHandler = new Hono()
       summary:
         'Determine if a distributed validator has been selected to make a sync committee contribution',
       description:
-        'Submit sync committee selections to a DVT middleware client. It returns the threshold aggregated sync \ncommittee selection. This endpoint should be used by a validator client running as part of a distributed \nvalidator cluster, and is implemented by a distributed validator middleware client. This endpoint is \nused to exchange partial selection proofs (slot signatures) for combined/aggregated selection proofs to \nallow a validator client to correctly determine if any of its validators has been selected to perform a \nsync committee contribution (sync aggregation) duty in a slot. Validator clients running in a distributed validator cluster must query this endpoint\nat the start of each slot for all validators that are included in the current sync committee. Consensus\nclients need not support this endpoint and may return a 501.\n',
+        'Submit sync committee selections to a DVT middleware client. It returns the threshold aggregated sync \ncommittee selection. This endpoint should be used by a validator client running as part of a distributed \nvalidator cluster, and is implemented by a distributed validator middleware client. This endpoint is \nused to exchange partial selection proofs (slot signatures) for combined/aggregated selection proofs to \nallow a validator client to correctly determine if any of its validators has been selected to perform a \nsync committee contribution (sync aggregation) duty in a slot. Validator clients running in a distributed validator cluster must query this endpoint\nat the start of each slot for all validators that are included in the current sync committee. The request\nmust only contain selections for the current slot. Consensus clients need not support this endpoint and\nmay return a 501.\n',
       tags: ['Validator'],
       responses: {
         '200': {
-          description: 'Returns the threshold aggregated sync committee selection proofs.\n',
+          description:
+            'Returns the threshold aggregated sync committee selection proofs. The response contains one aggregated\nselection for each selection in the request, in the same order.\n',
           content: {
             'application/json': {
               schema: resolver(

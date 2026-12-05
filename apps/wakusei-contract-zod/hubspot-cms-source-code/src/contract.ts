@@ -157,10 +157,7 @@ export const contract = {
     })
     .input(
       z.object({
-        environment: z
-          .string()
-          .regex(/.+/)
-          .meta({ examples: [null] }),
+        environment: z.string().meta({ examples: [null] }),
         path: z
           .string()
           .regex(/.+/)

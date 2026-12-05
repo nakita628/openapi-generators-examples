@@ -72,7 +72,7 @@ export const FileObjectSchema = Schema.StructWithRest(
 )
   .check(
     Schema.makeFilter((input) =>
-      ['id', 'name', 'manufacturer', 'releaseDate'].every((key) => key in input),
+      ['id', 'name', 'manufacturer', 'releaseDate'].every((key) => Object.hasOwn(input, key)),
     ),
   )
   .annotate({ identifier: 'FileObject' })
@@ -140,7 +140,7 @@ export const FolderSchema = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
-  .check(Schema.makeFilter((input) => ['name'].every((key) => key in input)))
+  .check(Schema.makeFilter((input) => ['name'].every((key) => Object.hasOwn(input, key))))
   .annotate({ identifier: 'Folder' })
 
 export type Folder = Schema.Schema.Type<typeof FolderSchema>

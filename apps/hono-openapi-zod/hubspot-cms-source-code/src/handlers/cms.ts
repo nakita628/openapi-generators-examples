@@ -28,7 +28,6 @@ export const cmsHandler = new Hono()
       security: [
         { oauth2: ['cms.source_code.read'] },
         { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
         { oauth2: ['cms.source_code.write'] },
       ],
     }),
@@ -56,7 +55,6 @@ export const cmsHandler = new Hono()
       security: [
         { oauth2: ['cms.source_code.read'] },
         { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
         { oauth2: ['cms.source_code.write'] },
       ],
     }),
@@ -83,11 +81,7 @@ export const cmsHandler = new Hono()
         'Downloads the byte contents of the file at the specified path in the specified environment.',
       operationId: 'get-/cms/source-code/2026-09/{environment}/content/{path}_download',
       responses: { default: ErrorResponse },
-      security: [
-        { oauth2: ['cms.source_code.read'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.read'] }, { oauth2: ['marketplace_validation'] }],
     }),
     validator(
       'param',
@@ -118,11 +112,7 @@ export const cmsHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [
-        { oauth2: ['cms.source_code.write'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.write'] }, { oauth2: ['marketplace_validation'] }],
     }),
     validator(
       'param',
@@ -165,11 +155,7 @@ export const cmsHandler = new Hono()
         default: ErrorResponse,
       },
       deprecated: true,
-      security: [
-        { oauth2: ['cms.source_code.write'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.write'] }, { oauth2: ['marketplace_validation'] }],
     }),
     validator(
       'param',
@@ -202,11 +188,7 @@ export const cmsHandler = new Hono()
       description: 'Deletes the file at the specified path in the specified environment.',
       operationId: 'delete-/cms/source-code/2026-09/{environment}/content/{path}_archive',
       responses: { '204': { description: 'No content', content: {} }, default: ErrorResponse },
-      security: [
-        { oauth2: ['cms.source_code.write'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.write'] }, { oauth2: ['marketplace_validation'] }],
     }),
     validator(
       'param',
@@ -237,11 +219,7 @@ export const cmsHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [
-        { oauth2: ['cms.source_code.read'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.read'] }, { oauth2: ['marketplace_validation'] }],
     }),
     validator(
       'param',
@@ -276,17 +254,13 @@ export const cmsHandler = new Hono()
       security: [
         { oauth2: ['cms.source_code.read'] },
         { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
         { oauth2: ['cms.source_code.write'] },
       ],
     }),
     validator(
       'param',
       z.object({
-        environment: z
-          .string()
-          .regex(/.+/)
-          .meta({ examples: [null] }),
+        environment: z.string().meta({ examples: [null] }),
         path: z
           .string()
           .regex(/.+/)

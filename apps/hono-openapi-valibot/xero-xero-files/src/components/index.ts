@@ -95,7 +95,9 @@ export const FileObjectSchema = v.pipe(
         ),
       ),
     }),
-    v.check((input) => ['id', 'name', 'manufacturer', 'releaseDate'].every((key) => key in input)),
+    v.check((input) =>
+      ['id', 'name', 'manufacturer', 'releaseDate'].every((key) => Object.hasOwn(input, key)),
+    ),
   ),
   v.metadata({ ref: 'FileObject' }),
 )
@@ -176,7 +178,7 @@ export const FolderSchema = v.pipe(
         ),
       ),
     }),
-    v.check((input) => ['name'].every((key) => key in input)),
+    v.check((input) => ['name'].every((key) => Object.hasOwn(input, key))),
   ),
   v.metadata({ ref: 'Folder' }),
 )

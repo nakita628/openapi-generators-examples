@@ -26,7 +26,6 @@ export const cms = new Elysia()
       security: [
         { oauth2: ['cms.source_code.read'] },
         { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
         { oauth2: ['cms.source_code.write'] },
       ],
     },
@@ -44,7 +43,6 @@ export const cms = new Elysia()
       security: [
         { oauth2: ['cms.source_code.read'] },
         { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
         { oauth2: ['cms.source_code.write'] },
       ],
     },
@@ -58,11 +56,7 @@ export const cms = new Elysia()
       description:
         'Downloads the byte contents of the file at the specified path in the specified environment.',
       operationId: 'get-/cms/source-code/2026-09/{environment}/content/{path}_download',
-      security: [
-        { oauth2: ['cms.source_code.read'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.read'] }, { oauth2: ['marketplace_validation'] }],
     },
   })
   .put('/cms/source-code/2026-09/:environment/content/:path', ({ params, body }) => { throw new Error('Not implemented') }, {
@@ -75,11 +69,7 @@ export const cms = new Elysia()
       description:
         'Upserts a file at the specified path in the specified environment. Accepts multipart/form-data content type.',
       operationId: 'put-/cms/source-code/2026-09/{environment}/content/{path}_createOrUpdate',
-      security: [
-        { oauth2: ['cms.source_code.write'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.write'] }, { oauth2: ['marketplace_validation'] }],
     },
   })
   .post('/cms/source-code/2026-09/:environment/content/:path', ({ params, body }) => { throw new Error('Not implemented') }, {
@@ -92,11 +82,7 @@ export const cms = new Elysia()
       description:
         'Creates a file at the specified path in the specified environment. Accepts multipart/form-data content type. Throws an error if a file already exists at the specified path.',
       operationId: 'post-/cms/source-code/2026-09/{environment}/content/{path}_create',
-      security: [
-        { oauth2: ['cms.source_code.write'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.write'] }, { oauth2: ['marketplace_validation'] }],
     },
   })
   .delete('/cms/source-code/2026-09/:environment/content/:path', ({ params }) => { throw new Error('Not implemented') }, {
@@ -107,11 +93,7 @@ export const cms = new Elysia()
       summary: 'Delete a file',
       description: 'Deletes the file at the specified path in the specified environment.',
       operationId: 'delete-/cms/source-code/2026-09/{environment}/content/{path}_archive',
-      security: [
-        { oauth2: ['cms.source_code.write'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.write'] }, { oauth2: ['marketplace_validation'] }],
     },
   })
   .get('/cms/source-code/2026-09/:environment/metadata/:path', ({ params, query }) => { throw new Error('Not implemented') }, {
@@ -124,11 +106,7 @@ export const cms = new Elysia()
       description:
         'Gets the metadata object for the file at the specified path in the specified environment.',
       operationId: 'get-/cms/source-code/2026-09/{environment}/metadata/{path}_get',
-      security: [
-        { oauth2: ['cms.source_code.read'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.read'] }, { oauth2: ['marketplace_validation'] }],
     },
   })
   .post('/cms/source-code/2026-09/:environment/validate/:path', ({ params, body }) => { throw new Error('Not implemented') }, {
@@ -144,7 +122,6 @@ export const cms = new Elysia()
       security: [
         { oauth2: ['cms.source_code.read'] },
         { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
         { oauth2: ['cms.source_code.write'] },
       ],
     },

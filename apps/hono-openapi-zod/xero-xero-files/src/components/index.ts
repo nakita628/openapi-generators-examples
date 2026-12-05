@@ -71,7 +71,9 @@ export const FileObjectSchema = z
       })
       .exactOptional(),
   })
-  .refine((val) => ['id', 'name', 'manufacturer', 'releaseDate'].every((key) => key in val))
+  .refine((val) =>
+    ['id', 'name', 'manufacturer', 'releaseDate'].every((key) => Object.hasOwn(val, key)),
+  )
   .meta({ ref: 'FileObject' })
 
 export type FileObject = z.infer<typeof FileObjectSchema>
@@ -141,7 +143,7 @@ export const FolderSchema = z
       })
       .exactOptional(),
   })
-  .refine((val) => ['name'].every((key) => key in val))
+  .refine((val) => ['name'].every((key) => Object.hasOwn(val, key)))
   .meta({ ref: 'Folder' })
 
 export type Folder = z.infer<typeof FolderSchema>

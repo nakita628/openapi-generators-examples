@@ -2,7 +2,7 @@ import { defineConfig } from 'takibi-hono/config'
 
 export default defineConfig({
   // Audit Logs 2026-09, official OpenAPI spec:
-  // https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/Account/Audit%20Logs/Rollouts/144923/2026-09/auditLogs.json
+  // https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/57d609a6d913d5db230561648874371eb0cc4b7a/PublicApiSpecs/Account/Audit%20Logs/Rollouts/144923/2026-09/auditLogs.json
   input: 'https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/Account/Audit%20Logs/Rollouts/144923/2026-09/auditLogs.json',
   schema: 'effect', openapi: true,
 })

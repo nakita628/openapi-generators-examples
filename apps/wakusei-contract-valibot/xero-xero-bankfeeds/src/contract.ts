@@ -27,7 +27,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({ type: 'integer', examples: [1] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -40,7 +40,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({ type: 'integer', examples: [100] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -113,7 +113,12 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -125,7 +130,12 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),

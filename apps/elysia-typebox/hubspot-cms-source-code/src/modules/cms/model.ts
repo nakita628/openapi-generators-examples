@@ -41,7 +41,7 @@ export const CmsModel = {
     properties: t.Optional(t.String({ example: null })),
   }),
   postCmsSourceCode202609EnvironmentValidatePathDoValidateParams: t.Object({
-    environment: t.String({ pattern: '.+', example: null }),
+    environment: t.String({ example: null }),
     path: t.String({ pattern: '.+', example: null }),
   }),
   postCmsSourceCode202609EnvironmentValidatePathDoValidateBody: t.Form(

@@ -90,7 +90,9 @@ export const FileObjectSchema = v.pipe(
       ),
     ),
   }),
-  v.check((input) => ['id', 'name', 'manufacturer', 'releaseDate'].every((key) => key in input)),
+  v.check((input) =>
+    ['id', 'name', 'manufacturer', 'releaseDate'].every((key) => Object.hasOwn(input, key)),
+  ),
 )
 
 export type FileObject = v.InferOutput<typeof FileObjectSchema>
@@ -162,7 +164,7 @@ export const FolderSchema = v.pipe(
       ),
     ),
   }),
-  v.check((input) => ['name'].every((key) => key in input)),
+  v.check((input) => ['name'].every((key) => Object.hasOwn(input, key))),
 )
 
 export type Folder = v.InferOutput<typeof FolderSchema>

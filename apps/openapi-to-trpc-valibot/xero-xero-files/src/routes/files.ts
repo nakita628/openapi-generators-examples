@@ -128,7 +128,7 @@ export const FilesRouter = t.router({
           ),
         }),
         v.check((input) =>
-          ['id', 'name', 'manufacturer', 'releaseDate'].every((key) => key in input),
+          ['id', 'name', 'manufacturer', 'releaseDate'].every((key) => Object.hasOwn(input, key)),
         ),
       ),
     )

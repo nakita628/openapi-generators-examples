@@ -91,7 +91,9 @@ export const FileObjectSchema = v.pipe(
       ),
     ),
   }),
-  v.check((input) => ['id', 'name', 'manufacturer', 'releaseDate'].every((key) => key in input)),
+  v.check((input) =>
+    ['id', 'name', 'manufacturer', 'releaseDate'].every((key) => Object.hasOwn(input, key)),
+  ),
 )
 
 export type FileObject = v.InferOutput<typeof FileObjectSchema>
@@ -163,7 +165,7 @@ export const FolderSchema = v.pipe(
       ),
     ),
   }),
-  v.check((input) => ['name'].every((key) => key in input)),
+  v.check((input) => ['name'].every((key) => Object.hasOwn(input, key))),
 )
 
 export type Folder = v.InferOutput<typeof FolderSchema>
@@ -360,7 +362,7 @@ export const getFilesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', maximum: 100 }),
+          v.metadata({ type: 'integer', maximum: 100, examples: [50] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -372,7 +374,7 @@ export const getFilesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1 }),
+          v.metadata({ type: 'integer', minimum: 1, examples: [2] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -552,7 +554,7 @@ export const getAssociationsObjectIdHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', maximum: 100 }),
+          v.metadata({ type: 'integer', maximum: 100, examples: [50] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -566,7 +568,7 @@ export const getAssociationsObjectIdHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1 }),
+          v.metadata({ type: 'integer', minimum: 1, examples: [2] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -597,6 +599,14 @@ export const getAssociationsCountHandler = defineHandler({
   query: v.object({
     ObjectIds: v.pipe(
       v.unknown(),
+      v.metadata({
+        type: 'array',
+        items: {
+          type: 'string',
+          format: 'uuid',
+          examples: ['1270bf7c-5d18-473a-9231-1e36c4bd33ed'],
+        },
+      }),
       v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
       v.array(
         v.pipe(

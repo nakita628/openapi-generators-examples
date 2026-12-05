@@ -116,5 +116,5 @@ export const contract = {
         'Validates the file contents passed to the endpoint given a specified path and environment. Accepts multipart/form-data content type.',
       successStatus: 201,
     })
-    .input(type({ environment: type('string').and(/.+/), path: type('string').and(/.+/) })),
+    .input(type({ environment: type('string'), path: type('string').and(/.+/) })),
 }

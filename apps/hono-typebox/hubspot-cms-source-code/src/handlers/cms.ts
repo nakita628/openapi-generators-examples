@@ -16,9 +16,17 @@ export const cmsHandler = new Hono()
       Type.Object({
         taskId: Codec(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-            (value) => Number.isSafeInteger(Number(value)),
-            () => 'must be a safe integer',
+            Type.Refine(
+              Type.Refine(
+                Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+              (value) => Number(value) >= -2147483648,
+              () => 'must be >= -2147483648',
+            ),
+            (value) => Number(value) <= 2147483647,
+            () => 'must be <= 2147483647',
           ),
         )
           .Decode((value) => Number(value))
@@ -99,7 +107,7 @@ export const cmsHandler = new Hono()
     tbValidator(
       'param',
       Type.Object({
-        environment: Type.String({ pattern: '.+', examples: [null] }),
+        environment: Type.String({ examples: [null] }),
         path: Type.String({ pattern: '.+', examples: [null] }),
       }),
     ),

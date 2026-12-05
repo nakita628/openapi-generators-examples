@@ -59,7 +59,6 @@ export const cmsHandler = new Hono()
       security: [
         { oauth2: ['cms.source_code.read'] },
         { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
         { oauth2: ['cms.source_code.write'] },
       ],
     }),
@@ -90,7 +89,6 @@ export const cmsHandler = new Hono()
       security: [
         { oauth2: ['cms.source_code.read'] },
         { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
         { oauth2: ['cms.source_code.write'] },
       ],
     }),
@@ -100,9 +98,17 @@ export const cmsHandler = new Hono()
         Type.Object({
           taskId: Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.Refine(
+                  Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
+                (value) => Number(value) >= -2147483648,
+                () => 'must be >= -2147483648',
+              ),
+              (value) => Number(value) <= 2147483647,
+              () => 'must be <= 2147483647',
             ),
           )
             .Decode((value) => Number(value))
@@ -121,11 +127,7 @@ export const cmsHandler = new Hono()
         'Downloads the byte contents of the file at the specified path in the specified environment.',
       operationId: 'get-/cms/source-code/2026-09/{environment}/content/{path}_download',
       responses: { default: ErrorResponse },
-      security: [
-        { oauth2: ['cms.source_code.read'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.read'] }, { oauth2: ['marketplace_validation'] }],
     }),
     validator(
       'param',
@@ -158,11 +160,7 @@ export const cmsHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [
-        { oauth2: ['cms.source_code.write'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.write'] }, { oauth2: ['marketplace_validation'] }],
     }),
     validator(
       'param',
@@ -205,11 +203,7 @@ export const cmsHandler = new Hono()
         default: ErrorResponse,
       },
       deprecated: true,
-      security: [
-        { oauth2: ['cms.source_code.write'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.write'] }, { oauth2: ['marketplace_validation'] }],
     }),
     validator(
       'param',
@@ -239,11 +233,7 @@ export const cmsHandler = new Hono()
       description: 'Deletes the file at the specified path in the specified environment.',
       operationId: 'delete-/cms/source-code/2026-09/{environment}/content/{path}_archive',
       responses: { '204': { description: 'No content', content: {} }, default: ErrorResponse },
-      security: [
-        { oauth2: ['cms.source_code.write'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.write'] }, { oauth2: ['marketplace_validation'] }],
     }),
     validator(
       'param',
@@ -276,11 +266,7 @@ export const cmsHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [
-        { oauth2: ['cms.source_code.read'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.read'] }, { oauth2: ['marketplace_validation'] }],
     }),
     validator(
       'param',
@@ -311,7 +297,6 @@ export const cmsHandler = new Hono()
       security: [
         { oauth2: ['cms.source_code.read'] },
         { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
         { oauth2: ['cms.source_code.write'] },
       ],
     }),
@@ -319,7 +304,7 @@ export const cmsHandler = new Hono()
       'param',
       toStandardSchemaV1(
         Type.Object({
-          environment: Type.String({ pattern: '.+', examples: [null] }),
+          environment: Type.String({ examples: [null] }),
           path: Type.String({ pattern: '.+', examples: [null] }),
         }),
       ),

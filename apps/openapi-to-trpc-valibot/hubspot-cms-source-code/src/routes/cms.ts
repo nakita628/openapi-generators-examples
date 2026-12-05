@@ -86,7 +86,7 @@ export const cmsRouter = t.router({
   postCmsSourceCode202609EnvironmentValidatePath: t.procedure
     .input(
       v.object({
-        environment: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
+        environment: v.pipe(v.string(), v.metadata({ examples: [null] })),
         path: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
       }),
     )

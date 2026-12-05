@@ -124,15 +124,13 @@ export const Oauth2SecurityScheme = {
       scopes: {
         'cms.source_code.read': '',
         'cms.source_code.write': '',
-        content: '',
         marketplace_validation: '',
       },
     },
   },
   'x-hubspot-app-availability': {
-    'cms.source_code.read': { developer: true },
-    'cms.source_code.write': { developer: true },
-    content: { portal: ['public', 'private'], developer: false },
+    'cms.source_code.read': { portal: ['public', 'private'], developer: true },
+    'cms.source_code.write': { portal: ['public', 'private'], developer: true },
     marketplace_validation: { developer: true },
   },
 }
@@ -199,9 +197,7 @@ export const getCmsSourceCode202609EnvironmentMetadataPathHandler = defineHandle
 
 export const postCmsSourceCode202609EnvironmentValidatePathHandler = defineHandler({
   param: {
-    '~standard': type({ environment: type('string').and(/.+/), path: type('string').and(/.+/) })[
-      '~standard'
-    ],
+    '~standard': type({ environment: 'string', path: type('string').and(/.+/) })['~standard'],
   },
   form: { '~standard': type({ 'file?': 'File' })['~standard'] },
 })

@@ -83,7 +83,7 @@ export const FoldersRouter = t.router({
             ),
           }),
           [Schema.Record(Schema.String, Schema.Unknown)],
-        ).check(Schema.makeFilter((input) => ['name'].every((key) => key in input))),
+        ).check(Schema.makeFilter((input) => ['name'].every((key) => Object.hasOwn(input, key)))),
       ),
     )
     .output(Schema.toStandardSchemaV1(FolderSchema))

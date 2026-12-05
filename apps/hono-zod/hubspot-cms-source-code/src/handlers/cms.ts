@@ -131,10 +131,7 @@ export const cmsHandler = new Hono()
     sValidator(
       'param',
       z.object({
-        environment: z
-          .string()
-          .regex(/.+/)
-          .meta({ examples: [null] }),
+        environment: z.string().meta({ examples: [null] }),
         path: z
           .string()
           .regex(/.+/)

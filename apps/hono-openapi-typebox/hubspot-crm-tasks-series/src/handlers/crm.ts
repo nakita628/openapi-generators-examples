@@ -68,13 +68,11 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.projects.sensitive.write'] },
         { oauth2: ['crm.objects.services.write'] },
         { oauth2: ['crm.objects.deals.sensitive.write.v2'] },
-        { oauth2: ['tickets.highly_sensitive.v2'] },
         { oauth2: ['crm.objects.listings.write'] },
         { oauth2: ['crm.objects.appointments.sensitive.write.v2'] },
         { oauth2: ['crm.objects.companies.write'] },
         { oauth2: ['crm.objects.courses.write'] },
         { oauth2: ['crm.objects.appointments.write'] },
-        { oauth2: ['tickets.sensitive.v2'] },
         { oauth2: ['crm.objects.deals.write'] },
         { oauth2: ['crm.objects.projects.highly_sensitive.write'] },
         { oauth2: ['crm.objects.companies.sensitive.write.v2'] },
@@ -118,11 +116,9 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.line_items.read'] },
         { oauth2: ['crm.objects.services.read'] },
         { oauth2: ['crm.objects.deals.sensitive.read.v2'] },
-        { oauth2: ['tickets.highly_sensitive.v2'] },
         { oauth2: ['crm.objects.contacts.read'] },
         { oauth2: ['crm.objects.projects.highly_sensitive.read'] },
         { oauth2: ['crm.objects.courses.read'] },
-        { oauth2: ['tickets.sensitive.v2'] },
         { oauth2: ['crm.objects.companies.read'] },
         { oauth2: ['crm.objects.appointments.sensitive.read.v2'] },
         { oauth2: ['crm.objects.contacts.highly_sensitive.read.v2'] },
@@ -142,12 +138,16 @@ export const crmHandler = new Hono()
         Type.Object({
           taskId: Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ examples: [null], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -186,13 +186,11 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.projects.sensitive.write'] },
         { oauth2: ['crm.objects.services.write'] },
         { oauth2: ['crm.objects.deals.sensitive.write.v2'] },
-        { oauth2: ['tickets.highly_sensitive.v2'] },
         { oauth2: ['crm.objects.listings.write'] },
         { oauth2: ['crm.objects.appointments.sensitive.write.v2'] },
         { oauth2: ['crm.objects.companies.write'] },
         { oauth2: ['crm.objects.courses.write'] },
         { oauth2: ['crm.objects.appointments.write'] },
-        { oauth2: ['tickets.sensitive.v2'] },
         { oauth2: ['crm.objects.deals.write'] },
         { oauth2: ['crm.objects.projects.highly_sensitive.write'] },
         { oauth2: ['crm.objects.companies.sensitive.write.v2'] },
@@ -208,12 +206,16 @@ export const crmHandler = new Hono()
         Type.Object({
           taskId: Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ examples: [null], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -253,13 +255,11 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.projects.sensitive.write'] },
         { oauth2: ['crm.objects.services.write'] },
         { oauth2: ['crm.objects.deals.sensitive.write.v2'] },
-        { oauth2: ['tickets.highly_sensitive.v2'] },
         { oauth2: ['crm.objects.listings.write'] },
         { oauth2: ['crm.objects.appointments.sensitive.write.v2'] },
         { oauth2: ['crm.objects.companies.write'] },
         { oauth2: ['crm.objects.courses.write'] },
         { oauth2: ['crm.objects.appointments.write'] },
-        { oauth2: ['tickets.sensitive.v2'] },
         { oauth2: ['crm.objects.deals.write'] },
         { oauth2: ['crm.objects.projects.highly_sensitive.write'] },
         { oauth2: ['crm.objects.companies.sensitive.write.v2'] },
@@ -275,12 +275,16 @@ export const crmHandler = new Hono()
         Type.Object({
           taskId: Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ examples: [null], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),

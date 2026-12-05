@@ -94,7 +94,9 @@ export const FilesRouter = t.router({
             })
             .exactOptional(),
         })
-        .refine((val) => ['id', 'name', 'manufacturer', 'releaseDate'].every((key) => key in val)),
+        .refine((val) =>
+          ['id', 'name', 'manufacturer', 'releaseDate'].every((key) => Object.hasOwn(val, key)),
+        ),
     )
     .output(FileObjectSchema)
     .mutation(() => {

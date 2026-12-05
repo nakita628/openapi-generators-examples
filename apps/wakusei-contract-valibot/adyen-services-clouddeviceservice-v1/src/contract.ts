@@ -11,7 +11,7 @@ export const contract = {
       summary: 'Get a list of connected devices',
       description:
         'Get a list of payment terminals or SDK installation IDs (in a Mobile solution) belonging to the specified merchant account that have an active cloud connection.  The `store` query parameter limits the list of devices to those belonging to a specific store under the specified merchant account. \n\nTo make this request, your API credential must have the following [role](https://docs.adyen.com/development-resources/api-credentials#api-permissions):\n\n\n* **Cloud Device API role**',
-      successDescription: 'Successful operation',
+      successDescription: 'OK - the request has succeeded.',
     })
     .input(v.object({ merchantAccount: v.string(), store: v.optional(v.string()) }))
     .output(ConnectedDevicesResponseSchema),
@@ -35,7 +35,7 @@ export const contract = {
       summary: 'Get the connection status of a device',
       description:
         'Check if the specified payment terminal or SDK installation ID (in an IPP Mobile solution) has an active cloud connection.\n\nTo make this request, your API credential must have the following [role](https://docs.adyen.com/development-resources/api-credentials#api-permissions):\n\n\n* **Cloud Device API role**',
-      successDescription: 'Successful operation',
+      successDescription: 'OK - the request has succeeded.',
     })
     .input(v.object({ merchantAccount: v.string(), deviceId: v.string() }))
     .output(DeviceStatusResponseSchema),

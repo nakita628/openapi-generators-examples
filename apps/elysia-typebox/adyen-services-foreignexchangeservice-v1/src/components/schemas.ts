@@ -3,20 +3,20 @@ import { t } from 'elysia'
 export const AmountSchema = t.Object({
   currency: t.String({
     description:
-      'The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes).',
+      'The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes) of the amount.',
   }),
   value: t.Integer({
     format: 'int64',
     maximum: 9007199254740991,
     description:
-      'The amount of the transaction, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).',
+      'The numeric value of the amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).',
   }),
 })
 
 export const ExchangeSideSchema = t.UnionEnum(['buy', 'sell'], { default: undefined })
 
 export const RateTypeSchema = t.UnionEnum(
-  ['splitPayment', 'balanceConversion', 'transfer', 'splitRefund'],
+  ['splitPayment', 'balanceConversion', 'transfer', 'splitRefund', 'mcpDirect'],
   { default: undefined },
 )
 
@@ -88,9 +88,9 @@ export const CalculateRateResponseSchema = t.Object(
 )
 
 export const InvalidFieldSchema = t.Object({
+  message: t.String({ description: 'Description of the validation error.' }),
   name: t.String({ description: 'The field that has an invalid value.' }),
   value: t.String({ description: 'The invalid value.' }),
-  message: t.String({ description: 'Description of the validation error.' }),
 })
 
 export const DefaultErrorResponseEntitySchema = t.Object(

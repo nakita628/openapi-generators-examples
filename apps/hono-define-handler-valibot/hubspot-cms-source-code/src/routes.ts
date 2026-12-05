@@ -319,15 +319,13 @@ export const Oauth2SecurityScheme = {
       scopes: {
         'cms.source_code.read': '',
         'cms.source_code.write': '',
-        content: '',
         marketplace_validation: '',
       },
     },
   },
   'x-hubspot-app-availability': {
-    'cms.source_code.read': { developer: true },
-    'cms.source_code.write': { developer: true },
-    content: { portal: ['public', 'private'], developer: false },
+    'cms.source_code.read': { portal: ['public', 'private'], developer: true },
+    'cms.source_code.write': { portal: ['public', 'private'], developer: true },
     marketplace_validation: { developer: true },
   },
 }
@@ -348,7 +346,13 @@ export const getCmsSourceCode202609ExtractAsyncTasksTaskIdStatusHandler = define
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+        v.metadata({
+          type: 'integer',
+          format: 'int32',
+          minimum: -2147483648,
+          maximum: 2147483647,
+          examples: [null],
+        }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -410,7 +414,7 @@ export const getCmsSourceCode202609EnvironmentMetadataPathHandler = defineHandle
 
 export const postCmsSourceCode202609EnvironmentValidatePathHandler = defineHandler({
   param: v.object({
-    environment: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
+    environment: v.pipe(v.string(), v.metadata({ examples: [null] })),
     path: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
   }),
   form: v.pipe(

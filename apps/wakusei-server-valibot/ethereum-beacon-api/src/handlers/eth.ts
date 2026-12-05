@@ -240,6 +240,16 @@ export const getEthV1BeaconStatesStateIdValidators = os
       id: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            maxItems: 64,
+            uniqueItems: true,
+            items: {
+              description:
+                'Either hex encoded public key (any bytes48 with 0x prefix) or validator index',
+              type: 'string',
+            },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(
             v.pipe(
@@ -364,6 +374,16 @@ export const getEthV1BeaconStatesStateIdValidatorBalances = os
       id: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            maxItems: 64,
+            uniqueItems: true,
+            items: {
+              description:
+                'Either hex encoded public key (any bytes48 with 0x prefix) or validator index',
+              type: 'string',
+            },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(
             v.pipe(
@@ -507,7 +527,7 @@ export const getEthV1BeaconStatesStateIdSyncCommittees = os
     tags: ['Beacon'],
     summary: 'Get sync committees for a state.',
     description:
-      'Retrieves the current sync committee for the given state. Also returns the subcommittee assignments.',
+      'Retrieves the sync committee of the requested epoch for the given state, which is the current or the next sync committee of the state. Also returns the subcommittee assignments.',
     successDescription: 'Success',
   })
   .input(v.object({ state_id: v.string(), epoch: v.optional(Uint64Schema) }))
@@ -1912,6 +1932,7 @@ export const getEthV3ValidatorBlocksSlot = os
       skip_randao_verification: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'string', minLength: 0, maxLength: 0 }),
           v.transform((input) => (input === '' ? undefined : input)),
           v.string(),
           v.codePoints(0),
@@ -1964,6 +1985,7 @@ export const postEthV4ValidatorBlocksSlot = os
       skip_randao_verification: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'string', minLength: 0, maxLength: 0 }),
           v.transform((input) => (input === '' ? undefined : input)),
           v.string(),
           v.codePoints(0),
@@ -1971,8 +1993,12 @@ export const postEthV4ValidatorBlocksSlot = os
       ),
       include_payload: v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
       min_bid: v.intersect([
         Uint64Schema,
@@ -2209,8 +2235,9 @@ export const postEthV1ValidatorSyncCommitteeSelections = os
     summary:
       'Determine if a distributed validator has been selected to make a sync committee contribution',
     description:
-      'Submit sync committee selections to a DVT middleware client. It returns the threshold aggregated sync \ncommittee selection. This endpoint should be used by a validator client running as part of a distributed \nvalidator cluster, and is implemented by a distributed validator middleware client. This endpoint is \nused to exchange partial selection proofs (slot signatures) for combined/aggregated selection proofs to \nallow a validator client to correctly determine if any of its validators has been selected to perform a \nsync committee contribution (sync aggregation) duty in a slot. Validator clients running in a distributed validator cluster must query this endpoint\nat the start of each slot for all validators that are included in the current sync committee. Consensus\nclients need not support this endpoint and may return a 501.\n',
-    successDescription: 'Returns the threshold aggregated sync committee selection proofs.\n',
+      'Submit sync committee selections to a DVT middleware client. It returns the threshold aggregated sync \ncommittee selection. This endpoint should be used by a validator client running as part of a distributed \nvalidator cluster, and is implemented by a distributed validator middleware client. This endpoint is \nused to exchange partial selection proofs (slot signatures) for combined/aggregated selection proofs to \nallow a validator client to correctly determine if any of its validators has been selected to perform a \nsync committee contribution (sync aggregation) duty in a slot. Validator clients running in a distributed validator cluster must query this endpoint\nat the start of each slot for all validators that are included in the current sync committee. The request\nmust only contain selections for the current slot. Consensus clients need not support this endpoint and\nmay return a 501.\n',
+    successDescription:
+      'Returns the threshold aggregated sync committee selection proofs. The response contains one aggregated\nselection for each selection in the request, in the same order.\n',
   })
   .input(v.array(SyncCommitteeSelectionSchema))
   .output(v.object({ data: v.array(SyncCommitteeSelectionSchema) }))
@@ -2333,6 +2360,39 @@ export const getEthV1Events = os
     v.object({
       topics: v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          uniqueItems: true,
+          items: {
+            type: 'string',
+            enum: [
+              'head',
+              'head_v2',
+              'block',
+              'block_gossip',
+              'attestation',
+              'single_attestation',
+              'voluntary_exit',
+              'bls_to_execution_change',
+              'proposer_slashing',
+              'attester_slashing',
+              'finalized_checkpoint',
+              'chain_reorg',
+              'contribution_and_proof',
+              'light_client_finality_update',
+              'light_client_optimistic_update',
+              'payload_attributes',
+              'data_column_sidecar',
+              'execution_payload',
+              'execution_payload_gossip',
+              'execution_payload_available',
+              'execution_payload_bid',
+              'payload_attestation_message',
+              'fast_confirmation',
+              'proposer_preferences',
+            ],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.picklist([

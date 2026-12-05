@@ -13,10 +13,14 @@ export const crmHandler = new Hono()
         taskId: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),
@@ -29,6 +33,11 @@ export const crmHandler = new Hono()
           properties: v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'string', examples: [null] },
+                examples: [null],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -49,10 +58,14 @@ export const crmHandler = new Hono()
         taskId: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),
@@ -68,10 +81,14 @@ export const crmHandler = new Hono()
         taskId: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),

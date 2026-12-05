@@ -8,7 +8,7 @@ declare global {
 
 export const AmountSchema = type({
   currency: type('string').describe(
-    'The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes).',
+    'The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes) of the amount.',
   ),
   value: type('bigint | number.integer')
     .or(/^-?\d+$/)
@@ -18,7 +18,7 @@ export const AmountSchema = type({
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
     )
     .describe(
-      'The amount of the transaction, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).',
+      'The numeric value of the amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).',
     ),
 }).configure({ ref: 'Amount' })
 
@@ -29,7 +29,7 @@ export const ExchangeSideSchema = type("'buy' | 'sell'").configure({ ref: 'Excha
 export type ExchangeSide = typeof ExchangeSideSchema.infer
 
 export const RateTypeSchema = type(
-  "'splitPayment' | 'balanceConversion' | 'transfer' | 'splitRefund'",
+  "'splitPayment' | 'balanceConversion' | 'transfer' | 'splitRefund' | 'mcpDirect'",
 ).configure({ ref: 'RateType' })
 
 export type RateType = typeof RateTypeSchema.infer
@@ -102,9 +102,9 @@ export const CalculateRateResponseSchema = type({
 export type CalculateRateResponse = typeof CalculateRateResponseSchema.infer
 
 export const InvalidFieldSchema = type({
+  message: type('string').describe('Description of the validation error.'),
   name: type('string').describe('The field that has an invalid value.'),
   value: type('string').describe('The invalid value.'),
-  message: type('string').describe('Description of the validation error.'),
 }).configure({ ref: 'InvalidField' })
 
 export type InvalidField = typeof InvalidFieldSchema.infer

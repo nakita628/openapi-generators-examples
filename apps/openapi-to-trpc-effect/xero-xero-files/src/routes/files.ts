@@ -113,7 +113,7 @@ export const FilesRouter = t.router({
           [Schema.Record(Schema.String, Schema.Unknown)],
         ).check(
           Schema.makeFilter((input) =>
-            ['id', 'name', 'manufacturer', 'releaseDate'].every((key) => key in input),
+            ['id', 'name', 'manufacturer', 'releaseDate'].every((key) => Object.hasOwn(input, key)),
           ),
         ),
       ),

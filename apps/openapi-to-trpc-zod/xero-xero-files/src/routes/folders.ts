@@ -69,7 +69,7 @@ export const FoldersRouter = t.router({
             })
             .exactOptional(),
         })
-        .refine((val) => ['name'].every((key) => key in val)),
+        .refine((val) => ['name'].every((key) => Object.hasOwn(val, key))),
     )
     .output(FolderSchema)
     .mutation(() => {

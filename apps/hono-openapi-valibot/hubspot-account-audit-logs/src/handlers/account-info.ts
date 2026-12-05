@@ -29,7 +29,10 @@ export const accountInfoHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [{ oauth2: ['account-info.security.read'] }],
+      security: [
+        { oauth2: ['account-info.security.read'] },
+        { oauth2: ['account.audit_logs.read'] },
+      ],
     }),
     validator(
       'query',
@@ -38,6 +41,11 @@ export const accountInfoHandler = new Hono()
           actingUserId: v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'integer', format: 'int32', examples: [null] },
+                examples: [null],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -46,7 +54,13 @@ export const accountInfoHandler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
-                    v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int32',
+                      minimum: -2147483648,
+                      maximum: 2147483647,
+                      examples: [null],
+                    }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -63,8 +77,12 @@ export const accountInfoHandler = new Hono()
           fillFinalTimestamp: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [null] }),
           ),
@@ -72,7 +90,13 @@ export const accountInfoHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.metadata({
+                type: 'integer',
+                format: 'int32',
+                minimum: -2147483648,
+                maximum: 2147483647,
+                examples: [null],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -102,6 +126,11 @@ export const accountInfoHandler = new Hono()
           sort: v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'string', examples: [null] },
+                examples: [null],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -145,7 +174,13 @@ export const accountInfoHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.metadata({
+                type: 'integer',
+                format: 'int32',
+                minimum: -2147483648,
+                maximum: 2147483647,
+                examples: [null],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -158,7 +193,13 @@ export const accountInfoHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.metadata({
+                type: 'integer',
+                format: 'int32',
+                minimum: -2147483648,
+                maximum: 2147483647,
+                examples: [null],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -202,10 +243,14 @@ export const accountInfoHandler = new Hono()
           fromTimestamp: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
+              v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+              ),
             ),
             v.metadata({ examples: [null] }),
           ),
@@ -213,7 +258,13 @@ export const accountInfoHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.metadata({
+                type: 'integer',
+                format: 'int32',
+                minimum: -2147483648,
+                maximum: 2147483647,
+                examples: [null],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -225,10 +276,14 @@ export const accountInfoHandler = new Hono()
           toTimestamp: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
+              v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+              ),
             ),
             v.metadata({ examples: [null] }),
           ),
@@ -236,7 +291,13 @@ export const accountInfoHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.metadata({
+                type: 'integer',
+                format: 'int32',
+                minimum: -2147483648,
+                maximum: 2147483647,
+                examples: [null],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),

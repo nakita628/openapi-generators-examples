@@ -51,7 +51,7 @@ export const cmsRouter = t.router({
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
   postCmsSourceCode202609EnvironmentValidatePath: t.procedure
-    .input(type({ environment: type('string').and(/.+/), path: type('string').and(/.+/) }))
+    .input(type({ environment: 'string', path: type('string').and(/.+/) }))
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),

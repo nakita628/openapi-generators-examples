@@ -1,20 +1,18 @@
 import { Schema } from 'effect'
 
 export const ConnectedDevicesResponseSchema = Schema.Struct({
-  uniqueDeviceIds: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({
-      description:
-        'A list of the unique IDs of the devices that have an active cloud connection. \nThe IDs are payment terminal IDs in the format _[terminal model]-[serial number]_ (for example, P400‑123456789), or SDK installation IDs as used in Mobile solutions. ',
-    }),
-  ),
+  uniqueDeviceIds: Schema.Array(Schema.String).annotate({
+    description:
+      'A list of the unique IDs of the devices that have an active cloud connection. \nThe IDs are payment terminal IDs in the format _[terminal model]-[serial number]_ (for example, P400‑123456789), or SDK installation IDs as used in Mobile solutions. ',
+  }),
 })
 
 export type ConnectedDevicesResponse = Schema.Schema.Type<typeof ConnectedDevicesResponseSchema>
 
 export const InvalidFieldSchema = Schema.Struct({
+  message: Schema.String.annotate({ description: 'Description of the validation error.' }),
   name: Schema.String.annotate({ description: 'The field that has an invalid value.' }),
   value: Schema.String.annotate({ description: 'The invalid value.' }),
-  message: Schema.String.annotate({ description: 'Description of the validation error.' }),
 })
 
 export type InvalidField = Schema.Schema.Type<typeof InvalidFieldSchema>
@@ -69,6 +67,17 @@ export const DeviceStatusResponseSchema = Schema.Struct({
     Schema.String.annotate({
       description:
         'The unique identification of the device. \nThis can be a payment terminal ID in the format _[terminal model]-[serial number]_ (for example, P400‑123456789), or an SDK installation ID as used in Mobile solutions. ',
+    }),
+  ),
+  lastSeenOnlineAt: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({
+      description:
+        'The date and time when the device last had an active cloud connection, in ISO 8601 format. \nOnly returned when the device is **OFFLINE** and we have a record of the device being connected before. ',
+      jsonSchemaExamples: ['2025-11-05T14:32:11.812Z'],
     }),
   ),
   status: Schema.optionalKey(

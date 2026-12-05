@@ -36,7 +36,10 @@ export const accountInfo = new Elysia()
       description:
         'Retrieve activity history for user actions related to approvals, content updates, CRM object updates, security activity, and more (Enterprise only). Learn more about [activities included in audit log exports](https://knowledge.hubspot.com/account-management/view-and-export-account-activity-history-in-a-centralized-audit-log?hubs_content=knowledge.hubspot.com/account-management/view-and-export-account-activity-history&hubs_content-cta=centralized%20audit%20log#data-included-in-the-centralized-audit-log).',
       operationId: 'get-/account-info/2026-09/activity/audit-logs',
-      security: [{ oauth2: ['account-info.security.read'] }],
+      security: [
+        { oauth2: ['account-info.security.read'] },
+        { oauth2: ['account.audit_logs.read'] },
+      ],
     },
   })
   .get('/account-info/2026-09/activity/login', ({ query }) => { throw new Error('Not implemented') }, {

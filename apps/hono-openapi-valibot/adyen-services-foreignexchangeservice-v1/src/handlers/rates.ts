@@ -112,10 +112,12 @@ export const ratesHandler = new Hono().post(
                     {
                       name: 'exchangeCalculations[0].sourceAmount.currency',
                       message: 'The currency is invalid.',
+                      value: 'EURO',
                     },
                     {
                       name: 'exchangeCalculations[0].sourceAmount.value',
                       message: "The value can't be negative.",
+                      value: '-100',
                     },
                   ],
                 },

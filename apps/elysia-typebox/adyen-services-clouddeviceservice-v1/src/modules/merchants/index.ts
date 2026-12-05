@@ -1,4 +1,4 @@
-import { Elysia } from 'elysia'
+import { Elysia, t } from 'elysia'
 import {
   ConnectedDevicesResponseSchema,
   DefaultErrorResponseEntitySchema,
@@ -21,6 +21,7 @@ export const merchants = new Elysia()
     query: MerchantsModel.getMerchantsMerchantAccountConnectedDevicesQuery,
     response: {
       200: 'ConnectedDevicesResponse',
+      308: t.Void(),
       401: 'DefaultErrorResponseEntity',
       403: 'DefaultErrorResponseEntity',
     },
@@ -35,7 +36,10 @@ export const merchants = new Elysia()
   .post('/merchants/:merchantAccount/devices/:deviceId/async', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: MerchantsModel.postMerchantsMerchantAccountDevicesDeviceIdAsyncParams,
     body: MerchantsModel.postMerchantsMerchantAccountDevicesDeviceIdAsyncBody,
-    response: { 200: MerchantsModel.postMerchantsMerchantAccountDevicesDeviceIdAsyncResponse200 },
+    response: {
+      200: MerchantsModel.postMerchantsMerchantAccountDevicesDeviceIdAsyncResponse200,
+      308: t.Void(),
+    },
     detail: {
       tags: ['Cloud endpoints and connection'],
       summary: 'Send a Terminal API request and receive an asynchronous response',
@@ -48,6 +52,7 @@ export const merchants = new Elysia()
     params: MerchantsModel.getMerchantsMerchantAccountDevicesDeviceIdStatusParams,
     response: {
       200: 'DeviceStatusResponse',
+      308: t.Void(),
       401: 'DefaultErrorResponseEntity',
       403: 'DefaultErrorResponseEntity',
     },
@@ -62,7 +67,10 @@ export const merchants = new Elysia()
   .post('/merchants/:merchantAccount/devices/:deviceId/sync', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: MerchantsModel.postMerchantsMerchantAccountDevicesDeviceIdSyncParams,
     body: MerchantsModel.postMerchantsMerchantAccountDevicesDeviceIdSyncBody,
-    response: { 200: MerchantsModel.postMerchantsMerchantAccountDevicesDeviceIdSyncResponse200 },
+    response: {
+      200: MerchantsModel.postMerchantsMerchantAccountDevicesDeviceIdSyncResponse200,
+      308: t.Void(),
+    },
     detail: {
       tags: ['Cloud endpoints and connection'],
       summary: 'Send a Terminal API request and receive a synchronous response',

@@ -398,6 +398,16 @@ export const ethHandler = new Hono()
         v.object({
           id: v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              maxItems: 64,
+              uniqueItems: true,
+              items: {
+                description:
+                  'Either hex encoded public key (any bytes48 with 0x prefix) or validator index',
+                type: 'string',
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -620,6 +630,16 @@ export const ethHandler = new Hono()
         v.object({
           id: v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              maxItems: 64,
+              uniqueItems: true,
+              items: {
+                description:
+                  'Either hex encoded public key (any bytes48 with 0x prefix) or validator index',
+                type: 'string',
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
@@ -729,7 +749,7 @@ export const ethHandler = new Hono()
             'application/octet-stream': {
               schema: {
                 description:
-                  'SSZ serialized results. Use Accept header to choose this response type',
+                  'SSZ serialized `List[Container{index: uint64, pubkey: BLSPubkey, activation_epoch: uint64}, VALIDATOR_REGISTRY_LIMIT]` bytes. Use Accept header to choose this response type',
               },
             },
           },
@@ -901,7 +921,7 @@ export const ethHandler = new Hono()
       operationId: 'getEpochSyncCommittees',
       summary: 'Get sync committees for a state.',
       description:
-        'Retrieves the current sync committee for the given state. Also returns the subcommittee assignments.',
+        'Retrieves the sync committee of the requested epoch for the given state, which is the current or the next sync committee of the state. Also returns the subcommittee assignments.',
       tags: ['Beacon'],
       responses: {
         '200': {
@@ -1610,8 +1630,12 @@ export const ethHandler = new Hono()
         'eth-consensus-version': ConsensusVersionSchema,
         'eth-blob-data-included': v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       }),
     ),
@@ -3956,8 +3980,12 @@ export const ethHandler = new Hono()
         skip_randao_verification: v.optional(v.pipe(v.string(), v.codePoints(0))),
         include_payload: v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       }),
     ),
@@ -4261,11 +4289,12 @@ export const ethHandler = new Hono()
       summary:
         'Determine if a distributed validator has been selected to make a sync committee contribution',
       description:
-        'Submit sync committee selections to a DVT middleware client. It returns the threshold aggregated sync \ncommittee selection. This endpoint should be used by a validator client running as part of a distributed \nvalidator cluster, and is implemented by a distributed validator middleware client. This endpoint is \nused to exchange partial selection proofs (slot signatures) for combined/aggregated selection proofs to \nallow a validator client to correctly determine if any of its validators has been selected to perform a \nsync committee contribution (sync aggregation) duty in a slot. Validator clients running in a distributed validator cluster must query this endpoint\nat the start of each slot for all validators that are included in the current sync committee. Consensus\nclients need not support this endpoint and may return a 501.\n',
+        'Submit sync committee selections to a DVT middleware client. It returns the threshold aggregated sync \ncommittee selection. This endpoint should be used by a validator client running as part of a distributed \nvalidator cluster, and is implemented by a distributed validator middleware client. This endpoint is \nused to exchange partial selection proofs (slot signatures) for combined/aggregated selection proofs to \nallow a validator client to correctly determine if any of its validators has been selected to perform a \nsync committee contribution (sync aggregation) duty in a slot. Validator clients running in a distributed validator cluster must query this endpoint\nat the start of each slot for all validators that are included in the current sync committee. The request\nmust only contain selections for the current slot. Consensus clients need not support this endpoint and\nmay return a 501.\n',
       tags: ['Validator'],
       responses: {
         '200': {
-          description: 'Returns the threshold aggregated sync committee selection proofs.\n',
+          description:
+            'Returns the threshold aggregated sync committee selection proofs. The response contains one aggregated\nselection for each selection in the request, in the same order.\n',
           content: {
             'application/json': {
               schema: resolver(v.object({ data: v.array(SyncCommitteeSelectionSchema) })),
@@ -4669,6 +4698,39 @@ export const ethHandler = new Hono()
       v.object({
         topics: v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            uniqueItems: true,
+            items: {
+              type: 'string',
+              enum: [
+                'head',
+                'head_v2',
+                'block',
+                'block_gossip',
+                'attestation',
+                'single_attestation',
+                'voluntary_exit',
+                'bls_to_execution_change',
+                'proposer_slashing',
+                'attester_slashing',
+                'finalized_checkpoint',
+                'chain_reorg',
+                'contribution_and_proof',
+                'light_client_finality_update',
+                'light_client_optimistic_update',
+                'payload_attributes',
+                'data_column_sidecar',
+                'execution_payload',
+                'execution_payload_gossip',
+                'execution_payload_available',
+                'execution_payload_bid',
+                'payload_attestation_message',
+                'fast_confirmation',
+                'proposer_preferences',
+              ],
+            },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(
             v.picklist([

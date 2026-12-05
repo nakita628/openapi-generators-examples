@@ -18,7 +18,13 @@ export const cmsHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -109,7 +115,7 @@ export const cmsHandler = new Hono()
     sValidator(
       'param',
       v.object({
-        environment: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
+        environment: v.pipe(v.string(), v.metadata({ examples: [null] })),
         path: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
       }),
     ),

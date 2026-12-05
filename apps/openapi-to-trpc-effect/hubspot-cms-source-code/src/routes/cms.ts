@@ -106,9 +106,7 @@ export const cmsRouter = t.router({
     .input(
       Schema.toStandardSchemaV1(
         Schema.Struct({
-          environment: Schema.String.check(Schema.isPattern(/.+/)).annotate({
-            jsonSchemaExamples: [null],
-          }),
+          environment: Schema.String.annotate({ jsonSchemaExamples: [null] }),
           path: Schema.String.check(Schema.isPattern(/.+/)).annotate({
             jsonSchemaExamples: [null],
           }),

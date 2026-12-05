@@ -28,7 +28,6 @@ export const cmsHandler = new Hono()
       security: [
         { oauth2: ['cms.source_code.read'] },
         { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
         { oauth2: ['cms.source_code.write'] },
       ],
     }),
@@ -56,7 +55,6 @@ export const cmsHandler = new Hono()
       security: [
         { oauth2: ['cms.source_code.read'] },
         { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
         { oauth2: ['cms.source_code.write'] },
       ],
     }),
@@ -67,7 +65,13 @@ export const cmsHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -89,11 +93,7 @@ export const cmsHandler = new Hono()
         'Downloads the byte contents of the file at the specified path in the specified environment.',
       operationId: 'get-/cms/source-code/2026-09/{environment}/content/{path}_download',
       responses: { default: ErrorResponse },
-      security: [
-        { oauth2: ['cms.source_code.read'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.read'] }, { oauth2: ['marketplace_validation'] }],
     }),
     validator(
       'param',
@@ -121,11 +121,7 @@ export const cmsHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [
-        { oauth2: ['cms.source_code.write'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.write'] }, { oauth2: ['marketplace_validation'] }],
     }),
     validator(
       'param',
@@ -161,11 +157,7 @@ export const cmsHandler = new Hono()
         default: ErrorResponse,
       },
       deprecated: true,
-      security: [
-        { oauth2: ['cms.source_code.write'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.write'] }, { oauth2: ['marketplace_validation'] }],
     }),
     validator(
       'param',
@@ -191,11 +183,7 @@ export const cmsHandler = new Hono()
       description: 'Deletes the file at the specified path in the specified environment.',
       operationId: 'delete-/cms/source-code/2026-09/{environment}/content/{path}_archive',
       responses: { '204': { description: 'No content', content: {} }, default: ErrorResponse },
-      security: [
-        { oauth2: ['cms.source_code.write'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.write'] }, { oauth2: ['marketplace_validation'] }],
     }),
     validator(
       'param',
@@ -223,11 +211,7 @@ export const cmsHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [
-        { oauth2: ['cms.source_code.read'] },
-        { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
-      ],
+      security: [{ oauth2: ['cms.source_code.read'] }, { oauth2: ['marketplace_validation'] }],
     }),
     validator(
       'param',
@@ -254,14 +238,13 @@ export const cmsHandler = new Hono()
       security: [
         { oauth2: ['cms.source_code.read'] },
         { oauth2: ['marketplace_validation'] },
-        { oauth2: ['content'] },
         { oauth2: ['cms.source_code.write'] },
       ],
     }),
     validator(
       'param',
       v.object({
-        environment: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
+        environment: v.pipe(v.string(), v.metadata({ examples: [null] })),
         path: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
       }),
     ),

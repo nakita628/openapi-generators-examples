@@ -141,9 +141,7 @@ export const cmsHandler = new Hono()
       'param',
       Schema.toStandardSchemaV1(
         Schema.Struct({
-          environment: Schema.String.check(Schema.isPattern(/.+/)).annotate({
-            jsonSchemaExamples: [null],
-          }),
+          environment: Schema.String.annotate({ jsonSchemaExamples: [null] }),
           path: Schema.String.check(Schema.isPattern(/.+/)).annotate({
             jsonSchemaExamples: [null],
           }),

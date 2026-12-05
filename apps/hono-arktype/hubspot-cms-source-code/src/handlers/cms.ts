@@ -54,10 +54,7 @@ export const cmsHandler = new Hono()
   )
   .post(
     '/cms/source-code/2026-09/:environment/validate/:path',
-    sValidator(
-      'param',
-      type({ environment: type('string').and(/.+/), path: type('string').and(/.+/) }),
-    ),
+    sValidator('param', type({ environment: 'string', path: type('string').and(/.+/) })),
     sValidator('form', type({ 'file?': 'File' })),
     (c) => { throw new Error('Not implemented') },
   )

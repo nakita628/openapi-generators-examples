@@ -3,11 +3,11 @@ import { Type, type Static } from 'typebox'
 export const AmountSchema = Type.Object({
   currency: Type.String({
     description:
-      'The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes).',
+      'The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes) of the amount.',
   }),
   value: Type.Integer({
     description:
-      'The amount of the transaction, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).',
+      'The numeric value of the amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).',
   }),
 })
 
@@ -22,6 +22,7 @@ export const RateTypeSchema = Type.Union([
   Type.Literal('balanceConversion'),
   Type.Literal('transfer'),
   Type.Literal('splitRefund'),
+  Type.Literal('mcpDirect'),
 ])
 
 export type RateType = Static<typeof RateTypeSchema>
@@ -102,9 +103,9 @@ export const CalculateRateResponseSchema = Type.Object(
 export type CalculateRateResponse = Static<typeof CalculateRateResponseSchema>
 
 export const InvalidFieldSchema = Type.Object({
+  message: Type.String({ description: 'Description of the validation error.' }),
   name: Type.String({ description: 'The field that has an invalid value.' }),
   value: Type.String({ description: 'The invalid value.' }),
-  message: Type.String({ description: 'Description of the validation error.' }),
 })
 
 export type InvalidField = Static<typeof InvalidFieldSchema>
@@ -128,7 +129,13 @@ export const DefaultErrorResponseEntitySchema = Type.Object(
       }),
     ),
     requestId: Type.Optional(Type.String({ description: 'The unique reference for the request.' })),
-    status: Type.Optional(Type.Integer({ description: 'The HTTP status code.' })),
+    status: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'The HTTP status code.',
+      }),
+    ),
     title: Type.Optional(
       Type.String({ description: 'A short, human-readable summary of the problem type.' }),
     ),

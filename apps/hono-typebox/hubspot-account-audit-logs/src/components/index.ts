@@ -8,7 +8,12 @@ export const ActingUserSchema = Type.Object(
         examples: [null],
       }),
     ),
-    userId: Type.Integer({ description: "The user's unique ID.", examples: [null] }),
+    userId: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: "The user's unique ID.",
+      examples: [null],
+    }),
   },
   { examples: [null] },
 )
@@ -247,7 +252,12 @@ export const HydratedCriticalActionSchema = Type.Object(
       ],
       { description: 'The type of activity.', examples: [null] },
     ),
-    userId: Type.Integer({ description: "The user's unique ID.", examples: [null] }),
+    userId: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: "The user's unique ID.",
+      examples: [null],
+    }),
   },
   { examples: [null] },
 )
@@ -348,7 +358,14 @@ export const PublicLoginAuditSchema = Type.Object(
         examples: [null],
       }),
     ),
-    userId: Type.Optional(Type.Integer({ description: "The user's unique ID.", examples: [null] })),
+    userId: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: "The user's unique ID.",
+        examples: [null],
+      }),
+    ),
   },
   { examples: [null] },
 )
@@ -483,11 +500,12 @@ export const Oauth2SecurityScheme = {
     authorizationCode: {
       authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
-      scopes: { 'account-info.security.read': '', oauth: '' },
+      scopes: { 'account-info.security.read': '', 'account.audit_logs.read': '', oauth: '' },
     },
   },
   'x-hubspot-app-availability': {
     'account-info.security.read': { portal: ['public', 'private'], developer: false },
+    'account.audit_logs.read': { user: ['public'], developer: false },
     oauth: { portal: ['public', 'private'], user: ['public', 'private'], developer: false },
   },
 }

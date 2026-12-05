@@ -2,12 +2,10 @@ import { Type, type Static } from 'typebox'
 
 export const ConnectedDevicesResponseSchema = Type.Object(
   {
-    uniqueDeviceIds: Type.Optional(
-      Type.Array(Type.String(), {
-        description:
-          'A list of the unique IDs of the devices that have an active cloud connection. \nThe IDs are payment terminal IDs in the format _[terminal model]-[serial number]_ (for example, P400‑123456789), or SDK installation IDs as used in Mobile solutions. ',
-      }),
-    ),
+    uniqueDeviceIds: Type.Array(Type.String(), {
+      description:
+        'A list of the unique IDs of the devices that have an active cloud connection. \nThe IDs are payment terminal IDs in the format _[terminal model]-[serial number]_ (for example, P400‑123456789), or SDK installation IDs as used in Mobile solutions. ',
+    }),
   },
   { ref: 'ConnectedDevicesResponse' },
 )
@@ -16,9 +14,9 @@ export type ConnectedDevicesResponse = Static<typeof ConnectedDevicesResponseSch
 
 export const InvalidFieldSchema = Type.Object(
   {
+    message: Type.String({ description: 'Description of the validation error.' }),
     name: Type.String({ description: 'The field that has an invalid value.' }),
     value: Type.String({ description: 'The invalid value.' }),
-    message: Type.String({ description: 'Description of the validation error.' }),
   },
   { ref: 'InvalidField' },
 )
@@ -44,7 +42,13 @@ export const DefaultErrorResponseEntitySchema = Type.Object(
       }),
     ),
     requestId: Type.Optional(Type.String({ description: 'The unique reference for the request.' })),
-    status: Type.Optional(Type.Integer({ description: 'The HTTP status code.' })),
+    status: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'The HTTP status code.',
+      }),
+    ),
     title: Type.Optional(
       Type.String({ description: 'A short, human-readable summary of the problem type.' }),
     ),
@@ -76,6 +80,14 @@ export const DeviceStatusResponseSchema = Type.Object(
       Type.String({
         description:
           'The unique identification of the device. \nThis can be a payment terminal ID in the format _[terminal model]-[serial number]_ (for example, P400‑123456789), or an SDK installation ID as used in Mobile solutions. ',
+      }),
+    ),
+    lastSeenOnlineAt: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description:
+          'The date and time when the device last had an active cloud connection, in ISO 8601 format. \nOnly returned when the device is **OFFLINE** and we have a record of the device being connected before. ',
+        examples: ['2025-11-05T14:32:11.812Z'],
       }),
     ),
     status: Type.Optional(DeviceStatusSchema),

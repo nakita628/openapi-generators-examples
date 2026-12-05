@@ -57,7 +57,10 @@ export const accountInfoHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [{ oauth2: ['account-info.security.read'] }],
+      security: [
+        { oauth2: ['account-info.security.read'] },
+        { oauth2: ['account.audit_logs.read'] },
+      ],
     }),
     validator(
       'query',
@@ -67,9 +70,17 @@ export const accountInfoHandler = new Hono()
             Type.Array(
               Codec(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number.isSafeInteger(Number(value)),
-                  () => 'must be a safe integer',
+                  Type.Refine(
+                    Type.Refine(
+                      Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                      (value) => Number.isSafeInteger(Number(value)),
+                      () => 'must be a safe integer',
+                    ),
+                    (value) => Number(value) >= -2147483648,
+                    () => 'must be >= -2147483648',
+                  ),
+                  (value) => Number(value) <= 2147483647,
+                  () => 'must be <= 2147483647',
                 ),
               )
                 .Decode((value) => Number(value))
@@ -81,6 +92,7 @@ export const accountInfoHandler = new Hono()
           fillFinalTimestamp: Type.Optional(
             Codec(
               Type.String({
+                examples: [null],
                 pattern:
                   '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
               }),
@@ -91,9 +103,17 @@ export const accountInfoHandler = new Hono()
           limit: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.Refine(
+                    Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
+                  (value) => Number(value) >= -2147483648,
+                  () => 'must be >= -2147483648',
+                ),
+                (value) => Number(value) <= 2147483647,
+                () => 'must be <= 2147483647',
               ),
             )
               .Decode((value) => Number(value))
@@ -139,9 +159,17 @@ export const accountInfoHandler = new Hono()
           limit: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.Refine(
+                    Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
+                  (value) => Number(value) >= -2147483648,
+                  () => 'must be >= -2147483648',
+                ),
+                (value) => Number(value) <= 2147483647,
+                () => 'must be <= 2147483647',
               ),
             )
               .Decode((value) => Number(value))
@@ -150,9 +178,17 @@ export const accountInfoHandler = new Hono()
           userId: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.Refine(
+                    Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
+                  (value) => Number(value) >= -2147483648,
+                  () => 'must be >= -2147483648',
+                ),
+                (value) => Number(value) <= 2147483647,
+                () => 'must be <= 2147483647',
               ),
             )
               .Decode((value) => Number(value))
@@ -195,20 +231,32 @@ export const accountInfoHandler = new Hono()
           fromTimestamp: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ examples: [null], pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           limit: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.Refine(
+                    Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
+                  (value) => Number(value) >= -2147483648,
+                  () => 'must be >= -2147483648',
+                ),
+                (value) => Number(value) <= 2147483647,
+                () => 'must be <= 2147483647',
               ),
             )
               .Decode((value) => Number(value))
@@ -217,20 +265,32 @@ export const accountInfoHandler = new Hono()
           toTimestamp: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ examples: [null], pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           userId: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.Refine(
+                    Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
+                  (value) => Number(value) >= -2147483648,
+                  () => 'must be >= -2147483648',
+                ),
+                (value) => Number(value) <= 2147483647,
+                () => 'must be <= 2147483647',
               ),
             )
               .Decode((value) => Number(value))
