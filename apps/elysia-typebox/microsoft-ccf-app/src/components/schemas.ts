@@ -34,6 +34,8 @@ export const GetTxStatusOutSchema = t.Object({
   transaction_id: TransactionIdSchema,
 })
 
+export const IdentityTypeSchema = t.UnionEnum(['CLASSICAL', 'PQ'], { default: undefined })
+
 export const Base64stringSchema = t.String({
   pattern: '^$|^(?:[0-9a-zA-Z+/]{4})*(?:(?:[0-9a-zA-Z+/]{2}==)|(?:[0-9a-zA-Z+/]{3}=))?$',
 })

@@ -4779,7 +4779,7 @@ export const v2Handler = new Hono()
         input: z
           .union([
             z
-              .any()
+              .looseObject({})
               .meta({
                 description:
                   'The input configuration for the Actor task. This is a user-defined JSON object\nthat will be passed to the Actor when the task is run.\n',
@@ -7688,7 +7688,7 @@ export const v2Handler = new Hono()
                         })
                         .exactOptional(),
                       data: z
-                        .any()
+                        .looseObject({})
                         .meta({
                           description:
                             'The OAuth tokens of the account, such as `access_token`, `refresh_token`, `scope` and `expiry_date`. The exact\nfields depend on the OAuth provider.\n',
@@ -9891,7 +9891,7 @@ export const v2Handler = new Hono()
                             .meta({ examples: ['{"foo": "bar"}'] })
                             .exactOptional(),
                           debugPostMessage: z
-                            .any()
+                            .looseObject({})
                             .meta({
                               description:
                                 'Response of the Slack `chat.postMessage` call. Present only for successful calls of `SLACK_MESSAGE` webhooks.',
@@ -10755,7 +10755,7 @@ export const v2Handler = new Hono()
                                   .meta({ examples: [0.5] })
                                   .exactOptional(),
                                 pricingPerEvent: z
-                                  .any()
+                                  .looseObject({})
                                   .nullable()
                                   .meta({
                                     description:
@@ -11348,14 +11348,31 @@ export const v2Handler = new Hono()
           },
         },
         '401': {
-          description: 'Unauthorized - authentication required or invalid token.',
+          description: 'Unauthorized - the authentication token is missing or not valid.',
           content: {
             'application/json': {
               schema: {
                 $ref: '#/paths/~1v2~1store/get/responses/400/content/application~1json/schema',
               },
-              example: {
-                error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+              examples: {
+                'token-not-provided': {
+                  summary: "The request doesn't include an API token.",
+                  value: {
+                    error: {
+                      type: 'token-not-provided',
+                      message: 'Authentication token was not provided',
+                    },
+                  },
+                },
+                'user-or-token-not-found': {
+                  summary: "The API token isn't valid, or its user no longer exists.",
+                  value: {
+                    error: {
+                      type: 'user-or-token-not-found',
+                      message: 'User was not found or authentication token is not valid',
+                    },
+                  },
+                },
               },
             },
           },
@@ -11750,7 +11767,7 @@ export const v2Handler = new Hono()
                             .meta({ examples: [25] })
                             .exactOptional(),
                           planPricing: z
-                            .any()
+                            .looseObject({})
                             .meta({ description: 'Pricing details for this plan.' })
                             .exactOptional(),
                           planVersion: z

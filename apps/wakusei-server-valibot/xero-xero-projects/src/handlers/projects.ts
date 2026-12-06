@@ -27,6 +27,7 @@ export const getProjects = os
       projectIds: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string', format: 'uuid' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(
             v.pipe(
@@ -53,7 +54,7 @@ export const getProjects = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({ type: 'integer', examples: [1] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -69,7 +70,7 @@ export const getProjects = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 1, maximum: 500 }),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 500, examples: [100] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -221,7 +222,7 @@ export const getProjectsProjectIdTasks = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer' }),
+            v.metadata({ type: 'integer', examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -234,7 +235,7 @@ export const getProjectsProjectIdTasks = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer' }),
+            v.metadata({ type: 'integer', examples: [10] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -428,7 +429,7 @@ export const getProjectsProjectIdTime = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer' }),
+            v.metadata({ type: 'integer', examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -441,7 +442,7 @@ export const getProjectsProjectIdTime = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer' }),
+            v.metadata({ type: 'integer', examples: [10] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -452,6 +453,7 @@ export const getProjectsProjectIdTime = os
       states: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -459,8 +461,12 @@ export const getProjectsProjectIdTime = os
       isChargeable: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       dateAfterUtc: v.optional(

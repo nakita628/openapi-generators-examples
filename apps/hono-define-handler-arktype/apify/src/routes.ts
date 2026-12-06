@@ -1515,7 +1515,7 @@ export const putV2ActorTasksActorTaskIdHandler = defineHandler({
       ).or('null'),
       'input?': type(
         type(
-          type('unknown').describe(
+          type({}).describe(
             'The input configuration for the Actor task. This is a user-defined JSON object\nthat will be passed to the Actor when the task is run.\n',
           ),
         ).or(
@@ -2373,7 +2373,7 @@ export const getV2ActorOauthAccountsAccountIdHandler = defineHandler({
         'description?': type('string | null').describe(
           'Label of the connected account, usually its email address.',
         ),
-        data: type('unknown').describe(
+        data: type({}).describe(
           'The OAuth tokens of the account, such as `access_token`, `refresh_token`, `scope` and `expiry_date`. The exact\nfields depend on the OAuth provider.\n',
         ),
       }).describe('An account a user connected through an Actor OAuth connection.'),
@@ -3085,7 +3085,7 @@ export const postV2WebhooksWebhookIdTestHandler = defineHandler({
             'errorMessage?': 'string | null',
             'responseStatus?': 'number.integer | null',
             'responseBody?': 'string | null',
-            'debugPostMessage?': type('unknown').describe(
+            'debugPostMessage?': type({}).describe(
               'Response of the Slack `chat.postMessage` call. Present only for successful calls of `SLACK_MESSAGE` webhooks.',
             ),
           }),
@@ -3429,9 +3429,9 @@ export const getV2StoreHandler = defineHandler({
                 'isPPEPlatformUsagePaidByUser?': 'boolean',
                 'reasonForChange?': 'string | null',
                 'minimalMaxTotalChargeUsd?': 'number | null',
-                'pricingPerEvent?': type('unknown | null').describe(
-                  'Per-event pricing configuration for pay-per-event Actors.',
-                ),
+                'pricingPerEvent?': type(type({}))
+                  .or('null')
+                  .describe('Per-event pricing configuration for pay-per-event Actors.'),
                 'pricePerUnitUsd?': type('number').describe(
                   'Price per unit in USD. Present only for `FLAT_PRICE_PER_MONTH` and non-tiered `PRICE_PER_DATASET_ITEM` pricing.',
                 ),
@@ -3564,7 +3564,7 @@ export const getV2UsersMeHandler = defineHandler({
             'apiRateLimitBoosts?': 'number.integer',
             'maxScheduleCount?': 'number.integer',
             'maxConcurrentActorRuns?': 'number.integer',
-            'planPricing?': type('unknown').describe('Pricing details for this plan.'),
+            'planPricing?': type({}).describe('Pricing details for this plan.'),
             'planVersion?': type('number').describe('Version of the plan definition.'),
             'legacyPlanId?': type('string').describe(
               'ID of the legacy plan this plan was migrated from.',

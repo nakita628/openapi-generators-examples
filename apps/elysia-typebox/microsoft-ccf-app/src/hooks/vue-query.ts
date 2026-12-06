@@ -2241,15 +2241,18 @@ export function useAppLogPublicBackup<
   )
 }
 
-export function getAppLogPublicCoseEndorsementsQueryKey() {
-  return ['app', '/app/log/public/cose_endorsements'] as const
+export function getAppLogPublicCoseEndorsementsQueryKey(
+  options?: Parameters<typeof client.app.log.public.cose_endorsements.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['app', '/app/log/public/cose_endorsements', keyArgs] as const
 }
 
 export function getAppLogPublicCoseEndorsementsQueryOptions(
   options?: Parameters<typeof client.app.log.public.cose_endorsements.get>[0],
 ) {
   return {
-    queryKey: getAppLogPublicCoseEndorsementsQueryKey(),
+    queryKey: getAppLogPublicCoseEndorsementsQueryKey(options),
     queryFn: async ({ signal }: QueryFunctionContext) => {
       const { data, error } = await client.app.log.public.cose_endorsements.get({
         ...options,
@@ -2299,7 +2302,7 @@ export function useAppLogPublicCoseEndorsements<
   return useQuery(
     {
       ...queryOptions,
-      queryKey: getAppLogPublicCoseEndorsementsQueryKey(),
+      queryKey: getAppLogPublicCoseEndorsementsQueryKey(clientOptions),
       queryFn: async ({ signal }) => {
         const { data, error } = await client.app.log.public.cose_endorsements.get({
           ...clientOptions,
@@ -2313,15 +2316,18 @@ export function useAppLogPublicCoseEndorsements<
   )
 }
 
-export function getAppLogPublicCoseReceiptQueryKey() {
-  return ['app', '/app/log/public/cose_receipt'] as const
+export function getAppLogPublicCoseReceiptQueryKey(
+  options?: Parameters<typeof client.app.log.public.cose_receipt.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['app', '/app/log/public/cose_receipt', keyArgs] as const
 }
 
 export function getAppLogPublicCoseReceiptQueryOptions(
   options?: Parameters<typeof client.app.log.public.cose_receipt.get>[0],
 ) {
   return {
-    queryKey: getAppLogPublicCoseReceiptQueryKey(),
+    queryKey: getAppLogPublicCoseReceiptQueryKey(options),
     queryFn: async ({ signal }: QueryFunctionContext) => {
       const { data, error } = await client.app.log.public.cose_receipt.get({
         ...options,
@@ -2371,7 +2377,7 @@ export function useAppLogPublicCoseReceipt<
   return useQuery(
     {
       ...queryOptions,
-      queryKey: getAppLogPublicCoseReceiptQueryKey(),
+      queryKey: getAppLogPublicCoseReceiptQueryKey(clientOptions),
       queryFn: async ({ signal }) => {
         const { data, error } = await client.app.log.public.cose_receipt.get({
           ...clientOptions,
@@ -2385,15 +2391,18 @@ export function useAppLogPublicCoseReceipt<
   )
 }
 
-export function getAppLogPublicCoseSignatureQueryKey() {
-  return ['app', '/app/log/public/cose_signature'] as const
+export function getAppLogPublicCoseSignatureQueryKey(
+  options?: Parameters<typeof client.app.log.public.cose_signature.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['app', '/app/log/public/cose_signature', keyArgs] as const
 }
 
 export function getAppLogPublicCoseSignatureQueryOptions(
   options?: Parameters<typeof client.app.log.public.cose_signature.get>[0],
 ) {
   return {
-    queryKey: getAppLogPublicCoseSignatureQueryKey(),
+    queryKey: getAppLogPublicCoseSignatureQueryKey(options),
     queryFn: async ({ signal }: QueryFunctionContext) => {
       const { data, error } = await client.app.log.public.cose_signature.get({
         ...options,
@@ -2443,7 +2452,7 @@ export function useAppLogPublicCoseSignature<
   return useQuery(
     {
       ...queryOptions,
-      queryKey: getAppLogPublicCoseSignatureQueryKey(),
+      queryKey: getAppLogPublicCoseSignatureQueryKey(clientOptions),
       queryFn: async ({ signal }) => {
         const { data, error } = await client.app.log.public.cose_signature.get({
           ...clientOptions,

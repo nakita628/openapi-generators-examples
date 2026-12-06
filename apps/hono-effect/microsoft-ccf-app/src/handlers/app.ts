@@ -1,7 +1,12 @@
 import { Hono } from 'hono'
 import { sValidator } from '@hono/standard-validator'
 import { Schema, SchemaTransformation } from 'effect'
-import { LoggingRecordInSchema, TransactionIdSchema, StringSchema } from '../components'
+import {
+  IdentityTypeSchema,
+  LoggingRecordInSchema,
+  TransactionIdSchema,
+  StringSchema,
+} from '../components'
 
 export const appHandler = new Hono()
   .get('/app/api', (c) => { throw new Error('Not implemented') })
@@ -448,9 +453,36 @@ export const appHandler = new Hono()
     ),
     (c) => { throw new Error('Not implemented') },
   )
-  .get('/app/log/public/cose_endorsements', (c) => { throw new Error('Not implemented') })
-  .get('/app/log/public/cose_receipt', (c) => { throw new Error('Not implemented') })
-  .get('/app/log/public/cose_signature', (c) => { throw new Error('Not implemented') })
+  .get(
+    '/app/log/public/cose_endorsements',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({ identity_type: Schema.optionalKey(IdentityTypeSchema) }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/app/log/public/cose_receipt',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({ identity_type: Schema.optionalKey(IdentityTypeSchema) }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/app/log/public/cose_signature',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({ identity_type: Schema.optionalKey(IdentityTypeSchema) }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
   .get('/app/log/public/count', (c) => { throw new Error('Not implemented') })
   .get(
     '/app/log/public/historical/range',
@@ -556,7 +588,12 @@ export const appHandler = new Hono()
     '/app/receipt/cose',
     sValidator(
       'query',
-      Schema.toStandardSchemaV1(Schema.Struct({ transaction_id: TransactionIdSchema })),
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          transaction_id: TransactionIdSchema,
+          identity_type: Schema.optionalKey(IdentityTypeSchema),
+        }),
+      ),
     ),
     (c) => { throw new Error('Not implemented') },
   )

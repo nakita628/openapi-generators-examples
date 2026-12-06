@@ -2230,8 +2230,11 @@ export function useImmutableGetAppLogPublicBackup<
   }
 }
 
-export function getGetAppLogPublicCoseEndorsementsKey() {
-  return ['app', '/app/log/public/cose_endorsements'] as const
+export function getGetAppLogPublicCoseEndorsementsKey(
+  options?: Parameters<typeof client.app.log.public.cose_endorsements.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['app', '/app/log/public/cose_endorsements', keyArgs] as const
 }
 
 export function useGetAppLogPublicCoseEndorsements<
@@ -2254,7 +2257,7 @@ export function useGetAppLogPublicCoseEndorsements<
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetAppLogPublicCoseEndorsementsKey()
+        ? getGetAppLogPublicCoseEndorsementsKey(clientOptions)
         : customKey
       : null
   return {
@@ -2297,7 +2300,7 @@ export function useImmutableGetAppLogPublicCoseEndorsements<
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetAppLogPublicCoseEndorsementsKey()
+        ? getGetAppLogPublicCoseEndorsementsKey(clientOptions)
         : customKey
       : null
   return {
@@ -2320,8 +2323,11 @@ export function useImmutableGetAppLogPublicCoseEndorsements<
   }
 }
 
-export function getGetAppLogPublicCoseReceiptKey() {
-  return ['app', '/app/log/public/cose_receipt'] as const
+export function getGetAppLogPublicCoseReceiptKey(
+  options?: Parameters<typeof client.app.log.public.cose_receipt.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['app', '/app/log/public/cose_receipt', keyArgs] as const
 }
 
 export function useGetAppLogPublicCoseReceipt<
@@ -2344,7 +2350,7 @@ export function useGetAppLogPublicCoseReceipt<
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetAppLogPublicCoseReceiptKey()
+        ? getGetAppLogPublicCoseReceiptKey(clientOptions)
         : customKey
       : null
   return {
@@ -2387,7 +2393,7 @@ export function useImmutableGetAppLogPublicCoseReceipt<
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetAppLogPublicCoseReceiptKey()
+        ? getGetAppLogPublicCoseReceiptKey(clientOptions)
         : customKey
       : null
   return {
@@ -2410,8 +2416,11 @@ export function useImmutableGetAppLogPublicCoseReceipt<
   }
 }
 
-export function getGetAppLogPublicCoseSignatureKey() {
-  return ['app', '/app/log/public/cose_signature'] as const
+export function getGetAppLogPublicCoseSignatureKey(
+  options?: Parameters<typeof client.app.log.public.cose_signature.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['app', '/app/log/public/cose_signature', keyArgs] as const
 }
 
 export function useGetAppLogPublicCoseSignature<
@@ -2434,7 +2443,7 @@ export function useGetAppLogPublicCoseSignature<
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetAppLogPublicCoseSignatureKey()
+        ? getGetAppLogPublicCoseSignatureKey(clientOptions)
         : customKey
       : null
   return {
@@ -2477,7 +2486,7 @@ export function useImmutableGetAppLogPublicCoseSignature<
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetAppLogPublicCoseSignatureKey()
+        ? getGetAppLogPublicCoseSignatureKey(clientOptions)
         : customKey
       : null
   return {

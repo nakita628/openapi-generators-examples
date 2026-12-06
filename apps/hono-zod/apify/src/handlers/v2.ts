@@ -1303,7 +1303,7 @@ export const v2Handler = new Hono()
         input: z
           .union([
             z
-              .any()
+              .looseObject({})
               .meta({
                 description:
                   'The input configuration for the Actor task. This is a user-defined JSON object\nthat will be passed to the Actor when the task is run.\n',

@@ -1,7 +1,12 @@
 import { Hono } from 'hono'
 import { sValidator } from '@hono/standard-validator'
 import * as v from 'valibot'
-import { LoggingRecordInSchema, TransactionIdSchema, StringSchema } from '../components'
+import {
+  IdentityTypeSchema,
+  LoggingRecordInSchema,
+  TransactionIdSchema,
+  StringSchema,
+} from '../components'
 
 export const appHandler = new Hono()
   .get('/app/api', (c) => { throw new Error('Not implemented') })
@@ -13,8 +18,12 @@ export const appHandler = new Hono()
         v.object({
           view_history: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           view_history_since: v.pipe(
             v.string(),
@@ -233,8 +242,12 @@ export const appHandler = new Hono()
         v.object({
           wait_for_commit: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         }),
       ),
@@ -308,9 +321,21 @@ export const appHandler = new Hono()
     ),
     (c) => { throw new Error('Not implemented') },
   )
-  .get('/app/log/public/cose_endorsements', (c) => { throw new Error('Not implemented') })
-  .get('/app/log/public/cose_receipt', (c) => { throw new Error('Not implemented') })
-  .get('/app/log/public/cose_signature', (c) => { throw new Error('Not implemented') })
+  .get(
+    '/app/log/public/cose_endorsements',
+    sValidator('query', v.partial(v.object({ identity_type: IdentityTypeSchema }))),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/app/log/public/cose_receipt',
+    sValidator('query', v.partial(v.object({ identity_type: IdentityTypeSchema }))),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/app/log/public/cose_signature',
+    sValidator('query', v.partial(v.object({ identity_type: IdentityTypeSchema }))),
+    (c) => { throw new Error('Not implemented') },
+  )
   .get('/app/log/public/count', (c) => { throw new Error('Not implemented') })
   .get(
     '/app/log/public/historical/range',
@@ -387,7 +412,13 @@ export const appHandler = new Hono()
   )
   .get(
     '/app/receipt/cose',
-    sValidator('query', v.object({ transaction_id: TransactionIdSchema })),
+    sValidator(
+      'query',
+      v.object({
+        transaction_id: TransactionIdSchema,
+        identity_type: v.optional(IdentityTypeSchema),
+      }),
+    ),
     (c) => { throw new Error('Not implemented') },
   )
   .get('/app/tx', sValidator('query', v.object({ transaction_id: TransactionIdSchema })), (c) => { throw new Error('Not implemented') })

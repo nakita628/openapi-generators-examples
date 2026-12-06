@@ -138,7 +138,7 @@ export const assetsHandler = new Hono()
           page: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -149,7 +149,7 @@ export const assetsHandler = new Hono()
           pageSize: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.String({ examples: ['5'], pattern: '^-?(?:0|[1-9]\\d*)$' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),

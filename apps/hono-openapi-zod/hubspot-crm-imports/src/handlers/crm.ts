@@ -30,7 +30,12 @@ export const crmHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [{ oauth2: ['crm.objects.contacts.import'] }, { oauth2: ['crm.import'] }],
+      security: [
+        { oauth2: ['crm.objects.contacts.import'] },
+        { oauth2: ['crm.import'] },
+        { oauth2: ['crm.objects.companies.import'] },
+        { oauth2: ['crm.objects.deals.import'] },
+      ],
     }),
     validator(
       'query',
@@ -103,7 +108,12 @@ export const crmHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [{ oauth2: ['crm.objects.contacts.import'] }, { oauth2: ['crm.import'] }],
+      security: [
+        { oauth2: ['crm.objects.contacts.import'] },
+        { oauth2: ['crm.import'] },
+        { oauth2: ['crm.objects.companies.import'] },
+        { oauth2: ['crm.objects.deals.import'] },
+      ],
     }),
     validator(
       'param',
@@ -165,7 +175,12 @@ export const crmHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [{ oauth2: ['crm.objects.contacts.import'] }, { oauth2: ['crm.import'] }],
+      security: [
+        { oauth2: ['crm.objects.contacts.import'] },
+        { oauth2: ['crm.import'] },
+        { oauth2: ['crm.objects.companies.import'] },
+        { oauth2: ['crm.objects.deals.import'] },
+      ],
     }),
     validator(
       'param',

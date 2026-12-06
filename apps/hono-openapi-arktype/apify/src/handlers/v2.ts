@@ -3243,7 +3243,7 @@ export const v2Handler = new Hono()
         ).or('null'),
         'input?': type(
           type(
-            type('unknown').describe(
+            type({}).describe(
               'The input configuration for the Actor task. This is a user-defined JSON object\nthat will be passed to the Actor when the task is run.\n',
             ),
           ).or(
@@ -5368,7 +5368,7 @@ export const v2Handler = new Hono()
                     'description?': type('string | null').describe(
                       'Label of the connected account, usually its email address.',
                     ),
-                    data: type('unknown').describe(
+                    data: type({}).describe(
                       'The OAuth tokens of the account, such as `access_token`, `refresh_token`, `scope` and `expiry_date`. The exact\nfields depend on the OAuth provider.\n',
                     ),
                   }).describe('An account a user connected through an Actor OAuth connection.'),
@@ -6742,7 +6742,7 @@ export const v2Handler = new Hono()
                         'errorMessage?': 'string | null',
                         'responseStatus?': 'number.integer | null',
                         'responseBody?': 'string | null',
-                        'debugPostMessage?': type('unknown').describe(
+                        'debugPostMessage?': type({}).describe(
                           'Response of the Slack `chat.postMessage` call. Present only for successful calls of `SLACK_MESSAGE` webhooks.',
                         ),
                       }),
@@ -7379,9 +7379,11 @@ export const v2Handler = new Hono()
                             'isPPEPlatformUsagePaidByUser?': 'boolean',
                             'reasonForChange?': 'string | null',
                             'minimalMaxTotalChargeUsd?': 'number | null',
-                            'pricingPerEvent?': type('unknown | null').describe(
-                              'Per-event pricing configuration for pay-per-event Actors.',
-                            ),
+                            'pricingPerEvent?': type(type({}))
+                              .or('null')
+                              .describe(
+                                'Per-event pricing configuration for pay-per-event Actors.',
+                              ),
                             'pricePerUnitUsd?': type('number').describe(
                               'Price per unit in USD. Present only for `FLAT_PRICE_PER_MONTH` and non-tiered `PRICE_PER_DATASET_ITEM` pricing.',
                             ),
@@ -7845,14 +7847,31 @@ export const v2Handler = new Hono()
           },
         },
         '401': {
-          description: 'Unauthorized - authentication required or invalid token.',
+          description: 'Unauthorized - the authentication token is missing or not valid.',
           content: {
             'application/json': {
               schema: {
                 $ref: '#/paths/~1v2~1store/get/responses/400/content/application~1json/schema',
               },
-              example: {
-                error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+              examples: {
+                'token-not-provided': {
+                  summary: "The request doesn't include an API token.",
+                  value: {
+                    error: {
+                      type: 'token-not-provided',
+                      message: 'Authentication token was not provided',
+                    },
+                  },
+                },
+                'user-or-token-not-found': {
+                  summary: "The API token isn't valid, or its user no longer exists.",
+                  value: {
+                    error: {
+                      type: 'user-or-token-not-found',
+                      message: 'User was not found or authentication token is not valid',
+                    },
+                  },
+                },
               },
             },
           },
@@ -8064,7 +8083,7 @@ export const v2Handler = new Hono()
                         'apiRateLimitBoosts?': 'number.integer',
                         'maxScheduleCount?': 'number.integer',
                         'maxConcurrentActorRuns?': 'number.integer',
-                        'planPricing?': type('unknown').describe('Pricing details for this plan.'),
+                        'planPricing?': type({}).describe('Pricing details for this plan.'),
                         'planVersion?': type('number').describe('Version of the plan definition.'),
                         'legacyPlanId?': type('string').describe(
                           'ID of the legacy plan this plan was migrated from.',

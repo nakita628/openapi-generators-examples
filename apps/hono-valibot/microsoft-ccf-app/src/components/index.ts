@@ -48,6 +48,10 @@ export const GetTxStatusOutSchema = v.object({
 
 export type GetTxStatusOut = v.InferOutput<typeof GetTxStatusOutSchema>
 
+export const IdentityTypeSchema = v.picklist(['CLASSICAL', 'PQ'])
+
+export type IdentityType = v.InferOutput<typeof IdentityTypeSchema>
+
 export const Base64stringSchema = v.pipe(v.string(), v.base64())
 
 export type Base64string = v.InferOutput<typeof Base64stringSchema>

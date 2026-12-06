@@ -1112,12 +1112,19 @@ export const Oauth2SecurityScheme = {
     authorizationCode: {
       authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
-      scopes: { 'crm.import': '', 'crm.objects.contacts.import': '' },
+      scopes: {
+        'crm.import': '',
+        'crm.objects.companies.import': '',
+        'crm.objects.contacts.import': '',
+        'crm.objects.deals.import': '',
+      },
     },
   },
   'x-hubspot-app-availability': {
     'crm.import': { portal: ['public', 'private'], developer: true },
+    'crm.objects.companies.import': { user: ['public'], developer: false },
     'crm.objects.contacts.import': { user: ['public'], developer: false },
+    'crm.objects.deals.import': { user: ['public'], developer: false },
   },
 }
 
@@ -1134,7 +1141,13 @@ export const getCrmImports202609Handler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1166,10 +1179,14 @@ export const getCrmImports202609ImportIdHandler = defineHandler({
     importId: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       v.metadata({ examples: [null] }),
     ),
@@ -1182,10 +1199,14 @@ export const postCrmImports202609ImportIdCancelHandler = defineHandler({
     importId: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       v.metadata({ examples: [null] }),
     ),
@@ -1198,10 +1219,14 @@ export const getCrmImports202609ImportIdErrorsHandler = defineHandler({
     importId: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       v.metadata({ examples: [null] }),
     ),
@@ -1212,16 +1237,24 @@ export const getCrmImports202609ImportIdErrorsHandler = defineHandler({
       includeErrorMessage: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
       includeRowData: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -1229,7 +1262,13 @@ export const getCrmImports202609ImportIdErrorsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),

@@ -41,6 +41,15 @@ export const AppModel = {
   GetAppLogPublicBackupQuery: t.Object({
     id: t.Integer({ minimum: 0, maximum: 18446744073709552000 }),
   }),
+  GetAppLogPublicCoseEndorsementsQuery: t.Object({
+    identity_type: t.Optional(t.UnionEnum(['CLASSICAL', 'PQ'], { default: undefined })),
+  }),
+  GetAppLogPublicCoseReceiptQuery: t.Object({
+    identity_type: t.Optional(t.UnionEnum(['CLASSICAL', 'PQ'], { default: undefined })),
+  }),
+  GetAppLogPublicCoseSignatureQuery: t.Object({
+    identity_type: t.Optional(t.UnionEnum(['CLASSICAL', 'PQ'], { default: undefined })),
+  }),
   GetAppLogPublicHistoricalRangeQuery: t.Object({
     from_seqno: t.Optional(t.Integer({ minimum: 0, maximum: 18446744073709552000 })),
     to_seqno: t.Optional(t.Integer({ minimum: 0, maximum: 18446744073709552000 })),
@@ -50,7 +59,10 @@ export const AppModel = {
     id: t.Integer({ minimum: 0, maximum: 18446744073709552000 }),
   }),
   GetAppReceiptQuery: t.Object({ transaction_id: t.String({ pattern: '^[0-9]+\\.[0-9]+$' }) }),
-  GetAppReceiptCoseQuery: t.Object({ transaction_id: t.String({ pattern: '^[0-9]+\\.[0-9]+$' }) }),
+  GetAppReceiptCoseQuery: t.Object({
+    transaction_id: t.String({ pattern: '^[0-9]+\\.[0-9]+$' }),
+    identity_type: t.Optional(t.UnionEnum(['CLASSICAL', 'PQ'], { default: undefined })),
+  }),
   GetAppTxQuery: t.Object({ transaction_id: t.String({ pattern: '^[0-9]+\\.[0-9]+$' }) }),
 } as const
 

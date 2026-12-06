@@ -58,6 +58,10 @@ export const GetTxStatusOutSchema = z
 
 export type GetTxStatusOut = z.infer<typeof GetTxStatusOutSchema>
 
+export const IdentityTypeSchema = z.enum(['CLASSICAL', 'PQ']).meta({ ref: 'IdentityType' })
+
+export type IdentityType = z.infer<typeof IdentityTypeSchema>
+
 export const Base64stringSchema = z.base64().meta({ ref: 'base64string' })
 
 export type Base64string = z.infer<typeof Base64stringSchema>

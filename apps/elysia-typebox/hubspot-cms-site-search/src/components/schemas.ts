@@ -212,6 +212,7 @@ export const ContentSearchResultSchema = t.Object(
           'en-au',
           'en-bb',
           'en-be',
+          'en-bg',
           'en-bi',
           'en-bm',
           'en-bs',

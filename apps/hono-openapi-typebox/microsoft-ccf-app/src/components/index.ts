@@ -89,6 +89,12 @@ export const GetTxStatusOutSchema = Type.Object(
 
 export type GetTxStatusOut = Static<typeof GetTxStatusOutSchema>
 
+export const IdentityTypeSchema = Type.Union([Type.Literal('CLASSICAL'), Type.Literal('PQ')], {
+  ref: 'IdentityType',
+})
+
+export type IdentityType = Static<typeof IdentityTypeSchema>
+
 export const Base64stringSchema = Type.String({ ref: 'base64string' })
 
 export type Base64string = Static<typeof Base64stringSchema>

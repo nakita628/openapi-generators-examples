@@ -224,6 +224,7 @@ export const getCmsSiteSearch202609Search = os
         'en-au',
         'en-bb',
         'en-be',
+        'en-bg',
         'en-bi',
         'en-bm',
         'en-bs',

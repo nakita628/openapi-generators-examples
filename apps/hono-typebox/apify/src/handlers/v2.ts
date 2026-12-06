@@ -11,6 +11,7 @@ export const v2Handler = new Hono()
         my: Type.Optional(
           Codec(
             Type.String({
+              examples: ['true'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -21,7 +22,10 @@ export const v2Handler = new Hono()
         offset: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                examples: ['0'],
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -32,7 +36,10 @@ export const v2Handler = new Hono()
         limit: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                examples: ['1000'],
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -830,6 +837,7 @@ export const v2Handler = new Hono()
         useCache: Type.Optional(
           Codec(
             Type.String({
+              examples: ['false'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
               default: 'true',
@@ -841,6 +849,7 @@ export const v2Handler = new Hono()
         betaPackages: Type.Optional(
           Codec(
             Type.String({
+              examples: ['true'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -866,7 +875,10 @@ export const v2Handler = new Hono()
         timeout: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                examples: ['60'],
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -877,7 +889,10 @@ export const v2Handler = new Hono()
         memory: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                examples: ['256'],
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -888,7 +903,10 @@ export const v2Handler = new Hono()
         maxItems: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                examples: ['1000'],
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -899,7 +917,10 @@ export const v2Handler = new Hono()
         maxTotalChargeUsd: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                examples: ['5'],
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -910,6 +931,7 @@ export const v2Handler = new Hono()
         restartOnError: Type.Optional(
           Codec(
             Type.String({
+              examples: ['false'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -947,6 +969,7 @@ export const v2Handler = new Hono()
         clean: Type.Optional(
           Codec(
             Type.String({
+              examples: ['false'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -973,6 +996,7 @@ export const v2Handler = new Hono()
         desc: Type.Optional(
           Codec(
             Type.String({
+              examples: ['true'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -983,6 +1007,7 @@ export const v2Handler = new Hono()
         attachment: Type.Optional(
           Codec(
             Type.String({
+              examples: ['true'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -994,6 +1019,7 @@ export const v2Handler = new Hono()
         bom: Type.Optional(
           Codec(
             Type.String({
+              examples: ['false'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -1006,6 +1032,7 @@ export const v2Handler = new Hono()
         skipHeaderRow: Type.Optional(
           Codec(
             Type.String({
+              examples: ['true'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -1016,6 +1043,7 @@ export const v2Handler = new Hono()
         skipHidden: Type.Optional(
           Codec(
             Type.String({
+              examples: ['false'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -1026,6 +1054,7 @@ export const v2Handler = new Hono()
         skipEmpty: Type.Optional(
           Codec(
             Type.String({
+              examples: ['false'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -1036,6 +1065,7 @@ export const v2Handler = new Hono()
         simplified: Type.Optional(
           Codec(
             Type.String({
+              examples: ['false'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -1047,6 +1077,7 @@ export const v2Handler = new Hono()
         skipFailedPages: Type.Optional(
           Codec(
             Type.String({
+              examples: ['false'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -1383,7 +1414,10 @@ export const v2Handler = new Hono()
         waitForFinish: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                examples: ['60'],
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -1441,6 +1475,7 @@ export const v2Handler = new Hono()
         gracefully: Type.Optional(
           Codec(
             Type.String({
+              examples: ['true'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -1528,7 +1563,10 @@ export const v2Handler = new Hono()
         waitForFinish: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                examples: ['60'],
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -1595,6 +1633,7 @@ export const v2Handler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.String({
+                    examples: ['100'],
                     pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
                     default: '1000',
                   }),
@@ -1638,6 +1677,7 @@ export const v2Handler = new Hono()
         attachment: Type.Optional(
           Codec(
             Type.String({
+              examples: ['true'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -1661,6 +1701,7 @@ export const v2Handler = new Hono()
         unnamed: Type.Optional(
           Codec(
             Type.String({
+              examples: ['true'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -1748,7 +1789,10 @@ export const v2Handler = new Hono()
         limit: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                examples: ['100'],
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -1798,7 +1842,10 @@ export const v2Handler = new Hono()
         limit: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                examples: ['100'],
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -1818,7 +1865,10 @@ export const v2Handler = new Hono()
       Type.Object({
         lockSecs: Codec(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            Type.String({
+              examples: ['60'],
+              pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+            }),
             (value) => Number.isFinite(Number(value)),
             () => 'must be a finite number',
           ),
@@ -1829,7 +1879,10 @@ export const v2Handler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.String({
+                  examples: ['25'],
+                  pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                }),
                 (value) => Number.isFinite(Number(value)),
                 () => 'must be a finite number',
               ),
@@ -2090,7 +2143,10 @@ export const v2Handler = new Hono()
         limit: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                examples: ['100'],
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -2101,7 +2157,10 @@ export const v2Handler = new Hono()
         offset: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                examples: ['0'],
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -2132,6 +2191,7 @@ export const v2Handler = new Hono()
         includeUnrunnableActors: Type.Optional(
           Codec(
             Type.String({
+              examples: ['true'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
               default: 'false',
@@ -2143,6 +2203,7 @@ export const v2Handler = new Hono()
         includeInputSchema: Type.Optional(
           Codec(
             Type.String({
+              examples: ['true'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
               default: 'false',
@@ -2167,6 +2228,7 @@ export const v2Handler = new Hono()
         stream: Type.Optional(
           Codec(
             Type.String({
+              examples: ['false'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -2177,6 +2239,7 @@ export const v2Handler = new Hono()
         download: Type.Optional(
           Codec(
             Type.String({
+              examples: ['false'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -2187,6 +2250,7 @@ export const v2Handler = new Hono()
         raw: Type.Optional(
           Codec(
             Type.String({
+              examples: ['false'],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),

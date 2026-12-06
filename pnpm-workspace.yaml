@@ -42,6 +42,7 @@ catalog:
 minimumReleaseAgeExclude:
   - effect@4.1.5
   - asphodelos@0.8.3
+  - asphodelos@0.8.4
   - "@tanstack/angular-query@5.108.4"
   - openapi-to-trpc@0.4.1
   - takibi-hono@0.11.2

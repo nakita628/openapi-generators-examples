@@ -2140,8 +2140,11 @@ export function createAppLogPublicBackup<
   }, queryClient)
 }
 
-export function getAppLogPublicCoseEndorsementsQueryKey() {
-  return ['app', '/app/log/public/cose_endorsements'] as const
+export function getAppLogPublicCoseEndorsementsQueryKey(
+  options?: Parameters<typeof client.app.log.public.cose_endorsements.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['app', '/app/log/public/cose_endorsements', keyArgs] as const
 }
 
 export function getAppLogPublicCoseEndorsementsQueryOptions<
@@ -2163,7 +2166,7 @@ export function getAppLogPublicCoseEndorsementsQueryOptions<
     TData,
     ReturnType<typeof getAppLogPublicCoseEndorsementsQueryKey>
   >({
-    queryKey: getAppLogPublicCoseEndorsementsQueryKey(),
+    queryKey: getAppLogPublicCoseEndorsementsQueryKey(options),
     queryFn: async ({ signal }) => {
       const { data, error } = await client.app.log.public.cose_endorsements.get({
         ...options,
@@ -2213,8 +2216,11 @@ export function createAppLogPublicCoseEndorsements<
   }, queryClient)
 }
 
-export function getAppLogPublicCoseReceiptQueryKey() {
-  return ['app', '/app/log/public/cose_receipt'] as const
+export function getAppLogPublicCoseReceiptQueryKey(
+  options?: Parameters<typeof client.app.log.public.cose_receipt.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['app', '/app/log/public/cose_receipt', keyArgs] as const
 }
 
 export function getAppLogPublicCoseReceiptQueryOptions<
@@ -2236,7 +2242,7 @@ export function getAppLogPublicCoseReceiptQueryOptions<
     TData,
     ReturnType<typeof getAppLogPublicCoseReceiptQueryKey>
   >({
-    queryKey: getAppLogPublicCoseReceiptQueryKey(),
+    queryKey: getAppLogPublicCoseReceiptQueryKey(options),
     queryFn: async ({ signal }) => {
       const { data, error } = await client.app.log.public.cose_receipt.get({
         ...options,
@@ -2283,8 +2289,11 @@ export function createAppLogPublicCoseReceipt<
   }, queryClient)
 }
 
-export function getAppLogPublicCoseSignatureQueryKey() {
-  return ['app', '/app/log/public/cose_signature'] as const
+export function getAppLogPublicCoseSignatureQueryKey(
+  options?: Parameters<typeof client.app.log.public.cose_signature.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['app', '/app/log/public/cose_signature', keyArgs] as const
 }
 
 export function getAppLogPublicCoseSignatureQueryOptions<
@@ -2306,7 +2315,7 @@ export function getAppLogPublicCoseSignatureQueryOptions<
     TData,
     ReturnType<typeof getAppLogPublicCoseSignatureQueryKey>
   >({
-    queryKey: getAppLogPublicCoseSignatureQueryKey(),
+    queryKey: getAppLogPublicCoseSignatureQueryKey(options),
     queryFn: async ({ signal }) => {
       const { data, error } = await client.app.log.public.cose_signature.get({
         ...options,

@@ -42,6 +42,10 @@ export const GetTxStatusOutSchema = type({
 
 export type GetTxStatusOut = typeof GetTxStatusOutSchema.infer
 
+export const IdentityTypeSchema = type("'CLASSICAL' | 'PQ'")
+
+export type IdentityType = typeof IdentityTypeSchema.infer
+
 export const Base64stringSchema = type('string.base64')
 
 export type Base64string = typeof Base64stringSchema.infer
@@ -411,12 +415,16 @@ export const getAppLogPublicBackupHandler = defineHandler({
 })
 
 export const getAppLogPublicCoseEndorsementsHandler = defineHandler({
+  query: { '~standard': type({ 'identity_type?': IdentityTypeSchema })['~standard'] },
   response: { '~standard': LoggingGetCoseEndorsementsOutSchema['~standard'] },
 })
 
-export const getAppLogPublicCoseReceiptHandler = defineHandler({})
+export const getAppLogPublicCoseReceiptHandler = defineHandler({
+  query: { '~standard': type({ 'identity_type?': IdentityTypeSchema })['~standard'] },
+})
 
 export const getAppLogPublicCoseSignatureHandler = defineHandler({
+  query: { '~standard': type({ 'identity_type?': IdentityTypeSchema })['~standard'] },
   response: { '~standard': LoggingGetCoseSignatureOutSchema['~standard'] },
 })
 
@@ -482,7 +490,12 @@ export const getAppReceiptHandler = defineHandler({
 })
 
 export const getAppReceiptCoseHandler = defineHandler({
-  query: { '~standard': type({ transaction_id: TransactionIdSchema })['~standard'] },
+  query: {
+    '~standard': type({
+      transaction_id: TransactionIdSchema,
+      'identity_type?': IdentityTypeSchema,
+    })['~standard'],
+  },
 })
 
 export const getAppTxHandler = defineHandler({

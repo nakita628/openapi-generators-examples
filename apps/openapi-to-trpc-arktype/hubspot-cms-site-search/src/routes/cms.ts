@@ -197,6 +197,7 @@ export const cmsRouter = t.router({
           'en-au',
           'en-bb',
           'en-be',
+          'en-bg',
           'en-bi',
           'en-bm',
           'en-bs',

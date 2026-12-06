@@ -180,15 +180,15 @@ export const appHandler = new Hono()
   )
   .get(
     '/app/log/public/cose_endorsements',
-    getAppLogPublicCoseEndorsementsHandler(async (c) => { throw new Error('Not implemented') }),
+    getAppLogPublicCoseEndorsementsHandler(async (c, { query }) => { throw new Error('Not implemented') }),
   )
   .get(
     '/app/log/public/cose_receipt',
-    getAppLogPublicCoseReceiptHandler(async (c) => { throw new Error('Not implemented') }),
+    getAppLogPublicCoseReceiptHandler(async (c, { query }) => { throw new Error('Not implemented') }),
   )
   .get(
     '/app/log/public/cose_signature',
-    getAppLogPublicCoseSignatureHandler(async (c) => { throw new Error('Not implemented') }),
+    getAppLogPublicCoseSignatureHandler(async (c, { query }) => { throw new Error('Not implemented') }),
   )
   .get(
     '/app/log/public/count',

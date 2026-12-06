@@ -27,12 +27,12 @@ error codes is not counted twice.
 | 448 | [nakita628/takibi-hono#108](https://github.com/nakita628/takibi-hono/issues/108) |
 | 394 | upstream: the document does not parse or points at a missing $ref |
 | 391 | [nakita628/truth#213](https://github.com/nakita628/truth/issues/213) |
-| 375 | [nakita628/truth#203](https://github.com/nakita628/truth/issues/203) |
+| 379 | [nakita628/truth#203](https://github.com/nakita628/truth/issues/203) |
 | 295 | [nakita628/takibi-hono#106](https://github.com/nakita628/takibi-hono/issues/106) |
-| 231 | [nakita628/truth#214](https://github.com/nakita628/truth/issues/214) |
+| 227 | [nakita628/truth#214](https://github.com/nakita628/truth/issues/214) |
 | 216 | upstream: openapi version is not a published 3.0 or 3.1 release |
-| 211 | TS2345: argument is not assignable; reproduced default case is nakita628/truth#217 |
-| 192 | [nakita628/takibi-hono#109](https://github.com/nakita628/takibi-hono/issues/109) |
+| 209 | TS2345: argument is not assignable; reproduced default case is nakita628/truth#217 |
+| 183 | [nakita628/takibi-hono#109](https://github.com/nakita628/takibi-hono/issues/109) |
 | 175 | [nakita628/truth#216](https://github.com/nakita628/truth/issues/216) |
 | 156 | not a bug: the generator reported success and wrote nothing because the document has no operations |
 | 126 | [nakita628/wakusei#45](https://github.com/nakita628/wakusei/issues/45) |
@@ -62,6 +62,8 @@ error codes is not counted twice.
 | 6 | [nakita628/wakusei#49](https://github.com/nakita628/wakusei/issues/49) |
 | 4 | not a bug: a fresh run exits 0; the stored line was captured from another job |
 | 4 | [nakita628/openapi-to-trpc#75](https://github.com/nakita628/openapi-to-trpc/issues/75) |
+| 5 | [nakita628/takibi-hono#123](https://github.com/nakita628/takibi-hono/issues/123) |
+| 4 | [nakita628/openapi-to-trpc#61](https://github.com/nakita628/openapi-to-trpc/issues/61) |
 | 4 | [nakita628/openapi-to-trpc#76](https://github.com/nakita628/openapi-to-trpc/issues/76) |
 | 3 | [nakita628/truth#200](https://github.com/nakita628/truth/issues/200) |
 | 3 | [nakita628/truth#217](https://github.com/nakita628/truth/issues/217) |
@@ -74,7 +76,7 @@ error codes is not counted twice.
 | 1 | [nakita628/asphodelos#107](https://github.com/nakita628/asphodelos/issues/107) |
 | 1 | unclassified typecheck: TS1215 ×1 |
 | 1 | [nakita628/asphodelos#109](https://github.com/nakita628/asphodelos/issues/109) |
-| 1 | [nakita628/asphodelos#110](https://github.com/nakita628/asphodelos/issues/110) |
+| 3 | [nakita628/asphodelos#110](https://github.com/nakita628/asphodelos/issues/110) |
 
 ## [nakita628/takibi-hono#96](https://github.com/nakita628/takibi-hono/issues/96)
 
@@ -894,7 +896,7 @@ error codes is not counted twice.
 
 ## [nakita628/truth#203](https://github.com/nakita628/truth/issues/203)
 
-375 apps. Example: hono-arktype/apify, hono-define-handler-arktype/apify, hono-define-handler-valibot/apify.
+379 apps. Example: hono-arktype/apify, hono-define-handler-arktype/apify, hono-define-handler-valibot/apify.
 
 - `apis-guru-misc-conjur` (24)
 - `apis-guru-misc-enode-io` (24)
@@ -915,7 +917,7 @@ error codes is not counted twice.
 - `pihole` (11)
 - `tyk` (11)
 - `apis-guru-misc-rumble-run` (10)
-- `apify` (7)
+- `apify` (11)
 - `invoiceninja` (6)
 - `vtex-profile-system` (6)
 - `apis-guru-misc-shutterstock` (5)
@@ -951,7 +953,7 @@ error codes is not counted twice.
 
 ## [nakita628/truth#214](https://github.com/nakita628/truth/issues/214)
 
-231 apps. Example: elysia-typebox/algolia, elysia-typebox/apis-guru-misc-beezup, elysia-typebox/apis-guru-misc-billingo-hu.
+227 apps. Example: elysia-typebox/algolia, elysia-typebox/apis-guru-misc-beezup, elysia-typebox/apis-guru-misc-billingo-hu.
 
 - `apis-guru-misc-codat-io-accounting` (24)
 - `apis-guru-misc-codat-io-assess` (24)
@@ -967,7 +969,6 @@ error codes is not counted twice.
 - `apis-guru-misc-stream-io-api` (4)
 - `apis-guru-misc-telnyx` (4)
 - `apis-guru-misc-vercel` (4)
-- `microsoft-ccf-app` (4)
 - `rocket-chat-marketplace-apps` (4)
 - `huggingface` (3)
 - `apis-guru-misc-bungie-net` (2)
@@ -998,7 +999,7 @@ error codes is not counted twice.
 
 ## TS2345: argument is not assignable; reproduced default case is nakita628/truth#217
 
-211 apps. Example: elysia-typebox/apis-guru-misc-asana, elysia-typebox/apis-guru-misc-ato-gov-au, hono-define-handler-effect/apis-guru-misc-byautomata-io.
+209 apps. Example: elysia-typebox/apis-guru-misc-asana, elysia-typebox/apis-guru-misc-ato-gov-au, hono-define-handler-effect/apis-guru-misc-byautomata-io.
 
 - `apis-guru-misc-byautomata-io` (10)
 - `hf-text-embeddings-inference` (10)
@@ -1042,7 +1043,6 @@ error codes is not counted twice.
 - `revolut-merchant` (1)
 - `tailscale` (1)
 - `xero-xero-accounting` (1)
-- `xero-xero-assets` (1)
 - `xero-xero-bankfeeds` (1)
 - `xero-xero-files` (1)
 - `xero-xero-finance` (1)
@@ -1050,12 +1050,11 @@ error codes is not counted twice.
 - `xero-xero-payroll-au-v2` (1)
 - `xero-xero-payroll-nz` (1)
 - `xero-xero-payroll-uk` (1)
-- `xero-xero-projects` (1)
 - `zendesk` (1)
 
 ## [nakita628/takibi-hono#109](https://github.com/nakita628/takibi-hono/issues/109)
 
-192 apps. Example: hono-openapi-arktype/apify, hono-openapi-typebox/apify, hono-openapi-valibot/apify.
+183 apps. Example: hono-openapi-arktype/apis-guru-misc-beezup, hono-openapi-typebox/apis-guru-misc-beezup, hono-openapi-valibot/apis-guru-misc-beezup.
 
 - `apis-guru-misc-files` (5)
 - `apis-guru-misc-stellastra` (5)
@@ -1080,8 +1079,6 @@ error codes is not counted twice.
 - `sportsdata-nfl-v3-scores` (5)
 - `xero-xero-accounting` (5)
 - `xero-xero-files` (5)
-- `xero-xero-projects` (5)
-- `apify` (4)
 - `apis-guru-misc-beezup` (4)
 - `apis-guru-misc-cpy-re-peertube` (4)
 - `apis-guru-misc-exavault` (4)
@@ -1685,8 +1682,26 @@ A schema whose name ends in `Link` is imported from `./links`, which is not gene
 
 ## [nakita628/asphodelos#110](https://github.com/nakita628/asphodelos/issues/110)
 
-1 apps. Example: elysia-typebox/sftpgo.
+3 apps. Example: elysia-typebox/sftpgo, elysia-typebox/xero-xero-assets, elysia-typebox/xero-xero-projects.
 
-Hooks pass an optional `options` argument into a client call whose query parameters are required (`TS2345`, 14 errors).
+Hooks pass an optional `options` argument into a client call whose query or header parameters are required (`TS2345`).
 
 - `sftpgo` (1)
+- `xero-xero-assets` (1)
+- `xero-xero-projects` (1)
+
+## [nakita628/takibi-hono#123](https://github.com/nakita628/takibi-hono/issues/123)
+
+5 apps. Example: hono-openapi-arktype/xero-xero-projects, hono-openapi-effect/xero-xero-projects, hono-openapi-zod/xero-xero-projects.
+
+A response specification extension (`x-isEmpty`) is copied into `describeRoute`, and `ResponseObjectWithResolver` rejects it (`TS2353`, 6 errors each).
+
+- `xero-xero-projects` (5)
+
+## [nakita628/openapi-to-trpc#61](https://github.com/nakita628/openapi-to-trpc/issues/61)
+
+4 apps. Example: openapi-to-trpc-arktype/microsoft-ccf-app, openapi-to-trpc-effect/microsoft-ccf-app, openapi-to-trpc-zod/microsoft-ccf-app.
+
+A path under `/app` names its router `appRouter`, which collides with the root router (`TS2395`, `TS2440`, `TS2448`, `TS7022`).
+
+- `microsoft-ccf-app` (4)

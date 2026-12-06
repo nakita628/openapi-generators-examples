@@ -3059,7 +3059,7 @@ export const putV2ActorTasksActorTaskIdHandler = defineHandler({
       ),
       input: Schema.optionalKey(
         Schema.Union([
-          Schema.Unknown.annotate({
+          Schema.Record(Schema.String, Schema.Unknown).annotate({
             description:
               'The input configuration for the Actor task. This is a user-defined JSON object\nthat will be passed to the Actor when the task is run.\n',
             jsonSchemaExamples: [
@@ -4680,7 +4680,7 @@ export const getV2ActorOauthAccountsAccountIdHandler = defineHandler({
             jsonSchemaExamples: ['jane.doe@example.com'],
           }),
         ),
-        data: Schema.Unknown.annotate({
+        data: Schema.Record(Schema.String, Schema.Unknown).annotate({
           description:
             'The OAuth tokens of the account, such as `access_token`, `refresh_token`, `scope` and `expiry_date`. The exact\nfields depend on the OAuth provider.\n',
         }),
@@ -6212,7 +6212,7 @@ export const postV2WebhooksWebhookIdTestHandler = defineHandler({
                 Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['{"foo": "bar"}'] }),
               ),
               debugPostMessage: Schema.optionalKey(
-                Schema.Unknown.annotate({
+                Schema.Record(Schema.String, Schema.Unknown).annotate({
                   description:
                     'Response of the Slack `chat.postMessage` call. Present only for successful calls of `SLACK_MESSAGE` webhooks.',
                 }),
@@ -6872,7 +6872,7 @@ export const getV2StoreHandler = defineHandler({
                     Schema.NullOr(Schema.Number).annotate({ jsonSchemaExamples: [0.5] }),
                   ),
                   pricingPerEvent: Schema.optionalKey(
-                    Schema.NullOr(Schema.Unknown).annotate({
+                    Schema.NullOr(Schema.Record(Schema.String, Schema.Unknown)).annotate({
                       description: 'Per-event pricing configuration for pay-per-event Actors.',
                     }),
                   ),
@@ -7285,7 +7285,9 @@ export const getV2UsersMeHandler = defineHandler({
                 Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [25] }),
               ),
               planPricing: Schema.optionalKey(
-                Schema.Unknown.annotate({ description: 'Pricing details for this plan.' }),
+                Schema.Record(Schema.String, Schema.Unknown).annotate({
+                  description: 'Pricing details for this plan.',
+                }),
               ),
               planVersion: Schema.optionalKey(
                 Schema.Number.annotate({

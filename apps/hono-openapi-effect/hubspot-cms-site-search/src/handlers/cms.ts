@@ -320,6 +320,7 @@ export const cmsHandler = new Hono()
               'en-au',
               'en-bb',
               'en-be',
+              'en-bg',
               'en-bi',
               'en-bm',
               'en-bs',

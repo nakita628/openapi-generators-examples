@@ -471,7 +471,7 @@ export const SettingSchema = v.pipe(
         ),
       ),
     }),
-    v.check((input) => ['name'].every((key) => key in input)),
+    v.check((input) => ['name'].every((key) => Object.hasOwn(input, key))),
   ),
   v.metadata({ ref: 'Setting' }),
 )

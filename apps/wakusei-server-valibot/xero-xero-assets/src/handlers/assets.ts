@@ -20,7 +20,7 @@ export const getAssets = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer' }),
+            v.metadata({ type: 'integer', examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -33,7 +33,7 @@ export const getAssets = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer' }),
+            v.metadata({ type: 'integer', examples: [5] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),

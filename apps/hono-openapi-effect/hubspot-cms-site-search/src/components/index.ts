@@ -236,6 +236,7 @@ export const ContentSearchResultSchema = Schema.Struct({
       'en-au',
       'en-bb',
       'en-be',
+      'en-bg',
       'en-bi',
       'en-bm',
       'en-bs',

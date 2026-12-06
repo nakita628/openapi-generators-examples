@@ -20,6 +20,7 @@ export const cmsHandler = new Hono()
         analytics: Type.Optional(
           Codec(
             Type.String({
+              examples: [null],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -30,6 +31,7 @@ export const cmsHandler = new Hono()
         autocomplete: Type.Optional(
           Codec(
             Type.String({
+              examples: [null],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -40,7 +42,10 @@ export const cmsHandler = new Hono()
         boostLimit: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                examples: [null],
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -54,12 +59,16 @@ export const cmsHandler = new Hono()
           Type.Array(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.String({ examples: [null], pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
             { examples: [null] },
           ),
@@ -234,6 +243,7 @@ export const cmsHandler = new Hono()
               Type.Literal('en-au'),
               Type.Literal('en-bb'),
               Type.Literal('en-be'),
+              Type.Literal('en-bg'),
               Type.Literal('en-bi'),
               Type.Literal('en-bm'),
               Type.Literal('en-bs'),
@@ -969,9 +979,17 @@ export const cmsHandler = new Hono()
         limit: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.Refine(
+                  Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
+                (value) => Number(value) >= -2147483648,
+                () => 'must be >= -2147483648',
+              ),
+              (value) => Number(value) <= 2147483647,
+              () => 'must be <= 2147483647',
             ),
           )
             .Decode((value) => Number(value))
@@ -980,6 +998,7 @@ export const cmsHandler = new Hono()
         matchPrefix: Type.Optional(
           Codec(
             Type.String({
+              examples: [null],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),
@@ -990,9 +1009,17 @@ export const cmsHandler = new Hono()
         offset: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.Refine(
+                  Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
+                (value) => Number(value) >= -2147483648,
+                () => 'must be >= -2147483648',
+              ),
+              (value) => Number(value) <= 2147483647,
+              () => 'must be <= 2147483647',
             ),
           )
             .Decode((value) => Number(value))
@@ -1004,7 +1031,10 @@ export const cmsHandler = new Hono()
         popularityBoost: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              Type.String({
+                examples: [null],
+                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+              }),
               (value) => Number.isFinite(Number(value)),
               () => 'must be a finite number',
             ),
@@ -1019,12 +1049,16 @@ export const cmsHandler = new Hono()
         tableId: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ examples: [null], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         type: Type.Optional(Type.Array(Type.String({ examples: [null] }), { examples: [null] })),

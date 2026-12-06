@@ -48,6 +48,10 @@ export const GetTxStatusOutSchema = Schema.Struct({
 
 export type GetTxStatusOutSchema = Schema.Schema.Type<typeof GetTxStatusOutSchema>
 
+export const IdentityTypeSchema = Schema.Literals(['CLASSICAL', 'PQ'])
+
+export type IdentityTypeSchema = Schema.Schema.Type<typeof IdentityTypeSchema>
+
 export const Base64stringSchema = Schema.String.check(Schema.isBase64())
 
 export type Base64stringSchema = Schema.Schema.Type<typeof Base64stringSchema>

@@ -1,7 +1,12 @@
 import { Hono } from 'hono'
 import { tbValidator } from '@hono/typebox-validator'
 import { Type, Codec } from 'typebox'
-import { LoggingRecordInSchema, TransactionIdSchema, StringSchema } from '../components'
+import {
+  IdentityTypeSchema,
+  LoggingRecordInSchema,
+  TransactionIdSchema,
+  StringSchema,
+} from '../components'
 
 export const appHandler = new Hono()
   .get('/app/api', (c) => { throw new Error('Not implemented') })
@@ -414,9 +419,21 @@ export const appHandler = new Hono()
     ),
     (c) => { throw new Error('Not implemented') },
   )
-  .get('/app/log/public/cose_endorsements', (c) => { throw new Error('Not implemented') })
-  .get('/app/log/public/cose_receipt', (c) => { throw new Error('Not implemented') })
-  .get('/app/log/public/cose_signature', (c) => { throw new Error('Not implemented') })
+  .get(
+    '/app/log/public/cose_endorsements',
+    tbValidator('query', Type.Object({ identity_type: Type.Optional(IdentityTypeSchema) })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/app/log/public/cose_receipt',
+    tbValidator('query', Type.Object({ identity_type: Type.Optional(IdentityTypeSchema) })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/app/log/public/cose_signature',
+    tbValidator('query', Type.Object({ identity_type: Type.Optional(IdentityTypeSchema) })),
+    (c) => { throw new Error('Not implemented') },
+  )
   .get('/app/log/public/count', (c) => { throw new Error('Not implemented') })
   .get(
     '/app/log/public/historical/range',
@@ -521,7 +538,13 @@ export const appHandler = new Hono()
   )
   .get(
     '/app/receipt/cose',
-    tbValidator('query', Type.Object({ transaction_id: TransactionIdSchema })),
+    tbValidator(
+      'query',
+      Type.Object({
+        transaction_id: TransactionIdSchema,
+        identity_type: Type.Optional(IdentityTypeSchema),
+      }),
+    ),
     (c) => { throw new Error('Not implemented') },
   )
   .get(

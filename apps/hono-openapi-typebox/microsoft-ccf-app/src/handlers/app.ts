@@ -6,6 +6,7 @@ import {
   CoseSchema,
   GetCommitOutSchema,
   GetTxStatusOutSchema,
+  IdentityTypeSchema,
   LoggingGetCoseEndorsementsOutSchema,
   LoggingGetCoseSignatureOutSchema,
   LoggingGetHistoricalRangeOutSchema,
@@ -916,6 +917,10 @@ export const appHandler = new Hono()
       },
       security: [{ jwt: [] }, { user_cose_sign1: [] }],
     }),
+    validator(
+      'query',
+      toStandardSchemaV1(Type.Object({ identity_type: Type.Optional(IdentityTypeSchema) })),
+    ),
     (c) => { throw new Error('Not implemented') },
   )
   .get(
@@ -927,6 +932,10 @@ export const appHandler = new Hono()
         default: DefaultResponse,
       },
     }),
+    validator(
+      'query',
+      toStandardSchemaV1(Type.Object({ identity_type: Type.Optional(IdentityTypeSchema) })),
+    ),
     (c) => { throw new Error('Not implemented') },
   )
   .get(
@@ -946,6 +955,10 @@ export const appHandler = new Hono()
       },
       security: [{ jwt: [] }, { user_cose_sign1: [] }],
     }),
+    validator(
+      'query',
+      toStandardSchemaV1(Type.Object({ identity_type: Type.Optional(IdentityTypeSchema) })),
+    ),
     (c) => { throw new Error('Not implemented') },
   )
   .get(
@@ -1186,7 +1199,7 @@ export const appHandler = new Hono()
     '/app/receipt/cose',
     describeRoute({
       description:
-        'A COSE Sign1 envelope containing a signed statement from the service over a transaction entry in the ledger, with a Merkle proof in the unprotected header. See https://datatracker.ietf.org/doc/draft-ietf-scitt-receipts-ccf-profile/ for a complete description.',
+        'A COSE Sign1 envelope containing a signed statement from the service over a transaction entry in the ledger, with a Merkle proof in the unprotected header. See https://datatracker.ietf.org/doc/draft-ietf-scitt-receipts-ccf-profile/ for a complete description. The statement is signed by the CLASSICAL service identity, or by the PQ service identity if identity_type is PQ, in which case only transactions signed by a service with a PQ identity have a receipt.',
       operationId: 'GetAppReceiptCose',
       responses: {
         '200': {
@@ -1202,7 +1215,15 @@ export const appHandler = new Hono()
       },
       summary: 'COSE receipt for a transaction',
     }),
-    validator('query', toStandardSchemaV1(Type.Object({ transaction_id: TransactionIdSchema }))),
+    validator(
+      'query',
+      toStandardSchemaV1(
+        Type.Object({
+          transaction_id: TransactionIdSchema,
+          identity_type: Type.Optional(IdentityTypeSchema),
+        }),
+      ),
+    ),
     (c) => { throw new Error('Not implemented') },
   )
   .get(

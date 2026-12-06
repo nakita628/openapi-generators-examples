@@ -25,13 +25,20 @@ export const postIndexPhpAppsFederatedfilesharingCreateFederatedShareHandler = d
 
 export const postOcsV2PhpCloudSharesHandler = defineHandler({
   header: v.object({
-    'ocs-apirequest': v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    'ocs-apirequest': v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'true',
       ),
-      'true',
+      v.metadata({ default: true }),
     ),
   }),
   json: v.object({
@@ -75,13 +82,20 @@ export const postOcsV2PhpCloudSharesHandler = defineHandler({
 export const postOcsV2PhpCloudSharesIdReshareHandler = defineHandler({
   param: v.object({ id: v.string() }),
   header: v.object({
-    'ocs-apirequest': v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    'ocs-apirequest': v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'true',
       ),
-      'true',
+      v.metadata({ default: true }),
     ),
   }),
   json: v.object({
@@ -123,13 +137,20 @@ export const postOcsV2PhpCloudSharesIdReshareHandler = defineHandler({
 export const postOcsV2PhpCloudSharesIdPermissionsHandler = defineHandler({
   param: v.object({ id: v.string() }),
   header: v.object({
-    'ocs-apirequest': v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    'ocs-apirequest': v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'true',
       ),
-      'true',
+      v.metadata({ default: true }),
     ),
   }),
   json: v.object({
@@ -162,13 +183,20 @@ export const postOcsV2PhpCloudSharesIdPermissionsHandler = defineHandler({
 export const postOcsV2PhpCloudSharesIdAcceptHandler = defineHandler({
   param: v.object({ id: v.string() }),
   header: v.object({
-    'ocs-apirequest': v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    'ocs-apirequest': v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'true',
       ),
-      'true',
+      v.metadata({ default: true }),
     ),
   }),
   json: v.object({
@@ -183,13 +211,20 @@ export const postOcsV2PhpCloudSharesIdAcceptHandler = defineHandler({
 export const postOcsV2PhpCloudSharesIdDeclineHandler = defineHandler({
   param: v.object({ id: v.string() }),
   header: v.object({
-    'ocs-apirequest': v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    'ocs-apirequest': v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'true',
       ),
-      'true',
+      v.metadata({ default: true }),
     ),
   }),
   json: v.object({
@@ -204,13 +239,20 @@ export const postOcsV2PhpCloudSharesIdDeclineHandler = defineHandler({
 export const postOcsV2PhpCloudSharesIdUnshareHandler = defineHandler({
   param: v.object({ id: v.string() }),
   header: v.object({
-    'ocs-apirequest': v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    'ocs-apirequest': v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'true',
       ),
-      'true',
+      v.metadata({ default: true }),
     ),
   }),
   json: v.object({
@@ -225,13 +267,20 @@ export const postOcsV2PhpCloudSharesIdUnshareHandler = defineHandler({
 export const postOcsV2PhpCloudSharesIdRevokeHandler = defineHandler({
   param: v.object({ id: v.string() }),
   header: v.object({
-    'ocs-apirequest': v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    'ocs-apirequest': v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'true',
       ),
-      'true',
+      v.metadata({ default: true }),
     ),
   }),
   json: v.object({
@@ -247,20 +296,31 @@ export const postOcsV2PhpCloudSharesIdMoveHandler = defineHandler({
   param: v.object({
     id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
+      v.metadata({ type: 'integer', format: 'int64' }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
     ),
   }),
   header: v.object({
-    'ocs-apirequest': v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    'ocs-apirequest': v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'true',
       ),
-      'true',
+      v.metadata({ default: true }),
     ),
   }),
   json: v.object({

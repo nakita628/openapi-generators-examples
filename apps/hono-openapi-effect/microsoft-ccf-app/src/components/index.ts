@@ -58,6 +58,12 @@ export const GetTxStatusOutSchema = Schema.Struct({
 
 export type GetTxStatusOut = Schema.Schema.Type<typeof GetTxStatusOutSchema>
 
+export const IdentityTypeSchema = Schema.Literals(['CLASSICAL', 'PQ']).annotate({
+  identifier: 'IdentityType',
+})
+
+export type IdentityType = Schema.Schema.Type<typeof IdentityTypeSchema>
+
 export const Base64stringSchema = Schema.String.check(Schema.isBase64()).annotate({
   identifier: 'base64string',
 })

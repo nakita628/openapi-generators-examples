@@ -41,6 +41,10 @@ export const GetTxStatusOutSchema = type({
 
 export type GetTxStatusOutSchema = typeof GetTxStatusOutSchema.infer
 
+export const IdentityTypeSchema = type("'CLASSICAL' | 'PQ'")
+
+export type IdentityTypeSchema = typeof IdentityTypeSchema.infer
+
 export const Base64stringSchema = type('string.base64')
 
 export type Base64stringSchema = typeof Base64stringSchema.infer

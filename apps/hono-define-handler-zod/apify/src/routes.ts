@@ -2845,7 +2845,7 @@ export const putV2ActorTasksActorTaskIdHandler = defineHandler({
     input: z
       .union([
         z
-          .any()
+          .looseObject({})
           .meta({
             description:
               'The input configuration for the Actor task. This is a user-defined JSON object\nthat will be passed to the Actor when the task is run.\n',
@@ -4429,7 +4429,7 @@ export const getV2ActorOauthAccountsAccountIdHandler = defineHandler({
           })
           .exactOptional(),
         data: z
-          .any()
+          .looseObject({})
           .meta({
             description:
               'The OAuth tokens of the account, such as `access_token`, `refresh_token`, `scope` and `expiry_date`. The exact\nfields depend on the OAuth provider.\n',
@@ -5852,7 +5852,7 @@ export const postV2WebhooksWebhookIdTestHandler = defineHandler({
               .meta({ examples: ['{"foo": "bar"}'] })
               .exactOptional(),
             debugPostMessage: z
-              .any()
+              .looseObject({})
               .meta({
                 description:
                   'Response of the Slack `chat.postMessage` call. Present only for successful calls of `SLACK_MESSAGE` webhooks.',
@@ -6410,7 +6410,7 @@ export const getV2StoreHandler = defineHandler({
                     .meta({ examples: [0.5] })
                     .exactOptional(),
                   pricingPerEvent: z
-                    .any()
+                    .looseObject({})
                     .nullable()
                     .meta({
                       description: 'Per-event pricing configuration for pay-per-event Actors.',
@@ -6787,7 +6787,7 @@ export const getV2UsersMeHandler = defineHandler({
               .meta({ examples: [25] })
               .exactOptional(),
             planPricing: z
-              .any()
+              .looseObject({})
               .meta({ description: 'Pricing details for this plan.' })
               .exactOptional(),
             planVersion: z

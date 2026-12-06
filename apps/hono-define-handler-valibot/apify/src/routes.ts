@@ -21,8 +21,12 @@ export const getV2ActorsHandler = defineHandler({
       my: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [true] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [true] }),
       ),
@@ -30,7 +34,7 @@ export const getV2ActorsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number' }),
+          v.metadata({ type: 'number', format: 'double', examples: [0] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -41,7 +45,7 @@ export const getV2ActorsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number' }),
+          v.metadata({ type: 'number', format: 'double', examples: [1000] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -1548,19 +1552,27 @@ export const postV2ActorsActorIdBuildsHandler = defineHandler({
       v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [false] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         'true',
       ),
-      v.metadata({ examples: [false] }),
+      v.metadata({ examples: [false], default: true }),
     ),
     betaPackages: v.optional(
       v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [true] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [true] }),
       ),
@@ -2197,7 +2209,7 @@ export const postV2ActorsActorIdRunsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number' }),
+          v.metadata({ type: 'number', format: 'double', examples: [60] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -2208,7 +2220,7 @@ export const postV2ActorsActorIdRunsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number' }),
+          v.metadata({ type: 'number', format: 'double', examples: [256] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -2219,7 +2231,7 @@ export const postV2ActorsActorIdRunsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number' }),
+          v.metadata({ type: 'number', format: 'double', examples: [1000] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -2230,7 +2242,7 @@ export const postV2ActorsActorIdRunsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number' }),
+          v.metadata({ type: 'number', format: 'double', examples: [5] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -2240,8 +2252,12 @@ export const postV2ActorsActorIdRunsHandler = defineHandler({
       restartOnError: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [false] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [false] }),
       ),
@@ -2276,15 +2292,19 @@ export const getV2ActorsActorIdRunSyncGetDatasetItemsHandler = defineHandler({
       clean: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [false] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [false] }),
       ),
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-        v.metadata({ type: 'number' }),
+        v.metadata({ type: 'number', format: 'double' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.finite(),
@@ -2297,16 +2317,24 @@ export const getV2ActorsActorIdRunSyncGetDatasetItemsHandler = defineHandler({
       desc: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [true] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [true] }),
       ),
       attachment: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [true] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [true] }),
       ),
@@ -2314,8 +2342,12 @@ export const getV2ActorsActorIdRunSyncGetDatasetItemsHandler = defineHandler({
       bom: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [false] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [false] }),
       ),
@@ -2324,32 +2356,48 @@ export const getV2ActorsActorIdRunSyncGetDatasetItemsHandler = defineHandler({
       skipHeaderRow: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [true] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [true] }),
       ),
       skipHidden: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [false] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [false] }),
       ),
       skipEmpty: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [false] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [false] }),
       ),
       simplified: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [false] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [false] }),
       ),
@@ -2357,8 +2405,12 @@ export const getV2ActorsActorIdRunSyncGetDatasetItemsHandler = defineHandler({
       skipFailedPages: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [false] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [false] }),
       ),
@@ -2896,7 +2948,7 @@ export const putV2ActorTasksActorTaskIdHandler = defineHandler({
       ]),
       input: v.union([
         v.pipe(
-          v.any(),
+          v.looseObject({}),
           v.description(
             'The input configuration for the Actor task. This is a user-defined JSON object\nthat will be passed to the Actor when the task is run.\n',
           ),
@@ -4174,6 +4226,7 @@ export const getV2ActorRunsHandler = defineHandler({
       status: v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' }, examples: [['SUCCEEDED']] }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -4200,6 +4253,7 @@ export const getV2ActorRunsHandler = defineHandler({
       deployment: v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' }, examples: [['SINGLE_TENANT']] }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -4218,7 +4272,7 @@ export const getV2ActorRunsRunIdHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number' }),
+          v.metadata({ type: 'number', format: 'double', examples: [60] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -4278,8 +4332,12 @@ export const postV2ActorRunsRunIdAbortHandler = defineHandler({
       gracefully: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [true] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [true] }),
       ),
@@ -4457,7 +4515,7 @@ export const getV2ActorBuildsBuildIdHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number' }),
+          v.metadata({ type: 'number', format: 'double', examples: [60] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -4547,7 +4605,7 @@ export const getV2ActorOauthAccountsAccountIdHandler = defineHandler({
           ),
         ),
         data: v.pipe(
-          v.any(),
+          v.looseObject({}),
           v.description(
             'The OAuth tokens of the account, such as `access_token`, `refresh_token`, `scope` and `expiry_date`. The exact\nfields depend on the OAuth provider.\n',
           ),
@@ -4807,7 +4865,13 @@ export const getV2KeyValueStoresStoreIdKeysHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number', minimum: 1, maximum: 1000 }),
+          v.metadata({
+            type: 'number',
+            format: 'int32',
+            minimum: 1,
+            maximum: 1000,
+            examples: [100],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -4840,8 +4904,12 @@ export const getV2KeyValueStoresStoreIdRecordsRecordKeyHandler = defineHandler({
       attachment: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [true] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [true] }),
       ),
@@ -4863,8 +4931,12 @@ export const getV2DatasetsHandler = defineHandler({
       unnamed: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [true] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [true] }),
       ),
@@ -5486,7 +5558,7 @@ export const getV2RequestQueuesQueueIdRequestsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number' }),
+          v.metadata({ type: 'number', format: 'double', examples: [100] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -5500,6 +5572,11 @@ export const getV2RequestQueuesQueueIdRequestsHandler = defineHandler({
       filter: v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', enum: ['locked', 'pending'] },
+            examples: [['locked']],
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.picklist(['locked', 'pending'])),
         ),
@@ -5533,7 +5610,7 @@ export const getV2RequestQueuesQueueIdHeadHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number' }),
+          v.metadata({ type: 'number', format: 'double', examples: [100] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -5551,7 +5628,7 @@ export const postV2RequestQueuesQueueIdHeadLockHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-        v.metadata({ type: 'number' }),
+        v.metadata({ type: 'number', format: 'double', examples: [60] }),
         v.transform((input) => Number(input)),
         v.number(),
         v.finite(),
@@ -5563,7 +5640,7 @@ export const postV2RequestQueuesQueueIdHeadLockHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number', maximum: 25 }),
+          v.metadata({ type: 'number', format: 'double', maximum: 25, examples: [25] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -5965,7 +6042,7 @@ export const postV2WebhooksWebhookIdTestHandler = defineHandler({
                 v.metadata({ examples: ['{"foo": "bar"}'] }),
               ),
               debugPostMessage: v.pipe(
-                v.any(),
+                v.looseObject({}),
                 v.description(
                   'Response of the Slack `chat.postMessage` call. Present only for successful calls of `SLACK_MESSAGE` webhooks.',
                 ),
@@ -6338,7 +6415,7 @@ export const getV2StoreHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number' }),
+          v.metadata({ type: 'number', format: 'double', examples: [100] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6351,7 +6428,7 @@ export const getV2StoreHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number' }),
+          v.metadata({ type: 'number', format: 'double', examples: [0] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6377,23 +6454,31 @@ export const getV2StoreHandler = defineHandler({
       v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [true] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         'false',
       ),
-      v.metadata({ examples: [true] }),
+      v.metadata({ examples: [true], default: false }),
     ),
     includeInputSchema: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [true] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         'false',
       ),
-      v.metadata({ examples: [true] }),
+      v.metadata({ examples: [true], default: false }),
     ),
   }),
   response: v.pipe(
@@ -6570,7 +6655,7 @@ export const getV2StoreHandler = defineHandler({
                   ),
                   pricingPerEvent: v.optional(
                     v.pipe(
-                      v.nullable(v.any()),
+                      v.nullable(v.looseObject({})),
                       v.description('Per-event pricing configuration for pay-per-event Actors.'),
                     ),
                   ),
@@ -6739,24 +6824,36 @@ export const getV2LogsBuildOrRunIdHandler = defineHandler({
       stream: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [false] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [false] }),
       ),
       download: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [false] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [false] }),
       ),
       raw: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [false] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [false] }),
       ),
@@ -6923,7 +7020,7 @@ export const getV2UsersMeHandler = defineHandler({
               v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [25] })),
             ),
             planPricing: v.optional(
-              v.pipe(v.any(), v.description('Pricing details for this plan.')),
+              v.pipe(v.looseObject({}), v.description('Pricing details for this plan.')),
             ),
             planVersion: v.optional(
               v.pipe(

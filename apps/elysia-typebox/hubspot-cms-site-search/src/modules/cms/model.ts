@@ -188,6 +188,7 @@ export const CmsModel = {
           'en-au',
           'en-bb',
           'en-be',
+          'en-bg',
           'en-bi',
           'en-bm',
           'en-bs',

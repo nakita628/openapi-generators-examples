@@ -4,6 +4,7 @@ import {
   BooleanSchema,
   GetCommitOutSchema,
   GetTxStatusOutSchema,
+  IdentityTypeSchema,
   JsonSchema,
   LoggingGetCoseEndorsementsOutSchema,
   LoggingGetCoseSignatureOutSchema,
@@ -192,16 +193,22 @@ export const appRouter = t.router({
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
   getAppLogPublicCoseEndorsements: t.procedure
+    .input(z.object({ identity_type: IdentityTypeSchema.exactOptional() }))
     .output(LoggingGetCoseEndorsementsOutSchema)
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
-  getAppLogPublicCoseReceipt: t.procedure.query(() => {
-    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
-  }),
-  getAppLogPublicCoseSignature: t.procedure.output(LoggingGetCoseSignatureOutSchema).query(() => {
-    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
-  }),
+  getAppLogPublicCoseReceipt: t.procedure
+    .input(z.object({ identity_type: IdentityTypeSchema.exactOptional() }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getAppLogPublicCoseSignature: t.procedure
+    .input(z.object({ identity_type: IdentityTypeSchema.exactOptional() }))
+    .output(LoggingGetCoseSignatureOutSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
   getAppLogPublicCount: t.procedure.output(Uint64Schema).query(() => {
     throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
   }),
@@ -248,7 +255,12 @@ export const appRouter = t.router({
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
   getAppReceiptCose: t.procedure
-    .input(z.object({ transaction_id: TransactionIdSchema }))
+    .input(
+      z.object({
+        transaction_id: TransactionIdSchema,
+        identity_type: IdentityTypeSchema.exactOptional(),
+      }),
+    )
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),

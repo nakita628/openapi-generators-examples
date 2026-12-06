@@ -1479,7 +1479,7 @@ export const v2Handler = new Hono()
           ),
           input: Schema.optionalKey(
             Schema.Union([
-              Schema.Unknown.annotate({
+              Schema.Record(Schema.String, Schema.Unknown).annotate({
                 description:
                   'The input configuration for the Actor task. This is a user-defined JSON object\nthat will be passed to the Actor when the task is run.\n',
                 jsonSchemaExamples: [

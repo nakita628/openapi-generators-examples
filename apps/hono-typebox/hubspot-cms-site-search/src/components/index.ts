@@ -209,6 +209,7 @@ export const ContentSearchResultSchema = Type.Object(
           Type.Literal('en-au'),
           Type.Literal('en-bb'),
           Type.Literal('en-be'),
+          Type.Literal('en-bg'),
           Type.Literal('en-bi'),
           Type.Literal('en-bm'),
           Type.Literal('en-bs'),
@@ -1148,14 +1149,20 @@ export type IndexedData = Static<typeof IndexedDataSchema>
 export const PublicSearchResultsSchema = Type.Object(
   {
     limit: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'The number of results returned in a single response.',
       examples: [null],
     }),
     offset: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'The starting point for the next set of results in pagination.',
       examples: [null],
     }),
     page: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'The current page number in the paginated results.',
       examples: [null],
     }),

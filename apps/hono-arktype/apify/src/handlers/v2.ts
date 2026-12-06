@@ -712,7 +712,7 @@ export const v2Handler = new Hono()
         ).or('null'),
         'input?': type(
           type(
-            type('unknown').describe(
+            type({}).describe(
               'The input configuration for the Actor task. This is a user-defined JSON object\nthat will be passed to the Actor when the task is run.\n',
             ),
           ).or(

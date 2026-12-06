@@ -371,7 +371,7 @@ export const SettingSchema = z
       .meta({ description: 'opt in for tax calculation', examples: [false] })
       .exactOptional(),
   })
-  .refine((val) => ['name'].every((key) => key in val))
+  .refine((val) => ['name'].every((key) => Object.hasOwn(val, key)))
   .meta({ ref: 'Setting' })
 
 export type Setting = z.infer<typeof SettingSchema>

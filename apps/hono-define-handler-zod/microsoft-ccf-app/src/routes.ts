@@ -48,6 +48,10 @@ export const GetTxStatusOutSchema = z.object({
 
 export type GetTxStatusOut = z.infer<typeof GetTxStatusOutSchema>
 
+export const IdentityTypeSchema = z.enum(['CLASSICAL', 'PQ'])
+
+export type IdentityType = z.infer<typeof IdentityTypeSchema>
+
 export const Base64stringSchema = z.base64()
 
 export type Base64string = z.infer<typeof Base64stringSchema>
@@ -348,12 +352,16 @@ export const getAppLogPublicBackupHandler = defineHandler({
 })
 
 export const getAppLogPublicCoseEndorsementsHandler = defineHandler({
+  query: z.object({ identity_type: IdentityTypeSchema.exactOptional() }),
   response: LoggingGetCoseEndorsementsOutSchema,
 })
 
-export const getAppLogPublicCoseReceiptHandler = defineHandler({})
+export const getAppLogPublicCoseReceiptHandler = defineHandler({
+  query: z.object({ identity_type: IdentityTypeSchema.exactOptional() }),
+})
 
 export const getAppLogPublicCoseSignatureHandler = defineHandler({
+  query: z.object({ identity_type: IdentityTypeSchema.exactOptional() }),
   response: LoggingGetCoseSignatureOutSchema,
 })
 
@@ -409,7 +417,10 @@ export const getAppReceiptHandler = defineHandler({
 })
 
 export const getAppReceiptCoseHandler = defineHandler({
-  query: z.object({ transaction_id: TransactionIdSchema }),
+  query: z.object({
+    transaction_id: TransactionIdSchema,
+    identity_type: IdentityTypeSchema.exactOptional(),
+  }),
 })
 
 export const getAppTxHandler = defineHandler({

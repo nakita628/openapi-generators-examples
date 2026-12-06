@@ -49,6 +49,10 @@ export const GetTxStatusOutSchema = Schema.Struct({
 
 export type GetTxStatusOut = Schema.Schema.Type<typeof GetTxStatusOutSchema>
 
+export const IdentityTypeSchema = Schema.Literals(['CLASSICAL', 'PQ'])
+
+export type IdentityType = Schema.Schema.Type<typeof IdentityTypeSchema>
+
 export const Base64stringSchema = Schema.String.check(Schema.isBase64())
 
 export type Base64string = Schema.Schema.Type<typeof Base64stringSchema>
@@ -577,12 +581,22 @@ export const getAppLogPublicBackupHandler = defineHandler({
 })
 
 export const getAppLogPublicCoseEndorsementsHandler = defineHandler({
+  query: Schema.toStandardSchemaV1(
+    Schema.Struct({ identity_type: Schema.optionalKey(IdentityTypeSchema) }),
+  ),
   response: Schema.toStandardSchemaV1(LoggingGetCoseEndorsementsOutSchema),
 })
 
-export const getAppLogPublicCoseReceiptHandler = defineHandler({})
+export const getAppLogPublicCoseReceiptHandler = defineHandler({
+  query: Schema.toStandardSchemaV1(
+    Schema.Struct({ identity_type: Schema.optionalKey(IdentityTypeSchema) }),
+  ),
+})
 
 export const getAppLogPublicCoseSignatureHandler = defineHandler({
+  query: Schema.toStandardSchemaV1(
+    Schema.Struct({ identity_type: Schema.optionalKey(IdentityTypeSchema) }),
+  ),
   response: Schema.toStandardSchemaV1(LoggingGetCoseSignatureOutSchema),
 })
 
@@ -688,7 +702,12 @@ export const getAppReceiptHandler = defineHandler({
 })
 
 export const getAppReceiptCoseHandler = defineHandler({
-  query: Schema.toStandardSchemaV1(Schema.Struct({ transaction_id: TransactionIdSchema })),
+  query: Schema.toStandardSchemaV1(
+    Schema.Struct({
+      transaction_id: TransactionIdSchema,
+      identity_type: Schema.optionalKey(IdentityTypeSchema),
+    }),
+  ),
 })
 
 export const getAppTxHandler = defineHandler({

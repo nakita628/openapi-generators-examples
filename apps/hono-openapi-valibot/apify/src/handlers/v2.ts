@@ -124,8 +124,12 @@ export const v2Handler = new Hono()
           my: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [true] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [true] }),
           ),
@@ -133,7 +137,7 @@ export const v2Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({ type: 'number', format: 'double', examples: [0] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -144,7 +148,7 @@ export const v2Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({ type: 'number', format: 'double', examples: [1000] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3142,19 +3146,27 @@ export const v2Handler = new Hono()
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [false] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             'true',
           ),
-          v.metadata({ examples: [false] }),
+          v.metadata({ examples: [false], default: true }),
         ),
         betaPackages: v.optional(
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [true] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [true] }),
           ),
@@ -3429,7 +3441,7 @@ export const v2Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({ type: 'number', format: 'double', examples: [60] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3440,7 +3452,7 @@ export const v2Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({ type: 'number', format: 'double', examples: [256] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3451,7 +3463,7 @@ export const v2Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({ type: 'number', format: 'double', examples: [1000] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3462,7 +3474,7 @@ export const v2Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({ type: 'number', format: 'double', examples: [5] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3472,8 +3484,12 @@ export const v2Handler = new Hono()
           restartOnError: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [false] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [false] }),
           ),
@@ -3594,15 +3610,19 @@ export const v2Handler = new Hono()
           clean: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [false] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [false] }),
           ),
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-            v.metadata({ type: 'number' }),
+            v.metadata({ type: 'number', format: 'double' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -3615,16 +3635,24 @@ export const v2Handler = new Hono()
           desc: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [true] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [true] }),
           ),
           attachment: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [true] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [true] }),
           ),
@@ -3632,8 +3660,12 @@ export const v2Handler = new Hono()
           bom: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [false] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [false] }),
           ),
@@ -3642,32 +3674,48 @@ export const v2Handler = new Hono()
           skipHeaderRow: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [true] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [true] }),
           ),
           skipHidden: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [false] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [false] }),
           ),
           skipEmpty: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [false] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [false] }),
           ),
           simplified: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [false] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [false] }),
           ),
@@ -3675,8 +3723,12 @@ export const v2Handler = new Hono()
           skipFailedPages: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [false] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [false] }),
           ),
@@ -4833,7 +4885,7 @@ export const v2Handler = new Hono()
           ]),
           input: v.union([
             v.pipe(
-              v.any(),
+              v.looseObject({}),
               v.description(
                 'The input configuration for the Actor task. This is a user-defined JSON object\nthat will be passed to the Actor when the task is run.\n',
               ),
@@ -6912,6 +6964,7 @@ export const v2Handler = new Hono()
           status: v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({ type: 'array', items: { type: 'string' }, examples: [['SUCCEEDED']] }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -6940,6 +6993,11 @@ export const v2Handler = new Hono()
           deployment: v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'string' },
+                examples: [['SINGLE_TENANT']],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -7009,7 +7067,7 @@ export const v2Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({ type: 'number', format: 'double', examples: [60] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -7130,8 +7188,12 @@ export const v2Handler = new Hono()
           gracefully: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [true] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [true] }),
           ),
@@ -7692,7 +7754,7 @@ export const v2Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({ type: 'number', format: 'double', examples: [60] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -7909,7 +7971,7 @@ export const v2Handler = new Hono()
                         ),
                       ),
                       data: v.pipe(
-                        v.any(),
+                        v.looseObject({}),
                         v.description(
                           'The OAuth tokens of the account, such as `access_token`, `refresh_token`, `scope` and `expiry_date`. The exact\nfields depend on the OAuth provider.\n',
                         ),
@@ -8341,7 +8403,13 @@ export const v2Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', minimum: 1, maximum: 1000 }),
+              v.metadata({
+                type: 'number',
+                format: 'int32',
+                minimum: 1,
+                maximum: 1000,
+                examples: [100],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -8399,8 +8467,12 @@ export const v2Handler = new Hono()
           attachment: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [true] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [true] }),
           ),
@@ -8599,8 +8671,12 @@ export const v2Handler = new Hono()
           unnamed: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [true] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [true] }),
           ),
@@ -9423,7 +9499,7 @@ export const v2Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({ type: 'number', format: 'double', examples: [100] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -9437,6 +9513,11 @@ export const v2Handler = new Hono()
           filter: v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'string', enum: ['locked', 'pending'] },
+                examples: [['locked']],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -9517,7 +9598,7 @@ export const v2Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({ type: 'number', format: 'double', examples: [100] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -9546,7 +9627,7 @@ export const v2Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-            v.metadata({ type: 'number' }),
+            v.metadata({ type: 'number', format: 'double', examples: [60] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -9558,7 +9639,7 @@ export const v2Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number', maximum: 25 }),
+              v.metadata({ type: 'number', format: 'double', maximum: 25, examples: [25] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -10193,7 +10274,7 @@ export const v2Handler = new Hono()
                               v.metadata({ examples: ['{"foo": "bar"}'] }),
                             ),
                             debugPostMessage: v.pipe(
-                              v.any(),
+                              v.looseObject({}),
                               v.description(
                                 'Response of the Slack `chat.postMessage` call. Present only for successful calls of `SLACK_MESSAGE` webhooks.',
                               ),
@@ -11137,7 +11218,7 @@ export const v2Handler = new Hono()
                                 ),
                                 pricingPerEvent: v.optional(
                                   v.pipe(
-                                    v.nullable(v.any()),
+                                    v.nullable(v.looseObject({})),
                                     v.description(
                                       'Per-event pricing configuration for pay-per-event Actors.',
                                     ),
@@ -11747,14 +11828,31 @@ export const v2Handler = new Hono()
           },
         },
         '401': {
-          description: 'Unauthorized - authentication required or invalid token.',
+          description: 'Unauthorized - the authentication token is missing or not valid.',
           content: {
             'application/json': {
               schema: {
                 $ref: '#/paths/~1v2~1store/get/responses/400/content/application~1json/schema',
               },
-              example: {
-                error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+              examples: {
+                'token-not-provided': {
+                  summary: "The request doesn't include an API token.",
+                  value: {
+                    error: {
+                      type: 'token-not-provided',
+                      message: 'Authentication token was not provided',
+                    },
+                  },
+                },
+                'user-or-token-not-found': {
+                  summary: "The API token isn't valid, or its user no longer exists.",
+                  value: {
+                    error: {
+                      type: 'user-or-token-not-found',
+                      message: 'User was not found or authentication token is not valid',
+                    },
+                  },
+                },
               },
             },
           },
@@ -11803,7 +11901,7 @@ export const v2Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({ type: 'number', format: 'double', examples: [100] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -11816,7 +11914,7 @@ export const v2Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({ type: 'number', format: 'double', examples: [0] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -11842,23 +11940,31 @@ export const v2Handler = new Hono()
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [true] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             'false',
           ),
-          v.metadata({ examples: [true] }),
+          v.metadata({ examples: [true], default: false }),
         ),
         includeInputSchema: v.pipe(
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [true] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             'false',
           ),
-          v.metadata({ examples: [true] }),
+          v.metadata({ examples: [true], default: false }),
         ),
       }),
     ),
@@ -11886,24 +11992,36 @@ export const v2Handler = new Hono()
           stream: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [false] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [false] }),
           ),
           download: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [false] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [false] }),
           ),
           raw: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [false] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [false] }),
           ),
@@ -12167,7 +12285,10 @@ export const v2Handler = new Hono()
                             v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [25] })),
                           ),
                           planPricing: v.optional(
-                            v.pipe(v.any(), v.description('Pricing details for this plan.')),
+                            v.pipe(
+                              v.looseObject({}),
+                              v.description('Pricing details for this plan.'),
+                            ),
                           ),
                           planVersion: v.optional(
                             v.pipe(

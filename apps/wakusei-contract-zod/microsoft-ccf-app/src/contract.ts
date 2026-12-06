@@ -4,6 +4,7 @@ import {
   BooleanSchema,
   GetCommitOutSchema,
   GetTxStatusOutSchema,
+  IdentityTypeSchema,
   JsonSchema,
   LoggingGetCoseEndorsementsOutSchema,
   LoggingGetCoseSignatureOutSchema,
@@ -277,19 +278,23 @@ export const contract = {
       path: '/app/log/public/cose_endorsements',
       successDescription: 'Default response description',
     })
+    .input(z.object({ identity_type: IdentityTypeSchema.exactOptional() }))
     .output(LoggingGetCoseEndorsementsOutSchema),
-  getAppLogPublicCoseReceipt: oc.route({
-    method: 'GET',
-    path: '/app/log/public/cose_receipt',
-    successStatus: 204,
-    successDescription: 'Default response description',
-  }),
+  getAppLogPublicCoseReceipt: oc
+    .route({
+      method: 'GET',
+      path: '/app/log/public/cose_receipt',
+      successStatus: 204,
+      successDescription: 'Default response description',
+    })
+    .input(z.object({ identity_type: IdentityTypeSchema.exactOptional() })),
   getAppLogPublicCoseSignature: oc
     .route({
       method: 'GET',
       path: '/app/log/public/cose_signature',
       successDescription: 'Default response description',
     })
+    .input(z.object({ identity_type: IdentityTypeSchema.exactOptional() }))
     .output(LoggingGetCoseSignatureOutSchema),
   getAppLogPublicCount: oc
     .route({
@@ -370,10 +375,15 @@ export const contract = {
       path: '/app/receipt/cose',
       summary: 'COSE receipt for a transaction',
       description:
-        'A COSE Sign1 envelope containing a signed statement from the service over a transaction entry in the ledger, with a Merkle proof in the unprotected header. See https://datatracker.ietf.org/doc/draft-ietf-scitt-receipts-ccf-profile/ for a complete description.',
+        'A COSE Sign1 envelope containing a signed statement from the service over a transaction entry in the ledger, with a Merkle proof in the unprotected header. See https://datatracker.ietf.org/doc/draft-ietf-scitt-receipts-ccf-profile/ for a complete description. The statement is signed by the CLASSICAL service identity, or by the PQ service identity if identity_type is PQ, in which case only transactions signed by a service with a PQ identity have a receipt.',
       successDescription: 'Default response description',
     })
-    .input(z.object({ transaction_id: TransactionIdSchema })),
+    .input(
+      z.object({
+        transaction_id: TransactionIdSchema,
+        identity_type: IdentityTypeSchema.exactOptional(),
+      }),
+    ),
   getAppTx: oc
     .route({
       method: 'GET',

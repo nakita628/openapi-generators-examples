@@ -45,7 +45,12 @@ export const crm = new Elysia()
       description:
         'Retrieve a list of imports in your HubSpot account. This endpoint allows you to view the imports that have been processed, providing details about each import. It supports pagination to navigate through large sets of import data.',
       operationId: 'get-/crm/imports/2026-09_/crm/imports/v3',
-      security: [{ oauth2: ['crm.objects.contacts.import'] }, { oauth2: ['crm.import'] }],
+      security: [
+        { oauth2: ['crm.objects.contacts.import'] },
+        { oauth2: ['crm.import'] },
+        { oauth2: ['crm.objects.companies.import'] },
+        { oauth2: ['crm.objects.deals.import'] },
+      ],
     },
   })
   .post('/crm/imports/2026-09', ({ body }) => { throw new Error('Not implemented') }, {
@@ -68,7 +73,12 @@ export const crm = new Elysia()
       summary: 'Get the information on any import',
       description: 'A complete summary of an import record, including any updates.',
       operationId: 'get-/crm/imports/2026-09/{importId}_/crm/imports/v3/{importId}',
-      security: [{ oauth2: ['crm.objects.contacts.import'] }, { oauth2: ['crm.import'] }],
+      security: [
+        { oauth2: ['crm.objects.contacts.import'] },
+        { oauth2: ['crm.import'] },
+        { oauth2: ['crm.objects.companies.import'] },
+        { oauth2: ['crm.objects.deals.import'] },
+      ],
     },
   })
   .post('/crm/imports/2026-09/:importId/cancel', ({ params }) => { throw new Error('Not implemented') }, {
@@ -92,6 +102,11 @@ export const crm = new Elysia()
       description:
         'Retrieves detailed error records for a specific import operation, enabling you to identify and troubleshoot records that failed during processing.',
       operationId: 'get-/crm/imports/2026-09/{importId}/errors_/crm/imports/v3/{importId}/errors',
-      security: [{ oauth2: ['crm.objects.contacts.import'] }, { oauth2: ['crm.import'] }],
+      security: [
+        { oauth2: ['crm.objects.contacts.import'] },
+        { oauth2: ['crm.import'] },
+        { oauth2: ['crm.objects.companies.import'] },
+        { oauth2: ['crm.objects.deals.import'] },
+      ],
     },
   })

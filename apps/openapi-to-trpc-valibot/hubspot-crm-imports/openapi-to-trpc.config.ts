@@ -2,7 +2,7 @@ import { defineConfig } from 'openapi-to-trpc'
 
 export default defineConfig({
   // CRM Imports 2026-09, official OpenAPI spec:
-  // https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/CRM/Imports/Rollouts/144903/2026-09/imports.json
+  // https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/b7b854e8a067ae5c48b0658c03fa4f26f06c3d02/PublicApiSpecs/CRM/Imports/Rollouts/144903/2026-09/imports.json
   input: 'https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CRM/Imports/Rollouts/144903/2026-09/imports.json',
   schema: 'valibot',
 })

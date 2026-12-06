@@ -78,11 +78,15 @@ export type ForwardPaging = Static<typeof ForwardPagingSchema>
 export const MaskedSubstringSchema = Type.Object(
   {
     end: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'An integer indicating the ending position of the substring.',
       examples: [null],
     }),
     label: Type.String({ examples: [null] }),
     start: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'An integer indicating the starting position of the substring.',
       examples: [null],
     }),
@@ -304,6 +308,8 @@ export const PropertyValueSchema = Type.Object(
       examples: [null],
     }),
     updatedByUserId: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'An integer representing the ID of the user who last updated the property value.',
       examples: [null],
@@ -342,6 +348,8 @@ export const ImportRowCoreSchema = Type.Object(
       examples: [null],
     }),
     lineNumber: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         "The 1-indexed line number of this row in the source file. Line number 0 is reserved for file-wide errors that don't correspond to a specific row.",
       examples: [null],
@@ -477,6 +485,8 @@ export const PublicImportErrorSchema = Type.Object(
     ),
     knownColumnNumber: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The zero-based column index in the import file where the error occurred',
         examples: [null],
       }),
@@ -717,10 +727,15 @@ export type PublicObjectListRecord = Static<typeof PublicObjectListRecordSchema>
 
 export const PublicImportMetadataSchema = Type.Object(
   {
-    counters: Type.Record(Type.String(), Type.Integer({ examples: [null] }), {
-      description: 'Summarized outcomes of each row a developer attempted to import into HubSpot.',
-      examples: [null],
-    }),
+    counters: Type.Record(
+      Type.String(),
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, examples: [null] }),
+      {
+        description:
+          'Summarized outcomes of each row a developer attempted to import into HubSpot.',
+        examples: [null],
+      },
+    ),
     fileIds: Type.Array(Type.String({ examples: [null] }), {
       description: 'The IDs of files uploaded in the File Manager API.',
       examples: [null],
@@ -931,12 +946,19 @@ export const Oauth2SecurityScheme = {
     authorizationCode: {
       authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
-      scopes: { 'crm.import': '', 'crm.objects.contacts.import': '' },
+      scopes: {
+        'crm.import': '',
+        'crm.objects.companies.import': '',
+        'crm.objects.contacts.import': '',
+        'crm.objects.deals.import': '',
+      },
     },
   },
   'x-hubspot-app-availability': {
     'crm.import': { portal: ['public', 'private'], developer: true },
+    'crm.objects.companies.import': { user: ['public'], developer: false },
     'crm.objects.contacts.import': { user: ['public'], developer: false },
+    'crm.objects.deals.import': { user: ['public'], developer: false },
   },
 }
 

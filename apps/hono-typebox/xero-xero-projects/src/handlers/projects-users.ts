@@ -10,7 +10,7 @@ export const projectsUsersHandler = new Hono().get(
       page: Type.Optional(
         Codec(
           Type.Refine(
-            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '1' }),
+            Type.String({ examples: ['1'], pattern: '^-?(?:0|[1-9]\\d*)$', default: '1' }),
             (value) => Number.isSafeInteger(Number(value)),
             () => 'must be a safe integer',
           ),
@@ -23,7 +23,7 @@ export const projectsUsersHandler = new Hono().get(
           Type.Refine(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '50' }),
+                Type.String({ examples: ['100'], pattern: '^-?(?:0|[1-9]\\d*)$', default: '50' }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),

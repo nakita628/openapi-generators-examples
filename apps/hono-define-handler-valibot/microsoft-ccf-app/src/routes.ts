@@ -49,6 +49,10 @@ export const GetTxStatusOutSchema = v.object({
 
 export type GetTxStatusOut = v.InferOutput<typeof GetTxStatusOutSchema>
 
+export const IdentityTypeSchema = v.picklist(['CLASSICAL', 'PQ'])
+
+export type IdentityType = v.InferOutput<typeof IdentityTypeSchema>
+
 export const Base64stringSchema = v.pipe(v.string(), v.base64())
 
 export type Base64string = v.InferOutput<typeof Base64stringSchema>
@@ -161,8 +165,12 @@ export const getAppCommitHandler = defineHandler({
     v.object({
       view_history: v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
       view_history_since: v.pipe(
         v.string(),
@@ -378,8 +386,12 @@ export const postAppLogPrivateOptionalCommitHandler = defineHandler({
     v.object({
       wait_for_commit: v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
     }),
   ),
@@ -454,12 +466,16 @@ export const getAppLogPublicBackupHandler = defineHandler({
 })
 
 export const getAppLogPublicCoseEndorsementsHandler = defineHandler({
+  query: v.partial(v.object({ identity_type: IdentityTypeSchema })),
   response: LoggingGetCoseEndorsementsOutSchema,
 })
 
-export const getAppLogPublicCoseReceiptHandler = defineHandler({})
+export const getAppLogPublicCoseReceiptHandler = defineHandler({
+  query: v.partial(v.object({ identity_type: IdentityTypeSchema })),
+})
 
 export const getAppLogPublicCoseSignatureHandler = defineHandler({
+  query: v.partial(v.object({ identity_type: IdentityTypeSchema })),
   response: LoggingGetCoseSignatureOutSchema,
 })
 
@@ -539,7 +555,10 @@ export const getAppReceiptHandler = defineHandler({
 })
 
 export const getAppReceiptCoseHandler = defineHandler({
-  query: v.object({ transaction_id: TransactionIdSchema }),
+  query: v.object({
+    transaction_id: TransactionIdSchema,
+    identity_type: v.optional(IdentityTypeSchema),
+  }),
 })
 
 export const getAppTxHandler = defineHandler({

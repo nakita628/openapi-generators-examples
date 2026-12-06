@@ -448,7 +448,7 @@ export const SettingSchema = v.pipe(
       ),
     ),
   }),
-  v.check((input) => ['name'].every((key) => key in input)),
+  v.check((input) => ['name'].every((key) => Object.hasOwn(input, key))),
 )
 
 export type Setting = v.InferOutput<typeof SettingSchema>
@@ -554,7 +554,7 @@ export const getAssetsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer' }),
+          v.metadata({ type: 'integer', examples: [1] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -567,7 +567,7 @@ export const getAssetsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer' }),
+          v.metadata({ type: 'integer', examples: [5] }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
