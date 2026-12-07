@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { sValidator } from '@hono/standard-validator'
 import { Schema, SchemaTransformation } from 'effect'
-import { TransactionIdSchema, StringSchema } from '../components'
+import { IdentityTypeSchema, TransactionIdSchema, StringSchema } from '../components'
 
 export const nodeHandler = new Hono()
   .get('/node/api', (c) => { throw new Error('Not implemented') })
@@ -203,7 +203,12 @@ export const nodeHandler = new Hono()
     '/node/receipt/cose',
     sValidator(
       'query',
-      Schema.toStandardSchemaV1(Schema.Struct({ transaction_id: TransactionIdSchema })),
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          transaction_id: TransactionIdSchema,
+          identity_type: Schema.optionalKey(IdentityTypeSchema),
+        }),
+      ),
     ),
     (c) => { throw new Error('Not implemented') },
   )

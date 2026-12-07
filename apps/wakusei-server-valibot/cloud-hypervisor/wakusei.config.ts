@@ -2,7 +2,7 @@ import { defineConfig } from 'wakusei'
 
 export default defineConfig({
   // Cloud Hypervisor API 0.3.0, official OpenAPI spec:
-  // https://github.com/cloud-hypervisor/cloud-hypervisor/blob/dd5cb27fe61c1ba7d1c7103770b71783856d765c/vmm/src/api/openapi/cloud-hypervisor.yaml
+  // https://github.com/cloud-hypervisor/cloud-hypervisor/blob/e292f64beeb4ca1faf2d0ecb9fefa6728c0be5f7/vmm/src/api/openapi/cloud-hypervisor.yaml
   input: 'https://raw.githubusercontent.com/cloud-hypervisor/cloud-hypervisor/main/vmm/src/api/openapi/cloud-hypervisor.yaml',
   output: '.', mode: 'server', schema: 'valibot',
 })

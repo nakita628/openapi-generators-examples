@@ -170,7 +170,7 @@ export const principalsRouter = t.router({
               expected: 'a string of at most 256 characters',
             }),
           ),
-          principalRole: Schema.optionalKey(PrincipalRoleSchema),
+          principalRole: PrincipalRoleSchema,
         }),
       ),
     )

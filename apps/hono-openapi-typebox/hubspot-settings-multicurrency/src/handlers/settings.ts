@@ -100,7 +100,6 @@ export const settingsHandler = new Hono()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['settings.currencies.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     }),
     (c) => { throw new Error('Not implemented') },
@@ -133,7 +132,6 @@ export const settingsHandler = new Hono()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['settings.currencies.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     }),
     (c) => { throw new Error('Not implemented') },
@@ -164,7 +162,6 @@ export const settingsHandler = new Hono()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['settings.currencies.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     }),
     (c) => { throw new Error('Not implemented') },
@@ -194,7 +191,6 @@ export const settingsHandler = new Hono()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['settings.currencies.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     }),
     (c) => { throw new Error('Not implemented') },
@@ -249,7 +245,6 @@ export const settingsHandler = new Hono()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['settings.currencies.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     }),
     validator(
@@ -443,9 +438,21 @@ export const settingsHandler = new Hono()
           limit: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '100' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.Refine(
+                    Type.String({
+                      examples: [null],
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                      default: '100',
+                    }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
+                  (value) => Number(value) >= -2147483648,
+                  () => 'must be >= -2147483648',
+                ),
+                (value) => Number(value) <= 2147483647,
+                () => 'must be <= 2147483647',
               ),
             )
               .Decode((value) => Number(value))
@@ -730,7 +737,6 @@ export const settingsHandler = new Hono()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['settings.currencies.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     }),
     validator('json', toStandardSchemaV1(BatchInputPublicObjectIdSchema)),
@@ -793,7 +799,6 @@ export const settingsHandler = new Hono()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['settings.currencies.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     }),
     (c) => { throw new Error('Not implemented') },
@@ -836,7 +841,6 @@ export const settingsHandler = new Hono()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['settings.currencies.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     }),
     validator(

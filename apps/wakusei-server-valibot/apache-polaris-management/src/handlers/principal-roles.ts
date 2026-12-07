@@ -166,7 +166,7 @@ export const putPrincipalRolesPrincipalRoleNameCatalogRolesCatalogName = os
         v.minCodePoints(1),
         v.maxCodePoints(256),
       ),
-      catalogRole: v.optional(CatalogRoleSchema),
+      catalogRole: CatalogRoleSchema,
     }),
   )
   .handler(async ({ input }) => { throw new Error('Not implemented') })

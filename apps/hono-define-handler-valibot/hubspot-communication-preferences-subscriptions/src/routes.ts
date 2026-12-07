@@ -1418,7 +1418,6 @@ export const Oauth2SecurityScheme = {
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
       scopes: {
         'communication_preferences.read': '',
-        'communication_preferences.read_write': '',
         'communication_preferences.statuses.batch.read': '',
         'communication_preferences.statuses.batch.write': '',
         'communication_preferences.write': '',
@@ -1427,7 +1426,6 @@ export const Oauth2SecurityScheme = {
   },
   'x-hubspot-app-availability': {
     'communication_preferences.read': { portal: ['public', 'private'], developer: false },
-    'communication_preferences.read_write': { portal: ['public', 'private'], developer: false },
     'communication_preferences.statuses.batch.read': {
       portal: ['public', 'private'],
       developer: false,
@@ -1451,18 +1449,26 @@ export const getCommunicationPreferences202609DefinitionsHandler = defineHandler
       businessUnitId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
       includeTranslations: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -1478,10 +1484,14 @@ export const postCommunicationPreferences202609StatusesBatchReadHandler = define
       v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -1501,10 +1511,14 @@ export const postCommunicationPreferences202609StatusesBatchUnsubscribeAllHandle
       v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -1513,12 +1527,16 @@ export const postCommunicationPreferences202609StatusesBatchUnsubscribeAllHandle
       v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         'false',
       ),
-      v.metadata({ examples: [null] }),
+      v.metadata({ examples: [null], default: false }),
     ),
   }),
   json: BatchInputStringSchema,
@@ -1533,10 +1551,14 @@ export const postCommunicationPreferences202609StatusesBatchUnsubscribeAllReadHa
         v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),
@@ -1562,10 +1584,14 @@ export const getCommunicationPreferences202609StatusesSubscriberIdStringHandler 
       v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -1589,10 +1615,14 @@ export const getCommunicationPreferences202609StatusesSubscriberIdStringUnsubscr
         v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),
@@ -1601,12 +1631,16 @@ export const getCommunicationPreferences202609StatusesSubscriberIdStringUnsubscr
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           'false',
         ),
-        v.metadata({ examples: [null] }),
+        v.metadata({ examples: [null], default: false }),
       ),
     }),
     response: ActionResponseWithResultsPublicWideStatusSchema,
@@ -1621,10 +1655,14 @@ export const postCommunicationPreferences202609StatusesSubscriberIdStringUnsubsc
         v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),
@@ -1633,12 +1671,16 @@ export const postCommunicationPreferences202609StatusesSubscriberIdStringUnsubsc
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           'false',
         ),
-        v.metadata({ examples: [null] }),
+        v.metadata({ examples: [null], default: false }),
       ),
     }),
     response: ActionResponseWithResultsPublicStatusSchema,

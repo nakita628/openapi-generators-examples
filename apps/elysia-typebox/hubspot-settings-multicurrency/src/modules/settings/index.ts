@@ -79,7 +79,6 @@ export const settings = new Elysia()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['settings.currencies.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     },
   })
@@ -97,7 +96,6 @@ export const settings = new Elysia()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['settings.currencies.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     },
   })
@@ -113,7 +111,6 @@ export const settings = new Elysia()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['settings.currencies.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     },
   })
@@ -130,7 +127,6 @@ export const settings = new Elysia()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['settings.currencies.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     },
   })
@@ -158,7 +154,6 @@ export const settings = new Elysia()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['settings.currencies.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     },
   })
@@ -206,7 +201,6 @@ export const settings = new Elysia()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['settings.currencies.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     },
   })
@@ -237,7 +231,6 @@ export const settings = new Elysia()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['settings.currencies.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     },
   })
@@ -266,7 +259,6 @@ export const settings = new Elysia()
         { oauth2: ['crm.objects.quotes.read'] },
         { oauth2: ['settings.currencies.read'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['cpq.quotes.read'] },
       ],
     },
   })

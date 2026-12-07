@@ -63,7 +63,12 @@ export const catalogsRouter = t.router({
                 'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
             }),
           ),
-          properties: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
+          properties: Schema.optionalKey(
+            Schema.NullOr(Schema.Record(Schema.String, Schema.String)).annotate({
+              description:
+                'If omitted or null, the catalog properties remain unchanged. Otherwise this map replaces the current catalog properties, so an empty map clears them.',
+            }),
+          ),
           storageConfigInfo: Schema.optionalKey(StorageConfigInfoSchema),
         }),
       ),
@@ -124,7 +129,7 @@ export const catalogsRouter = t.router({
               expected: 'a string of at most 256 characters',
             }),
           ),
-          catalogRole: Schema.optionalKey(CatalogRoleSchema),
+          catalogRole: CatalogRoleSchema,
         }),
       ),
     )
@@ -303,7 +308,7 @@ export const catalogsRouter = t.router({
               expected: 'a string of at most 256 characters',
             }),
           ),
-          grant: Schema.optionalKey(GrantResourceSchema),
+          grant: GrantResourceSchema,
         }),
       ),
     )
@@ -333,7 +338,7 @@ export const catalogsRouter = t.router({
             }),
           ),
           cascade: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
-          grant: Schema.optionalKey(GrantResourceSchema),
+          grant: GrantResourceSchema,
         }),
       ),
     )

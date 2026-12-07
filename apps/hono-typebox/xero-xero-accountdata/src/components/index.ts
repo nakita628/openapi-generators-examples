@@ -230,7 +230,7 @@ export const AccountTransactionsResponseSchema = Type.Object({
     Type.Union([
       Type.Object(
         {
-          pageSize: Type.Integer({ examples: [200] }),
+          pageSize: Type.Integer({ minimum: -2147483648, maximum: 2147483647, examples: [200] }),
           nextToken: Type.String({
             description:
               'Opaque continuation token for the next page. Send it as the `token` query parameter to retrieve the next page.',
@@ -262,7 +262,9 @@ export const FieldProblemSchema = Type.Object(
     ),
     type: Type.Optional(Type.Union([Type.String(), Type.Null()])),
     title: Type.Optional(Type.Union([Type.String(), Type.Null()])),
-    status: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
+    status: Type.Optional(
+      Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+    ),
     detail: Type.Optional(Type.Union([Type.String(), Type.Null()])),
     instance: Type.Optional(Type.Union([Type.String(), Type.Null()])),
   },
@@ -293,7 +295,7 @@ export const GatewayProblemSchema = Type.Object(
   {
     Type: Type.Optional(Type.Union([Type.String(), Type.Null()])),
     Title: Type.String({ examples: ['Unauthorized'] }),
-    Status: Type.Integer(),
+    Status: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
     Detail: Type.Optional(Type.String()),
     Instance: Type.Optional(
       Type.String({

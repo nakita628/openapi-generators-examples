@@ -80,6 +80,10 @@ export const GetTxStatusOutSchema = v.object({
 
 export type GetTxStatusOut = v.InferOutput<typeof GetTxStatusOutSchema>
 
+export const IdentityTypeSchema = v.picklist(['CLASSICAL', 'PQ'])
+
+export type IdentityType = v.InferOutput<typeof IdentityTypeSchema>
+
 export const JavascriptSchema = v.string()
 
 export type Javascript = v.InferOutput<typeof JavascriptSchema>
@@ -427,8 +431,12 @@ export const getGovCommitHandler = defineHandler({
     view_history: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
     ),
     view_history_since: v.optional(
@@ -547,6 +555,7 @@ export const getGovReceiptCoseHandler = defineHandler({
   query: v.object({
     'api-version': v.optional(v.string(), 'latest'),
     transaction_id: TransactionIdSchema,
+    identity_type: v.optional(IdentityTypeSchema),
   }),
 })
 

@@ -56,7 +56,10 @@ export const Uint64Schema = type('number.integer >= 0 & number.integer <= 184467
 
 export type Uint64Schema = typeof Uint64Schema.infer
 
-export const ConfigurationNodeInfoSchema = type({ address: StringSchema })
+export const ConfigurationNodeInfoSchema = type({
+  address: StringSchema,
+  'tls_address?': StringSchema,
+})
 
 export type ConfigurationNodeInfoSchema = typeof ConfigurationNodeInfoSchema.infer
 
@@ -198,6 +201,14 @@ export const GetNetworkInfoOutSchema = type({
 
 export type GetNetworkInfoOutSchema = typeof GetNetworkInfoOutSchema.infer
 
+export const NodeInfoNetworkV2NodeToNodeInterfaceSchema = type({
+  bind_address: StringSchema,
+  'published_address?': StringSchema,
+})
+
+export type NodeInfoNetworkV2NodeToNodeInterfaceSchema =
+  typeof NodeInfoNetworkV2NodeToNodeInterfaceSchema.infer
+
 export const StringArraySchema = type(StringSchema).array()
 
 export type StringArraySchema = typeof StringArraySchema.infer
@@ -278,6 +289,7 @@ export const GetNodeNodeInfoSchema = type({
   last_written: Uint64Schema,
   node_data: JsonSchema,
   node_id: NodeIdSchema,
+  'node_to_node_tls_interface?': NodeInfoNetworkV2NodeToNodeInterfaceSchema,
   primary: BooleanSchema,
   rpc_interfaces: StringToNodeInfoNetworkV2NetInterfaceSchema,
   status: NodeStatusSchema,
@@ -352,6 +364,10 @@ export const GetVersionOutSchema = type({
 })
 
 export type GetVersionOutSchema = typeof GetVersionOutSchema.infer
+
+export const IdentityTypeSchema = type("'CLASSICAL' | 'PQ'")
+
+export type IdentityTypeSchema = typeof IdentityTypeSchema.infer
 
 export const JWTRefreshMetricsSchema = type({
   attempts: Uint64Schema,

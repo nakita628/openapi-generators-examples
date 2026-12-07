@@ -53,7 +53,14 @@ export const catalogsRouter = t.router({
               'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
           })
           .exactOptional(),
-        properties: z.record(z.string(), z.string()).exactOptional(),
+        properties: z
+          .record(z.string(), z.string())
+          .nullable()
+          .meta({
+            description:
+              'If omitted or null, the catalog properties remain unchanged. Otherwise this map replaces the current catalog properties, so an empty map clears them.',
+          })
+          .exactOptional(),
         storageConfigInfo: StorageConfigInfoSchema.exactOptional(),
       }),
     )
@@ -96,7 +103,7 @@ export const catalogsRouter = t.router({
           .regex(/^(?!\s*[sS][yY][sS][tT][eE][mM]\$).*$/)
           .min(1)
           .max(256),
-        catalogRole: CatalogRoleSchema.exactOptional(),
+        catalogRole: CatalogRoleSchema,
       }),
     )
     .output(CatalogRoleSchema)
@@ -217,7 +224,7 @@ export const catalogsRouter = t.router({
           .regex(/^(?!\s*[sS][yY][sS][tT][eE][mM]\$).*$/)
           .min(1)
           .max(256),
-        grant: GrantResourceSchema.exactOptional(),
+        grant: GrantResourceSchema,
       }),
     )
     .mutation(() => {
@@ -237,7 +244,7 @@ export const catalogsRouter = t.router({
           .min(1)
           .max(256),
         cascade: z.boolean().default(false).exactOptional(),
-        grant: GrantResourceSchema.exactOptional(),
+        grant: GrantResourceSchema,
       }),
     )
     .mutation(() => {

@@ -147,7 +147,7 @@ export const putPrincipalRolesPrincipalRoleNameCatalogRolesCatalogName = os
         .and(/^(?!\s*[sS][yY][sS][tT][eE][mM]\$).*$/)
         .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
         .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters')),
-      'catalogRole?': CatalogRoleSchema,
+      catalogRole: CatalogRoleSchema,
     }),
   )
   .handler(async ({ input }) => { throw new Error('Not implemented') })

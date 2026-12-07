@@ -490,9 +490,16 @@ export const PlatformConfigSchema = t.Object({
   system_family: t.Optional(t.String()),
   system_sku_number: t.Optional(t.String()),
   chassis_asset_tag: t.Optional(t.String()),
-  sev_snp: t.Optional(t.Boolean({ default: false })),
+  sev_snp: t.Optional(
+    t.Boolean({
+      description: 'Set vm_type to SevSnp to enable SEV-SNP.',
+      default: false,
+      deprecated: true,
+    }),
+  ),
   iommufd: t.Optional(t.Boolean({ default: true })),
   vfio_p2p_dma: t.Optional(t.Boolean({ default: true })),
+  vm_type: t.Optional(t.UnionEnum(['Default', 'SevSnp'], { default: undefined })),
 })
 
 export const TpmConfigSchema = t.Object({ socket: t.String() })

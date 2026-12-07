@@ -104,6 +104,13 @@ export const GetTxStatusOutSchema = v.pipe(
 
 export type GetTxStatusOut = v.InferOutput<typeof GetTxStatusOutSchema>
 
+export const IdentityTypeSchema = v.pipe(
+  v.picklist(['CLASSICAL', 'PQ']),
+  v.metadata({ ref: 'IdentityType' }),
+)
+
+export type IdentityType = v.InferOutput<typeof IdentityTypeSchema>
+
 export const JavascriptSchema = v.pipe(v.string(), v.metadata({ ref: 'Javascript' }))
 
 export type Javascript = v.InferOutput<typeof JavascriptSchema>

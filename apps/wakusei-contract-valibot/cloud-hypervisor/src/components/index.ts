@@ -741,9 +741,14 @@ export const PlatformConfigSchema = v.object({
   system_family: v.optional(v.string()),
   system_sku_number: v.optional(v.string()),
   chassis_asset_tag: v.optional(v.string()),
-  sev_snp: v.optional(v.boolean(), false),
+  sev_snp: v.pipe(
+    v.optional(v.boolean(), false),
+    v.description('Set vm_type to SevSnp to enable SEV-SNP.'),
+    v.metadata({ deprecated: true }),
+  ),
   iommufd: v.optional(v.boolean(), true),
   vfio_p2p_dma: v.optional(v.boolean(), true),
+  vm_type: v.optional(v.picklist(['Default', 'SevSnp'])),
 })
 
 export type PlatformConfigSchema = v.InferOutput<typeof PlatformConfigSchema>

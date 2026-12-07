@@ -5,6 +5,7 @@ import {
   EncryptedRecoveryShareSchema,
   GetCommitOutSchema,
   GetTxStatusOutSchema,
+  IdentityTypeSchema,
   JavascriptAppCaseSchema,
   JavascriptAppSchema,
   JavascriptModulesSchema,
@@ -150,7 +151,13 @@ export const govRouter = t.router({
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
   getGovReceiptCose: t.procedure
-    .input(type({ 'api-version?': 'string', transaction_id: TransactionIdSchema }))
+    .input(
+      type({
+        'api-version?': 'string',
+        transaction_id: TransactionIdSchema,
+        'identity_type?': IdentityTypeSchema,
+      }),
+    )
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),

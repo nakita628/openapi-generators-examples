@@ -5,6 +5,7 @@ import {
   EncryptedRecoveryShareSchema,
   GetCommitOutSchema,
   GetTxStatusOutSchema,
+  IdentityTypeSchema,
   JavascriptAppCaseSchema,
   JavascriptAppSchema,
   JavascriptModulesSchema,
@@ -179,6 +180,7 @@ export const govRouter = t.router({
       z.object({
         'api-version': z.string().default('latest').exactOptional(),
         transaction_id: TransactionIdSchema,
+        identity_type: IdentityTypeSchema.exactOptional(),
       }),
     )
     .query(() => {

@@ -192,7 +192,7 @@ export const putPrincipalsPrincipalNamePrincipalRoles = os
         v.minCodePoints(1),
         v.maxCodePoints(256),
       ),
-      principalRole: v.optional(PrincipalRoleSchema),
+      principalRole: PrincipalRoleSchema,
     }),
   )
   .handler(async ({ input }) => { throw new Error('Not implemented') })

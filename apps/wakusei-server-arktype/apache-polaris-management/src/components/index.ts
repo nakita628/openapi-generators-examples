@@ -253,7 +253,11 @@ export const UpdateCatalogRequestSchema = type({
   'currentEntityVersion?': type('number.integer').describe(
     'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
   ),
-  'properties?': type({ '[string]': 'string' }),
+  'properties?': type(type({ '[string]': 'string' }))
+    .or('null')
+    .describe(
+      'If omitted or null, the catalog properties remain unchanged. Otherwise this map replaces the current catalog properties, so an empty map clears them.',
+    ),
   'storageConfigInfo?': StorageConfigInfoSchema,
 }).describe(
   'Updates to apply to a Catalog. Any fields which are required in the Catalog will remain unaltered if omitted from the contents of this Update request.',
@@ -307,7 +311,7 @@ export const PrincipalWithCredentialsSchema = type({
 export type PrincipalWithCredentialsSchema = typeof PrincipalWithCredentialsSchema.infer
 
 export const CreatePrincipalRequestSchema = type({
-  'principal?': PrincipalSchema,
+  principal: PrincipalSchema,
   'credentialRotationRequired?': type('boolean').describe(
     'If true, the initial credentials can only be used to call rotateCredentials',
   ),
@@ -370,11 +374,11 @@ export const PrincipalRolesSchema = type({ roles: type(PrincipalRoleSchema).arra
 
 export type PrincipalRolesSchema = typeof PrincipalRolesSchema.infer
 
-export const GrantPrincipalRoleRequestSchema = type({ 'principalRole?': PrincipalRoleSchema })
+export const GrantPrincipalRoleRequestSchema = type({ principalRole: PrincipalRoleSchema })
 
 export type GrantPrincipalRoleRequestSchema = typeof GrantPrincipalRoleRequestSchema.infer
 
-export const CreatePrincipalRoleRequestSchema = type({ 'principalRole?': PrincipalRoleSchema })
+export const CreatePrincipalRoleRequestSchema = type({ principalRole: PrincipalRoleSchema })
 
 export type CreatePrincipalRoleRequestSchema = typeof CreatePrincipalRoleRequestSchema.infer
 
@@ -421,11 +425,11 @@ export const CatalogRolesSchema = type({
 
 export type CatalogRolesSchema = typeof CatalogRolesSchema.infer
 
-export const GrantCatalogRoleRequestSchema = type({ 'catalogRole?': CatalogRoleSchema })
+export const GrantCatalogRoleRequestSchema = type({ catalogRole: CatalogRoleSchema })
 
 export type GrantCatalogRoleRequestSchema = typeof GrantCatalogRoleRequestSchema.infer
 
-export const CreateCatalogRoleRequestSchema = type({ 'catalogRole?': CatalogRoleSchema })
+export const CreateCatalogRoleRequestSchema = type({ catalogRole: CatalogRoleSchema })
 
 export type CreateCatalogRoleRequestSchema = typeof CreateCatalogRoleRequestSchema.infer
 
@@ -633,11 +637,11 @@ export const GrantResourceSchema = type({
 
 export type GrantResourceSchema = typeof GrantResourceSchema.infer
 
-export const AddGrantRequestSchema = type({ 'grant?': GrantResourceSchema })
+export const AddGrantRequestSchema = type({ grant: GrantResourceSchema })
 
 export type AddGrantRequestSchema = typeof AddGrantRequestSchema.infer
 
-export const RevokeGrantRequestSchema = type({ 'grant?': GrantResourceSchema })
+export const RevokeGrantRequestSchema = type({ grant: GrantResourceSchema })
 
 export type RevokeGrantRequestSchema = typeof RevokeGrantRequestSchema.infer
 

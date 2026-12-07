@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { tbValidator } from '@hono/typebox-validator'
 import { Type, Codec } from 'typebox'
-import { JavascriptAppCaseSchema, TransactionIdSchema } from '../components'
+import { IdentityTypeSchema, JavascriptAppCaseSchema, TransactionIdSchema } from '../components'
 
 export const govHandler = new Hono()
   .get(
@@ -199,6 +199,7 @@ export const govHandler = new Hono()
       Type.Object({
         'api-version': Type.Optional(Type.String({ default: 'latest' })),
         transaction_id: TransactionIdSchema,
+        identity_type: Type.Optional(IdentityTypeSchema),
       }),
     ),
     (c) => { throw new Error('Not implemented') },

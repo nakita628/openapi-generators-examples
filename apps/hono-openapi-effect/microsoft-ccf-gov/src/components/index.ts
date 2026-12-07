@@ -95,6 +95,12 @@ export const GetTxStatusOutSchema = Schema.Struct({
 
 export type GetTxStatusOut = Schema.Schema.Type<typeof GetTxStatusOutSchema>
 
+export const IdentityTypeSchema = Schema.Literals(['CLASSICAL', 'PQ']).annotate({
+  identifier: 'IdentityType',
+})
+
+export type IdentityType = Schema.Schema.Type<typeof IdentityTypeSchema>
+
 export const JavascriptSchema = Schema.String.annotate({ identifier: 'Javascript' })
 
 export type Javascript = Schema.Schema.Type<typeof JavascriptSchema>

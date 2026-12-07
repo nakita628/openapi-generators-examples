@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { sValidator } from '@hono/standard-validator'
 import * as v from 'valibot'
-import { TransactionIdSchema, StringSchema } from '../components'
+import { IdentityTypeSchema, TransactionIdSchema, StringSchema } from '../components'
 
 export const nodeHandler = new Hono()
   .get('/node/api', (c) => { throw new Error('Not implemented') })
@@ -16,8 +16,12 @@ export const nodeHandler = new Hono()
         v.object({
           view_history: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           view_history_since: v.pipe(
             v.string(),
@@ -58,8 +62,12 @@ export const nodeHandler = new Hono()
         include_committed_prefix: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
       }),
@@ -85,8 +93,12 @@ export const nodeHandler = new Hono()
         include_committed_prefix: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
       }),
@@ -151,7 +163,13 @@ export const nodeHandler = new Hono()
   )
   .get(
     '/node/receipt/cose',
-    sValidator('query', v.object({ transaction_id: TransactionIdSchema })),
+    sValidator(
+      'query',
+      v.object({
+        transaction_id: TransactionIdSchema,
+        identity_type: v.optional(IdentityTypeSchema),
+      }),
+    ),
     (c) => { throw new Error('Not implemented') },
   )
   .get('/node/self_signed_certificate', (c) => { throw new Error('Not implemented') })

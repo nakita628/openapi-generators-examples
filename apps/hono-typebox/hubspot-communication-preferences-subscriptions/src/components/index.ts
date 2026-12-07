@@ -204,6 +204,8 @@ export const ActionResponseWithResultsPublicStatusSchema = Type.Object(
     ),
     numErrors: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The number of errors that occurred during the operation.',
         examples: [null],
       }),
@@ -307,6 +309,8 @@ export const ActionResponseWithResultsPublicWideStatusSchema = Type.Object(
     ),
     numErrors: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The number of errors encountered during the operation.',
         examples: [null],
       }),
@@ -461,6 +465,8 @@ export const ActionResponseWithResultsSubscriptionDefinitionSchema = Type.Object
     ),
     numErrors: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The number of errors encountered during the operation.',
         examples: [null],
       }),
@@ -608,6 +614,8 @@ export const BatchResponsePublicBulkOptOutFromAllResponseSchema = Type.Object(
     ),
     numErrors: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The total number of errors encountered during the bulk opt-out operation.',
         examples: [null],
       }),
@@ -671,6 +679,8 @@ export const BatchResponsePublicStatusSchema = Type.Object(
     ),
     numErrors: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The number of errors encountered during the batch operation.',
         examples: [null],
       }),
@@ -800,6 +810,8 @@ export const BatchResponsePublicStatusBulkResponseWithErrorsSchema = Type.Object
     ),
     numErrors: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The number of errors encountered during the operation.',
         examples: [null],
       }),
@@ -931,6 +943,8 @@ export const BatchResponsePublicWideStatusBulkResponseWithErrorsSchema = Type.Ob
     ),
     numErrors: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The number of errors encountered during the operation.',
         examples: [null],
       }),
@@ -1089,7 +1103,6 @@ export const Oauth2SecurityScheme = {
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
       scopes: {
         'communication_preferences.read': '',
-        'communication_preferences.read_write': '',
         'communication_preferences.statuses.batch.read': '',
         'communication_preferences.statuses.batch.write': '',
         'communication_preferences.write': '',
@@ -1098,7 +1111,6 @@ export const Oauth2SecurityScheme = {
   },
   'x-hubspot-app-availability': {
     'communication_preferences.read': { portal: ['public', 'private'], developer: false },
-    'communication_preferences.read_write': { portal: ['public', 'private'], developer: false },
     'communication_preferences.statuses.batch.read': {
       portal: ['public', 'private'],
       developer: false,

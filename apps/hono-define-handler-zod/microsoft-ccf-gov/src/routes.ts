@@ -78,6 +78,10 @@ export const GetTxStatusOutSchema = z.object({
 
 export type GetTxStatusOut = z.infer<typeof GetTxStatusOutSchema>
 
+export const IdentityTypeSchema = z.enum(['CLASSICAL', 'PQ'])
+
+export type IdentityType = z.infer<typeof IdentityTypeSchema>
+
 export const JavascriptSchema = z.string()
 
 export type Javascript = z.infer<typeof JavascriptSchema>
@@ -519,6 +523,7 @@ export const getGovReceiptCoseHandler = defineHandler({
   query: z.object({
     'api-version': z.string().default('latest').exactOptional(),
     transaction_id: TransactionIdSchema,
+    identity_type: IdentityTypeSchema.exactOptional(),
   }),
 })
 

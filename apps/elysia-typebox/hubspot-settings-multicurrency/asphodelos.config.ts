@@ -2,7 +2,7 @@ import { defineConfig } from 'asphodelos'
 
 export default defineConfig({
   // Settings Multicurrency 2026-09, official OpenAPI spec:
-  // https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/Settings/Multicurrency/Rollouts/145897/2026-09/multicurrency.json
+  // https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/b7b854e8a067ae5c48b0658c03fa4f26f06c3d02/PublicApiSpecs/Settings/Multicurrency/Rollouts/145897/2026-09/multicurrency.json
   input: 'https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/Settings/Multicurrency/Rollouts/145897/2026-09/multicurrency.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

@@ -47,9 +47,13 @@ export const fontHandler = new Hono().get(
         start: Codec(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+              (value) => Number(value) <= 2147483647,
+              () => 'must be <= 2147483647',
             ),
             (value) => Number(value) >= 0,
             () => 'must be >= 0',
@@ -60,9 +64,13 @@ export const fontHandler = new Hono().get(
         end: Codec(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+              (value) => Number(value) <= 2147483647,
+              () => 'must be <= 2147483647',
             ),
             (value) => Number(value) >= 0,
             () => 'must be >= 0',

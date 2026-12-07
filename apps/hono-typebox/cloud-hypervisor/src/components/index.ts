@@ -126,7 +126,7 @@ export const MemoryZoneConfigSchema = Type.Object({
   shared: Type.Optional(Type.Boolean({ default: false })),
   hugepages: Type.Optional(Type.Boolean({ default: false })),
   hugepage_size: Type.Optional(Type.Integer()),
-  host_numa_node: Type.Optional(Type.Integer()),
+  host_numa_node: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   hotplug_size: Type.Optional(Type.Integer()),
   hotplugged_size: Type.Optional(Type.Integer()),
   prefault: Type.Optional(Type.Boolean({ default: false })),
@@ -378,7 +378,7 @@ export const GenericVhostUserConfigSchema = Type.Object({
   pci_segment: Type.Optional(Type.Integer()),
   pci_device_id: Type.Optional(Type.Integer()),
   id: Type.Optional(Type.String()),
-  device_type: Type.Integer(),
+  device_type: Type.Integer({ minimum: 0, maximum: 4294967295 }),
 })
 
 export type GenericVhostUserConfig = Static<typeof GenericVhostUserConfigSchema>
@@ -525,15 +525,15 @@ export const VsockConfigSchema = Type.Object({
 export type VsockConfig = Static<typeof VsockConfigSchema>
 
 export const NumaDistanceSchema = Type.Object({
-  destination: Type.Integer(),
+  destination: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   distance: Type.Integer(),
 })
 
 export type NumaDistance = Static<typeof NumaDistanceSchema>
 
 export const NumaConfigSchema = Type.Object({
-  guest_numa_id: Type.Integer(),
-  cpus: Type.Optional(Type.Array(Type.Integer())),
+  guest_numa_id: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  cpus: Type.Optional(Type.Array(Type.Integer({ minimum: -2147483648, maximum: 2147483647 }))),
   distances: Type.Optional(Type.Array(NumaDistanceSchema)),
   memory_zones: Type.Optional(Type.Array(Type.String())),
   pci_segments: Type.Optional(Type.Array(Type.Integer())),
@@ -553,8 +553,12 @@ export type RtcConfig = Static<typeof RtcConfigSchema>
 
 export const PciSegmentConfigSchema = Type.Object({
   pci_segment: Type.Optional(Type.Integer({ default: 0 })),
-  mmio32_aperture_weight: Type.Optional(Type.Integer()),
-  mmio64_aperture_weight: Type.Optional(Type.Integer()),
+  mmio32_aperture_weight: Type.Optional(
+    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  ),
+  mmio64_aperture_weight: Type.Optional(
+    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  ),
 })
 
 export type PciSegmentConfig = Static<typeof PciSegmentConfigSchema>
@@ -572,9 +576,16 @@ export const PlatformConfigSchema = Type.Object({
   system_family: Type.Optional(Type.String()),
   system_sku_number: Type.Optional(Type.String()),
   chassis_asset_tag: Type.Optional(Type.String()),
-  sev_snp: Type.Optional(Type.Boolean({ default: false })),
+  sev_snp: Type.Optional(
+    Type.Boolean({
+      description: 'Set vm_type to SevSnp to enable SEV-SNP.',
+      deprecated: true,
+      default: false,
+    }),
+  ),
   iommufd: Type.Optional(Type.Boolean({ default: true })),
   vfio_p2p_dma: Type.Optional(Type.Boolean({ default: true })),
+  vm_type: Type.Optional(Type.Union([Type.Literal('Default'), Type.Literal('SevSnp')])),
 })
 
 export type PlatformConfig = Static<typeof PlatformConfigSchema>
@@ -807,7 +818,7 @@ export const RestoredNetConfigSchema = Type.Object({
   id: Type.String(),
   num_fds: Type.Optional(Type.Integer({ default: 0 })),
   fds: Type.Optional(
-    Type.Array(Type.Integer(), {
+    Type.Array(Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), {
       description: 'Descriptor numbers in JSON are ignored; use SCM_RIGHTS.',
     }),
   ),
@@ -818,7 +829,11 @@ export type RestoredNetConfig = Static<typeof RestoredNetConfigSchema>
 export const RestoredVfioConfigSchema = Type.Object({
   id: Type.String(),
   fd: Type.Optional(
-    Type.Integer({ description: 'The descriptor number in JSON is ignored; use SCM_RIGHTS.' }),
+    Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: 'The descriptor number in JSON is ignored; use SCM_RIGHTS.',
+    }),
   ),
 })
 
@@ -826,7 +841,7 @@ export type RestoredVfioConfig = Static<typeof RestoredVfioConfigSchema>
 
 export const VmMemoryZoneUpdateDataSchema = Type.Object({
   id: Type.String({ minLength: 1 }),
-  host_numa_node: Type.Integer({ minimum: 0 }),
+  host_numa_node: Type.Integer({ minimum: 0, maximum: 4294967295 }),
 })
 
 export type VmMemoryZoneUpdateData = Static<typeof VmMemoryZoneUpdateDataSchema>
@@ -849,6 +864,8 @@ export const RestoreConfigSchema = Type.Object({
   ),
   iommufd_fd: Type.Optional(
     Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'Deprecated: use external_fds with an Iommu target instead.\n',
       deprecated: true,
     }),
@@ -887,6 +904,8 @@ export const ReceiveMigrationDataSchema = Type.Object({
   ),
   iommufd_fd: Type.Optional(
     Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'Deprecated: use external_fds with an Iommu target instead.\n',
       deprecated: true,
     }),

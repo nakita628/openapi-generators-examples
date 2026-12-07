@@ -37,10 +37,7 @@ export const communicationPreferencesHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [
-        { oauth2: ['communication_preferences.read_write'] },
-        { oauth2: ['communication_preferences.read'] },
-      ],
+      security: [{ oauth2: ['communication_preferences.read'] }],
     }),
     validator(
       'query',
@@ -49,18 +46,26 @@ export const communicationPreferencesHandler = new Hono()
           businessUnitId: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
+              v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+              ),
             ),
             v.metadata({ examples: [null] }),
           ),
           includeTranslations: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [null] }),
           ),
@@ -107,10 +112,14 @@ export const communicationPreferencesHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
+              v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+              ),
             ),
             v.metadata({ examples: [null] }),
           ),
@@ -149,10 +158,14 @@ export const communicationPreferencesHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
+              v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+              ),
             ),
             v.metadata({ examples: [null] }),
           ),
@@ -161,12 +174,16 @@ export const communicationPreferencesHandler = new Hono()
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             'false',
           ),
-          v.metadata({ examples: [null] }),
+          v.metadata({ examples: [null], default: false }),
         ),
       }),
     ),
@@ -211,10 +228,14 @@ export const communicationPreferencesHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
+              v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+              ),
             ),
             v.metadata({ examples: [null] }),
           ),
@@ -267,10 +288,7 @@ export const communicationPreferencesHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [
-        { oauth2: ['communication_preferences.read_write'] },
-        { oauth2: ['communication_preferences.read'] },
-      ],
+      security: [{ oauth2: ['communication_preferences.read'] }],
     }),
     validator(
       'param',
@@ -284,10 +302,14 @@ export const communicationPreferencesHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
+              v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+              ),
             ),
             v.metadata({ examples: [null] }),
           ),
@@ -315,10 +337,7 @@ export const communicationPreferencesHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [
-        { oauth2: ['communication_preferences.read_write'] },
-        { oauth2: ['communication_preferences.write'] },
-      ],
+      security: [{ oauth2: ['communication_preferences.write'] }],
     }),
     validator(
       'param',
@@ -348,10 +367,7 @@ export const communicationPreferencesHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [
-        { oauth2: ['communication_preferences.read_write'] },
-        { oauth2: ['communication_preferences.read'] },
-      ],
+      security: [{ oauth2: ['communication_preferences.read'] }],
     }),
     validator(
       'param',
@@ -365,10 +381,14 @@ export const communicationPreferencesHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
+              v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+              ),
             ),
             v.metadata({ examples: [null] }),
           ),
@@ -377,12 +397,16 @@ export const communicationPreferencesHandler = new Hono()
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             'false',
           ),
-          v.metadata({ examples: [null] }),
+          v.metadata({ examples: [null], default: false }),
         ),
       }),
     ),
@@ -408,10 +432,7 @@ export const communicationPreferencesHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [
-        { oauth2: ['communication_preferences.read_write'] },
-        { oauth2: ['communication_preferences.write'] },
-      ],
+      security: [{ oauth2: ['communication_preferences.write'] }],
     }),
     validator(
       'param',
@@ -425,10 +446,14 @@ export const communicationPreferencesHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
+              v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+              ),
             ),
             v.metadata({ examples: [null] }),
           ),
@@ -437,12 +462,16 @@ export const communicationPreferencesHandler = new Hono()
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             'false',
           ),
-          v.metadata({ examples: [null] }),
+          v.metadata({ examples: [null], default: false }),
         ),
       }),
     ),

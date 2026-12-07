@@ -79,6 +79,10 @@ export const GetTxStatusOutSchema = v.object({
 
 export type GetTxStatusOutSchema = v.InferOutput<typeof GetTxStatusOutSchema>
 
+export const IdentityTypeSchema = v.picklist(['CLASSICAL', 'PQ'])
+
+export type IdentityTypeSchema = v.InferOutput<typeof IdentityTypeSchema>
+
 export const JavascriptSchema = v.string()
 
 export type JavascriptSchema = v.InferOutput<typeof JavascriptSchema>

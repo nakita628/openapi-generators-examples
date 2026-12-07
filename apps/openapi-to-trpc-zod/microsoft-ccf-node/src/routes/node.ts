@@ -15,6 +15,7 @@ import {
   GetStateOutSchema,
   GetTxStatusOutSchema,
   GetVersionOutSchema,
+  IdentityTypeSchema,
   JWTRefreshMetricsSchema,
   JavaScriptMetricsSchema,
   JsonSchema,
@@ -168,7 +169,12 @@ export const nodeRouter = t.router({
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
   getNodeReceiptCose: t.procedure
-    .input(z.object({ transaction_id: TransactionIdSchema }))
+    .input(
+      z.object({
+        transaction_id: TransactionIdSchema,
+        identity_type: IdentityTypeSchema.exactOptional(),
+      }),
+    )
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),

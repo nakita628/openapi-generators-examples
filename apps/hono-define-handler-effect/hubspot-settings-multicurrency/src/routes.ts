@@ -1805,7 +1805,6 @@ export const Oauth2SecurityScheme = {
       authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
       scopes: {
-        'cpq.quotes.read': '',
         'cpq.quotes.write': '',
         'crm.objects.quotes.read': '',
         'crm.objects.quotes.write': '',
@@ -1815,7 +1814,6 @@ export const Oauth2SecurityScheme = {
     },
   },
   'x-hubspot-app-availability': {
-    'cpq.quotes.read': { portal: ['public'], user: ['public'], developer: false },
     'cpq.quotes.write': { portal: ['public'], user: ['public'], developer: false },
     'crm.objects.quotes.read': {
       portal: ['public', 'private'],
@@ -1823,7 +1821,11 @@ export const Oauth2SecurityScheme = {
       developer: false,
     },
     'crm.objects.quotes.write': { portal: ['public', 'private'], developer: false },
-    'settings.currencies.read': { portal: ['public', 'private'], developer: false },
+    'settings.currencies.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
     'settings.currencies.write': { portal: ['public', 'private'], developer: false },
   },
 }

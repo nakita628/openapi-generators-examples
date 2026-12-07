@@ -115,7 +115,7 @@ export const principalRolesRouter = t.router({
           .regex(/^(?!\s*[sS][yY][sS][tT][eE][mM]\$).*$/)
           .min(1)
           .max(256),
-        catalogRole: CatalogRoleSchema.exactOptional(),
+        catalogRole: CatalogRoleSchema,
       }),
     )
     .mutation(() => {

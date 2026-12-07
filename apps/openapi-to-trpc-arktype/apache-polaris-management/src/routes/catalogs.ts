@@ -47,7 +47,11 @@ export const catalogsRouter = t.router({
         'currentEntityVersion?': type('number.integer').describe(
           'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
         ),
-        'properties?': type({ '[string]': 'string' }),
+        'properties?': type(type({ '[string]': 'string' }))
+          .or('null')
+          .describe(
+            'If omitted or null, the catalog properties remain unchanged. Otherwise this map replaces the current catalog properties, so an empty map clears them.',
+          ),
         'storageConfigInfo?': StorageConfigInfoSchema,
       }),
     )
@@ -87,7 +91,7 @@ export const catalogsRouter = t.router({
           .and(/^(?!\s*[sS][yY][sS][tT][eE][mM]\$).*$/)
           .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
           .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters')),
-        'catalogRole?': CatalogRoleSchema,
+        catalogRole: CatalogRoleSchema,
       }),
     )
     .output(CatalogRoleSchema)
@@ -193,7 +197,7 @@ export const catalogsRouter = t.router({
           .and(/^(?!\s*[sS][yY][sS][tT][eE][mM]\$).*$/)
           .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
           .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters')),
-        'grant?': GrantResourceSchema,
+        grant: GrantResourceSchema,
       }),
     )
     .mutation(() => {
@@ -211,7 +215,7 @@ export const catalogsRouter = t.router({
           .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
           .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters')),
         'cascade?': 'boolean',
-        'grant?': GrantResourceSchema,
+        grant: GrantResourceSchema,
       }),
     )
     .mutation(() => {

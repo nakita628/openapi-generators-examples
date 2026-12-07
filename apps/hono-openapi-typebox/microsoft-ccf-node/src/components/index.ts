@@ -107,7 +107,7 @@ export const Uint64Schema = Type.Integer({
 export type Uint64 = Static<typeof Uint64Schema>
 
 export const ConfigurationNodeInfoSchema = Type.Object(
-  { address: StringSchema },
+  { address: StringSchema, tls_address: Type.Optional(StringSchema) },
   { ref: 'Configuration__NodeInfo' },
 )
 
@@ -316,6 +316,15 @@ export const GetNetworkInfoOutSchema = Type.Object(
 
 export type GetNetworkInfoOut = Static<typeof GetNetworkInfoOutSchema>
 
+export const NodeInfoNetworkV2NodeToNodeInterfaceSchema = Type.Object(
+  { bind_address: StringSchema, published_address: Type.Optional(StringSchema) },
+  { ref: 'NodeInfoNetwork_v2__NodeToNodeInterface' },
+)
+
+export type NodeInfoNetworkV2NodeToNodeInterface = Static<
+  typeof NodeInfoNetworkV2NodeToNodeInterfaceSchema
+>
+
 export const StringArraySchema = Type.Array(StringSchema, { ref: 'string_array' })
 
 export type StringArray = Static<typeof StringArraySchema>
@@ -424,6 +433,7 @@ export const GetNodeNodeInfoSchema = Type.Object(
     last_written: Uint64Schema,
     node_data: JsonSchema,
     node_id: NodeIdSchema,
+    node_to_node_tls_interface: Type.Optional(NodeInfoNetworkV2NodeToNodeInterfaceSchema),
     primary: BooleanSchema,
     rpc_interfaces: StringToNodeInfoNetworkV2NetInterfaceSchema,
     status: NodeStatusSchema,
@@ -533,6 +543,12 @@ export const GetVersionOutSchema = Type.Object(
 )
 
 export type GetVersionOut = Static<typeof GetVersionOutSchema>
+
+export const IdentityTypeSchema = Type.Union([Type.Literal('CLASSICAL'), Type.Literal('PQ')], {
+  ref: 'IdentityType',
+})
+
+export type IdentityType = Static<typeof IdentityTypeSchema>
 
 export const JWTRefreshMetricsSchema = Type.Object(
   { attempts: Uint64Schema, failures: Uint64Schema, successes: Uint64Schema },

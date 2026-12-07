@@ -37,10 +37,7 @@ export const communicationPreferencesHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [
-        { oauth2: ['communication_preferences.read_write'] },
-        { oauth2: ['communication_preferences.read'] },
-      ],
+      security: [{ oauth2: ['communication_preferences.read'] }],
     }),
     validator(
       'query',
@@ -229,10 +226,7 @@ export const communicationPreferencesHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [
-        { oauth2: ['communication_preferences.read_write'] },
-        { oauth2: ['communication_preferences.read'] },
-      ],
+      security: [{ oauth2: ['communication_preferences.read'] }],
     }),
     validator('param', z.object({ subscriberIdString: z.string().meta({ examples: [null] }) })),
     validator(
@@ -267,10 +261,7 @@ export const communicationPreferencesHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [
-        { oauth2: ['communication_preferences.read_write'] },
-        { oauth2: ['communication_preferences.write'] },
-      ],
+      security: [{ oauth2: ['communication_preferences.write'] }],
     }),
     validator('param', z.object({ subscriberIdString: z.string().meta({ examples: [null] }) })),
     validator('json', PartialPublicStatusRequestSchema),
@@ -297,10 +288,7 @@ export const communicationPreferencesHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [
-        { oauth2: ['communication_preferences.read_write'] },
-        { oauth2: ['communication_preferences.read'] },
-      ],
+      security: [{ oauth2: ['communication_preferences.read'] }],
     }),
     validator('param', z.object({ subscriberIdString: z.string().meta({ examples: [null] }) })),
     validator(
@@ -341,10 +329,7 @@ export const communicationPreferencesHandler = new Hono()
         },
         default: ErrorResponse,
       },
-      security: [
-        { oauth2: ['communication_preferences.read_write'] },
-        { oauth2: ['communication_preferences.write'] },
-      ],
+      security: [{ oauth2: ['communication_preferences.write'] }],
     }),
     validator('param', z.object({ subscriberIdString: z.string().meta({ examples: [null] }) })),
     validator(

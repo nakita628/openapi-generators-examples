@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { sValidator } from '@hono/standard-validator'
 import * as v from 'valibot'
-import { JavascriptAppCaseSchema, TransactionIdSchema } from '../components'
+import { IdentityTypeSchema, JavascriptAppCaseSchema, TransactionIdSchema } from '../components'
 
 export const govHandler = new Hono()
   .get(
@@ -18,8 +18,12 @@ export const govHandler = new Hono()
         view_history: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         view_history_since: v.optional(
@@ -161,6 +165,7 @@ export const govHandler = new Hono()
       v.object({
         'api-version': v.optional(v.string(), 'latest'),
         transaction_id: TransactionIdSchema,
+        identity_type: v.optional(IdentityTypeSchema),
       }),
     ),
     (c) => { throw new Error('Not implemented') },

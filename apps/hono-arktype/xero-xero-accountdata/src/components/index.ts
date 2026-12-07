@@ -233,7 +233,7 @@ export const GatewayProblemSchema = type({
   'Instance?': type('string').describe(
     'The correlation ID of the request, also returned in the `Xero-Correlation-Id` header.',
   ),
-  'Extensions?': 'unknown',
+  'Extensions?': type({}),
 }).describe(
   'Error body produced by the Xero API gateway (authentication, authorisation and tenant checks). Note the PascalCase property names.',
 )

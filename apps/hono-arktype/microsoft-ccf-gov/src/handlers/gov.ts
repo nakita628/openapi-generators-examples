@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { sValidator } from '@hono/standard-validator'
 import { type } from 'arktype'
-import { JavascriptAppCaseSchema, TransactionIdSchema } from '../components'
+import { IdentityTypeSchema, JavascriptAppCaseSchema, TransactionIdSchema } from '../components'
 
 export const govHandler = new Hono()
   .get('/gov/api', sValidator('query', type({ 'api-version?': 'string' })), (c) => { throw new Error('Not implemented') })
@@ -122,7 +122,14 @@ export const govHandler = new Hono()
   )
   .get(
     '/gov/receipt/cose',
-    sValidator('query', type({ 'api-version?': 'string', transaction_id: TransactionIdSchema })),
+    sValidator(
+      'query',
+      type({
+        'api-version?': 'string',
+        transaction_id: TransactionIdSchema,
+        'identity_type?': IdentityTypeSchema,
+      }),
+    ),
     (c) => { throw new Error('Not implemented') },
   )
   .get(

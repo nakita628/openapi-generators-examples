@@ -165,7 +165,7 @@ export const putPrincipalsPrincipalNamePrincipalRoles = os
         .and(/^(?!\s*[sS][yY][sS][tT][eE][mM]\$).*$/)
         .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
         .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters')),
-      'principalRole?': PrincipalRoleSchema,
+      principalRole: PrincipalRoleSchema,
     }),
   )
   .handler(async ({ input }) => { throw new Error('Not implemented') })

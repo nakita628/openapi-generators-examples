@@ -546,7 +546,12 @@ export const UpdateCatalogRequestSchema = v.pipe(
             'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
           ),
         ),
-        properties: v.record(v.string(), v.string()),
+        properties: v.pipe(
+          v.nullable(v.record(v.string(), v.string())),
+          v.description(
+            'If omitted or null, the catalog properties remain unchanged. Otherwise this map replaces the current catalog properties, so an empty map clears them.',
+          ),
+        ),
         storageConfigInfo: StorageConfigInfoSchema,
       }),
     ),
@@ -640,17 +645,17 @@ export const PrincipalWithCredentialsSchema = v.pipe(
 export type PrincipalWithCredentials = v.InferOutput<typeof PrincipalWithCredentialsSchema>
 
 export const CreatePrincipalRequestSchema = v.pipe(
-  v.partial(
-    v.object({
-      principal: PrincipalSchema,
-      credentialRotationRequired: v.pipe(
+  v.object({
+    principal: PrincipalSchema,
+    credentialRotationRequired: v.optional(
+      v.pipe(
         v.boolean(),
         v.description(
           'If true, the initial credentials can only be used to call rotateCredentials',
         ),
       ),
-    }),
-  ),
+    ),
+  }),
   v.metadata({ ref: 'CreatePrincipalRequest' }),
 )
 
@@ -760,14 +765,14 @@ export const PrincipalRolesSchema = v.pipe(
 export type PrincipalRoles = v.InferOutput<typeof PrincipalRolesSchema>
 
 export const GrantPrincipalRoleRequestSchema = v.pipe(
-  v.partial(v.object({ principalRole: PrincipalRoleSchema })),
+  v.object({ principalRole: PrincipalRoleSchema }),
   v.metadata({ ref: 'GrantPrincipalRoleRequest' }),
 )
 
 export type GrantPrincipalRoleRequest = v.InferOutput<typeof GrantPrincipalRoleRequestSchema>
 
 export const CreatePrincipalRoleRequestSchema = v.pipe(
-  v.partial(v.object({ principalRole: PrincipalRoleSchema })),
+  v.object({ principalRole: PrincipalRoleSchema }),
   v.metadata({ ref: 'CreatePrincipalRoleRequest' }),
 )
 
@@ -851,14 +856,14 @@ export const CatalogRolesSchema = v.pipe(
 export type CatalogRoles = v.InferOutput<typeof CatalogRolesSchema>
 
 export const GrantCatalogRoleRequestSchema = v.pipe(
-  v.partial(v.object({ catalogRole: CatalogRoleSchema })),
+  v.object({ catalogRole: CatalogRoleSchema }),
   v.metadata({ ref: 'GrantCatalogRoleRequest' }),
 )
 
 export type GrantCatalogRoleRequest = v.InferOutput<typeof GrantCatalogRoleRequestSchema>
 
 export const CreateCatalogRoleRequestSchema = v.pipe(
-  v.partial(v.object({ catalogRole: CatalogRoleSchema })),
+  v.object({ catalogRole: CatalogRoleSchema }),
   v.metadata({ ref: 'CreateCatalogRoleRequest' }),
 )
 
@@ -1118,14 +1123,14 @@ export const GrantResourceSchema = v.pipe(
 export type GrantResource = v.InferOutput<typeof GrantResourceSchema>
 
 export const AddGrantRequestSchema = v.pipe(
-  v.partial(v.object({ grant: GrantResourceSchema })),
+  v.object({ grant: GrantResourceSchema }),
   v.metadata({ ref: 'AddGrantRequest' }),
 )
 
 export type AddGrantRequest = v.InferOutput<typeof AddGrantRequestSchema>
 
 export const RevokeGrantRequestSchema = v.pipe(
-  v.partial(v.object({ grant: GrantResourceSchema })),
+  v.object({ grant: GrantResourceSchema }),
   v.metadata({ ref: 'RevokeGrantRequest' }),
 )
 

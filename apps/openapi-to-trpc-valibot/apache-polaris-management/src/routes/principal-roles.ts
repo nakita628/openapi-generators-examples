@@ -123,7 +123,7 @@ export const principalRolesRouter = t.router({
           v.minCodePoints(1),
           v.maxCodePoints(256),
         ),
-        catalogRole: v.optional(CatalogRoleSchema),
+        catalogRole: CatalogRoleSchema,
       }),
     )
     .mutation(() => {

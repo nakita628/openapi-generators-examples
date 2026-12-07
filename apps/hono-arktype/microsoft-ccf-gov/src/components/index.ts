@@ -70,6 +70,10 @@ export const GetTxStatusOutSchema = type({
 
 export type GetTxStatusOut = typeof GetTxStatusOutSchema.infer
 
+export const IdentityTypeSchema = type("'CLASSICAL' | 'PQ'")
+
+export type IdentityType = typeof IdentityTypeSchema.infer
+
 export const JavascriptSchema = type('string')
 
 export type Javascript = typeof JavascriptSchema.infer

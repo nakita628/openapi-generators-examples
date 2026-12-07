@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { sValidator } from '@hono/standard-validator'
 import * as z from 'zod'
-import { JavascriptAppCaseSchema, TransactionIdSchema } from '../components'
+import { IdentityTypeSchema, JavascriptAppCaseSchema, TransactionIdSchema } from '../components'
 
 export const govHandler = new Hono()
   .get(
@@ -145,6 +145,7 @@ export const govHandler = new Hono()
       z.object({
         'api-version': z.string().default('latest').exactOptional(),
         transaction_id: TransactionIdSchema,
+        identity_type: IdentityTypeSchema.exactOptional(),
       }),
     ),
     (c) => { throw new Error('Not implemented') },

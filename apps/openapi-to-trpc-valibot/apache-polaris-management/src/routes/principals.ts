@@ -142,7 +142,7 @@ export const principalsRouter = t.router({
           v.minCodePoints(1),
           v.maxCodePoints(256),
         ),
-        principalRole: v.optional(PrincipalRoleSchema),
+        principalRole: PrincipalRoleSchema,
       }),
     )
     .mutation(() => {

@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { sValidator } from '@hono/standard-validator'
 import { Effect, Schema, SchemaTransformation } from 'effect'
-import { JavascriptAppCaseSchema, TransactionIdSchema } from '../components'
+import { IdentityTypeSchema, JavascriptAppCaseSchema, TransactionIdSchema } from '../components'
 
 export const govHandler = new Hono()
   .get(
@@ -312,6 +312,7 @@ export const govHandler = new Hono()
             Schema.withDecodingDefaultType(Effect.succeed('latest')),
           ),
           transaction_id: TransactionIdSchema,
+          identity_type: Schema.optionalKey(IdentityTypeSchema),
         }),
       ),
     ),

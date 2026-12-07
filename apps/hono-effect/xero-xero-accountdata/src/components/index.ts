@@ -324,7 +324,7 @@ export const GatewayProblemSchema = Schema.Struct({
         'The correlation ID of the request, also returned in the `Xero-Correlation-Id` header.',
     }),
   ),
-  Extensions: Schema.optionalKey(Schema.Unknown),
+  Extensions: Schema.optionalKey(Schema.Record(Schema.String, Schema.Unknown)),
 }).annotate({
   description:
     'Error body produced by the Xero API gateway (authentication, authorisation and tenant checks). Note the PascalCase property names.',

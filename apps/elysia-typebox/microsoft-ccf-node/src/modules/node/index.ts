@@ -35,6 +35,7 @@ import {
   NodeIdToUint64Schema,
   NodeInfoNetworkV2NetInterfaceSchema,
   NodeInfoNetworkV2NetInterfaceRedirectionsSchema,
+  NodeInfoNetworkV2NodeToNodeInterfaceSchema,
   NodeMetricsSchema,
   NodeStatusSchema,
   OperatorFeatureSchema,
@@ -109,6 +110,7 @@ export const node = new Elysia()
     NodeIdToUint64: NodeIdToUint64Schema,
     NodeInfoNetworkV2NetInterface: NodeInfoNetworkV2NetInterfaceSchema,
     NodeInfoNetworkV2NetInterfaceRedirections: NodeInfoNetworkV2NetInterfaceRedirectionsSchema,
+    NodeInfoNetworkV2NodeToNodeInterface: NodeInfoNetworkV2NodeToNodeInterfaceSchema,
     NodeMetrics: NodeMetricsSchema,
     NodeStatus: NodeStatusSchema,
     OperatorFeature: OperatorFeatureSchema,
@@ -336,7 +338,7 @@ export const node = new Elysia()
       tags: [],
       summary: 'COSE receipt for a transaction',
       description:
-        'A COSE Sign1 envelope containing a signed statement from the service over a transaction entry in the ledger, with a Merkle proof in the unprotected header. See https://datatracker.ietf.org/doc/draft-ietf-scitt-receipts-ccf-profile/ for a complete description.',
+        'A COSE Sign1 envelope containing a signed statement from the service over a transaction entry in the ledger, with a Merkle proof in the unprotected header. See https://datatracker.ietf.org/doc/draft-ietf-scitt-receipts-ccf-profile/ for a complete description. The statement is signed by the CLASSICAL service identity, or by the PQ service identity if identity_type is PQ, in which case only transactions signed by a service with a PQ identity have a receipt.',
       operationId: 'GetNodeReceiptCose',
     },
   })

@@ -45,7 +45,7 @@ export const styleHandler = new Hono()
         z: v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -56,7 +56,7 @@ export const styleHandler = new Hono()
         x: v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -67,7 +67,7 @@ export const styleHandler = new Hono()
         y: v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),

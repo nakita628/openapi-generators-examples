@@ -83,6 +83,10 @@ export const GetTxStatusOutSchema = Schema.Struct({
 
 export type GetTxStatusOutSchema = Schema.Schema.Type<typeof GetTxStatusOutSchema>
 
+export const IdentityTypeSchema = Schema.Literals(['CLASSICAL', 'PQ'])
+
+export type IdentityTypeSchema = Schema.Schema.Type<typeof IdentityTypeSchema>
+
 export const JavascriptSchema = Schema.String
 
 export type JavascriptSchema = Schema.Schema.Type<typeof JavascriptSchema>

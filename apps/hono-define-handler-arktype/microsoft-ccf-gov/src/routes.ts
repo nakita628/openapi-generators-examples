@@ -71,6 +71,10 @@ export const GetTxStatusOutSchema = type({
 
 export type GetTxStatusOut = typeof GetTxStatusOutSchema.infer
 
+export const IdentityTypeSchema = type("'CLASSICAL' | 'PQ'")
+
+export type IdentityType = typeof IdentityTypeSchema.infer
+
 export const JavascriptSchema = type('string')
 
 export type Javascript = typeof JavascriptSchema.infer
@@ -508,9 +512,11 @@ export const getGovReceiptHandler = defineHandler({
 
 export const getGovReceiptCoseHandler = defineHandler({
   query: {
-    '~standard': type({ 'api-version?': 'string', transaction_id: TransactionIdSchema })[
-      '~standard'
-    ],
+    '~standard': type({
+      'api-version?': 'string',
+      transaction_id: TransactionIdSchema,
+      'identity_type?': IdentityTypeSchema,
+    })['~standard'],
   },
 })
 

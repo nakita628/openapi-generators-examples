@@ -15,17 +15,20 @@ export const RenderingSettingsSchema = Type.Object(
   {
     max_static_height: Type.Integer({
       minimum: 0,
+      maximum: 2147483647,
       description: 'Largest height of a static image in pixels, before the pixel ratio.',
     }),
     max_static_width: Type.Integer({
       minimum: 0,
+      maximum: 2147483647,
       description: 'Largest width of a static image in pixels, before the pixel ratio.',
     }),
-    pixel_ratios: Type.Array(Type.Integer({ minimum: 0 }), {
+    pixel_ratios: Type.Array(Type.Integer({ minimum: 0, maximum: 2147483647 }), {
       description: 'The `@{n}x` pixel ratios rendered tiles and static images are served at.',
     }),
     tile_size: Type.Integer({
       minimum: 0,
+      maximum: 2147483647,
       description: 'Width and height of a rendered XYZ tile in pixels, before the pixel ratio.',
     }),
   },
@@ -53,7 +56,11 @@ export const CatalogSchema = Type.Object(
           end: Type.Integer({ minimum: 0, description: 'Last Unicode codepoint available.' }),
           family: Type.String({ description: 'Font family name (e.g., "Arial").' }),
           format: Type.Optional(Type.Union([FontFormatSchema, Type.Null()])),
-          glyphs: Type.Integer({ minimum: 0, description: 'Total number of glyphs in this font.' }),
+          glyphs: Type.Integer({
+            minimum: 0,
+            maximum: 2147483647,
+            description: 'Total number of glyphs in this font.',
+          }),
           last_modified_at: Type.Optional(
             Type.Union([
               Type.String({
@@ -137,6 +144,7 @@ export const CatalogSchema = Type.Object(
             Type.Union([
               Type.Integer({
                 minimum: 0,
+                maximum: 2147483647,
                 description: 'Number of layers declared in the style JSON.',
               }),
               Type.Null(),
@@ -194,6 +202,7 @@ export const CatalogSchema = Type.Object(
             Type.Union([
               Type.Integer({
                 minimum: 0,
+                maximum: 2147483647,
                 description: 'Number of vector layers declared by this source.',
               }),
               Type.Null(),
@@ -355,23 +364,48 @@ export const StaticOverlayPropertiesSchema = Type.Object(
         Type.Null(),
       ]),
     ),
-    'circle-opacity': Type.Optional(Type.Union([Type.Number(), Type.Null()])),
+    'circle-opacity': Type.Optional(
+      Type.Union([
+        Type.Number({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 }),
+        Type.Null(),
+      ]),
+    ),
     'circle-radius': Type.Optional(
       Type.Union([
-        Type.Number({ description: 'Radius in pixels at the rendered scale.', examples: [8] }),
+        Type.Number({
+          minimum: -3.4028234663852886e38,
+          maximum: 3.4028234663852886e38,
+          description: 'Radius in pixels at the rendered scale.',
+          examples: [8],
+        }),
         Type.Null(),
       ]),
     ),
     'circle-stroke-color': Type.Optional(Type.Union([Type.String(), Type.Null()])),
-    'circle-stroke-opacity': Type.Optional(Type.Union([Type.Number(), Type.Null()])),
-    'circle-stroke-width': Type.Optional(Type.Union([Type.Number(), Type.Null()])),
+    'circle-stroke-opacity': Type.Optional(
+      Type.Union([
+        Type.Number({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 }),
+        Type.Null(),
+      ]),
+    ),
+    'circle-stroke-width': Type.Optional(
+      Type.Union([
+        Type.Number({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 }),
+        Type.Null(),
+      ]),
+    ),
     'fill-color': Type.Optional(
       Type.Union([
         Type.String({ description: 'CSS color for `Polygon` fills.', examples: ['#95BEFA'] }),
         Type.Null(),
       ]),
     ),
-    'fill-opacity': Type.Optional(Type.Union([Type.Number(), Type.Null()])),
+    'fill-opacity': Type.Optional(
+      Type.Union([
+        Type.Number({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 }),
+        Type.Null(),
+      ]),
+    ),
     'fill-outline-color': Type.Optional(Type.Union([Type.String(), Type.Null()])),
     'line-cap': Type.Optional(
       Type.Union([
@@ -394,10 +428,20 @@ export const StaticOverlayPropertiesSchema = Type.Object(
         Type.Null(),
       ]),
     ),
-    'line-opacity': Type.Optional(Type.Union([Type.Number(), Type.Null()])),
+    'line-opacity': Type.Optional(
+      Type.Union([
+        Type.Number({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 }),
+        Type.Null(),
+      ]),
+    ),
     'line-width': Type.Optional(
       Type.Union([
-        Type.Number({ description: 'Line width in pixels at the rendered scale.', examples: [2] }),
+        Type.Number({
+          minimum: -3.4028234663852886e38,
+          maximum: 3.4028234663852886e38,
+          description: 'Line width in pixels at the rendered scale.',
+          examples: [2],
+        }),
         Type.Null(),
       ]),
     ),
@@ -473,8 +517,8 @@ export const TileMatrixSchema = Type.Object(
     matrixWidth: Type.Integer({ minimum: 0 }),
     pointOfOrigin: Type.Array(Type.Number()),
     scaleDenominator: Type.Number(),
-    tileHeight: Type.Integer({ minimum: 0 }),
-    tileWidth: Type.Integer({ minimum: 0 }),
+    tileHeight: Type.Integer({ minimum: 0, maximum: 2147483647 }),
+    tileWidth: Type.Integer({ minimum: 0, maximum: 2147483647 }),
   },
   { ref: 'TileMatrix', description: 'One zoom level of a tile matrix set.' },
 )
@@ -483,10 +527,10 @@ export type TileMatrix = Static<typeof TileMatrixSchema>
 
 export const TileMatrixLimitsSchema = Type.Object(
   {
-    maxTileCol: Type.Integer({ minimum: 0 }),
-    maxTileRow: Type.Integer({ minimum: 0 }),
-    minTileCol: Type.Integer({ minimum: 0 }),
-    minTileRow: Type.Integer({ minimum: 0 }),
+    maxTileCol: Type.Integer({ minimum: 0, maximum: 2147483647 }),
+    maxTileRow: Type.Integer({ minimum: 0, maximum: 2147483647 }),
+    minTileCol: Type.Integer({ minimum: 0, maximum: 2147483647 }),
+    minTileRow: Type.Integer({ minimum: 0, maximum: 2147483647 }),
     tileMatrix: Type.String(),
   },
   { ref: 'TileMatrixLimits', description: 'The tiles of one zoom that hold data.' },

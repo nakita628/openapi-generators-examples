@@ -7,6 +7,7 @@ import {
   EncryptedRecoveryShareSchema,
   GetCommitOutSchema,
   GetTxStatusOutSchema,
+  IdentityTypeSchema,
   JavascriptSchema,
   JavascriptAppSchema,
   JavascriptAppCaseSchema,
@@ -452,7 +453,7 @@ export const govHandler = new Hono()
     '/gov/receipt/cose',
     describeRoute({
       description:
-        'A COSE Sign1 envelope containing a signed statement from the service over a transaction entry in the ledger, with a Merkle proof in the unprotected header. See https://datatracker.ietf.org/doc/draft-ietf-scitt-receipts-ccf-profile/ for a complete description.',
+        'A COSE Sign1 envelope containing a signed statement from the service over a transaction entry in the ledger, with a Merkle proof in the unprotected header. See https://datatracker.ietf.org/doc/draft-ietf-scitt-receipts-ccf-profile/ for a complete description. The statement is signed by the CLASSICAL service identity, or by the PQ service identity if identity_type is PQ, in which case only transactions signed by a service with a PQ identity have a receipt.',
       operationId: 'GetGovReceiptCose',
       responses: {
         '200': {
@@ -474,6 +475,7 @@ export const govHandler = new Hono()
         Type.Object({
           'api-version': Type.Optional(Type.String({ default: 'latest' })),
           transaction_id: TransactionIdSchema,
+          identity_type: Type.Optional(IdentityTypeSchema),
         }),
       ),
     ),

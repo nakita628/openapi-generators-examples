@@ -270,7 +270,11 @@ export const UpdateCatalogRequestSchema = type({
   'currentEntityVersion?': type('number.integer').describe(
     'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
   ),
-  'properties?': type({ '[string]': 'string' }),
+  'properties?': type(type({ '[string]': 'string' }))
+    .or('null')
+    .describe(
+      'If omitted or null, the catalog properties remain unchanged. Otherwise this map replaces the current catalog properties, so an empty map clears them.',
+    ),
   'storageConfigInfo?': StorageConfigInfoSchema,
 })
   .describe(
@@ -330,7 +334,7 @@ export const PrincipalWithCredentialsSchema = type({
 export type PrincipalWithCredentials = typeof PrincipalWithCredentialsSchema.infer
 
 export const CreatePrincipalRequestSchema = type({
-  'principal?': PrincipalSchema,
+  principal: PrincipalSchema,
   'credentialRotationRequired?': type('boolean').describe(
     'If true, the initial credentials can only be used to call rotateCredentials',
   ),
@@ -398,13 +402,13 @@ export const PrincipalRolesSchema = type({ roles: type(PrincipalRoleSchema).arra
 export type PrincipalRoles = typeof PrincipalRolesSchema.infer
 
 export const GrantPrincipalRoleRequestSchema = type({
-  'principalRole?': PrincipalRoleSchema,
+  principalRole: PrincipalRoleSchema,
 }).configure({ ref: 'GrantPrincipalRoleRequest' })
 
 export type GrantPrincipalRoleRequest = typeof GrantPrincipalRoleRequestSchema.infer
 
 export const CreatePrincipalRoleRequestSchema = type({
-  'principalRole?': PrincipalRoleSchema,
+  principalRole: PrincipalRoleSchema,
 }).configure({ ref: 'CreatePrincipalRoleRequest' })
 
 export type CreatePrincipalRoleRequest = typeof CreatePrincipalRoleRequestSchema.infer
@@ -454,15 +458,15 @@ export const CatalogRolesSchema = type({
 
 export type CatalogRoles = typeof CatalogRolesSchema.infer
 
-export const GrantCatalogRoleRequestSchema = type({ 'catalogRole?': CatalogRoleSchema }).configure({
+export const GrantCatalogRoleRequestSchema = type({ catalogRole: CatalogRoleSchema }).configure({
   ref: 'GrantCatalogRoleRequest',
 })
 
 export type GrantCatalogRoleRequest = typeof GrantCatalogRoleRequestSchema.infer
 
-export const CreateCatalogRoleRequestSchema = type({ 'catalogRole?': CatalogRoleSchema }).configure(
-  { ref: 'CreateCatalogRoleRequest' },
-)
+export const CreateCatalogRoleRequestSchema = type({ catalogRole: CatalogRoleSchema }).configure({
+  ref: 'CreateCatalogRoleRequest',
+})
 
 export type CreateCatalogRoleRequest = typeof CreateCatalogRoleRequestSchema.infer
 
@@ -678,13 +682,13 @@ export const GrantResourceSchema = type({
 
 export type GrantResource = typeof GrantResourceSchema.infer
 
-export const AddGrantRequestSchema = type({ 'grant?': GrantResourceSchema }).configure({
+export const AddGrantRequestSchema = type({ grant: GrantResourceSchema }).configure({
   ref: 'AddGrantRequest',
 })
 
 export type AddGrantRequest = typeof AddGrantRequestSchema.infer
 
-export const RevokeGrantRequestSchema = type({ 'grant?': GrantResourceSchema }).configure({
+export const RevokeGrantRequestSchema = type({ grant: GrantResourceSchema }).configure({
   ref: 'RevokeGrantRequest',
 })
 

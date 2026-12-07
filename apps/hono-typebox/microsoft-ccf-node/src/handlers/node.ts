@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { tbValidator } from '@hono/typebox-validator'
 import { Type, Codec } from 'typebox'
-import { TransactionIdSchema, StringSchema } from '../components'
+import { IdentityTypeSchema, TransactionIdSchema, StringSchema } from '../components'
 
 export const nodeHandler = new Hono()
   .get('/node/api', (c) => { throw new Error('Not implemented') })
@@ -187,7 +187,13 @@ export const nodeHandler = new Hono()
   )
   .get(
     '/node/receipt/cose',
-    tbValidator('query', Type.Object({ transaction_id: TransactionIdSchema })),
+    tbValidator(
+      'query',
+      Type.Object({
+        transaction_id: TransactionIdSchema,
+        identity_type: Type.Optional(IdentityTypeSchema),
+      }),
+    ),
     (c) => { throw new Error('Not implemented') },
   )
   .get('/node/self_signed_certificate', (c) => { throw new Error('Not implemented') })

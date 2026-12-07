@@ -374,7 +374,15 @@ export const UpdateCatalogRequestSchema = Type.Object(
           'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
       }),
     ),
-    properties: Type.Optional(Type.Record(Type.String(), Type.String())),
+    properties: Type.Optional(
+      Type.Union([
+        Type.Record(Type.String(), Type.String(), {
+          description:
+            'If omitted or null, the catalog properties remain unchanged. Otherwise this map replaces the current catalog properties, so an empty map clears them.',
+        }),
+        Type.Null(),
+      ]),
+    ),
     storageConfigInfo: Type.Optional(StorageConfigInfoSchema),
   },
   {
@@ -436,7 +444,7 @@ export const PrincipalWithCredentialsSchema = Type.Object(
 export type PrincipalWithCredentials = Static<typeof PrincipalWithCredentialsSchema>
 
 export const CreatePrincipalRequestSchema = Type.Object({
-  principal: Type.Optional(PrincipalSchema),
+  principal: PrincipalSchema,
   credentialRotationRequired: Type.Optional(
     Type.Boolean({
       description: 'If true, the initial credentials can only be used to call rotateCredentials',
@@ -507,15 +515,11 @@ export const PrincipalRolesSchema = Type.Object({ roles: Type.Array(PrincipalRol
 
 export type PrincipalRoles = Static<typeof PrincipalRolesSchema>
 
-export const GrantPrincipalRoleRequestSchema = Type.Object({
-  principalRole: Type.Optional(PrincipalRoleSchema),
-})
+export const GrantPrincipalRoleRequestSchema = Type.Object({ principalRole: PrincipalRoleSchema })
 
 export type GrantPrincipalRoleRequest = Static<typeof GrantPrincipalRoleRequestSchema>
 
-export const CreatePrincipalRoleRequestSchema = Type.Object({
-  principalRole: Type.Optional(PrincipalRoleSchema),
-})
+export const CreatePrincipalRoleRequestSchema = Type.Object({ principalRole: PrincipalRoleSchema })
 
 export type CreatePrincipalRoleRequest = Static<typeof CreatePrincipalRoleRequestSchema>
 
@@ -558,15 +562,11 @@ export const CatalogRolesSchema = Type.Object({
 
 export type CatalogRoles = Static<typeof CatalogRolesSchema>
 
-export const GrantCatalogRoleRequestSchema = Type.Object({
-  catalogRole: Type.Optional(CatalogRoleSchema),
-})
+export const GrantCatalogRoleRequestSchema = Type.Object({ catalogRole: CatalogRoleSchema })
 
 export type GrantCatalogRoleRequest = Static<typeof GrantCatalogRoleRequestSchema>
 
-export const CreateCatalogRoleRequestSchema = Type.Object({
-  catalogRole: Type.Optional(CatalogRoleSchema),
-})
+export const CreateCatalogRoleRequestSchema = Type.Object({ catalogRole: CatalogRoleSchema })
 
 export type CreateCatalogRoleRequest = Static<typeof CreateCatalogRoleRequestSchema>
 
@@ -804,11 +804,11 @@ export const GrantResourceSchema = Type.Object({
 
 export type GrantResource = Static<typeof GrantResourceSchema>
 
-export const AddGrantRequestSchema = Type.Object({ grant: Type.Optional(GrantResourceSchema) })
+export const AddGrantRequestSchema = Type.Object({ grant: GrantResourceSchema })
 
 export type AddGrantRequest = Static<typeof AddGrantRequestSchema>
 
-export const RevokeGrantRequestSchema = Type.Object({ grant: Type.Optional(GrantResourceSchema) })
+export const RevokeGrantRequestSchema = Type.Object({ grant: GrantResourceSchema })
 
 export type RevokeGrantRequest = Static<typeof RevokeGrantRequestSchema>
 

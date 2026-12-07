@@ -17,6 +17,7 @@ import {
   GetStateOutSchema,
   GetTxStatusOutSchema,
   GetVersionOutSchema,
+  IdentityTypeSchema,
   JWTRefreshMetricsSchema,
   JavaScriptMetricsSchema,
   NodeMetricsSchema,
@@ -566,7 +567,7 @@ export const nodeHandler = new Hono()
     '/node/receipt/cose',
     describeRoute({
       description:
-        'A COSE Sign1 envelope containing a signed statement from the service over a transaction entry in the ledger, with a Merkle proof in the unprotected header. See https://datatracker.ietf.org/doc/draft-ietf-scitt-receipts-ccf-profile/ for a complete description.',
+        'A COSE Sign1 envelope containing a signed statement from the service over a transaction entry in the ledger, with a Merkle proof in the unprotected header. See https://datatracker.ietf.org/doc/draft-ietf-scitt-receipts-ccf-profile/ for a complete description. The statement is signed by the CLASSICAL service identity, or by the PQ service identity if identity_type is PQ, in which case only transactions signed by a service with a PQ identity have a receipt.',
       operationId: 'GetNodeReceiptCose',
       responses: {
         '200': {
@@ -582,7 +583,10 @@ export const nodeHandler = new Hono()
       },
       summary: 'COSE receipt for a transaction',
     }),
-    validator('query', type({ transaction_id: TransactionIdSchema })),
+    validator(
+      'query',
+      type({ transaction_id: TransactionIdSchema, 'identity_type?': IdentityTypeSchema }),
+    ),
     (c) => { throw new Error('Not implemented') },
   )
   .get(

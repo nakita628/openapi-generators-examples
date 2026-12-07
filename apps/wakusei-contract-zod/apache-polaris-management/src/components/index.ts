@@ -416,7 +416,14 @@ export const UpdateCatalogRequestSchema = z
           'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
       })
       .exactOptional(),
-    properties: z.record(z.string(), z.string()).exactOptional(),
+    properties: z
+      .record(z.string(), z.string())
+      .nullable()
+      .meta({
+        description:
+          'If omitted or null, the catalog properties remain unchanged. Otherwise this map replaces the current catalog properties, so an empty map clears them.',
+      })
+      .exactOptional(),
     storageConfigInfo: StorageConfigInfoSchema.exactOptional(),
   })
   .meta({
@@ -484,7 +491,7 @@ export const PrincipalWithCredentialsSchema = z
 export type PrincipalWithCredentialsSchema = z.infer<typeof PrincipalWithCredentialsSchema>
 
 export const CreatePrincipalRequestSchema = z.object({
-  principal: PrincipalSchema.exactOptional(),
+  principal: PrincipalSchema,
   credentialRotationRequired: z
     .boolean()
     .meta({
@@ -569,15 +576,11 @@ export const PrincipalRolesSchema = z.object({ roles: z.array(PrincipalRoleSchem
 
 export type PrincipalRolesSchema = z.infer<typeof PrincipalRolesSchema>
 
-export const GrantPrincipalRoleRequestSchema = z.object({
-  principalRole: PrincipalRoleSchema.exactOptional(),
-})
+export const GrantPrincipalRoleRequestSchema = z.object({ principalRole: PrincipalRoleSchema })
 
 export type GrantPrincipalRoleRequestSchema = z.infer<typeof GrantPrincipalRoleRequestSchema>
 
-export const CreatePrincipalRoleRequestSchema = z.object({
-  principalRole: PrincipalRoleSchema.exactOptional(),
-})
+export const CreatePrincipalRoleRequestSchema = z.object({ principalRole: PrincipalRoleSchema })
 
 export type CreatePrincipalRoleRequestSchema = z.infer<typeof CreatePrincipalRoleRequestSchema>
 
@@ -630,15 +633,11 @@ export const CatalogRolesSchema = z.object({
 
 export type CatalogRolesSchema = z.infer<typeof CatalogRolesSchema>
 
-export const GrantCatalogRoleRequestSchema = z.object({
-  catalogRole: CatalogRoleSchema.exactOptional(),
-})
+export const GrantCatalogRoleRequestSchema = z.object({ catalogRole: CatalogRoleSchema })
 
 export type GrantCatalogRoleRequestSchema = z.infer<typeof GrantCatalogRoleRequestSchema>
 
-export const CreateCatalogRoleRequestSchema = z.object({
-  catalogRole: CatalogRoleSchema.exactOptional(),
-})
+export const CreateCatalogRoleRequestSchema = z.object({ catalogRole: CatalogRoleSchema })
 
 export type CreateCatalogRoleRequestSchema = z.infer<typeof CreateCatalogRoleRequestSchema>
 
@@ -870,11 +869,11 @@ export const GrantResourceSchema = z.object({
 
 export type GrantResourceSchema = z.infer<typeof GrantResourceSchema>
 
-export const AddGrantRequestSchema = z.object({ grant: GrantResourceSchema.exactOptional() })
+export const AddGrantRequestSchema = z.object({ grant: GrantResourceSchema })
 
 export type AddGrantRequestSchema = z.infer<typeof AddGrantRequestSchema>
 
-export const RevokeGrantRequestSchema = z.object({ grant: GrantResourceSchema.exactOptional() })
+export const RevokeGrantRequestSchema = z.object({ grant: GrantResourceSchema })
 
 export type RevokeGrantRequestSchema = z.infer<typeof RevokeGrantRequestSchema>
 

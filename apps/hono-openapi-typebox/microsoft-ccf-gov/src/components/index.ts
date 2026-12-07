@@ -126,6 +126,12 @@ export const GetTxStatusOutSchema = Type.Object(
 
 export type GetTxStatusOut = Static<typeof GetTxStatusOutSchema>
 
+export const IdentityTypeSchema = Type.Union([Type.Literal('CLASSICAL'), Type.Literal('PQ')], {
+  ref: 'IdentityType',
+})
+
+export type IdentityType = Static<typeof IdentityTypeSchema>
+
 export const JavascriptSchema = Type.String({ ref: 'Javascript' })
 
 export type Javascript = Static<typeof JavascriptSchema>

@@ -5,6 +5,7 @@ import {
   EncryptedRecoveryShareSchema,
   GetCommitOutSchema,
   GetTxStatusOutSchema,
+  IdentityTypeSchema,
   JavascriptAppCaseSchema,
   JavascriptAppSchema,
   JavascriptModulesSchema,
@@ -184,6 +185,7 @@ export const govRouter = t.router({
       v.object({
         'api-version': v.optional(v.string(), 'latest'),
         transaction_id: TransactionIdSchema,
+        identity_type: v.optional(IdentityTypeSchema),
       }),
     )
     .query(() => {

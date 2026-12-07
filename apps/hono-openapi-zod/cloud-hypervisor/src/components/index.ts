@@ -669,9 +669,14 @@ export const PlatformConfigSchema = z
     system_family: z.string().exactOptional(),
     system_sku_number: z.string().exactOptional(),
     chassis_asset_tag: z.string().exactOptional(),
-    sev_snp: z.boolean().default(false).exactOptional(),
+    sev_snp: z
+      .boolean()
+      .default(false)
+      .meta({ description: 'Set vm_type to SevSnp to enable SEV-SNP.', deprecated: true })
+      .exactOptional(),
     iommufd: z.boolean().default(true).exactOptional(),
     vfio_p2p_dma: z.boolean().default(true).exactOptional(),
+    vm_type: z.enum(['Default', 'SevSnp']).exactOptional(),
   })
   .meta({ ref: 'PlatformConfig' })
 

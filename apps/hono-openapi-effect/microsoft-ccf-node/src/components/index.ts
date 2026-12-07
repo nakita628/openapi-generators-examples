@@ -81,9 +81,10 @@ export const Uint64Schema = Schema.Number.check(
 
 export type Uint64 = Schema.Schema.Type<typeof Uint64Schema>
 
-export const ConfigurationNodeInfoSchema = Schema.Struct({ address: StringSchema }).annotate({
-  identifier: 'Configuration__NodeInfo',
-})
+export const ConfigurationNodeInfoSchema = Schema.Struct({
+  address: StringSchema,
+  tls_address: Schema.optionalKey(StringSchema),
+}).annotate({ identifier: 'Configuration__NodeInfo' })
 
 export type ConfigurationNodeInfo = Schema.Schema.Type<typeof ConfigurationNodeInfoSchema>
 
@@ -272,6 +273,15 @@ export const GetNetworkInfoOutSchema = Schema.Struct({
 
 export type GetNetworkInfoOut = Schema.Schema.Type<typeof GetNetworkInfoOutSchema>
 
+export const NodeInfoNetworkV2NodeToNodeInterfaceSchema = Schema.Struct({
+  bind_address: StringSchema,
+  published_address: Schema.optionalKey(StringSchema),
+}).annotate({ identifier: 'NodeInfoNetwork_v2__NodeToNodeInterface' })
+
+export type NodeInfoNetworkV2NodeToNodeInterface = Schema.Schema.Type<
+  typeof NodeInfoNetworkV2NodeToNodeInterfaceSchema
+>
+
 export const StringArraySchema = Schema.Array(StringSchema).annotate({ identifier: 'string_array' })
 
 export type StringArray = Schema.Schema.Type<typeof StringArraySchema>
@@ -374,6 +384,7 @@ export const GetNodeNodeInfoSchema = Schema.Struct({
   last_written: Uint64Schema,
   node_data: JsonSchema,
   node_id: NodeIdSchema,
+  node_to_node_tls_interface: Schema.optionalKey(NodeInfoNetworkV2NodeToNodeInterfaceSchema),
   primary: BooleanSchema,
   rpc_interfaces: StringToNodeInfoNetworkV2NetInterfaceSchema,
   status: NodeStatusSchema,
@@ -469,6 +480,12 @@ export const GetVersionOutSchema = Schema.Struct({
 }).annotate({ identifier: 'GetVersion__Out' })
 
 export type GetVersionOut = Schema.Schema.Type<typeof GetVersionOutSchema>
+
+export const IdentityTypeSchema = Schema.Literals(['CLASSICAL', 'PQ']).annotate({
+  identifier: 'IdentityType',
+})
+
+export type IdentityType = Schema.Schema.Type<typeof IdentityTypeSchema>
 
 export const JWTRefreshMetricsSchema = Schema.Struct({
   attempts: Uint64Schema,

@@ -719,7 +719,7 @@ export const getSourceIdsZXYHandler = defineHandler({
     z: v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
-      v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+      v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -730,7 +730,7 @@ export const getSourceIdsZXYHandler = defineHandler({
     x: v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
-      v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+      v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -741,7 +741,7 @@ export const getSourceIdsZXYHandler = defineHandler({
     y: v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
-      v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+      v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -764,7 +764,7 @@ export const getFontFontstackStartEndHandler = defineHandler({
     start: v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
-      v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+      v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -775,7 +775,7 @@ export const getFontFontstackStartEndHandler = defineHandler({
     end: v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
-      v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+      v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -805,12 +805,13 @@ export const getOgcCollectionsCollectionIdMapHandler = defineHandler({
     v.object({
       width: v.pipe(
         v.unknown(),
+        v.metadata({ format: 'int32', minimum: 0, type: ['integer', 'null'] }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+            v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -822,12 +823,13 @@ export const getOgcCollectionsCollectionIdMapHandler = defineHandler({
       ),
       height: v.pipe(
         v.unknown(),
+        v.metadata({ format: 'int32', minimum: 0, type: ['integer', 'null'] }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+            v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -843,12 +845,13 @@ export const getOgcCollectionsCollectionIdMapHandler = defineHandler({
       'center-crs': v.nullable(v.string()),
       'scale-denominator': v.pipe(
         v.unknown(),
+        v.metadata({ format: 'double', type: ['number', 'null'] }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-            v.metadata({ type: 'number' }),
+            v.metadata({ type: 'number', format: 'double' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -877,7 +880,7 @@ export const getOgcCollectionsCollectionIdTilesTileMatrixSetIdTileMatrixTileRowT
       tile_matrix: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+        v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -888,7 +891,7 @@ export const getOgcCollectionsCollectionIdTilesTileMatrixSetIdTileMatrixTileRowT
       tile_row: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+        v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -899,7 +902,7 @@ export const getOgcCollectionsCollectionIdTilesTileMatrixSetIdTileMatrixTileRowT
       tile_col: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+        v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -917,12 +920,13 @@ export const getOgcMapHandler = defineHandler({
     v.object({
       width: v.pipe(
         v.unknown(),
+        v.metadata({ format: 'int32', minimum: 0, type: ['integer', 'null'] }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+            v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -934,12 +938,13 @@ export const getOgcMapHandler = defineHandler({
       ),
       height: v.pipe(
         v.unknown(),
+        v.metadata({ format: 'int32', minimum: 0, type: ['integer', 'null'] }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+            v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -955,12 +960,13 @@ export const getOgcMapHandler = defineHandler({
       'center-crs': v.nullable(v.string()),
       'scale-denominator': v.pipe(
         v.unknown(),
+        v.metadata({ format: 'double', type: ['number', 'null'] }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-            v.metadata({ type: 'number' }),
+            v.metadata({ type: 'number', format: 'double' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -985,7 +991,7 @@ export const getOgcMapTilesTileMatrixSetIdTileMatrixTileRowTileColHandler = defi
     tile_matrix: v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
-      v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+      v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -996,7 +1002,7 @@ export const getOgcMapTilesTileMatrixSetIdTileMatrixTileRowTileColHandler = defi
     tile_row: v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
-      v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+      v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -1007,7 +1013,7 @@ export const getOgcMapTilesTileMatrixSetIdTileMatrixTileRowTileColHandler = defi
     tile_col: v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
-      v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+      v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -1030,12 +1036,13 @@ export const getOgcStylesStyleIdMapHandler = defineHandler({
     v.object({
       width: v.pipe(
         v.unknown(),
+        v.metadata({ format: 'int32', minimum: 0, type: ['integer', 'null'] }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+            v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1047,12 +1054,13 @@ export const getOgcStylesStyleIdMapHandler = defineHandler({
       ),
       height: v.pipe(
         v.unknown(),
+        v.metadata({ format: 'int32', minimum: 0, type: ['integer', 'null'] }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+            v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1068,12 +1076,13 @@ export const getOgcStylesStyleIdMapHandler = defineHandler({
       'center-crs': v.nullable(v.string()),
       'scale-denominator': v.pipe(
         v.unknown(),
+        v.metadata({ format: 'double', type: ['number', 'null'] }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-            v.metadata({ type: 'number' }),
+            v.metadata({ type: 'number', format: 'double' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -1102,7 +1111,7 @@ export const getOgcStylesStyleIdMapTilesTileMatrixSetIdTileMatrixTileRowTileColH
       tile_matrix: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+        v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -1113,7 +1122,7 @@ export const getOgcStylesStyleIdMapTilesTileMatrixSetIdTileMatrixTileRowTileColH
       tile_row: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+        v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -1124,7 +1133,7 @@ export const getOgcStylesStyleIdMapTilesTileMatrixSetIdTileMatrixTileRowTileColH
       tile_col: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+        v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -1166,7 +1175,7 @@ export const getStyleStyleIdZXYFormatHandler = defineHandler({
     z: v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
-      v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+      v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -1177,7 +1186,7 @@ export const getStyleStyleIdZXYFormatHandler = defineHandler({
     x: v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
-      v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+      v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -1188,7 +1197,7 @@ export const getStyleStyleIdZXYFormatHandler = defineHandler({
     y: v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
-      v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+      v.metadata({ type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647 }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),

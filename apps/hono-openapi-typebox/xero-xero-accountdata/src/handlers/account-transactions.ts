@@ -223,15 +223,15 @@ export const accountTransactionsHandler = new Hono().get(
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
               ),
-              (value) => Number(value) >= 0,
+              (value) => BigInt(value) >= 0n,
               () => 'must be >= 0',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         token: Type.Optional(Type.String()),

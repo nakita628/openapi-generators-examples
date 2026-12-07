@@ -63,7 +63,10 @@ export const Uint64Schema = z.int().min(0).max(18446744073709552000)
 
 export type Uint64 = z.infer<typeof Uint64Schema>
 
-export const ConfigurationNodeInfoSchema = z.object({ address: StringSchema })
+export const ConfigurationNodeInfoSchema = z.object({
+  address: StringSchema,
+  tls_address: StringSchema.exactOptional(),
+})
 
 export type ConfigurationNodeInfo = z.infer<typeof ConfigurationNodeInfoSchema>
 
@@ -212,6 +215,15 @@ export const GetNetworkInfoOutSchema = z.object({
 
 export type GetNetworkInfoOut = z.infer<typeof GetNetworkInfoOutSchema>
 
+export const NodeInfoNetworkV2NodeToNodeInterfaceSchema = z.object({
+  bind_address: StringSchema,
+  published_address: StringSchema.exactOptional(),
+})
+
+export type NodeInfoNetworkV2NodeToNodeInterface = z.infer<
+  typeof NodeInfoNetworkV2NodeToNodeInterfaceSchema
+>
+
 export const StringArraySchema = z.array(StringSchema)
 
 export type StringArray = z.infer<typeof StringArraySchema>
@@ -295,6 +307,7 @@ export const GetNodeNodeInfoSchema = z.object({
   last_written: Uint64Schema,
   node_data: JsonSchema,
   node_id: NodeIdSchema,
+  node_to_node_tls_interface: NodeInfoNetworkV2NodeToNodeInterfaceSchema.exactOptional(),
   primary: BooleanSchema,
   rpc_interfaces: StringToNodeInfoNetworkV2NetInterfaceSchema,
   status: NodeStatusSchema,
@@ -377,6 +390,10 @@ export const GetVersionOutSchema = z.object({
 })
 
 export type GetVersionOut = z.infer<typeof GetVersionOutSchema>
+
+export const IdentityTypeSchema = z.enum(['CLASSICAL', 'PQ'])
+
+export type IdentityType = z.infer<typeof IdentityTypeSchema>
 
 export const JWTRefreshMetricsSchema = z.object({
   attempts: Uint64Schema,

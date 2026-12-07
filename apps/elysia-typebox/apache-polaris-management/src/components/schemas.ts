@@ -308,7 +308,15 @@ export const UpdateCatalogRequestSchema = t.Object(
           'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
       }),
     ),
-    properties: t.Optional(t.Record(t.String(), t.String())),
+    properties: t.Optional(
+      t.Union([
+        t.Record(t.String(), t.String(), {
+          description:
+            'If omitted or null, the catalog properties remain unchanged. Otherwise this map replaces the current catalog properties, so an empty map clears them.',
+        }),
+        t.Null(),
+      ]),
+    ),
     storageConfigInfo: t.Optional(StorageConfigInfoSchema),
   },
   {
@@ -363,7 +371,7 @@ export const PrincipalWithCredentialsSchema = t.Object(
 )
 
 export const CreatePrincipalRequestSchema = t.Object({
-  principal: t.Optional(PrincipalSchema),
+  principal: PrincipalSchema,
   credentialRotationRequired: t.Optional(
     t.Boolean({
       description: 'If true, the initial credentials can only be used to call rotateCredentials',
@@ -426,13 +434,9 @@ export const PrincipalRoleSchema = t.Object({
 
 export const PrincipalRolesSchema = t.Object({ roles: t.Array(PrincipalRoleSchema) })
 
-export const GrantPrincipalRoleRequestSchema = t.Object({
-  principalRole: t.Optional(PrincipalRoleSchema),
-})
+export const GrantPrincipalRoleRequestSchema = t.Object({ principalRole: PrincipalRoleSchema })
 
-export const CreatePrincipalRoleRequestSchema = t.Object({
-  principalRole: t.Optional(PrincipalRoleSchema),
-})
+export const CreatePrincipalRoleRequestSchema = t.Object({ principalRole: PrincipalRoleSchema })
 
 export const UpdatePrincipalRoleRequestSchema = t.Object(
   {
@@ -469,13 +473,9 @@ export const CatalogRolesSchema = t.Object({
   roles: t.Array(CatalogRoleSchema, { description: 'The list of catalog roles' }),
 })
 
-export const GrantCatalogRoleRequestSchema = t.Object({
-  catalogRole: t.Optional(CatalogRoleSchema),
-})
+export const GrantCatalogRoleRequestSchema = t.Object({ catalogRole: CatalogRoleSchema })
 
-export const CreateCatalogRoleRequestSchema = t.Object({
-  catalogRole: t.Optional(CatalogRoleSchema),
-})
+export const CreateCatalogRoleRequestSchema = t.Object({ catalogRole: CatalogRoleSchema })
 
 export const UpdateCatalogRoleRequestSchema = t.Object(
   {
@@ -709,9 +709,9 @@ export const GrantResourceSchema = t.Object({
   }),
 })
 
-export const AddGrantRequestSchema = t.Object({ grant: t.Optional(GrantResourceSchema) })
+export const AddGrantRequestSchema = t.Object({ grant: GrantResourceSchema })
 
-export const RevokeGrantRequestSchema = t.Object({ grant: t.Optional(GrantResourceSchema) })
+export const RevokeGrantRequestSchema = t.Object({ grant: GrantResourceSchema })
 
 export const ViewGrantSchema = t.Intersect([
   GrantResourceSchema,

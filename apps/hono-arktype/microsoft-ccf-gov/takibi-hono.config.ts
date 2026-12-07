@@ -1,8 +1,8 @@
 import { defineConfig } from 'takibi-hono/config'
 
 export default defineConfig({
-  // CCF Governance 5.0.1, official OpenAPI spec:
-  // https://github.com/microsoft/CCF/blob/5c17f9e1561819870da54ee2681c968e77a1d753/doc/schemas/gov_openapi.json
+  // CCF Governance 5.0.2, official OpenAPI spec:
+  // https://github.com/microsoft/CCF/blob/c1f5b0c73c52fa8eaed484a48ec487b902b33c38/doc/schemas/gov_openapi.json
   input: 'https://raw.githubusercontent.com/microsoft/CCF/main/doc/schemas/gov_openapi.json',
   schema: 'arktype',
 })

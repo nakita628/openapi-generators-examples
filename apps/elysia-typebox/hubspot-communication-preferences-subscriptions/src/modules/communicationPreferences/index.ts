@@ -62,10 +62,7 @@ export const communicationPreferences = new Elysia()
       summary: 'Retrieve all subscription status definitions',
       description: 'Get a list of subscription status definitions from the account.',
       operationId: 'get-/communication-preferences/2026-09/definitions',
-      security: [
-        { oauth2: ['communication_preferences.read_write'] },
-        { oauth2: ['communication_preferences.read'] },
-      ],
+      security: [{ oauth2: ['communication_preferences.read'] }],
     },
   })
   .post('/communication-preferences/2026-09/statuses/batch/read', ({ query, body }) => { throw new Error('Not implemented') }, {
@@ -147,10 +144,7 @@ export const communicationPreferences = new Elysia()
         summary: 'Get subscription preferences for a specific contact',
         description: "Retrieve a contact's current email subscription preferences.",
         operationId: 'get-/communication-preferences/2026-09/statuses/{subscriberIdString}',
-        security: [
-          { oauth2: ['communication_preferences.read_write'] },
-          { oauth2: ['communication_preferences.read'] },
-        ],
+        security: [{ oauth2: ['communication_preferences.read'] }],
       },
     },
   )
@@ -167,10 +161,7 @@ export const communicationPreferences = new Elysia()
         summary: "Update a contact's subscription status",
         description: 'Set the subscription status of a specific contact.',
         operationId: 'post-/communication-preferences/2026-09/statuses/{subscriberIdString}',
-        security: [
-          { oauth2: ['communication_preferences.read_write'] },
-          { oauth2: ['communication_preferences.write'] },
-        ],
+        security: [{ oauth2: ['communication_preferences.write'] }],
       },
     },
   )
@@ -190,10 +181,7 @@ export const communicationPreferences = new Elysia()
           'Check whether a contact has unsubscribed from all email subscriptions. If a contact has not opted out of all communications, the response `results` array will be empty.',
         operationId:
           'get-/communication-preferences/2026-09/statuses/{subscriberIdString}/unsubscribe-all',
-        security: [
-          { oauth2: ['communication_preferences.read_write'] },
-          { oauth2: ['communication_preferences.read'] },
-        ],
+        security: [{ oauth2: ['communication_preferences.read'] }],
       },
     },
   )
@@ -212,10 +200,7 @@ export const communicationPreferences = new Elysia()
         description: 'Unsubscribe a contact from all email subscriptions.',
         operationId:
           'post-/communication-preferences/2026-09/statuses/{subscriberIdString}/unsubscribe-all',
-        security: [
-          { oauth2: ['communication_preferences.read_write'] },
-          { oauth2: ['communication_preferences.write'] },
-        ],
+        security: [{ oauth2: ['communication_preferences.write'] }],
       },
     },
   )

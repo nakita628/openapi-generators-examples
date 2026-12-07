@@ -451,7 +451,7 @@ export const GatewayProblemSchema = v.pipe(
           ),
         ),
       ),
-      Extensions: v.optional(v.any()),
+      Extensions: v.optional(v.looseObject({})),
     }),
     v.description(
       'Error body produced by the Xero API gateway (authentication, authorisation and tenant checks). Note the PascalCase property names.',

@@ -52,6 +52,8 @@ export const GetTxStatusOutSchema = t.Object({
   transaction_id: TransactionIdSchema,
 })
 
+export const IdentityTypeSchema = t.UnionEnum(['CLASSICAL', 'PQ'], { default: undefined })
+
 export const JavascriptSchema = t.String()
 
 export const JsonSchema = t.Unknown()

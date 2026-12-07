@@ -582,9 +582,10 @@ export const PlatformConfigSchema = type({
   'system_family?': 'string',
   'system_sku_number?': 'string',
   'chassis_asset_tag?': 'string',
-  'sev_snp?': 'boolean',
+  'sev_snp?': type('boolean').describe('Set vm_type to SevSnp to enable SEV-SNP.'),
   'iommufd?': 'boolean',
   'vfio_p2p_dma?': 'boolean',
+  'vm_type?': "'Default' | 'SevSnp'",
 })
 
 export type PlatformConfig = typeof PlatformConfigSchema.infer

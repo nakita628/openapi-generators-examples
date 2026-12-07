@@ -895,9 +895,13 @@ export const PlatformConfigSchema = Schema.Struct({
   system_family: Schema.optionalKey(Schema.String),
   system_sku_number: Schema.optionalKey(Schema.String),
   chassis_asset_tag: Schema.optionalKey(Schema.String),
-  sev_snp: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+  sev_snp: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))).annotate({
+    description: 'Set vm_type to SevSnp to enable SEV-SNP.',
+    jsonSchemaDeprecated: true,
+  }),
   iommufd: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   vfio_p2p_dma: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
+  vm_type: Schema.optionalKey(Schema.Literals(['Default', 'SevSnp'])),
 })
 
 export type PlatformConfigSchema = Schema.Schema.Type<typeof PlatformConfigSchema>

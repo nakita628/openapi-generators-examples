@@ -147,7 +147,7 @@ export const accountMovementsHandler = new Hono().get(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -161,6 +161,7 @@ export const accountMovementsHandler = new Hono().get(
       accountIds: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string', format: 'uuid' }, maxItems: 50 }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(
             v.pipe(
@@ -176,6 +177,10 @@ export const accountMovementsHandler = new Hono().get(
       class: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', enum: ['ASSET', 'LIABILITY', 'EQUITY', 'REVENUE', 'EXPENSE'] },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.picklist(['ASSET', 'LIABILITY', 'EQUITY', 'REVENUE', 'EXPENSE'])),
         ),
@@ -183,6 +188,7 @@ export const accountMovementsHandler = new Hono().get(
       type: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -190,6 +196,7 @@ export const accountMovementsHandler = new Hono().get(
       systemAccountCodes: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -197,6 +204,7 @@ export const accountMovementsHandler = new Hono().get(
       trackingItemIds: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string', format: 'uuid' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(
             v.pipe(
@@ -211,6 +219,7 @@ export const accountMovementsHandler = new Hono().get(
       unassignedToTrackingCategoryIds: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string', format: 'uuid' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(
             v.pipe(

@@ -8,8 +8,8 @@ export const ClassifierModelSchema = Type.Object({
 export type ClassifierModel = Static<typeof ClassifierModelSchema>
 
 export const InputIdsSchema = Type.Union([
-  Type.Array(Type.Integer({ minimum: 0 })),
-  Type.Array(Type.Array(Type.Integer({ minimum: 0 }))),
+  Type.Array(Type.Integer({ minimum: 0, maximum: 2147483647 })),
+  Type.Array(Type.Array(Type.Integer({ minimum: 0, maximum: 2147483647 }))),
 ])
 
 export type InputIds = Static<typeof InputIdsSchema>
@@ -25,7 +25,10 @@ export const DecodeResponseSchema = Type.Array(Type.String(), { examples: [['tes
 
 export type DecodeResponse = Static<typeof DecodeResponseSchema>
 
-export const InputTypeSchema = Type.Union([Type.String(), Type.Array(Type.Integer({ minimum: 0 }))])
+export const InputTypeSchema = Type.Union([
+  Type.String(),
+  Type.Array(Type.Integer({ minimum: 0, maximum: 2147483647 })),
+])
 
 export type InputType = Static<typeof InputTypeSchema>
 
@@ -67,9 +70,12 @@ export const EmbedAllRequestSchema = Type.Object({
 
 export type EmbedAllRequest = Static<typeof EmbedAllRequestSchema>
 
-export const EmbedAllResponseSchema = Type.Array(Type.Array(Type.Array(Type.Number())), {
-  examples: [[[[0, 1, 2]]]],
-})
+export const EmbedAllResponseSchema = Type.Array(
+  Type.Array(
+    Type.Array(Type.Number({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 })),
+  ),
+  { examples: [[[[0, 1, 2]]]] },
+)
 
 export type EmbedAllResponse = Static<typeof EmbedAllResponseSchema>
 
@@ -115,9 +121,10 @@ export const EmbedRequestSchema = Type.Object({
 
 export type EmbedRequest = Static<typeof EmbedRequestSchema>
 
-export const EmbedResponseSchema = Type.Array(Type.Array(Type.Number()), {
-  examples: [[[0, 1, 2]]],
-})
+export const EmbedResponseSchema = Type.Array(
+  Type.Array(Type.Number({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 })),
+  { examples: [[[0, 1, 2]]] },
+)
 
 export type EmbedResponse = Static<typeof EmbedResponseSchema>
 
@@ -153,7 +160,7 @@ export type EmbedSparseRequest = Static<typeof EmbedSparseRequestSchema>
 
 export const SparseValueSchema = Type.Object({
   index: Type.Integer({ minimum: 0 }),
-  value: Type.Number(),
+  value: Type.Number({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 }),
 })
 
 export type SparseValue = Static<typeof SparseValueSchema>
@@ -162,7 +169,10 @@ export const EmbedSparseResponseSchema = Type.Array(Type.Array(SparseValueSchema
 
 export type EmbedSparseResponse = Static<typeof EmbedSparseResponseSchema>
 
-export const EmbeddingSchema = Type.Union([Type.Array(Type.Number()), Type.String()])
+export const EmbeddingSchema = Type.Union([
+  Type.Array(Type.Number({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 })),
+  Type.String(),
+])
 
 export type Embedding = Static<typeof EmbeddingSchema>
 
@@ -240,7 +250,7 @@ export const OpenAICompatEmbeddingSchema = Type.Object({
 export type OpenAICompatEmbedding = Static<typeof OpenAICompatEmbeddingSchema>
 
 export const OpenAICompatErrorResponseSchema = Type.Object({
-  code: Type.Integer({ minimum: 0 }),
+  code: Type.Integer({ minimum: 0, maximum: 2147483647 }),
   error_type: ErrorTypeSchema,
   message: Type.String(),
 })
@@ -318,7 +328,11 @@ export type PredictRequest = Static<typeof PredictRequestSchema>
 
 export const PredictionSchema = Type.Object({
   label: Type.String({ examples: ['admiration'] }),
-  score: Type.Number({ examples: ['0.5'] }),
+  score: Type.Number({
+    minimum: -3.4028234663852886e38,
+    maximum: 3.4028234663852886e38,
+    examples: ['0.5'],
+  }),
 })
 
 export type Prediction = Static<typeof PredictionSchema>
@@ -332,7 +346,11 @@ export type PredictResponse = Static<typeof PredictResponseSchema>
 
 export const RankSchema = Type.Object({
   index: Type.Integer({ minimum: 0, examples: ['0'] }),
-  score: Type.Number({ examples: ['1.0'] }),
+  score: Type.Number({
+    minimum: -3.4028234663852886e38,
+    maximum: 3.4028234663852886e38,
+    examples: ['1.0'],
+  }),
   text: Type.Optional(
     Type.Union([Type.String({ examples: ['Deep Learning is ...'], default: 'null' }), Type.Null()]),
   ),
@@ -418,12 +436,15 @@ export const SimilarityRequestSchema = Type.Object({
 
 export type SimilarityRequest = Static<typeof SimilarityRequestSchema>
 
-export const SimilarityResponseSchema = Type.Array(Type.Number(), { examples: [[0, 1, 0.5]] })
+export const SimilarityResponseSchema = Type.Array(
+  Type.Number({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 }),
+  { examples: [[0, 1, 0.5]] },
+)
 
 export type SimilarityResponse = Static<typeof SimilarityResponseSchema>
 
 export const SimpleTokenSchema = Type.Object({
-  id: Type.Integer({ minimum: 0, examples: [0] }),
+  id: Type.Integer({ minimum: 0, maximum: 2147483647, examples: [0] }),
   special: Type.Boolean({ examples: ['false'] }),
   start: Type.Optional(Type.Union([Type.Integer({ minimum: 0, examples: [0] }), Type.Null()])),
   stop: Type.Optional(Type.Union([Type.Integer({ minimum: 0, examples: [2] }), Type.Null()])),

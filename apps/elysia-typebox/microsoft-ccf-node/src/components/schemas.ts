@@ -48,7 +48,10 @@ export const CCFErrorSchema = t.Object({
 
 export const Uint64Schema = t.Integer({ minimum: 0, maximum: 18446744073709552000 })
 
-export const ConfigurationNodeInfoSchema = t.Object({ address: StringSchema })
+export const ConfigurationNodeInfoSchema = t.Object({
+  address: StringSchema,
+  tls_address: t.Optional(StringSchema),
+})
 
 export const NodeIdToConfigurationNodeInfoSchema = t.Record(t.String(), ConfigurationNodeInfoSchema)
 
@@ -143,6 +146,11 @@ export const GetNetworkInfoOutSchema = t.Object({
   service_status: ServiceStatusSchema,
 })
 
+export const NodeInfoNetworkV2NodeToNodeInterfaceSchema = t.Object({
+  bind_address: StringSchema,
+  published_address: t.Optional(StringSchema),
+})
+
 export const StringArraySchema = t.Array(StringSchema)
 
 export const OperatorFeatureSchema = t.UnionEnum(
@@ -205,6 +213,7 @@ export const GetNodeNodeInfoSchema = t.Object({
   last_written: Uint64Schema,
   node_data: JsonSchema,
   node_id: NodeIdSchema,
+  node_to_node_tls_interface: t.Optional(NodeInfoNetworkV2NodeToNodeInterfaceSchema),
   primary: BooleanSchema,
   rpc_interfaces: StringToNodeInfoNetworkV2NetInterfaceSchema,
   status: NodeStatusSchema,
@@ -268,6 +277,8 @@ export const GetVersionOutSchema = t.Object({
   quickjs_version: StringSchema,
   unsafe: BooleanSchema,
 })
+
+export const IdentityTypeSchema = t.UnionEnum(['CLASSICAL', 'PQ'], { default: undefined })
 
 export const JWTRefreshMetricsSchema = t.Object({
   attempts: Uint64Schema,

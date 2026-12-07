@@ -158,7 +158,7 @@ export const principalRolesRouter = t.router({
               expected: 'a string of at most 256 characters',
             }),
           ),
-          catalogRole: Schema.optionalKey(CatalogRoleSchema),
+          catalogRole: CatalogRoleSchema,
         }),
       ),
     )

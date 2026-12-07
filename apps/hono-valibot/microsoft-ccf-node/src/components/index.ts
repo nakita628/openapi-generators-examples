@@ -70,7 +70,10 @@ export const Uint64Schema = v.pipe(
 
 export type Uint64 = v.InferOutput<typeof Uint64Schema>
 
-export const ConfigurationNodeInfoSchema = v.object({ address: StringSchema })
+export const ConfigurationNodeInfoSchema = v.object({
+  address: StringSchema,
+  tls_address: v.optional(StringSchema),
+})
 
 export type ConfigurationNodeInfo = v.InferOutput<typeof ConfigurationNodeInfoSchema>
 
@@ -226,6 +229,15 @@ export const GetNetworkInfoOutSchema = v.object({
 
 export type GetNetworkInfoOut = v.InferOutput<typeof GetNetworkInfoOutSchema>
 
+export const NodeInfoNetworkV2NodeToNodeInterfaceSchema = v.object({
+  bind_address: StringSchema,
+  published_address: v.optional(StringSchema),
+})
+
+export type NodeInfoNetworkV2NodeToNodeInterface = v.InferOutput<
+  typeof NodeInfoNetworkV2NodeToNodeInterfaceSchema
+>
+
 export const StringArraySchema = v.array(StringSchema)
 
 export type StringArray = v.InferOutput<typeof StringArraySchema>
@@ -319,6 +331,7 @@ export const GetNodeNodeInfoSchema = v.object({
   last_written: Uint64Schema,
   node_data: JsonSchema,
   node_id: NodeIdSchema,
+  node_to_node_tls_interface: v.optional(NodeInfoNetworkV2NodeToNodeInterfaceSchema),
   primary: BooleanSchema,
   rpc_interfaces: StringToNodeInfoNetworkV2NetInterfaceSchema,
   status: NodeStatusSchema,
@@ -403,6 +416,10 @@ export const GetVersionOutSchema = v.object({
 })
 
 export type GetVersionOut = v.InferOutput<typeof GetVersionOutSchema>
+
+export const IdentityTypeSchema = v.picklist(['CLASSICAL', 'PQ'])
+
+export type IdentityType = v.InferOutput<typeof IdentityTypeSchema>
 
 export const JWTRefreshMetricsSchema = v.object({
   attempts: Uint64Schema,

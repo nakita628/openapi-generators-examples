@@ -158,7 +158,7 @@ export const putPrincipalRolesPrincipalRoleNameCatalogRolesCatalogName = os
         .regex(/^(?!\s*[sS][yY][sS][tT][eE][mM]\$).*$/)
         .min(1)
         .max(256),
-      catalogRole: CatalogRoleSchema.exactOptional(),
+      catalogRole: CatalogRoleSchema,
     }),
   )
   .handler(async ({ input }) => { throw new Error('Not implemented') })

@@ -25,7 +25,10 @@ export const NodeModel = {
   GetNodeNetworkNodesNodeIdParams: t.Object({ node_id: t.String() }),
   DeleteNodeNetworkNodesNodeIdParams: t.Object({ node_id: t.String() }),
   GetNodeReceiptQuery: t.Object({ transaction_id: t.String({ pattern: '^[0-9]+\\.[0-9]+$' }) }),
-  GetNodeReceiptCoseQuery: t.Object({ transaction_id: t.String({ pattern: '^[0-9]+\\.[0-9]+$' }) }),
+  GetNodeReceiptCoseQuery: t.Object({
+    transaction_id: t.String({ pattern: '^[0-9]+\\.[0-9]+$' }),
+    identity_type: t.Optional(t.UnionEnum(['CLASSICAL', 'PQ'], { default: undefined })),
+  }),
   GetNodeSnapshotQuery: t.Object({
     since: t.Optional(t.Integer({ minimum: 0, maximum: 18446744073709552000 })),
   }),

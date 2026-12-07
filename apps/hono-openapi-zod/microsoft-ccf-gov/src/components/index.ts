@@ -92,6 +92,10 @@ export const GetTxStatusOutSchema = z
 
 export type GetTxStatusOut = z.infer<typeof GetTxStatusOutSchema>
 
+export const IdentityTypeSchema = z.enum(['CLASSICAL', 'PQ']).meta({ ref: 'IdentityType' })
+
+export type IdentityType = z.infer<typeof IdentityTypeSchema>
+
 export const JavascriptSchema = z.string().meta({ ref: 'Javascript' })
 
 export type Javascript = z.infer<typeof JavascriptSchema>

@@ -529,7 +529,12 @@ export const UpdateCatalogRequestSchema = Schema.Struct({
         'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
     }),
   ),
-  properties: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
+  properties: Schema.optionalKey(
+    Schema.NullOr(Schema.Record(Schema.String, Schema.String)).annotate({
+      description:
+        'If omitted or null, the catalog properties remain unchanged. Otherwise this map replaces the current catalog properties, so an empty map clears them.',
+    }),
+  ),
   storageConfigInfo: Schema.optionalKey(StorageConfigInfoSchema),
 })
   .annotate({
@@ -628,7 +633,7 @@ export const PrincipalWithCredentialsSchema = Schema.Struct({
 export type PrincipalWithCredentials = Schema.Schema.Type<typeof PrincipalWithCredentialsSchema>
 
 export const CreatePrincipalRequestSchema = Schema.Struct({
-  principal: Schema.optionalKey(PrincipalSchema),
+  principal: PrincipalSchema,
   credentialRotationRequired: Schema.optionalKey(
     Schema.Boolean.annotate({
       description: 'If true, the initial credentials can only be used to call rotateCredentials',
@@ -737,13 +742,13 @@ export const PrincipalRolesSchema = Schema.Struct({
 export type PrincipalRoles = Schema.Schema.Type<typeof PrincipalRolesSchema>
 
 export const GrantPrincipalRoleRequestSchema = Schema.Struct({
-  principalRole: Schema.optionalKey(PrincipalRoleSchema),
+  principalRole: PrincipalRoleSchema,
 }).annotate({ identifier: 'GrantPrincipalRoleRequest' })
 
 export type GrantPrincipalRoleRequest = Schema.Schema.Type<typeof GrantPrincipalRoleRequestSchema>
 
 export const CreatePrincipalRoleRequestSchema = Schema.Struct({
-  principalRole: Schema.optionalKey(PrincipalRoleSchema),
+  principalRole: PrincipalRoleSchema,
 }).annotate({ identifier: 'CreatePrincipalRoleRequest' })
 
 export type CreatePrincipalRoleRequest = Schema.Schema.Type<typeof CreatePrincipalRoleRequestSchema>
@@ -826,13 +831,13 @@ export const CatalogRolesSchema = Schema.Struct({
 export type CatalogRoles = Schema.Schema.Type<typeof CatalogRolesSchema>
 
 export const GrantCatalogRoleRequestSchema = Schema.Struct({
-  catalogRole: Schema.optionalKey(CatalogRoleSchema),
+  catalogRole: CatalogRoleSchema,
 }).annotate({ identifier: 'GrantCatalogRoleRequest' })
 
 export type GrantCatalogRoleRequest = Schema.Schema.Type<typeof GrantCatalogRoleRequestSchema>
 
 export const CreateCatalogRoleRequestSchema = Schema.Struct({
-  catalogRole: Schema.optionalKey(CatalogRoleSchema),
+  catalogRole: CatalogRoleSchema,
 }).annotate({ identifier: 'CreateCatalogRoleRequest' })
 
 export type CreateCatalogRoleRequest = Schema.Schema.Type<typeof CreateCatalogRoleRequestSchema>
@@ -1063,15 +1068,15 @@ export const GrantResourceSchema = Schema.Struct({
 
 export type GrantResource = Schema.Schema.Type<typeof GrantResourceSchema>
 
-export const AddGrantRequestSchema = Schema.Struct({
-  grant: Schema.optionalKey(GrantResourceSchema),
-}).annotate({ identifier: 'AddGrantRequest' })
+export const AddGrantRequestSchema = Schema.Struct({ grant: GrantResourceSchema }).annotate({
+  identifier: 'AddGrantRequest',
+})
 
 export type AddGrantRequest = Schema.Schema.Type<typeof AddGrantRequestSchema>
 
-export const RevokeGrantRequestSchema = Schema.Struct({
-  grant: Schema.optionalKey(GrantResourceSchema),
-}).annotate({ identifier: 'RevokeGrantRequest' })
+export const RevokeGrantRequestSchema = Schema.Struct({ grant: GrantResourceSchema }).annotate({
+  identifier: 'RevokeGrantRequest',
+})
 
 export type RevokeGrantRequest = Schema.Schema.Type<typeof RevokeGrantRequestSchema>
 

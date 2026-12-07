@@ -88,6 +88,10 @@ export const GetTxStatusOutSchema = type({
 
 export type GetTxStatusOut = typeof GetTxStatusOutSchema.infer
 
+export const IdentityTypeSchema = type("'CLASSICAL' | 'PQ'").configure({ ref: 'IdentityType' })
+
+export type IdentityType = typeof IdentityTypeSchema.infer
+
 export const JavascriptSchema = type('string').configure({ ref: 'Javascript' })
 
 export type Javascript = typeof JavascriptSchema.infer

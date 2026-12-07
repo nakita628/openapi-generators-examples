@@ -51,6 +51,7 @@ export const GovModel = {
   GetGovReceiptCoseQuery: t.Object({
     'api-version': t.Optional(t.String({ default: 'latest' })),
     transaction_id: t.String({ pattern: '^[0-9]+\\.[0-9]+$' }),
+    identity_type: t.Optional(t.UnionEnum(['CLASSICAL', 'PQ'], { default: undefined })),
   }),
   GetGovRecoveryEncryptedSharesMemberIdParams: t.Object({
     memberId: t.String({

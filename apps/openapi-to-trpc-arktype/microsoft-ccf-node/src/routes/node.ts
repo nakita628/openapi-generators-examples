@@ -15,6 +15,7 @@ import {
   GetStateOutSchema,
   GetTxStatusOutSchema,
   GetVersionOutSchema,
+  IdentityTypeSchema,
   JWTRefreshMetricsSchema,
   JavaScriptMetricsSchema,
   JsonSchema,
@@ -150,9 +151,11 @@ export const nodeRouter = t.router({
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
-  getNodeReceiptCose: t.procedure.input(type({ transaction_id: TransactionIdSchema })).query(() => {
-    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
-  }),
+  getNodeReceiptCose: t.procedure
+    .input(type({ transaction_id: TransactionIdSchema, 'identity_type?': IdentityTypeSchema }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
   getNodeSelfSignedCertificate: t.procedure
     .output(SelfSignedNodeCertificateInfoSchema)
     .query(() => {

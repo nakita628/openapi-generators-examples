@@ -313,7 +313,7 @@ export const GatewayProblemSchema = z
           'The correlation ID of the request, also returned in the `Xero-Correlation-Id` header.',
       })
       .exactOptional(),
-    Extensions: z.any().exactOptional(),
+    Extensions: z.looseObject({}).exactOptional(),
   })
   .meta({
     description:

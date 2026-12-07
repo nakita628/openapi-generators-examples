@@ -77,7 +77,14 @@ export const putCatalogsCatalogName = os
           ),
         ),
       ),
-      properties: v.optional(v.record(v.string(), v.string())),
+      properties: v.optional(
+        v.pipe(
+          v.nullable(v.record(v.string(), v.string())),
+          v.description(
+            'If omitted or null, the catalog properties remain unchanged. Otherwise this map replaces the current catalog properties, so an empty map clears them.',
+          ),
+        ),
+      ),
       storageConfigInfo: v.optional(StorageConfigInfoSchema),
     }),
   )
@@ -140,7 +147,7 @@ export const postCatalogsCatalogNameCatalogRoles = os
         v.minCodePoints(1),
         v.maxCodePoints(256),
       ),
-      catalogRole: v.optional(CatalogRoleSchema),
+      catalogRole: CatalogRoleSchema,
     }),
   )
   .output(CatalogRoleSchema)
@@ -309,16 +316,23 @@ export const postCatalogsCatalogNameCatalogRolesCatalogRoleNameGrants = os
         v.maxCodePoints(256),
       ),
       cascade: v.optional(
-        v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
       ),
-      grant: v.optional(GrantResourceSchema),
+      grant: GrantResourceSchema,
     }),
   )
   .handler(async ({ input }) => { throw new Error('Not implemented') })
@@ -345,7 +359,7 @@ export const putCatalogsCatalogNameCatalogRolesCatalogRoleNameGrants = os
         v.minCodePoints(1),
         v.maxCodePoints(256),
       ),
-      grant: v.optional(GrantResourceSchema),
+      grant: GrantResourceSchema,
     }),
   )
   .handler(async ({ input }) => { throw new Error('Not implemented') })

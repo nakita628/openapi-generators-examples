@@ -56,7 +56,14 @@ export const catalogsRouter = t.router({
             ),
           ),
         ),
-        properties: v.optional(v.record(v.string(), v.string())),
+        properties: v.optional(
+          v.pipe(
+            v.nullable(v.record(v.string(), v.string())),
+            v.description(
+              'If omitted or null, the catalog properties remain unchanged. Otherwise this map replaces the current catalog properties, so an empty map clears them.',
+            ),
+          ),
+        ),
         storageConfigInfo: v.optional(StorageConfigInfoSchema),
       }),
     )
@@ -102,7 +109,7 @@ export const catalogsRouter = t.router({
           v.minCodePoints(1),
           v.maxCodePoints(256),
         ),
-        catalogRole: v.optional(CatalogRoleSchema),
+        catalogRole: CatalogRoleSchema,
       }),
     )
     .output(CatalogRoleSchema)
@@ -235,7 +242,7 @@ export const catalogsRouter = t.router({
           v.minCodePoints(1),
           v.maxCodePoints(256),
         ),
-        grant: v.optional(GrantResourceSchema),
+        grant: GrantResourceSchema,
       }),
     )
     .mutation(() => {
@@ -257,7 +264,7 @@ export const catalogsRouter = t.router({
           v.maxCodePoints(256),
         ),
         cascade: v.optional(v.boolean(), false),
-        grant: v.optional(GrantResourceSchema),
+        grant: GrantResourceSchema,
       }),
     )
     .mutation(() => {

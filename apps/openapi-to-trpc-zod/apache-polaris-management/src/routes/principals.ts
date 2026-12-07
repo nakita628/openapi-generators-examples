@@ -133,7 +133,7 @@ export const principalsRouter = t.router({
           .regex(/^(?!\s*[sS][yY][sS][tT][eE][mM]\$).*$/)
           .min(1)
           .max(256),
-        principalRole: PrincipalRoleSchema.exactOptional(),
+        principalRole: PrincipalRoleSchema,
       }),
     )
     .mutation(() => {
