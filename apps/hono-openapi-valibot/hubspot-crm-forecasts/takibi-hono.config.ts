@@ -2,7 +2,7 @@ import { defineConfig } from 'takibi-hono/config'
 
 export default defineConfig({
   // CRM Forecasts 2026-09, official OpenAPI spec:
-  // https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/0b30110742c9a871dc9d9e9dfc1e9254764ebedf/PublicApiSpecs/CRM/Forecasts/Rollouts/260892/2026-09/forecasts.json
+  // https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/f5e8fac018f39aaf987315e15a4f4071b066dc5b/PublicApiSpecs/CRM/Forecasts/Rollouts/260892/2026-09/forecasts.json
   input: 'https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CRM/Forecasts/Rollouts/260892/2026-09/forecasts.json',
   schema: 'valibot', openapi: true,
 })

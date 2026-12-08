@@ -863,8 +863,17 @@ export const VmRemoveDeviceSchema = Type.Object({ id: Type.String() }, { ref: 'V
 
 export type VmRemoveDevice = Static<typeof VmRemoveDeviceSchema>
 
+export const SnapshotModeSchema = Type.Optional(
+  Type.Union([Type.Literal('Full'), Type.Literal('Delta')], {
+    ref: 'SnapshotMode',
+    default: 'Full',
+  }),
+)
+
+export type SnapshotMode = Static<typeof SnapshotModeSchema>
+
 export const VmSnapshotConfigSchema = Type.Object(
-  { destination_url: Type.String() },
+  { destination_url: Type.String(), mode: Type.Optional(SnapshotModeSchema) },
   { ref: 'VmSnapshotConfig' },
 )
 

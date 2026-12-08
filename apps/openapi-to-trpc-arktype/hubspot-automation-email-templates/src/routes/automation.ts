@@ -66,12 +66,14 @@ export const automationRouter = t.router({
               (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
               ctx.mustBe('an int64'),
           ),
-        body: type({}).describe('An object representing the body content of the email template.'),
-        folderId: type({}).describe(
+        'body?': type('string').describe(
+          'An object representing the body content of the email template.',
+        ),
+        'folderId?': type('string').describe(
           'An object representing the identifier of the folder where the email template is stored.',
         ),
-        name: type({}).describe('An object representing the name of the email template.'),
-        subject: type({}).describe(
+        'name?': type('string').describe('An object representing the name of the email template.'),
+        'subject?': type('string').describe(
           'An object representing the subject line of the email template.',
         ),
       }),

@@ -738,7 +738,12 @@ export const VmResizeZoneSchema = t.Object({
 
 export const VmRemoveDeviceSchema = t.Object({ id: t.String() })
 
-export const VmSnapshotConfigSchema = t.Object({ destination_url: t.String() })
+export const SnapshotModeSchema = t.UnionEnum(['Full', 'Delta'], { default: 'Full' })
+
+export const VmSnapshotConfigSchema = t.Object({
+  destination_url: t.String(),
+  mode: t.Optional(SnapshotModeSchema),
+})
 
 export const VmCoredumpDataSchema = t.Object({ destination_url: t.String() })
 

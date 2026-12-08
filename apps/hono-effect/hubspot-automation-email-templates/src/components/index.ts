@@ -343,23 +343,31 @@ export const PublicTemplateInputSchema = Schema.Struct({
 export type PublicTemplateInput = Schema.Schema.Type<typeof PublicTemplateInputSchema>
 
 export const PublicTemplateUpdateSchema = Schema.Struct({
-  body: Schema.Struct({}).annotate({
-    description: 'An object representing the body content of the email template.',
-    jsonSchemaExamples: [null],
-  }),
-  folderId: Schema.Struct({}).annotate({
-    description:
-      'An object representing the identifier of the folder where the email template is stored.',
-    jsonSchemaExamples: [null],
-  }),
-  name: Schema.Struct({}).annotate({
-    description: 'An object representing the name of the email template.',
-    jsonSchemaExamples: [null],
-  }),
-  subject: Schema.Struct({}).annotate({
-    description: 'An object representing the subject line of the email template.',
-    jsonSchemaExamples: [null],
-  }),
+  body: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the body content of the email template.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  folderId: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'An object representing the identifier of the folder where the email template is stored.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  name: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the name of the email template.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  subject: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the subject line of the email template.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
 }).annotate({ jsonSchemaExamples: [null] })
 
 export type PublicTemplateUpdate = Schema.Schema.Type<typeof PublicTemplateUpdateSchema>

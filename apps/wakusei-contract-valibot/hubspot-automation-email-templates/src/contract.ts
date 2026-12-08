@@ -27,7 +27,13 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+                v.metadata({
+                  type: 'integer',
+                  format: 'int32',
+                  minimum: -2147483648,
+                  maximum: 2147483647,
+                  examples: [null],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -74,7 +80,13 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+                v.metadata({
+                  type: 'integer',
+                  format: 'int32',
+                  minimum: -2147483648,
+                  maximum: 2147483647,
+                  examples: [null],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -104,10 +116,14 @@ export const contract = {
         templateId: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),
@@ -129,34 +145,46 @@ export const contract = {
         templateId: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),
-        body: v.pipe(
-          v.partial(v.object({})),
-          v.description('An object representing the body content of the email template.'),
-          v.metadata({ examples: [null] }),
-        ),
-        folderId: v.pipe(
-          v.partial(v.object({})),
-          v.description(
-            'An object representing the identifier of the folder where the email template is stored.',
+        body: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('An object representing the body content of the email template.'),
+            v.metadata({ examples: [null] }),
           ),
-          v.metadata({ examples: [null] }),
         ),
-        name: v.pipe(
-          v.partial(v.object({})),
-          v.description('An object representing the name of the email template.'),
-          v.metadata({ examples: [null] }),
+        folderId: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'An object representing the identifier of the folder where the email template is stored.',
+            ),
+            v.metadata({ examples: [null] }),
+          ),
         ),
-        subject: v.pipe(
-          v.partial(v.object({})),
-          v.description('An object representing the subject line of the email template.'),
-          v.metadata({ examples: [null] }),
+        name: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('An object representing the name of the email template.'),
+            v.metadata({ examples: [null] }),
+          ),
+        ),
+        subject: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('An object representing the subject line of the email template.'),
+            v.metadata({ examples: [null] }),
+          ),
         ),
       }),
     )

@@ -326,30 +326,34 @@ export type PublicTemplateInput = z.infer<typeof PublicTemplateInputSchema>
 export const PublicTemplateUpdateSchema = z
   .object({
     body: z
-      .object({})
+      .string()
       .meta({
         description: 'An object representing the body content of the email template.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     folderId: z
-      .object({})
+      .string()
       .meta({
         description:
           'An object representing the identifier of the folder where the email template is stored.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     name: z
-      .object({})
+      .string()
       .meta({
         description: 'An object representing the name of the email template.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     subject: z
-      .object({})
+      .string()
       .meta({
         description: 'An object representing the subject line of the email template.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
   })
   .meta({ examples: [null] })
 

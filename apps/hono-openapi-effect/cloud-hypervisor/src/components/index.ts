@@ -1526,9 +1526,16 @@ export const VmRemoveDeviceSchema = Schema.Struct({ id: Schema.String }).annotat
 
 export type VmRemoveDevice = Schema.Schema.Type<typeof VmRemoveDeviceSchema>
 
-export const VmSnapshotConfigSchema = Schema.Struct({ destination_url: Schema.String }).annotate({
-  identifier: 'VmSnapshotConfig',
-})
+export const SnapshotModeSchema = Schema.Literals(['Full', 'Delta'])
+  .pipe(Schema.withDecodingDefault(Effect.succeed('Full')))
+  .annotate({ identifier: 'SnapshotMode' })
+
+export type SnapshotMode = Schema.Schema.Type<typeof SnapshotModeSchema>
+
+export const VmSnapshotConfigSchema = Schema.Struct({
+  destination_url: Schema.String,
+  mode: Schema.optionalKey(SnapshotModeSchema),
+}).annotate({ identifier: 'VmSnapshotConfig' })
 
 export type VmSnapshotConfig = Schema.Schema.Type<typeof VmSnapshotConfigSchema>
 

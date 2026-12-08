@@ -4,7 +4,7 @@ Every failed generation and every typecheck error on `main`, after the URL-in-co
 grouped by the cause that was filed. The same text is on each row of [results.json](./results.json)
 as `issue`, and [typecheck.md](./typecheck.md) repeats it in the Cause column.
 
-4861 outputs fail `tsc`. 1939 generations fail, and GitLab's `elysia-typebox` output is
+4868 outputs fail `tsc`. 1959 generations fail, and GitLab's `elysia-typebox` output is
 counted in both (it still typechecks as [asphodelos#96](https://github.com/nakita628/asphodelos/issues/96),
 and a later generation attempt also failed). 19 outputs were killed for memory or time
 even when run alone. Six more (petstore and line-shop, regenerated earlier) are stale
@@ -21,13 +21,13 @@ error codes is not counted twice.
 
 | Apps | Cause |
 | ---: | --- |
-| 1575 | [nakita628/takibi-hono#96](https://github.com/nakita628/takibi-hono/issues/96) |
+| 1578 | [nakita628/takibi-hono#96](https://github.com/nakita628/takibi-hono/issues/96) |
 | 546 | [nakita628/truth#204](https://github.com/nakita628/truth/issues/204) |
 | 489 | [nakita628/truth#206](https://github.com/nakita628/truth/issues/206) |
 | 448 | [nakita628/takibi-hono#108](https://github.com/nakita628/takibi-hono/issues/108) |
 | 394 | upstream: the document does not parse or points at a missing $ref |
 | 391 | [nakita628/truth#213](https://github.com/nakita628/truth/issues/213) |
-| 379 | [nakita628/truth#203](https://github.com/nakita628/truth/issues/203) |
+| 383 | [nakita628/truth#203](https://github.com/nakita628/truth/issues/203) |
 | 295 | [nakita628/takibi-hono#106](https://github.com/nakita628/takibi-hono/issues/106) |
 | 227 | [nakita628/truth#214](https://github.com/nakita628/truth/issues/214) |
 | 216 | upstream: openapi version is not a published 3.0 or 3.1 release |
@@ -43,7 +43,7 @@ error codes is not counted twice.
 | 73 | [nakita628/truth#215](https://github.com/nakita628/truth/issues/215) |
 | 60 | [nakita628/wakusei#47](https://github.com/nakita628/wakusei/issues/47) |
 | 56 | [nakita628/openapi-to-trpc#65](https://github.com/nakita628/openapi-to-trpc/issues/65) |
-| 50 | [nakita628/takibi-hono#107](https://github.com/nakita628/takibi-hono/issues/107) |
+| 64 | [nakita628/takibi-hono#107](https://github.com/nakita628/takibi-hono/issues/107) |
 | 47 | not a bug: the document has no operations |
 | 41 | [nakita628/asphodelos#95](https://github.com/nakita628/asphodelos/issues/95) |
 | 40 | [nakita628/openapi-to-trpc#74](https://github.com/nakita628/openapi-to-trpc/issues/74) |
@@ -52,7 +52,7 @@ error codes is not counted twice.
 | 20 | [nakita628/takibi-hono#111](https://github.com/nakita628/takibi-hono/issues/111) |
 | 19 | not a bug: tsc was killed for memory or time on this one output |
 | 16 | [nakita628/truth#219](https://github.com/nakita628/truth/issues/219) |
-| 16 | [nakita628/wakusei#46](https://github.com/nakita628/wakusei/issues/46) |
+| 22 | [nakita628/wakusei#46](https://github.com/nakita628/wakusei/issues/46) |
 | 14 | [nakita628/takibi-hono#113](https://github.com/nakita628/takibi-hono/issues/113) |
 | 13 | [nakita628/asphodelos#96](https://github.com/nakita628/asphodelos/issues/96) |
 | 12 | [nakita628/openapi-to-trpc#73](https://github.com/nakita628/openapi-to-trpc/issues/73) |
@@ -80,7 +80,7 @@ error codes is not counted twice.
 
 ## [nakita628/takibi-hono#96](https://github.com/nakita628/takibi-hono/issues/96)
 
-1575 apps. Example: hono-define-handler-effect/ably-platform, hono-effect/ably-platform, hono-openapi-effect/ably-platform.
+1578 apps. Example: hono-define-handler-effect/ably-platform, hono-effect/ably-platform, hono-openapi-effect/ably-platform.
 
 - `apis-guru-misc-fulfillment` (4)
 - `ethereum-beacon-api` (4)
@@ -488,6 +488,7 @@ error codes is not counted twice.
 - `filerise` (3)
 - `firecrawl` (3)
 - `firezone` (3)
+- `forem` (3)
 - `freee-hr` (3)
 - `freee-sm` (3)
 - `fusionauth` (3)
@@ -896,7 +897,7 @@ error codes is not counted twice.
 
 ## [nakita628/truth#203](https://github.com/nakita628/truth/issues/203)
 
-379 apps. Example: hono-arktype/apify, hono-define-handler-arktype/apify, hono-define-handler-valibot/apify.
+383 apps. Example: hono-arktype/apify, hono-define-handler-arktype/apify, hono-define-handler-valibot/apify.
 
 - `apis-guru-misc-conjur` (24)
 - `apis-guru-misc-enode-io` (24)
@@ -923,6 +924,7 @@ error codes is not counted twice.
 - `apis-guru-misc-shutterstock` (5)
 - `readme-oas-examples-3-0-response-examples` (5)
 - `apis-guru-misc-personio-de-personnel` (4)
+- `conjur` (4)
 - `vonage-subaccounts` (4)
 
 ## [nakita628/takibi-hono#106](https://github.com/nakita628/takibi-hono/issues/106)
@@ -1337,8 +1339,9 @@ error codes is not counted twice.
 
 ## [nakita628/takibi-hono#107](https://github.com/nakita628/takibi-hono/issues/107)
 
-50 apps. Example: hono-arktype/influxdb-cloud, hono-define-handler-arktype/influxdb-cloud, hono-openapi-arktype/influxdb-cloud.
+64 apps. Example: hono-arktype/influxdb-cloud, hono-define-handler-arktype/influxdb-cloud, hono-openapi-arktype/influxdb-cloud.
 
+- `conjur` (14)
 - `lithic` (14)
 - `tyk` (12)
 - `vercel` (12)
@@ -1495,8 +1498,9 @@ error codes is not counted twice.
 
 ## [nakita628/wakusei#46](https://github.com/nakita628/wakusei/issues/46)
 
-16 apps. Example: wakusei-contract-arktype/influxdb-cloud, wakusei-server-arktype/influxdb-cloud, wakusei-contract-arktype/influxdb-oss.
+22 apps. Example: wakusei-contract-arktype/influxdb-cloud, wakusei-server-arktype/influxdb-cloud, wakusei-contract-arktype/influxdb-oss.
 
+- `conjur` (6)
 - `lithic` (6)
 - `vercel` (6)
 - `influxdb-cloud` (2)

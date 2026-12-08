@@ -399,30 +399,32 @@ export const PublicTemplateInputSchema = v.pipe(
 export type PublicTemplateInput = v.InferOutput<typeof PublicTemplateInputSchema>
 
 export const PublicTemplateUpdateSchema = v.pipe(
-  v.object({
-    body: v.pipe(
-      v.partial(v.object({})),
-      v.description('An object representing the body content of the email template.'),
-      v.metadata({ examples: [null] }),
-    ),
-    folderId: v.pipe(
-      v.partial(v.object({})),
-      v.description(
-        'An object representing the identifier of the folder where the email template is stored.',
+  v.partial(
+    v.object({
+      body: v.pipe(
+        v.string(),
+        v.description('An object representing the body content of the email template.'),
+        v.metadata({ examples: [null] }),
       ),
-      v.metadata({ examples: [null] }),
-    ),
-    name: v.pipe(
-      v.partial(v.object({})),
-      v.description('An object representing the name of the email template.'),
-      v.metadata({ examples: [null] }),
-    ),
-    subject: v.pipe(
-      v.partial(v.object({})),
-      v.description('An object representing the subject line of the email template.'),
-      v.metadata({ examples: [null] }),
-    ),
-  }),
+      folderId: v.pipe(
+        v.string(),
+        v.description(
+          'An object representing the identifier of the folder where the email template is stored.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+      name: v.pipe(
+        v.string(),
+        v.description('An object representing the name of the email template.'),
+        v.metadata({ examples: [null] }),
+      ),
+      subject: v.pipe(
+        v.string(),
+        v.description('An object representing the subject line of the email template.'),
+        v.metadata({ examples: [null] }),
+      ),
+    }),
+  ),
   v.metadata({ examples: [null] }),
 )
 
@@ -457,7 +459,13 @@ export const getAutomationEmailTemplates202609Handler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -485,7 +493,13 @@ export const getAutomationEmailTemplates202609FoldersHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -505,10 +519,14 @@ export const getAutomationEmailTemplates202609TemplateIdHandler = defineHandler(
     templateId: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       v.metadata({ examples: [null] }),
     ),
@@ -521,10 +539,14 @@ export const patchAutomationEmailTemplates202609TemplateIdHandler = defineHandle
     templateId: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       v.metadata({ examples: [null] }),
     ),

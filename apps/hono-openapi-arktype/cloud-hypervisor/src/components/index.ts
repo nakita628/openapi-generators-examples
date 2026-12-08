@@ -928,9 +928,14 @@ export const VmRemoveDeviceSchema = type({ id: 'string' }).configure({ ref: 'VmR
 
 export type VmRemoveDevice = typeof VmRemoveDeviceSchema.infer
 
-export const VmSnapshotConfigSchema = type({ destination_url: 'string' }).configure({
-  ref: 'VmSnapshotConfig',
-})
+export const SnapshotModeSchema = type("'Full' | 'Delta'").configure({ ref: 'SnapshotMode' })
+
+export type SnapshotMode = typeof SnapshotModeSchema.infer
+
+export const VmSnapshotConfigSchema = type({
+  destination_url: 'string',
+  'mode?': SnapshotModeSchema,
+}).configure({ ref: 'VmSnapshotConfig' })
 
 export type VmSnapshotConfig = typeof VmSnapshotConfigSchema.infer
 

@@ -1239,7 +1239,8 @@ export const eth = new Elysia()
     detail: {
       tags: ['Debug'],
       summary: 'Get fork choice leaves',
-      description: 'Retrieves all possible chain heads (leaves of fork choice tree).',
+      description:
+        'Retrieves all possible chain heads (leaves of fork choice tree).\n\nFrom Gloas onwards, a leaf is a `(root, payload_status)` node, so a block can be returned twice,\nonce as its `empty` and once as its `full` node. `payload_status` is optional for compatibility\nwith existing implementations, but beacon nodes should include it. If present, it must be `full`\nfor pre-Gloas leaves.\n',
       operationId: 'getDebugChainHeadsV2',
     },
   })

@@ -1,0 +1,51 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const HostFactoriesModel = {
+  createHostHeaders: t.Object({
+    'x-request-id': t.Optional(t.String({ pattern: '^[a-zA-Z0-9-]{1,255}$' })),
+  }),
+  createHostBody: t.Object(
+    {
+      id: t.String({
+        example: 'my-new-host',
+        description:
+          'Identifier of the host to be created. It will be created within the account of the host factory.',
+      }),
+      annotations: t.Optional(
+        t.Object(
+          {},
+          {
+            example: { puppet: 'true', description: 'new db host' },
+            description: 'Annotations to apply to the new host',
+          },
+        ),
+      ),
+    },
+    { example: { id: 'new-host' } },
+  ),
+  createHostResponse201: t.Object(
+    {
+      created_at: t.String(),
+      id: t.String(),
+      owner: t.String(),
+      permissions: t.Array(t.String()),
+      annotations: t.Array(t.String()),
+      api_key: t.String(),
+    },
+    {
+      example: {
+        created_at: '2017-08-07T22:30:00.145+00:00',
+        id: 'myorg:host:brand-new-host',
+        owner: 'myorg:host_factory:hf-db',
+        permissions: [],
+        annotations: [],
+        api_key: 'rq5bk73nwjnm52zdj87993ezmvx3m75k3whwxszekvmnwdqek0r',
+      },
+      description: 'Contains information about a created host',
+    },
+  ),
+} as const
+
+export type HostFactoriesModel = {
+  [k in keyof typeof HostFactoriesModel]: UnwrapSchema<(typeof HostFactoriesModel)[k]>
+}

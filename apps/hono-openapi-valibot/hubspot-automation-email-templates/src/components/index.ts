@@ -427,30 +427,32 @@ export type PublicTemplateInput = v.InferOutput<typeof PublicTemplateInputSchema
 
 export const PublicTemplateUpdateSchema = v.pipe(
   v.pipe(
-    v.object({
-      body: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the body content of the email template.'),
-        v.metadata({ examples: [null] }),
-      ),
-      folderId: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the identifier of the folder where the email template is stored.',
+    v.partial(
+      v.object({
+        body: v.pipe(
+          v.string(),
+          v.description('An object representing the body content of the email template.'),
+          v.metadata({ examples: [null] }),
         ),
-        v.metadata({ examples: [null] }),
-      ),
-      name: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the name of the email template.'),
-        v.metadata({ examples: [null] }),
-      ),
-      subject: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the subject line of the email template.'),
-        v.metadata({ examples: [null] }),
-      ),
-    }),
+        folderId: v.pipe(
+          v.string(),
+          v.description(
+            'An object representing the identifier of the folder where the email template is stored.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
+        name: v.pipe(
+          v.string(),
+          v.description('An object representing the name of the email template.'),
+          v.metadata({ examples: [null] }),
+        ),
+        subject: v.pipe(
+          v.string(),
+          v.description('An object representing the subject line of the email template.'),
+          v.metadata({ examples: [null] }),
+        ),
+      }),
+    ),
     v.metadata({ examples: [null] }),
   ),
   v.metadata({ ref: 'PublicTemplateUpdate' }),

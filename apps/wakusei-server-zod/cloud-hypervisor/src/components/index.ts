@@ -860,7 +860,14 @@ export const VmRemoveDeviceSchema = z.object({ id: z.string() })
 
 export type VmRemoveDeviceSchema = z.infer<typeof VmRemoveDeviceSchema>
 
-export const VmSnapshotConfigSchema = z.object({ destination_url: z.string() })
+export const SnapshotModeSchema = z.enum(['Full', 'Delta']).default('Full')
+
+export type SnapshotModeSchema = z.infer<typeof SnapshotModeSchema>
+
+export const VmSnapshotConfigSchema = z.object({
+  destination_url: z.string(),
+  mode: SnapshotModeSchema.exactOptional(),
+})
 
 export type VmSnapshotConfigSchema = z.infer<typeof VmSnapshotConfigSchema>
 

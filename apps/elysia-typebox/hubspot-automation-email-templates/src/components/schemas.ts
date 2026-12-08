@@ -270,31 +270,30 @@ export const PublicTemplateInputSchema = t.Object(
 
 export const PublicTemplateUpdateSchema = t.Object(
   {
-    body: t.Object(
-      {},
-      {
+    body: t.Optional(
+      t.String({
         example: null,
         description: 'An object representing the body content of the email template.',
-      },
+      }),
     ),
-    folderId: t.Object(
-      {},
-      {
+    folderId: t.Optional(
+      t.String({
         example: null,
         description:
           'An object representing the identifier of the folder where the email template is stored.',
-      },
+      }),
     ),
-    name: t.Object(
-      {},
-      { example: null, description: 'An object representing the name of the email template.' },
+    name: t.Optional(
+      t.String({
+        example: null,
+        description: 'An object representing the name of the email template.',
+      }),
     ),
-    subject: t.Object(
-      {},
-      {
+    subject: t.Optional(
+      t.String({
         example: null,
         description: 'An object representing the subject line of the email template.',
-      },
+      }),
     ),
   },
   { example: null },

@@ -1240,7 +1240,8 @@ export const contract = {
       path: '/eth/v2/debug/beacon/heads',
       tags: ['Debug'],
       summary: 'Get fork choice leaves',
-      description: 'Retrieves all possible chain heads (leaves of fork choice tree).',
+      description:
+        'Retrieves all possible chain heads (leaves of fork choice tree).\n\nFrom Gloas onwards, a leaf is a `(root, payload_status)` node, so a block can be returned twice,\nonce as its `empty` and once as its `full` node. `payload_status` is optional for compatibility\nwith existing implementations, but beacon nodes should include it. If present, it must be `full`\nfor pre-Gloas leaves.\n',
       successDescription: 'Success',
     })
     .output(
@@ -1250,6 +1251,9 @@ export const contract = {
             root: RootSchema,
             slot: Uint64Schema,
             execution_optimistic: ExecutionOptimisticSchema,
+            'payload_status?': type("'empty' | 'full'").describe(
+              '- `empty`: the node representing this block without its execution payload, even if the payload has been received.\n- `full`: the node representing this block with its execution payload.\n',
+            ),
           }),
         ).array(),
       }),

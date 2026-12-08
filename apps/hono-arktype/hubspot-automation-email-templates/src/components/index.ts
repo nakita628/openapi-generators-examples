@@ -175,12 +175,16 @@ export const PublicTemplateInputSchema = type({
 export type PublicTemplateInput = typeof PublicTemplateInputSchema.infer
 
 export const PublicTemplateUpdateSchema = type({
-  body: type({}).describe('An object representing the body content of the email template.'),
-  folderId: type({}).describe(
+  'body?': type('string').describe(
+    'An object representing the body content of the email template.',
+  ),
+  'folderId?': type('string').describe(
     'An object representing the identifier of the folder where the email template is stored.',
   ),
-  name: type({}).describe('An object representing the name of the email template.'),
-  subject: type({}).describe('An object representing the subject line of the email template.'),
+  'name?': type('string').describe('An object representing the name of the email template.'),
+  'subject?': type('string').describe(
+    'An object representing the subject line of the email template.',
+  ),
 })
 
 export type PublicTemplateUpdate = typeof PublicTemplateUpdateSchema.infer

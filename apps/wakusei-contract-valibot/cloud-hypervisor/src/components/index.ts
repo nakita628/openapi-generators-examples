@@ -1192,7 +1192,14 @@ export const VmRemoveDeviceSchema = v.object({ id: v.string() })
 
 export type VmRemoveDeviceSchema = v.InferOutput<typeof VmRemoveDeviceSchema>
 
-export const VmSnapshotConfigSchema = v.object({ destination_url: v.string() })
+export const SnapshotModeSchema = v.optional(v.picklist(['Full', 'Delta']), 'Full')
+
+export type SnapshotModeSchema = v.InferOutput<typeof SnapshotModeSchema>
+
+export const VmSnapshotConfigSchema = v.object({
+  destination_url: v.string(),
+  mode: v.optional(SnapshotModeSchema),
+})
 
 export type VmSnapshotConfigSchema = v.InferOutput<typeof VmSnapshotConfigSchema>
 

@@ -300,31 +300,30 @@ export type PublicTemplateInput = Static<typeof PublicTemplateInputSchema>
 
 export const PublicTemplateUpdateSchema = Type.Object(
   {
-    body: Type.Object(
-      {},
-      {
+    body: Type.Optional(
+      Type.String({
         description: 'An object representing the body content of the email template.',
         examples: [null],
-      },
+      }),
     ),
-    folderId: Type.Object(
-      {},
-      {
+    folderId: Type.Optional(
+      Type.String({
         description:
           'An object representing the identifier of the folder where the email template is stored.',
         examples: [null],
-      },
+      }),
     ),
-    name: Type.Object(
-      {},
-      { description: 'An object representing the name of the email template.', examples: [null] },
+    name: Type.Optional(
+      Type.String({
+        description: 'An object representing the name of the email template.',
+        examples: [null],
+      }),
     ),
-    subject: Type.Object(
-      {},
-      {
+    subject: Type.Optional(
+      Type.String({
         description: 'An object representing the subject line of the email template.',
         examples: [null],
-      },
+      }),
     ),
   },
   { examples: [null] },

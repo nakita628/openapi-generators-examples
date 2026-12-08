@@ -1226,6 +1226,12 @@ export const ethRouter = t.router({
               root: RootSchema,
               slot: Uint64Schema,
               execution_optimistic: ExecutionOptimisticSchema,
+              payload_status: Schema.optionalKey(
+                Schema.Literals(['empty', 'full']).annotate({
+                  description:
+                    '- `empty`: the node representing this block without its execution payload, even if the payload has been received.\n- `full`: the node representing this block with its execution payload.\n',
+                }),
+              ),
             }),
           ),
         }),

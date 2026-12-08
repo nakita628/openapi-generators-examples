@@ -1,8 +1,8 @@
 import { defineConfig } from 'openapi-to-trpc'
 
 export default defineConfig({
-  // Martin 2.0.0, official OpenAPI spec:
-  // https://github.com/maplibre/martin/blob/e6011271e3de61218d9583eed0f06c15f2a24e80/crates/martin/openapi.json
+  // Martin 2.1.0, official OpenAPI spec:
+  // https://github.com/maplibre/martin/blob/59021f43408b7f4a31c968c1e68b4451cef4232c/crates/martin/openapi.json
   input: 'https://raw.githubusercontent.com/maplibre/martin/main/crates/martin/openapi.json',
   schema: 'valibot',
 })

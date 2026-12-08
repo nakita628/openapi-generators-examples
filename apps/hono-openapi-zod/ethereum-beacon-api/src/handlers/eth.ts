@@ -3045,7 +3045,8 @@ export const ethHandler = new Hono()
     describeRoute({
       operationId: 'getDebugChainHeadsV2',
       summary: 'Get fork choice leaves',
-      description: 'Retrieves all possible chain heads (leaves of fork choice tree).',
+      description:
+        'Retrieves all possible chain heads (leaves of fork choice tree).\n\nFrom Gloas onwards, a leaf is a `(root, payload_status)` node, so a block can be returned twice,\nonce as its `empty` and once as its `full` node. `payload_status` is optional for compatibility\nwith existing implementations, but beacon nodes should include it. If present, it must be `full`\nfor pre-Gloas leaves.\n',
       tags: ['Debug'],
       responses: {
         '200': {
@@ -3059,6 +3060,13 @@ export const ethHandler = new Hono()
                       root: RootSchema,
                       slot: Uint64Schema,
                       execution_optimistic: ExecutionOptimisticSchema,
+                      payload_status: z
+                        .enum(['empty', 'full'])
+                        .meta({
+                          description:
+                            '- `empty`: the node representing this block without its execution payload, even if the payload has been received.\n- `full`: the node representing this block with its execution payload.\n',
+                        })
+                        .exactOptional(),
                     }),
                   ),
                 }),

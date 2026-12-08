@@ -113,30 +113,34 @@ export const contract = {
           .pipe(z.int64())
           .meta({ examples: [null] }),
         body: z
-          .object({})
+          .string()
           .meta({
             description: 'An object representing the body content of the email template.',
             examples: [null],
-          }),
+          })
+          .exactOptional(),
         folderId: z
-          .object({})
+          .string()
           .meta({
             description:
               'An object representing the identifier of the folder where the email template is stored.',
             examples: [null],
-          }),
+          })
+          .exactOptional(),
         name: z
-          .object({})
+          .string()
           .meta({
             description: 'An object representing the name of the email template.',
             examples: [null],
-          }),
+          })
+          .exactOptional(),
         subject: z
-          .object({})
+          .string()
           .meta({
             description: 'An object representing the subject line of the email template.',
             examples: [null],
-          }),
+          })
+          .exactOptional(),
       }),
     )
     .output(PublicTemplateSchema),

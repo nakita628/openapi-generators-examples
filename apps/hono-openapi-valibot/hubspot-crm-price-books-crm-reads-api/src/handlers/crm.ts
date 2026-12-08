@@ -63,9 +63,11 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.invoices.write'] },
         { oauth2: ['crm.objects.contacts.sensitive.write.v2'] },
         { oauth2: ['crm.objects.calls.read'] },
+        { oauth2: ['crm.objects.deal_splits.write'] },
         { oauth2: ['crm.objects.users.write'] },
         { oauth2: ['crm.objects.custom.sensitive.read.v2'] },
         { oauth2: ['crm.objects.meetings.read'] },
+        { oauth2: ['crm.objects.deal_splits.read'] },
         { oauth2: ['crm.objects.users.read'] },
         { oauth2: ['crm.objects.orders.write'] },
         { oauth2: ['crm.objects.partner-services.read'] },
@@ -89,9 +91,9 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.meetings.write'] },
         { oauth2: ['crm.objects.invoices.read'] },
         { oauth2: ['crm.objects.projects.highly_sensitive.read'] },
+        { oauth2: ['crm.objects.quote_templates.read'] },
         { oauth2: ['crm.objects.custom.write'] },
         { oauth2: ['crm.objects.notes.write'] },
-        { oauth2: ['tickets.sensitive.v2'] },
         { oauth2: ['crm.objects.deals.write'] },
         { oauth2: ['e-commerce'] },
         { oauth2: ['crm.objects.appointments.read'] },
@@ -112,7 +114,6 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.deals.sensitive.read.v2'] },
         { oauth2: ['crm.objects.projects.sensitive.write'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['tickets.highly_sensitive.v2'] },
         { oauth2: ['crm.objects.leads.read'] },
         { oauth2: ['crm.objects.leads.write'] },
         { oauth2: ['crm.objects.carts.read'] },
@@ -140,17 +141,26 @@ export const crmHandler = new Hono()
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             'false',
           ),
-          v.metadata({ examples: [null] }),
+          v.metadata({ examples: [null], default: false }),
         ),
         associations: v.optional(
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'string', examples: [null] },
+                examples: [null],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -164,7 +174,13 @@ export const crmHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.metadata({
+                type: 'integer',
+                format: 'int32',
+                minimum: -2147483648,
+                maximum: 2147483647,
+                examples: [null],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -179,6 +195,11 @@ export const crmHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'string', examples: [null] },
+                examples: [null],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -191,6 +212,11 @@ export const crmHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'string', examples: [null] },
+                examples: [null],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -262,9 +288,11 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.invoices.write'] },
         { oauth2: ['crm.objects.contacts.sensitive.write.v2'] },
         { oauth2: ['crm.objects.calls.read'] },
+        { oauth2: ['crm.objects.deal_splits.write'] },
         { oauth2: ['crm.objects.users.write'] },
         { oauth2: ['crm.objects.custom.sensitive.read.v2'] },
         { oauth2: ['crm.objects.meetings.read'] },
+        { oauth2: ['crm.objects.deal_splits.read'] },
         { oauth2: ['crm.objects.users.read'] },
         { oauth2: ['crm.objects.orders.write'] },
         { oauth2: ['crm.objects.partner-services.read'] },
@@ -288,9 +316,9 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.meetings.write'] },
         { oauth2: ['crm.objects.invoices.read'] },
         { oauth2: ['crm.objects.projects.highly_sensitive.read'] },
+        { oauth2: ['crm.objects.quote_templates.read'] },
         { oauth2: ['crm.objects.custom.write'] },
         { oauth2: ['crm.objects.notes.write'] },
-        { oauth2: ['tickets.sensitive.v2'] },
         { oauth2: ['crm.objects.deals.write'] },
         { oauth2: ['e-commerce'] },
         { oauth2: ['crm.objects.appointments.read'] },
@@ -311,7 +339,6 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.deals.sensitive.read.v2'] },
         { oauth2: ['crm.objects.projects.sensitive.write'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['tickets.highly_sensitive.v2'] },
         { oauth2: ['crm.objects.leads.read'] },
         { oauth2: ['crm.objects.leads.write'] },
         { oauth2: ['crm.objects.carts.read'] },
@@ -338,12 +365,16 @@ export const crmHandler = new Hono()
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             'false',
           ),
-          v.metadata({ examples: [null] }),
+          v.metadata({ examples: [null], default: false }),
         ),
       }),
     ),
@@ -400,9 +431,11 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.invoices.write'] },
         { oauth2: ['crm.objects.contacts.sensitive.write.v2'] },
         { oauth2: ['crm.objects.calls.read'] },
+        { oauth2: ['crm.objects.deal_splits.write'] },
         { oauth2: ['crm.objects.users.write'] },
         { oauth2: ['crm.objects.custom.sensitive.read.v2'] },
         { oauth2: ['crm.objects.meetings.read'] },
+        { oauth2: ['crm.objects.deal_splits.read'] },
         { oauth2: ['crm.objects.users.read'] },
         { oauth2: ['crm.objects.orders.write'] },
         { oauth2: ['crm.objects.partner-services.read'] },
@@ -426,9 +459,9 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.meetings.write'] },
         { oauth2: ['crm.objects.invoices.read'] },
         { oauth2: ['crm.objects.projects.highly_sensitive.read'] },
+        { oauth2: ['crm.objects.quote_templates.read'] },
         { oauth2: ['crm.objects.custom.write'] },
         { oauth2: ['crm.objects.notes.write'] },
-        { oauth2: ['tickets.sensitive.v2'] },
         { oauth2: ['crm.objects.deals.write'] },
         { oauth2: ['e-commerce'] },
         { oauth2: ['crm.objects.appointments.read'] },
@@ -449,7 +482,6 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.deals.sensitive.read.v2'] },
         { oauth2: ['crm.objects.projects.sensitive.write'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['tickets.highly_sensitive.v2'] },
         { oauth2: ['crm.objects.leads.read'] },
         { oauth2: ['crm.objects.leads.write'] },
         { oauth2: ['crm.objects.carts.read'] },
@@ -479,17 +511,26 @@ export const crmHandler = new Hono()
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             'false',
           ),
-          v.metadata({ examples: [null] }),
+          v.metadata({ examples: [null], default: false }),
         ),
         associations: v.optional(
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'string', examples: [null] },
+                examples: [null],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -503,6 +544,11 @@ export const crmHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'string', examples: [null] },
+                examples: [null],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -515,6 +561,11 @@ export const crmHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'string', examples: [null] },
+                examples: [null],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),

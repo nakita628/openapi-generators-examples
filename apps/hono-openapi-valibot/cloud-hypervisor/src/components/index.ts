@@ -1365,8 +1365,15 @@ export const VmRemoveDeviceSchema = v.pipe(
 
 export type VmRemoveDevice = v.InferOutput<typeof VmRemoveDeviceSchema>
 
+export const SnapshotModeSchema = v.pipe(
+  v.optional(v.picklist(['Full', 'Delta']), 'Full'),
+  v.metadata({ ref: 'SnapshotMode' }),
+)
+
+export type SnapshotMode = v.InferOutput<typeof SnapshotModeSchema>
+
 export const VmSnapshotConfigSchema = v.pipe(
-  v.object({ destination_url: v.string() }),
+  v.object({ destination_url: v.string(), mode: v.optional(SnapshotModeSchema) }),
   v.metadata({ ref: 'VmSnapshotConfig' }),
 )
 
