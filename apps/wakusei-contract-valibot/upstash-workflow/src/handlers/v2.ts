@@ -21,14 +21,30 @@ export const getV2WorkflowsBulkActionsActionId = os.getV2WorkflowsBulkActionsAct
 export const getV2WorkflowsLogs = os.getV2WorkflowsLogs.handler(async ({ input }) => { throw new Error('Not implemented') })
 export const getV2WorkflowsDlq = os.getV2WorkflowsDlq.handler(async ({ input }) => { throw new Error('Not implemented') })
 export const deleteV2WorkflowsDlq = os.deleteV2WorkflowsDlq.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const deleteV2WorkflowsDlqBulk = os.deleteV2WorkflowsDlqBulk.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postV2WorkflowsDlqResumeBulk = os.postV2WorkflowsDlqResumeBulk.handler(
+  async ({ input }) => { throw new Error('Not implemented') },
+)
+export const postV2WorkflowsDlqRestartBulk = os.postV2WorkflowsDlqRestartBulk.handler(
+  async ({ input }) => { throw new Error('Not implemented') },
+)
+export const deleteV2WorkflowsDlqMulti = os.deleteV2WorkflowsDlqMulti.handler(
+  async ({ input }) => { throw new Error('Not implemented') },
+)
 export const getV2WorkflowsDlqDlqId = os.getV2WorkflowsDlqDlqId.handler(async ({ input }) => { throw new Error('Not implemented') })
 export const deleteV2WorkflowsDlqDlqId = os.deleteV2WorkflowsDlqDlqId.handler(
+  async ({ input }) => { throw new Error('Not implemented') },
+)
+export const postV2WorkflowsDlqResumeMulti = os.postV2WorkflowsDlqResumeMulti.handler(
   async ({ input }) => { throw new Error('Not implemented') },
 )
 export const postV2WorkflowsDlqResumeDlqId = os.postV2WorkflowsDlqResumeDlqId.handler(
   async ({ input }) => { throw new Error('Not implemented') },
 )
 export const postV2WorkflowsDlqResume = os.postV2WorkflowsDlqResume.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postV2WorkflowsDlqRestartMulti = os.postV2WorkflowsDlqRestartMulti.handler(
+  async ({ input }) => { throw new Error('Not implemented') },
+)
 export const postV2WorkflowsDlqRestartDlqId = os.postV2WorkflowsDlqRestartDlqId.handler(
   async ({ input }) => { throw new Error('Not implemented') },
 )

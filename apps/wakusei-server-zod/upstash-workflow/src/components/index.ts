@@ -4,6 +4,54 @@ export const ErrorSchema = z.object({ error: z.string().meta({ description: 'Err
 
 export type ErrorSchema = z.infer<typeof ErrorSchema>
 
+export const DLQBulkActionCreatedSchema = z
+  .object({
+    actionId: z
+      .string()
+      .meta({ description: "ID used to check the background action's progress." }),
+    total: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({
+        description:
+          'Number of failed workflow runs matching the filters when the action was created.',
+      }),
+  })
+  .meta({ examples: [{ actionId: 'action_...', total: 42 }] })
+
+export type DLQBulkActionCreatedSchema = z.infer<typeof DLQBulkActionCreatedSchema>
+
+export const DLQMultipleIdsRequestSchema = z
+  .object({ dlqIds: z.array(z.string()).min(1).meta({ description: 'DLQ IDs to process.' }) })
+  .meta({ examples: [{ dlqIds: ['dlq_id_1', 'dlq_id_2'] }] })
+
+export type DLQMultipleIdsRequestSchema = z.infer<typeof DLQMultipleIdsRequestSchema>
+
+export const DLQMultipleWorkflowResponseSchema = z.object({
+  workflowRuns: z
+    .array(
+      z.object({
+        workflowRunId: z.string().meta({ description: 'ID of the new workflow run.' }),
+        workflowCreatedAt: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({ description: 'Creation time of the new run in Unix milliseconds.' }),
+        deduplicated: z
+          .boolean()
+          .meta({ description: 'Whether the workflow run was deduplicated.' })
+          .exactOptional(),
+      }),
+    )
+    .meta({
+      description:
+        'Results for the Workflow DLQ entries in the supplied ID list, in request order.',
+    }),
+})
+
+export type DLQMultipleWorkflowResponseSchema = z.infer<typeof DLQMultipleWorkflowResponseSchema>
+
 export const FlowControlKeySchema = z.object({
   flowControlKey: z.string().meta({ description: 'The flow control key name' }).exactOptional(),
   waitlistSize: z
@@ -490,7 +538,10 @@ export type WorkflowRunSchema = z.infer<typeof WorkflowRunSchema>
 
 export const BulkActionSchema = z.object({
   actionId: z.string().meta({ description: 'The ID of the bulk action.' }).exactOptional(),
-  kind: z.literal('cancel').meta({ description: 'The kind of the bulk action.' }).exactOptional(),
+  kind: z
+    .enum(['cancel', 'dlq_delete', 'dlq_resume', 'dlq_restart'])
+    .meta({ description: 'The kind of the bulk action.' })
+    .exactOptional(),
   state: z
     .enum(['IN_PROGRESS', 'FINISHED'])
     .meta({
@@ -504,7 +555,7 @@ export const BulkActionSchema = z.object({
     .pipe(z.int64())
     .meta({
       description:
-        'The number of in-progress workflow runs that matched the filter when the bulk action was created.',
+        'The number of workflow runs that matched the filter when the bulk action was created.',
     })
     .exactOptional(),
   processed: z
@@ -534,7 +585,7 @@ export const BulkActionSchema = z.object({
     .record(z.string(), z.array(z.string()))
     .meta({
       description:
-        'The filter the bulk action was created with. Keys are the filter parameter names of the bulk cancel request, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n',
+        "The filter the bulk action was created with. Keys are the request's filter parameter names, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n",
       examples: [
         { workflowUrl: ['https://example.com/api/workflow'], label: ['label_1', 'label_2'] },
       ],

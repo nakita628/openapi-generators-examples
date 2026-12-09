@@ -224,6 +224,7 @@ export const apiHandler = new Hono()
               example: {
                 parameters: 'temperature 0.7\nnum_ctx 2048',
                 license: 'Gemma Terms of Use \n\nLast modified: February 21, 2024...',
+                licenses: ['Gemma Terms of Use \n\nLast modified: February 21, 2024...'],
                 capabilities: ['completion', 'thinking', 'vision'],
                 thinking: { values: [false, true], default: true },
                 modified_at: '2025-08-14T15:49:43.634137516-07:00',

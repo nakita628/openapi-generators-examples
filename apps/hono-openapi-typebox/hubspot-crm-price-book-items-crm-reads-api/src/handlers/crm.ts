@@ -91,9 +91,11 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.invoices.write'] },
         { oauth2: ['crm.objects.contacts.sensitive.write.v2'] },
         { oauth2: ['crm.objects.calls.read'] },
+        { oauth2: ['crm.objects.deal_splits.write'] },
         { oauth2: ['crm.objects.users.write'] },
         { oauth2: ['crm.objects.custom.sensitive.read.v2'] },
         { oauth2: ['crm.objects.meetings.read'] },
+        { oauth2: ['crm.objects.deal_splits.read'] },
         { oauth2: ['crm.objects.users.read'] },
         { oauth2: ['crm.objects.orders.write'] },
         { oauth2: ['crm.objects.partner-services.read'] },
@@ -117,9 +119,9 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.meetings.write'] },
         { oauth2: ['crm.objects.invoices.read'] },
         { oauth2: ['crm.objects.projects.highly_sensitive.read'] },
+        { oauth2: ['crm.objects.quote_templates.read'] },
         { oauth2: ['crm.objects.custom.write'] },
         { oauth2: ['crm.objects.notes.write'] },
-        { oauth2: ['tickets.sensitive.v2'] },
         { oauth2: ['crm.objects.deals.write'] },
         { oauth2: ['e-commerce'] },
         { oauth2: ['crm.objects.appointments.read'] },
@@ -140,7 +142,6 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.deals.sensitive.read.v2'] },
         { oauth2: ['crm.objects.projects.sensitive.write'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['tickets.highly_sensitive.v2'] },
         { oauth2: ['crm.objects.leads.read'] },
         { oauth2: ['crm.objects.leads.write'] },
         { oauth2: ['crm.objects.carts.read'] },
@@ -168,6 +169,7 @@ export const crmHandler = new Hono()
           archived: Type.Optional(
             Codec(
               Type.String({
+                examples: [null],
                 pattern:
                   '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 default: 'false',
@@ -182,9 +184,21 @@ export const crmHandler = new Hono()
           limit: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '10' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.Refine(
+                    Type.String({
+                      examples: [null],
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                      default: '10',
+                    }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
+                  (value) => Number(value) >= -2147483648,
+                  () => 'must be >= -2147483648',
+                ),
+                (value) => Number(value) <= 2147483647,
+                () => 'must be <= 2147483647',
               ),
             )
               .Decode((value) => Number(value))
@@ -260,9 +274,11 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.invoices.write'] },
         { oauth2: ['crm.objects.contacts.sensitive.write.v2'] },
         { oauth2: ['crm.objects.calls.read'] },
+        { oauth2: ['crm.objects.deal_splits.write'] },
         { oauth2: ['crm.objects.users.write'] },
         { oauth2: ['crm.objects.custom.sensitive.read.v2'] },
         { oauth2: ['crm.objects.meetings.read'] },
+        { oauth2: ['crm.objects.deal_splits.read'] },
         { oauth2: ['crm.objects.users.read'] },
         { oauth2: ['crm.objects.orders.write'] },
         { oauth2: ['crm.objects.partner-services.read'] },
@@ -286,9 +302,9 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.meetings.write'] },
         { oauth2: ['crm.objects.invoices.read'] },
         { oauth2: ['crm.objects.projects.highly_sensitive.read'] },
+        { oauth2: ['crm.objects.quote_templates.read'] },
         { oauth2: ['crm.objects.custom.write'] },
         { oauth2: ['crm.objects.notes.write'] },
-        { oauth2: ['tickets.sensitive.v2'] },
         { oauth2: ['crm.objects.deals.write'] },
         { oauth2: ['e-commerce'] },
         { oauth2: ['crm.objects.appointments.read'] },
@@ -309,7 +325,6 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.deals.sensitive.read.v2'] },
         { oauth2: ['crm.objects.projects.sensitive.write'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['tickets.highly_sensitive.v2'] },
         { oauth2: ['crm.objects.leads.read'] },
         { oauth2: ['crm.objects.leads.write'] },
         { oauth2: ['crm.objects.carts.read'] },
@@ -336,6 +351,7 @@ export const crmHandler = new Hono()
           archived: Type.Optional(
             Codec(
               Type.String({
+                examples: [null],
                 pattern:
                   '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 default: 'false',
@@ -400,9 +416,11 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.invoices.write'] },
         { oauth2: ['crm.objects.contacts.sensitive.write.v2'] },
         { oauth2: ['crm.objects.calls.read'] },
+        { oauth2: ['crm.objects.deal_splits.write'] },
         { oauth2: ['crm.objects.users.write'] },
         { oauth2: ['crm.objects.custom.sensitive.read.v2'] },
         { oauth2: ['crm.objects.meetings.read'] },
+        { oauth2: ['crm.objects.deal_splits.read'] },
         { oauth2: ['crm.objects.users.read'] },
         { oauth2: ['crm.objects.orders.write'] },
         { oauth2: ['crm.objects.partner-services.read'] },
@@ -426,9 +444,9 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.meetings.write'] },
         { oauth2: ['crm.objects.invoices.read'] },
         { oauth2: ['crm.objects.projects.highly_sensitive.read'] },
+        { oauth2: ['crm.objects.quote_templates.read'] },
         { oauth2: ['crm.objects.custom.write'] },
         { oauth2: ['crm.objects.notes.write'] },
-        { oauth2: ['tickets.sensitive.v2'] },
         { oauth2: ['crm.objects.deals.write'] },
         { oauth2: ['e-commerce'] },
         { oauth2: ['crm.objects.appointments.read'] },
@@ -449,7 +467,6 @@ export const crmHandler = new Hono()
         { oauth2: ['crm.objects.deals.sensitive.read.v2'] },
         { oauth2: ['crm.objects.projects.sensitive.write'] },
         { oauth2: ['crm.objects.quotes.write'] },
-        { oauth2: ['tickets.highly_sensitive.v2'] },
         { oauth2: ['crm.objects.leads.read'] },
         { oauth2: ['crm.objects.leads.write'] },
         { oauth2: ['crm.objects.carts.read'] },
@@ -481,6 +498,7 @@ export const crmHandler = new Hono()
           archived: Type.Optional(
             Codec(
               Type.String({
+                examples: [null],
                 pattern:
                   '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 default: 'false',

@@ -2,6 +2,8 @@ import { initTRPC, TRPCError } from '@trpc/server'
 import { type } from 'arktype'
 import {
   BulkActionSchema,
+  DLQBulkActionCreatedSchema,
+  DLQMultipleWorkflowResponseSchema,
   FlowControlKeySchema,
   NotifyResponseSchema,
   SigningKeysSchema,
@@ -230,7 +232,6 @@ export const v2Router = t.router({
   deleteV2WorkflowsDlq: t.procedure
     .input(
       type({
-        'dlqIds?': 'string[]',
         'cursor?': 'string',
         'count?': 'number.integer',
         'fromDate?': type('bigint | number.integer')
@@ -277,8 +278,143 @@ export const v2Router = t.router({
           )
           .describe('The number of workflow runs that were deleted.'),
         'cursor?': type('string').describe(
-          'Pagination cursor for the next batch. Only present when using filters without DLQ IDs.',
+          'Pagination cursor for the next batch, when more results remain.',
         ),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteV2WorkflowsDlqBulk: t.procedure
+    .input(
+      type({
+        'fromDate?': type('bigint | number.integer')
+          .or(/^-?\d+$/)
+          .pipe((data) => BigInt(data))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'toDate?': type('bigint | number.integer')
+          .or(/^-?\d+$/)
+          .pipe((data) => BigInt(data))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'workflowUrl?': 'string[]',
+        'workflowRunId?': 'string',
+        'workflowCreatedAt?': type('bigint | number.integer')
+          .or(/^-?\d+$/)
+          .pipe((data) => BigInt(data))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'label?': 'string[]',
+        'failureFunctionState?': 'string[]',
+        'callerIp?': 'string[]',
+        'flowControlKey?': 'string[]',
+      }),
+    )
+    .output(DLQBulkActionCreatedSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postV2WorkflowsDlqResumeBulk: t.procedure
+    .input(
+      type({
+        'fromDate?': type('bigint | number.integer')
+          .or(/^-?\d+$/)
+          .pipe((data) => BigInt(data))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'toDate?': type('bigint | number.integer')
+          .or(/^-?\d+$/)
+          .pipe((data) => BigInt(data))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'workflowUrl?': 'string[]',
+        'workflowRunId?': 'string',
+        'workflowCreatedAt?': type('bigint | number.integer')
+          .or(/^-?\d+$/)
+          .pipe((data) => BigInt(data))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'label?': 'string[]',
+        'failureFunctionState?': 'string[]',
+        'callerIp?': 'string[]',
+        'flowControlKey?': 'string[]',
+      }),
+    )
+    .output(DLQBulkActionCreatedSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postV2WorkflowsDlqRestartBulk: t.procedure
+    .input(
+      type({
+        'fromDate?': type('bigint | number.integer')
+          .or(/^-?\d+$/)
+          .pipe((data) => BigInt(data))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'toDate?': type('bigint | number.integer')
+          .or(/^-?\d+$/)
+          .pipe((data) => BigInt(data))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'workflowUrl?': 'string[]',
+        'workflowRunId?': 'string',
+        'workflowCreatedAt?': type('bigint | number.integer')
+          .or(/^-?\d+$/)
+          .pipe((data) => BigInt(data))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'label?': 'string[]',
+        'failureFunctionState?': 'string[]',
+        'callerIp?': 'string[]',
+        'flowControlKey?': 'string[]',
+      }),
+    )
+    .output(DLQBulkActionCreatedSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteV2WorkflowsDlqMulti: t.procedure
+    .input(type({ 'dlqIds?': type('string[]').and(type('unknown[] >= 1')) }))
+    .output(
+      type({
+        deleted: type('bigint | number.integer')
+          .or(/^-?\d+$/)
+          .pipe((data) => BigInt(data))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          )
+          .describe('Number of DLQ entries deleted.'),
       }),
     )
     .mutation(() => {
@@ -293,6 +429,12 @@ export const v2Router = t.router({
   deleteV2WorkflowsDlqDlqId: t.procedure.input(type({ dlqId: 'string' })).mutation(() => {
     throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
   }),
+  postV2WorkflowsDlqResumeMulti: t.procedure
+    .input(type({ 'dlqIds?': type('string[]').and(type('unknown[] >= 1')) }))
+    .output(DLQMultipleWorkflowResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
   postV2WorkflowsDlqResumeDlqId: t.procedure
     .input(type({ dlqId: 'string' }))
     .output(
@@ -319,7 +461,6 @@ export const v2Router = t.router({
   postV2WorkflowsDlqResume: t.procedure
     .input(
       type({
-        'dlqIds?': 'string[]',
         'cursor?': 'string',
         'count?': 'number.integer',
         'fromDate?': type('bigint | number.integer')
@@ -384,6 +525,12 @@ export const v2Router = t.router({
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
+  postV2WorkflowsDlqRestartMulti: t.procedure
+    .input(type({ 'dlqIds?': type('string[]').and(type('unknown[] >= 1')) }))
+    .output(DLQMultipleWorkflowResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
   postV2WorkflowsDlqRestartDlqId: t.procedure
     .input(type({ dlqId: 'string' }))
     .output(
@@ -410,7 +557,6 @@ export const v2Router = t.router({
   postV2WorkflowsDlqRestart: t.procedure
     .input(
       type({
-        'dlqIds?': 'string[]',
         'cursor?': 'string',
         'count?': 'number.integer',
         'fromDate?': type('bigint | number.integer')

@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { sValidator } from '@hono/standard-validator'
 import { type } from 'arktype'
+import { DLQMultipleIdsRequestSchema } from '../components'
 
 export const v2Handler = new Hono()
   .post(
@@ -241,9 +242,6 @@ export const v2Handler = new Hono()
     sValidator(
       'query',
       type({
-        'dlqIds?': type('unknown')
-          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-          .to('string[]'),
         'cursor?': 'string',
         'count?': type('string').pipe((data, ctx) => {
           const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
@@ -290,8 +288,219 @@ export const v2Handler = new Hono()
     ),
     (c) => { throw new Error('Not implemented') },
   )
+  .delete(
+    '/v2/workflows/dlq/bulk',
+    sValidator(
+      'query',
+      type({
+        'fromDate?': type('string')
+          .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'toDate?': type('string')
+          .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'workflowUrl?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'workflowRunId?': 'string',
+        'workflowCreatedAt?': type('string')
+          .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'label?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'failureFunctionState?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'callerIp?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'flowControlKey?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/resume/bulk',
+    sValidator(
+      'query',
+      type({
+        'fromDate?': type('string')
+          .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'toDate?': type('string')
+          .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'workflowUrl?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'workflowRunId?': 'string',
+        'workflowCreatedAt?': type('string')
+          .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'label?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'failureFunctionState?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'callerIp?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'flowControlKey?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'upstash-retries?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'upstash-delay?': 'string',
+        'upstash-retry-delay?': 'string',
+        'upstash-flow-control-key?': 'string',
+        'upstash-flow-control-value?': 'string',
+        'upstash-label?': 'string',
+        'upstash-failure-callback?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/restart/bulk',
+    sValidator(
+      'query',
+      type({
+        'fromDate?': type('string')
+          .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'toDate?': type('string')
+          .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'workflowUrl?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'workflowRunId?': 'string',
+        'workflowCreatedAt?': type('string')
+          .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'label?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'failureFunctionState?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'callerIp?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'flowControlKey?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'upstash-retries?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'upstash-delay?': 'string',
+        'upstash-retry-delay?': 'string',
+        'upstash-flow-control-key?': 'string',
+        'upstash-flow-control-value?': 'string',
+        'upstash-label?': 'string',
+        'upstash-failure-callback?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/v2/workflows/dlq/multi',
+    sValidator(
+      'query',
+      type({
+        'dlqIds?': type('unknown').pipe(
+          (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+          type('string[]').and(type('unknown[] >= 1')),
+        ),
+      }),
+    ),
+    sValidator('json', DLQMultipleIdsRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
   .get('/v2/workflows/dlq/:dlqId', sValidator('param', type({ dlqId: 'string' })), (c) => { throw new Error('Not implemented') })
   .delete('/v2/workflows/dlq/:dlqId', sValidator('param', type({ dlqId: 'string' })), (c) => { throw new Error('Not implemented') })
+  .post(
+    '/v2/workflows/dlq/resume/multi',
+    sValidator(
+      'query',
+      type({
+        'dlqIds?': type('unknown').pipe(
+          (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+          type('string[]').and(type('unknown[] >= 1')),
+        ),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'upstash-retries?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'upstash-delay?': 'string',
+        'upstash-retry-delay?': 'string',
+        'upstash-flow-control-key?': 'string',
+        'upstash-flow-control-value?': 'string',
+        'upstash-label?': 'string',
+        'upstash-failure-callback?': 'string',
+      }),
+    ),
+    sValidator('json', DLQMultipleIdsRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
   .post(
     '/v2/workflows/dlq/resume/:dlqId',
     sValidator('param', type({ dlqId: 'string' })),
@@ -317,9 +526,6 @@ export const v2Handler = new Hono()
     sValidator(
       'query',
       type({
-        'dlqIds?': type('unknown')
-          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-          .to('string[]'),
         'cursor?': 'string',
         'count?': type('string').pipe((data, ctx) => {
           const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
@@ -379,6 +585,35 @@ export const v2Handler = new Hono()
         'upstash-failure-callback?': 'string',
       }),
     ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/restart/multi',
+    sValidator(
+      'query',
+      type({
+        'dlqIds?': type('unknown').pipe(
+          (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+          type('string[]').and(type('unknown[] >= 1')),
+        ),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'upstash-retries?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'upstash-delay?': 'string',
+        'upstash-retry-delay?': 'string',
+        'upstash-flow-control-key?': 'string',
+        'upstash-flow-control-value?': 'string',
+        'upstash-label?': 'string',
+        'upstash-failure-callback?': 'string',
+      }),
+    ),
+    sValidator('json', DLQMultipleIdsRequestSchema),
     (c) => { throw new Error('Not implemented') },
   )
   .post(
@@ -406,9 +641,6 @@ export const v2Handler = new Hono()
     sValidator(
       'query',
       type({
-        'dlqIds?': type('unknown')
-          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-          .to('string[]'),
         'cursor?': 'string',
         'count?': type('string').pipe((data, ctx) => {
           const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN

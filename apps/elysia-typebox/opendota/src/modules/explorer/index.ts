@@ -7,7 +7,8 @@ export const explorer = new Elysia().get('/explorer', ({ query }) => { throw new
   detail: {
     tags: ['explorer'],
     summary: 'GET /explorer',
-    description: 'Submit arbitrary SQL queries to the database',
+    description:
+      'Submit arbitrary SQL queries to the database. This call counts as 10 calls for rate limit (but not billing) purposes.',
     operationId: 'get_explorer',
   },
 })

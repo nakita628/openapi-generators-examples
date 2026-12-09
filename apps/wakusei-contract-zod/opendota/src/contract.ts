@@ -1584,7 +1584,8 @@ export const contract = {
       path: '/explorer',
       tags: ['explorer'],
       summary: 'GET /explorer',
-      description: 'Submit arbitrary SQL queries to the database',
+      description:
+        'Submit arbitrary SQL queries to the database. This call counts as 10 calls for rate limit (but not billing) purposes.',
       successDescription: 'Success',
     })
     .input(z.object({ sql: z.string().exactOptional() })),

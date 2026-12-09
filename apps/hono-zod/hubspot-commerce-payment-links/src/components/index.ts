@@ -1095,206 +1095,6 @@ export const FeeRequestSchema = z
 
 export type FeeRequest = z.infer<typeof FeeRequestSchema>
 
-export const LineItemCloneCreateRequestSchema = z
-  .object({
-    allowBuyerSelectedQuantity: z
-      .object({})
-      .meta({
-        description:
-          'An object indicating whether the buyer can select the quantity of the line item.',
-        examples: [null],
-      }),
-    billingCycleAnchorDate: z
-      .object({})
-      .meta({
-        description:
-          'An object representing the anchor date for the billing cycle of the line item.',
-        examples: [null],
-      }),
-    billingStartDelayDays: z
-      .object({})
-      .meta({
-        description:
-          'An object representing the number of days to delay the start of billing for the line item.',
-        examples: [null],
-      }),
-    billingStartDelayMonths: z
-      .object({})
-      .meta({
-        description:
-          'An object representing the number of months to delay the start of billing for the line item.',
-        examples: [null],
-      }),
-    buyerSelectedQuantityMax: z
-      .object({})
-      .meta({
-        description:
-          'An object representing the maximum quantity the buyer can select for the line item.',
-        examples: [null],
-      }),
-    buyerSelectedQuantityMin: z
-      .object({})
-      .meta({
-        description:
-          'An object representing the minimum quantity the buyer can select for the line item.',
-        examples: [null],
-      }),
-    description: z
-      .object({})
-      .meta({
-        description: 'An object representing the description of the line item.',
-        examples: [null],
-      }),
-    discount: z
-      .object({})
-      .meta({
-        description: 'An object representing the discount applied to the line item.',
-        examples: [null],
-      }),
-    discountPercentage: z
-      .object({})
-      .meta({
-        description: 'An object representing the discount percentage applied to the line item.',
-        examples: [null],
-      }),
-    externalId: z
-      .object({})
-      .meta({
-        description: 'An object representing an external identifier for the line item.',
-        examples: [null],
-      }),
-    images: z
-      .object({})
-      .meta({
-        description: 'An object representing the images associated with the line item.',
-        examples: [null],
-      }),
-    isEditablePrice: z
-      .object({})
-      .meta({
-        description: 'An object indicating whether the price of the line item is editable.',
-        examples: [null],
-      }),
-    isOptional: z
-      .object({})
-      .meta({
-        description: 'An object indicating whether the line item is optional.',
-        examples: [null],
-      }),
-    lineItemCurrencyCode: z
-      .object({})
-      .meta({
-        description: 'An object representing the currency code for the line item.',
-        examples: [null],
-      }),
-    mode: z
-      .literal('CLONE')
-      .default('CLONE')
-      .meta({
-        description:
-          "A string indicating the mode of the line item creation, which is 'CLONE' for this component.",
-        examples: [null],
-      }),
-    name: z
-      .object({})
-      .meta({ description: 'An object representing the name of the line item.', examples: [null] }),
-    positionOnQuote: z
-      .object({})
-      .meta({
-        description: 'An object representing the position of the line item on the quote.',
-        examples: [null],
-      }),
-    priceBookId: z
-      .object({})
-      .meta({
-        description: 'An object representing the price book ID associated with the line item.',
-        examples: [null],
-      }),
-    pricing: z
-      .object({})
-      .meta({
-        description: 'An object representing the pricing details of the line item.',
-        examples: [null],
-      }),
-    productType: z
-      .object({})
-      .meta({
-        description: 'An object representing the type of product for the line item.',
-        examples: [null],
-      }),
-    quantity: z
-      .object({})
-      .meta({
-        description: 'An object representing the quantity of the line item.',
-        examples: [null],
-      }),
-    recurringBillingEndDate: z
-      .object({})
-      .meta({
-        description: 'An object representing the end date for recurring billing of the line item.',
-        examples: [null],
-      }),
-    recurringBillingFrequency: z
-      .object({})
-      .meta({
-        description: 'An object representing the frequency of recurring billing for the line item.',
-        examples: [null],
-      }),
-    recurringBillingPeriod: z
-      .object({})
-      .meta({
-        description:
-          'An object representing the billing period for recurring billing of the line item.',
-        examples: [null],
-      }),
-    recurringBillingStartDate: z
-      .object({})
-      .meta({
-        description:
-          'An object representing the start date for recurring billing of the line item.',
-        examples: [null],
-      }),
-    richTextDescription: z
-      .object({})
-      .meta({
-        description: 'An object representing the rich text description of the line item.',
-        examples: [null],
-      }),
-    sku: z
-      .object({})
-      .meta({
-        description: 'An object representing the stock keeping unit (SKU) of the line item.',
-        examples: [null],
-      }),
-    sourceLineItemId: z
-      .string()
-      .meta({
-        description: 'A string representing the ID of the source line item being cloned.',
-        examples: [null],
-      }),
-    taxCategory: z
-      .object({})
-      .meta({
-        description: 'An object representing the tax category of the line item.',
-        examples: [null],
-      }),
-    taxRateGroupId: z
-      .object({})
-      .meta({
-        description: 'An object representing the tax rate group ID for the line item.',
-        examples: [null],
-      }),
-    variantId: z
-      .object({})
-      .meta({
-        description: 'An object representing the variant ID of the line item.',
-        examples: [null],
-      }),
-  })
-  .meta({ examples: [null] })
-
-export type LineItemCloneCreateRequest = z.infer<typeof LineItemCloneCreateRequestSchema>
-
 export const PriceUpdateEntrySchema = z
   .object({
     currencyCode: z
@@ -1312,12 +1112,13 @@ export const PriceUpdateEntrySchema = z
       })
       .exactOptional(),
     price: z
-      .object({})
+      .number()
       .meta({
         description:
           'An object representing the price details. The specific structure of this object is not detailed in the specification.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
   })
   .meta({ examples: [null] })
 
@@ -1343,6 +1144,240 @@ export const PricingFullUpdateRequestSchema = z
   .meta({ examples: [null] })
 
 export type PricingFullUpdateRequest = z.infer<typeof PricingFullUpdateRequestSchema>
+
+export const LineItemCloneCreateRequestSchema = z
+  .object({
+    allowBuyerSelectedQuantity: z
+      .boolean()
+      .meta({
+        description:
+          'An object indicating whether the buyer can select the quantity of the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    billingCycleAnchorDate: z.iso
+      .date()
+      .meta({
+        description:
+          'An object representing the anchor date for the billing cycle of the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    billingStartDelayDays: z
+      .int32()
+      .meta({
+        description:
+          'An object representing the number of days to delay the start of billing for the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    billingStartDelayMonths: z
+      .int32()
+      .meta({
+        description:
+          'An object representing the number of months to delay the start of billing for the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    buyerSelectedQuantityMax: z
+      .number()
+      .meta({
+        description:
+          'An object representing the maximum quantity the buyer can select for the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    buyerSelectedQuantityMin: z
+      .number()
+      .meta({
+        description:
+          'An object representing the minimum quantity the buyer can select for the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    description: z
+      .string()
+      .meta({
+        description: 'An object representing the description of the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    discount: z
+      .number()
+      .meta({
+        description: 'An object representing the discount applied to the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    discountPercentage: z
+      .number()
+      .meta({
+        description: 'An object representing the discount percentage applied to the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    externalId: z
+      .string()
+      .meta({
+        description: 'An object representing an external identifier for the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    images: z
+      .string()
+      .meta({
+        description: 'An object representing the images associated with the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    isEditablePrice: z
+      .boolean()
+      .meta({
+        description: 'An object indicating whether the price of the line item is editable.',
+        examples: [null],
+      })
+      .exactOptional(),
+    isOptional: z
+      .boolean()
+      .meta({
+        description: 'An object indicating whether the line item is optional.',
+        examples: [null],
+      })
+      .exactOptional(),
+    lineItemCurrencyCode: z
+      .string()
+      .meta({
+        description: 'An object representing the currency code for the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    mode: z
+      .literal('CLONE')
+      .default('CLONE')
+      .meta({
+        description:
+          "A string indicating the mode of the line item creation, which is 'CLONE' for this component.",
+        examples: [null],
+      }),
+    name: z
+      .string()
+      .meta({ description: 'An object representing the name of the line item.', examples: [null] })
+      .exactOptional(),
+    positionOnQuote: z
+      .int32()
+      .meta({
+        description: 'An object representing the position of the line item on the quote.',
+        examples: [null],
+      })
+      .exactOptional(),
+    priceBookId: z
+      .string()
+      .meta({
+        description: 'An object representing the price book ID associated with the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    pricing: PricingFullUpdateRequestSchema,
+    productType: z
+      .string()
+      .meta({
+        description: 'An object representing the type of product for the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    quantity: z
+      .number()
+      .meta({
+        description: 'An object representing the quantity of the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    recurringBillingEndDate: z.iso
+      .date()
+      .meta({
+        description: 'An object representing the end date for recurring billing of the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    recurringBillingFrequency: z
+      .enum([
+        'ANNUALLY',
+        'BIWEEKLY',
+        'MONTHLY',
+        'PER_FIVE_YEARS',
+        'PER_FOUR_YEARS',
+        'PER_SIX_MONTHS',
+        'PER_THREE_YEARS',
+        'PER_TWO_YEARS',
+        'QUARTERLY',
+        'WEEKLY',
+      ])
+      .meta({
+        description: 'An object representing the frequency of recurring billing for the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    recurringBillingPeriod: z
+      .string()
+      .meta({
+        description:
+          'An object representing the billing period for recurring billing of the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    recurringBillingStartDate: z.iso
+      .date()
+      .meta({
+        description:
+          'An object representing the start date for recurring billing of the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    richTextDescription: z
+      .string()
+      .meta({
+        description: 'An object representing the rich text description of the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    sku: z
+      .string()
+      .meta({
+        description: 'An object representing the stock keeping unit (SKU) of the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    sourceLineItemId: z
+      .string()
+      .meta({
+        description: 'A string representing the ID of the source line item being cloned.',
+        examples: [null],
+      }),
+    taxCategory: z
+      .string()
+      .meta({
+        description: 'An object representing the tax category of the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    taxRateGroupId: z
+      .string()
+      .meta({
+        description: 'An object representing the tax rate group ID for the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+    variantId: z
+      .string()
+      .meta({
+        description: 'An object representing the variant ID of the line item.',
+        examples: [null],
+      })
+      .exactOptional(),
+  })
+  .meta({ examples: [null] })
+
+export type LineItemCloneCreateRequest = z.infer<typeof LineItemCloneCreateRequestSchema>
 
 export const LineItemCustomCreateRequestSchema = z
   .object({
@@ -1570,91 +1605,105 @@ export type LineItemCustomCreateRequest = z.infer<typeof LineItemCustomCreateReq
 export const LineItemFromProductCreateRequestSchema = z
   .object({
     allowBuyerSelectedQuantity: z
-      .object({})
+      .boolean()
       .meta({
         description:
           'An object indicating whether the buyer can select the quantity of the product.',
         examples: [null],
-      }),
-    billingCycleAnchorDate: z
-      .object({})
+      })
+      .exactOptional(),
+    billingCycleAnchorDate: z.iso
+      .date()
       .meta({
         description: 'An object representing the anchor date for the billing cycle.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     billingStartDelayDays: z
-      .object({})
+      .int32()
       .meta({
         description: 'An object representing the number of days to delay the start of billing.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     billingStartDelayMonths: z
-      .object({})
+      .int32()
       .meta({
         description: 'An object representing the number of months to delay the start of billing.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     buyerSelectedQuantityMax: z
-      .object({})
+      .number()
       .meta({
         description: 'An object representing the maximum quantity the buyer can select.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     buyerSelectedQuantityMin: z
-      .object({})
+      .number()
       .meta({
         description: 'An object representing the minimum quantity the buyer can select.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     description: z
-      .object({})
+      .string()
       .meta({
         description:
           'An object representing the description of the product associated with the line item.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     discount: z
-      .object({})
+      .number()
       .meta({
         description: 'An object representing any discount applied to the line item.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     discountPercentage: z
-      .object({})
+      .number()
       .meta({
         description: 'An object representing the percentage discount applied to the line item.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     externalId: z
-      .object({})
+      .string()
       .meta({
         description: 'An object representing an external identifier for the line item.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     images: z
-      .object({})
+      .string()
       .meta({
         description: 'An object representing images associated with the product.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     isEditablePrice: z
-      .object({})
+      .boolean()
       .meta({
         description: 'An object indicating whether the price of the line item is editable.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     isOptional: z
-      .object({})
+      .boolean()
       .meta({
         description: 'An object indicating whether the line item is optional.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     lineItemCurrencyCode: z
-      .object({})
+      .string()
       .meta({
         description: 'An object representing the currency code for the line item.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     mode: z
       .literal('FROM_PRODUCT')
       .default('FROM_PRODUCT')
@@ -1664,30 +1713,28 @@ export const LineItemFromProductCreateRequestSchema = z
         examples: [null],
       }),
     name: z
-      .object({})
+      .string()
       .meta({
         description:
           'An object representing the name of the product associated with the line item.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     positionOnQuote: z
-      .object({})
+      .int32()
       .meta({
         description: 'An object representing the position of the line item on a quote.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     priceBookId: z
-      .object({})
+      .string()
       .meta({
         description: 'An object representing the ID of the price book associated with the product.',
         examples: [null],
-      }),
-    pricing: z
-      .object({})
-      .meta({
-        description: 'An object representing the pricing details of the line item.',
-        examples: [null],
-      }),
+      })
+      .exactOptional(),
+    pricing: PricingFullUpdateRequestSchema,
     productId: z
       .string()
       .meta({
@@ -1695,70 +1742,92 @@ export const LineItemFromProductCreateRequestSchema = z
         examples: [null],
       }),
     productType: z
-      .object({})
-      .meta({ description: 'An object representing the type of product.', examples: [null] }),
+      .string()
+      .meta({ description: 'An object representing the type of product.', examples: [null] })
+      .exactOptional(),
     quantity: z
-      .object({})
+      .number()
       .meta({
         description:
           'An object representing the quantity of the product to be included in the line item.',
         examples: [null],
-      }),
-    recurringBillingEndDate: z
-      .object({})
+      })
+      .exactOptional(),
+    recurringBillingEndDate: z.iso
+      .date()
       .meta({
         description: 'An object representing the end date of the recurring billing cycle.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     recurringBillingFrequency: z
-      .object({})
+      .enum([
+        'ANNUALLY',
+        'BIWEEKLY',
+        'MONTHLY',
+        'PER_FIVE_YEARS',
+        'PER_FOUR_YEARS',
+        'PER_SIX_MONTHS',
+        'PER_THREE_YEARS',
+        'PER_TWO_YEARS',
+        'QUARTERLY',
+        'WEEKLY',
+      ])
       .meta({
         description: 'An object representing the frequency of recurring billing for the line item.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     recurringBillingPeriod: z
-      .object({})
+      .string()
       .meta({
         description: 'An object representing the period of the recurring billing cycle.',
         examples: [null],
-      }),
-    recurringBillingStartDate: z
-      .object({})
+      })
+      .exactOptional(),
+    recurringBillingStartDate: z.iso
+      .date()
       .meta({
         description: 'An object representing the start date of the recurring billing cycle.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     richTextDescription: z
-      .object({})
+      .string()
       .meta({
         description:
           'An object representing a rich text description of the product associated with the line item.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     sku: z
-      .object({})
+      .string()
       .meta({
         description: 'An object representing the stock keeping unit (SKU) of the product.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     taxCategory: z
-      .object({})
+      .string()
       .meta({
         description: 'An object representing the tax category of the product.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     taxRateGroupId: z
-      .object({})
+      .string()
       .meta({
         description: 'An object representing the tax rate group ID for the product.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     variantId: z
-      .object({})
+      .string()
       .meta({
         description: 'An object representing the variant ID of the product.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
   })
   .meta({ examples: [null] })
 
@@ -2021,12 +2090,13 @@ export const PaymentLinkUpdateRequestSchema = z
       })
       .exactOptional(),
     businessUnitId: z
-      .object({})
+      .string()
       .meta({
         description:
           'An object representing the business unit ID associated with the payment link.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     collectFullBillingAddress: z
       .boolean()
       .meta({
@@ -2057,15 +2127,14 @@ export const PaymentLinkUpdateRequestSchema = z
         examples: [null],
       })
       .exactOptional(),
-    dealConfigurations: z
-      .object({})
-      .meta({ description: 'An object containing deal configuration settings.', examples: [null] }),
+    dealConfigurations: DealConfigurationsSchema,
     descriptionHtml: z
-      .object({})
+      .string()
       .meta({
         description: 'An object containing the HTML description of the payment link.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     discount: DiscountRequestSchema.exactOptional(),
     discountCodeEnabled: z
       .boolean()
@@ -2076,18 +2145,20 @@ export const PaymentLinkUpdateRequestSchema = z
       })
       .exactOptional(),
     discountObjectId: z
-      .object({})
+      .string()
       .meta({
         description:
           'An object representing the discount object ID associated with the payment link.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     domainId: z
-      .object({})
+      .string()
       .meta({
         description: 'An object representing the domain ID associated with the payment link.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     enableDefaultCheckoutFees: z
       .boolean()
       .meta({
@@ -2095,12 +2166,7 @@ export const PaymentLinkUpdateRequestSchema = z
         examples: [null],
       })
       .exactOptional(),
-    expirationSettings: z
-      .object({})
-      .meta({
-        description: 'An object representing the expiration settings for the payment link.',
-        examples: [null],
-      }),
+    expirationSettings: ExpirationSettingsSchema,
     feeObjectIds: z
       .array(z.string().meta({ examples: [null] }))
       .meta({
@@ -2179,12 +2245,13 @@ export const PaymentLinkUpdateRequestSchema = z
       })
       .exactOptional(),
     successUrl: z
-      .object({})
+      .string()
       .meta({
         description:
           'An object representing the success URL where the user is redirected after a successful transaction.',
         examples: [null],
-      }),
+      })
+      .exactOptional(),
     taxObjectIds: z
       .array(z.string().meta({ examples: [null] }))
       .meta({

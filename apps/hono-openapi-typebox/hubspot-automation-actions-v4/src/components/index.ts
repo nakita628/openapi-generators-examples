@@ -31,12 +31,16 @@ export const IntegerFieldSchemaSchema = Type.Object(
   {
     maximum: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The maximum value allowed for the integer field.',
         examples: [null],
       }),
     ),
     minimum: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The minimum value allowed for the integer field.',
         examples: [null],
       }),
@@ -439,6 +443,8 @@ export const PublicOptionSchema = Type.Object(
     ),
     displayOrder: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The position of the option relative to others in the list.',
         examples: [null],
       }),
@@ -634,6 +640,8 @@ export const OptionSchema = Type.Object(
       examples: [null],
     }),
     displayOrder: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'An integer indicating the order in which the option should be displayed relative to other options.',
       examples: [null],
@@ -1410,7 +1418,11 @@ export const Oauth2SecurityScheme = {
       authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
       scopes: {
-        automation: '',
+        'workflows.all.delete': '',
+        'workflows.all.publish': '',
+        'workflows.all.read': '',
+        'workflows.all.trigger': '',
+        'workflows.all.write': '',
         'workflows.delete': '',
         'workflows.publish': '',
         'workflows.read': '',
@@ -1420,7 +1432,11 @@ export const Oauth2SecurityScheme = {
     },
   },
   'x-hubspot-app-availability': {
-    automation: { portal: ['public', 'private'], developer: false },
+    'workflows.all.delete': { portal: ['public', 'private'], developer: false },
+    'workflows.all.publish': { portal: ['public', 'private'], developer: false },
+    'workflows.all.read': { portal: ['public', 'private'], developer: false },
+    'workflows.all.trigger': { portal: ['public', 'private'], developer: false },
+    'workflows.all.write': { portal: ['public', 'private'], developer: false },
     'workflows.delete': { user: ['public', 'private'], developer: false },
     'workflows.publish': { user: ['public', 'private'], developer: false },
     'workflows.read': { user: ['public', 'private'], developer: false },

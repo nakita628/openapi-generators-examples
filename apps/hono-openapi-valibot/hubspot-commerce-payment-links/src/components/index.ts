@@ -1396,194 +1396,6 @@ export const FeeRequestSchema = v.pipe(
 
 export type FeeRequest = v.InferOutput<typeof FeeRequestSchema>
 
-export const LineItemCloneCreateRequestSchema = v.pipe(
-  v.pipe(
-    v.object({
-      allowBuyerSelectedQuantity: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object indicating whether the buyer can select the quantity of the line item.',
-        ),
-        v.metadata({ examples: [null] }),
-      ),
-      billingCycleAnchorDate: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the anchor date for the billing cycle of the line item.',
-        ),
-        v.metadata({ examples: [null] }),
-      ),
-      billingStartDelayDays: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the number of days to delay the start of billing for the line item.',
-        ),
-        v.metadata({ examples: [null] }),
-      ),
-      billingStartDelayMonths: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the number of months to delay the start of billing for the line item.',
-        ),
-        v.metadata({ examples: [null] }),
-      ),
-      buyerSelectedQuantityMax: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the maximum quantity the buyer can select for the line item.',
-        ),
-        v.metadata({ examples: [null] }),
-      ),
-      buyerSelectedQuantityMin: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the minimum quantity the buyer can select for the line item.',
-        ),
-        v.metadata({ examples: [null] }),
-      ),
-      description: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the description of the line item.'),
-        v.metadata({ examples: [null] }),
-      ),
-      discount: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the discount applied to the line item.'),
-        v.metadata({ examples: [null] }),
-      ),
-      discountPercentage: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the discount percentage applied to the line item.'),
-        v.metadata({ examples: [null] }),
-      ),
-      externalId: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing an external identifier for the line item.'),
-        v.metadata({ examples: [null] }),
-      ),
-      images: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the images associated with the line item.'),
-        v.metadata({ examples: [null] }),
-      ),
-      isEditablePrice: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object indicating whether the price of the line item is editable.'),
-        v.metadata({ examples: [null] }),
-      ),
-      isOptional: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object indicating whether the line item is optional.'),
-        v.metadata({ examples: [null] }),
-      ),
-      lineItemCurrencyCode: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the currency code for the line item.'),
-        v.metadata({ examples: [null] }),
-      ),
-      mode: v.pipe(
-        v.optional(v.literal('CLONE'), 'CLONE'),
-        v.description(
-          "A string indicating the mode of the line item creation, which is 'CLONE' for this component.",
-        ),
-        v.metadata({ examples: [null] }),
-      ),
-      name: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the name of the line item.'),
-        v.metadata({ examples: [null] }),
-      ),
-      positionOnQuote: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the position of the line item on the quote.'),
-        v.metadata({ examples: [null] }),
-      ),
-      priceBookId: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the price book ID associated with the line item.'),
-        v.metadata({ examples: [null] }),
-      ),
-      pricing: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the pricing details of the line item.'),
-        v.metadata({ examples: [null] }),
-      ),
-      productType: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the type of product for the line item.'),
-        v.metadata({ examples: [null] }),
-      ),
-      quantity: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the quantity of the line item.'),
-        v.metadata({ examples: [null] }),
-      ),
-      recurringBillingEndDate: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the end date for recurring billing of the line item.',
-        ),
-        v.metadata({ examples: [null] }),
-      ),
-      recurringBillingFrequency: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the frequency of recurring billing for the line item.',
-        ),
-        v.metadata({ examples: [null] }),
-      ),
-      recurringBillingPeriod: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the billing period for recurring billing of the line item.',
-        ),
-        v.metadata({ examples: [null] }),
-      ),
-      recurringBillingStartDate: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the start date for recurring billing of the line item.',
-        ),
-        v.metadata({ examples: [null] }),
-      ),
-      richTextDescription: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the rich text description of the line item.'),
-        v.metadata({ examples: [null] }),
-      ),
-      sku: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the stock keeping unit (SKU) of the line item.'),
-        v.metadata({ examples: [null] }),
-      ),
-      sourceLineItemId: v.pipe(
-        v.string(),
-        v.description('A string representing the ID of the source line item being cloned.'),
-        v.metadata({ examples: [null] }),
-      ),
-      taxCategory: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the tax category of the line item.'),
-        v.metadata({ examples: [null] }),
-      ),
-      taxRateGroupId: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the tax rate group ID for the line item.'),
-        v.metadata({ examples: [null] }),
-      ),
-      variantId: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the variant ID of the line item.'),
-        v.metadata({ examples: [null] }),
-      ),
-    }),
-    v.metadata({ examples: [null] }),
-  ),
-  v.metadata({ ref: 'LineItemCloneCreateRequest' }),
-)
-
-export type LineItemCloneCreateRequest = v.InferOutput<typeof LineItemCloneCreateRequestSchema>
-
 export const PriceUpdateEntrySchema = v.pipe(
   v.pipe(
     v.object({
@@ -1603,12 +1415,14 @@ export const PriceUpdateEntrySchema = v.pipe(
           v.metadata({ examples: [null] }),
         ),
       ),
-      price: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the price details. The specific structure of this object is not detailed in the specification.',
+      price: v.optional(
+        v.pipe(
+          v.number(),
+          v.description(
+            'An object representing the price details. The specific structure of this object is not detailed in the specification.',
+          ),
+          v.metadata({ examples: [null] }),
         ),
-        v.metadata({ examples: [null] }),
       ),
     }),
     v.metadata({ examples: [null] }),
@@ -1642,6 +1456,272 @@ export const PricingFullUpdateRequestSchema = v.pipe(
 )
 
 export type PricingFullUpdateRequest = v.InferOutput<typeof PricingFullUpdateRequestSchema>
+
+export const LineItemCloneCreateRequestSchema = v.pipe(
+  v.pipe(
+    v.object({
+      allowBuyerSelectedQuantity: v.optional(
+        v.pipe(
+          v.boolean(),
+          v.description(
+            'An object indicating whether the buyer can select the quantity of the line item.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      billingCycleAnchorDate: v.optional(
+        v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          ),
+          v.description(
+            'An object representing the anchor date for the billing cycle of the line item.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      billingStartDelayDays: v.optional(
+        v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.description(
+            'An object representing the number of days to delay the start of billing for the line item.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      billingStartDelayMonths: v.optional(
+        v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.description(
+            'An object representing the number of months to delay the start of billing for the line item.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      buyerSelectedQuantityMax: v.optional(
+        v.pipe(
+          v.number(),
+          v.description(
+            'An object representing the maximum quantity the buyer can select for the line item.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      buyerSelectedQuantityMin: v.optional(
+        v.pipe(
+          v.number(),
+          v.description(
+            'An object representing the minimum quantity the buyer can select for the line item.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      description: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the description of the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      discount: v.optional(
+        v.pipe(
+          v.number(),
+          v.description('An object representing the discount applied to the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      discountPercentage: v.optional(
+        v.pipe(
+          v.number(),
+          v.description('An object representing the discount percentage applied to the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      externalId: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing an external identifier for the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      images: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the images associated with the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      isEditablePrice: v.optional(
+        v.pipe(
+          v.boolean(),
+          v.description('An object indicating whether the price of the line item is editable.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      isOptional: v.optional(
+        v.pipe(
+          v.boolean(),
+          v.description('An object indicating whether the line item is optional.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      lineItemCurrencyCode: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the currency code for the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      mode: v.pipe(
+        v.optional(v.literal('CLONE'), 'CLONE'),
+        v.description(
+          "A string indicating the mode of the line item creation, which is 'CLONE' for this component.",
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+      name: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the name of the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      positionOnQuote: v.optional(
+        v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.description('An object representing the position of the line item on the quote.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      priceBookId: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the price book ID associated with the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      pricing: PricingFullUpdateRequestSchema,
+      productType: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the type of product for the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      quantity: v.optional(
+        v.pipe(
+          v.number(),
+          v.description('An object representing the quantity of the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      recurringBillingEndDate: v.optional(
+        v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          ),
+          v.description(
+            'An object representing the end date for recurring billing of the line item.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      recurringBillingFrequency: v.optional(
+        v.pipe(
+          v.picklist([
+            'ANNUALLY',
+            'BIWEEKLY',
+            'MONTHLY',
+            'PER_FIVE_YEARS',
+            'PER_FOUR_YEARS',
+            'PER_SIX_MONTHS',
+            'PER_THREE_YEARS',
+            'PER_TWO_YEARS',
+            'QUARTERLY',
+            'WEEKLY',
+          ]),
+          v.description(
+            'An object representing the frequency of recurring billing for the line item.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      recurringBillingPeriod: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'An object representing the billing period for recurring billing of the line item.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      recurringBillingStartDate: v.optional(
+        v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          ),
+          v.description(
+            'An object representing the start date for recurring billing of the line item.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      richTextDescription: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the rich text description of the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      sku: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the stock keeping unit (SKU) of the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      sourceLineItemId: v.pipe(
+        v.string(),
+        v.description('A string representing the ID of the source line item being cloned.'),
+        v.metadata({ examples: [null] }),
+      ),
+      taxCategory: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the tax category of the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      taxRateGroupId: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the tax rate group ID for the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      variantId: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the variant ID of the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+    }),
+    v.metadata({ examples: [null] }),
+  ),
+  v.metadata({ ref: 'LineItemCloneCreateRequest' }),
+)
+
+export type LineItemCloneCreateRequest = v.InferOutput<typeof LineItemCloneCreateRequestSchema>
 
 export const LineItemCustomCreateRequestSchema = v.pipe(
   v.pipe(
@@ -1900,79 +1980,114 @@ export type LineItemCustomCreateRequest = v.InferOutput<typeof LineItemCustomCre
 export const LineItemFromProductCreateRequestSchema = v.pipe(
   v.pipe(
     v.object({
-      allowBuyerSelectedQuantity: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object indicating whether the buyer can select the quantity of the product.',
+      allowBuyerSelectedQuantity: v.optional(
+        v.pipe(
+          v.boolean(),
+          v.description(
+            'An object indicating whether the buyer can select the quantity of the product.',
+          ),
+          v.metadata({ examples: [null] }),
         ),
-        v.metadata({ examples: [null] }),
       ),
-      billingCycleAnchorDate: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the anchor date for the billing cycle.'),
-        v.metadata({ examples: [null] }),
-      ),
-      billingStartDelayDays: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the number of days to delay the start of billing.'),
-        v.metadata({ examples: [null] }),
-      ),
-      billingStartDelayMonths: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the number of months to delay the start of billing.'),
-        v.metadata({ examples: [null] }),
-      ),
-      buyerSelectedQuantityMax: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the maximum quantity the buyer can select.'),
-        v.metadata({ examples: [null] }),
-      ),
-      buyerSelectedQuantityMin: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the minimum quantity the buyer can select.'),
-        v.metadata({ examples: [null] }),
-      ),
-      description: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the description of the product associated with the line item.',
+      billingCycleAnchorDate: v.optional(
+        v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          ),
+          v.description('An object representing the anchor date for the billing cycle.'),
+          v.metadata({ examples: [null] }),
         ),
-        v.metadata({ examples: [null] }),
       ),
-      discount: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing any discount applied to the line item.'),
-        v.metadata({ examples: [null] }),
+      billingStartDelayDays: v.optional(
+        v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.description('An object representing the number of days to delay the start of billing.'),
+          v.metadata({ examples: [null] }),
+        ),
       ),
-      discountPercentage: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the percentage discount applied to the line item.'),
-        v.metadata({ examples: [null] }),
+      billingStartDelayMonths: v.optional(
+        v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.description(
+            'An object representing the number of months to delay the start of billing.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
       ),
-      externalId: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing an external identifier for the line item.'),
-        v.metadata({ examples: [null] }),
+      buyerSelectedQuantityMax: v.optional(
+        v.pipe(
+          v.number(),
+          v.description('An object representing the maximum quantity the buyer can select.'),
+          v.metadata({ examples: [null] }),
+        ),
       ),
-      images: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing images associated with the product.'),
-        v.metadata({ examples: [null] }),
+      buyerSelectedQuantityMin: v.optional(
+        v.pipe(
+          v.number(),
+          v.description('An object representing the minimum quantity the buyer can select.'),
+          v.metadata({ examples: [null] }),
+        ),
       ),
-      isEditablePrice: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object indicating whether the price of the line item is editable.'),
-        v.metadata({ examples: [null] }),
+      description: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'An object representing the description of the product associated with the line item.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
       ),
-      isOptional: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object indicating whether the line item is optional.'),
-        v.metadata({ examples: [null] }),
+      discount: v.optional(
+        v.pipe(
+          v.number(),
+          v.description('An object representing any discount applied to the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
       ),
-      lineItemCurrencyCode: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the currency code for the line item.'),
-        v.metadata({ examples: [null] }),
+      discountPercentage: v.optional(
+        v.pipe(
+          v.number(),
+          v.description('An object representing the percentage discount applied to the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      externalId: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing an external identifier for the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      images: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing images associated with the product.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      isEditablePrice: v.optional(
+        v.pipe(
+          v.boolean(),
+          v.description('An object indicating whether the price of the line item is editable.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      isOptional: v.optional(
+        v.pipe(
+          v.boolean(),
+          v.description('An object indicating whether the line item is optional.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      lineItemCurrencyCode: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the currency code for the line item.'),
+          v.metadata({ examples: [null] }),
+        ),
       ),
       mode: v.pipe(
         v.optional(v.literal('FROM_PRODUCT'), 'FROM_PRODUCT'),
@@ -1981,95 +2096,140 @@ export const LineItemFromProductCreateRequestSchema = v.pipe(
         ),
         v.metadata({ examples: [null] }),
       ),
-      name: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the name of the product associated with the line item.',
+      name: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'An object representing the name of the product associated with the line item.',
+          ),
+          v.metadata({ examples: [null] }),
         ),
-        v.metadata({ examples: [null] }),
       ),
-      positionOnQuote: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the position of the line item on a quote.'),
-        v.metadata({ examples: [null] }),
-      ),
-      priceBookId: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the ID of the price book associated with the product.',
+      positionOnQuote: v.optional(
+        v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.description('An object representing the position of the line item on a quote.'),
+          v.metadata({ examples: [null] }),
         ),
-        v.metadata({ examples: [null] }),
       ),
-      pricing: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the pricing details of the line item.'),
-        v.metadata({ examples: [null] }),
+      priceBookId: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'An object representing the ID of the price book associated with the product.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
       ),
+      pricing: PricingFullUpdateRequestSchema,
       productId: v.pipe(
         v.string(),
         v.description('A string representing the unique identifier of the product.'),
         v.metadata({ examples: [null] }),
       ),
-      productType: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the type of product.'),
-        v.metadata({ examples: [null] }),
-      ),
-      quantity: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the quantity of the product to be included in the line item.',
+      productType: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the type of product.'),
+          v.metadata({ examples: [null] }),
         ),
-        v.metadata({ examples: [null] }),
       ),
-      recurringBillingEndDate: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the end date of the recurring billing cycle.'),
-        v.metadata({ examples: [null] }),
-      ),
-      recurringBillingFrequency: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the frequency of recurring billing for the line item.',
+      quantity: v.optional(
+        v.pipe(
+          v.number(),
+          v.description(
+            'An object representing the quantity of the product to be included in the line item.',
+          ),
+          v.metadata({ examples: [null] }),
         ),
-        v.metadata({ examples: [null] }),
       ),
-      recurringBillingPeriod: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the period of the recurring billing cycle.'),
-        v.metadata({ examples: [null] }),
-      ),
-      recurringBillingStartDate: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the start date of the recurring billing cycle.'),
-        v.metadata({ examples: [null] }),
-      ),
-      richTextDescription: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing a rich text description of the product associated with the line item.',
+      recurringBillingEndDate: v.optional(
+        v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          ),
+          v.description('An object representing the end date of the recurring billing cycle.'),
+          v.metadata({ examples: [null] }),
         ),
-        v.metadata({ examples: [null] }),
       ),
-      sku: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the stock keeping unit (SKU) of the product.'),
-        v.metadata({ examples: [null] }),
+      recurringBillingFrequency: v.optional(
+        v.pipe(
+          v.picklist([
+            'ANNUALLY',
+            'BIWEEKLY',
+            'MONTHLY',
+            'PER_FIVE_YEARS',
+            'PER_FOUR_YEARS',
+            'PER_SIX_MONTHS',
+            'PER_THREE_YEARS',
+            'PER_TWO_YEARS',
+            'QUARTERLY',
+            'WEEKLY',
+          ]),
+          v.description(
+            'An object representing the frequency of recurring billing for the line item.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
       ),
-      taxCategory: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the tax category of the product.'),
-        v.metadata({ examples: [null] }),
+      recurringBillingPeriod: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the period of the recurring billing cycle.'),
+          v.metadata({ examples: [null] }),
+        ),
       ),
-      taxRateGroupId: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the tax rate group ID for the product.'),
-        v.metadata({ examples: [null] }),
+      recurringBillingStartDate: v.optional(
+        v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          ),
+          v.description('An object representing the start date of the recurring billing cycle.'),
+          v.metadata({ examples: [null] }),
+        ),
       ),
-      variantId: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the variant ID of the product.'),
-        v.metadata({ examples: [null] }),
+      richTextDescription: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'An object representing a rich text description of the product associated with the line item.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      sku: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the stock keeping unit (SKU) of the product.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      taxCategory: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the tax category of the product.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      taxRateGroupId: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the tax rate group ID for the product.'),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      variantId: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the variant ID of the product.'),
+          v.metadata({ examples: [null] }),
+        ),
       ),
     }),
     v.metadata({ examples: [null] }),
@@ -2359,12 +2519,14 @@ export const PaymentLinkUpdateRequestSchema = v.pipe(
           v.metadata({ examples: [null] }),
         ),
       ),
-      businessUnitId: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the business unit ID associated with the payment link.',
+      businessUnitId: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'An object representing the business unit ID associated with the payment link.',
+          ),
+          v.metadata({ examples: [null] }),
         ),
-        v.metadata({ examples: [null] }),
       ),
       collectFullBillingAddress: v.optional(
         v.pipe(
@@ -2398,15 +2560,13 @@ export const PaymentLinkUpdateRequestSchema = v.pipe(
           v.metadata({ examples: [null] }),
         ),
       ),
-      dealConfigurations: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object containing deal configuration settings.'),
-        v.metadata({ examples: [null] }),
-      ),
-      descriptionHtml: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object containing the HTML description of the payment link.'),
-        v.metadata({ examples: [null] }),
+      dealConfigurations: DealConfigurationsSchema,
+      descriptionHtml: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object containing the HTML description of the payment link.'),
+          v.metadata({ examples: [null] }),
+        ),
       ),
       discount: v.optional(DiscountRequestSchema),
       discountCodeEnabled: v.optional(
@@ -2418,17 +2578,21 @@ export const PaymentLinkUpdateRequestSchema = v.pipe(
           v.metadata({ examples: [null] }),
         ),
       ),
-      discountObjectId: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the discount object ID associated with the payment link.',
+      discountObjectId: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'An object representing the discount object ID associated with the payment link.',
+          ),
+          v.metadata({ examples: [null] }),
         ),
-        v.metadata({ examples: [null] }),
       ),
-      domainId: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the domain ID associated with the payment link.'),
-        v.metadata({ examples: [null] }),
+      domainId: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the domain ID associated with the payment link.'),
+          v.metadata({ examples: [null] }),
+        ),
       ),
       enableDefaultCheckoutFees: v.optional(
         v.pipe(
@@ -2437,11 +2601,7 @@ export const PaymentLinkUpdateRequestSchema = v.pipe(
           v.metadata({ examples: [null] }),
         ),
       ),
-      expirationSettings: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the expiration settings for the payment link.'),
-        v.metadata({ examples: [null] }),
-      ),
+      expirationSettings: ExpirationSettingsSchema,
       feeObjectIds: v.optional(
         v.pipe(
           v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
@@ -2530,12 +2690,14 @@ export const PaymentLinkUpdateRequestSchema = v.pipe(
           v.metadata({ examples: [null] }),
         ),
       ),
-      successUrl: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the success URL where the user is redirected after a successful transaction.',
+      successUrl: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'An object representing the success URL where the user is redirected after a successful transaction.',
+          ),
+          v.metadata({ examples: [null] }),
         ),
-        v.metadata({ examples: [null] }),
       ),
       taxObjectIds: v.optional(
         v.pipe(

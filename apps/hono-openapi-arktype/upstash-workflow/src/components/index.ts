@@ -1,3 +1,4 @@
+import { resolver } from 'hono-openapi'
 import { type } from 'arktype'
 
 declare global {
@@ -11,6 +12,48 @@ export const ErrorSchema = type({ error: type('string').describe('Error message'
 })
 
 export type Error = typeof ErrorSchema.infer
+
+export const DLQBulkActionCreatedSchema = type({
+  actionId: type('string').describe("ID used to check the background action's progress."),
+  total: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('Number of failed workflow runs matching the filters when the action was created.'),
+}).configure({ ref: 'DLQBulkActionCreated' })
+
+export type DLQBulkActionCreated = typeof DLQBulkActionCreatedSchema.infer
+
+export const DLQMultipleIdsRequestSchema = type({
+  dlqIds: type('string[]').and(type('unknown[] >= 1')).describe('DLQ IDs to process.'),
+}).configure({ ref: 'DLQMultipleIdsRequest' })
+
+export type DLQMultipleIdsRequest = typeof DLQMultipleIdsRequestSchema.infer
+
+export const DLQMultipleWorkflowResponseSchema = type({
+  workflowRuns: type(
+    type({
+      workflowRunId: type('string').describe('ID of the new workflow run.'),
+      workflowCreatedAt: type('bigint | number.integer')
+        .or(/^-?\d+$/)
+        .pipe((data) => BigInt(data))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        )
+        .describe('Creation time of the new run in Unix milliseconds.'),
+      'deduplicated?': type('boolean').describe('Whether the workflow run was deduplicated.'),
+    }),
+  )
+    .array()
+    .describe('Results for the Workflow DLQ entries in the supplied ID list, in request order.'),
+}).configure({ ref: 'DLQMultipleWorkflowResponse' })
+
+export type DLQMultipleWorkflowResponse = typeof DLQMultipleWorkflowResponseSchema.infer
 
 export const FlowControlKeySchema = type({
   'flowControlKey?': type('string').describe('The flow control key name'),
@@ -354,7 +397,9 @@ export type WorkflowRun = typeof WorkflowRunSchema.infer
 
 export const BulkActionSchema = type({
   'actionId?': type('string').describe('The ID of the bulk action.'),
-  'kind?': type("'cancel'").describe('The kind of the bulk action.'),
+  'kind?': type("'cancel' | 'dlq_delete' | 'dlq_resume' | 'dlq_restart'").describe(
+    'The kind of the bulk action.',
+  ),
   'state?': type("'IN_PROGRESS' | 'FINISHED'").describe(
     'The state of the bulk action.\n\n|Value\t|Description|\n|-------|------------|\n| IN_PROGRESS\t|The bulk action is running in the background.|\n| FINISHED\t|The bulk action has finished.|\n',
   ),
@@ -366,7 +411,7 @@ export const BulkActionSchema = type({
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
     )
     .describe(
-      'The number of in-progress workflow runs that matched the filter when the bulk action was created.',
+      'The number of workflow runs that matched the filter when the bulk action was created.',
     ),
   'processed?': type('bigint | number.integer')
     .or(/^-?\d+$/)
@@ -395,11 +440,80 @@ export const BulkActionSchema = type({
       'The completion time of the bulk action, in milliseconds (Unix timestamp). Only present once the bulk action has finished.',
     ),
   'filter?': type({ '[string]': 'string[]' }).describe(
-    'The filter the bulk action was created with. Keys are the filter parameter names of the bulk cancel request, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n',
+    "The filter the bulk action was created with. Keys are the request's filter parameter names, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n",
   ),
 }).configure({ ref: 'BulkAction' })
 
 export type BulkAction = typeof BulkActionSchema.infer
+
+export const DLQMultipleIdsQueryParamsSchema = resolver(
+  type('unknown').pipe(
+    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+    type('string[]').and(type('unknown[] >= 1')),
+  ),
+)
+export const DLQOverrideRetriesParamsSchema = resolver(
+  type('string').pipe((data, ctx) => {
+    const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+    return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+  }),
+)
+export const DLQOverrideDelayParamsSchema = resolver(type('string'))
+export const DLQOverrideRetryDelayParamsSchema = resolver(type('string'))
+export const DLQOverrideFlowControlKeyParamsSchema = resolver(type('string'))
+export const DLQOverrideFlowControlValueParamsSchema = resolver(type('string'))
+export const DLQOverrideLabelParamsSchema = resolver(type('string'))
+export const DLQOverrideFailureCallbackParamsSchema = resolver(type('string'))
+export const DLQFromDateFilterParamsSchema = resolver(
+  type('string')
+    .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+)
+export const DLQToDateFilterParamsSchema = resolver(
+  type('string')
+    .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+)
+export const DLQWorkflowUrlFilterParamsSchema = resolver(
+  type('unknown')
+    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+    .to('string[]'),
+)
+export const DLQWorkflowRunIdFilterParamsSchema = resolver(type('string'))
+export const DLQWorkflowCreatedAtFilterParamsSchema = resolver(
+  type('string')
+    .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+)
+export const DLQLabelFilterParamsSchema = resolver(
+  type('unknown')
+    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+    .to('string[]'),
+)
+export const DLQFailureFunctionStateFilterParamsSchema = resolver(
+  type('unknown')
+    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+    .to('string[]'),
+)
+export const DLQCallerIpFilterParamsSchema = resolver(
+  type('unknown')
+    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+    .to('string[]'),
+)
+export const DLQFlowControlKeyFilterParamsSchema = resolver(
+  type('unknown')
+    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+    .to('string[]'),
+)
 
 export const BearerAuthSecurityScheme = {
   type: 'http',

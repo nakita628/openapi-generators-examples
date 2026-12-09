@@ -699,7 +699,21 @@ export const ShowResponseSchema = z
       .string()
       .meta({ description: 'Model parameter settings serialized as text' })
       .exactOptional(),
-    license: z.string().meta({ description: 'The license of the model' }).exactOptional(),
+    license: z
+      .string()
+      .meta({
+        description:
+          'All license text for the model, with multiple licenses joined by newlines. Use `licenses` instead.',
+        deprecated: true,
+      })
+      .exactOptional(),
+    licenses: z
+      .array(z.string())
+      .meta({
+        description:
+          'One entry per license layer, in manifest order (for example, a base model and a draft model from different publishers)',
+      })
+      .exactOptional(),
     modified_at: z
       .string()
       .meta({ description: 'Last modified timestamp in ISO 8601 format' })
@@ -885,7 +899,7 @@ export const VersionResponseSchema = z
 export type VersionResponse = z.infer<typeof VersionResponseSchema>
 
 export const SystemOneContentSchema = z
-  .xor([z.string().regex(/\S/), z.any(), z.array(z.any())])
+  .xor([z.string().regex(/\S/), z.looseObject({}), z.array(z.any())])
   .meta({
     description:
       'A nonempty string, or an object or array serialized as JSON text. Not interpreted as chat messages or multimodal input.',
@@ -899,8 +913,13 @@ export const SystemOneChoiceQuestionSchema = z
     type: z.literal('choice'),
     instructions: SystemOneContentSchema,
     criteria: z
-      .record(z.string(), z.string().nullable())
-      .refine((val) => Object.keys(val).every((key) => new RegExp('\\S').test(key)))
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 2)
+      .refine((val) => Object.keys(val).length <= 255)
+      .refine((val) => ((re) => Object.keys(val).every((key) => re.test(key)))(new RegExp('\\S')))
+      .refine((val) =>
+        Object.values(val).every((value) => z.string().nullable().safeParse(value).success),
+      )
       .meta({
         description:
           "Option keys mapped to descriptions, or null for a bare label. Keys must not be blank; ties follow the model's option order. The option limit depends on the model.",
@@ -961,15 +980,22 @@ export const SystemOneRequestSchema = z
       })
       .exactOptional(),
     questions: z
-      .record(
-        z.string(),
-        z.xor([
-          SystemOneChoiceQuestionSchema,
-          SystemOneNoulQuestionSchema,
-          SystemOneScoreQuestionSchema,
-        ]),
+      .looseObject({})
+      .refine((val) => Object.keys(val).length >= 1)
+      .refine((val) => Object.keys(val).length <= 64)
+      .refine((val) => ((re) => Object.keys(val).every((key) => re.test(key)))(new RegExp('\\S')))
+      .refine((val) =>
+        Object.values(val).every(
+          (value) =>
+            z
+              .xor([
+                SystemOneChoiceQuestionSchema,
+                SystemOneNoulQuestionSchema,
+                SystemOneScoreQuestionSchema,
+              ])
+              .safeParse(value).success,
+        ),
       )
-      .refine((val) => Object.keys(val).every((key) => new RegExp('\\S').test(key)))
       .meta({
         description:
           'Named questions about the shared state. Answers are not passed to later questions. Cloud models accept names of up to 100 ASCII letters, digits, `_`, `.`, or `-`.',

@@ -3,6 +3,9 @@ import { describeRoute, resolver, validator } from 'hono-openapi'
 import * as v from 'valibot'
 import {
   ErrorSchema,
+  DLQBulkActionCreatedSchema,
+  DLQMultipleIdsRequestSchema,
+  DLQMultipleWorkflowResponseSchema,
   FlowControlKeySchema,
   SigningKeysSchema,
   WorkflowDLQMessageSchema,
@@ -255,6 +258,7 @@ export const v2Handler = new Hono()
         workflowRunIds: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -262,23 +266,31 @@ export const v2Handler = new Hono()
         workflowUrl: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
         ),
-        workflowUrlExactMatch: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        workflowUrlExactMatch: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
         fromDate: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-            v.metadata({ type: 'number' }),
+            v.metadata({ type: 'number', format: 'date-time' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -288,7 +300,7 @@ export const v2Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-            v.metadata({ type: 'number' }),
+            v.metadata({ type: 'number', format: 'date-time' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -297,6 +309,7 @@ export const v2Handler = new Hono()
         callerIp: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -304,6 +317,7 @@ export const v2Handler = new Hono()
         flowControlKey: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -311,6 +325,7 @@ export const v2Handler = new Hono()
         label: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -318,6 +333,7 @@ export const v2Handler = new Hono()
         host: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -325,17 +341,25 @@ export const v2Handler = new Hono()
         path: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
         ),
-        async: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        async: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
         count: v.optional(
           v.pipe(
@@ -380,7 +404,7 @@ export const v2Handler = new Hono()
     '/v2/workflows/bulkActions',
     describeRoute({
       summary: 'List Bulk Actions',
-      description: 'List the bulk actions created by filter-based workflow run cancels',
+      description: 'List all created bulk actions',
       tags: ['Bulk Actions'],
       responses: {
         '200': {
@@ -513,10 +537,14 @@ export const v2Handler = new Hono()
         workflowCreatedAt: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         workflowRuns: v.optional(v.string()),
@@ -524,19 +552,27 @@ export const v2Handler = new Hono()
         fromDate: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         toDate: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         count: v.pipe(
@@ -571,6 +607,7 @@ export const v2Handler = new Hono()
         label: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -648,24 +685,33 @@ export const v2Handler = new Hono()
         fromDate: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         toDate: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         workflowUrl: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -674,15 +720,20 @@ export const v2Handler = new Hono()
         workflowCreatedAt: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         label: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -690,6 +741,7 @@ export const v2Handler = new Hono()
         failureFunctionState: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -697,6 +749,7 @@ export const v2Handler = new Hono()
         callerIp: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -704,6 +757,7 @@ export const v2Handler = new Hono()
         flowControlKey: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -716,9 +770,9 @@ export const v2Handler = new Hono()
     '/v2/workflows/dlq',
     describeRoute({
       tags: ['DLQ'],
-      summary: 'Bulk Delete Failed Workflow Runs',
+      summary: 'Delete Sync Bulk',
       description:
-        'Delete multiple failed workflow runs from the DLQ.\n\nWhen a workflow run fails, it is moved to the DLQ. You can manually remove a failed workflow run from the DLQ using this endpoint. This is useful for cleaning up failed runs that you no longer wish to retry or analyze.\n\nYou can either specify specific DLQ IDs to delete, or use filters to delete matching workflows.\nWhen using filters without DLQ IDs, the operation supports pagination via cursor.\n',
+        'Delete multiple failed workflow runs from the DLQ.\n\nWhen a workflow run fails, it is moved to the DLQ. You can manually remove a failed workflow run from the DLQ using this endpoint. This is useful for cleaning up failed runs that you no longer wish to retry or analyze.\n',
       responses: {
         '200': {
           description: 'Workflows deleted successfully',
@@ -743,7 +797,7 @@ export const v2Handler = new Hono()
                     cursor: v.pipe(
                       v.string(),
                       v.description(
-                        'Pagination cursor for the next batch. Only present when using filters without DLQ IDs.',
+                        'Pagination cursor for the next batch, when more results remain.',
                       ),
                     ),
                   }),
@@ -770,11 +824,6 @@ export const v2Handler = new Hono()
       'query',
       v.partial(
         v.object({
-          dlqIds: v.pipe(
-            v.unknown(),
-            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
-            v.array(v.string()),
-          ),
           cursor: v.string(),
           count: v.pipe(
             v.string(),
@@ -786,54 +835,444 @@ export const v2Handler = new Hono()
           ),
           fromDate: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           toDate: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           workflowUrl: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           workflowRunId: v.string(),
           workflowCreatedAt: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           label: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           failureFunctionState: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           callerIp: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           flowControlKey: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
         }),
       ),
     ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/v2/workflows/dlq/bulk',
+    describeRoute({
+      tags: ['DLQ'],
+      summary: 'Delete Async Bulk',
+      description:
+        'Create a bulk action that deletes every failed workflow run matching the query filters.',
+      responses: {
+        '200': {
+          description:
+            'The background action was created or an identical in-progress action was returned.',
+          content: { 'application/json': { schema: resolver(DLQBulkActionCreatedSchema) } },
+        },
+        '412': {
+          description: 'Too many bulk actions are already in progress.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          fromDate: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          toDate: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          workflowUrl: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          workflowRunId: v.string(),
+          workflowCreatedAt: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          label: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          failureFunctionState: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          callerIp: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          flowControlKey: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/resume/bulk',
+    describeRoute({
+      tags: ['DLQ'],
+      summary: 'Resume Async Bulk',
+      description:
+        'Create a bulk action that resumes every failed workflow run matching the query filters. Omit all filters to resume the entire Workflow DLQ.',
+      responses: {
+        '200': {
+          description:
+            'The background action was created or an identical in-progress action was returned.',
+          content: { 'application/json': { schema: resolver(DLQBulkActionCreatedSchema) } },
+        },
+        '412': {
+          description: 'Too many bulk actions are already in progress.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          fromDate: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          toDate: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          workflowUrl: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          workflowRunId: v.string(),
+          workflowCreatedAt: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          label: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          failureFunctionState: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          callerIp: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          flowControlKey: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+        }),
+      ),
+    ),
+    validator(
+      'header',
+      v.partial(
+        v.object({
+          'upstash-retries': v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+          ),
+          'upstash-delay': v.string(),
+          'upstash-retry-delay': v.string(),
+          'upstash-flow-control-key': v.string(),
+          'upstash-flow-control-value': v.string(),
+          'upstash-label': v.string(),
+          'upstash-failure-callback': v.string(),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/restart/bulk',
+    describeRoute({
+      tags: ['DLQ'],
+      summary: 'Restart Async Bulk',
+      description:
+        'Create a bulk action that restarts every failed workflow run matching the query filters.',
+      responses: {
+        '200': {
+          description:
+            'The background action was created or an identical in-progress action was returned.',
+          content: { 'application/json': { schema: resolver(DLQBulkActionCreatedSchema) } },
+        },
+        '412': {
+          description: 'Too many bulk actions are already in progress.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          fromDate: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          toDate: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          workflowUrl: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          workflowRunId: v.string(),
+          workflowCreatedAt: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          label: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          failureFunctionState: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          callerIp: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          flowControlKey: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+        }),
+      ),
+    ),
+    validator(
+      'header',
+      v.partial(
+        v.object({
+          'upstash-retries': v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+          ),
+          'upstash-delay': v.string(),
+          'upstash-retry-delay': v.string(),
+          'upstash-flow-control-key': v.string(),
+          'upstash-flow-control-value': v.string(),
+          'upstash-label': v.string(),
+          'upstash-failure-callback': v.string(),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/v2/workflows/dlq/multi',
+    describeRoute({
+      tags: ['DLQ'],
+      summary: 'Delete Multiple IDs',
+      description:
+        'Delete only the supplied DLQ entries. Provide at least one `dlqId` in the JSON body or, if the body is empty, in the query string. A JSON body takes precedence over query parameters.',
+      responses: {
+        '200': {
+          description: 'The specified DLQ entries were deleted.',
+          content: {
+            'application/json': {
+              schema: resolver(
+                v.object({
+                  deleted: v.pipe(
+                    v.pipe(
+                      v.union([
+                        v.bigint(),
+                        v.pipe(v.number(), v.integer()),
+                        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+                      ]),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                    ),
+                    v.description('Number of DLQ entries deleted.'),
+                  ),
+                }),
+              ),
+            },
+          },
+        },
+        '400': {
+          description: 'The ID list is empty or contains an invalid DLQ ID.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          dlqIds: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', minItems: 1, items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+            v.minLength(1),
+          ),
+        }),
+      ),
+    ),
+    validator('json', DLQMultipleIdsRequestSchema),
     (c) => { throw new Error('Not implemented') },
   )
   .get(
@@ -872,7 +1311,7 @@ export const v2Handler = new Hono()
     '/v2/workflows/dlq/:dlqId',
     describeRoute({
       tags: ['DLQ'],
-      summary: 'Delete Failed Workflow Run',
+      summary: 'Delete Single ID',
       description:
         'Delete a specific failed workflow run from the DLQ.\n\nUse this endpoint to remove a workflow from the DLQ after you have addressed the issue\nor determined that the workflow should not be retried.\n',
       responses: {
@@ -896,10 +1335,70 @@ export const v2Handler = new Hono()
     (c) => { throw new Error('Not implemented') },
   )
   .post(
+    '/v2/workflows/dlq/resume/multi',
+    describeRoute({
+      tags: ['DLQ'],
+      summary: 'Resume Multiple IDs',
+      description:
+        'Resume the supplied failed Workflow runs from their failed steps. Provide at least one `dlqId` in the JSON body or, if the body is empty, in the query string. A JSON body takes precedence over query parameters. Non-Workflow DLQ entries are skipped.',
+      responses: {
+        '200': {
+          description: 'The specified failed Workflow runs were resumed.',
+          content: { 'application/json': { schema: resolver(DLQMultipleWorkflowResponseSchema) } },
+        },
+        '400': {
+          description: 'The ID list is empty or contains an invalid DLQ ID.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '404': {
+          description: 'A DLQ entry was not found.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          dlqIds: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', minItems: 1, items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+            v.minLength(1),
+          ),
+        }),
+      ),
+    ),
+    validator(
+      'header',
+      v.partial(
+        v.object({
+          'upstash-retries': v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+          ),
+          'upstash-delay': v.string(),
+          'upstash-retry-delay': v.string(),
+          'upstash-flow-control-key': v.string(),
+          'upstash-flow-control-value': v.string(),
+          'upstash-label': v.string(),
+          'upstash-failure-callback': v.string(),
+        }),
+      ),
+    ),
+    validator('json', DLQMultipleIdsRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
     '/v2/workflows/dlq/resume/:dlqId',
     describeRoute({
       tags: ['DLQ'],
-      summary: 'Resume Workflow from DLQ',
+      summary: 'Resume Single ID',
       description:
         'Resume a failed workflow run from the DLQ at the step where it failed, without re-running completed steps.',
       responses: {
@@ -984,9 +1483,9 @@ export const v2Handler = new Hono()
     '/v2/workflows/dlq/resume',
     describeRoute({
       tags: ['DLQ'],
-      summary: 'Bulk Resume Workflows from DLQ',
+      summary: 'Resume Sync Bulk',
       description:
-        "When a workflow run fails, it's automatically moved to the DLQ (Dead Letter Queue) where it can be analyzed and resumed. \n  The resume feature allows you to continue a failed workflow run from exactly where it failed, without re-executing successfully completed steps.\n\n  This is particularly useful for long-running workflows where you don't want to lose progress from successful steps when a single step fails.\n\n  When a workflow is resumed, it continues execution from the last failed step. A new workflow run ID is generated,\n  but the workflow maintains the state and results from previously completed steps.\n\n  <Note>\n    You can make changes to the workflow code as long as these changes come after the failed steps. \n    However, making changes before the failed step will break the code and is not allowed.\n\n    For more details, check out [Handle workflow route code changes](/workflow/howto/changes) page.\n  </Note>\n",
+        "When a workflow run fails, it's automatically moved to the DLQ (Dead Letter Queue) where it can be analyzed and resumed. \n  The resume feature allows you to continue a failed workflow run from exactly where it failed, without re-executing successfully completed steps.\n\n  This is particularly useful for long-running workflows where you don't want to lose progress from successful steps when a single step fails.\n\n  When a workflow is resumed, it continues execution from the last failed step. A new workflow run ID is generated,\n  but the workflow maintains the state and results from previously completed steps.\n\n  This request processes one page and returns a cursor for the next page. For all matching runs in a bulk action, use [Async Bulk](/workflow/api-reference/dlq/resume/resume-bulk-action).\n  <Note>\n    You can make changes to the workflow code as long as these changes come after the failed steps. \n    However, making changes before the failed step will break the code and is not allowed.\n\n    For more details, check out [Handle workflow route code changes](/workflow/howto/changes) page.\n  </Note>\n",
       responses: {
         '200': {
           description: 'Workflows resumed successfully',
@@ -1059,11 +1558,6 @@ export const v2Handler = new Hono()
       'query',
       v.partial(
         v.object({
-          dlqIds: v.pipe(
-            v.unknown(),
-            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
-            v.array(v.string()),
-          ),
           cursor: v.string(),
           count: v.pipe(
             v.string(),
@@ -1075,48 +1569,65 @@ export const v2Handler = new Hono()
           ),
           fromDate: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           toDate: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           workflowUrl: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           workflowRunId: v.string(),
           workflowCreatedAt: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           label: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           failureFunctionState: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           callerIp: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           flowControlKey: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1147,10 +1658,70 @@ export const v2Handler = new Hono()
     (c) => { throw new Error('Not implemented') },
   )
   .post(
+    '/v2/workflows/dlq/restart/multi',
+    describeRoute({
+      tags: ['DLQ'],
+      summary: 'Restart Multiple IDs',
+      description:
+        'Restart the supplied failed Workflow runs from their first steps. Provide at least one `dlqId` in the JSON body or, if the body is empty, in the query string. A JSON body takes precedence over query parameters. Non-Workflow DLQ entries are skipped.',
+      responses: {
+        '200': {
+          description: 'The specified failed Workflow runs were restarted.',
+          content: { 'application/json': { schema: resolver(DLQMultipleWorkflowResponseSchema) } },
+        },
+        '400': {
+          description: 'The ID list is empty or contains an invalid DLQ ID.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '404': {
+          description: 'A DLQ entry was not found.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          dlqIds: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', minItems: 1, items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+            v.minLength(1),
+          ),
+        }),
+      ),
+    ),
+    validator(
+      'header',
+      v.partial(
+        v.object({
+          'upstash-retries': v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+          ),
+          'upstash-delay': v.string(),
+          'upstash-retry-delay': v.string(),
+          'upstash-flow-control-key': v.string(),
+          'upstash-flow-control-value': v.string(),
+          'upstash-label': v.string(),
+          'upstash-failure-callback': v.string(),
+        }),
+      ),
+    ),
+    validator('json', DLQMultipleIdsRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
     '/v2/workflows/dlq/restart/:dlqId',
     describeRoute({
       tags: ['DLQ'],
-      summary: 'Restart Workflow from DLQ',
+      summary: 'Restart Single ID',
       description:
         'Restart a failed workflow run from the DLQ. The workflow will start from the beginning.\n\nUnlike resume, which continues from where the workflow failed, restart executes the entire workflow\nfrom the first step. A new workflow run ID is generated and all steps will be executed again.\n',
       responses: {
@@ -1235,9 +1806,9 @@ export const v2Handler = new Hono()
     '/v2/workflows/dlq/restart',
     describeRoute({
       tags: ['DLQ'],
-      summary: 'Bulk Restart Workflows from DLQ',
+      summary: 'Restart Sync Bulk',
       description:
-        'Restart multiple failed workflow runs from the DLQ. Each workflow will start from the beginning.\n\nUnlike resume, which continues from where workflows failed, restart executes the entire workflows\nfrom the first step. New workflow run IDs are generated and all steps will be executed again.\n\nA maximum of 50 workflow runs can be restarted per request. If more runs are available, a cursor is returned, which can be used in subsequent requests to continue the operation. When no cursor is returned, all entries have been processed.\nEach restarted workflow run is assigned a new random Run ID.\n',
+        'Restart multiple failed workflow runs from the DLQ. Each workflow will start from the beginning.\n\nUnlike resume, which continues from where workflows failed, restart executes the entire workflows\nfrom the first step. New workflow run IDs are generated and all steps will be executed again.\n\nA maximum of 50 workflow runs can be restarted per request. If more runs are available, a cursor is returned, which can be used in subsequent requests to continue the operation. When no cursor is returned, all entries have been processed.\nEach restarted workflow run is assigned a new random Run ID.\nFor all matching runs in a bulk action, use [Async Bulk](/workflow/api-reference/dlq/restart/restart-bulk-action).\nTo restart specific entries, use [Multiple IDs](/workflow/api-reference/dlq/restart/restart-list-of-ids).\n',
       responses: {
         '200': {
           description: 'Workflows restarted successfully',
@@ -1310,11 +1881,6 @@ export const v2Handler = new Hono()
       'query',
       v.partial(
         v.object({
-          dlqIds: v.pipe(
-            v.unknown(),
-            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
-            v.array(v.string()),
-          ),
           cursor: v.string(),
           count: v.pipe(
             v.string(),
@@ -1326,48 +1892,65 @@ export const v2Handler = new Hono()
           ),
           fromDate: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           toDate: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           workflowUrl: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           workflowRunId: v.string(),
           workflowCreatedAt: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           label: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           failureFunctionState: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           callerIp: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           flowControlKey: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -1402,8 +1985,6 @@ export const v2Handler = new Hono()
     describeRoute({
       tags: ['DLQ'],
       summary: 'Retry Failure Callback',
-      description:
-        'If the failure callback for a workflow run has failed, you can use this endpoint to manually trigger the failure callback again. \nThis is useful for ensuring that your system is notified of workflow failures even if the original callback attempt did not succeed.\n\nThe state of the failure callback for each workflow run is included in the DLQ message response as failureCallbackInfo.state. \nYou can filter for all workflow runs with a failed failure callback by using the failureCallbackState filter when listing workflow runs in the DLQ with the `/v2/workflows/dlq` endpoint.\n',
       responses: {
         '200': {
           description: 'Failure callback retried successfully',
@@ -1461,8 +2042,6 @@ export const v2Handler = new Hono()
     describeRoute({
       tags: ['DLQ'],
       summary: 'Cancel In-Progress Failure Callback',
-      description:
-        "Cancel an in-progress failure callback for a failed workflow.\n\nWhen you retry a failed failure callback using the POST endpoint, it enters an in-progress state.\nThis endpoint allows you to cancel that in-progress callback before it completes.\n\nThe callback must be in an in-progress state. If there's no in-progress callback,\nthe request will fail with a 400 error.\n",
       responses: {
         '302': { description: 'Failure callback canceled successfully' },
         '400': {
@@ -1623,21 +2202,35 @@ export const v2Handler = new Hono()
     validator(
       'query',
       v.object({
-        parallelism: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        parallelism: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
-        rate: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        rate: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
       }),
     ),

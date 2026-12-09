@@ -558,7 +558,19 @@ export const ShowRequestSchema = t.Object({
 export const ShowResponseSchema = t.Object({
   thinking: t.Optional(ThinkingSchema),
   parameters: t.Optional(t.String({ description: 'Model parameter settings serialized as text' })),
-  license: t.Optional(t.String({ description: 'The license of the model' })),
+  license: t.Optional(
+    t.String({
+      description:
+        'All license text for the model, with multiple licenses joined by newlines. Use `licenses` instead.',
+      deprecated: true,
+    }),
+  ),
+  licenses: t.Optional(
+    t.Array(t.String(), {
+      description:
+        'One entry per license layer, in manifest order (for example, a base model and a draft model from different publishers)',
+    }),
+  ),
   modified_at: t.Optional(t.String({ description: 'Last modified timestamp in ISO 8601 format' })),
   details: t.Optional(t.Object({}, { description: 'High-level model details' })),
   template: t.Optional(

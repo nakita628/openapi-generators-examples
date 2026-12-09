@@ -89,6 +89,8 @@ export const ValueWithTimestampSchema = Type.Object(
     }),
     updatedByUserId: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'An integer representing the ID of the user who last updated the value.',
         examples: [null],
       }),
@@ -368,6 +370,8 @@ export const BatchResponseSimplePublicObjectWithErrorsSchema = Type.Object(
     ),
     numErrors: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The number of errors that occurred during the batch operation.',
         examples: [null],
       }),
@@ -695,6 +699,8 @@ export const Oauth2SecurityScheme = {
         'crm.objects.custom.sensitive.read.v2': '',
         'crm.objects.custom.sensitive.write.v2': '',
         'crm.objects.custom.write': '',
+        'crm.objects.deal_splits.read': '',
+        'crm.objects.deal_splits.write': '',
         'crm.objects.deals.highly_sensitive.read.v2': '',
         'crm.objects.deals.highly_sensitive.write.v2': '',
         'crm.objects.deals.read': '',
@@ -733,6 +739,7 @@ export const Oauth2SecurityScheme = {
         'crm.objects.projects.sensitive.read': '',
         'crm.objects.projects.sensitive.write': '',
         'crm.objects.projects.write': '',
+        'crm.objects.quote_templates.read': '',
         'crm.objects.quotes.read': '',
         'crm.objects.quotes.write': '',
         'crm.objects.services.read': '',
@@ -753,8 +760,6 @@ export const Oauth2SecurityScheme = {
         'media_bridge.read': '',
         oauth: '',
         'revenue.contracts.read': '',
-        'tickets.highly_sensitive.v2': '',
-        'tickets.sensitive.v2': '',
       },
     },
   },
@@ -855,6 +860,8 @@ export const Oauth2SecurityScheme = {
       user: ['public', 'private'],
       developer: true,
     },
+    'crm.objects.deal_splits.read': { portal: ['public', 'private'], developer: false },
+    'crm.objects.deal_splits.write': { portal: ['public', 'private'], developer: false },
     'crm.objects.deals.highly_sensitive.read.v2': { portal: ['private'], developer: false },
     'crm.objects.deals.highly_sensitive.write.v2': { portal: ['private'], developer: false },
     'crm.objects.deals.read': {
@@ -989,6 +996,11 @@ export const Oauth2SecurityScheme = {
       user: ['public', 'private'],
       developer: false,
     },
+    'crm.objects.quote_templates.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
     'crm.objects.quotes.read': {
       portal: ['public', 'private'],
       user: ['public', 'private'],
@@ -1017,15 +1029,31 @@ export const Oauth2SecurityScheme = {
     },
     'crm.objects.tasks.read': { user: ['public', 'private'], developer: false },
     'crm.objects.tasks.write': { user: ['public', 'private'], developer: false },
-    'crm.objects.tickets.highly_sensitive.read': { user: ['public', 'private'], developer: false },
-    'crm.objects.tickets.highly_sensitive.write': { user: ['public', 'private'], developer: false },
+    'crm.objects.tickets.highly_sensitive.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.tickets.highly_sensitive.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
     'crm.objects.tickets.read': {
       portal: ['public', 'private'],
       user: ['public', 'private'],
       developer: false,
     },
-    'crm.objects.tickets.sensitive.read': { user: ['public', 'private'], developer: false },
-    'crm.objects.tickets.sensitive.write': { user: ['public', 'private'], developer: false },
+    'crm.objects.tickets.sensitive.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.tickets.sensitive.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
     'crm.objects.tickets.write': {
       portal: ['public', 'private'],
       user: ['public', 'private'],
@@ -1037,8 +1065,6 @@ export const Oauth2SecurityScheme = {
     'media_bridge.read': { portal: ['public', 'private'], developer: false },
     oauth: { portal: ['public', 'private'], user: ['public', 'private'], developer: false },
     'revenue.contracts.read': { portal: ['public', 'private'], developer: false },
-    'tickets.highly_sensitive.v2': { portal: ['private'], developer: false },
-    'tickets.sensitive.v2': { portal: ['private'], developer: false },
   },
 }
 

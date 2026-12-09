@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { sValidator } from '@hono/standard-validator'
 import { Effect, Schema, SchemaTransformation } from 'effect'
+import { DLQMultipleIdsRequestSchema } from '../components'
 
 export const v2Handler = new Hono()
   .post(
@@ -490,19 +491,6 @@ export const v2Handler = new Hono()
       'query',
       Schema.toStandardSchemaV1(
         Schema.Struct({
-          dlqIds: Schema.optionalKey(
-            Schema.Unknown.pipe(
-              Schema.decodeTo(
-                Schema.Unknown,
-                SchemaTransformation.transform<unknown, unknown>({
-                  decode: (input) =>
-                    input === undefined || Array.isArray(input) ? input : [input],
-                  encode: (output) => output,
-                }),
-              ),
-              Schema.decodeTo(Schema.Array(Schema.String)),
-            ),
-          ),
           cursor: Schema.optionalKey(Schema.String),
           count: Schema.optionalKey(
             Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
@@ -612,6 +600,386 @@ export const v2Handler = new Hono()
     ),
     (c) => { throw new Error('Not implemented') },
   )
+  .delete(
+    '/v2/workflows/dlq/bulk',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          fromDate: Schema.optionalKey(
+            Schema.BigIntFromString.check(
+              Schema.isBetweenBigInt({
+                minimum: -9223372036854775808n,
+                maximum: 9223372036854775807n,
+              }),
+            ),
+          ),
+          toDate: Schema.optionalKey(
+            Schema.BigIntFromString.check(
+              Schema.isBetweenBigInt({
+                minimum: -9223372036854775808n,
+                maximum: 9223372036854775807n,
+              }),
+            ),
+          ),
+          workflowUrl: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ),
+          ),
+          workflowRunId: Schema.optionalKey(Schema.String),
+          workflowCreatedAt: Schema.optionalKey(
+            Schema.BigIntFromString.check(
+              Schema.isBetweenBigInt({
+                minimum: -9223372036854775808n,
+                maximum: 9223372036854775807n,
+              }),
+            ),
+          ),
+          label: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ),
+          ),
+          failureFunctionState: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ),
+          ),
+          callerIp: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ),
+          ),
+          flowControlKey: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/resume/bulk',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          fromDate: Schema.optionalKey(
+            Schema.BigIntFromString.check(
+              Schema.isBetweenBigInt({
+                minimum: -9223372036854775808n,
+                maximum: 9223372036854775807n,
+              }),
+            ),
+          ),
+          toDate: Schema.optionalKey(
+            Schema.BigIntFromString.check(
+              Schema.isBetweenBigInt({
+                minimum: -9223372036854775808n,
+                maximum: 9223372036854775807n,
+              }),
+            ),
+          ),
+          workflowUrl: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ),
+          ),
+          workflowRunId: Schema.optionalKey(Schema.String),
+          workflowCreatedAt: Schema.optionalKey(
+            Schema.BigIntFromString.check(
+              Schema.isBetweenBigInt({
+                minimum: -9223372036854775808n,
+                maximum: 9223372036854775807n,
+              }),
+            ),
+          ),
+          label: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ),
+          ),
+          failureFunctionState: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ),
+          ),
+          callerIp: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ),
+          ),
+          flowControlKey: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ),
+          ),
+        }),
+      ),
+    ),
+    sValidator(
+      'header',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          'upstash-retries': Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .check(Schema.isInt()),
+          ),
+          'upstash-delay': Schema.optionalKey(Schema.String),
+          'upstash-retry-delay': Schema.optionalKey(Schema.String),
+          'upstash-flow-control-key': Schema.optionalKey(Schema.String),
+          'upstash-flow-control-value': Schema.optionalKey(Schema.String),
+          'upstash-label': Schema.optionalKey(Schema.String),
+          'upstash-failure-callback': Schema.optionalKey(Schema.String),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/restart/bulk',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          fromDate: Schema.optionalKey(
+            Schema.BigIntFromString.check(
+              Schema.isBetweenBigInt({
+                minimum: -9223372036854775808n,
+                maximum: 9223372036854775807n,
+              }),
+            ),
+          ),
+          toDate: Schema.optionalKey(
+            Schema.BigIntFromString.check(
+              Schema.isBetweenBigInt({
+                minimum: -9223372036854775808n,
+                maximum: 9223372036854775807n,
+              }),
+            ),
+          ),
+          workflowUrl: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ),
+          ),
+          workflowRunId: Schema.optionalKey(Schema.String),
+          workflowCreatedAt: Schema.optionalKey(
+            Schema.BigIntFromString.check(
+              Schema.isBetweenBigInt({
+                minimum: -9223372036854775808n,
+                maximum: 9223372036854775807n,
+              }),
+            ),
+          ),
+          label: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ),
+          ),
+          failureFunctionState: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ),
+          ),
+          callerIp: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ),
+          ),
+          flowControlKey: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ),
+          ),
+        }),
+      ),
+    ),
+    sValidator(
+      'header',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          'upstash-retries': Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .check(Schema.isInt()),
+          ),
+          'upstash-delay': Schema.optionalKey(Schema.String),
+          'upstash-retry-delay': Schema.optionalKey(Schema.String),
+          'upstash-flow-control-key': Schema.optionalKey(Schema.String),
+          'upstash-flow-control-value': Schema.optionalKey(Schema.String),
+          'upstash-label': Schema.optionalKey(Schema.String),
+          'upstash-failure-callback': Schema.optionalKey(Schema.String),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/v2/workflows/dlq/multi',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          dlqIds: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String).check(Schema.isMinLength(1))),
+            ),
+          ),
+        }),
+      ),
+    ),
+    sValidator('json', Schema.toStandardSchemaV1(DLQMultipleIdsRequestSchema)),
+    (c) => { throw new Error('Not implemented') },
+  )
   .get(
     '/v2/workflows/dlq/:dlqId',
     sValidator('param', Schema.toStandardSchemaV1(Schema.Struct({ dlqId: Schema.String }))),
@@ -620,6 +988,57 @@ export const v2Handler = new Hono()
   .delete(
     '/v2/workflows/dlq/:dlqId',
     sValidator('param', Schema.toStandardSchemaV1(Schema.Struct({ dlqId: Schema.String }))),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/resume/multi',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          dlqIds: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String).check(Schema.isMinLength(1))),
+            ),
+          ),
+        }),
+      ),
+    ),
+    sValidator(
+      'header',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          'upstash-retries': Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .check(Schema.isInt()),
+          ),
+          'upstash-delay': Schema.optionalKey(Schema.String),
+          'upstash-retry-delay': Schema.optionalKey(Schema.String),
+          'upstash-flow-control-key': Schema.optionalKey(Schema.String),
+          'upstash-flow-control-value': Schema.optionalKey(Schema.String),
+          'upstash-label': Schema.optionalKey(Schema.String),
+          'upstash-failure-callback': Schema.optionalKey(Schema.String),
+        }),
+      ),
+    ),
+    sValidator('json', Schema.toStandardSchemaV1(DLQMultipleIdsRequestSchema)),
     (c) => { throw new Error('Not implemented') },
   )
   .post(
@@ -659,19 +1078,6 @@ export const v2Handler = new Hono()
       'query',
       Schema.toStandardSchemaV1(
         Schema.Struct({
-          dlqIds: Schema.optionalKey(
-            Schema.Unknown.pipe(
-              Schema.decodeTo(
-                Schema.Unknown,
-                SchemaTransformation.transform<unknown, unknown>({
-                  decode: (input) =>
-                    input === undefined || Array.isArray(input) ? input : [input],
-                  encode: (output) => output,
-                }),
-              ),
-              Schema.decodeTo(Schema.Array(Schema.String)),
-            ),
-          ),
           cursor: Schema.optionalKey(Schema.String),
           count: Schema.optionalKey(
             Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
@@ -808,6 +1214,57 @@ export const v2Handler = new Hono()
     (c) => { throw new Error('Not implemented') },
   )
   .post(
+    '/v2/workflows/dlq/restart/multi',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          dlqIds: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String).check(Schema.isMinLength(1))),
+            ),
+          ),
+        }),
+      ),
+    ),
+    sValidator(
+      'header',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          'upstash-retries': Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .check(Schema.isInt()),
+          ),
+          'upstash-delay': Schema.optionalKey(Schema.String),
+          'upstash-retry-delay': Schema.optionalKey(Schema.String),
+          'upstash-flow-control-key': Schema.optionalKey(Schema.String),
+          'upstash-flow-control-value': Schema.optionalKey(Schema.String),
+          'upstash-label': Schema.optionalKey(Schema.String),
+          'upstash-failure-callback': Schema.optionalKey(Schema.String),
+        }),
+      ),
+    ),
+    sValidator('json', Schema.toStandardSchemaV1(DLQMultipleIdsRequestSchema)),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
     '/v2/workflows/dlq/restart/:dlqId',
     sValidator('param', Schema.toStandardSchemaV1(Schema.Struct({ dlqId: Schema.String }))),
     sValidator(
@@ -844,19 +1301,6 @@ export const v2Handler = new Hono()
       'query',
       Schema.toStandardSchemaV1(
         Schema.Struct({
-          dlqIds: Schema.optionalKey(
-            Schema.Unknown.pipe(
-              Schema.decodeTo(
-                Schema.Unknown,
-                SchemaTransformation.transform<unknown, unknown>({
-                  decode: (input) =>
-                    input === undefined || Array.isArray(input) ? input : [input],
-                  encode: (output) => output,
-                }),
-              ),
-              Schema.decodeTo(Schema.Array(Schema.String)),
-            ),
-          ),
           cursor: Schema.optionalKey(Schema.String),
           count: Schema.optionalKey(
             Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))

@@ -2,7 +2,9 @@ import { os } from '@orpc/server'
 import { type } from 'arktype'
 import {
   CollectionResponsePaymentLinkResponseForwardPagingSchema,
+  DealConfigurationsSchema,
   DiscountRequestSchema,
+  ExpirationSettingsSchema,
   FeeRequestSchema,
   LineItemCloneCreateRequestSchema,
   LineItemCustomCreateRequestSchema,
@@ -160,7 +162,7 @@ export const patchCommercePaymentLinks202609PaymentLinksPaymentLinkId = os
       'automatedSalesTaxEnabled?': type('boolean').describe(
         'A boolean indicating whether automated sales tax is enabled.',
       ),
-      businessUnitId: type({}).describe(
+      'businessUnitId?': type('string').describe(
         'An object representing the business unit ID associated with the payment link.',
       ),
       'collectFullBillingAddress?': type('boolean').describe(
@@ -175,26 +177,24 @@ export const patchCommercePaymentLinks202609PaymentLinksPaymentLinkId = os
       'currencyCode?': type('string').describe(
         'The currency code for the payment link, represented as a string.',
       ),
-      dealConfigurations: type({}).describe('An object containing deal configuration settings.'),
-      descriptionHtml: type({}).describe(
+      dealConfigurations: DealConfigurationsSchema,
+      'descriptionHtml?': type('string').describe(
         'An object containing the HTML description of the payment link.',
       ),
       'discount?': DiscountRequestSchema,
       'discountCodeEnabled?': type('boolean').describe(
         'A boolean indicating whether discount codes are enabled for the payment link.',
       ),
-      discountObjectId: type({}).describe(
+      'discountObjectId?': type('string').describe(
         'An object representing the discount object ID associated with the payment link.',
       ),
-      domainId: type({}).describe(
+      'domainId?': type('string').describe(
         'An object representing the domain ID associated with the payment link.',
       ),
       'enableDefaultCheckoutFees?': type('boolean').describe(
         'A boolean indicating whether default checkout fees are enabled.',
       ),
-      expirationSettings: type({}).describe(
-        'An object representing the expiration settings for the payment link.',
-      ),
+      expirationSettings: ExpirationSettingsSchema,
       'feeObjectIds?': type('string[]').describe(
         'An array of strings representing the IDs of fee objects associated with the payment link.',
       ),
@@ -230,7 +230,7 @@ export const patchCommercePaymentLinks202609PaymentLinksPaymentLinkId = os
       'storePaymentMethodAtCheckout?': type('boolean').describe(
         'A boolean indicating whether the payment method should be stored at checkout.',
       ),
-      successUrl: type({}).describe(
+      'successUrl?': type('string').describe(
         'An object representing the success URL where the user is redirected after a successful transaction.',
       ),
       'taxObjectIds?': type('string[]').describe(

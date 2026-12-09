@@ -2093,8 +2093,6 @@ export const Oauth2SecurityScheme = {
         'crm.objects.tickets.write': '',
         'crm.schemas.meetings.write': '',
         'scheduler.meetings.meeting-link.read': '',
-        'tickets.highly_sensitive.v2': '',
-        'tickets.sensitive.v2': '',
       },
     },
   },
@@ -2180,8 +2178,6 @@ export const Oauth2SecurityScheme = {
       user: ['public', 'private'],
       developer: false,
     },
-    'tickets.highly_sensitive.v2': { portal: ['private'], developer: false },
-    'tickets.sensitive.v2': { portal: ['private'], developer: false },
   },
 }
 
@@ -2204,7 +2200,13 @@ export const getScheduler202609MeetingsMeetingLinksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2238,7 +2240,13 @@ export const getScheduler202609MeetingsMeetingLinksBookAvailabilityPageSlugHandl
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),

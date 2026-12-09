@@ -5,6 +5,54 @@ export const ErrorSchema = z.object({ error: z.string().meta({ description: 'Err
 
 export type Error = z.infer<typeof ErrorSchema>
 
+export const DLQBulkActionCreatedSchema = z
+  .object({
+    actionId: z
+      .string()
+      .meta({ description: "ID used to check the background action's progress." }),
+    total: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({
+        description:
+          'Number of failed workflow runs matching the filters when the action was created.',
+      }),
+  })
+  .meta({ examples: [{ actionId: 'action_...', total: 42 }] })
+
+export type DLQBulkActionCreated = z.infer<typeof DLQBulkActionCreatedSchema>
+
+export const DLQMultipleIdsRequestSchema = z
+  .object({ dlqIds: z.array(z.string()).min(1).meta({ description: 'DLQ IDs to process.' }) })
+  .meta({ examples: [{ dlqIds: ['dlq_id_1', 'dlq_id_2'] }] })
+
+export type DLQMultipleIdsRequest = z.infer<typeof DLQMultipleIdsRequestSchema>
+
+export const DLQMultipleWorkflowResponseSchema = z.object({
+  workflowRuns: z
+    .array(
+      z.object({
+        workflowRunId: z.string().meta({ description: 'ID of the new workflow run.' }),
+        workflowCreatedAt: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({ description: 'Creation time of the new run in Unix milliseconds.' }),
+        deduplicated: z
+          .boolean()
+          .meta({ description: 'Whether the workflow run was deduplicated.' })
+          .exactOptional(),
+      }),
+    )
+    .meta({
+      description:
+        'Results for the Workflow DLQ entries in the supplied ID list, in request order.',
+    }),
+})
+
+export type DLQMultipleWorkflowResponse = z.infer<typeof DLQMultipleWorkflowResponseSchema>
+
 export const FlowControlKeySchema = z.object({
   flowControlKey: z.string().meta({ description: 'The flow control key name' }).exactOptional(),
   waitlistSize: z
@@ -491,7 +539,10 @@ export type WorkflowRun = z.infer<typeof WorkflowRunSchema>
 
 export const BulkActionSchema = z.object({
   actionId: z.string().meta({ description: 'The ID of the bulk action.' }).exactOptional(),
-  kind: z.literal('cancel').meta({ description: 'The kind of the bulk action.' }).exactOptional(),
+  kind: z
+    .enum(['cancel', 'dlq_delete', 'dlq_resume', 'dlq_restart'])
+    .meta({ description: 'The kind of the bulk action.' })
+    .exactOptional(),
   state: z
     .enum(['IN_PROGRESS', 'FINISHED'])
     .meta({
@@ -505,7 +556,7 @@ export const BulkActionSchema = z.object({
     .pipe(z.int64())
     .meta({
       description:
-        'The number of in-progress workflow runs that matched the filter when the bulk action was created.',
+        'The number of workflow runs that matched the filter when the bulk action was created.',
     })
     .exactOptional(),
   processed: z
@@ -535,7 +586,7 @@ export const BulkActionSchema = z.object({
     .record(z.string(), z.array(z.string()))
     .meta({
       description:
-        'The filter the bulk action was created with. Keys are the filter parameter names of the bulk cancel request, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n',
+        "The filter the bulk action was created with. Keys are the request's filter parameter names, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n",
       examples: [
         { workflowUrl: ['https://example.com/api/workflow'], label: ['label_1', 'label_2'] },
       ],
@@ -544,6 +595,45 @@ export const BulkActionSchema = z.object({
 })
 
 export type BulkAction = z.infer<typeof BulkActionSchema>
+
+export const DLQMultipleIdsQueryParamsSchema = z.preprocess(
+  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+  z.array(z.string()).min(1),
+)
+export const DLQOverrideRetriesParamsSchema = z.preprocess(
+  (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+  z.number().int(),
+)
+export const DLQOverrideDelayParamsSchema = z.string()
+export const DLQOverrideRetryDelayParamsSchema = z.string()
+export const DLQOverrideFlowControlKeyParamsSchema = z.string()
+export const DLQOverrideFlowControlValueParamsSchema = z.string()
+export const DLQOverrideLabelParamsSchema = z.string()
+export const DLQOverrideFailureCallbackParamsSchema = z.string()
+export const DLQFromDateFilterParamsSchema = z.coerce.bigint().pipe(z.int64())
+export const DLQToDateFilterParamsSchema = z.coerce.bigint().pipe(z.int64())
+export const DLQWorkflowUrlFilterParamsSchema = z.preprocess(
+  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+  z.array(z.string()),
+)
+export const DLQWorkflowRunIdFilterParamsSchema = z.string()
+export const DLQWorkflowCreatedAtFilterParamsSchema = z.coerce.bigint().pipe(z.int64())
+export const DLQLabelFilterParamsSchema = z.preprocess(
+  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+  z.array(z.string()),
+)
+export const DLQFailureFunctionStateFilterParamsSchema = z.preprocess(
+  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+  z.array(z.string()),
+)
+export const DLQCallerIpFilterParamsSchema = z.preprocess(
+  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+  z.array(z.string()),
+)
+export const DLQFlowControlKeyFilterParamsSchema = z.preprocess(
+  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+  z.array(z.string()),
+)
 
 export const BearerAuthSecurityScheme = {
   type: 'http',
@@ -875,12 +965,6 @@ export const getV2WorkflowsDlqHandler = defineHandler({
 
 export const deleteV2WorkflowsDlqHandler = defineHandler({
   query: z.object({
-    dlqIds: z
-      .preprocess(
-        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
-        z.array(z.string()),
-      )
-      .exactOptional(),
     cursor: z.string().exactOptional(),
     count: z
       .preprocess(
@@ -932,11 +1016,175 @@ export const deleteV2WorkflowsDlqHandler = defineHandler({
       .exactOptional(),
     cursor: z
       .string()
-      .meta({
-        description:
-          'Pagination cursor for the next batch. Only present when using filters without DLQ IDs.',
-      })
+      .meta({ description: 'Pagination cursor for the next batch, when more results remain.' })
       .exactOptional(),
+  }),
+})
+
+export const deleteV2WorkflowsDlqBulkHandler = defineHandler({
+  query: z.object({
+    fromDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+    toDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+    workflowUrl: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()),
+      )
+      .exactOptional(),
+    workflowRunId: z.string().exactOptional(),
+    workflowCreatedAt: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+    label: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()),
+      )
+      .exactOptional(),
+    failureFunctionState: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()),
+      )
+      .exactOptional(),
+    callerIp: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()),
+      )
+      .exactOptional(),
+    flowControlKey: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()),
+      )
+      .exactOptional(),
+  }),
+  response: DLQBulkActionCreatedSchema,
+})
+
+export const postV2WorkflowsDlqResumeBulkHandler = defineHandler({
+  query: z.object({
+    fromDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+    toDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+    workflowUrl: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()),
+      )
+      .exactOptional(),
+    workflowRunId: z.string().exactOptional(),
+    workflowCreatedAt: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+    label: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()),
+      )
+      .exactOptional(),
+    failureFunctionState: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()),
+      )
+      .exactOptional(),
+    callerIp: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()),
+      )
+      .exactOptional(),
+    flowControlKey: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()),
+      )
+      .exactOptional(),
+  }),
+  header: z.object({
+    'upstash-retries': z
+      .preprocess(
+        (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+        z.number().int(),
+      )
+      .exactOptional(),
+    'upstash-delay': z.string().exactOptional(),
+    'upstash-retry-delay': z.string().exactOptional(),
+    'upstash-flow-control-key': z.string().exactOptional(),
+    'upstash-flow-control-value': z.string().exactOptional(),
+    'upstash-label': z.string().exactOptional(),
+    'upstash-failure-callback': z.string().exactOptional(),
+  }),
+  response: DLQBulkActionCreatedSchema,
+})
+
+export const postV2WorkflowsDlqRestartBulkHandler = defineHandler({
+  query: z.object({
+    fromDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+    toDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+    workflowUrl: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()),
+      )
+      .exactOptional(),
+    workflowRunId: z.string().exactOptional(),
+    workflowCreatedAt: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+    label: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()),
+      )
+      .exactOptional(),
+    failureFunctionState: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()),
+      )
+      .exactOptional(),
+    callerIp: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()),
+      )
+      .exactOptional(),
+    flowControlKey: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()),
+      )
+      .exactOptional(),
+  }),
+  header: z.object({
+    'upstash-retries': z
+      .preprocess(
+        (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+        z.number().int(),
+      )
+      .exactOptional(),
+    'upstash-delay': z.string().exactOptional(),
+    'upstash-retry-delay': z.string().exactOptional(),
+    'upstash-flow-control-key': z.string().exactOptional(),
+    'upstash-flow-control-value': z.string().exactOptional(),
+    'upstash-label': z.string().exactOptional(),
+    'upstash-failure-callback': z.string().exactOptional(),
+  }),
+  response: DLQBulkActionCreatedSchema,
+})
+
+export const deleteV2WorkflowsDlqMultiHandler = defineHandler({
+  query: z.object({
+    dlqIds: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()).min(1),
+      )
+      .exactOptional(),
+  }),
+  json: DLQMultipleIdsRequestSchema,
+  response: z.object({
+    deleted: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'Number of DLQ entries deleted.' }),
   }),
 })
 
@@ -947,6 +1195,33 @@ export const getV2WorkflowsDlqDlqIdHandler = defineHandler({
 
 export const deleteV2WorkflowsDlqDlqIdHandler = defineHandler({
   param: z.object({ dlqId: z.string() }),
+})
+
+export const postV2WorkflowsDlqResumeMultiHandler = defineHandler({
+  query: z.object({
+    dlqIds: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()).min(1),
+      )
+      .exactOptional(),
+  }),
+  header: z.object({
+    'upstash-retries': z
+      .preprocess(
+        (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+        z.number().int(),
+      )
+      .exactOptional(),
+    'upstash-delay': z.string().exactOptional(),
+    'upstash-retry-delay': z.string().exactOptional(),
+    'upstash-flow-control-key': z.string().exactOptional(),
+    'upstash-flow-control-value': z.string().exactOptional(),
+    'upstash-label': z.string().exactOptional(),
+    'upstash-failure-callback': z.string().exactOptional(),
+  }),
+  json: DLQMultipleIdsRequestSchema,
+  response: DLQMultipleWorkflowResponseSchema,
 })
 
 export const postV2WorkflowsDlqResumeDlqIdHandler = defineHandler({
@@ -987,12 +1262,6 @@ export const postV2WorkflowsDlqResumeDlqIdHandler = defineHandler({
 
 export const postV2WorkflowsDlqResumeHandler = defineHandler({
   query: z.object({
-    dlqIds: z
-      .preprocess(
-        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
-        z.array(z.string()),
-      )
-      .exactOptional(),
     cursor: z.string().exactOptional(),
     count: z
       .preprocess(
@@ -1083,6 +1352,33 @@ export const postV2WorkflowsDlqResumeHandler = defineHandler({
   }),
 })
 
+export const postV2WorkflowsDlqRestartMultiHandler = defineHandler({
+  query: z.object({
+    dlqIds: z
+      .preprocess(
+        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+        z.array(z.string()).min(1),
+      )
+      .exactOptional(),
+  }),
+  header: z.object({
+    'upstash-retries': z
+      .preprocess(
+        (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+        z.number().int(),
+      )
+      .exactOptional(),
+    'upstash-delay': z.string().exactOptional(),
+    'upstash-retry-delay': z.string().exactOptional(),
+    'upstash-flow-control-key': z.string().exactOptional(),
+    'upstash-flow-control-value': z.string().exactOptional(),
+    'upstash-label': z.string().exactOptional(),
+    'upstash-failure-callback': z.string().exactOptional(),
+  }),
+  json: DLQMultipleIdsRequestSchema,
+  response: DLQMultipleWorkflowResponseSchema,
+})
+
 export const postV2WorkflowsDlqRestartDlqIdHandler = defineHandler({
   param: z.object({ dlqId: z.string() }),
   header: z.object({
@@ -1121,12 +1417,6 @@ export const postV2WorkflowsDlqRestartDlqIdHandler = defineHandler({
 
 export const postV2WorkflowsDlqRestartHandler = defineHandler({
   query: z.object({
-    dlqIds: z
-      .preprocess(
-        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
-        z.array(z.string()),
-      )
-      .exactOptional(),
     cursor: z.string().exactOptional(),
     count: z
       .preprocess(

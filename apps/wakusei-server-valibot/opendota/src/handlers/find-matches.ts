@@ -15,6 +15,7 @@ export const getFindMatches = os
       teamA: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'integer' } }),
           v.transform((input) => {
             if (typeof input !== 'string') return input
             const text = input
@@ -37,6 +38,7 @@ export const getFindMatches = os
       teamB: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'integer' } }),
           v.transform((input) => {
             if (typeof input !== 'string') return input
             const text = input

@@ -928,212 +928,6 @@ export const FeeRequestSchema = t.Object(
   { example: null },
 )
 
-export const LineItemCloneCreateRequestSchema = t.Object(
-  {
-    allowBuyerSelectedQuantity: t.Object(
-      {},
-      {
-        example: null,
-        description:
-          'An object indicating whether the buyer can select the quantity of the line item.',
-      },
-    ),
-    billingCycleAnchorDate: t.Object(
-      {},
-      {
-        example: null,
-        description:
-          'An object representing the anchor date for the billing cycle of the line item.',
-      },
-    ),
-    billingStartDelayDays: t.Object(
-      {},
-      {
-        example: null,
-        description:
-          'An object representing the number of days to delay the start of billing for the line item.',
-      },
-    ),
-    billingStartDelayMonths: t.Object(
-      {},
-      {
-        example: null,
-        description:
-          'An object representing the number of months to delay the start of billing for the line item.',
-      },
-    ),
-    buyerSelectedQuantityMax: t.Object(
-      {},
-      {
-        example: null,
-        description:
-          'An object representing the maximum quantity the buyer can select for the line item.',
-      },
-    ),
-    buyerSelectedQuantityMin: t.Object(
-      {},
-      {
-        example: null,
-        description:
-          'An object representing the minimum quantity the buyer can select for the line item.',
-      },
-    ),
-    description: t.Object(
-      {},
-      { example: null, description: 'An object representing the description of the line item.' },
-    ),
-    discount: t.Object(
-      {},
-      {
-        example: null,
-        description: 'An object representing the discount applied to the line item.',
-      },
-    ),
-    discountPercentage: t.Object(
-      {},
-      {
-        example: null,
-        description: 'An object representing the discount percentage applied to the line item.',
-      },
-    ),
-    externalId: t.Object(
-      {},
-      {
-        example: null,
-        description: 'An object representing an external identifier for the line item.',
-      },
-    ),
-    images: t.Object(
-      {},
-      {
-        example: null,
-        description: 'An object representing the images associated with the line item.',
-      },
-    ),
-    isEditablePrice: t.Object(
-      {},
-      {
-        example: null,
-        description: 'An object indicating whether the price of the line item is editable.',
-      },
-    ),
-    isOptional: t.Object(
-      {},
-      { example: null, description: 'An object indicating whether the line item is optional.' },
-    ),
-    lineItemCurrencyCode: t.Object(
-      {},
-      { example: null, description: 'An object representing the currency code for the line item.' },
-    ),
-    mode: t.Literal('CLONE', {
-      example: null,
-      description:
-        "A string indicating the mode of the line item creation, which is 'CLONE' for this component.",
-      default: 'CLONE',
-    }),
-    name: t.Object(
-      {},
-      { example: null, description: 'An object representing the name of the line item.' },
-    ),
-    positionOnQuote: t.Object(
-      {},
-      {
-        example: null,
-        description: 'An object representing the position of the line item on the quote.',
-      },
-    ),
-    priceBookId: t.Object(
-      {},
-      {
-        example: null,
-        description: 'An object representing the price book ID associated with the line item.',
-      },
-    ),
-    pricing: t.Object(
-      {},
-      {
-        example: null,
-        description: 'An object representing the pricing details of the line item.',
-      },
-    ),
-    productType: t.Object(
-      {},
-      {
-        example: null,
-        description: 'An object representing the type of product for the line item.',
-      },
-    ),
-    quantity: t.Object(
-      {},
-      { example: null, description: 'An object representing the quantity of the line item.' },
-    ),
-    recurringBillingEndDate: t.Object(
-      {},
-      {
-        example: null,
-        description: 'An object representing the end date for recurring billing of the line item.',
-      },
-    ),
-    recurringBillingFrequency: t.Object(
-      {},
-      {
-        example: null,
-        description: 'An object representing the frequency of recurring billing for the line item.',
-      },
-    ),
-    recurringBillingPeriod: t.Object(
-      {},
-      {
-        example: null,
-        description:
-          'An object representing the billing period for recurring billing of the line item.',
-      },
-    ),
-    recurringBillingStartDate: t.Object(
-      {},
-      {
-        example: null,
-        description:
-          'An object representing the start date for recurring billing of the line item.',
-      },
-    ),
-    richTextDescription: t.Object(
-      {},
-      {
-        example: null,
-        description: 'An object representing the rich text description of the line item.',
-      },
-    ),
-    sku: t.Object(
-      {},
-      {
-        example: null,
-        description: 'An object representing the stock keeping unit (SKU) of the line item.',
-      },
-    ),
-    sourceLineItemId: t.String({
-      example: null,
-      description: 'A string representing the ID of the source line item being cloned.',
-    }),
-    taxCategory: t.Object(
-      {},
-      { example: null, description: 'An object representing the tax category of the line item.' },
-    ),
-    taxRateGroupId: t.Object(
-      {},
-      {
-        example: null,
-        description: 'An object representing the tax rate group ID for the line item.',
-      },
-    ),
-    variantId: t.Object(
-      {},
-      { example: null, description: 'An object representing the variant ID of the line item.' },
-    ),
-  },
-  { example: null, title: 'CLONE' },
-)
-
 export const PriceUpdateEntrySchema = t.Object(
   {
     currencyCode: t.String({
@@ -1150,13 +944,12 @@ export const PriceUpdateEntrySchema = t.Object(
           'The maximum quantity for which this price is applicable, represented as a string.',
       }),
     ),
-    price: t.Object(
-      {},
-      {
+    price: t.Optional(
+      t.Number({
         example: null,
         description:
           'An object representing the price details. The specific structure of this object is not detailed in the specification.',
-      },
+      }),
     ),
   },
   { example: null },
@@ -1177,6 +970,221 @@ export const PricingFullUpdateRequestSchema = t.Object(
     }),
   },
   { example: null },
+)
+
+export const LineItemCloneCreateRequestSchema = t.Object(
+  {
+    allowBuyerSelectedQuantity: t.Optional(
+      t.Boolean({
+        example: null,
+        description:
+          'An object indicating whether the buyer can select the quantity of the line item.',
+      }),
+    ),
+    billingCycleAnchorDate: t.Optional(
+      t.Date({
+        example: null,
+        description:
+          'An object representing the anchor date for the billing cycle of the line item.',
+      }),
+    ),
+    billingStartDelayDays: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        example: null,
+        description:
+          'An object representing the number of days to delay the start of billing for the line item.',
+      }),
+    ),
+    billingStartDelayMonths: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        example: null,
+        description:
+          'An object representing the number of months to delay the start of billing for the line item.',
+      }),
+    ),
+    buyerSelectedQuantityMax: t.Optional(
+      t.Number({
+        example: null,
+        description:
+          'An object representing the maximum quantity the buyer can select for the line item.',
+      }),
+    ),
+    buyerSelectedQuantityMin: t.Optional(
+      t.Number({
+        example: null,
+        description:
+          'An object representing the minimum quantity the buyer can select for the line item.',
+      }),
+    ),
+    description: t.Optional(
+      t.String({
+        example: null,
+        description: 'An object representing the description of the line item.',
+      }),
+    ),
+    discount: t.Optional(
+      t.Number({
+        example: null,
+        description: 'An object representing the discount applied to the line item.',
+      }),
+    ),
+    discountPercentage: t.Optional(
+      t.Number({
+        example: null,
+        description: 'An object representing the discount percentage applied to the line item.',
+      }),
+    ),
+    externalId: t.Optional(
+      t.String({
+        example: null,
+        description: 'An object representing an external identifier for the line item.',
+      }),
+    ),
+    images: t.Optional(
+      t.String({
+        example: null,
+        description: 'An object representing the images associated with the line item.',
+      }),
+    ),
+    isEditablePrice: t.Optional(
+      t.Boolean({
+        example: null,
+        description: 'An object indicating whether the price of the line item is editable.',
+      }),
+    ),
+    isOptional: t.Optional(
+      t.Boolean({
+        example: null,
+        description: 'An object indicating whether the line item is optional.',
+      }),
+    ),
+    lineItemCurrencyCode: t.Optional(
+      t.String({
+        example: null,
+        description: 'An object representing the currency code for the line item.',
+      }),
+    ),
+    mode: t.Literal('CLONE', {
+      example: null,
+      description:
+        "A string indicating the mode of the line item creation, which is 'CLONE' for this component.",
+      default: 'CLONE',
+    }),
+    name: t.Optional(
+      t.String({ example: null, description: 'An object representing the name of the line item.' }),
+    ),
+    positionOnQuote: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        example: null,
+        description: 'An object representing the position of the line item on the quote.',
+      }),
+    ),
+    priceBookId: t.Optional(
+      t.String({
+        example: null,
+        description: 'An object representing the price book ID associated with the line item.',
+      }),
+    ),
+    pricing: PricingFullUpdateRequestSchema,
+    productType: t.Optional(
+      t.String({
+        example: null,
+        description: 'An object representing the type of product for the line item.',
+      }),
+    ),
+    quantity: t.Optional(
+      t.Number({
+        example: null,
+        description: 'An object representing the quantity of the line item.',
+      }),
+    ),
+    recurringBillingEndDate: t.Optional(
+      t.Date({
+        example: null,
+        description: 'An object representing the end date for recurring billing of the line item.',
+      }),
+    ),
+    recurringBillingFrequency: t.Optional(
+      t.UnionEnum(
+        [
+          'ANNUALLY',
+          'BIWEEKLY',
+          'MONTHLY',
+          'PER_FIVE_YEARS',
+          'PER_FOUR_YEARS',
+          'PER_SIX_MONTHS',
+          'PER_THREE_YEARS',
+          'PER_TWO_YEARS',
+          'QUARTERLY',
+          'WEEKLY',
+        ],
+        {
+          example: null,
+          description:
+            'An object representing the frequency of recurring billing for the line item.',
+          default: undefined,
+        },
+      ),
+    ),
+    recurringBillingPeriod: t.Optional(
+      t.String({
+        example: null,
+        description:
+          'An object representing the billing period for recurring billing of the line item.',
+      }),
+    ),
+    recurringBillingStartDate: t.Optional(
+      t.Date({
+        example: null,
+        description:
+          'An object representing the start date for recurring billing of the line item.',
+      }),
+    ),
+    richTextDescription: t.Optional(
+      t.String({
+        example: null,
+        description: 'An object representing the rich text description of the line item.',
+      }),
+    ),
+    sku: t.Optional(
+      t.String({
+        example: null,
+        description: 'An object representing the stock keeping unit (SKU) of the line item.',
+      }),
+    ),
+    sourceLineItemId: t.String({
+      example: null,
+      description: 'A string representing the ID of the source line item being cloned.',
+    }),
+    taxCategory: t.Optional(
+      t.String({
+        example: null,
+        description: 'An object representing the tax category of the line item.',
+      }),
+    ),
+    taxRateGroupId: t.Optional(
+      t.String({
+        example: null,
+        description: 'An object representing the tax rate group ID for the line item.',
+      }),
+    ),
+    variantId: t.Optional(
+      t.String({
+        example: null,
+        description: 'An object representing the variant ID of the line item.',
+      }),
+    ),
+  },
+  { example: null, title: 'CLONE' },
 )
 
 export const LineItemCustomCreateRequestSchema = t.Object(
@@ -1389,96 +1397,97 @@ export const LineItemCustomCreateRequestSchema = t.Object(
 
 export const LineItemFromProductCreateRequestSchema = t.Object(
   {
-    allowBuyerSelectedQuantity: t.Object(
-      {},
-      {
+    allowBuyerSelectedQuantity: t.Optional(
+      t.Boolean({
         example: null,
         description:
           'An object indicating whether the buyer can select the quantity of the product.',
-      },
+      }),
     ),
-    billingCycleAnchorDate: t.Object(
-      {},
-      {
+    billingCycleAnchorDate: t.Optional(
+      t.Date({
         example: null,
         description: 'An object representing the anchor date for the billing cycle.',
-      },
+      }),
     ),
-    billingStartDelayDays: t.Object(
-      {},
-      {
+    billingStartDelayDays: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
         example: null,
         description: 'An object representing the number of days to delay the start of billing.',
-      },
+      }),
     ),
-    billingStartDelayMonths: t.Object(
-      {},
-      {
+    billingStartDelayMonths: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
         example: null,
         description: 'An object representing the number of months to delay the start of billing.',
-      },
+      }),
     ),
-    buyerSelectedQuantityMax: t.Object(
-      {},
-      {
+    buyerSelectedQuantityMax: t.Optional(
+      t.Number({
         example: null,
         description: 'An object representing the maximum quantity the buyer can select.',
-      },
+      }),
     ),
-    buyerSelectedQuantityMin: t.Object(
-      {},
-      {
+    buyerSelectedQuantityMin: t.Optional(
+      t.Number({
         example: null,
         description: 'An object representing the minimum quantity the buyer can select.',
-      },
+      }),
     ),
-    description: t.Object(
-      {},
-      {
+    description: t.Optional(
+      t.String({
         example: null,
         description:
           'An object representing the description of the product associated with the line item.',
-      },
+      }),
     ),
-    discount: t.Object(
-      {},
-      {
+    discount: t.Optional(
+      t.Number({
         example: null,
         description: 'An object representing any discount applied to the line item.',
-      },
+      }),
     ),
-    discountPercentage: t.Object(
-      {},
-      {
+    discountPercentage: t.Optional(
+      t.Number({
         example: null,
         description: 'An object representing the percentage discount applied to the line item.',
-      },
+      }),
     ),
-    externalId: t.Object(
-      {},
-      {
+    externalId: t.Optional(
+      t.String({
         example: null,
         description: 'An object representing an external identifier for the line item.',
-      },
+      }),
     ),
-    images: t.Object(
-      {},
-      { example: null, description: 'An object representing images associated with the product.' },
+    images: t.Optional(
+      t.String({
+        example: null,
+        description: 'An object representing images associated with the product.',
+      }),
     ),
-    isEditablePrice: t.Object(
-      {},
-      {
+    isEditablePrice: t.Optional(
+      t.Boolean({
         example: null,
         description: 'An object indicating whether the price of the line item is editable.',
-      },
+      }),
     ),
-    isOptional: t.Object(
-      {},
-      { example: null, description: 'An object indicating whether the line item is optional.' },
+    isOptional: t.Optional(
+      t.Boolean({
+        example: null,
+        description: 'An object indicating whether the line item is optional.',
+      }),
     ),
-    lineItemCurrencyCode: t.Object(
-      {},
-      { example: null, description: 'An object representing the currency code for the line item.' },
+    lineItemCurrencyCode: t.Optional(
+      t.String({
+        example: null,
+        description: 'An object representing the currency code for the line item.',
+      }),
     ),
     mode: t.Literal('FROM_PRODUCT', {
       example: null,
@@ -1486,108 +1495,113 @@ export const LineItemFromProductCreateRequestSchema = t.Object(
         "A string indicating the mode of the line item creation. The default and only valid value is 'FROM_PRODUCT'.",
       default: 'FROM_PRODUCT',
     }),
-    name: t.Object(
-      {},
-      {
+    name: t.Optional(
+      t.String({
         example: null,
         description:
           'An object representing the name of the product associated with the line item.',
-      },
+      }),
     ),
-    positionOnQuote: t.Object(
-      {},
-      {
+    positionOnQuote: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
         example: null,
         description: 'An object representing the position of the line item on a quote.',
-      },
+      }),
     ),
-    priceBookId: t.Object(
-      {},
-      {
+    priceBookId: t.Optional(
+      t.String({
         example: null,
         description: 'An object representing the ID of the price book associated with the product.',
-      },
+      }),
     ),
-    pricing: t.Object(
-      {},
-      {
-        example: null,
-        description: 'An object representing the pricing details of the line item.',
-      },
-    ),
+    pricing: PricingFullUpdateRequestSchema,
     productId: t.String({
       example: null,
       description: 'A string representing the unique identifier of the product.',
     }),
-    productType: t.Object(
-      {},
-      { example: null, description: 'An object representing the type of product.' },
+    productType: t.Optional(
+      t.String({ example: null, description: 'An object representing the type of product.' }),
     ),
-    quantity: t.Object(
-      {},
-      {
+    quantity: t.Optional(
+      t.Number({
         example: null,
         description:
           'An object representing the quantity of the product to be included in the line item.',
-      },
+      }),
     ),
-    recurringBillingEndDate: t.Object(
-      {},
-      {
+    recurringBillingEndDate: t.Optional(
+      t.Date({
         example: null,
         description: 'An object representing the end date of the recurring billing cycle.',
-      },
+      }),
     ),
-    recurringBillingFrequency: t.Object(
-      {},
-      {
-        example: null,
-        description: 'An object representing the frequency of recurring billing for the line item.',
-      },
+    recurringBillingFrequency: t.Optional(
+      t.UnionEnum(
+        [
+          'ANNUALLY',
+          'BIWEEKLY',
+          'MONTHLY',
+          'PER_FIVE_YEARS',
+          'PER_FOUR_YEARS',
+          'PER_SIX_MONTHS',
+          'PER_THREE_YEARS',
+          'PER_TWO_YEARS',
+          'QUARTERLY',
+          'WEEKLY',
+        ],
+        {
+          example: null,
+          description:
+            'An object representing the frequency of recurring billing for the line item.',
+          default: undefined,
+        },
+      ),
     ),
-    recurringBillingPeriod: t.Object(
-      {},
-      {
+    recurringBillingPeriod: t.Optional(
+      t.String({
         example: null,
         description: 'An object representing the period of the recurring billing cycle.',
-      },
+      }),
     ),
-    recurringBillingStartDate: t.Object(
-      {},
-      {
+    recurringBillingStartDate: t.Optional(
+      t.Date({
         example: null,
         description: 'An object representing the start date of the recurring billing cycle.',
-      },
+      }),
     ),
-    richTextDescription: t.Object(
-      {},
-      {
+    richTextDescription: t.Optional(
+      t.String({
         example: null,
         description:
           'An object representing a rich text description of the product associated with the line item.',
-      },
+      }),
     ),
-    sku: t.Object(
-      {},
-      {
+    sku: t.Optional(
+      t.String({
         example: null,
         description: 'An object representing the stock keeping unit (SKU) of the product.',
-      },
+      }),
     ),
-    taxCategory: t.Object(
-      {},
-      { example: null, description: 'An object representing the tax category of the product.' },
+    taxCategory: t.Optional(
+      t.String({
+        example: null,
+        description: 'An object representing the tax category of the product.',
+      }),
     ),
-    taxRateGroupId: t.Object(
-      {},
-      {
+    taxRateGroupId: t.Optional(
+      t.String({
         example: null,
         description: 'An object representing the tax rate group ID for the product.',
-      },
+      }),
     ),
-    variantId: t.Object(
-      {},
-      { example: null, description: 'An object representing the variant ID of the product.' },
+    variantId: t.Optional(
+      t.String({
+        example: null,
+        description: 'An object representing the variant ID of the product.',
+      }),
     ),
   },
   { example: null, title: 'FROM_PRODUCT' },
@@ -1804,13 +1818,12 @@ export const PaymentLinkUpdateRequestSchema = t.Object(
         description: 'A boolean indicating whether automated sales tax is enabled.',
       }),
     ),
-    businessUnitId: t.Object(
-      {},
-      {
+    businessUnitId: t.Optional(
+      t.String({
         example: null,
         description:
           'An object representing the business unit ID associated with the payment link.',
-      },
+      }),
     ),
     collectFullBillingAddress: t.Optional(
       t.Boolean({
@@ -1838,16 +1851,12 @@ export const PaymentLinkUpdateRequestSchema = t.Object(
         description: 'The currency code for the payment link, represented as a string.',
       }),
     ),
-    dealConfigurations: t.Object(
-      {},
-      { example: null, description: 'An object containing deal configuration settings.' },
-    ),
-    descriptionHtml: t.Object(
-      {},
-      {
+    dealConfigurations: DealConfigurationsSchema,
+    descriptionHtml: t.Optional(
+      t.String({
         example: null,
         description: 'An object containing the HTML description of the payment link.',
-      },
+      }),
     ),
     discount: t.Optional(DiscountRequestSchema),
     discountCodeEnabled: t.Optional(
@@ -1857,20 +1866,18 @@ export const PaymentLinkUpdateRequestSchema = t.Object(
           'A boolean indicating whether discount codes are enabled for the payment link.',
       }),
     ),
-    discountObjectId: t.Object(
-      {},
-      {
+    discountObjectId: t.Optional(
+      t.String({
         example: null,
         description:
           'An object representing the discount object ID associated with the payment link.',
-      },
+      }),
     ),
-    domainId: t.Object(
-      {},
-      {
+    domainId: t.Optional(
+      t.String({
         example: null,
         description: 'An object representing the domain ID associated with the payment link.',
-      },
+      }),
     ),
     enableDefaultCheckoutFees: t.Optional(
       t.Boolean({
@@ -1878,13 +1885,7 @@ export const PaymentLinkUpdateRequestSchema = t.Object(
         description: 'A boolean indicating whether default checkout fees are enabled.',
       }),
     ),
-    expirationSettings: t.Object(
-      {},
-      {
-        example: null,
-        description: 'An object representing the expiration settings for the payment link.',
-      },
-    ),
+    expirationSettings: ExpirationSettingsSchema,
     feeObjectIds: t.Optional(
       t.Array(t.String({ example: null }), {
         example: null,
@@ -1956,13 +1957,12 @@ export const PaymentLinkUpdateRequestSchema = t.Object(
           'A boolean indicating whether the payment method should be stored at checkout.',
       }),
     ),
-    successUrl: t.Object(
-      {},
-      {
+    successUrl: t.Optional(
+      t.String({
         example: null,
         description:
           'An object representing the success URL where the user is redirected after a successful transaction.',
-      },
+      }),
     ),
     taxObjectIds: t.Optional(
       t.Array(t.String({ example: null }), {

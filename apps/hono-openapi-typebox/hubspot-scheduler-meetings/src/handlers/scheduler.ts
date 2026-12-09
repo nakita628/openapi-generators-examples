@@ -72,13 +72,11 @@ export const schedulerHandler = new Hono()
         { oauth2: ['crm.objects.projects.sensitive.write'] },
         { oauth2: ['crm.objects.services.write'] },
         { oauth2: ['crm.objects.deals.sensitive.write.v2'] },
-        { oauth2: ['tickets.highly_sensitive.v2'] },
         { oauth2: ['crm.objects.listings.write'] },
         { oauth2: ['crm.objects.appointments.sensitive.write.v2'] },
         { oauth2: ['crm.objects.companies.write'] },
         { oauth2: ['crm.objects.courses.write'] },
         { oauth2: ['crm.objects.appointments.write'] },
-        { oauth2: ['tickets.sensitive.v2'] },
         { oauth2: ['crm.objects.deals.write'] },
         { oauth2: ['crm.objects.projects.highly_sensitive.write'] },
         { oauth2: ['crm.objects.companies.sensitive.write.v2'] },
@@ -127,9 +125,17 @@ export const schedulerHandler = new Hono()
           limit: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.Refine(
+                    Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
+                  (value) => Number(value) >= -2147483648,
+                  () => 'must be >= -2147483648',
+                ),
+                (value) => Number(value) <= 2147483647,
+                () => 'must be <= 2147483647',
               ),
             )
               .Decode((value) => Number(value))
@@ -185,13 +191,11 @@ export const schedulerHandler = new Hono()
         { oauth2: ['crm.objects.projects.sensitive.write'] },
         { oauth2: ['crm.objects.services.write'] },
         { oauth2: ['crm.objects.deals.sensitive.write.v2'] },
-        { oauth2: ['tickets.highly_sensitive.v2'] },
         { oauth2: ['crm.objects.listings.write'] },
         { oauth2: ['crm.objects.appointments.sensitive.write.v2'] },
         { oauth2: ['crm.objects.companies.write'] },
         { oauth2: ['crm.objects.courses.write'] },
         { oauth2: ['crm.objects.appointments.write'] },
-        { oauth2: ['tickets.sensitive.v2'] },
         { oauth2: ['crm.objects.deals.write'] },
         { oauth2: ['crm.objects.projects.highly_sensitive.write'] },
         { oauth2: ['crm.objects.companies.sensitive.write.v2'] },
@@ -238,9 +242,17 @@ export const schedulerHandler = new Hono()
           monthOffset: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number.isSafeInteger(Number(value)),
-                () => 'must be a safe integer',
+                Type.Refine(
+                  Type.Refine(
+                    Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
+                  (value) => Number(value) >= -2147483648,
+                  () => 'must be >= -2147483648',
+                ),
+                (value) => Number(value) <= 2147483647,
+                () => 'must be <= 2147483647',
               ),
             )
               .Decode((value) => Number(value))

@@ -176,6 +176,8 @@ export const ExpirationSettingsSchema = Type.Object(
     ),
     maxPurchases: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           'The maximum number of purchases allowed for this payment link. It is an integer value.',
         examples: [null],
@@ -246,6 +248,8 @@ export const PriceEntrySchema = Type.Object(
     }),
     maxQuantity: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           'The maximum quantity for which this price is applicable, represented as a string.',
         examples: [null],
@@ -350,12 +354,16 @@ export const LineItemSchema = Type.Object(
     ),
     billingStartDelayDays: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The number of days to delay the start of billing.',
         examples: [null],
       }),
     ),
     billingStartDelayMonths: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The number of months to delay the start of billing.',
         examples: [null],
       }),
@@ -463,6 +471,8 @@ export const LineItemSchema = Type.Object(
     ),
     positionOnQuote: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The position of the line item on a quote, represented as an integer.',
         examples: [null],
       }),
@@ -525,6 +535,8 @@ export const LineItemSchema = Type.Object(
     ),
     recurringBillingDayOfMonth: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The day of the month when recurring billing occurs.',
         examples: [null],
       }),
@@ -559,6 +571,8 @@ export const LineItemSchema = Type.Object(
     ),
     recurringBillingNumberOfPayments: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The number of payments for the recurring billing cycle.',
         examples: [null],
       }),
@@ -615,6 +629,8 @@ export const LineItemSchema = Type.Object(
     ),
     termInMonths: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The term length for the line item in months.',
         examples: [null],
       }),
@@ -760,6 +776,8 @@ export const PaymentLinkResponseSchema = Type.Object(
       examples: [null],
     }),
     completedPurchaseCount: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'The number of completed purchases made through this payment link.',
       examples: [null],
     }),
@@ -1028,222 +1046,6 @@ export const FeeRequestSchema = Type.Object(
 
 export type FeeRequest = Static<typeof FeeRequestSchema>
 
-export const LineItemCloneCreateRequestSchema = Type.Object(
-  {
-    allowBuyerSelectedQuantity: Type.Object(
-      {},
-      {
-        description:
-          'An object indicating whether the buyer can select the quantity of the line item.',
-        examples: [null],
-      },
-    ),
-    billingCycleAnchorDate: Type.Object(
-      {},
-      {
-        description:
-          'An object representing the anchor date for the billing cycle of the line item.',
-        examples: [null],
-      },
-    ),
-    billingStartDelayDays: Type.Object(
-      {},
-      {
-        description:
-          'An object representing the number of days to delay the start of billing for the line item.',
-        examples: [null],
-      },
-    ),
-    billingStartDelayMonths: Type.Object(
-      {},
-      {
-        description:
-          'An object representing the number of months to delay the start of billing for the line item.',
-        examples: [null],
-      },
-    ),
-    buyerSelectedQuantityMax: Type.Object(
-      {},
-      {
-        description:
-          'An object representing the maximum quantity the buyer can select for the line item.',
-        examples: [null],
-      },
-    ),
-    buyerSelectedQuantityMin: Type.Object(
-      {},
-      {
-        description:
-          'An object representing the minimum quantity the buyer can select for the line item.',
-        examples: [null],
-      },
-    ),
-    description: Type.Object(
-      {},
-      { description: 'An object representing the description of the line item.', examples: [null] },
-    ),
-    discount: Type.Object(
-      {},
-      {
-        description: 'An object representing the discount applied to the line item.',
-        examples: [null],
-      },
-    ),
-    discountPercentage: Type.Object(
-      {},
-      {
-        description: 'An object representing the discount percentage applied to the line item.',
-        examples: [null],
-      },
-    ),
-    externalId: Type.Object(
-      {},
-      {
-        description: 'An object representing an external identifier for the line item.',
-        examples: [null],
-      },
-    ),
-    images: Type.Object(
-      {},
-      {
-        description: 'An object representing the images associated with the line item.',
-        examples: [null],
-      },
-    ),
-    isEditablePrice: Type.Object(
-      {},
-      {
-        description: 'An object indicating whether the price of the line item is editable.',
-        examples: [null],
-      },
-    ),
-    isOptional: Type.Object(
-      {},
-      { description: 'An object indicating whether the line item is optional.', examples: [null] },
-    ),
-    lineItemCurrencyCode: Type.Object(
-      {},
-      {
-        description: 'An object representing the currency code for the line item.',
-        examples: [null],
-      },
-    ),
-    mode: Type.Optional(
-      Type.Literal('CLONE', {
-        description:
-          "A string indicating the mode of the line item creation, which is 'CLONE' for this component.",
-        examples: [null],
-        default: 'CLONE',
-      }),
-    ),
-    name: Type.Object(
-      {},
-      { description: 'An object representing the name of the line item.', examples: [null] },
-    ),
-    positionOnQuote: Type.Object(
-      {},
-      {
-        description: 'An object representing the position of the line item on the quote.',
-        examples: [null],
-      },
-    ),
-    priceBookId: Type.Object(
-      {},
-      {
-        description: 'An object representing the price book ID associated with the line item.',
-        examples: [null],
-      },
-    ),
-    pricing: Type.Object(
-      {},
-      {
-        description: 'An object representing the pricing details of the line item.',
-        examples: [null],
-      },
-    ),
-    productType: Type.Object(
-      {},
-      {
-        description: 'An object representing the type of product for the line item.',
-        examples: [null],
-      },
-    ),
-    quantity: Type.Object(
-      {},
-      { description: 'An object representing the quantity of the line item.', examples: [null] },
-    ),
-    recurringBillingEndDate: Type.Object(
-      {},
-      {
-        description: 'An object representing the end date for recurring billing of the line item.',
-        examples: [null],
-      },
-    ),
-    recurringBillingFrequency: Type.Object(
-      {},
-      {
-        description: 'An object representing the frequency of recurring billing for the line item.',
-        examples: [null],
-      },
-    ),
-    recurringBillingPeriod: Type.Object(
-      {},
-      {
-        description:
-          'An object representing the billing period for recurring billing of the line item.',
-        examples: [null],
-      },
-    ),
-    recurringBillingStartDate: Type.Object(
-      {},
-      {
-        description:
-          'An object representing the start date for recurring billing of the line item.',
-        examples: [null],
-      },
-    ),
-    richTextDescription: Type.Object(
-      {},
-      {
-        description: 'An object representing the rich text description of the line item.',
-        examples: [null],
-      },
-    ),
-    sku: Type.Object(
-      {},
-      {
-        description: 'An object representing the stock keeping unit (SKU) of the line item.',
-        examples: [null],
-      },
-    ),
-    sourceLineItemId: Type.String({
-      description: 'A string representing the ID of the source line item being cloned.',
-      examples: [null],
-    }),
-    taxCategory: Type.Object(
-      {},
-      {
-        description: 'An object representing the tax category of the line item.',
-        examples: [null],
-      },
-    ),
-    taxRateGroupId: Type.Object(
-      {},
-      {
-        description: 'An object representing the tax rate group ID for the line item.',
-        examples: [null],
-      },
-    ),
-    variantId: Type.Object(
-      {},
-      { description: 'An object representing the variant ID of the line item.', examples: [null] },
-    ),
-  },
-  { examples: [null] },
-)
-
-export type LineItemCloneCreateRequest = Static<typeof LineItemCloneCreateRequestSchema>
-
 export const PriceUpdateEntrySchema = Type.Object(
   {
     currencyCode: Type.String({
@@ -1252,18 +1054,19 @@ export const PriceUpdateEntrySchema = Type.Object(
     }),
     maxQuantity: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           'The maximum quantity for which this price is applicable, represented as a string.',
         examples: [null],
       }),
     ),
-    price: Type.Object(
-      {},
-      {
+    price: Type.Optional(
+      Type.Number({
         description:
           'An object representing the price details. The specific structure of this object is not detailed in the specification.',
         examples: [null],
-      },
+      }),
     ),
   },
   { examples: [null] },
@@ -1297,6 +1100,227 @@ export const PricingFullUpdateRequestSchema = Type.Object(
 
 export type PricingFullUpdateRequest = Static<typeof PricingFullUpdateRequestSchema>
 
+export const LineItemCloneCreateRequestSchema = Type.Object(
+  {
+    allowBuyerSelectedQuantity: Type.Optional(
+      Type.Boolean({
+        description:
+          'An object indicating whether the buyer can select the quantity of the line item.',
+        examples: [null],
+      }),
+    ),
+    billingCycleAnchorDate: Type.Optional(
+      Type.String({
+        format: 'date',
+        description:
+          'An object representing the anchor date for the billing cycle of the line item.',
+        examples: [null],
+      }),
+    ),
+    billingStartDelayDays: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'An object representing the number of days to delay the start of billing for the line item.',
+        examples: [null],
+      }),
+    ),
+    billingStartDelayMonths: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'An object representing the number of months to delay the start of billing for the line item.',
+        examples: [null],
+      }),
+    ),
+    buyerSelectedQuantityMax: Type.Optional(
+      Type.Number({
+        description:
+          'An object representing the maximum quantity the buyer can select for the line item.',
+        examples: [null],
+      }),
+    ),
+    buyerSelectedQuantityMin: Type.Optional(
+      Type.Number({
+        description:
+          'An object representing the minimum quantity the buyer can select for the line item.',
+        examples: [null],
+      }),
+    ),
+    description: Type.Optional(
+      Type.String({
+        description: 'An object representing the description of the line item.',
+        examples: [null],
+      }),
+    ),
+    discount: Type.Optional(
+      Type.Number({
+        description: 'An object representing the discount applied to the line item.',
+        examples: [null],
+      }),
+    ),
+    discountPercentage: Type.Optional(
+      Type.Number({
+        description: 'An object representing the discount percentage applied to the line item.',
+        examples: [null],
+      }),
+    ),
+    externalId: Type.Optional(
+      Type.String({
+        description: 'An object representing an external identifier for the line item.',
+        examples: [null],
+      }),
+    ),
+    images: Type.Optional(
+      Type.String({
+        description: 'An object representing the images associated with the line item.',
+        examples: [null],
+      }),
+    ),
+    isEditablePrice: Type.Optional(
+      Type.Boolean({
+        description: 'An object indicating whether the price of the line item is editable.',
+        examples: [null],
+      }),
+    ),
+    isOptional: Type.Optional(
+      Type.Boolean({
+        description: 'An object indicating whether the line item is optional.',
+        examples: [null],
+      }),
+    ),
+    lineItemCurrencyCode: Type.Optional(
+      Type.String({
+        description: 'An object representing the currency code for the line item.',
+        examples: [null],
+      }),
+    ),
+    mode: Type.Optional(
+      Type.Literal('CLONE', {
+        description:
+          "A string indicating the mode of the line item creation, which is 'CLONE' for this component.",
+        examples: [null],
+        default: 'CLONE',
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description: 'An object representing the name of the line item.',
+        examples: [null],
+      }),
+    ),
+    positionOnQuote: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'An object representing the position of the line item on the quote.',
+        examples: [null],
+      }),
+    ),
+    priceBookId: Type.Optional(
+      Type.String({
+        description: 'An object representing the price book ID associated with the line item.',
+        examples: [null],
+      }),
+    ),
+    pricing: PricingFullUpdateRequestSchema,
+    productType: Type.Optional(
+      Type.String({
+        description: 'An object representing the type of product for the line item.',
+        examples: [null],
+      }),
+    ),
+    quantity: Type.Optional(
+      Type.Number({
+        description: 'An object representing the quantity of the line item.',
+        examples: [null],
+      }),
+    ),
+    recurringBillingEndDate: Type.Optional(
+      Type.String({
+        format: 'date',
+        description: 'An object representing the end date for recurring billing of the line item.',
+        examples: [null],
+      }),
+    ),
+    recurringBillingFrequency: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('ANNUALLY'),
+          Type.Literal('BIWEEKLY'),
+          Type.Literal('MONTHLY'),
+          Type.Literal('PER_FIVE_YEARS'),
+          Type.Literal('PER_FOUR_YEARS'),
+          Type.Literal('PER_SIX_MONTHS'),
+          Type.Literal('PER_THREE_YEARS'),
+          Type.Literal('PER_TWO_YEARS'),
+          Type.Literal('QUARTERLY'),
+          Type.Literal('WEEKLY'),
+        ],
+        {
+          description:
+            'An object representing the frequency of recurring billing for the line item.',
+          examples: [null],
+        },
+      ),
+    ),
+    recurringBillingPeriod: Type.Optional(
+      Type.String({
+        description:
+          'An object representing the billing period for recurring billing of the line item.',
+        examples: [null],
+      }),
+    ),
+    recurringBillingStartDate: Type.Optional(
+      Type.String({
+        format: 'date',
+        description:
+          'An object representing the start date for recurring billing of the line item.',
+        examples: [null],
+      }),
+    ),
+    richTextDescription: Type.Optional(
+      Type.String({
+        description: 'An object representing the rich text description of the line item.',
+        examples: [null],
+      }),
+    ),
+    sku: Type.Optional(
+      Type.String({
+        description: 'An object representing the stock keeping unit (SKU) of the line item.',
+        examples: [null],
+      }),
+    ),
+    sourceLineItemId: Type.String({
+      description: 'A string representing the ID of the source line item being cloned.',
+      examples: [null],
+    }),
+    taxCategory: Type.Optional(
+      Type.String({
+        description: 'An object representing the tax category of the line item.',
+        examples: [null],
+      }),
+    ),
+    taxRateGroupId: Type.Optional(
+      Type.String({
+        description: 'An object representing the tax rate group ID for the line item.',
+        examples: [null],
+      }),
+    ),
+    variantId: Type.Optional(
+      Type.String({
+        description: 'An object representing the variant ID of the line item.',
+        examples: [null],
+      }),
+    ),
+  },
+  { examples: [null] },
+)
+
+export type LineItemCloneCreateRequest = Static<typeof LineItemCloneCreateRequestSchema>
+
 export const LineItemCustomCreateRequestSchema = Type.Object(
   {
     allowBuyerSelectedQuantity: Type.Optional(
@@ -1314,12 +1338,16 @@ export const LineItemCustomCreateRequestSchema = Type.Object(
     ),
     billingStartDelayDays: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'An integer indicating the number of days to delay the start of billing.',
         examples: [null],
       }),
     ),
     billingStartDelayMonths: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'An integer indicating the number of months to delay the start of billing.',
         examples: [null],
       }),
@@ -1398,6 +1426,8 @@ export const LineItemCustomCreateRequestSchema = Type.Object(
     }),
     positionOnQuote: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'An integer indicating the position of the line item on a quote.',
         examples: [null],
       }),
@@ -1504,102 +1534,96 @@ export type LineItemCustomCreateRequest = Static<typeof LineItemCustomCreateRequ
 
 export const LineItemFromProductCreateRequestSchema = Type.Object(
   {
-    allowBuyerSelectedQuantity: Type.Object(
-      {},
-      {
+    allowBuyerSelectedQuantity: Type.Optional(
+      Type.Boolean({
         description:
           'An object indicating whether the buyer can select the quantity of the product.',
         examples: [null],
-      },
+      }),
     ),
-    billingCycleAnchorDate: Type.Object(
-      {},
-      {
+    billingCycleAnchorDate: Type.Optional(
+      Type.String({
+        format: 'date',
         description: 'An object representing the anchor date for the billing cycle.',
         examples: [null],
-      },
+      }),
     ),
-    billingStartDelayDays: Type.Object(
-      {},
-      {
+    billingStartDelayDays: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'An object representing the number of days to delay the start of billing.',
         examples: [null],
-      },
+      }),
     ),
-    billingStartDelayMonths: Type.Object(
-      {},
-      {
+    billingStartDelayMonths: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'An object representing the number of months to delay the start of billing.',
         examples: [null],
-      },
+      }),
     ),
-    buyerSelectedQuantityMax: Type.Object(
-      {},
-      {
+    buyerSelectedQuantityMax: Type.Optional(
+      Type.Number({
         description: 'An object representing the maximum quantity the buyer can select.',
         examples: [null],
-      },
+      }),
     ),
-    buyerSelectedQuantityMin: Type.Object(
-      {},
-      {
+    buyerSelectedQuantityMin: Type.Optional(
+      Type.Number({
         description: 'An object representing the minimum quantity the buyer can select.',
         examples: [null],
-      },
+      }),
     ),
-    description: Type.Object(
-      {},
-      {
+    description: Type.Optional(
+      Type.String({
         description:
           'An object representing the description of the product associated with the line item.',
         examples: [null],
-      },
+      }),
     ),
-    discount: Type.Object(
-      {},
-      {
+    discount: Type.Optional(
+      Type.Number({
         description: 'An object representing any discount applied to the line item.',
         examples: [null],
-      },
+      }),
     ),
-    discountPercentage: Type.Object(
-      {},
-      {
+    discountPercentage: Type.Optional(
+      Type.Number({
         description: 'An object representing the percentage discount applied to the line item.',
         examples: [null],
-      },
+      }),
     ),
-    externalId: Type.Object(
-      {},
-      {
+    externalId: Type.Optional(
+      Type.String({
         description: 'An object representing an external identifier for the line item.',
         examples: [null],
-      },
+      }),
     ),
-    images: Type.Object(
-      {},
-      {
+    images: Type.Optional(
+      Type.String({
         description: 'An object representing images associated with the product.',
         examples: [null],
-      },
+      }),
     ),
-    isEditablePrice: Type.Object(
-      {},
-      {
+    isEditablePrice: Type.Optional(
+      Type.Boolean({
         description: 'An object indicating whether the price of the line item is editable.',
         examples: [null],
-      },
+      }),
     ),
-    isOptional: Type.Object(
-      {},
-      { description: 'An object indicating whether the line item is optional.', examples: [null] },
+    isOptional: Type.Optional(
+      Type.Boolean({
+        description: 'An object indicating whether the line item is optional.',
+        examples: [null],
+      }),
     ),
-    lineItemCurrencyCode: Type.Object(
-      {},
-      {
+    lineItemCurrencyCode: Type.Optional(
+      Type.String({
         description: 'An object representing the currency code for the line item.',
         examples: [null],
-      },
+      }),
     ),
     mode: Type.Optional(
       Type.Literal('FROM_PRODUCT', {
@@ -1609,108 +1633,113 @@ export const LineItemFromProductCreateRequestSchema = Type.Object(
         default: 'FROM_PRODUCT',
       }),
     ),
-    name: Type.Object(
-      {},
-      {
+    name: Type.Optional(
+      Type.String({
         description:
           'An object representing the name of the product associated with the line item.',
         examples: [null],
-      },
+      }),
     ),
-    positionOnQuote: Type.Object(
-      {},
-      {
+    positionOnQuote: Type.Optional(
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'An object representing the position of the line item on a quote.',
         examples: [null],
-      },
+      }),
     ),
-    priceBookId: Type.Object(
-      {},
-      {
+    priceBookId: Type.Optional(
+      Type.String({
         description: 'An object representing the ID of the price book associated with the product.',
         examples: [null],
-      },
+      }),
     ),
-    pricing: Type.Object(
-      {},
-      {
-        description: 'An object representing the pricing details of the line item.',
-        examples: [null],
-      },
-    ),
+    pricing: PricingFullUpdateRequestSchema,
     productId: Type.String({
       description: 'A string representing the unique identifier of the product.',
       examples: [null],
     }),
-    productType: Type.Object(
-      {},
-      { description: 'An object representing the type of product.', examples: [null] },
+    productType: Type.Optional(
+      Type.String({ description: 'An object representing the type of product.', examples: [null] }),
     ),
-    quantity: Type.Object(
-      {},
-      {
+    quantity: Type.Optional(
+      Type.Number({
         description:
           'An object representing the quantity of the product to be included in the line item.',
         examples: [null],
-      },
+      }),
     ),
-    recurringBillingEndDate: Type.Object(
-      {},
-      {
+    recurringBillingEndDate: Type.Optional(
+      Type.String({
+        format: 'date',
         description: 'An object representing the end date of the recurring billing cycle.',
         examples: [null],
-      },
+      }),
     ),
-    recurringBillingFrequency: Type.Object(
-      {},
-      {
-        description: 'An object representing the frequency of recurring billing for the line item.',
-        examples: [null],
-      },
+    recurringBillingFrequency: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('ANNUALLY'),
+          Type.Literal('BIWEEKLY'),
+          Type.Literal('MONTHLY'),
+          Type.Literal('PER_FIVE_YEARS'),
+          Type.Literal('PER_FOUR_YEARS'),
+          Type.Literal('PER_SIX_MONTHS'),
+          Type.Literal('PER_THREE_YEARS'),
+          Type.Literal('PER_TWO_YEARS'),
+          Type.Literal('QUARTERLY'),
+          Type.Literal('WEEKLY'),
+        ],
+        {
+          description:
+            'An object representing the frequency of recurring billing for the line item.',
+          examples: [null],
+        },
+      ),
     ),
-    recurringBillingPeriod: Type.Object(
-      {},
-      {
+    recurringBillingPeriod: Type.Optional(
+      Type.String({
         description: 'An object representing the period of the recurring billing cycle.',
         examples: [null],
-      },
+      }),
     ),
-    recurringBillingStartDate: Type.Object(
-      {},
-      {
+    recurringBillingStartDate: Type.Optional(
+      Type.String({
+        format: 'date',
         description: 'An object representing the start date of the recurring billing cycle.',
         examples: [null],
-      },
+      }),
     ),
-    richTextDescription: Type.Object(
-      {},
-      {
+    richTextDescription: Type.Optional(
+      Type.String({
         description:
           'An object representing a rich text description of the product associated with the line item.',
         examples: [null],
-      },
+      }),
     ),
-    sku: Type.Object(
-      {},
-      {
+    sku: Type.Optional(
+      Type.String({
         description: 'An object representing the stock keeping unit (SKU) of the product.',
         examples: [null],
-      },
+      }),
     ),
-    taxCategory: Type.Object(
-      {},
-      { description: 'An object representing the tax category of the product.', examples: [null] },
+    taxCategory: Type.Optional(
+      Type.String({
+        description: 'An object representing the tax category of the product.',
+        examples: [null],
+      }),
     ),
-    taxRateGroupId: Type.Object(
-      {},
-      {
+    taxRateGroupId: Type.Optional(
+      Type.String({
         description: 'An object representing the tax rate group ID for the product.',
         examples: [null],
-      },
+      }),
     ),
-    variantId: Type.Object(
-      {},
-      { description: 'An object representing the variant ID of the product.', examples: [null] },
+    variantId: Type.Optional(
+      Type.String({
+        description: 'An object representing the variant ID of the product.',
+        examples: [null],
+      }),
     ),
   },
   { examples: [null] },
@@ -1947,13 +1976,12 @@ export const PaymentLinkUpdateRequestSchema = Type.Object(
         examples: [null],
       }),
     ),
-    businessUnitId: Type.Object(
-      {},
-      {
+    businessUnitId: Type.Optional(
+      Type.String({
         description:
           'An object representing the business unit ID associated with the payment link.',
         examples: [null],
-      },
+      }),
     ),
     collectFullBillingAddress: Type.Optional(
       Type.Boolean({
@@ -1981,16 +2009,12 @@ export const PaymentLinkUpdateRequestSchema = Type.Object(
         examples: [null],
       }),
     ),
-    dealConfigurations: Type.Object(
-      {},
-      { description: 'An object containing deal configuration settings.', examples: [null] },
-    ),
-    descriptionHtml: Type.Object(
-      {},
-      {
+    dealConfigurations: DealConfigurationsSchema,
+    descriptionHtml: Type.Optional(
+      Type.String({
         description: 'An object containing the HTML description of the payment link.',
         examples: [null],
-      },
+      }),
     ),
     discount: Type.Optional(DiscountRequestSchema),
     discountCodeEnabled: Type.Optional(
@@ -2000,20 +2024,18 @@ export const PaymentLinkUpdateRequestSchema = Type.Object(
         examples: [null],
       }),
     ),
-    discountObjectId: Type.Object(
-      {},
-      {
+    discountObjectId: Type.Optional(
+      Type.String({
         description:
           'An object representing the discount object ID associated with the payment link.',
         examples: [null],
-      },
+      }),
     ),
-    domainId: Type.Object(
-      {},
-      {
+    domainId: Type.Optional(
+      Type.String({
         description: 'An object representing the domain ID associated with the payment link.',
         examples: [null],
-      },
+      }),
     ),
     enableDefaultCheckoutFees: Type.Optional(
       Type.Boolean({
@@ -2021,13 +2043,7 @@ export const PaymentLinkUpdateRequestSchema = Type.Object(
         examples: [null],
       }),
     ),
-    expirationSettings: Type.Object(
-      {},
-      {
-        description: 'An object representing the expiration settings for the payment link.',
-        examples: [null],
-      },
-    ),
+    expirationSettings: ExpirationSettingsSchema,
     feeObjectIds: Type.Optional(
       Type.Array(Type.String({ examples: [null] }), {
         description:
@@ -2098,13 +2114,12 @@ export const PaymentLinkUpdateRequestSchema = Type.Object(
         examples: [null],
       }),
     ),
-    successUrl: Type.Object(
-      {},
-      {
+    successUrl: Type.Optional(
+      Type.String({
         description:
           'An object representing the success URL where the user is redirected after a successful transaction.',
         examples: [null],
-      },
+      }),
     ),
     taxObjectIds: Type.Optional(
       Type.Array(Type.String({ examples: [null] }), {

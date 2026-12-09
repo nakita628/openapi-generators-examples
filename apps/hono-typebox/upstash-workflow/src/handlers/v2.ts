@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { tbValidator } from '@hono/typebox-validator'
 import { Type, Codec } from 'typebox'
+import { DLQMultipleIdsRequestSchema } from '../components'
 
 export const v2Handler = new Hono()
   .post(
@@ -196,12 +197,16 @@ export const v2Handler = new Hono()
         workflowCreatedAt: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         workflowRuns: Type.Optional(Type.String()),
@@ -209,23 +214,31 @@ export const v2Handler = new Hono()
         fromDate: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         toDate: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         count: Type.Optional(
@@ -285,23 +298,31 @@ export const v2Handler = new Hono()
         fromDate: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         toDate: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         workflowUrl: Type.Optional(Type.Array(Type.String())),
@@ -309,12 +330,16 @@ export const v2Handler = new Hono()
         workflowCreatedAt: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         label: Type.Optional(Type.Array(Type.String())),
@@ -330,7 +355,6 @@ export const v2Handler = new Hono()
     tbValidator(
       'query',
       Type.Object({
-        dlqIds: Type.Optional(Type.Array(Type.String())),
         cursor: Type.Optional(Type.String()),
         count: Type.Optional(
           Codec(
@@ -346,23 +370,31 @@ export const v2Handler = new Hono()
         fromDate: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         toDate: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         workflowUrl: Type.Optional(Type.Array(Type.String())),
@@ -370,12 +402,16 @@ export const v2Handler = new Hono()
         workflowCreatedAt: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         label: Type.Optional(Type.Array(Type.String())),
@@ -386,6 +422,239 @@ export const v2Handler = new Hono()
     ),
     (c) => { throw new Error('Not implemented') },
   )
+  .delete(
+    '/v2/workflows/dlq/bulk',
+    tbValidator(
+      'query',
+      Type.Object({
+        fromDate: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
+            ),
+          )
+            .Decode((value) => BigInt(value))
+            .Encode((value) => String(value)),
+        ),
+        toDate: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
+            ),
+          )
+            .Decode((value) => BigInt(value))
+            .Encode((value) => String(value)),
+        ),
+        workflowUrl: Type.Optional(Type.Array(Type.String())),
+        workflowRunId: Type.Optional(Type.String()),
+        workflowCreatedAt: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
+            ),
+          )
+            .Decode((value) => BigInt(value))
+            .Encode((value) => String(value)),
+        ),
+        label: Type.Optional(Type.Array(Type.String())),
+        failureFunctionState: Type.Optional(Type.Array(Type.String())),
+        callerIp: Type.Optional(Type.Array(Type.String())),
+        flowControlKey: Type.Optional(Type.Array(Type.String())),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/resume/bulk',
+    tbValidator(
+      'query',
+      Type.Object({
+        fromDate: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
+            ),
+          )
+            .Decode((value) => BigInt(value))
+            .Encode((value) => String(value)),
+        ),
+        toDate: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
+            ),
+          )
+            .Decode((value) => BigInt(value))
+            .Encode((value) => String(value)),
+        ),
+        workflowUrl: Type.Optional(Type.Array(Type.String())),
+        workflowRunId: Type.Optional(Type.String()),
+        workflowCreatedAt: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
+            ),
+          )
+            .Decode((value) => BigInt(value))
+            .Encode((value) => String(value)),
+        ),
+        label: Type.Optional(Type.Array(Type.String())),
+        failureFunctionState: Type.Optional(Type.Array(Type.String())),
+        callerIp: Type.Optional(Type.Array(Type.String())),
+        flowControlKey: Type.Optional(Type.Array(Type.String())),
+      }),
+    ),
+    tbValidator(
+      'header',
+      Type.Object({
+        'upstash-retries': Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        'upstash-delay': Type.Optional(Type.String()),
+        'upstash-retry-delay': Type.Optional(Type.String()),
+        'upstash-flow-control-key': Type.Optional(Type.String()),
+        'upstash-flow-control-value': Type.Optional(Type.String()),
+        'upstash-label': Type.Optional(Type.String()),
+        'upstash-failure-callback': Type.Optional(Type.String()),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/restart/bulk',
+    tbValidator(
+      'query',
+      Type.Object({
+        fromDate: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
+            ),
+          )
+            .Decode((value) => BigInt(value))
+            .Encode((value) => String(value)),
+        ),
+        toDate: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
+            ),
+          )
+            .Decode((value) => BigInt(value))
+            .Encode((value) => String(value)),
+        ),
+        workflowUrl: Type.Optional(Type.Array(Type.String())),
+        workflowRunId: Type.Optional(Type.String()),
+        workflowCreatedAt: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
+            ),
+          )
+            .Decode((value) => BigInt(value))
+            .Encode((value) => String(value)),
+        ),
+        label: Type.Optional(Type.Array(Type.String())),
+        failureFunctionState: Type.Optional(Type.Array(Type.String())),
+        callerIp: Type.Optional(Type.Array(Type.String())),
+        flowControlKey: Type.Optional(Type.Array(Type.String())),
+      }),
+    ),
+    tbValidator(
+      'header',
+      Type.Object({
+        'upstash-retries': Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        'upstash-delay': Type.Optional(Type.String()),
+        'upstash-retry-delay': Type.Optional(Type.String()),
+        'upstash-flow-control-key': Type.Optional(Type.String()),
+        'upstash-flow-control-value': Type.Optional(Type.String()),
+        'upstash-label': Type.Optional(Type.String()),
+        'upstash-failure-callback': Type.Optional(Type.String()),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/v2/workflows/dlq/multi',
+    tbValidator(
+      'query',
+      Type.Object({ dlqIds: Type.Optional(Type.Array(Type.String(), { minItems: 1 })) }),
+    ),
+    tbValidator('json', DLQMultipleIdsRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
   .get(
     '/v2/workflows/dlq/:dlqId',
     tbValidator('param', Type.Object({ dlqId: Type.String() })),
@@ -394,6 +663,37 @@ export const v2Handler = new Hono()
   .delete(
     '/v2/workflows/dlq/:dlqId',
     tbValidator('param', Type.Object({ dlqId: Type.String() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/resume/multi',
+    tbValidator(
+      'query',
+      Type.Object({ dlqIds: Type.Optional(Type.Array(Type.String(), { minItems: 1 })) }),
+    ),
+    tbValidator(
+      'header',
+      Type.Object({
+        'upstash-retries': Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        'upstash-delay': Type.Optional(Type.String()),
+        'upstash-retry-delay': Type.Optional(Type.String()),
+        'upstash-flow-control-key': Type.Optional(Type.String()),
+        'upstash-flow-control-value': Type.Optional(Type.String()),
+        'upstash-label': Type.Optional(Type.String()),
+        'upstash-failure-callback': Type.Optional(Type.String()),
+      }),
+    ),
+    tbValidator('json', DLQMultipleIdsRequestSchema),
     (c) => { throw new Error('Not implemented') },
   )
   .post(
@@ -428,7 +728,6 @@ export const v2Handler = new Hono()
     tbValidator(
       'query',
       Type.Object({
-        dlqIds: Type.Optional(Type.Array(Type.String())),
         cursor: Type.Optional(Type.String()),
         count: Type.Optional(
           Codec(
@@ -444,23 +743,31 @@ export const v2Handler = new Hono()
         fromDate: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         toDate: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         workflowUrl: Type.Optional(Type.Array(Type.String())),
@@ -468,12 +775,16 @@ export const v2Handler = new Hono()
         workflowCreatedAt: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         label: Type.Optional(Type.Array(Type.String())),
@@ -504,6 +815,37 @@ export const v2Handler = new Hono()
         'upstash-failure-callback': Type.Optional(Type.String()),
       }),
     ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/restart/multi',
+    tbValidator(
+      'query',
+      Type.Object({ dlqIds: Type.Optional(Type.Array(Type.String(), { minItems: 1 })) }),
+    ),
+    tbValidator(
+      'header',
+      Type.Object({
+        'upstash-retries': Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        'upstash-delay': Type.Optional(Type.String()),
+        'upstash-retry-delay': Type.Optional(Type.String()),
+        'upstash-flow-control-key': Type.Optional(Type.String()),
+        'upstash-flow-control-value': Type.Optional(Type.String()),
+        'upstash-label': Type.Optional(Type.String()),
+        'upstash-failure-callback': Type.Optional(Type.String()),
+      }),
+    ),
+    tbValidator('json', DLQMultipleIdsRequestSchema),
     (c) => { throw new Error('Not implemented') },
   )
   .post(
@@ -538,7 +880,6 @@ export const v2Handler = new Hono()
     tbValidator(
       'query',
       Type.Object({
-        dlqIds: Type.Optional(Type.Array(Type.String())),
         cursor: Type.Optional(Type.String()),
         count: Type.Optional(
           Codec(
@@ -554,23 +895,31 @@ export const v2Handler = new Hono()
         fromDate: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         toDate: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         workflowUrl: Type.Optional(Type.Array(Type.String())),
@@ -578,12 +927,16 @@ export const v2Handler = new Hono()
         workflowCreatedAt: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         label: Type.Optional(Type.Array(Type.String())),

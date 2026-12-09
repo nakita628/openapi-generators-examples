@@ -10,10 +10,16 @@ import {
   getV2WorkflowsLogsHandler,
   getV2WorkflowsDlqHandler,
   deleteV2WorkflowsDlqHandler,
+  deleteV2WorkflowsDlqBulkHandler,
+  postV2WorkflowsDlqResumeBulkHandler,
+  postV2WorkflowsDlqRestartBulkHandler,
+  deleteV2WorkflowsDlqMultiHandler,
   getV2WorkflowsDlqDlqIdHandler,
   deleteV2WorkflowsDlqDlqIdHandler,
+  postV2WorkflowsDlqResumeMultiHandler,
   postV2WorkflowsDlqResumeDlqIdHandler,
   postV2WorkflowsDlqResumeHandler,
+  postV2WorkflowsDlqRestartMultiHandler,
   postV2WorkflowsDlqRestartDlqIdHandler,
   postV2WorkflowsDlqRestartHandler,
   postV2WorkflowsDlqCallbackDlqIdHandler,
@@ -75,6 +81,22 @@ export const v2Handler = new Hono()
     '/v2/workflows/dlq',
     deleteV2WorkflowsDlqHandler(async (c, { query }) => { throw new Error('Not implemented') }),
   )
+  .delete(
+    '/v2/workflows/dlq/bulk',
+    deleteV2WorkflowsDlqBulkHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/v2/workflows/dlq/resume/bulk',
+    postV2WorkflowsDlqResumeBulkHandler(async (c, { query, header }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/v2/workflows/dlq/restart/bulk',
+    postV2WorkflowsDlqRestartBulkHandler(async (c, { query, header }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/v2/workflows/dlq/multi',
+    deleteV2WorkflowsDlqMultiHandler(async (c, { query, json }) => { throw new Error('Not implemented') }),
+  )
   .get(
     '/v2/workflows/dlq/:dlqId',
     getV2WorkflowsDlqDlqIdHandler(async (c, { param }) => { throw new Error('Not implemented') }),
@@ -84,12 +106,20 @@ export const v2Handler = new Hono()
     deleteV2WorkflowsDlqDlqIdHandler(async (c, { param }) => { throw new Error('Not implemented') }),
   )
   .post(
+    '/v2/workflows/dlq/resume/multi',
+    postV2WorkflowsDlqResumeMultiHandler(async (c, { query, header, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
     '/v2/workflows/dlq/resume/:dlqId',
     postV2WorkflowsDlqResumeDlqIdHandler(async (c, { param, header }) => { throw new Error('Not implemented') }),
   )
   .post(
     '/v2/workflows/dlq/resume',
     postV2WorkflowsDlqResumeHandler(async (c, { query, header }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/v2/workflows/dlq/restart/multi',
+    postV2WorkflowsDlqRestartMultiHandler(async (c, { query, header, json }) => { throw new Error('Not implemented') }),
   )
   .post(
     '/v2/workflows/dlq/restart/:dlqId',

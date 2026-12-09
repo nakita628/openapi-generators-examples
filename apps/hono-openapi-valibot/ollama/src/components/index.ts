@@ -716,7 +716,19 @@ export const ShowResponseSchema = v.pipe(
     v.object({
       thinking: ThinkingSchema,
       parameters: v.pipe(v.string(), v.description('Model parameter settings serialized as text')),
-      license: v.pipe(v.string(), v.description('The license of the model')),
+      license: v.pipe(
+        v.string(),
+        v.description(
+          'All license text for the model, with multiple licenses joined by newlines. Use `licenses` instead.',
+        ),
+        v.metadata({ deprecated: true }),
+      ),
+      licenses: v.pipe(
+        v.array(v.string()),
+        v.description(
+          'One entry per license layer, in manifest order (for example, a base model and a draft model from different publishers)',
+        ),
+      ),
       modified_at: v.pipe(v.string(), v.description('Last modified timestamp in ISO 8601 format')),
       details: v.pipe(v.object({}), v.description('High-level model details')),
       template: v.pipe(
@@ -910,7 +922,7 @@ export type VersionResponse = v.InferOutput<typeof VersionResponseSchema>
 
 export const SystemOneContentSchema = v.pipe(
   v.pipe(
-    v.union([v.pipe(v.string(), v.regex(/\S/)), v.any(), v.array(v.any())]),
+    v.union([v.pipe(v.string(), v.regex(/\S/)), v.looseObject({}), v.array(v.any())]),
     v.description(
       'A nonempty string, or an object or array serialized as JSON text. Not interpreted as chat messages or multimodal input.',
     ),
@@ -926,8 +938,15 @@ export const SystemOneChoiceQuestionSchema = v.pipe(
     instructions: SystemOneContentSchema,
     criteria: v.pipe(
       v.pipe(
-        v.record(v.string(), v.nullable(v.string())),
-        v.check((input) => Object.keys(input).every((key) => new RegExp('\\S').test(key))),
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 2),
+        v.check((input) => Object.keys(input).length <= 255),
+        v.check((input) =>
+          ((re) => Object.keys(input).every((key) => re.test(key)))(new RegExp('\\S')),
+        ),
+        v.check((input) =>
+          Object.values(input).every((value) => v.safeParse(v.nullable(v.string()), value).success),
+        ),
       ),
       v.description(
         "Option keys mapped to descriptions, or null for a bare label. Keys must not be blank; ties follow the model's option order. The option limit depends on the model.",
@@ -992,15 +1011,25 @@ export const SystemOneRequestSchema = v.pipe(
     ),
     questions: v.pipe(
       v.pipe(
-        v.record(
-          v.string(),
-          v.union([
-            SystemOneChoiceQuestionSchema,
-            SystemOneNoulQuestionSchema,
-            SystemOneScoreQuestionSchema,
-          ]),
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 1),
+        v.check((input) => Object.keys(input).length <= 64),
+        v.check((input) =>
+          ((re) => Object.keys(input).every((key) => re.test(key)))(new RegExp('\\S')),
         ),
-        v.check((input) => Object.keys(input).every((key) => new RegExp('\\S').test(key))),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) =>
+              v.safeParse(
+                v.union([
+                  SystemOneChoiceQuestionSchema,
+                  SystemOneNoulQuestionSchema,
+                  SystemOneScoreQuestionSchema,
+                ]),
+                value,
+              ).success,
+          ),
+        ),
       ),
       v.description(
         'Named questions about the shared state. Answers are not passed to later questions. Cloud models accept names of up to 100 ASCII letters, digits, `_`, `.`, or `-`.',

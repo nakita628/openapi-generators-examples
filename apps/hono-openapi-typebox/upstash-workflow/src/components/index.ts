@@ -1,4 +1,38 @@
-import { Type, type Static } from 'typebox'
+import { resolver, validator } from 'hono-openapi'
+import {
+  Type,
+  Codec,
+  type Static,
+  type StaticDecode,
+  type StaticEncode,
+  type TSchema,
+} from 'typebox'
+import { Compile } from 'typebox/compile'
+
+const toStandardSchemaV1 = <T extends TSchema>(schema: T) => {
+  const validator = Compile(schema)
+  return Object.assign(validator, {
+    '~standard': {
+      version: 1 as const,
+      vendor: 'typebox',
+      validate: (value: unknown) =>
+        validator.Check(value)
+          ? { value: validator.Decode(value) }
+          : {
+              issues: validator.Errors(value).map((error) => ({
+                message: error.message,
+                path: error.instancePath
+                  .split('/')
+                  .slice(1)
+                  .map((key) => key.replaceAll('~1', '/').replaceAll('~0', '~')),
+              })),
+            },
+      types: undefined as
+        | { readonly input: StaticEncode<T>; readonly output: StaticDecode<T> }
+        | undefined,
+    },
+  })
+}
 
 export const ErrorSchema = Type.Object(
   { error: Type.String({ description: 'Error message' }) },
@@ -6,6 +40,49 @@ export const ErrorSchema = Type.Object(
 )
 
 export type Error = Static<typeof ErrorSchema>
+
+export const DLQBulkActionCreatedSchema = Type.Object(
+  {
+    actionId: Type.String({ description: "ID used to check the background action's progress." }),
+    total: Type.Integer({
+      description:
+        'Number of failed workflow runs matching the filters when the action was created.',
+    }),
+  },
+  { ref: 'DLQBulkActionCreated', examples: [{ actionId: 'action_...', total: 42 }] },
+)
+
+export type DLQBulkActionCreated = Static<typeof DLQBulkActionCreatedSchema>
+
+export const DLQMultipleIdsRequestSchema = Type.Object(
+  { dlqIds: Type.Array(Type.String(), { minItems: 1, description: 'DLQ IDs to process.' }) },
+  { ref: 'DLQMultipleIdsRequest', examples: [{ dlqIds: ['dlq_id_1', 'dlq_id_2'] }] },
+)
+
+export type DLQMultipleIdsRequest = Static<typeof DLQMultipleIdsRequestSchema>
+
+export const DLQMultipleWorkflowResponseSchema = Type.Object(
+  {
+    workflowRuns: Type.Array(
+      Type.Object({
+        workflowRunId: Type.String({ description: 'ID of the new workflow run.' }),
+        workflowCreatedAt: Type.Integer({
+          description: 'Creation time of the new run in Unix milliseconds.',
+        }),
+        deduplicated: Type.Optional(
+          Type.Boolean({ description: 'Whether the workflow run was deduplicated.' }),
+        ),
+      }),
+      {
+        description:
+          'Results for the Workflow DLQ entries in the supplied ID list, in request order.',
+      },
+    ),
+  },
+  { ref: 'DLQMultipleWorkflowResponse' },
+)
+
+export type DLQMultipleWorkflowResponse = Static<typeof DLQMultipleWorkflowResponseSchema>
 
 export const FlowControlKeySchema = Type.Object(
   {
@@ -454,7 +531,17 @@ export type WorkflowRun = Static<typeof WorkflowRunSchema>
 export const BulkActionSchema = Type.Object(
   {
     actionId: Type.Optional(Type.String({ description: 'The ID of the bulk action.' })),
-    kind: Type.Optional(Type.Literal('cancel', { description: 'The kind of the bulk action.' })),
+    kind: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('cancel'),
+          Type.Literal('dlq_delete'),
+          Type.Literal('dlq_resume'),
+          Type.Literal('dlq_restart'),
+        ],
+        { description: 'The kind of the bulk action.' },
+      ),
+    ),
     state: Type.Optional(
       Type.Union([Type.Literal('IN_PROGRESS'), Type.Literal('FINISHED')], {
         description:
@@ -464,7 +551,7 @@ export const BulkActionSchema = Type.Object(
     total: Type.Optional(
       Type.Integer({
         description:
-          'The number of in-progress workflow runs that matched the filter when the bulk action was created.',
+          'The number of workflow runs that matched the filter when the bulk action was created.',
       }),
     ),
     processed: Type.Optional(
@@ -486,7 +573,7 @@ export const BulkActionSchema = Type.Object(
     filter: Type.Optional(
       Type.Record(Type.String(), Type.Array(Type.String()), {
         description:
-          'The filter the bulk action was created with. Keys are the filter parameter names of the bulk cancel request, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n',
+          "The filter the bulk action was created with. Keys are the request's filter parameter names, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n",
         examples: [
           { workflowUrl: ['https://example.com/api/workflow'], label: ['label_1', 'label_2'] },
         ],
@@ -497,6 +584,92 @@ export const BulkActionSchema = Type.Object(
 )
 
 export type BulkAction = Static<typeof BulkActionSchema>
+
+export const DLQMultipleIdsQueryParamsSchema = resolver(
+  toStandardSchemaV1(Type.Array(Type.String(), { minItems: 1 })),
+)
+export const DLQOverrideRetriesParamsSchema = resolver(
+  toStandardSchemaV1(
+    Codec(
+      Type.Refine(
+        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+        (value) => Number.isSafeInteger(Number(value)),
+        () => 'must be a safe integer',
+      ),
+    )
+      .Decode((value) => Number(value))
+      .Encode((value) => String(value)),
+  ),
+)
+export const DLQOverrideDelayParamsSchema = resolver(toStandardSchemaV1(Type.String()))
+export const DLQOverrideRetryDelayParamsSchema = resolver(toStandardSchemaV1(Type.String()))
+export const DLQOverrideFlowControlKeyParamsSchema = resolver(toStandardSchemaV1(Type.String()))
+export const DLQOverrideFlowControlValueParamsSchema = resolver(toStandardSchemaV1(Type.String()))
+export const DLQOverrideLabelParamsSchema = resolver(toStandardSchemaV1(Type.String()))
+export const DLQOverrideFailureCallbackParamsSchema = resolver(toStandardSchemaV1(Type.String()))
+export const DLQFromDateFilterParamsSchema = resolver(
+  toStandardSchemaV1(
+    Codec(
+      Type.Refine(
+        Type.Refine(
+          Type.String({ pattern: '^-?\\d+$' }),
+          (value) => BigInt(value) >= -9223372036854775808n,
+          () => 'must be >= -9223372036854775808',
+        ),
+        (value) => BigInt(value) <= 9223372036854775807n,
+        () => 'must be <= 9223372036854775807',
+      ),
+    )
+      .Decode((value) => BigInt(value))
+      .Encode((value) => String(value)),
+  ),
+)
+export const DLQToDateFilterParamsSchema = resolver(
+  toStandardSchemaV1(
+    Codec(
+      Type.Refine(
+        Type.Refine(
+          Type.String({ pattern: '^-?\\d+$' }),
+          (value) => BigInt(value) >= -9223372036854775808n,
+          () => 'must be >= -9223372036854775808',
+        ),
+        (value) => BigInt(value) <= 9223372036854775807n,
+        () => 'must be <= 9223372036854775807',
+      ),
+    )
+      .Decode((value) => BigInt(value))
+      .Encode((value) => String(value)),
+  ),
+)
+export const DLQWorkflowUrlFilterParamsSchema = resolver(
+  toStandardSchemaV1(Type.Array(Type.String())),
+)
+export const DLQWorkflowRunIdFilterParamsSchema = resolver(toStandardSchemaV1(Type.String()))
+export const DLQWorkflowCreatedAtFilterParamsSchema = resolver(
+  toStandardSchemaV1(
+    Codec(
+      Type.Refine(
+        Type.Refine(
+          Type.String({ pattern: '^-?\\d+$' }),
+          (value) => BigInt(value) >= -9223372036854775808n,
+          () => 'must be >= -9223372036854775808',
+        ),
+        (value) => BigInt(value) <= 9223372036854775807n,
+        () => 'must be <= 9223372036854775807',
+      ),
+    )
+      .Decode((value) => BigInt(value))
+      .Encode((value) => String(value)),
+  ),
+)
+export const DLQLabelFilterParamsSchema = resolver(toStandardSchemaV1(Type.Array(Type.String())))
+export const DLQFailureFunctionStateFilterParamsSchema = resolver(
+  toStandardSchemaV1(Type.Array(Type.String())),
+)
+export const DLQCallerIpFilterParamsSchema = resolver(toStandardSchemaV1(Type.Array(Type.String())))
+export const DLQFlowControlKeyFilterParamsSchema = resolver(
+  toStandardSchemaV1(Type.Array(Type.String())),
+)
 
 export const BearerAuthSecurityScheme = {
   type: 'http',

@@ -4,16 +4,28 @@ export const ModelOptionsSchema = Type.Object(
   {
     seed: Type.Optional(Type.Integer({ description: 'Random seed used for reproducible outputs' })),
     temperature: Type.Optional(
-      Type.Number({ description: 'Controls randomness in generation (higher = more random)' }),
+      Type.Number({
+        minimum: -3.4028234663852886e38,
+        maximum: 3.4028234663852886e38,
+        description: 'Controls randomness in generation (higher = more random)',
+      }),
     ),
     top_k: Type.Optional(
       Type.Integer({ description: 'Limits next token selection to the K most likely' }),
     ),
     top_p: Type.Optional(
-      Type.Number({ description: 'Cumulative probability threshold for nucleus sampling' }),
+      Type.Number({
+        minimum: -3.4028234663852886e38,
+        maximum: 3.4028234663852886e38,
+        description: 'Cumulative probability threshold for nucleus sampling',
+      }),
     ),
     min_p: Type.Optional(
-      Type.Number({ description: 'Minimum probability threshold for token selection' }),
+      Type.Number({
+        minimum: -3.4028234663852886e38,
+        maximum: 3.4028234663852886e38,
+        description: 'Minimum probability threshold for token selection',
+      }),
     ),
     stop: Type.Optional(
       Type.Union([Type.String(), Type.Array(Type.String())], {
@@ -533,7 +545,19 @@ export const ShowResponseSchema = Type.Object({
   parameters: Type.Optional(
     Type.String({ description: 'Model parameter settings serialized as text' }),
   ),
-  license: Type.Optional(Type.String({ description: 'The license of the model' })),
+  license: Type.Optional(
+    Type.String({
+      description:
+        'All license text for the model, with multiple licenses joined by newlines. Use `licenses` instead.',
+      deprecated: true,
+    }),
+  ),
+  licenses: Type.Optional(
+    Type.Array(Type.String(), {
+      description:
+        'One entry per license layer, in manifest order (for example, a base model and a draft model from different publishers)',
+    }),
+  ),
   modified_at: Type.Optional(
     Type.String({ description: 'Last modified timestamp in ISO 8601 format' }),
   ),
@@ -709,7 +733,7 @@ export const SystemOneChoiceQuestionSchema = Type.Object({
   criteria: Type.Record(Type.String(), Type.Union([Type.String(), Type.Null()]), {
     minProperties: 2,
     maxProperties: 255,
-    propertyNames: Type.Any(),
+    propertyNames: Type.String({ pattern: '\\S' }),
     description:
       "Option keys mapped to descriptions, or null for a bare label. Keys must not be blank; ties follow the model's option order. The option limit depends on the model.",
   }),
@@ -769,7 +793,7 @@ export const SystemOneRequestSchema = Type.Object({
     {
       minProperties: 1,
       maxProperties: 64,
-      propertyNames: Type.Any(),
+      propertyNames: Type.String({ pattern: '\\S' }),
       description:
         'Named questions about the shared state. Answers are not passed to later questions. Cloud models accept names of up to 100 ASCII letters, digits, `_`, `.`, or `-`.',
     },

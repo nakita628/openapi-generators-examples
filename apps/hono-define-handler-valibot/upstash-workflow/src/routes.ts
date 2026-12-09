@@ -5,6 +5,76 @@ export const ErrorSchema = v.object({ error: v.pipe(v.string(), v.description('E
 
 export type Error = v.InferOutput<typeof ErrorSchema>
 
+export const DLQBulkActionCreatedSchema = v.pipe(
+  v.object({
+    actionId: v.pipe(
+      v.string(),
+      v.description("ID used to check the background action's progress."),
+    ),
+    total: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description(
+        'Number of failed workflow runs matching the filters when the action was created.',
+      ),
+    ),
+  }),
+  v.metadata({ examples: [{ actionId: 'action_...', total: 42 }] }),
+)
+
+export type DLQBulkActionCreated = v.InferOutput<typeof DLQBulkActionCreatedSchema>
+
+export const DLQMultipleIdsRequestSchema = v.pipe(
+  v.object({
+    dlqIds: v.pipe(
+      v.pipe(v.array(v.string()), v.minLength(1)),
+      v.description('DLQ IDs to process.'),
+    ),
+  }),
+  v.metadata({ examples: [{ dlqIds: ['dlq_id_1', 'dlq_id_2'] }] }),
+)
+
+export type DLQMultipleIdsRequest = v.InferOutput<typeof DLQMultipleIdsRequestSchema>
+
+export const DLQMultipleWorkflowResponseSchema = v.object({
+  workflowRuns: v.pipe(
+    v.array(
+      v.object({
+        workflowRunId: v.pipe(v.string(), v.description('ID of the new workflow run.')),
+        workflowCreatedAt: v.pipe(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          v.description('Creation time of the new run in Unix milliseconds.'),
+        ),
+        deduplicated: v.optional(
+          v.pipe(v.boolean(), v.description('Whether the workflow run was deduplicated.')),
+        ),
+      }),
+    ),
+    v.description(
+      'Results for the Workflow DLQ entries in the supplied ID list, in request order.',
+    ),
+  ),
+})
+
+export type DLQMultipleWorkflowResponse = v.InferOutput<typeof DLQMultipleWorkflowResponseSchema>
+
 export const FlowControlKeySchema = v.partial(
   v.object({
     flowControlKey: v.pipe(v.string(), v.description('The flow control key name')),
@@ -563,7 +633,10 @@ export type WorkflowRun = v.InferOutput<typeof WorkflowRunSchema>
 export const BulkActionSchema = v.partial(
   v.object({
     actionId: v.pipe(v.string(), v.description('The ID of the bulk action.')),
-    kind: v.pipe(v.literal('cancel'), v.description('The kind of the bulk action.')),
+    kind: v.pipe(
+      v.picklist(['cancel', 'dlq_delete', 'dlq_resume', 'dlq_restart']),
+      v.description('The kind of the bulk action.'),
+    ),
     state: v.pipe(
       v.picklist(['IN_PROGRESS', 'FINISHED']),
       v.description(
@@ -582,7 +655,7 @@ export const BulkActionSchema = v.partial(
         v.maxValue(9223372036854775807n),
       ),
       v.description(
-        'The number of in-progress workflow runs that matched the filter when the bulk action was created.',
+        'The number of workflow runs that matched the filter when the bulk action was created.',
       ),
     ),
     processed: v.pipe(
@@ -629,7 +702,7 @@ export const BulkActionSchema = v.partial(
     filter: v.pipe(
       v.record(v.string(), v.array(v.string())),
       v.description(
-        'The filter the bulk action was created with. Keys are the filter parameter names of the bulk cancel request, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n',
+        "The filter the bulk action was created with. Keys are the request's filter parameter names, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n",
       ),
       v.metadata({
         examples: [
@@ -641,6 +714,92 @@ export const BulkActionSchema = v.partial(
 )
 
 export type BulkAction = v.InferOutput<typeof BulkActionSchema>
+
+export const DLQMultipleIdsQueryParamsSchema = v.pipe(
+  v.unknown(),
+  v.metadata({ type: 'array', minItems: 1, items: { type: 'string' } }),
+  v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+  v.array(v.string()),
+  v.minLength(1),
+)
+export const DLQOverrideRetriesParamsSchema = v.pipe(
+  v.string(),
+  v.regex(/^-?(?:0|[1-9]\d*)$/),
+  v.metadata({ type: 'integer' }),
+  v.transform((input) => Number(input)),
+  v.number(),
+  v.safeInteger(),
+)
+export const DLQOverrideDelayParamsSchema = v.string()
+export const DLQOverrideRetryDelayParamsSchema = v.string()
+export const DLQOverrideFlowControlKeyParamsSchema = v.string()
+export const DLQOverrideFlowControlValueParamsSchema = v.string()
+export const DLQOverrideLabelParamsSchema = v.string()
+export const DLQOverrideFailureCallbackParamsSchema = v.string()
+export const DLQFromDateFilterParamsSchema = v.pipe(
+  v.string(),
+  v.metadata({ type: 'integer', format: 'int64' }),
+  v.pipe(
+    v.string(),
+    v.regex(/^-?\d+$/),
+    v.transform((input) => BigInt(input)),
+    v.minValue(-9223372036854775808n),
+    v.maxValue(9223372036854775807n),
+  ),
+)
+export const DLQToDateFilterParamsSchema = v.pipe(
+  v.string(),
+  v.metadata({ type: 'integer', format: 'int64' }),
+  v.pipe(
+    v.string(),
+    v.regex(/^-?\d+$/),
+    v.transform((input) => BigInt(input)),
+    v.minValue(-9223372036854775808n),
+    v.maxValue(9223372036854775807n),
+  ),
+)
+export const DLQWorkflowUrlFilterParamsSchema = v.pipe(
+  v.unknown(),
+  v.metadata({ type: 'array', items: { type: 'string' } }),
+  v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+  v.array(v.string()),
+)
+export const DLQWorkflowRunIdFilterParamsSchema = v.string()
+export const DLQWorkflowCreatedAtFilterParamsSchema = v.pipe(
+  v.string(),
+  v.metadata({ type: 'integer', format: 'int64' }),
+  v.pipe(
+    v.string(),
+    v.regex(/^-?\d+$/),
+    v.transform((input) => BigInt(input)),
+    v.minValue(-9223372036854775808n),
+    v.maxValue(9223372036854775807n),
+  ),
+)
+export const DLQLabelFilterParamsSchema = v.pipe(
+  v.unknown(),
+  v.metadata({ type: 'array', items: { type: 'string' } }),
+  v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+  v.array(v.string()),
+)
+export const DLQFailureFunctionStateFilterParamsSchema = v.pipe(
+  v.unknown(),
+  v.metadata({ type: 'array', items: { type: 'string' } }),
+  v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+  v.array(v.string()),
+)
+export const DLQCallerIpFilterParamsSchema = v.pipe(
+  v.unknown(),
+  v.metadata({ type: 'array', items: { type: 'string' } }),
+  v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+  v.array(v.string()),
+)
+export const DLQFlowControlKeyFilterParamsSchema = v.pipe(
+  v.unknown(),
+  v.metadata({ type: 'array', items: { type: 'string' } }),
+  v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+  v.array(v.string()),
+)
 
 export const BearerAuthSecurityScheme = {
   type: 'http',
@@ -765,6 +924,7 @@ export const deleteV2WorkflowsRunsHandler = defineHandler({
     workflowRunIds: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -772,23 +932,31 @@ export const deleteV2WorkflowsRunsHandler = defineHandler({
     workflowUrl: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
     ),
-    workflowUrlExactMatch: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    workflowUrlExactMatch: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
     fromDate: v.optional(
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-        v.metadata({ type: 'number' }),
+        v.metadata({ type: 'number', format: 'date-time' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.finite(),
@@ -798,7 +966,7 @@ export const deleteV2WorkflowsRunsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-        v.metadata({ type: 'number' }),
+        v.metadata({ type: 'number', format: 'date-time' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.finite(),
@@ -807,6 +975,7 @@ export const deleteV2WorkflowsRunsHandler = defineHandler({
     callerIp: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -814,6 +983,7 @@ export const deleteV2WorkflowsRunsHandler = defineHandler({
     flowControlKey: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -821,6 +991,7 @@ export const deleteV2WorkflowsRunsHandler = defineHandler({
     label: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -828,6 +999,7 @@ export const deleteV2WorkflowsRunsHandler = defineHandler({
     host: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -835,17 +1007,25 @@ export const deleteV2WorkflowsRunsHandler = defineHandler({
     path: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
     ),
-    async: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    async: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
     count: v.optional(
       v.pipe(
@@ -927,10 +1107,14 @@ export const getV2WorkflowsLogsHandler = defineHandler({
     workflowCreatedAt: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
     ),
     workflowRuns: v.optional(v.string()),
@@ -938,19 +1122,27 @@ export const getV2WorkflowsLogsHandler = defineHandler({
     fromDate: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
     ),
     toDate: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
     ),
     count: v.pipe(
@@ -985,6 +1177,7 @@ export const getV2WorkflowsLogsHandler = defineHandler({
     label: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -1027,24 +1220,33 @@ export const getV2WorkflowsDlqHandler = defineHandler({
     fromDate: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
     ),
     toDate: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
     ),
     workflowUrl: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -1053,15 +1255,20 @@ export const getV2WorkflowsDlqHandler = defineHandler({
     workflowCreatedAt: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
     ),
     label: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -1069,6 +1276,7 @@ export const getV2WorkflowsDlqHandler = defineHandler({
     failureFunctionState: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -1076,6 +1284,7 @@ export const getV2WorkflowsDlqHandler = defineHandler({
     callerIp: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -1083,6 +1292,7 @@ export const getV2WorkflowsDlqHandler = defineHandler({
     flowControlKey: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -1105,11 +1315,6 @@ export const getV2WorkflowsDlqHandler = defineHandler({
 export const deleteV2WorkflowsDlqHandler = defineHandler({
   query: v.partial(
     v.object({
-      dlqIds: v.pipe(
-        v.unknown(),
-        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
-        v.array(v.string()),
-      ),
       cursor: v.string(),
       count: v.pipe(
         v.string(),
@@ -1121,48 +1326,65 @@ export const deleteV2WorkflowsDlqHandler = defineHandler({
       ),
       fromDate: v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       toDate: v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       workflowUrl: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
       workflowRunId: v.string(),
       workflowCreatedAt: v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       label: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
       failureFunctionState: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
       callerIp: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
       flowControlKey: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -1185,12 +1407,292 @@ export const deleteV2WorkflowsDlqHandler = defineHandler({
       ),
       cursor: v.pipe(
         v.string(),
-        v.description(
-          'Pagination cursor for the next batch. Only present when using filters without DLQ IDs.',
-        ),
+        v.description('Pagination cursor for the next batch, when more results remain.'),
       ),
     }),
   ),
+})
+
+export const deleteV2WorkflowsDlqBulkHandler = defineHandler({
+  query: v.partial(
+    v.object({
+      fromDate: v.pipe(
+        v.string(),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
+      ),
+      toDate: v.pipe(
+        v.string(),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
+      ),
+      workflowUrl: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+      ),
+      workflowRunId: v.string(),
+      workflowCreatedAt: v.pipe(
+        v.string(),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
+      ),
+      label: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+      ),
+      failureFunctionState: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+      ),
+      callerIp: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+      ),
+      flowControlKey: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+      ),
+    }),
+  ),
+  response: DLQBulkActionCreatedSchema,
+})
+
+export const postV2WorkflowsDlqResumeBulkHandler = defineHandler({
+  query: v.partial(
+    v.object({
+      fromDate: v.pipe(
+        v.string(),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
+      ),
+      toDate: v.pipe(
+        v.string(),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
+      ),
+      workflowUrl: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+      ),
+      workflowRunId: v.string(),
+      workflowCreatedAt: v.pipe(
+        v.string(),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
+      ),
+      label: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+      ),
+      failureFunctionState: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+      ),
+      callerIp: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+      ),
+      flowControlKey: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+      ),
+    }),
+  ),
+  header: v.partial(
+    v.object({
+      'upstash-retries': v.pipe(
+        v.string(),
+        v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
+        v.transform((input) => Number(input)),
+        v.number(),
+        v.safeInteger(),
+      ),
+      'upstash-delay': v.string(),
+      'upstash-retry-delay': v.string(),
+      'upstash-flow-control-key': v.string(),
+      'upstash-flow-control-value': v.string(),
+      'upstash-label': v.string(),
+      'upstash-failure-callback': v.string(),
+    }),
+  ),
+  response: DLQBulkActionCreatedSchema,
+})
+
+export const postV2WorkflowsDlqRestartBulkHandler = defineHandler({
+  query: v.partial(
+    v.object({
+      fromDate: v.pipe(
+        v.string(),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
+      ),
+      toDate: v.pipe(
+        v.string(),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
+      ),
+      workflowUrl: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+      ),
+      workflowRunId: v.string(),
+      workflowCreatedAt: v.pipe(
+        v.string(),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
+      ),
+      label: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+      ),
+      failureFunctionState: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+      ),
+      callerIp: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+      ),
+      flowControlKey: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+      ),
+    }),
+  ),
+  header: v.partial(
+    v.object({
+      'upstash-retries': v.pipe(
+        v.string(),
+        v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
+        v.transform((input) => Number(input)),
+        v.number(),
+        v.safeInteger(),
+      ),
+      'upstash-delay': v.string(),
+      'upstash-retry-delay': v.string(),
+      'upstash-flow-control-key': v.string(),
+      'upstash-flow-control-value': v.string(),
+      'upstash-label': v.string(),
+      'upstash-failure-callback': v.string(),
+    }),
+  ),
+  response: DLQBulkActionCreatedSchema,
+})
+
+export const deleteV2WorkflowsDlqMultiHandler = defineHandler({
+  query: v.partial(
+    v.object({
+      dlqIds: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', minItems: 1, items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+        v.minLength(1),
+      ),
+    }),
+  ),
+  json: DLQMultipleIdsRequestSchema,
+  response: v.object({
+    deleted: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('Number of DLQ entries deleted.'),
+    ),
+  }),
 })
 
 export const getV2WorkflowsDlqDlqIdHandler = defineHandler({
@@ -1200,6 +1702,40 @@ export const getV2WorkflowsDlqDlqIdHandler = defineHandler({
 
 export const deleteV2WorkflowsDlqDlqIdHandler = defineHandler({
   param: v.object({ dlqId: v.string() }),
+})
+
+export const postV2WorkflowsDlqResumeMultiHandler = defineHandler({
+  query: v.partial(
+    v.object({
+      dlqIds: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', minItems: 1, items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+        v.minLength(1),
+      ),
+    }),
+  ),
+  header: v.partial(
+    v.object({
+      'upstash-retries': v.pipe(
+        v.string(),
+        v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
+        v.transform((input) => Number(input)),
+        v.number(),
+        v.safeInteger(),
+      ),
+      'upstash-delay': v.string(),
+      'upstash-retry-delay': v.string(),
+      'upstash-flow-control-key': v.string(),
+      'upstash-flow-control-value': v.string(),
+      'upstash-label': v.string(),
+      'upstash-failure-callback': v.string(),
+    }),
+  ),
+  json: DLQMultipleIdsRequestSchema,
+  response: DLQMultipleWorkflowResponseSchema,
 })
 
 export const postV2WorkflowsDlqResumeDlqIdHandler = defineHandler({
@@ -1252,11 +1788,6 @@ export const postV2WorkflowsDlqResumeDlqIdHandler = defineHandler({
 export const postV2WorkflowsDlqResumeHandler = defineHandler({
   query: v.partial(
     v.object({
-      dlqIds: v.pipe(
-        v.unknown(),
-        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
-        v.array(v.string()),
-      ),
       cursor: v.string(),
       count: v.pipe(
         v.string(),
@@ -1268,48 +1799,65 @@ export const postV2WorkflowsDlqResumeHandler = defineHandler({
       ),
       fromDate: v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       toDate: v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       workflowUrl: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
       workflowRunId: v.string(),
       workflowCreatedAt: v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       label: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
       failureFunctionState: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
       callerIp: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
       flowControlKey: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -1375,6 +1923,40 @@ export const postV2WorkflowsDlqResumeHandler = defineHandler({
   ),
 })
 
+export const postV2WorkflowsDlqRestartMultiHandler = defineHandler({
+  query: v.partial(
+    v.object({
+      dlqIds: v.pipe(
+        v.unknown(),
+        v.metadata({ type: 'array', minItems: 1, items: { type: 'string' } }),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+        v.minLength(1),
+      ),
+    }),
+  ),
+  header: v.partial(
+    v.object({
+      'upstash-retries': v.pipe(
+        v.string(),
+        v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
+        v.transform((input) => Number(input)),
+        v.number(),
+        v.safeInteger(),
+      ),
+      'upstash-delay': v.string(),
+      'upstash-retry-delay': v.string(),
+      'upstash-flow-control-key': v.string(),
+      'upstash-flow-control-value': v.string(),
+      'upstash-label': v.string(),
+      'upstash-failure-callback': v.string(),
+    }),
+  ),
+  json: DLQMultipleIdsRequestSchema,
+  response: DLQMultipleWorkflowResponseSchema,
+})
+
 export const postV2WorkflowsDlqRestartDlqIdHandler = defineHandler({
   param: v.object({ dlqId: v.string() }),
   header: v.partial(
@@ -1425,11 +2007,6 @@ export const postV2WorkflowsDlqRestartDlqIdHandler = defineHandler({
 export const postV2WorkflowsDlqRestartHandler = defineHandler({
   query: v.partial(
     v.object({
-      dlqIds: v.pipe(
-        v.unknown(),
-        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
-        v.array(v.string()),
-      ),
       cursor: v.string(),
       count: v.pipe(
         v.string(),
@@ -1441,48 +2018,65 @@ export const postV2WorkflowsDlqRestartHandler = defineHandler({
       ),
       fromDate: v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       toDate: v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       workflowUrl: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
       workflowRunId: v.string(),
       workflowCreatedAt: v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
+        v.metadata({ type: 'integer', format: 'int64' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+        ),
       ),
       label: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
       failureFunctionState: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
       callerIp: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
       flowControlKey: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -1626,21 +2220,35 @@ export const postV2FlowControlFlowControlKeyPinHandler = defineHandler({
 export const postV2FlowControlFlowControlKeyUnpinHandler = defineHandler({
   param: v.object({ flowControlKey: v.string() }),
   query: v.object({
-    parallelism: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    parallelism: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
-    rate: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    rate: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
   }),
 })

@@ -2,7 +2,9 @@ import { initTRPC, TRPCError } from '@trpc/server'
 import { Effect, Schema, SchemaTransformation } from 'effect'
 import {
   CollectionResponsePaymentLinkResponseForwardPagingSchema,
+  DealConfigurationsSchema,
   DiscountRequestSchema,
+  ExpirationSettingsSchema,
   FeeRequestSchema,
   LineItemCloneCreateRequestSchema,
   LineItemCustomCreateRequestSchema,
@@ -238,11 +240,13 @@ export const commerceRouter = t.router({
               jsonSchemaExamples: [null],
             }),
           ),
-          businessUnitId: Schema.Struct({}).annotate({
-            description:
-              'An object representing the business unit ID associated with the payment link.',
-            jsonSchemaExamples: [null],
-          }),
+          businessUnitId: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                'An object representing the business unit ID associated with the payment link.',
+              jsonSchemaExamples: [null],
+            }),
+          ),
           collectFullBillingAddress: Schema.optionalKey(
             Schema.Boolean.annotate({
               description:
@@ -270,14 +274,13 @@ export const commerceRouter = t.router({
               jsonSchemaExamples: [null],
             }),
           ),
-          dealConfigurations: Schema.Struct({}).annotate({
-            description: 'An object containing deal configuration settings.',
-            jsonSchemaExamples: [null],
-          }),
-          descriptionHtml: Schema.Struct({}).annotate({
-            description: 'An object containing the HTML description of the payment link.',
-            jsonSchemaExamples: [null],
-          }),
+          dealConfigurations: DealConfigurationsSchema,
+          descriptionHtml: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'An object containing the HTML description of the payment link.',
+              jsonSchemaExamples: [null],
+            }),
+          ),
           discount: Schema.optionalKey(DiscountRequestSchema),
           discountCodeEnabled: Schema.optionalKey(
             Schema.Boolean.annotate({
@@ -286,25 +289,26 @@ export const commerceRouter = t.router({
               jsonSchemaExamples: [null],
             }),
           ),
-          discountObjectId: Schema.Struct({}).annotate({
-            description:
-              'An object representing the discount object ID associated with the payment link.',
-            jsonSchemaExamples: [null],
-          }),
-          domainId: Schema.Struct({}).annotate({
-            description: 'An object representing the domain ID associated with the payment link.',
-            jsonSchemaExamples: [null],
-          }),
+          discountObjectId: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                'An object representing the discount object ID associated with the payment link.',
+              jsonSchemaExamples: [null],
+            }),
+          ),
+          domainId: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'An object representing the domain ID associated with the payment link.',
+              jsonSchemaExamples: [null],
+            }),
+          ),
           enableDefaultCheckoutFees: Schema.optionalKey(
             Schema.Boolean.annotate({
               description: 'A boolean indicating whether default checkout fees are enabled.',
               jsonSchemaExamples: [null],
             }),
           ),
-          expirationSettings: Schema.Struct({}).annotate({
-            description: 'An object representing the expiration settings for the payment link.',
-            jsonSchemaExamples: [null],
-          }),
+          expirationSettings: ExpirationSettingsSchema,
           feeObjectIds: Schema.optionalKey(
             Schema.Array(Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
               description:
@@ -373,11 +377,13 @@ export const commerceRouter = t.router({
               jsonSchemaExamples: [null],
             }),
           ),
-          successUrl: Schema.Struct({}).annotate({
-            description:
-              'An object representing the success URL where the user is redirected after a successful transaction.',
-            jsonSchemaExamples: [null],
-          }),
+          successUrl: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                'An object representing the success URL where the user is redirected after a successful transaction.',
+              jsonSchemaExamples: [null],
+            }),
+          ),
           taxObjectIds: Schema.optionalKey(
             Schema.Array(Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
               description:

@@ -2,7 +2,9 @@ import { os } from '@orpc/server'
 import * as v from 'valibot'
 import {
   CollectionResponsePaymentLinkResponseForwardPagingSchema,
+  DealConfigurationsSchema,
   DiscountRequestSchema,
+  ExpirationSettingsSchema,
   FeeRequestSchema,
   LineItemCloneCreateRequestSchema,
   LineItemCustomCreateRequestSchema,
@@ -31,22 +33,30 @@ export const getCommercePaymentLinks202609PaymentLinks = os
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             'false',
           ),
-          v.metadata({ examples: [null] }),
+          v.metadata({ examples: [null], default: false }),
         ),
       ),
       createdAfter: v.optional(
         v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),
@@ -55,10 +65,14 @@ export const getCommercePaymentLinks202609PaymentLinks = os
         v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),
@@ -67,10 +81,14 @@ export const getCommercePaymentLinks202609PaymentLinks = os
         v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),
@@ -81,7 +99,13 @@ export const getCommercePaymentLinks202609PaymentLinks = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.metadata({
+                type: 'integer',
+                format: 'int32',
+                minimum: -2147483648,
+                maximum: 2147483647,
+                examples: [null],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -98,10 +122,14 @@ export const getCommercePaymentLinks202609PaymentLinks = os
         v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),
@@ -110,10 +138,14 @@ export const getCommercePaymentLinks202609PaymentLinks = os
         v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),
@@ -122,10 +154,14 @@ export const getCommercePaymentLinks202609PaymentLinks = os
         v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),
@@ -168,12 +204,16 @@ export const getCommercePaymentLinks202609PaymentLinksPaymentLinkId = os
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [null] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             'false',
           ),
-          v.metadata({ examples: [null] }),
+          v.metadata({ examples: [null], default: false }),
         ),
       ),
     }),
@@ -245,12 +285,14 @@ export const patchCommercePaymentLinks202609PaymentLinksPaymentLinkId = os
           v.metadata({ examples: [null] }),
         ),
       ),
-      businessUnitId: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the business unit ID associated with the payment link.',
+      businessUnitId: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'An object representing the business unit ID associated with the payment link.',
+          ),
+          v.metadata({ examples: [null] }),
         ),
-        v.metadata({ examples: [null] }),
       ),
       collectFullBillingAddress: v.optional(
         v.pipe(
@@ -284,15 +326,13 @@ export const patchCommercePaymentLinks202609PaymentLinksPaymentLinkId = os
           v.metadata({ examples: [null] }),
         ),
       ),
-      dealConfigurations: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object containing deal configuration settings.'),
-        v.metadata({ examples: [null] }),
-      ),
-      descriptionHtml: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object containing the HTML description of the payment link.'),
-        v.metadata({ examples: [null] }),
+      dealConfigurations: DealConfigurationsSchema,
+      descriptionHtml: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object containing the HTML description of the payment link.'),
+          v.metadata({ examples: [null] }),
+        ),
       ),
       discount: v.optional(DiscountRequestSchema),
       discountCodeEnabled: v.optional(
@@ -304,17 +344,21 @@ export const patchCommercePaymentLinks202609PaymentLinksPaymentLinkId = os
           v.metadata({ examples: [null] }),
         ),
       ),
-      discountObjectId: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the discount object ID associated with the payment link.',
+      discountObjectId: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'An object representing the discount object ID associated with the payment link.',
+          ),
+          v.metadata({ examples: [null] }),
         ),
-        v.metadata({ examples: [null] }),
       ),
-      domainId: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the domain ID associated with the payment link.'),
-        v.metadata({ examples: [null] }),
+      domainId: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the domain ID associated with the payment link.'),
+          v.metadata({ examples: [null] }),
+        ),
       ),
       enableDefaultCheckoutFees: v.optional(
         v.pipe(
@@ -323,11 +367,7 @@ export const patchCommercePaymentLinks202609PaymentLinksPaymentLinkId = os
           v.metadata({ examples: [null] }),
         ),
       ),
-      expirationSettings: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the expiration settings for the payment link.'),
-        v.metadata({ examples: [null] }),
-      ),
+      expirationSettings: ExpirationSettingsSchema,
       feeObjectIds: v.optional(
         v.pipe(
           v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
@@ -416,12 +456,14 @@ export const patchCommercePaymentLinks202609PaymentLinksPaymentLinkId = os
           v.metadata({ examples: [null] }),
         ),
       ),
-      successUrl: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object representing the success URL where the user is redirected after a successful transaction.',
+      successUrl: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'An object representing the success URL where the user is redirected after a successful transaction.',
+          ),
+          v.metadata({ examples: [null] }),
         ),
-        v.metadata({ examples: [null] }),
       ),
       taxObjectIds: v.optional(
         v.pipe(

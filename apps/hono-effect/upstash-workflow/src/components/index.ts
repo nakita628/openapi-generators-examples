@@ -6,6 +6,78 @@ export const ErrorSchema = Schema.Struct({
 
 export type Error = Schema.Schema.Type<typeof ErrorSchema>
 
+export const DLQBulkActionCreatedSchema = Schema.Struct({
+  actionId: Schema.String.annotate({
+    description: "ID used to check the background action's progress.",
+  }),
+  total: Schema.Union([
+    Schema.BigInt,
+    Schema.Number.check(Schema.isInt()),
+    Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+  ])
+    .pipe(
+      Schema.decodeTo(
+        Schema.BigInt,
+        SchemaTransformation.transform({
+          decode: (input) => BigInt(input),
+          encode: (output) => output,
+        }),
+      ),
+    )
+    .check(
+      Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+    )
+    .annotate({
+      description:
+        'Number of failed workflow runs matching the filters when the action was created.',
+    }),
+}).annotate({ jsonSchemaExamples: [{ actionId: 'action_...', total: 42 }] })
+
+export type DLQBulkActionCreated = Schema.Schema.Type<typeof DLQBulkActionCreatedSchema>
+
+export const DLQMultipleIdsRequestSchema = Schema.Struct({
+  dlqIds: Schema.Array(Schema.String)
+    .check(Schema.isMinLength(1))
+    .annotate({ description: 'DLQ IDs to process.' }),
+}).annotate({ jsonSchemaExamples: [{ dlqIds: ['dlq_id_1', 'dlq_id_2'] }] })
+
+export type DLQMultipleIdsRequest = Schema.Schema.Type<typeof DLQMultipleIdsRequestSchema>
+
+export const DLQMultipleWorkflowResponseSchema = Schema.Struct({
+  workflowRuns: Schema.Array(
+    Schema.Struct({
+      workflowRunId: Schema.String.annotate({ description: 'ID of the new workflow run.' }),
+      workflowCreatedAt: Schema.Union([
+        Schema.BigInt,
+        Schema.Number.check(Schema.isInt()),
+        Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+      ])
+        .pipe(
+          Schema.decodeTo(
+            Schema.BigInt,
+            SchemaTransformation.transform({
+              decode: (input) => BigInt(input),
+              encode: (output) => output,
+            }),
+          ),
+        )
+        .check(
+          Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+        )
+        .annotate({ description: 'Creation time of the new run in Unix milliseconds.' }),
+      deduplicated: Schema.optionalKey(
+        Schema.Boolean.annotate({ description: 'Whether the workflow run was deduplicated.' }),
+      ),
+    }),
+  ).annotate({
+    description: 'Results for the Workflow DLQ entries in the supplied ID list, in request order.',
+  }),
+})
+
+export type DLQMultipleWorkflowResponse = Schema.Schema.Type<
+  typeof DLQMultipleWorkflowResponseSchema
+>
+
 export const FlowControlKeySchema = Schema.Struct({
   flowControlKey: Schema.optionalKey(
     Schema.String.annotate({ description: 'The flow control key name' }),
@@ -752,7 +824,9 @@ export const BulkActionSchema = Schema.Struct({
     Schema.String.annotate({ description: 'The ID of the bulk action.' }),
   ),
   kind: Schema.optionalKey(
-    Schema.Literal('cancel').annotate({ description: 'The kind of the bulk action.' }),
+    Schema.Literals(['cancel', 'dlq_delete', 'dlq_resume', 'dlq_restart']).annotate({
+      description: 'The kind of the bulk action.',
+    }),
   ),
   state: Schema.optionalKey(
     Schema.Literals(['IN_PROGRESS', 'FINISHED']).annotate({
@@ -780,7 +854,7 @@ export const BulkActionSchema = Schema.Struct({
       )
       .annotate({
         description:
-          'The number of in-progress workflow runs that matched the filter when the bulk action was created.',
+          'The number of workflow runs that matched the filter when the bulk action was created.',
       }),
   ),
   processed: Schema.optionalKey(
@@ -853,7 +927,7 @@ export const BulkActionSchema = Schema.Struct({
   filter: Schema.optionalKey(
     Schema.Record(Schema.String, Schema.Array(Schema.String)).annotate({
       description:
-        'The filter the bulk action was created with. Keys are the filter parameter names of the bulk cancel request, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n',
+        "The filter the bulk action was created with. Keys are the request's filter parameter names, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n",
       jsonSchemaExamples: [
         { workflowUrl: ['https://example.com/api/workflow'], label: ['label_1', 'label_2'] },
       ],
@@ -862,6 +936,96 @@ export const BulkActionSchema = Schema.Struct({
 })
 
 export type BulkAction = Schema.Schema.Type<typeof BulkActionSchema>
+
+export const DLQMultipleIdsQueryParamsSchema = Schema.Unknown.pipe(
+  Schema.decodeTo(
+    Schema.Unknown,
+    SchemaTransformation.transform<unknown, unknown>({
+      decode: (input) => (input === undefined || Array.isArray(input) ? input : [input]),
+      encode: (output) => output,
+    }),
+  ),
+  Schema.decodeTo(Schema.Array(Schema.String).check(Schema.isMinLength(1))),
+)
+export const DLQOverrideRetriesParamsSchema = Schema.String.check(
+  Schema.isPattern(/^-?(?:0|[1-9]\d*)$/),
+)
+  .pipe(
+    Schema.decodeTo(
+      Schema.Finite,
+      SchemaTransformation.transform({
+        decode: (input) => Number(input),
+        encode: (output) => String(output),
+      }),
+    ),
+  )
+  .check(Schema.isInt())
+export const DLQOverrideDelayParamsSchema = Schema.String
+export const DLQOverrideRetryDelayParamsSchema = Schema.String
+export const DLQOverrideFlowControlKeyParamsSchema = Schema.String
+export const DLQOverrideFlowControlValueParamsSchema = Schema.String
+export const DLQOverrideLabelParamsSchema = Schema.String
+export const DLQOverrideFailureCallbackParamsSchema = Schema.String
+export const DLQFromDateFilterParamsSchema = Schema.BigIntFromString.check(
+  Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+)
+export const DLQToDateFilterParamsSchema = Schema.BigIntFromString.check(
+  Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+)
+export const DLQWorkflowUrlFilterParamsSchema = Schema.Unknown.pipe(
+  Schema.decodeTo(
+    Schema.Unknown,
+    SchemaTransformation.transform<unknown, unknown>({
+      decode: (input) => (input === undefined || Array.isArray(input) ? input : [input]),
+      encode: (output) => output,
+    }),
+  ),
+  Schema.decodeTo(Schema.Array(Schema.String)),
+)
+export const DLQWorkflowRunIdFilterParamsSchema = Schema.String
+export const DLQWorkflowCreatedAtFilterParamsSchema = Schema.BigIntFromString.check(
+  Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+)
+export const DLQLabelFilterParamsSchema = Schema.Unknown.pipe(
+  Schema.decodeTo(
+    Schema.Unknown,
+    SchemaTransformation.transform<unknown, unknown>({
+      decode: (input) => (input === undefined || Array.isArray(input) ? input : [input]),
+      encode: (output) => output,
+    }),
+  ),
+  Schema.decodeTo(Schema.Array(Schema.String)),
+)
+export const DLQFailureFunctionStateFilterParamsSchema = Schema.Unknown.pipe(
+  Schema.decodeTo(
+    Schema.Unknown,
+    SchemaTransformation.transform<unknown, unknown>({
+      decode: (input) => (input === undefined || Array.isArray(input) ? input : [input]),
+      encode: (output) => output,
+    }),
+  ),
+  Schema.decodeTo(Schema.Array(Schema.String)),
+)
+export const DLQCallerIpFilterParamsSchema = Schema.Unknown.pipe(
+  Schema.decodeTo(
+    Schema.Unknown,
+    SchemaTransformation.transform<unknown, unknown>({
+      decode: (input) => (input === undefined || Array.isArray(input) ? input : [input]),
+      encode: (output) => output,
+    }),
+  ),
+  Schema.decodeTo(Schema.Array(Schema.String)),
+)
+export const DLQFlowControlKeyFilterParamsSchema = Schema.Unknown.pipe(
+  Schema.decodeTo(
+    Schema.Unknown,
+    SchemaTransformation.transform<unknown, unknown>({
+      decode: (input) => (input === undefined || Array.isArray(input) ? input : [input]),
+      encode: (output) => output,
+    }),
+  ),
+  Schema.decodeTo(Schema.Array(Schema.String)),
+)
 
 export const BearerAuthSecurityScheme = {
   type: 'http',

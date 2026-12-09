@@ -2,7 +2,9 @@ import { initTRPC, TRPCError } from '@trpc/server'
 import * as z from 'zod'
 import {
   CollectionResponsePaymentLinkResponseForwardPagingSchema,
+  DealConfigurationsSchema,
   DiscountRequestSchema,
+  ExpirationSettingsSchema,
   FeeRequestSchema,
   LineItemCloneCreateRequestSchema,
   LineItemCustomCreateRequestSchema,
@@ -137,12 +139,13 @@ export const commerceRouter = t.router({
           })
           .exactOptional(),
         businessUnitId: z
-          .object({})
+          .string()
           .meta({
             description:
               'An object representing the business unit ID associated with the payment link.',
             examples: [null],
-          }),
+          })
+          .exactOptional(),
         collectFullBillingAddress: z
           .boolean()
           .meta({
@@ -173,18 +176,14 @@ export const commerceRouter = t.router({
             examples: [null],
           })
           .exactOptional(),
-        dealConfigurations: z
-          .object({})
-          .meta({
-            description: 'An object containing deal configuration settings.',
-            examples: [null],
-          }),
+        dealConfigurations: DealConfigurationsSchema,
         descriptionHtml: z
-          .object({})
+          .string()
           .meta({
             description: 'An object containing the HTML description of the payment link.',
             examples: [null],
-          }),
+          })
+          .exactOptional(),
         discount: DiscountRequestSchema.exactOptional(),
         discountCodeEnabled: z
           .boolean()
@@ -195,18 +194,20 @@ export const commerceRouter = t.router({
           })
           .exactOptional(),
         discountObjectId: z
-          .object({})
+          .string()
           .meta({
             description:
               'An object representing the discount object ID associated with the payment link.',
             examples: [null],
-          }),
+          })
+          .exactOptional(),
         domainId: z
-          .object({})
+          .string()
           .meta({
             description: 'An object representing the domain ID associated with the payment link.',
             examples: [null],
-          }),
+          })
+          .exactOptional(),
         enableDefaultCheckoutFees: z
           .boolean()
           .meta({
@@ -214,12 +215,7 @@ export const commerceRouter = t.router({
             examples: [null],
           })
           .exactOptional(),
-        expirationSettings: z
-          .object({})
-          .meta({
-            description: 'An object representing the expiration settings for the payment link.',
-            examples: [null],
-          }),
+        expirationSettings: ExpirationSettingsSchema,
         feeObjectIds: z
           .array(z.string().meta({ examples: [null] }))
           .meta({
@@ -300,12 +296,13 @@ export const commerceRouter = t.router({
           })
           .exactOptional(),
         successUrl: z
-          .object({})
+          .string()
           .meta({
             description:
               'An object representing the success URL where the user is redirected after a successful transaction.',
             examples: [null],
-          }),
+          })
+          .exactOptional(),
         taxObjectIds: z
           .array(z.string().meta({ examples: [null] }))
           .meta({

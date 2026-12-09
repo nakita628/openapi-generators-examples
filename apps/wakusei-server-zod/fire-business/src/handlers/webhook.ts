@@ -1,0 +1,14 @@
+import { os } from '@orpc/server'
+
+export const postWebhook = os
+  .route({
+    method: 'POST',
+    path: '/webhook',
+    tags: ['Webhooks'],
+    summary: 'Event Webhook',
+    description:
+      "Webhooks allow you to be notified of events as they happen on your Fire accounts. The below sample response shows how a webhook from Fire will arrive at your server. See our 'Webhooks' guide for more detailed information.",
+    successDescription:
+      'A 200 response is required from your server. Returns a 200 response to indicate that the data was received successfully.',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

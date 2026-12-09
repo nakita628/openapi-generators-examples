@@ -2,6 +2,8 @@ import { initTRPC, TRPCError } from '@trpc/server'
 import * as v from 'valibot'
 import {
   BulkActionSchema,
+  DLQBulkActionCreatedSchema,
+  DLQMultipleWorkflowResponseSchema,
   FlowControlKeySchema,
   NotifyResponseSchema,
   SigningKeysSchema,
@@ -305,7 +307,6 @@ export const v2Router = t.router({
     .input(
       v.partial(
         v.object({
-          dlqIds: v.array(v.string()),
           cursor: v.string(),
           count: v.pipe(v.number(), v.integer()),
           fromDate: v.pipe(
@@ -365,12 +366,173 @@ export const v2Router = t.router({
           ),
           cursor: v.pipe(
             v.string(),
-            v.description(
-              'Pagination cursor for the next batch. Only present when using filters without DLQ IDs.',
-            ),
+            v.description('Pagination cursor for the next batch, when more results remain.'),
           ),
         }),
       ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteV2WorkflowsDlqBulk: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          fromDate: v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          toDate: v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          workflowUrl: v.array(v.string()),
+          workflowRunId: v.string(),
+          workflowCreatedAt: v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          label: v.array(v.string()),
+          failureFunctionState: v.array(v.string()),
+          callerIp: v.array(v.string()),
+          flowControlKey: v.array(v.string()),
+        }),
+      ),
+    )
+    .output(DLQBulkActionCreatedSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postV2WorkflowsDlqResumeBulk: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          fromDate: v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          toDate: v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          workflowUrl: v.array(v.string()),
+          workflowRunId: v.string(),
+          workflowCreatedAt: v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          label: v.array(v.string()),
+          failureFunctionState: v.array(v.string()),
+          callerIp: v.array(v.string()),
+          flowControlKey: v.array(v.string()),
+        }),
+      ),
+    )
+    .output(DLQBulkActionCreatedSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postV2WorkflowsDlqRestartBulk: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          fromDate: v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          toDate: v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          workflowUrl: v.array(v.string()),
+          workflowRunId: v.string(),
+          workflowCreatedAt: v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          label: v.array(v.string()),
+          failureFunctionState: v.array(v.string()),
+          callerIp: v.array(v.string()),
+          flowControlKey: v.array(v.string()),
+        }),
+      ),
+    )
+    .output(DLQBulkActionCreatedSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteV2WorkflowsDlqMulti: t.procedure
+    .input(v.partial(v.object({ dlqIds: v.pipe(v.array(v.string()), v.minLength(1)) })))
+    .output(
+      v.object({
+        deleted: v.pipe(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          v.description('Number of DLQ entries deleted.'),
+        ),
+      }),
     )
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
@@ -384,6 +546,12 @@ export const v2Router = t.router({
   deleteV2WorkflowsDlqDlqId: t.procedure.input(v.object({ dlqId: v.string() })).mutation(() => {
     throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
   }),
+  postV2WorkflowsDlqResumeMulti: t.procedure
+    .input(v.partial(v.object({ dlqIds: v.pipe(v.array(v.string()), v.minLength(1)) })))
+    .output(DLQMultipleWorkflowResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
   postV2WorkflowsDlqResumeDlqId: t.procedure
     .input(v.object({ dlqId: v.string() }))
     .output(
@@ -420,7 +588,6 @@ export const v2Router = t.router({
     .input(
       v.partial(
         v.object({
-          dlqIds: v.array(v.string()),
           cursor: v.string(),
           count: v.pipe(v.number(), v.integer()),
           fromDate: v.pipe(
@@ -507,6 +674,12 @@ export const v2Router = t.router({
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
+  postV2WorkflowsDlqRestartMulti: t.procedure
+    .input(v.partial(v.object({ dlqIds: v.pipe(v.array(v.string()), v.minLength(1)) })))
+    .output(DLQMultipleWorkflowResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
   postV2WorkflowsDlqRestartDlqId: t.procedure
     .input(v.object({ dlqId: v.string() }))
     .output(
@@ -543,7 +716,6 @@ export const v2Router = t.router({
     .input(
       v.partial(
         v.object({
-          dlqIds: v.array(v.string()),
           cursor: v.string(),
           count: v.pipe(v.number(), v.integer()),
           fromDate: v.pipe(

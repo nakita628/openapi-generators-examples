@@ -4,6 +4,48 @@ export const ErrorSchema = type({ error: type('string').describe('Error message'
 
 export type ErrorSchema = typeof ErrorSchema.infer
 
+export const DLQBulkActionCreatedSchema = type({
+  actionId: type('string').describe("ID used to check the background action's progress."),
+  total: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('Number of failed workflow runs matching the filters when the action was created.'),
+})
+
+export type DLQBulkActionCreatedSchema = typeof DLQBulkActionCreatedSchema.infer
+
+export const DLQMultipleIdsRequestSchema = type({
+  dlqIds: type('string[]').and(type('unknown[] >= 1')).describe('DLQ IDs to process.'),
+})
+
+export type DLQMultipleIdsRequestSchema = typeof DLQMultipleIdsRequestSchema.infer
+
+export const DLQMultipleWorkflowResponseSchema = type({
+  workflowRuns: type(
+    type({
+      workflowRunId: type('string').describe('ID of the new workflow run.'),
+      workflowCreatedAt: type('bigint | number.integer')
+        .or(/^-?\d+$/)
+        .pipe((data) => BigInt(data))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        )
+        .describe('Creation time of the new run in Unix milliseconds.'),
+      'deduplicated?': type('boolean').describe('Whether the workflow run was deduplicated.'),
+    }),
+  )
+    .array()
+    .describe('Results for the Workflow DLQ entries in the supplied ID list, in request order.'),
+})
+
+export type DLQMultipleWorkflowResponseSchema = typeof DLQMultipleWorkflowResponseSchema.infer
+
 export const FlowControlKeySchema = type({
   'flowControlKey?': type('string').describe('The flow control key name'),
   'waitlistSize?': type('number.integer').describe(
@@ -346,7 +388,9 @@ export type WorkflowRunSchema = typeof WorkflowRunSchema.infer
 
 export const BulkActionSchema = type({
   'actionId?': type('string').describe('The ID of the bulk action.'),
-  'kind?': type("'cancel'").describe('The kind of the bulk action.'),
+  'kind?': type("'cancel' | 'dlq_delete' | 'dlq_resume' | 'dlq_restart'").describe(
+    'The kind of the bulk action.',
+  ),
   'state?': type("'IN_PROGRESS' | 'FINISHED'").describe(
     'The state of the bulk action.\n\n|Value\t|Description|\n|-------|------------|\n| IN_PROGRESS\t|The bulk action is running in the background.|\n| FINISHED\t|The bulk action has finished.|\n',
   ),
@@ -358,7 +402,7 @@ export const BulkActionSchema = type({
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
     )
     .describe(
-      'The number of in-progress workflow runs that matched the filter when the bulk action was created.',
+      'The number of workflow runs that matched the filter when the bulk action was created.',
     ),
   'processed?': type('bigint | number.integer')
     .or(/^-?\d+$/)
@@ -387,7 +431,7 @@ export const BulkActionSchema = type({
       'The completion time of the bulk action, in milliseconds (Unix timestamp). Only present once the bulk action has finished.',
     ),
   'filter?': type({ '[string]': 'string[]' }).describe(
-    'The filter the bulk action was created with. Keys are the filter parameter names of the bulk cancel request, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n',
+    "The filter the bulk action was created with. Keys are the request's filter parameter names, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n",
   ),
 })
 

@@ -705,7 +705,19 @@ export const ShowResponseSchema = Schema.Struct({
   parameters: Schema.optionalKey(
     Schema.String.annotate({ description: 'Model parameter settings serialized as text' }),
   ),
-  license: Schema.optionalKey(Schema.String.annotate({ description: 'The license of the model' })),
+  license: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'All license text for the model, with multiple licenses joined by newlines. Use `licenses` instead.',
+      jsonSchemaDeprecated: true,
+    }),
+  ),
+  licenses: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        'One entry per license layer, in manifest order (for example, a base model and a draft model from different publishers)',
+    }),
+  ),
   modified_at: Schema.optionalKey(
     Schema.String.annotate({ description: 'Last modified timestamp in ISO 8601 format' }),
   ),
@@ -896,7 +908,7 @@ export type VersionResponse = Schema.Schema.Type<typeof VersionResponseSchema>
 
 export const SystemOneContentSchema = Schema.Union([
   Schema.String.check(Schema.isPattern(/\S/)),
-  Schema.Unknown,
+  Schema.Record(Schema.String, Schema.Unknown),
   Schema.Array(Schema.Unknown),
 ])
   .annotate({
@@ -910,9 +922,18 @@ export type SystemOneContent = Schema.Schema.Type<typeof SystemOneContentSchema>
 export const SystemOneChoiceQuestionSchema = Schema.Struct({
   type: Schema.Literal('choice'),
   instructions: SystemOneContentSchema,
-  criteria: Schema.Record(Schema.String, Schema.NullOr(Schema.String))
+  criteria: Schema.StructWithRest(Schema.Struct({}), [Schema.Record(Schema.String, Schema.Unknown)])
     .check(
-      Schema.makeFilter((input) => Object.keys(input).every((key) => new RegExp('\\S').test(key))),
+      Schema.makeFilter((input) => Object.keys(input).length >= 2),
+      Schema.makeFilter((input) => Object.keys(input).length <= 255),
+      Schema.makeFilter((input) =>
+        ((re) => Object.keys(input).every((key) => re.test(key)))(new RegExp('\\S')),
+      ),
+      Schema.makeFilter((input) =>
+        Object.values(input).every((value) =>
+          Schema.is(Schema.toEncoded(Schema.NullOr(Schema.String)))(value),
+        ),
+      ),
     )
     .annotate({
       description:
@@ -971,16 +992,28 @@ export const SystemOneRequestSchema = Schema.Struct({
         'Base64-encoded images shared by all questions, in request order. Requires a model with vision, such as Clef. Models with audio input also accept WAV clips here. URLs and data URLs are not supported.',
     }),
   ),
-  questions: Schema.Record(
-    Schema.String,
-    Schema.Union([
-      SystemOneChoiceQuestionSchema,
-      SystemOneNoulQuestionSchema,
-      SystemOneScoreQuestionSchema,
-    ]),
-  )
+  questions: Schema.StructWithRest(Schema.Struct({}), [
+    Schema.Record(Schema.String, Schema.Unknown),
+  ])
     .check(
-      Schema.makeFilter((input) => Object.keys(input).every((key) => new RegExp('\\S').test(key))),
+      Schema.makeFilter((input) => Object.keys(input).length >= 1),
+      Schema.makeFilter((input) => Object.keys(input).length <= 64),
+      Schema.makeFilter((input) =>
+        ((re) => Object.keys(input).every((key) => re.test(key)))(new RegExp('\\S')),
+      ),
+      Schema.makeFilter((input) =>
+        Object.values(input).every((value) =>
+          Schema.is(
+            Schema.toEncoded(
+              Schema.Union([
+                SystemOneChoiceQuestionSchema,
+                SystemOneNoulQuestionSchema,
+                SystemOneScoreQuestionSchema,
+              ]),
+            ),
+          )(value),
+        ),
+      ),
     )
     .annotate({
       description:

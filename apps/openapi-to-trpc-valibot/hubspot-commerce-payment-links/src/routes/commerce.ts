@@ -2,7 +2,9 @@ import { initTRPC, TRPCError } from '@trpc/server'
 import * as v from 'valibot'
 import {
   CollectionResponsePaymentLinkResponseForwardPagingSchema,
+  DealConfigurationsSchema,
   DiscountRequestSchema,
+  ExpirationSettingsSchema,
   FeeRequestSchema,
   LineItemCloneCreateRequestSchema,
   LineItemCustomCreateRequestSchema,
@@ -189,12 +191,14 @@ export const commerceRouter = t.router({
             v.metadata({ examples: [null] }),
           ),
         ),
-        businessUnitId: v.pipe(
-          v.partial(v.object({})),
-          v.description(
-            'An object representing the business unit ID associated with the payment link.',
+        businessUnitId: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'An object representing the business unit ID associated with the payment link.',
+            ),
+            v.metadata({ examples: [null] }),
           ),
-          v.metadata({ examples: [null] }),
         ),
         collectFullBillingAddress: v.optional(
           v.pipe(
@@ -230,15 +234,13 @@ export const commerceRouter = t.router({
             v.metadata({ examples: [null] }),
           ),
         ),
-        dealConfigurations: v.pipe(
-          v.partial(v.object({})),
-          v.description('An object containing deal configuration settings.'),
-          v.metadata({ examples: [null] }),
-        ),
-        descriptionHtml: v.pipe(
-          v.partial(v.object({})),
-          v.description('An object containing the HTML description of the payment link.'),
-          v.metadata({ examples: [null] }),
+        dealConfigurations: DealConfigurationsSchema,
+        descriptionHtml: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('An object containing the HTML description of the payment link.'),
+            v.metadata({ examples: [null] }),
+          ),
         ),
         discount: v.optional(DiscountRequestSchema),
         discountCodeEnabled: v.optional(
@@ -250,17 +252,21 @@ export const commerceRouter = t.router({
             v.metadata({ examples: [null] }),
           ),
         ),
-        discountObjectId: v.pipe(
-          v.partial(v.object({})),
-          v.description(
-            'An object representing the discount object ID associated with the payment link.',
+        discountObjectId: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'An object representing the discount object ID associated with the payment link.',
+            ),
+            v.metadata({ examples: [null] }),
           ),
-          v.metadata({ examples: [null] }),
         ),
-        domainId: v.pipe(
-          v.partial(v.object({})),
-          v.description('An object representing the domain ID associated with the payment link.'),
-          v.metadata({ examples: [null] }),
+        domainId: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('An object representing the domain ID associated with the payment link.'),
+            v.metadata({ examples: [null] }),
+          ),
         ),
         enableDefaultCheckoutFees: v.optional(
           v.pipe(
@@ -269,11 +275,7 @@ export const commerceRouter = t.router({
             v.metadata({ examples: [null] }),
           ),
         ),
-        expirationSettings: v.pipe(
-          v.partial(v.object({})),
-          v.description('An object representing the expiration settings for the payment link.'),
-          v.metadata({ examples: [null] }),
-        ),
+        expirationSettings: ExpirationSettingsSchema,
         feeObjectIds: v.optional(
           v.pipe(
             v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
@@ -362,12 +364,14 @@ export const commerceRouter = t.router({
             v.metadata({ examples: [null] }),
           ),
         ),
-        successUrl: v.pipe(
-          v.partial(v.object({})),
-          v.description(
-            'An object representing the success URL where the user is redirected after a successful transaction.',
+        successUrl: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'An object representing the success URL where the user is redirected after a successful transaction.',
+            ),
+            v.metadata({ examples: [null] }),
           ),
-          v.metadata({ examples: [null] }),
         ),
         taxObjectIds: v.optional(
           v.pipe(

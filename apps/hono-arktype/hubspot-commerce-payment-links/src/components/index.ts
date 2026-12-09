@@ -481,80 +481,6 @@ export const FeeRequestSchema = type({
 
 export type FeeRequest = typeof FeeRequestSchema.infer
 
-export const LineItemCloneCreateRequestSchema = type({
-  allowBuyerSelectedQuantity: type({}).describe(
-    'An object indicating whether the buyer can select the quantity of the line item.',
-  ),
-  billingCycleAnchorDate: type({}).describe(
-    'An object representing the anchor date for the billing cycle of the line item.',
-  ),
-  billingStartDelayDays: type({}).describe(
-    'An object representing the number of days to delay the start of billing for the line item.',
-  ),
-  billingStartDelayMonths: type({}).describe(
-    'An object representing the number of months to delay the start of billing for the line item.',
-  ),
-  buyerSelectedQuantityMax: type({}).describe(
-    'An object representing the maximum quantity the buyer can select for the line item.',
-  ),
-  buyerSelectedQuantityMin: type({}).describe(
-    'An object representing the minimum quantity the buyer can select for the line item.',
-  ),
-  description: type({}).describe('An object representing the description of the line item.'),
-  discount: type({}).describe('An object representing the discount applied to the line item.'),
-  discountPercentage: type({}).describe(
-    'An object representing the discount percentage applied to the line item.',
-  ),
-  externalId: type({}).describe('An object representing an external identifier for the line item.'),
-  images: type({}).describe('An object representing the images associated with the line item.'),
-  isEditablePrice: type({}).describe(
-    'An object indicating whether the price of the line item is editable.',
-  ),
-  isOptional: type({}).describe('An object indicating whether the line item is optional.'),
-  lineItemCurrencyCode: type({}).describe(
-    'An object representing the currency code for the line item.',
-  ),
-  mode: type("'CLONE'").describe(
-    "A string indicating the mode of the line item creation, which is 'CLONE' for this component.",
-  ),
-  name: type({}).describe('An object representing the name of the line item.'),
-  positionOnQuote: type({}).describe(
-    'An object representing the position of the line item on the quote.',
-  ),
-  priceBookId: type({}).describe(
-    'An object representing the price book ID associated with the line item.',
-  ),
-  pricing: type({}).describe('An object representing the pricing details of the line item.'),
-  productType: type({}).describe('An object representing the type of product for the line item.'),
-  quantity: type({}).describe('An object representing the quantity of the line item.'),
-  recurringBillingEndDate: type({}).describe(
-    'An object representing the end date for recurring billing of the line item.',
-  ),
-  recurringBillingFrequency: type({}).describe(
-    'An object representing the frequency of recurring billing for the line item.',
-  ),
-  recurringBillingPeriod: type({}).describe(
-    'An object representing the billing period for recurring billing of the line item.',
-  ),
-  recurringBillingStartDate: type({}).describe(
-    'An object representing the start date for recurring billing of the line item.',
-  ),
-  richTextDescription: type({}).describe(
-    'An object representing the rich text description of the line item.',
-  ),
-  sku: type({}).describe('An object representing the stock keeping unit (SKU) of the line item.'),
-  sourceLineItemId: type('string').describe(
-    'A string representing the ID of the source line item being cloned.',
-  ),
-  taxCategory: type({}).describe('An object representing the tax category of the line item.'),
-  taxRateGroupId: type({}).describe(
-    'An object representing the tax rate group ID for the line item.',
-  ),
-  variantId: type({}).describe('An object representing the variant ID of the line item.'),
-})
-
-export type LineItemCloneCreateRequest = typeof LineItemCloneCreateRequestSchema.infer
-
 export const PriceUpdateEntrySchema = type({
   currencyCode: type('string').describe(
     'The currency code in which the price is specified, represented as a string.',
@@ -562,7 +488,7 @@ export const PriceUpdateEntrySchema = type({
   'maxQuantity?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
     'The maximum quantity for which this price is applicable, represented as a string.',
   ),
-  price: type({}).describe(
+  'price?': type('number').describe(
     'An object representing the price details. The specific structure of this object is not detailed in the specification.',
   ),
 })
@@ -581,6 +507,100 @@ export const PricingFullUpdateRequestSchema = type({
 })
 
 export type PricingFullUpdateRequest = typeof PricingFullUpdateRequestSchema.infer
+
+export const LineItemCloneCreateRequestSchema = type({
+  'allowBuyerSelectedQuantity?': type('boolean').describe(
+    'An object indicating whether the buyer can select the quantity of the line item.',
+  ),
+  'billingCycleAnchorDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('An object representing the anchor date for the billing cycle of the line item.'),
+  'billingStartDelayDays?': type(
+    'number.integer >= -2147483648 & number.integer <= 2147483647',
+  ).describe(
+    'An object representing the number of days to delay the start of billing for the line item.',
+  ),
+  'billingStartDelayMonths?': type(
+    'number.integer >= -2147483648 & number.integer <= 2147483647',
+  ).describe(
+    'An object representing the number of months to delay the start of billing for the line item.',
+  ),
+  'buyerSelectedQuantityMax?': type('number').describe(
+    'An object representing the maximum quantity the buyer can select for the line item.',
+  ),
+  'buyerSelectedQuantityMin?': type('number').describe(
+    'An object representing the minimum quantity the buyer can select for the line item.',
+  ),
+  'description?': type('string').describe(
+    'An object representing the description of the line item.',
+  ),
+  'discount?': type('number').describe(
+    'An object representing the discount applied to the line item.',
+  ),
+  'discountPercentage?': type('number').describe(
+    'An object representing the discount percentage applied to the line item.',
+  ),
+  'externalId?': type('string').describe(
+    'An object representing an external identifier for the line item.',
+  ),
+  'images?': type('string').describe(
+    'An object representing the images associated with the line item.',
+  ),
+  'isEditablePrice?': type('boolean').describe(
+    'An object indicating whether the price of the line item is editable.',
+  ),
+  'isOptional?': type('boolean').describe(
+    'An object indicating whether the line item is optional.',
+  ),
+  'lineItemCurrencyCode?': type('string').describe(
+    'An object representing the currency code for the line item.',
+  ),
+  mode: type("'CLONE'").describe(
+    "A string indicating the mode of the line item creation, which is 'CLONE' for this component.",
+  ),
+  'name?': type('string').describe('An object representing the name of the line item.'),
+  'positionOnQuote?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+    'An object representing the position of the line item on the quote.',
+  ),
+  'priceBookId?': type('string').describe(
+    'An object representing the price book ID associated with the line item.',
+  ),
+  pricing: PricingFullUpdateRequestSchema,
+  'productType?': type('string').describe(
+    'An object representing the type of product for the line item.',
+  ),
+  'quantity?': type('number').describe('An object representing the quantity of the line item.'),
+  'recurringBillingEndDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('An object representing the end date for recurring billing of the line item.'),
+  'recurringBillingFrequency?': type(
+    "'ANNUALLY' | 'BIWEEKLY' | 'MONTHLY' | 'PER_FIVE_YEARS' | 'PER_FOUR_YEARS' | 'PER_SIX_MONTHS' | 'PER_THREE_YEARS' | 'PER_TWO_YEARS' | 'QUARTERLY' | 'WEEKLY'",
+  ).describe('An object representing the frequency of recurring billing for the line item.'),
+  'recurringBillingPeriod?': type('string').describe(
+    'An object representing the billing period for recurring billing of the line item.',
+  ),
+  'recurringBillingStartDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('An object representing the start date for recurring billing of the line item.'),
+  'richTextDescription?': type('string').describe(
+    'An object representing the rich text description of the line item.',
+  ),
+  'sku?': type('string').describe(
+    'An object representing the stock keeping unit (SKU) of the line item.',
+  ),
+  sourceLineItemId: type('string').describe(
+    'A string representing the ID of the source line item being cloned.',
+  ),
+  'taxCategory?': type('string').describe(
+    'An object representing the tax category of the line item.',
+  ),
+  'taxRateGroupId?': type('string').describe(
+    'An object representing the tax rate group ID for the line item.',
+  ),
+  'variantId?': type('string').describe('An object representing the variant ID of the line item.'),
+})
+
+export type LineItemCloneCreateRequest = typeof LineItemCloneCreateRequestSchema.infer
 
 export const LineItemCustomCreateRequestSchema = type({
   'allowBuyerSelectedQuantity?': type('boolean').describe(
@@ -675,79 +695,89 @@ export const LineItemCustomCreateRequestSchema = type({
 export type LineItemCustomCreateRequest = typeof LineItemCustomCreateRequestSchema.infer
 
 export const LineItemFromProductCreateRequestSchema = type({
-  allowBuyerSelectedQuantity: type({}).describe(
+  'allowBuyerSelectedQuantity?': type('boolean').describe(
     'An object indicating whether the buyer can select the quantity of the product.',
   ),
-  billingCycleAnchorDate: type({}).describe(
-    'An object representing the anchor date for the billing cycle.',
-  ),
-  billingStartDelayDays: type({}).describe(
-    'An object representing the number of days to delay the start of billing.',
-  ),
-  billingStartDelayMonths: type({}).describe(
-    'An object representing the number of months to delay the start of billing.',
-  ),
-  buyerSelectedQuantityMax: type({}).describe(
+  'billingCycleAnchorDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('An object representing the anchor date for the billing cycle.'),
+  'billingStartDelayDays?': type(
+    'number.integer >= -2147483648 & number.integer <= 2147483647',
+  ).describe('An object representing the number of days to delay the start of billing.'),
+  'billingStartDelayMonths?': type(
+    'number.integer >= -2147483648 & number.integer <= 2147483647',
+  ).describe('An object representing the number of months to delay the start of billing.'),
+  'buyerSelectedQuantityMax?': type('number').describe(
     'An object representing the maximum quantity the buyer can select.',
   ),
-  buyerSelectedQuantityMin: type({}).describe(
+  'buyerSelectedQuantityMin?': type('number').describe(
     'An object representing the minimum quantity the buyer can select.',
   ),
-  description: type({}).describe(
+  'description?': type('string').describe(
     'An object representing the description of the product associated with the line item.',
   ),
-  discount: type({}).describe('An object representing any discount applied to the line item.'),
-  discountPercentage: type({}).describe(
+  'discount?': type('number').describe(
+    'An object representing any discount applied to the line item.',
+  ),
+  'discountPercentage?': type('number').describe(
     'An object representing the percentage discount applied to the line item.',
   ),
-  externalId: type({}).describe('An object representing an external identifier for the line item.'),
-  images: type({}).describe('An object representing images associated with the product.'),
-  isEditablePrice: type({}).describe(
+  'externalId?': type('string').describe(
+    'An object representing an external identifier for the line item.',
+  ),
+  'images?': type('string').describe('An object representing images associated with the product.'),
+  'isEditablePrice?': type('boolean').describe(
     'An object indicating whether the price of the line item is editable.',
   ),
-  isOptional: type({}).describe('An object indicating whether the line item is optional.'),
-  lineItemCurrencyCode: type({}).describe(
+  'isOptional?': type('boolean').describe(
+    'An object indicating whether the line item is optional.',
+  ),
+  'lineItemCurrencyCode?': type('string').describe(
     'An object representing the currency code for the line item.',
   ),
   mode: type("'FROM_PRODUCT'").describe(
     "A string indicating the mode of the line item creation. The default and only valid value is 'FROM_PRODUCT'.",
   ),
-  name: type({}).describe(
+  'name?': type('string').describe(
     'An object representing the name of the product associated with the line item.',
   ),
-  positionOnQuote: type({}).describe(
+  'positionOnQuote?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
     'An object representing the position of the line item on a quote.',
   ),
-  priceBookId: type({}).describe(
+  'priceBookId?': type('string').describe(
     'An object representing the ID of the price book associated with the product.',
   ),
-  pricing: type({}).describe('An object representing the pricing details of the line item.'),
+  pricing: PricingFullUpdateRequestSchema,
   productId: type('string').describe('A string representing the unique identifier of the product.'),
-  productType: type({}).describe('An object representing the type of product.'),
-  quantity: type({}).describe(
+  'productType?': type('string').describe('An object representing the type of product.'),
+  'quantity?': type('number').describe(
     'An object representing the quantity of the product to be included in the line item.',
   ),
-  recurringBillingEndDate: type({}).describe(
-    'An object representing the end date of the recurring billing cycle.',
-  ),
-  recurringBillingFrequency: type({}).describe(
-    'An object representing the frequency of recurring billing for the line item.',
-  ),
-  recurringBillingPeriod: type({}).describe(
+  'recurringBillingEndDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('An object representing the end date of the recurring billing cycle.'),
+  'recurringBillingFrequency?': type(
+    "'ANNUALLY' | 'BIWEEKLY' | 'MONTHLY' | 'PER_FIVE_YEARS' | 'PER_FOUR_YEARS' | 'PER_SIX_MONTHS' | 'PER_THREE_YEARS' | 'PER_TWO_YEARS' | 'QUARTERLY' | 'WEEKLY'",
+  ).describe('An object representing the frequency of recurring billing for the line item.'),
+  'recurringBillingPeriod?': type('string').describe(
     'An object representing the period of the recurring billing cycle.',
   ),
-  recurringBillingStartDate: type({}).describe(
-    'An object representing the start date of the recurring billing cycle.',
-  ),
-  richTextDescription: type({}).describe(
+  'recurringBillingStartDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('An object representing the start date of the recurring billing cycle.'),
+  'richTextDescription?': type('string').describe(
     'An object representing a rich text description of the product associated with the line item.',
   ),
-  sku: type({}).describe('An object representing the stock keeping unit (SKU) of the product.'),
-  taxCategory: type({}).describe('An object representing the tax category of the product.'),
-  taxRateGroupId: type({}).describe(
+  'sku?': type('string').describe(
+    'An object representing the stock keeping unit (SKU) of the product.',
+  ),
+  'taxCategory?': type('string').describe(
+    'An object representing the tax category of the product.',
+  ),
+  'taxRateGroupId?': type('string').describe(
     'An object representing the tax rate group ID for the product.',
   ),
-  variantId: type({}).describe('An object representing the variant ID of the product.'),
+  'variantId?': type('string').describe('An object representing the variant ID of the product.'),
 })
 
 export type LineItemFromProductCreateRequest = typeof LineItemFromProductCreateRequestSchema.infer
@@ -879,7 +909,7 @@ export const PaymentLinkUpdateRequestSchema = type({
   'automatedSalesTaxEnabled?': type('boolean').describe(
     'A boolean indicating whether automated sales tax is enabled.',
   ),
-  businessUnitId: type({}).describe(
+  'businessUnitId?': type('string').describe(
     'An object representing the business unit ID associated with the payment link.',
   ),
   'collectFullBillingAddress?': type('boolean').describe(
@@ -894,26 +924,24 @@ export const PaymentLinkUpdateRequestSchema = type({
   'currencyCode?': type('string').describe(
     'The currency code for the payment link, represented as a string.',
   ),
-  dealConfigurations: type({}).describe('An object containing deal configuration settings.'),
-  descriptionHtml: type({}).describe(
+  dealConfigurations: DealConfigurationsSchema,
+  'descriptionHtml?': type('string').describe(
     'An object containing the HTML description of the payment link.',
   ),
   'discount?': DiscountRequestSchema,
   'discountCodeEnabled?': type('boolean').describe(
     'A boolean indicating whether discount codes are enabled for the payment link.',
   ),
-  discountObjectId: type({}).describe(
+  'discountObjectId?': type('string').describe(
     'An object representing the discount object ID associated with the payment link.',
   ),
-  domainId: type({}).describe(
+  'domainId?': type('string').describe(
     'An object representing the domain ID associated with the payment link.',
   ),
   'enableDefaultCheckoutFees?': type('boolean').describe(
     'A boolean indicating whether default checkout fees are enabled.',
   ),
-  expirationSettings: type({}).describe(
-    'An object representing the expiration settings for the payment link.',
-  ),
+  expirationSettings: ExpirationSettingsSchema,
   'feeObjectIds?': type('string[]').describe(
     'An array of strings representing the IDs of fee objects associated with the payment link.',
   ),
@@ -949,7 +977,7 @@ export const PaymentLinkUpdateRequestSchema = type({
   'storePaymentMethodAtCheckout?': type('boolean').describe(
     'A boolean indicating whether the payment method should be stored at checkout.',
   ),
-  successUrl: type({}).describe(
+  'successUrl?': type('string').describe(
     'An object representing the success URL where the user is redirected after a successful transaction.',
   ),
   'taxObjectIds?': type('string[]').describe(

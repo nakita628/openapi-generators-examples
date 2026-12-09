@@ -2176,7 +2176,8 @@ export const contract = {
       path: '/explorer',
       tags: ['explorer'],
       summary: 'GET /explorer',
-      description: 'Submit arbitrary SQL queries to the database',
+      description:
+        'Submit arbitrary SQL queries to the database. This call counts as 10 calls for rate limit (but not billing) purposes.',
       successDescription: 'Success',
     })
     .input(v.object({ sql: v.optional(v.string()) })),
@@ -2295,6 +2296,7 @@ export const contract = {
         teamA: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'integer' } }),
             v.transform((input) => {
               if (typeof input !== 'string') return input
               const text = input
@@ -2317,6 +2319,7 @@ export const contract = {
         teamB: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'integer' } }),
             v.transform((input) => {
               if (typeof input !== 'string') return input
               const text = input

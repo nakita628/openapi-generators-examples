@@ -1602,7 +1602,11 @@ export const Oauth2SecurityScheme = {
       authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
       scopes: {
-        automation: '',
+        'workflows.all.delete': '',
+        'workflows.all.publish': '',
+        'workflows.all.read': '',
+        'workflows.all.trigger': '',
+        'workflows.all.write': '',
         'workflows.delete': '',
         'workflows.publish': '',
         'workflows.read': '',
@@ -1612,7 +1616,11 @@ export const Oauth2SecurityScheme = {
     },
   },
   'x-hubspot-app-availability': {
-    automation: { portal: ['public', 'private'], developer: false },
+    'workflows.all.delete': { portal: ['public', 'private'], developer: false },
+    'workflows.all.publish': { portal: ['public', 'private'], developer: false },
+    'workflows.all.read': { portal: ['public', 'private'], developer: false },
+    'workflows.all.trigger': { portal: ['public', 'private'], developer: false },
+    'workflows.all.write': { portal: ['public', 'private'], developer: false },
     'workflows.delete': { user: ['public', 'private'], developer: false },
     'workflows.publish': { user: ['public', 'private'], developer: false },
     'workflows.read': { user: ['public', 'private'], developer: false },
@@ -1632,7 +1640,13 @@ export const getAutomationActions202609AppIdHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+        v.metadata({
+          type: 'integer',
+          format: 'int32',
+          minimum: -2147483648,
+          maximum: 2147483647,
+          examples: [null],
+        }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -1648,19 +1662,29 @@ export const getAutomationActions202609AppIdHandler = defineHandler({
       v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         'false',
       ),
-      v.metadata({ examples: [null] }),
+      v.metadata({ examples: [null], default: false }),
     ),
     limit: v.optional(
       v.pipe(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1680,7 +1704,13 @@ export const postAutomationActions202609AppIdHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+        v.metadata({
+          type: 'integer',
+          format: 'int32',
+          minimum: -2147483648,
+          maximum: 2147483647,
+          examples: [null],
+        }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -1700,7 +1730,13 @@ export const getAutomationActions202609AppIdDefinitionIdHandler = defineHandler(
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+        v.metadata({
+          type: 'integer',
+          format: 'int32',
+          minimum: -2147483648,
+          maximum: 2147483647,
+          examples: [null],
+        }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -1716,12 +1752,16 @@ export const getAutomationActions202609AppIdDefinitionIdHandler = defineHandler(
       v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
         'false',
       ),
-      v.metadata({ examples: [null] }),
+      v.metadata({ examples: [null], default: false }),
     ),
   }),
   response: PublicActionDefinitionSchema,
@@ -1733,7 +1773,13 @@ export const deleteAutomationActions202609AppIdDefinitionIdHandler = defineHandl
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+        v.metadata({
+          type: 'integer',
+          format: 'int32',
+          minimum: -2147483648,
+          maximum: 2147483647,
+          examples: [null],
+        }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -1752,7 +1798,13 @@ export const patchAutomationActions202609AppIdDefinitionIdHandler = defineHandle
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+        v.metadata({
+          type: 'integer',
+          format: 'int32',
+          minimum: -2147483648,
+          maximum: 2147483647,
+          examples: [null],
+        }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -1773,7 +1825,13 @@ export const getAutomationActions202609AppIdDefinitionIdFunctionsHandler = defin
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+        v.metadata({
+          type: 'integer',
+          format: 'int32',
+          minimum: -2147483648,
+          maximum: 2147483647,
+          examples: [null],
+        }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -1794,7 +1852,13 @@ export const getAutomationActions202609AppIdDefinitionIdFunctionsFunctionTypeHan
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1824,7 +1888,13 @@ export const putAutomationActions202609AppIdDefinitionIdFunctionsFunctionTypeHan
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1854,7 +1924,13 @@ export const deleteAutomationActions202609AppIdDefinitionIdFunctionsFunctionType
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1883,7 +1959,13 @@ export const getAutomationActions202609AppIdDefinitionIdFunctionsFunctionTypeFun
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1914,7 +1996,13 @@ export const putAutomationActions202609AppIdDefinitionIdFunctionsFunctionTypeFun
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1945,7 +2033,13 @@ export const deleteAutomationActions202609AppIdDefinitionIdFunctionsFunctionType
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1974,7 +2068,13 @@ export const getAutomationActions202609AppIdDefinitionIdRequiresObjectHandler = 
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+        v.metadata({
+          type: 'integer',
+          format: 'int32',
+          minimum: -2147483648,
+          maximum: 2147483647,
+          examples: [null],
+        }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -1994,7 +2094,13 @@ export const postAutomationActions202609AppIdDefinitionIdRequiresObjectHandler =
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+        v.metadata({
+          type: 'integer',
+          format: 'int32',
+          minimum: -2147483648,
+          maximum: 2147483647,
+          examples: [null],
+        }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -2014,7 +2120,13 @@ export const getAutomationActions202609AppIdDefinitionIdRevisionsHandler = defin
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+        v.metadata({
+          type: 'integer',
+          format: 'int32',
+          minimum: -2147483648,
+          maximum: 2147483647,
+          examples: [null],
+        }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -2032,7 +2144,13 @@ export const getAutomationActions202609AppIdDefinitionIdRevisionsHandler = defin
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2052,7 +2170,13 @@ export const getAutomationActions202609AppIdDefinitionIdRevisionsRevisionIdHandl
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
-        v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+        v.metadata({
+          type: 'integer',
+          format: 'int32',
+          minimum: -2147483648,
+          maximum: 2147483647,
+          examples: [null],
+        }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),

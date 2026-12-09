@@ -2,6 +2,8 @@ import { initTRPC, TRPCError } from '@trpc/server'
 import { Effect, Schema, SchemaTransformation } from 'effect'
 import {
   BulkActionSchema,
+  DLQBulkActionCreatedSchema,
+  DLQMultipleWorkflowResponseSchema,
   FlowControlKeySchema,
   NotifyResponseSchema,
   SigningKeysSchema,
@@ -406,7 +408,6 @@ export const v2Router = t.router({
     .input(
       Schema.toStandardSchemaV1(
         Schema.Struct({
-          dlqIds: Schema.optionalKey(Schema.Array(Schema.String)),
           cursor: Schema.optionalKey(Schema.String),
           count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
           fromDate: Schema.optionalKey(
@@ -512,10 +513,296 @@ export const v2Router = t.router({
           ),
           cursor: Schema.optionalKey(
             Schema.String.annotate({
-              description:
-                'Pagination cursor for the next batch. Only present when using filters without DLQ IDs.',
+              description: 'Pagination cursor for the next batch, when more results remain.',
             }),
           ),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteV2WorkflowsDlqBulk: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          fromDate: Schema.optionalKey(
+            Schema.Union([
+              Schema.BigInt,
+              Schema.Number.check(Schema.isInt()),
+              Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+            ])
+              .pipe(
+                Schema.decodeTo(
+                  Schema.BigInt,
+                  SchemaTransformation.transform({
+                    decode: (input) => BigInt(input),
+                    encode: (output) => output,
+                  }),
+                ),
+              )
+              .check(
+                Schema.isBetweenBigInt({
+                  minimum: -9223372036854775808n,
+                  maximum: 9223372036854775807n,
+                }),
+              ),
+          ),
+          toDate: Schema.optionalKey(
+            Schema.Union([
+              Schema.BigInt,
+              Schema.Number.check(Schema.isInt()),
+              Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+            ])
+              .pipe(
+                Schema.decodeTo(
+                  Schema.BigInt,
+                  SchemaTransformation.transform({
+                    decode: (input) => BigInt(input),
+                    encode: (output) => output,
+                  }),
+                ),
+              )
+              .check(
+                Schema.isBetweenBigInt({
+                  minimum: -9223372036854775808n,
+                  maximum: 9223372036854775807n,
+                }),
+              ),
+          ),
+          workflowUrl: Schema.optionalKey(Schema.Array(Schema.String)),
+          workflowRunId: Schema.optionalKey(Schema.String),
+          workflowCreatedAt: Schema.optionalKey(
+            Schema.Union([
+              Schema.BigInt,
+              Schema.Number.check(Schema.isInt()),
+              Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+            ])
+              .pipe(
+                Schema.decodeTo(
+                  Schema.BigInt,
+                  SchemaTransformation.transform({
+                    decode: (input) => BigInt(input),
+                    encode: (output) => output,
+                  }),
+                ),
+              )
+              .check(
+                Schema.isBetweenBigInt({
+                  minimum: -9223372036854775808n,
+                  maximum: 9223372036854775807n,
+                }),
+              ),
+          ),
+          label: Schema.optionalKey(Schema.Array(Schema.String)),
+          failureFunctionState: Schema.optionalKey(Schema.Array(Schema.String)),
+          callerIp: Schema.optionalKey(Schema.Array(Schema.String)),
+          flowControlKey: Schema.optionalKey(Schema.Array(Schema.String)),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(DLQBulkActionCreatedSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postV2WorkflowsDlqResumeBulk: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          fromDate: Schema.optionalKey(
+            Schema.Union([
+              Schema.BigInt,
+              Schema.Number.check(Schema.isInt()),
+              Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+            ])
+              .pipe(
+                Schema.decodeTo(
+                  Schema.BigInt,
+                  SchemaTransformation.transform({
+                    decode: (input) => BigInt(input),
+                    encode: (output) => output,
+                  }),
+                ),
+              )
+              .check(
+                Schema.isBetweenBigInt({
+                  minimum: -9223372036854775808n,
+                  maximum: 9223372036854775807n,
+                }),
+              ),
+          ),
+          toDate: Schema.optionalKey(
+            Schema.Union([
+              Schema.BigInt,
+              Schema.Number.check(Schema.isInt()),
+              Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+            ])
+              .pipe(
+                Schema.decodeTo(
+                  Schema.BigInt,
+                  SchemaTransformation.transform({
+                    decode: (input) => BigInt(input),
+                    encode: (output) => output,
+                  }),
+                ),
+              )
+              .check(
+                Schema.isBetweenBigInt({
+                  minimum: -9223372036854775808n,
+                  maximum: 9223372036854775807n,
+                }),
+              ),
+          ),
+          workflowUrl: Schema.optionalKey(Schema.Array(Schema.String)),
+          workflowRunId: Schema.optionalKey(Schema.String),
+          workflowCreatedAt: Schema.optionalKey(
+            Schema.Union([
+              Schema.BigInt,
+              Schema.Number.check(Schema.isInt()),
+              Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+            ])
+              .pipe(
+                Schema.decodeTo(
+                  Schema.BigInt,
+                  SchemaTransformation.transform({
+                    decode: (input) => BigInt(input),
+                    encode: (output) => output,
+                  }),
+                ),
+              )
+              .check(
+                Schema.isBetweenBigInt({
+                  minimum: -9223372036854775808n,
+                  maximum: 9223372036854775807n,
+                }),
+              ),
+          ),
+          label: Schema.optionalKey(Schema.Array(Schema.String)),
+          failureFunctionState: Schema.optionalKey(Schema.Array(Schema.String)),
+          callerIp: Schema.optionalKey(Schema.Array(Schema.String)),
+          flowControlKey: Schema.optionalKey(Schema.Array(Schema.String)),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(DLQBulkActionCreatedSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postV2WorkflowsDlqRestartBulk: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          fromDate: Schema.optionalKey(
+            Schema.Union([
+              Schema.BigInt,
+              Schema.Number.check(Schema.isInt()),
+              Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+            ])
+              .pipe(
+                Schema.decodeTo(
+                  Schema.BigInt,
+                  SchemaTransformation.transform({
+                    decode: (input) => BigInt(input),
+                    encode: (output) => output,
+                  }),
+                ),
+              )
+              .check(
+                Schema.isBetweenBigInt({
+                  minimum: -9223372036854775808n,
+                  maximum: 9223372036854775807n,
+                }),
+              ),
+          ),
+          toDate: Schema.optionalKey(
+            Schema.Union([
+              Schema.BigInt,
+              Schema.Number.check(Schema.isInt()),
+              Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+            ])
+              .pipe(
+                Schema.decodeTo(
+                  Schema.BigInt,
+                  SchemaTransformation.transform({
+                    decode: (input) => BigInt(input),
+                    encode: (output) => output,
+                  }),
+                ),
+              )
+              .check(
+                Schema.isBetweenBigInt({
+                  minimum: -9223372036854775808n,
+                  maximum: 9223372036854775807n,
+                }),
+              ),
+          ),
+          workflowUrl: Schema.optionalKey(Schema.Array(Schema.String)),
+          workflowRunId: Schema.optionalKey(Schema.String),
+          workflowCreatedAt: Schema.optionalKey(
+            Schema.Union([
+              Schema.BigInt,
+              Schema.Number.check(Schema.isInt()),
+              Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+            ])
+              .pipe(
+                Schema.decodeTo(
+                  Schema.BigInt,
+                  SchemaTransformation.transform({
+                    decode: (input) => BigInt(input),
+                    encode: (output) => output,
+                  }),
+                ),
+              )
+              .check(
+                Schema.isBetweenBigInt({
+                  minimum: -9223372036854775808n,
+                  maximum: 9223372036854775807n,
+                }),
+              ),
+          ),
+          label: Schema.optionalKey(Schema.Array(Schema.String)),
+          failureFunctionState: Schema.optionalKey(Schema.Array(Schema.String)),
+          callerIp: Schema.optionalKey(Schema.Array(Schema.String)),
+          flowControlKey: Schema.optionalKey(Schema.Array(Schema.String)),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(DLQBulkActionCreatedSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteV2WorkflowsDlqMulti: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          dlqIds: Schema.optionalKey(Schema.Array(Schema.String).check(Schema.isMinLength(1))),
+        }),
+      ),
+    )
+    .output(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          deleted: Schema.Union([
+            Schema.BigInt,
+            Schema.Number.check(Schema.isInt()),
+            Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+          ])
+            .pipe(
+              Schema.decodeTo(
+                Schema.BigInt,
+                SchemaTransformation.transform({
+                  decode: (input) => BigInt(input),
+                  encode: (output) => output,
+                }),
+              ),
+            )
+            .check(
+              Schema.isBetweenBigInt({
+                minimum: -9223372036854775808n,
+                maximum: 9223372036854775807n,
+              }),
+            )
+            .annotate({ description: 'Number of DLQ entries deleted.' }),
         }),
       ),
     )
@@ -530,6 +817,18 @@ export const v2Router = t.router({
     }),
   deleteV2WorkflowsDlqDlqId: t.procedure
     .input(Schema.toStandardSchemaV1(Schema.Struct({ dlqId: Schema.String })))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postV2WorkflowsDlqResumeMulti: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          dlqIds: Schema.optionalKey(Schema.Array(Schema.String).check(Schema.isMinLength(1))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(DLQMultipleWorkflowResponseSchema))
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -580,7 +879,6 @@ export const v2Router = t.router({
     .input(
       Schema.toStandardSchemaV1(
         Schema.Struct({
-          dlqIds: Schema.optionalKey(Schema.Array(Schema.String)),
           cursor: Schema.optionalKey(Schema.String),
           count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
           fromDate: Schema.optionalKey(
@@ -711,6 +1009,18 @@ export const v2Router = t.router({
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
+  postV2WorkflowsDlqRestartMulti: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          dlqIds: Schema.optionalKey(Schema.Array(Schema.String).check(Schema.isMinLength(1))),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(DLQMultipleWorkflowResponseSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
   postV2WorkflowsDlqRestartDlqId: t.procedure
     .input(Schema.toStandardSchemaV1(Schema.Struct({ dlqId: Schema.String })))
     .output(
@@ -758,7 +1068,6 @@ export const v2Router = t.router({
     .input(
       Schema.toStandardSchemaV1(
         Schema.Struct({
-          dlqIds: Schema.optionalKey(Schema.Array(Schema.String)),
           cursor: Schema.optionalKey(Schema.String),
           count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
           fromDate: Schema.optionalKey(

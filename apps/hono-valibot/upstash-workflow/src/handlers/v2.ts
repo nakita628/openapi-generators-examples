@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { sValidator } from '@hono/standard-validator'
 import * as v from 'valibot'
+import { DLQMultipleIdsRequestSchema } from '../components'
 
 export const v2Handler = new Hono()
   .post(
@@ -90,6 +91,7 @@ export const v2Handler = new Hono()
         workflowRunIds: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -97,23 +99,31 @@ export const v2Handler = new Hono()
         workflowUrl: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
         ),
-        workflowUrlExactMatch: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        workflowUrlExactMatch: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
         fromDate: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-            v.metadata({ type: 'number' }),
+            v.metadata({ type: 'number', format: 'date-time' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -123,7 +133,7 @@ export const v2Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-            v.metadata({ type: 'number' }),
+            v.metadata({ type: 'number', format: 'date-time' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -132,6 +142,7 @@ export const v2Handler = new Hono()
         callerIp: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -139,6 +150,7 @@ export const v2Handler = new Hono()
         flowControlKey: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -146,6 +158,7 @@ export const v2Handler = new Hono()
         label: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -153,6 +166,7 @@ export const v2Handler = new Hono()
         host: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -160,17 +174,25 @@ export const v2Handler = new Hono()
         path: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
         ),
-        async: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        async: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
         count: v.optional(
           v.pipe(
@@ -234,10 +256,14 @@ export const v2Handler = new Hono()
         workflowCreatedAt: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         workflowRuns: v.optional(v.string()),
@@ -245,19 +271,27 @@ export const v2Handler = new Hono()
         fromDate: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         toDate: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         count: v.pipe(
@@ -292,6 +326,7 @@ export const v2Handler = new Hono()
         label: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -326,24 +361,33 @@ export const v2Handler = new Hono()
         fromDate: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         toDate: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         workflowUrl: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -352,15 +396,20 @@ export const v2Handler = new Hono()
         workflowCreatedAt: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         label: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -368,6 +417,7 @@ export const v2Handler = new Hono()
         failureFunctionState: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -375,6 +425,7 @@ export const v2Handler = new Hono()
         callerIp: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -382,6 +433,7 @@ export const v2Handler = new Hono()
         flowControlKey: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -396,11 +448,6 @@ export const v2Handler = new Hono()
       'query',
       v.partial(
         v.object({
-          dlqIds: v.pipe(
-            v.unknown(),
-            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
-            v.array(v.string()),
-          ),
           cursor: v.string(),
           count: v.pipe(
             v.string(),
@@ -412,48 +459,65 @@ export const v2Handler = new Hono()
           ),
           fromDate: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           toDate: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           workflowUrl: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           workflowRunId: v.string(),
           workflowCreatedAt: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           label: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           failureFunctionState: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           callerIp: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           flowControlKey: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -462,10 +526,336 @@ export const v2Handler = new Hono()
     ),
     (c) => { throw new Error('Not implemented') },
   )
+  .delete(
+    '/v2/workflows/dlq/bulk',
+    sValidator(
+      'query',
+      v.partial(
+        v.object({
+          fromDate: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          toDate: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          workflowUrl: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          workflowRunId: v.string(),
+          workflowCreatedAt: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          label: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          failureFunctionState: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          callerIp: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          flowControlKey: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/resume/bulk',
+    sValidator(
+      'query',
+      v.partial(
+        v.object({
+          fromDate: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          toDate: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          workflowUrl: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          workflowRunId: v.string(),
+          workflowCreatedAt: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          label: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          failureFunctionState: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          callerIp: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          flowControlKey: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+        }),
+      ),
+    ),
+    sValidator(
+      'header',
+      v.partial(
+        v.object({
+          'upstash-retries': v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+          ),
+          'upstash-delay': v.string(),
+          'upstash-retry-delay': v.string(),
+          'upstash-flow-control-key': v.string(),
+          'upstash-flow-control-value': v.string(),
+          'upstash-label': v.string(),
+          'upstash-failure-callback': v.string(),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/restart/bulk',
+    sValidator(
+      'query',
+      v.partial(
+        v.object({
+          fromDate: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          toDate: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          workflowUrl: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          workflowRunId: v.string(),
+          workflowCreatedAt: v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          ),
+          label: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          failureFunctionState: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          callerIp: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+          flowControlKey: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+        }),
+      ),
+    ),
+    sValidator(
+      'header',
+      v.partial(
+        v.object({
+          'upstash-retries': v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+          ),
+          'upstash-delay': v.string(),
+          'upstash-retry-delay': v.string(),
+          'upstash-flow-control-key': v.string(),
+          'upstash-flow-control-value': v.string(),
+          'upstash-label': v.string(),
+          'upstash-failure-callback': v.string(),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/v2/workflows/dlq/multi',
+    sValidator(
+      'query',
+      v.partial(
+        v.object({
+          dlqIds: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', minItems: 1, items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+            v.minLength(1),
+          ),
+        }),
+      ),
+    ),
+    sValidator('json', DLQMultipleIdsRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
   .get('/v2/workflows/dlq/:dlqId', sValidator('param', v.object({ dlqId: v.string() })), (c) => { throw new Error('Not implemented') })
   .delete(
     '/v2/workflows/dlq/:dlqId',
     sValidator('param', v.object({ dlqId: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/resume/multi',
+    sValidator(
+      'query',
+      v.partial(
+        v.object({
+          dlqIds: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', minItems: 1, items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+            v.minLength(1),
+          ),
+        }),
+      ),
+    ),
+    sValidator(
+      'header',
+      v.partial(
+        v.object({
+          'upstash-retries': v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+          ),
+          'upstash-delay': v.string(),
+          'upstash-retry-delay': v.string(),
+          'upstash-flow-control-key': v.string(),
+          'upstash-flow-control-value': v.string(),
+          'upstash-label': v.string(),
+          'upstash-failure-callback': v.string(),
+        }),
+      ),
+    ),
+    sValidator('json', DLQMultipleIdsRequestSchema),
     (c) => { throw new Error('Not implemented') },
   )
   .post(
@@ -500,11 +890,6 @@ export const v2Handler = new Hono()
       'query',
       v.partial(
         v.object({
-          dlqIds: v.pipe(
-            v.unknown(),
-            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
-            v.array(v.string()),
-          ),
           cursor: v.string(),
           count: v.pipe(
             v.string(),
@@ -516,48 +901,65 @@ export const v2Handler = new Hono()
           ),
           fromDate: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           toDate: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           workflowUrl: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           workflowRunId: v.string(),
           workflowCreatedAt: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           label: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           failureFunctionState: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           callerIp: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           flowControlKey: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -585,6 +987,46 @@ export const v2Handler = new Hono()
         }),
       ),
     ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/restart/multi',
+    sValidator(
+      'query',
+      v.partial(
+        v.object({
+          dlqIds: v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'array', minItems: 1, items: { type: 'string' } }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+            v.minLength(1),
+          ),
+        }),
+      ),
+    ),
+    sValidator(
+      'header',
+      v.partial(
+        v.object({
+          'upstash-retries': v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+          ),
+          'upstash-delay': v.string(),
+          'upstash-retry-delay': v.string(),
+          'upstash-flow-control-key': v.string(),
+          'upstash-flow-control-value': v.string(),
+          'upstash-label': v.string(),
+          'upstash-failure-callback': v.string(),
+        }),
+      ),
+    ),
+    sValidator('json', DLQMultipleIdsRequestSchema),
     (c) => { throw new Error('Not implemented') },
   )
   .post(
@@ -619,11 +1061,6 @@ export const v2Handler = new Hono()
       'query',
       v.partial(
         v.object({
-          dlqIds: v.pipe(
-            v.unknown(),
-            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
-            v.array(v.string()),
-          ),
           cursor: v.string(),
           count: v.pipe(
             v.string(),
@@ -635,48 +1072,65 @@ export const v2Handler = new Hono()
           ),
           fromDate: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           toDate: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           workflowUrl: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           workflowRunId: v.string(),
           workflowCreatedAt: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           label: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           failureFunctionState: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           callerIp: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
           flowControlKey: v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -774,21 +1228,35 @@ export const v2Handler = new Hono()
     sValidator(
       'query',
       v.object({
-        parallelism: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        parallelism: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
-        rate: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        rate: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
       }),
     ),

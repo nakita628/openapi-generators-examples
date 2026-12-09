@@ -684,6 +684,284 @@ export function createDeleteV2WorkflowsDlq<
   }, queryClient)
 }
 
+export function getDeleteV2WorkflowsDlqBulkMutationKey() {
+  return ['v2', '/v2/workflows/dlq/bulk', 'DELETE'] as const
+}
+
+export function getDeleteV2WorkflowsDlqBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.v2.workflows.dlq.bulk.delete>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.v2.workflows.dlq.bulk.delete>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.v2.workflows.dlq.bulk.delete>[0]
+      options?: Parameters<typeof client.v2.workflows.dlq.bulk.delete>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteV2WorkflowsDlqBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.v2.workflows.dlq.bulk.delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createDeleteV2WorkflowsDlqBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.v2.workflows.dlq.bulk.delete>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      ReturnType<
+        CreateMutationOptions<
+          Extract<
+            Awaited<ReturnType<typeof client.v2.workflows.dlq.bulk.delete>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<typeof client.v2.workflows.dlq.bulk.delete>[0]
+            options?: Parameters<typeof client.v2.workflows.dlq.bulk.delete>[1]
+          },
+          TOnMutateResult
+        >
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteV2WorkflowsDlqBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getPostV2WorkflowsDlqResumeBulkMutationKey() {
+  return ['v2', '/v2/workflows/dlq/resume/bulk', 'POST'] as const
+}
+
+export function getPostV2WorkflowsDlqResumeBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.v2.workflows.dlq.resume.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.v2.workflows.dlq.resume.bulk.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.v2.workflows.dlq.resume.bulk.post>[0]
+      options?: Parameters<typeof client.v2.workflows.dlq.resume.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2WorkflowsDlqResumeBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.v2.workflows.dlq.resume.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createPostV2WorkflowsDlqResumeBulk<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.v2.workflows.dlq.resume.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      ReturnType<
+        CreateMutationOptions<
+          Extract<
+            Awaited<ReturnType<typeof client.v2.workflows.dlq.resume.bulk.post>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<typeof client.v2.workflows.dlq.resume.bulk.post>[0]
+            options?: Parameters<typeof client.v2.workflows.dlq.resume.bulk.post>[1]
+          },
+          TOnMutateResult
+        >
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostV2WorkflowsDlqResumeBulkMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getPostV2WorkflowsDlqRestartBulkMutationKey() {
+  return ['v2', '/v2/workflows/dlq/restart/bulk', 'POST'] as const
+}
+
+export function getPostV2WorkflowsDlqRestartBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.v2.workflows.dlq.restart.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.v2.workflows.dlq.restart.bulk.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.v2.workflows.dlq.restart.bulk.post>[0]
+      options?: Parameters<typeof client.v2.workflows.dlq.restart.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2WorkflowsDlqRestartBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.v2.workflows.dlq.restart.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createPostV2WorkflowsDlqRestartBulk<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.v2.workflows.dlq.restart.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      ReturnType<
+        CreateMutationOptions<
+          Extract<
+            Awaited<ReturnType<typeof client.v2.workflows.dlq.restart.bulk.post>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<typeof client.v2.workflows.dlq.restart.bulk.post>[0]
+            options?: Parameters<typeof client.v2.workflows.dlq.restart.bulk.post>[1]
+          },
+          TOnMutateResult
+        >
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostV2WorkflowsDlqRestartBulkMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getDeleteV2WorkflowsDlqMultiMutationKey() {
+  return ['v2', '/v2/workflows/dlq/multi', 'DELETE'] as const
+}
+
+export function getDeleteV2WorkflowsDlqMultiMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.v2.workflows.dlq.multi.delete>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.v2.workflows.dlq.multi.delete>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.v2.workflows.dlq.multi.delete>[0]
+      options?: Parameters<typeof client.v2.workflows.dlq.multi.delete>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteV2WorkflowsDlqMultiMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.v2.workflows.dlq.multi.delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createDeleteV2WorkflowsDlqMulti<
+  TError = Exclude<Awaited<ReturnType<typeof client.v2.workflows.dlq.multi.delete>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      ReturnType<
+        CreateMutationOptions<
+          Extract<
+            Awaited<ReturnType<typeof client.v2.workflows.dlq.multi.delete>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<typeof client.v2.workflows.dlq.multi.delete>[0]
+            options?: Parameters<typeof client.v2.workflows.dlq.multi.delete>[1]
+          },
+          TOnMutateResult
+        >
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteV2WorkflowsDlqMultiMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
 export function getV2WorkflowsDlqDlqIdQueryKey(
   params: Parameters<typeof client.v2.workflows.dlq>[0],
 ) {
@@ -836,6 +1114,80 @@ export function createDeleteV2WorkflowsDlqDlqId<
   }, queryClient)
 }
 
+export function getPostV2WorkflowsDlqResumeMultiMutationKey() {
+  return ['v2', '/v2/workflows/dlq/resume/multi', 'POST'] as const
+}
+
+export function getPostV2WorkflowsDlqResumeMultiMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.v2.workflows.dlq.resume.multi.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.v2.workflows.dlq.resume.multi.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.v2.workflows.dlq.resume.multi.post>[0]
+      options?: Parameters<typeof client.v2.workflows.dlq.resume.multi.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2WorkflowsDlqResumeMultiMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.v2.workflows.dlq.resume.multi.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createPostV2WorkflowsDlqResumeMulti<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.v2.workflows.dlq.resume.multi.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      ReturnType<
+        CreateMutationOptions<
+          Extract<
+            Awaited<ReturnType<typeof client.v2.workflows.dlq.resume.multi.post>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<typeof client.v2.workflows.dlq.resume.multi.post>[0]
+            options?: Parameters<typeof client.v2.workflows.dlq.resume.multi.post>[1]
+          },
+          TOnMutateResult
+        >
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostV2WorkflowsDlqResumeMultiMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
 export function getPostV2WorkflowsDlqResumeDlqIdMutationKey() {
   return ['v2', '/v2/workflows/dlq/resume/{dlqId}', 'POST'] as const
 }
@@ -968,6 +1320,80 @@ export function createPostV2WorkflowsDlqResume<
   return createMutation(() => {
     const { mutation } = options?.() ?? {}
     const mutationDefaults = getPostV2WorkflowsDlqResumeMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getPostV2WorkflowsDlqRestartMultiMutationKey() {
+  return ['v2', '/v2/workflows/dlq/restart/multi', 'POST'] as const
+}
+
+export function getPostV2WorkflowsDlqRestartMultiMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.v2.workflows.dlq.restart.multi.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.v2.workflows.dlq.restart.multi.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.v2.workflows.dlq.restart.multi.post>[0]
+      options?: Parameters<typeof client.v2.workflows.dlq.restart.multi.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2WorkflowsDlqRestartMultiMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.v2.workflows.dlq.restart.multi.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createPostV2WorkflowsDlqRestartMulti<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.v2.workflows.dlq.restart.multi.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      ReturnType<
+        CreateMutationOptions<
+          Extract<
+            Awaited<ReturnType<typeof client.v2.workflows.dlq.restart.multi.post>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<typeof client.v2.workflows.dlq.restart.multi.post>[0]
+            options?: Parameters<typeof client.v2.workflows.dlq.restart.multi.post>[1]
+          },
+          TOnMutateResult
+        >
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostV2WorkflowsDlqRestartMultiMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
     return {
       ...mutation,
       ...mutationDefaults,

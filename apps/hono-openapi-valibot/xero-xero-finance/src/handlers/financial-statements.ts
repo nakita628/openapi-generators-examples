@@ -614,6 +614,13 @@ export const financialStatementsHandler = new Hono()
           contactIds: v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'string', format: 'uuid' },
+                examples: [
+                  ['00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000'],
+                ],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -634,8 +641,12 @@ export const financialStatementsHandler = new Hono()
           ),
           includeManualJournals: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           startDate: v.string(),
           endDate: v.string(),
@@ -730,6 +741,13 @@ export const financialStatementsHandler = new Hono()
           contactIds: v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                items: { type: 'string', format: 'uuid' },
+                examples: [
+                  ['00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000'],
+                ],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -750,8 +768,12 @@ export const financialStatementsHandler = new Hono()
           ),
           includeManualJournals: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           startDate: v.string(),
           endDate: v.string(),

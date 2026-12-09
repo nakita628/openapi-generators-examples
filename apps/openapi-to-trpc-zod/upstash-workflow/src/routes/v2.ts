@@ -2,6 +2,8 @@ import { initTRPC, TRPCError } from '@trpc/server'
 import * as z from 'zod'
 import {
   BulkActionSchema,
+  DLQBulkActionCreatedSchema,
+  DLQMultipleWorkflowResponseSchema,
   FlowControlKeySchema,
   NotifyResponseSchema,
   SigningKeysSchema,
@@ -248,7 +250,6 @@ export const v2Router = t.router({
   deleteV2WorkflowsDlq: t.procedure
     .input(
       z.object({
-        dlqIds: z.array(z.string()).exactOptional(),
         cursor: z.string().exactOptional(),
         count: z.int().exactOptional(),
         fromDate: z
@@ -284,11 +285,112 @@ export const v2Router = t.router({
           .exactOptional(),
         cursor: z
           .string()
-          .meta({
-            description:
-              'Pagination cursor for the next batch. Only present when using filters without DLQ IDs.',
-          })
+          .meta({ description: 'Pagination cursor for the next batch, when more results remain.' })
           .exactOptional(),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteV2WorkflowsDlqBulk: t.procedure
+    .input(
+      z.object({
+        fromDate: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .exactOptional(),
+        toDate: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .exactOptional(),
+        workflowUrl: z.array(z.string()).exactOptional(),
+        workflowRunId: z.string().exactOptional(),
+        workflowCreatedAt: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .exactOptional(),
+        label: z.array(z.string()).exactOptional(),
+        failureFunctionState: z.array(z.string()).exactOptional(),
+        callerIp: z.array(z.string()).exactOptional(),
+        flowControlKey: z.array(z.string()).exactOptional(),
+      }),
+    )
+    .output(DLQBulkActionCreatedSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postV2WorkflowsDlqResumeBulk: t.procedure
+    .input(
+      z.object({
+        fromDate: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .exactOptional(),
+        toDate: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .exactOptional(),
+        workflowUrl: z.array(z.string()).exactOptional(),
+        workflowRunId: z.string().exactOptional(),
+        workflowCreatedAt: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .exactOptional(),
+        label: z.array(z.string()).exactOptional(),
+        failureFunctionState: z.array(z.string()).exactOptional(),
+        callerIp: z.array(z.string()).exactOptional(),
+        flowControlKey: z.array(z.string()).exactOptional(),
+      }),
+    )
+    .output(DLQBulkActionCreatedSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postV2WorkflowsDlqRestartBulk: t.procedure
+    .input(
+      z.object({
+        fromDate: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .exactOptional(),
+        toDate: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .exactOptional(),
+        workflowUrl: z.array(z.string()).exactOptional(),
+        workflowRunId: z.string().exactOptional(),
+        workflowCreatedAt: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .exactOptional(),
+        label: z.array(z.string()).exactOptional(),
+        failureFunctionState: z.array(z.string()).exactOptional(),
+        callerIp: z.array(z.string()).exactOptional(),
+        flowControlKey: z.array(z.string()).exactOptional(),
+      }),
+    )
+    .output(DLQBulkActionCreatedSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteV2WorkflowsDlqMulti: t.procedure
+    .input(z.object({ dlqIds: z.array(z.string()).min(1).exactOptional() }))
+    .output(
+      z.object({
+        deleted: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({ description: 'Number of DLQ entries deleted.' }),
       }),
     )
     .mutation(() => {
@@ -303,6 +405,12 @@ export const v2Router = t.router({
   deleteV2WorkflowsDlqDlqId: t.procedure.input(z.object({ dlqId: z.string() })).mutation(() => {
     throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
   }),
+  postV2WorkflowsDlqResumeMulti: t.procedure
+    .input(z.object({ dlqIds: z.array(z.string()).min(1).exactOptional() }))
+    .output(DLQMultipleWorkflowResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
   postV2WorkflowsDlqResumeDlqId: t.procedure
     .input(z.object({ dlqId: z.string() }))
     .output(
@@ -331,7 +439,6 @@ export const v2Router = t.router({
   postV2WorkflowsDlqResume: t.procedure
     .input(
       z.object({
-        dlqIds: z.array(z.string()).exactOptional(),
         cursor: z.string().exactOptional(),
         count: z.int().exactOptional(),
         fromDate: z
@@ -394,6 +501,12 @@ export const v2Router = t.router({
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
+  postV2WorkflowsDlqRestartMulti: t.procedure
+    .input(z.object({ dlqIds: z.array(z.string()).min(1).exactOptional() }))
+    .output(DLQMultipleWorkflowResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
   postV2WorkflowsDlqRestartDlqId: t.procedure
     .input(z.object({ dlqId: z.string() }))
     .output(
@@ -422,7 +535,6 @@ export const v2Router = t.router({
   postV2WorkflowsDlqRestart: t.procedure
     .input(
       z.object({
-        dlqIds: z.array(z.string()).exactOptional(),
         cursor: z.string().exactOptional(),
         count: z.int().exactOptional(),
         fromDate: z

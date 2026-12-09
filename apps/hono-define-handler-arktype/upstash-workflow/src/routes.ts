@@ -5,6 +5,48 @@ export const ErrorSchema = type({ error: type('string').describe('Error message'
 
 export type Error = typeof ErrorSchema.infer
 
+export const DLQBulkActionCreatedSchema = type({
+  actionId: type('string').describe("ID used to check the background action's progress."),
+  total: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('Number of failed workflow runs matching the filters when the action was created.'),
+})
+
+export type DLQBulkActionCreated = typeof DLQBulkActionCreatedSchema.infer
+
+export const DLQMultipleIdsRequestSchema = type({
+  dlqIds: type('string[]').and(type('unknown[] >= 1')).describe('DLQ IDs to process.'),
+})
+
+export type DLQMultipleIdsRequest = typeof DLQMultipleIdsRequestSchema.infer
+
+export const DLQMultipleWorkflowResponseSchema = type({
+  workflowRuns: type(
+    type({
+      workflowRunId: type('string').describe('ID of the new workflow run.'),
+      workflowCreatedAt: type('bigint | number.integer')
+        .or(/^-?\d+$/)
+        .pipe((data) => BigInt(data))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        )
+        .describe('Creation time of the new run in Unix milliseconds.'),
+      'deduplicated?': type('boolean').describe('Whether the workflow run was deduplicated.'),
+    }),
+  )
+    .array()
+    .describe('Results for the Workflow DLQ entries in the supplied ID list, in request order.'),
+})
+
+export type DLQMultipleWorkflowResponse = typeof DLQMultipleWorkflowResponseSchema.infer
+
 export const FlowControlKeySchema = type({
   'flowControlKey?': type('string').describe('The flow control key name'),
   'waitlistSize?': type('number.integer').describe(
@@ -347,7 +389,9 @@ export type WorkflowRun = typeof WorkflowRunSchema.infer
 
 export const BulkActionSchema = type({
   'actionId?': type('string').describe('The ID of the bulk action.'),
-  'kind?': type("'cancel'").describe('The kind of the bulk action.'),
+  'kind?': type("'cancel' | 'dlq_delete' | 'dlq_resume' | 'dlq_restart'").describe(
+    'The kind of the bulk action.',
+  ),
   'state?': type("'IN_PROGRESS' | 'FINISHED'").describe(
     'The state of the bulk action.\n\n|Value\t|Description|\n|-------|------------|\n| IN_PROGRESS\t|The bulk action is running in the background.|\n| FINISHED\t|The bulk action has finished.|\n',
   ),
@@ -359,7 +403,7 @@ export const BulkActionSchema = type({
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
     )
     .describe(
-      'The number of in-progress workflow runs that matched the filter when the bulk action was created.',
+      'The number of workflow runs that matched the filter when the bulk action was created.',
     ),
   'processed?': type('bigint | number.integer')
     .or(/^-?\d+$/)
@@ -388,11 +432,60 @@ export const BulkActionSchema = type({
       'The completion time of the bulk action, in milliseconds (Unix timestamp). Only present once the bulk action has finished.',
     ),
   'filter?': type({ '[string]': 'string[]' }).describe(
-    'The filter the bulk action was created with. Keys are the filter parameter names of the bulk cancel request, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n',
+    "The filter the bulk action was created with. Keys are the request's filter parameter names, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n",
   ),
 })
 
 export type BulkAction = typeof BulkActionSchema.infer
+
+export const DLQMultipleIdsQueryParamsSchema = type('unknown').pipe(
+  (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+  type('string[]').and(type('unknown[] >= 1')),
+)
+export const DLQOverrideRetriesParamsSchema = type('string').pipe((data, ctx) => {
+  const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+  return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+})
+export const DLQOverrideDelayParamsSchema = type('string')
+export const DLQOverrideRetryDelayParamsSchema = type('string')
+export const DLQOverrideFlowControlKeyParamsSchema = type('string')
+export const DLQOverrideFlowControlValueParamsSchema = type('string')
+export const DLQOverrideLabelParamsSchema = type('string')
+export const DLQOverrideFailureCallbackParamsSchema = type('string')
+export const DLQFromDateFilterParamsSchema = type('string')
+  .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+  .narrow(
+    (data, ctx) =>
+      (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+  )
+export const DLQToDateFilterParamsSchema = type('string')
+  .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+  .narrow(
+    (data, ctx) =>
+      (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+  )
+export const DLQWorkflowUrlFilterParamsSchema = type('unknown')
+  .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+  .to('string[]')
+export const DLQWorkflowRunIdFilterParamsSchema = type('string')
+export const DLQWorkflowCreatedAtFilterParamsSchema = type('string')
+  .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+  .narrow(
+    (data, ctx) =>
+      (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+  )
+export const DLQLabelFilterParamsSchema = type('unknown')
+  .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+  .to('string[]')
+export const DLQFailureFunctionStateFilterParamsSchema = type('unknown')
+  .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+  .to('string[]')
+export const DLQCallerIpFilterParamsSchema = type('unknown')
+  .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+  .to('string[]')
+export const DLQFlowControlKeyFilterParamsSchema = type('unknown')
+  .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+  .to('string[]')
 
 export const BearerAuthSecurityScheme = {
   type: 'http',
@@ -694,9 +787,6 @@ export const getV2WorkflowsDlqHandler = defineHandler({
 export const deleteV2WorkflowsDlqHandler = defineHandler({
   query: {
     '~standard': type({
-      'dlqIds?': type('unknown')
-        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-        .to('string[]'),
       'cursor?': 'string',
       'count?': type('string').pipe((data, ctx) => {
         const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
@@ -753,8 +843,196 @@ export const deleteV2WorkflowsDlqHandler = defineHandler({
         )
         .describe('The number of workflow runs that were deleted.'),
       'cursor?': type('string').describe(
-        'Pagination cursor for the next batch. Only present when using filters without DLQ IDs.',
+        'Pagination cursor for the next batch, when more results remain.',
       ),
+    })['~standard'],
+  },
+})
+
+export const deleteV2WorkflowsDlqBulkHandler = defineHandler({
+  query: {
+    '~standard': type({
+      'fromDate?': type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      'toDate?': type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      'workflowUrl?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+      'workflowRunId?': 'string',
+      'workflowCreatedAt?': type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      'label?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+      'failureFunctionState?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+      'callerIp?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+      'flowControlKey?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+    })['~standard'],
+  },
+  response: { '~standard': DLQBulkActionCreatedSchema['~standard'] },
+})
+
+export const postV2WorkflowsDlqResumeBulkHandler = defineHandler({
+  query: {
+    '~standard': type({
+      'fromDate?': type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      'toDate?': type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      'workflowUrl?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+      'workflowRunId?': 'string',
+      'workflowCreatedAt?': type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      'label?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+      'failureFunctionState?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+      'callerIp?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+      'flowControlKey?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+    })['~standard'],
+  },
+  header: {
+    '~standard': type({
+      'upstash-retries?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'upstash-delay?': 'string',
+      'upstash-retry-delay?': 'string',
+      'upstash-flow-control-key?': 'string',
+      'upstash-flow-control-value?': 'string',
+      'upstash-label?': 'string',
+      'upstash-failure-callback?': 'string',
+    })['~standard'],
+  },
+  response: { '~standard': DLQBulkActionCreatedSchema['~standard'] },
+})
+
+export const postV2WorkflowsDlqRestartBulkHandler = defineHandler({
+  query: {
+    '~standard': type({
+      'fromDate?': type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      'toDate?': type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      'workflowUrl?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+      'workflowRunId?': 'string',
+      'workflowCreatedAt?': type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      'label?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+      'failureFunctionState?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+      'callerIp?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+      'flowControlKey?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+    })['~standard'],
+  },
+  header: {
+    '~standard': type({
+      'upstash-retries?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'upstash-delay?': 'string',
+      'upstash-retry-delay?': 'string',
+      'upstash-flow-control-key?': 'string',
+      'upstash-flow-control-value?': 'string',
+      'upstash-label?': 'string',
+      'upstash-failure-callback?': 'string',
+    })['~standard'],
+  },
+  response: { '~standard': DLQBulkActionCreatedSchema['~standard'] },
+})
+
+export const deleteV2WorkflowsDlqMultiHandler = defineHandler({
+  query: {
+    '~standard': type({
+      'dlqIds?': type('unknown').pipe(
+        (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+        type('string[]').and(type('unknown[] >= 1')),
+      ),
+    })['~standard'],
+  },
+  json: { '~standard': DLQMultipleIdsRequestSchema['~standard'] },
+  response: {
+    '~standard': type({
+      deleted: type('bigint | number.integer')
+        .or(/^-?\d+$/)
+        .pipe((data) => BigInt(data))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        )
+        .describe('Number of DLQ entries deleted.'),
     })['~standard'],
   },
 })
@@ -766,6 +1044,33 @@ export const getV2WorkflowsDlqDlqIdHandler = defineHandler({
 
 export const deleteV2WorkflowsDlqDlqIdHandler = defineHandler({
   param: { '~standard': type({ dlqId: 'string' })['~standard'] },
+})
+
+export const postV2WorkflowsDlqResumeMultiHandler = defineHandler({
+  query: {
+    '~standard': type({
+      'dlqIds?': type('unknown').pipe(
+        (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+        type('string[]').and(type('unknown[] >= 1')),
+      ),
+    })['~standard'],
+  },
+  header: {
+    '~standard': type({
+      'upstash-retries?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'upstash-delay?': 'string',
+      'upstash-retry-delay?': 'string',
+      'upstash-flow-control-key?': 'string',
+      'upstash-flow-control-value?': 'string',
+      'upstash-label?': 'string',
+      'upstash-failure-callback?': 'string',
+    })['~standard'],
+  },
+  json: { '~standard': DLQMultipleIdsRequestSchema['~standard'] },
+  response: { '~standard': DLQMultipleWorkflowResponseSchema['~standard'] },
 })
 
 export const postV2WorkflowsDlqResumeDlqIdHandler = defineHandler({
@@ -807,9 +1112,6 @@ export const postV2WorkflowsDlqResumeDlqIdHandler = defineHandler({
 export const postV2WorkflowsDlqResumeHandler = defineHandler({
   query: {
     '~standard': type({
-      'dlqIds?': type('unknown')
-        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-        .to('string[]'),
       'cursor?': 'string',
       'count?': type('string').pipe((data, ctx) => {
         const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
@@ -897,6 +1199,33 @@ export const postV2WorkflowsDlqResumeHandler = defineHandler({
   },
 })
 
+export const postV2WorkflowsDlqRestartMultiHandler = defineHandler({
+  query: {
+    '~standard': type({
+      'dlqIds?': type('unknown').pipe(
+        (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+        type('string[]').and(type('unknown[] >= 1')),
+      ),
+    })['~standard'],
+  },
+  header: {
+    '~standard': type({
+      'upstash-retries?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'upstash-delay?': 'string',
+      'upstash-retry-delay?': 'string',
+      'upstash-flow-control-key?': 'string',
+      'upstash-flow-control-value?': 'string',
+      'upstash-label?': 'string',
+      'upstash-failure-callback?': 'string',
+    })['~standard'],
+  },
+  json: { '~standard': DLQMultipleIdsRequestSchema['~standard'] },
+  response: { '~standard': DLQMultipleWorkflowResponseSchema['~standard'] },
+})
+
 export const postV2WorkflowsDlqRestartDlqIdHandler = defineHandler({
   param: { '~standard': type({ dlqId: 'string' })['~standard'] },
   header: {
@@ -936,9 +1265,6 @@ export const postV2WorkflowsDlqRestartDlqIdHandler = defineHandler({
 export const postV2WorkflowsDlqRestartHandler = defineHandler({
   query: {
     '~standard': type({
-      'dlqIds?': type('unknown')
-        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-        .to('string[]'),
       'cursor?': 'string',
       'count?': type('string').pipe((data, ctx) => {
         const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN

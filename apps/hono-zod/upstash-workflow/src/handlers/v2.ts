@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { sValidator } from '@hono/standard-validator'
 import * as z from 'zod'
+import { DLQMultipleIdsRequestSchema } from '../components'
 
 export const v2Handler = new Hono()
   .post(
@@ -277,12 +278,6 @@ export const v2Handler = new Hono()
     sValidator(
       'query',
       z.object({
-        dlqIds: z
-          .preprocess(
-            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
-            z.array(z.string()),
-          )
-          .exactOptional(),
         cursor: z.string().exactOptional(),
         count: z
           .preprocess(
@@ -329,10 +324,225 @@ export const v2Handler = new Hono()
     ),
     (c) => { throw new Error('Not implemented') },
   )
+  .delete(
+    '/v2/workflows/dlq/bulk',
+    sValidator(
+      'query',
+      z.object({
+        fromDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        toDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        workflowUrl: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        workflowRunId: z.string().exactOptional(),
+        workflowCreatedAt: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        label: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        failureFunctionState: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        callerIp: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        flowControlKey: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/resume/bulk',
+    sValidator(
+      'query',
+      z.object({
+        fromDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        toDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        workflowUrl: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        workflowRunId: z.string().exactOptional(),
+        workflowCreatedAt: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        label: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        failureFunctionState: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        callerIp: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        flowControlKey: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+      }),
+    ),
+    sValidator(
+      'header',
+      z.object({
+        'upstash-retries': z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        'upstash-delay': z.string().exactOptional(),
+        'upstash-retry-delay': z.string().exactOptional(),
+        'upstash-flow-control-key': z.string().exactOptional(),
+        'upstash-flow-control-value': z.string().exactOptional(),
+        'upstash-label': z.string().exactOptional(),
+        'upstash-failure-callback': z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/restart/bulk',
+    sValidator(
+      'query',
+      z.object({
+        fromDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        toDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        workflowUrl: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        workflowRunId: z.string().exactOptional(),
+        workflowCreatedAt: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        label: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        failureFunctionState: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        callerIp: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        flowControlKey: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+      }),
+    ),
+    sValidator(
+      'header',
+      z.object({
+        'upstash-retries': z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        'upstash-delay': z.string().exactOptional(),
+        'upstash-retry-delay': z.string().exactOptional(),
+        'upstash-flow-control-key': z.string().exactOptional(),
+        'upstash-flow-control-value': z.string().exactOptional(),
+        'upstash-label': z.string().exactOptional(),
+        'upstash-failure-callback': z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/v2/workflows/dlq/multi',
+    sValidator(
+      'query',
+      z.object({
+        dlqIds: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()).min(1),
+          )
+          .exactOptional(),
+      }),
+    ),
+    sValidator('json', DLQMultipleIdsRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
   .get('/v2/workflows/dlq/:dlqId', sValidator('param', z.object({ dlqId: z.string() })), (c) => { throw new Error('Not implemented') })
   .delete(
     '/v2/workflows/dlq/:dlqId',
     sValidator('param', z.object({ dlqId: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/resume/multi',
+    sValidator(
+      'query',
+      z.object({
+        dlqIds: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()).min(1),
+          )
+          .exactOptional(),
+      }),
+    ),
+    sValidator(
+      'header',
+      z.object({
+        'upstash-retries': z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        'upstash-delay': z.string().exactOptional(),
+        'upstash-retry-delay': z.string().exactOptional(),
+        'upstash-flow-control-key': z.string().exactOptional(),
+        'upstash-flow-control-value': z.string().exactOptional(),
+        'upstash-label': z.string().exactOptional(),
+        'upstash-failure-callback': z.string().exactOptional(),
+      }),
+    ),
+    sValidator('json', DLQMultipleIdsRequestSchema),
     (c) => { throw new Error('Not implemented') },
   )
   .post(
@@ -363,12 +573,6 @@ export const v2Handler = new Hono()
     sValidator(
       'query',
       z.object({
-        dlqIds: z
-          .preprocess(
-            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
-            z.array(z.string()),
-          )
-          .exactOptional(),
         cursor: z.string().exactOptional(),
         count: z
           .preprocess(
@@ -434,6 +638,40 @@ export const v2Handler = new Hono()
     (c) => { throw new Error('Not implemented') },
   )
   .post(
+    '/v2/workflows/dlq/restart/multi',
+    sValidator(
+      'query',
+      z.object({
+        dlqIds: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()).min(1),
+          )
+          .exactOptional(),
+      }),
+    ),
+    sValidator(
+      'header',
+      z.object({
+        'upstash-retries': z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        'upstash-delay': z.string().exactOptional(),
+        'upstash-retry-delay': z.string().exactOptional(),
+        'upstash-flow-control-key': z.string().exactOptional(),
+        'upstash-flow-control-value': z.string().exactOptional(),
+        'upstash-label': z.string().exactOptional(),
+        'upstash-failure-callback': z.string().exactOptional(),
+      }),
+    ),
+    sValidator('json', DLQMultipleIdsRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
     '/v2/workflows/dlq/restart/:dlqId',
     sValidator('param', z.object({ dlqId: z.string() })),
     sValidator(
@@ -461,12 +699,6 @@ export const v2Handler = new Hono()
     sValidator(
       'query',
       z.object({
-        dlqIds: z
-          .preprocess(
-            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
-            z.array(z.string()),
-          )
-          .exactOptional(),
         cursor: z.string().exactOptional(),
         count: z
           .preprocess(

@@ -16,6 +16,8 @@ export const AssociationSpecSchema = Type.Object(
       },
     ),
     associationTypeId: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'An integer representing the unique identifier for the type of association.',
       examples: [null],
     }),
@@ -158,6 +160,8 @@ export const CollectionResponseWithTotalExternalLinkMetadataSchema = Type.Object
       examples: [null],
     }),
     total: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'The total number of external link metadata entries available. This is an integer value.',
       examples: [null],
@@ -468,13 +472,23 @@ export const ExternalBrandingMetadataSchema = Type.Object(
       examples: [null],
     }),
     logoHeight: Type.Optional(
-      Type.Integer({ description: 'The height of the company logo in pixels.', examples: [null] }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'The height of the company logo in pixels.',
+        examples: [null],
+      }),
     ),
     logoUrl: Type.Optional(
       Type.String({ description: 'The URL of the company logo image.', examples: [null] }),
     ),
     logoWidth: Type.Optional(
-      Type.Integer({ description: 'The width of the company logo in pixels.', examples: [null] }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'The width of the company logo in pixels.',
+        examples: [null],
+      }),
     ),
     primaryColor: Type.Optional(
       Type.String({
@@ -568,6 +582,8 @@ export const ExternalOptionSchema = Type.Object(
       examples: [null],
     }),
     displayOrder: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'An integer indicating the order in which the option should be displayed relative to other options.',
       examples: [null],
@@ -645,6 +661,8 @@ export const ExternalGuestSettingsSchema = Type.Object(
       examples: [null],
     }),
     maxGuestCount: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'An integer specifying the maximum number of guests that can be added to the meeting.',
       examples: [null],
@@ -881,6 +899,8 @@ export const ExternalMeetingsLinkSettingsSchema = Type.Object(
       },
     ),
     weeksToAdvertise: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'An integer representing the number of weeks to advertise the meeting link.',
       examples: [null],
     }),
@@ -1072,6 +1092,8 @@ export type ExternalCalendarMeetingEventCreateProperties = Static<
 export const ExternalReminderSchema = Type.Object(
   {
     numberOfTimeUnits: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'The number of time units before the meeting when the reminder should be sent. This is an integer value.',
       examples: [null],
@@ -1623,8 +1645,6 @@ export const Oauth2SecurityScheme = {
         'crm.objects.tickets.write': '',
         'crm.schemas.meetings.write': '',
         'scheduler.meetings.meeting-link.read': '',
-        'tickets.highly_sensitive.v2': '',
-        'tickets.sensitive.v2': '',
       },
     },
   },
@@ -1710,8 +1730,6 @@ export const Oauth2SecurityScheme = {
       user: ['public', 'private'],
       developer: false,
     },
-    'tickets.highly_sensitive.v2': { portal: ['private'], developer: false },
-    'tickets.sensitive.v2': { portal: ['private'], developer: false },
   },
 }
 

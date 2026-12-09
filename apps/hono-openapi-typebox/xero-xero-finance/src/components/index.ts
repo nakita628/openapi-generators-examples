@@ -50,7 +50,7 @@ export const ProblemSchema = Type.Object(
   {
     type: Type.Optional(ProblemTypeSchema),
     title: Type.Optional(Type.String()),
-    status: Type.Optional(Type.Integer()),
+    status: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
     detail: Type.Optional(Type.String()),
   },
   { ref: 'Problem', additionalProperties: false },
@@ -154,6 +154,8 @@ export const StatementLinesResponseSchema = Type.Object(
     ),
     unreconciledLines: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'Count of all statement lines where the reconciled flag is set to FALSE.',
       }),
     ),
@@ -224,6 +226,8 @@ export const StatementLinesResponseSchema = Type.Object(
     ),
     reconciledLines: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'Count of all statement lines where the reconciled flag is set to TRUE',
       }),
     ),
@@ -754,7 +758,11 @@ export const ContactTotalOtherSchema = Type.Object(
       Type.Number({ description: 'Total credited value for the contact.' }),
     ),
     transactionCount: Type.Optional(
-      Type.Integer({ description: 'Number of transactions for the contact.' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'Number of transactions for the contact.',
+      }),
     ),
   },
   { ref: 'ContactTotalOther', additionalProperties: false },

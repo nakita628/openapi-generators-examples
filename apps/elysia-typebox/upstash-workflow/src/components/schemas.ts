@@ -2,6 +2,44 @@ import { t } from 'elysia'
 
 export const ErrorSchema = t.Object({ error: t.String({ description: 'Error message' }) })
 
+export const DLQBulkActionCreatedSchema = t.Object(
+  {
+    actionId: t.String({ description: "ID used to check the background action's progress." }),
+    total: t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      description:
+        'Number of failed workflow runs matching the filters when the action was created.',
+    }),
+  },
+  { example: { actionId: 'action_...', total: 42 } },
+)
+
+export const DLQMultipleIdsRequestSchema = t.Object(
+  { dlqIds: t.Array(t.String(), { minItems: 1, description: 'DLQ IDs to process.' }) },
+  { example: { dlqIds: ['dlq_id_1', 'dlq_id_2'] } },
+)
+
+export const DLQMultipleWorkflowResponseSchema = t.Object({
+  workflowRuns: t.Array(
+    t.Object({
+      workflowRunId: t.String({ description: 'ID of the new workflow run.' }),
+      workflowCreatedAt: t.Integer({
+        format: 'int64',
+        maximum: 9007199254740991,
+        description: 'Creation time of the new run in Unix milliseconds.',
+      }),
+      deduplicated: t.Optional(
+        t.Boolean({ description: 'Whether the workflow run was deduplicated.' }),
+      ),
+    }),
+    {
+      description:
+        'Results for the Workflow DLQ entries in the supplied ID list, in request order.',
+    },
+  ),
+})
+
 export const FlowControlKeySchema = t.Object({
   flowControlKey: t.Optional(t.String({ description: 'The flow control key name' })),
   waitlistSize: t.Optional(
@@ -424,7 +462,12 @@ export const WorkflowRunSchema = t.Object({
 
 export const BulkActionSchema = t.Object({
   actionId: t.Optional(t.String({ description: 'The ID of the bulk action.' })),
-  kind: t.Optional(t.Literal('cancel', { description: 'The kind of the bulk action.' })),
+  kind: t.Optional(
+    t.UnionEnum(['cancel', 'dlq_delete', 'dlq_resume', 'dlq_restart'], {
+      description: 'The kind of the bulk action.',
+      default: undefined,
+    }),
+  ),
   state: t.Optional(
     t.UnionEnum(['IN_PROGRESS', 'FINISHED'], {
       description:
@@ -437,7 +480,7 @@ export const BulkActionSchema = t.Object({
       format: 'int64',
       maximum: 9007199254740991,
       description:
-        'The number of in-progress workflow runs that matched the filter when the bulk action was created.',
+        'The number of workflow runs that matched the filter when the bulk action was created.',
     }),
   ),
   processed: t.Optional(
@@ -466,7 +509,7 @@ export const BulkActionSchema = t.Object({
     t.Record(t.String(), t.Array(t.String()), {
       example: { workflowUrl: ['https://example.com/api/workflow'], label: ['label_1', 'label_2'] },
       description:
-        'The filter the bulk action was created with. Keys are the filter parameter names of the bulk cancel request, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n',
+        "The filter the bulk action was created with. Keys are the request's filter parameter names, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n",
     }),
   ),
 })

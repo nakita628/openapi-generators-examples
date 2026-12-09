@@ -1070,143 +1070,6 @@ export const FeeRequestSchema = Schema.Struct({
 
 export type FeeRequest = Schema.Schema.Type<typeof FeeRequestSchema>
 
-export const LineItemCloneCreateRequestSchema = Schema.Struct({
-  allowBuyerSelectedQuantity: Schema.Struct({}).annotate({
-    description: 'An object indicating whether the buyer can select the quantity of the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  billingCycleAnchorDate: Schema.Struct({}).annotate({
-    description: 'An object representing the anchor date for the billing cycle of the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  billingStartDelayDays: Schema.Struct({}).annotate({
-    description:
-      'An object representing the number of days to delay the start of billing for the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  billingStartDelayMonths: Schema.Struct({}).annotate({
-    description:
-      'An object representing the number of months to delay the start of billing for the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  buyerSelectedQuantityMax: Schema.Struct({}).annotate({
-    description:
-      'An object representing the maximum quantity the buyer can select for the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  buyerSelectedQuantityMin: Schema.Struct({}).annotate({
-    description:
-      'An object representing the minimum quantity the buyer can select for the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  description: Schema.Struct({}).annotate({
-    description: 'An object representing the description of the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  discount: Schema.Struct({}).annotate({
-    description: 'An object representing the discount applied to the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  discountPercentage: Schema.Struct({}).annotate({
-    description: 'An object representing the discount percentage applied to the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  externalId: Schema.Struct({}).annotate({
-    description: 'An object representing an external identifier for the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  images: Schema.Struct({}).annotate({
-    description: 'An object representing the images associated with the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  isEditablePrice: Schema.Struct({}).annotate({
-    description: 'An object indicating whether the price of the line item is editable.',
-    jsonSchemaExamples: [null],
-  }),
-  isOptional: Schema.Struct({}).annotate({
-    description: 'An object indicating whether the line item is optional.',
-    jsonSchemaExamples: [null],
-  }),
-  lineItemCurrencyCode: Schema.Struct({}).annotate({
-    description: 'An object representing the currency code for the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  mode: Schema.Literal('CLONE')
-    .pipe(Schema.withDecodingDefault(Effect.succeed('CLONE')))
-    .annotate({
-      description:
-        "A string indicating the mode of the line item creation, which is 'CLONE' for this component.",
-      jsonSchemaExamples: [null],
-    }),
-  name: Schema.Struct({}).annotate({
-    description: 'An object representing the name of the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  positionOnQuote: Schema.Struct({}).annotate({
-    description: 'An object representing the position of the line item on the quote.',
-    jsonSchemaExamples: [null],
-  }),
-  priceBookId: Schema.Struct({}).annotate({
-    description: 'An object representing the price book ID associated with the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  pricing: Schema.Struct({}).annotate({
-    description: 'An object representing the pricing details of the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  productType: Schema.Struct({}).annotate({
-    description: 'An object representing the type of product for the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  quantity: Schema.Struct({}).annotate({
-    description: 'An object representing the quantity of the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  recurringBillingEndDate: Schema.Struct({}).annotate({
-    description: 'An object representing the end date for recurring billing of the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  recurringBillingFrequency: Schema.Struct({}).annotate({
-    description: 'An object representing the frequency of recurring billing for the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  recurringBillingPeriod: Schema.Struct({}).annotate({
-    description:
-      'An object representing the billing period for recurring billing of the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  recurringBillingStartDate: Schema.Struct({}).annotate({
-    description: 'An object representing the start date for recurring billing of the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  richTextDescription: Schema.Struct({}).annotate({
-    description: 'An object representing the rich text description of the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  sku: Schema.Struct({}).annotate({
-    description: 'An object representing the stock keeping unit (SKU) of the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  sourceLineItemId: Schema.String.annotate({
-    description: 'A string representing the ID of the source line item being cloned.',
-    jsonSchemaExamples: [null],
-  }),
-  taxCategory: Schema.Struct({}).annotate({
-    description: 'An object representing the tax category of the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  taxRateGroupId: Schema.Struct({}).annotate({
-    description: 'An object representing the tax rate group ID for the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  variantId: Schema.Struct({}).annotate({
-    description: 'An object representing the variant ID of the line item.',
-    jsonSchemaExamples: [null],
-  }),
-}).annotate({ jsonSchemaExamples: [null] })
-
-export type LineItemCloneCreateRequest = Schema.Schema.Type<typeof LineItemCloneCreateRequestSchema>
-
 export const PriceUpdateEntrySchema = Schema.Struct({
   currencyCode: Schema.String.annotate({
     description: 'The currency code in which the price is specified, represented as a string.',
@@ -1219,11 +1082,13 @@ export const PriceUpdateEntrySchema = Schema.Struct({
       jsonSchemaExamples: [null],
     }),
   ),
-  price: Schema.Struct({}).annotate({
-    description:
-      'An object representing the price details. The specific structure of this object is not detailed in the specification.',
-    jsonSchemaExamples: [null],
-  }),
+  price: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        'An object representing the price details. The specific structure of this object is not detailed in the specification.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
 }).annotate({ jsonSchemaExamples: [null] })
 
 export type PriceUpdateEntry = Schema.Schema.Type<typeof PriceUpdateEntrySchema>
@@ -1242,6 +1107,220 @@ export const PricingFullUpdateRequestSchema = Schema.Struct({
 }).annotate({ jsonSchemaExamples: [null] })
 
 export type PricingFullUpdateRequest = Schema.Schema.Type<typeof PricingFullUpdateRequestSchema>
+
+export const LineItemCloneCreateRequestSchema = Schema.Struct({
+  allowBuyerSelectedQuantity: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'An object indicating whether the buyer can select the quantity of the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  billingCycleAnchorDate: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ).annotate({
+      description: 'An object representing the anchor date for the billing cycle of the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  billingStartDelayDays: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'An object representing the number of days to delay the start of billing for the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  billingStartDelayMonths: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'An object representing the number of months to delay the start of billing for the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  buyerSelectedQuantityMax: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        'An object representing the maximum quantity the buyer can select for the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  buyerSelectedQuantityMin: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        'An object representing the minimum quantity the buyer can select for the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  description: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the description of the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  discount: Schema.optionalKey(
+    Schema.Number.annotate({
+      description: 'An object representing the discount applied to the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  discountPercentage: Schema.optionalKey(
+    Schema.Number.annotate({
+      description: 'An object representing the discount percentage applied to the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  externalId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing an external identifier for the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  images: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the images associated with the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  isEditablePrice: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'An object indicating whether the price of the line item is editable.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  isOptional: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'An object indicating whether the line item is optional.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  lineItemCurrencyCode: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the currency code for the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  mode: Schema.Literal('CLONE')
+    .pipe(Schema.withDecodingDefault(Effect.succeed('CLONE')))
+    .annotate({
+      description:
+        "A string indicating the mode of the line item creation, which is 'CLONE' for this component.",
+      jsonSchemaExamples: [null],
+    }),
+  name: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the name of the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  positionOnQuote: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description: 'An object representing the position of the line item on the quote.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  priceBookId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the price book ID associated with the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  pricing: PricingFullUpdateRequestSchema,
+  productType: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the type of product for the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  quantity: Schema.optionalKey(
+    Schema.Number.annotate({
+      description: 'An object representing the quantity of the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  recurringBillingEndDate: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ).annotate({
+      description: 'An object representing the end date for recurring billing of the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  recurringBillingFrequency: Schema.optionalKey(
+    Schema.Literals([
+      'ANNUALLY',
+      'BIWEEKLY',
+      'MONTHLY',
+      'PER_FIVE_YEARS',
+      'PER_FOUR_YEARS',
+      'PER_SIX_MONTHS',
+      'PER_THREE_YEARS',
+      'PER_TWO_YEARS',
+      'QUARTERLY',
+      'WEEKLY',
+    ]).annotate({
+      description: 'An object representing the frequency of recurring billing for the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  recurringBillingPeriod: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'An object representing the billing period for recurring billing of the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  recurringBillingStartDate: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ).annotate({
+      description: 'An object representing the start date for recurring billing of the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  richTextDescription: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the rich text description of the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  sku: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the stock keeping unit (SKU) of the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  sourceLineItemId: Schema.String.annotate({
+    description: 'A string representing the ID of the source line item being cloned.',
+    jsonSchemaExamples: [null],
+  }),
+  taxCategory: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the tax category of the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  taxRateGroupId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the tax rate group ID for the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  variantId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the variant ID of the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+}).annotate({ jsonSchemaExamples: [null] })
+
+export type LineItemCloneCreateRequest = Schema.Schema.Type<typeof LineItemCloneCreateRequestSchema>
 
 export const LineItemCustomCreateRequestSchema = Schema.Struct({
   allowBuyerSelectedQuantity: Schema.optionalKey(
@@ -1453,63 +1532,95 @@ export type LineItemCustomCreateRequest = Schema.Schema.Type<
 >
 
 export const LineItemFromProductCreateRequestSchema = Schema.Struct({
-  allowBuyerSelectedQuantity: Schema.Struct({}).annotate({
-    description: 'An object indicating whether the buyer can select the quantity of the product.',
-    jsonSchemaExamples: [null],
-  }),
-  billingCycleAnchorDate: Schema.Struct({}).annotate({
-    description: 'An object representing the anchor date for the billing cycle.',
-    jsonSchemaExamples: [null],
-  }),
-  billingStartDelayDays: Schema.Struct({}).annotate({
-    description: 'An object representing the number of days to delay the start of billing.',
-    jsonSchemaExamples: [null],
-  }),
-  billingStartDelayMonths: Schema.Struct({}).annotate({
-    description: 'An object representing the number of months to delay the start of billing.',
-    jsonSchemaExamples: [null],
-  }),
-  buyerSelectedQuantityMax: Schema.Struct({}).annotate({
-    description: 'An object representing the maximum quantity the buyer can select.',
-    jsonSchemaExamples: [null],
-  }),
-  buyerSelectedQuantityMin: Schema.Struct({}).annotate({
-    description: 'An object representing the minimum quantity the buyer can select.',
-    jsonSchemaExamples: [null],
-  }),
-  description: Schema.Struct({}).annotate({
-    description:
-      'An object representing the description of the product associated with the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  discount: Schema.Struct({}).annotate({
-    description: 'An object representing any discount applied to the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  discountPercentage: Schema.Struct({}).annotate({
-    description: 'An object representing the percentage discount applied to the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  externalId: Schema.Struct({}).annotate({
-    description: 'An object representing an external identifier for the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  images: Schema.Struct({}).annotate({
-    description: 'An object representing images associated with the product.',
-    jsonSchemaExamples: [null],
-  }),
-  isEditablePrice: Schema.Struct({}).annotate({
-    description: 'An object indicating whether the price of the line item is editable.',
-    jsonSchemaExamples: [null],
-  }),
-  isOptional: Schema.Struct({}).annotate({
-    description: 'An object indicating whether the line item is optional.',
-    jsonSchemaExamples: [null],
-  }),
-  lineItemCurrencyCode: Schema.Struct({}).annotate({
-    description: 'An object representing the currency code for the line item.',
-    jsonSchemaExamples: [null],
-  }),
+  allowBuyerSelectedQuantity: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'An object indicating whether the buyer can select the quantity of the product.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  billingCycleAnchorDate: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ).annotate({
+      description: 'An object representing the anchor date for the billing cycle.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  billingStartDelayDays: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description: 'An object representing the number of days to delay the start of billing.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  billingStartDelayMonths: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description: 'An object representing the number of months to delay the start of billing.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  buyerSelectedQuantityMax: Schema.optionalKey(
+    Schema.Number.annotate({
+      description: 'An object representing the maximum quantity the buyer can select.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  buyerSelectedQuantityMin: Schema.optionalKey(
+    Schema.Number.annotate({
+      description: 'An object representing the minimum quantity the buyer can select.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  description: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'An object representing the description of the product associated with the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  discount: Schema.optionalKey(
+    Schema.Number.annotate({
+      description: 'An object representing any discount applied to the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  discountPercentage: Schema.optionalKey(
+    Schema.Number.annotate({
+      description: 'An object representing the percentage discount applied to the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  externalId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing an external identifier for the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  images: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing images associated with the product.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  isEditablePrice: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'An object indicating whether the price of the line item is editable.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  isOptional: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'An object indicating whether the line item is optional.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  lineItemCurrencyCode: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the currency code for the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
   mode: Schema.Literal('FROM_PRODUCT')
     .pipe(Schema.withDecodingDefault(Effect.succeed('FROM_PRODUCT')))
     .annotate({
@@ -1517,72 +1628,116 @@ export const LineItemFromProductCreateRequestSchema = Schema.Struct({
         "A string indicating the mode of the line item creation. The default and only valid value is 'FROM_PRODUCT'.",
       jsonSchemaExamples: [null],
     }),
-  name: Schema.Struct({}).annotate({
-    description: 'An object representing the name of the product associated with the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  positionOnQuote: Schema.Struct({}).annotate({
-    description: 'An object representing the position of the line item on a quote.',
-    jsonSchemaExamples: [null],
-  }),
-  priceBookId: Schema.Struct({}).annotate({
-    description: 'An object representing the ID of the price book associated with the product.',
-    jsonSchemaExamples: [null],
-  }),
-  pricing: Schema.Struct({}).annotate({
-    description: 'An object representing the pricing details of the line item.',
-    jsonSchemaExamples: [null],
-  }),
+  name: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the name of the product associated with the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  positionOnQuote: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description: 'An object representing the position of the line item on a quote.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  priceBookId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the ID of the price book associated with the product.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  pricing: PricingFullUpdateRequestSchema,
   productId: Schema.String.annotate({
     description: 'A string representing the unique identifier of the product.',
     jsonSchemaExamples: [null],
   }),
-  productType: Schema.Struct({}).annotate({
-    description: 'An object representing the type of product.',
-    jsonSchemaExamples: [null],
-  }),
-  quantity: Schema.Struct({}).annotate({
-    description:
-      'An object representing the quantity of the product to be included in the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  recurringBillingEndDate: Schema.Struct({}).annotate({
-    description: 'An object representing the end date of the recurring billing cycle.',
-    jsonSchemaExamples: [null],
-  }),
-  recurringBillingFrequency: Schema.Struct({}).annotate({
-    description: 'An object representing the frequency of recurring billing for the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  recurringBillingPeriod: Schema.Struct({}).annotate({
-    description: 'An object representing the period of the recurring billing cycle.',
-    jsonSchemaExamples: [null],
-  }),
-  recurringBillingStartDate: Schema.Struct({}).annotate({
-    description: 'An object representing the start date of the recurring billing cycle.',
-    jsonSchemaExamples: [null],
-  }),
-  richTextDescription: Schema.Struct({}).annotate({
-    description:
-      'An object representing a rich text description of the product associated with the line item.',
-    jsonSchemaExamples: [null],
-  }),
-  sku: Schema.Struct({}).annotate({
-    description: 'An object representing the stock keeping unit (SKU) of the product.',
-    jsonSchemaExamples: [null],
-  }),
-  taxCategory: Schema.Struct({}).annotate({
-    description: 'An object representing the tax category of the product.',
-    jsonSchemaExamples: [null],
-  }),
-  taxRateGroupId: Schema.Struct({}).annotate({
-    description: 'An object representing the tax rate group ID for the product.',
-    jsonSchemaExamples: [null],
-  }),
-  variantId: Schema.Struct({}).annotate({
-    description: 'An object representing the variant ID of the product.',
-    jsonSchemaExamples: [null],
-  }),
+  productType: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the type of product.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  quantity: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        'An object representing the quantity of the product to be included in the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  recurringBillingEndDate: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ).annotate({
+      description: 'An object representing the end date of the recurring billing cycle.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  recurringBillingFrequency: Schema.optionalKey(
+    Schema.Literals([
+      'ANNUALLY',
+      'BIWEEKLY',
+      'MONTHLY',
+      'PER_FIVE_YEARS',
+      'PER_FOUR_YEARS',
+      'PER_SIX_MONTHS',
+      'PER_THREE_YEARS',
+      'PER_TWO_YEARS',
+      'QUARTERLY',
+      'WEEKLY',
+    ]).annotate({
+      description: 'An object representing the frequency of recurring billing for the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  recurringBillingPeriod: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the period of the recurring billing cycle.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  recurringBillingStartDate: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ).annotate({
+      description: 'An object representing the start date of the recurring billing cycle.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  richTextDescription: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'An object representing a rich text description of the product associated with the line item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  sku: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the stock keeping unit (SKU) of the product.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  taxCategory: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the tax category of the product.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  taxRateGroupId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the tax rate group ID for the product.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  variantId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the variant ID of the product.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
 }).annotate({ jsonSchemaExamples: [null] })
 
 export type LineItemFromProductCreateRequest = Schema.Schema.Type<
@@ -1798,10 +1953,12 @@ export const PaymentLinkUpdateRequestSchema = Schema.Struct({
       jsonSchemaExamples: [null],
     }),
   ),
-  businessUnitId: Schema.Struct({}).annotate({
-    description: 'An object representing the business unit ID associated with the payment link.',
-    jsonSchemaExamples: [null],
-  }),
+  businessUnitId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the business unit ID associated with the payment link.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
   collectFullBillingAddress: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -1827,14 +1984,13 @@ export const PaymentLinkUpdateRequestSchema = Schema.Struct({
       jsonSchemaExamples: [null],
     }),
   ),
-  dealConfigurations: Schema.Struct({}).annotate({
-    description: 'An object containing deal configuration settings.',
-    jsonSchemaExamples: [null],
-  }),
-  descriptionHtml: Schema.Struct({}).annotate({
-    description: 'An object containing the HTML description of the payment link.',
-    jsonSchemaExamples: [null],
-  }),
+  dealConfigurations: DealConfigurationsSchema,
+  descriptionHtml: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object containing the HTML description of the payment link.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
   discount: Schema.optionalKey(DiscountRequestSchema),
   discountCodeEnabled: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -1842,24 +1998,26 @@ export const PaymentLinkUpdateRequestSchema = Schema.Struct({
       jsonSchemaExamples: [null],
     }),
   ),
-  discountObjectId: Schema.Struct({}).annotate({
-    description: 'An object representing the discount object ID associated with the payment link.',
-    jsonSchemaExamples: [null],
-  }),
-  domainId: Schema.Struct({}).annotate({
-    description: 'An object representing the domain ID associated with the payment link.',
-    jsonSchemaExamples: [null],
-  }),
+  discountObjectId: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'An object representing the discount object ID associated with the payment link.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  domainId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the domain ID associated with the payment link.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
   enableDefaultCheckoutFees: Schema.optionalKey(
     Schema.Boolean.annotate({
       description: 'A boolean indicating whether default checkout fees are enabled.',
       jsonSchemaExamples: [null],
     }),
   ),
-  expirationSettings: Schema.Struct({}).annotate({
-    description: 'An object representing the expiration settings for the payment link.',
-    jsonSchemaExamples: [null],
-  }),
+  expirationSettings: ExpirationSettingsSchema,
   feeObjectIds: Schema.optionalKey(
     Schema.Array(Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
       description:
@@ -1925,11 +2083,13 @@ export const PaymentLinkUpdateRequestSchema = Schema.Struct({
       jsonSchemaExamples: [null],
     }),
   ),
-  successUrl: Schema.Struct({}).annotate({
-    description:
-      'An object representing the success URL where the user is redirected after a successful transaction.',
-    jsonSchemaExamples: [null],
-  }),
+  successUrl: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'An object representing the success URL where the user is redirected after a successful transaction.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
   taxObjectIds: Schema.optionalKey(
     Schema.Array(Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
       description:

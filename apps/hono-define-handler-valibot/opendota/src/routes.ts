@@ -4244,6 +4244,7 @@ export const getFindMatchesHandler = defineHandler({
     v.object({
       teamA: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'integer' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(
@@ -4258,6 +4259,7 @@ export const getFindMatchesHandler = defineHandler({
       ),
       teamB: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'integer' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.pipe(

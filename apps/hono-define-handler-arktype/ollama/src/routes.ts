@@ -367,7 +367,12 @@ export type ShowRequest = typeof ShowRequestSchema.infer
 export const ShowResponseSchema = type({
   'thinking?': ThinkingSchema,
   'parameters?': type('string').describe('Model parameter settings serialized as text'),
-  'license?': type('string').describe('The license of the model'),
+  'license?': type('string').describe(
+    'All license text for the model, with multiple licenses joined by newlines. Use `licenses` instead.',
+  ),
+  'licenses?': type('string[]').describe(
+    'One entry per license layer, in manifest order (for example, a base model and a draft model from different publishers)',
+  ),
   'modified_at?': type('string').describe('Last modified timestamp in ISO 8601 format'),
   'details?': type({}).describe('High-level model details'),
   'template?': type('string').describe('The template used by the model to render prompts'),
@@ -471,7 +476,7 @@ export const VersionResponseSchema = type({
 
 export type VersionResponse = typeof VersionResponseSchema.infer
 
-export const SystemOneContentSchema = type(type(type('string').and(/\S/)).or('unknown'))
+export const SystemOneContentSchema = type(type(type('string').and(/\S/)).or(type({})))
   .or('unknown[]')
   .describe(
     'A nonempty string, or an object or array serialized as JSON text. Not interpreted as chat messages or multimodal input.',
@@ -482,8 +487,11 @@ export type SystemOneContent = typeof SystemOneContentSchema.infer
 export const SystemOneChoiceQuestionSchema = type({
   type: "'choice'",
   instructions: SystemOneContentSchema,
-  criteria: type({ '[string]': 'string | null' })
-    .narrow((data) => Object.keys(data).every((key) => new RegExp('\\S').test(key)))
+  criteria: type({})
+    .narrow((data) => Object.keys(data).length >= 2)
+    .narrow((data) => Object.keys(data).length <= 255)
+    .narrow((data) => ((re) => Object.keys(data).every((key) => re.test(key)))(new RegExp('\\S')))
+    .narrow((data) => Object.values(data).every((value) => type('string | null').allows(value)))
     .describe(
       "Option keys mapped to descriptions, or null for a bare label. Keys must not be blank; ties follow the model's option order. The option limit depends on the model.",
     ),
@@ -521,12 +529,17 @@ export const SystemOneRequestSchema = type({
   'images?': type('string[]').describe(
     'Base64-encoded images shared by all questions, in request order. Requires a model with vision, such as Clef. Models with audio input also accept WAV clips here. URLs and data URLs are not supported.',
   ),
-  questions: type({
-    '[string]': type(type(SystemOneChoiceQuestionSchema).or(SystemOneNoulQuestionSchema)).or(
-      SystemOneScoreQuestionSchema,
-    ),
-  })
-    .narrow((data) => Object.keys(data).every((key) => new RegExp('\\S').test(key)))
+  questions: type({})
+    .narrow((data) => Object.keys(data).length >= 1)
+    .narrow((data) => Object.keys(data).length <= 64)
+    .narrow((data) => ((re) => Object.keys(data).every((key) => re.test(key)))(new RegExp('\\S')))
+    .narrow((data) =>
+      Object.values(data).every((value) =>
+        type(type(SystemOneChoiceQuestionSchema).or(SystemOneNoulQuestionSchema))
+          .or(SystemOneScoreQuestionSchema)
+          .allows(value),
+      ),
+    )
     .describe(
       'Named questions about the shared state. Answers are not passed to later questions. Cloud models accept names of up to 100 ASCII letters, digits, `_`, `.`, or `-`.',
     ),
