@@ -41,7 +41,7 @@ export type Cose = z.infer<typeof CoseSchema>
 export const MemberIdSchema = z
   .string()
   .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-  .max(104)
+  .max(3552)
   .meta({ ref: 'MemberId' })
 
 export type MemberId = z.infer<typeof MemberIdSchema>
@@ -306,7 +306,7 @@ export type NetworkInterface = z.infer<typeof NetworkInterfaceSchema>
 export const NodeIdSchema = z
   .string()
   .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-  .max(104)
+  .max(3552)
   .meta({ ref: 'NodeId' })
 
 export type NodeId = z.infer<typeof NodeIdSchema>
@@ -438,7 +438,7 @@ export type Transaction = z.infer<typeof TransactionSchema>
 export const UserIdSchema = z
   .string()
   .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-  .max(104)
+  .max(3552)
   .meta({ ref: 'UserId' })
 
 export type UserId = z.infer<typeof UserIdSchema>

@@ -30,7 +30,7 @@ export type Cose = typeof CoseSchema.infer
 
 export const MemberIdSchema = type('string')
   .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-  .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters'))
+  .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters'))
 
 export type MemberId = typeof MemberIdSchema.infer
 
@@ -252,7 +252,7 @@ export type NetworkInterface = typeof NetworkInterfaceSchema.infer
 
 export const NodeIdSchema = type('string')
   .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-  .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters'))
+  .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters'))
 
 export type NodeId = typeof NodeIdSchema.infer
 
@@ -365,7 +365,7 @@ export type Transaction = typeof TransactionSchema.infer
 
 export const UserIdSchema = type('string')
   .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-  .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters'))
+  .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters'))
 
 export type UserId = typeof UserIdSchema.infer
 
@@ -436,7 +436,7 @@ export const getGovMembersProposalsProposalIdBallotsMemberIdHandler = defineHand
       proposalId: type('string').and(/^[a-f0-9]{64}$/),
       memberId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
     })['~standard'],
   },
   query: { '~standard': type({ 'api-version?': 'string' })['~standard'] },
@@ -448,7 +448,7 @@ export const postGovMembersProposalsProposalIdBallotsMemberIdSubmitHandler = def
       proposalId: type('string').and(/^[a-f0-9]{64}$/),
       memberId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
     })['~standard'],
   },
   query: { '~standard': type({ 'api-version?': 'string' })['~standard'] },
@@ -471,7 +471,7 @@ export const getGovMembersStateDigestsMemberIdHandler = defineHandler({
     '~standard': type({
       memberId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
     })['~standard'],
   },
   query: { '~standard': type({ 'api-version?': 'string' })['~standard'] },
@@ -483,7 +483,7 @@ export const postGovMembersStateDigestsMemberIdAckHandler = defineHandler({
     '~standard': type({
       memberId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
     })['~standard'],
   },
   query: { '~standard': type({ 'api-version?': 'string' })['~standard'] },
@@ -494,7 +494,7 @@ export const postGovMembersStateDigestsMemberIdUpdateHandler = defineHandler({
     '~standard': type({
       memberId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
     })['~standard'],
   },
   query: { '~standard': type({ 'api-version?': 'string' })['~standard'] },
@@ -525,7 +525,7 @@ export const getGovRecoveryEncryptedSharesMemberIdHandler = defineHandler({
     '~standard': type({
       memberId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
     })['~standard'],
   },
   query: { '~standard': type({ 'api-version?': 'string' })['~standard'] },
@@ -537,7 +537,7 @@ export const postGovRecoveryMembersMemberIdRecoverHandler = defineHandler({
     '~standard': type({
       memberId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
     })['~standard'],
   },
   query: { '~standard': type({ 'api-version?': 'string' })['~standard'] },
@@ -590,7 +590,7 @@ export const getGovServiceMembersMemberIdHandler = defineHandler({
     '~standard': type({
       memberId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
     })['~standard'],
   },
   query: { '~standard': type({ 'api-version?': 'string' })['~standard'] },
@@ -607,7 +607,7 @@ export const getGovServiceNodesNodeIdHandler = defineHandler({
     '~standard': type({
       nodeId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
     })['~standard'],
   },
   query: { '~standard': type({ 'api-version?': 'string' })['~standard'] },
@@ -637,7 +637,7 @@ export const getGovServiceUsersUserIdHandler = defineHandler({
     '~standard': type({
       userId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
     })['~standard'],
   },
   query: { '~standard': type({ 'api-version?': 'string' })['~standard'] },

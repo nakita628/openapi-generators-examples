@@ -37,7 +37,7 @@ export type Cose = z.infer<typeof CoseSchema>
 export const MemberIdSchema = z
   .string()
   .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-  .max(104)
+  .max(3552)
 
 export type MemberId = z.infer<typeof MemberIdSchema>
 
@@ -262,7 +262,7 @@ export type NetworkInterface = z.infer<typeof NetworkInterfaceSchema>
 export const NodeIdSchema = z
   .string()
   .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-  .max(104)
+  .max(3552)
 
 export type NodeId = z.infer<typeof NodeIdSchema>
 
@@ -384,7 +384,7 @@ export type Transaction = z.infer<typeof TransactionSchema>
 export const UserIdSchema = z
   .string()
   .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-  .max(104)
+  .max(3552)
 
 export type UserId = z.infer<typeof UserIdSchema>
 
@@ -451,7 +451,7 @@ export const getGovMembersProposalsProposalIdBallotsMemberIdHandler = defineHand
     memberId: z
       .string()
       .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-      .max(104),
+      .max(3552),
   }),
   query: z.object({ 'api-version': z.string().default('latest').exactOptional() }),
 })
@@ -462,7 +462,7 @@ export const postGovMembersProposalsProposalIdBallotsMemberIdSubmitHandler = def
     memberId: z
       .string()
       .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-      .max(104),
+      .max(3552),
   }),
   query: z.object({ 'api-version': z.string().default('latest').exactOptional() }),
   response: ProposalSchema,
@@ -484,7 +484,7 @@ export const getGovMembersStateDigestsMemberIdHandler = defineHandler({
     memberId: z
       .string()
       .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-      .max(104),
+      .max(3552),
   }),
   query: z.object({ 'api-version': z.string().default('latest').exactOptional() }),
   response: StateDigestSchema,
@@ -495,7 +495,7 @@ export const postGovMembersStateDigestsMemberIdAckHandler = defineHandler({
     memberId: z
       .string()
       .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-      .max(104),
+      .max(3552),
   }),
   query: z.object({ 'api-version': z.string().default('latest').exactOptional() }),
 })
@@ -505,7 +505,7 @@ export const postGovMembersStateDigestsMemberIdUpdateHandler = defineHandler({
     memberId: z
       .string()
       .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-      .max(104),
+      .max(3552),
   }),
   query: z.object({ 'api-version': z.string().default('latest').exactOptional() }),
   response: StateDigestSchema,
@@ -532,7 +532,7 @@ export const getGovRecoveryEncryptedSharesMemberIdHandler = defineHandler({
     memberId: z
       .string()
       .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-      .max(104),
+      .max(3552),
   }),
   query: z.object({ 'api-version': z.string().default('latest').exactOptional() }),
   response: EncryptedRecoveryShareSchema,
@@ -543,7 +543,7 @@ export const postGovRecoveryMembersMemberIdRecoverHandler = defineHandler({
     memberId: z
       .string()
       .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-      .max(104),
+      .max(3552),
   }),
   query: z.object({ 'api-version': z.string().default('latest').exactOptional() }),
   response: RecoveryResponseSchema,
@@ -596,7 +596,7 @@ export const getGovServiceMembersMemberIdHandler = defineHandler({
     memberId: z
       .string()
       .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-      .max(104),
+      .max(3552),
   }),
   query: z.object({ 'api-version': z.string().default('latest').exactOptional() }),
   response: MemberSchema,
@@ -612,7 +612,7 @@ export const getGovServiceNodesNodeIdHandler = defineHandler({
     nodeId: z
       .string()
       .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-      .max(104),
+      .max(3552),
   }),
   query: z.object({ 'api-version': z.string().default('latest').exactOptional() }),
   response: NodeSchema,
@@ -639,7 +639,7 @@ export const getGovServiceUsersUserIdHandler = defineHandler({
     userId: z
       .string()
       .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-      .max(104),
+      .max(3552),
   }),
   query: z.object({ 'api-version': z.string().default('latest').exactOptional() }),
   response: UserSchema,

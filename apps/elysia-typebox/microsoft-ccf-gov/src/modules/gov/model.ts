@@ -26,7 +26,7 @@ export const GovModel = {
     proposalId: t.String({ pattern: '^[a-f0-9]{64}$' }),
     memberId: t.String({
       pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-      maxLength: 104,
+      maxLength: 3552,
     }),
   }),
   GetGovMembersProposalsProposalIdBallotsMemberIdQuery: t.Object({
@@ -38,7 +38,7 @@ export const GovModel = {
   GetGovMembersStateDigestsMemberIdParams: t.Object({
     memberId: t.String({
       pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-      maxLength: 104,
+      maxLength: 3552,
     }),
   }),
   GetGovMembersStateDigestsMemberIdQuery: t.Object({
@@ -56,7 +56,7 @@ export const GovModel = {
   GetGovRecoveryEncryptedSharesMemberIdParams: t.Object({
     memberId: t.String({
       pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-      maxLength: 104,
+      maxLength: 3552,
     }),
   }),
   GetGovRecoveryEncryptedSharesMemberIdQuery: t.Object({
@@ -87,7 +87,7 @@ export const GovModel = {
   GetGovServiceMembersMemberIdParams: t.Object({
     memberId: t.String({
       pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-      maxLength: 104,
+      maxLength: 3552,
     }),
   }),
   GetGovServiceMembersMemberIdQuery: t.Object({
@@ -97,7 +97,7 @@ export const GovModel = {
   GetGovServiceNodesNodeIdParams: t.Object({
     nodeId: t.String({
       pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-      maxLength: 104,
+      maxLength: 3552,
     }),
   }),
   GetGovServiceNodesNodeIdQuery: t.Object({
@@ -116,7 +116,7 @@ export const GovModel = {
   GetGovServiceUsersUserIdParams: t.Object({
     userId: t.String({
       pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-      maxLength: 104,
+      maxLength: 3552,
     }),
   }),
   GetGovServiceUsersUserIdQuery: t.Object({

@@ -634,7 +634,10 @@ export const UpdatePrincipalRequestSchema = Schema.Struct({
     description:
       'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
   }),
-  properties: Schema.Record(Schema.String, Schema.String),
+  properties: Schema.NullOr(Schema.Record(Schema.String, Schema.String)).annotate({
+    description:
+      'If null, the principal properties remain unchanged. Otherwise this map replaces the current principal properties, so an empty map clears them.',
+  }),
 }).annotate({ description: 'Updates to apply to a Principal' })
 
 export type UpdatePrincipalRequestSchema = Schema.Schema.Type<typeof UpdatePrincipalRequestSchema>
@@ -742,7 +745,10 @@ export const UpdatePrincipalRoleRequestSchema = Schema.Struct({
     description:
       'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
   }),
-  properties: Schema.Record(Schema.String, Schema.String),
+  properties: Schema.NullOr(Schema.Record(Schema.String, Schema.String)).annotate({
+    description:
+      'If null, the principal role properties remain unchanged. Otherwise this map replaces the current principal role properties, so an empty map clears them.',
+  }),
 }).annotate({ description: 'Updates to apply to a Principal Role' })
 
 export type UpdatePrincipalRoleRequestSchema = Schema.Schema.Type<
@@ -829,7 +835,10 @@ export const UpdateCatalogRoleRequestSchema = Schema.Struct({
     description:
       'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
   }),
-  properties: Schema.Record(Schema.String, Schema.String),
+  properties: Schema.NullOr(Schema.Record(Schema.String, Schema.String)).annotate({
+    description:
+      'If null, the catalog role properties remain unchanged. Otherwise this map replaces the current catalog role properties, so an empty map clears them.',
+  }),
 }).annotate({ description: 'Updates to apply to a Catalog Role' })
 
 export type UpdateCatalogRoleRequestSchema = Schema.Schema.Type<

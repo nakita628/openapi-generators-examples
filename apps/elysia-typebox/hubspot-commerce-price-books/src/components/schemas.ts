@@ -37,13 +37,12 @@ export const PriceUpdateEntrySchema = t.Object(
         description: 'The maximum quantity applicable for this price, represented as a string.',
       }),
     ),
-    price: t.Object(
-      {},
-      {
+    price: t.Optional(
+      t.Number({
         example: null,
         description:
           'An object representing the price details for the entry. The specific structure of this object is not detailed in the specification.',
-      },
+      }),
     ),
   },
   { example: null },
@@ -68,21 +67,34 @@ export const PriceBookItemUpdateRequestSchema = t.Object(
         description: 'A boolean indicating whether the price book item is archived.',
       }),
     ),
-    billingFrequency: t.Object(
-      {},
-      {
-        example: null,
-        description:
-          'An object specifying the frequency at which billing occurs for the price book item.',
-      },
+    billingFrequency: t.Optional(
+      t.UnionEnum(
+        [
+          'ANNUALLY',
+          'BIWEEKLY',
+          'MONTHLY',
+          'PER_FIVE_YEARS',
+          'PER_FOUR_YEARS',
+          'PER_SIX_MONTHS',
+          'PER_THREE_YEARS',
+          'PER_TWO_YEARS',
+          'QUARTERLY',
+          'WEEKLY',
+        ],
+        {
+          example: null,
+          description:
+            'An object specifying the frequency at which billing occurs for the price book item.',
+          default: undefined,
+        },
+      ),
     ),
-    billingPeriod: t.Object(
-      {},
-      {
+    billingPeriod: t.Optional(
+      t.String({
         example: null,
         description:
           'An object specifying the period over which billing occurs for the price book item.',
-      },
+      }),
     ),
     customProperties: t.Record(t.String(), t.String({ example: null }), {
       example: null,
@@ -90,12 +102,12 @@ export const PriceBookItemUpdateRequestSchema = t.Object(
         'A map of custom property names to their values, allowing for additional customization of the price book item.',
     }),
     pricing: t.Optional(PricingUpdateRequestSchema),
-    status: t.Object(
-      {},
-      {
+    status: t.Optional(
+      t.UnionEnum(['active', 'inactive'], {
         example: null,
         description: 'An object indicating the current status of the price book item.',
-      },
+        default: undefined,
+      }),
     ),
   },
   { example: null },
@@ -718,19 +730,17 @@ export const PriceBookUpdateRequestSchema = t.Object(
       description:
         'An object containing custom properties for the price book, where each key is a property name and the value is a string.',
     }),
-    description: t.Object(
-      {},
-      {
+    description: t.Optional(
+      t.String({
         example: null,
         description: 'An object representing the description of the price book to be updated.',
-      },
+      }),
     ),
-    name: t.Object(
-      {},
-      {
+    name: t.Optional(
+      t.String({
         example: null,
         description: 'An object representing the name of the price book to be updated.',
-      },
+      }),
     ),
     supportedCurrencies: t.Optional(
       t.Array(t.String({ example: null }), {

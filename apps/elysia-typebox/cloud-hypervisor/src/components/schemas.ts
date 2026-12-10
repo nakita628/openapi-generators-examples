@@ -333,6 +333,7 @@ export const PmemConfigSchema = t.Object({
   size: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   iommu: t.Optional(IommuTypeSchema),
   discard_writes: t.Optional(t.Boolean({ default: false })),
+  readonly: t.Optional(t.Boolean({ default: false })),
   pci_segment: t.Optional(t.Integer({ format: 'int16', maximum: 9007199254740991 })),
   pci_device_id: t.Optional(t.Integer({ format: 'uint8', maximum: 9007199254740991 })),
   id: t.Optional(t.String()),

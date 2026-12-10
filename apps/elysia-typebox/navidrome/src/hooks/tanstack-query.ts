@@ -33,6 +33,10 @@ export function getServerKey() {
   return ['server'] as const
 }
 
+export function getTracksKey() {
+  return ['tracks'] as const
+}
+
 export function getServerQueryKey() {
   return ['server', '/server'] as const
 }
@@ -353,6 +357,83 @@ export function useSuspenseAuthGrants<
   )
 }
 
+export function getTracksQueryKey(options?: Parameters<typeof client.tracks.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['tracks', '/tracks', keyArgs] as const
+}
+
+export function getTracksQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.tracks.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.tracks.get>>['error'], null>,
+>(options?: Parameters<typeof client.tracks.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.tracks.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getTracksQueryKey>
+  >({
+    queryKey: getTracksQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.tracks.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useTracks<
+  TData = Extract<Awaited<ReturnType<typeof client.tracks.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.tracks.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.tracks.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getTracksQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.tracks.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    { ...getTracksQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    queryClient,
+  )
+}
+
+export function useSuspenseTracks<
+  TData = Extract<Awaited<ReturnType<typeof client.tracks.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.tracks.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.tracks.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getTracksQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.tracks.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    { ...getTracksQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    queryClient,
+  )
+}
+
 export function getOpenapiYamlQueryKey() {
   return ['openapi.yaml', '/openapi.yaml'] as const
 }
@@ -511,6 +592,105 @@ export function useDeleteAuthGrantsId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     },
+    queryClient,
+  )
+}
+
+export function getTracksIdQueryKey(
+  params: Parameters<typeof client.tracks>[0],
+  options?: Parameters<ReturnType<typeof client.tracks>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['tracks', '/tracks/{id}', params, keyArgs] as const
+}
+
+export function getTracksIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.tracks>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<ReturnType<typeof client.tracks>['get']>>['error'], null>,
+>(
+  params: Parameters<typeof client.tracks>[0],
+  options?: Parameters<ReturnType<typeof client.tracks>['get']>[0],
+) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<ReturnType<typeof client.tracks>['get']>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getTracksIdQueryKey>
+  >({
+    queryKey: getTracksIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client
+        .tracks(params)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useTracksId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.tracks>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<ReturnType<typeof client.tracks>['get']>>['error'], null>,
+>(
+  params: Parameters<typeof client.tracks>[0],
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.tracks>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getTracksIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.tracks>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    { ...getTracksIdQueryOptions<TData, TError>(params, clientOptions), ...queryOptions },
+    queryClient,
+  )
+}
+
+export function useSuspenseTracksId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.tracks>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<ReturnType<typeof client.tracks>['get']>>['error'], null>,
+>(
+  params: Parameters<typeof client.tracks>[0],
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.tracks>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getTracksIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.tracks>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    { ...getTracksIdQueryOptions<TData, TError>(params, clientOptions), ...queryOptions },
     queryClient,
   )
 }

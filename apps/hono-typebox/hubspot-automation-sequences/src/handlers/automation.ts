@@ -14,9 +14,17 @@ export const automationHandler = new Hono()
         limit: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.Refine(
+                  Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
+                (value) => Number(value) >= -2147483648,
+                () => 'must be >= -2147483648',
+              ),
+              (value) => Number(value) <= 2147483647,
+              () => 'must be <= 2147483647',
             ),
           )
             .Decode((value) => Number(value))
@@ -52,9 +60,17 @@ export const automationHandler = new Hono()
         limit: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number.isSafeInteger(Number(value)),
-              () => 'must be a safe integer',
+              Type.Refine(
+                Type.Refine(
+                  Type.String({ examples: [null], pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
+                (value) => Number(value) >= -2147483648,
+                () => 'must be >= -2147483648',
+              ),
+              (value) => Number(value) <= 2147483647,
+              () => 'must be <= 2147483647',
             ),
           )
             .Decode((value) => Number(value))
@@ -90,6 +106,7 @@ export const automationHandler = new Hono()
         overrideActiveEnrollment: Type.Optional(
           Codec(
             Type.String({
+              examples: [null],
               pattern:
                 '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
             }),

@@ -70,7 +70,13 @@ export const putPrincipalsPrincipalName = os
           description:
             'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
         }),
-      properties: z.record(z.string(), z.string()),
+      properties: z
+        .record(z.string(), z.string())
+        .nullable()
+        .meta({
+          description:
+            'If null, the principal properties remain unchanged. Otherwise this map replaces the current principal properties, so an empty map clears them.',
+        }),
     }),
   )
   .output(PrincipalSchema)

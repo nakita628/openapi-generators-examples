@@ -4,7 +4,7 @@ Every failed generation and every typecheck error on `main`, after the URL-in-co
 grouped by the cause that was filed. The same text is on each row of [results.json](./results.json)
 as `issue`, and [typecheck.md](./typecheck.md) repeats it in the Cause column.
 
-4871 outputs fail `tsc`. 1934 generations fail, and GitLab's `elysia-typebox` output is
+4874 outputs fail `tsc`. 1934 generations fail, and GitLab's `elysia-typebox` output is
 counted in both (it still typechecks as [asphodelos#96](https://github.com/nakita628/asphodelos/issues/96),
 and a later generation attempt also failed). 19 outputs were killed for memory or time
 even when run alone. Six more (petstore and line-shop, regenerated earlier) are stale
@@ -21,7 +21,7 @@ error codes is not counted twice.
 
 | Apps | Cause |
 | ---: | --- |
-| 1581 | [nakita628/takibi-hono#96](https://github.com/nakita628/takibi-hono/issues/96) |
+| 1584 | [nakita628/takibi-hono#96](https://github.com/nakita628/takibi-hono/issues/96) |
 | 546 | [nakita628/truth#204](https://github.com/nakita628/truth/issues/204) |
 | 489 | [nakita628/truth#206](https://github.com/nakita628/truth/issues/206) |
 | 448 | [nakita628/takibi-hono#108](https://github.com/nakita628/takibi-hono/issues/108) |
@@ -80,7 +80,7 @@ error codes is not counted twice.
 
 ## [nakita628/takibi-hono#96](https://github.com/nakita628/takibi-hono/issues/96)
 
-1581 apps. Example: hono-define-handler-effect/ably-platform, hono-effect/ably-platform, hono-openapi-effect/ably-platform.
+1584 apps. Example: hono-define-handler-effect/ably-platform, hono-effect/ably-platform, hono-openapi-effect/ably-platform.
 
 - `apis-guru-misc-fulfillment` (4)
 - `ethereum-beacon-api` (4)
@@ -527,6 +527,7 @@ error codes is not counted twice.
 - `meilisearch` (3)
 - `mermade-openapi3-examples-3-0-oai-petstore-expanded` (3)
 - `microsoft-mcp-gateway` (3)
+- `microcks` (3)
 - `misp` (3)
 - `mistral` (3)
 - `modern-treasury` (3)

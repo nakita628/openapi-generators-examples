@@ -358,6 +358,345 @@ export const PasswordChangeRequestSchema = Type.Object(
 
 export type PasswordChangeRequest = Static<typeof PasswordChangeRequestSchema>
 
+export const EntityRefSchema = Type.Object(
+  {
+    id: Type.String({ description: 'Id of the referenced resource.' }),
+    name: Type.String({ description: 'Display name of the referenced resource.' }),
+  },
+  {
+    ref: 'EntityRef',
+    description: 'A reference to another resource by id, with its display name.',
+  },
+)
+
+export type EntityRef = Static<typeof EntityRefSchema>
+
+export const TrackParticipantSchema = Type.Object(
+  {
+    id: Type.String({ description: 'Artist id.' }),
+    name: Type.String({ description: 'Artist name.' }),
+    subRole: Type.Union([
+      Type.String({
+        description:
+          'Refinement of the role, for example the instrument of a `performer`. Null when the credit has none.',
+      }),
+      Type.Null(),
+    ]),
+  },
+  { ref: 'TrackParticipant', description: 'An artist credited on a track in a given role.' },
+)
+
+export type TrackParticipant = Static<typeof TrackParticipantSchema>
+
+export const TrackReplayGainSchema = Type.Object(
+  {
+    trackGain: Type.Optional(
+      Type.Union([
+        Type.Number({ description: 'Track gain in dB. Null when the file has none.' }),
+        Type.Null(),
+      ]),
+    ),
+    trackPeak: Type.Optional(
+      Type.Union([
+        Type.Number({
+          description: 'Track peak, as a linear amplitude. Null when the file has none.',
+        }),
+        Type.Null(),
+      ]),
+    ),
+    albumGain: Type.Optional(
+      Type.Union([
+        Type.Number({ description: 'Album gain in dB. Null when the file has none.' }),
+        Type.Null(),
+      ]),
+    ),
+    albumPeak: Type.Optional(
+      Type.Union([
+        Type.Number({
+          description: 'Album peak, as a linear amplitude. Null when the file has none.',
+        }),
+        Type.Null(),
+      ]),
+    ),
+  },
+  { ref: 'TrackReplayGain', description: "ReplayGain values read from the file's tags." },
+)
+
+export type TrackReplayGain = Static<typeof TrackReplayGainSchema>
+
+export const TrackMusicBrainzSchema = Type.Object(
+  {
+    recordingId: Type.Optional(
+      Type.Union([Type.String({ description: 'MusicBrainz recording id.' }), Type.Null()]),
+    ),
+    releaseTrackId: Type.Optional(
+      Type.Union([Type.String({ description: 'MusicBrainz release track id.' }), Type.Null()]),
+    ),
+    albumId: Type.Optional(
+      Type.Union([Type.String({ description: 'MusicBrainz release id.' }), Type.Null()]),
+    ),
+    releaseGroupId: Type.Optional(
+      Type.Union([Type.String({ description: 'MusicBrainz release group id.' }), Type.Null()]),
+    ),
+    artistIds: Type.Optional(
+      Type.Record(Type.String(), Type.String(), {
+        description:
+          "MusicBrainz artist id of each of the track's artists, release artists and other participants that has one, keyed by its `id` in `artists`, `releaseArtists` and `participants`.",
+      }),
+    ),
+  },
+  {
+    ref: 'TrackMusicBrainz',
+    description:
+      "MusicBrainz identifiers read from the file's tags. Each single id is null when the file has none.",
+  },
+)
+
+export type TrackMusicBrainz = Static<typeof TrackMusicBrainzSchema>
+
+export const TrackAudioSchema = Type.Object(
+  {
+    codec: Type.Optional(
+      Type.Union([
+        Type.String({
+          description: 'Codec name, for example `alac` or `aac`, both found in `m4a` files.',
+        }),
+        Type.Null(),
+      ]),
+    ),
+    bitRate: Type.Optional(
+      Type.Union([Type.Integer({ description: 'Bit rate in kbps.' }), Type.Null()]),
+    ),
+    sampleRate: Type.Optional(
+      Type.Union([Type.Integer({ description: 'Sample rate in Hz.' }), Type.Null()]),
+    ),
+    bitDepth: Type.Optional(
+      Type.Union([
+        Type.Integer({ description: 'Bits per sample. Null for lossy formats.' }),
+        Type.Null(),
+      ]),
+    ),
+    channels: Type.Optional(
+      Type.Union([Type.Integer({ description: 'Number of audio channels.' }), Type.Null()]),
+    ),
+  },
+  {
+    ref: 'TrackAudio',
+    description: 'Properties of the audio stream in the file. Each is null when unknown.',
+  },
+)
+
+export type TrackAudio = Static<typeof TrackAudioSchema>
+
+export const TrackDatesSchema = Type.Object(
+  {
+    recordingDate: Type.Optional(
+      Type.Union([
+        Type.String({
+          description:
+            'Recording date. When the file has none, the original date, else the release date. When the file has an original date but no release date, and a recording date not before the original date, the server reads that recording date as the release date (a common tagging habit): it sends it as `releaseDate`, and the original date here.',
+        }),
+        Type.Null(),
+      ]),
+    ),
+    originalDate: Type.Optional(
+      Type.Union([Type.String({ description: 'Original release date.' }), Type.Null()]),
+    ),
+    releaseDate: Type.Optional(
+      Type.Union([Type.String({ description: 'Release date of this edition.' }), Type.Null()]),
+    ),
+  },
+  {
+    ref: 'TrackDates',
+    description:
+      "Dates from the file's tags: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. Each is null when the file has none.",
+  },
+)
+
+export type TrackDates = Static<typeof TrackDatesSchema>
+
+export const TrackLibrarySchema = Type.Object(
+  {
+    id: Type.Optional(Type.String({ description: 'Library id.' })),
+    name: Type.Optional(Type.String({ description: 'Library name.' })),
+    path: Type.Optional(
+      Type.String({
+        description:
+          "Absolute path of the library's root on the server. Join it with `file.path` to get the file's location.",
+      }),
+    ),
+  },
+  {
+    ref: 'TrackLibrary',
+    description: 'The library holding the track. Each member is sent only when asked.',
+  },
+)
+
+export type TrackLibrary = Static<typeof TrackLibrarySchema>
+
+export const TrackFileSchema = Type.Object(
+  {
+    path: Type.Optional(
+      Type.String({ description: "Path of the file, relative to its library's root." }),
+    ),
+    suffix: Type.Optional(
+      Type.String({
+        description:
+          'File name suffix, lowercase, for example `flac` or `m4a`. One container can have several suffixes.',
+      }),
+    ),
+    size: Type.Optional(Type.Integer({ description: 'File size in bytes.' })),
+  },
+  {
+    ref: 'TrackFile',
+    description: 'The file holding the track. Each member is sent only when asked.',
+  },
+)
+
+export type TrackFile = Static<typeof TrackFileSchema>
+
+export const TrackSchema = Type.Object(
+  {
+    id: Type.String({ description: 'Track id.' }),
+    title: Type.String({
+      description: 'Track title. Falls back to the file name when the file has no title tag.',
+    }),
+    release: Type.Union([EntityRefSchema, Type.Null()]),
+    displayArtist: Type.Union([
+      Type.String({
+        description:
+          'Track artists as one display string, for example `Artist A feat. Artist B`. Null when the file has no artist tag.',
+      }),
+      Type.Null(),
+    ]),
+    artists: Type.Array(EntityRefSchema, {
+      description: 'Track artists, in tag order. Empty when the file has no artist tag.',
+    }),
+    displayReleaseArtist: Type.Optional(
+      Type.Union([
+        Type.String({
+          description:
+            'Release artists as one display string. Null when the track has no release artist.',
+        }),
+        Type.Null(),
+      ]),
+    ),
+    releaseArtists: Type.Optional(
+      Type.Array(EntityRefSchema, {
+        description: 'Release artists, in tag order. Empty when the track has no release artist.',
+      }),
+    ),
+    trackNumber: Type.Union([
+      Type.Integer({ description: 'Track number within its disc. Null when the file has none.' }),
+      Type.Null(),
+    ]),
+    discNumber: Type.Union([
+      Type.Integer({ description: 'Disc number within the release. Null when the file has none.' }),
+      Type.Null(),
+    ]),
+    discSubtitle: Type.Optional(
+      Type.Union([
+        Type.String({ description: "Subtitle of the track's disc. Null when the file has none." }),
+        Type.Null(),
+      ]),
+    ),
+    year: Type.Union([
+      Type.Integer({
+        description:
+          'Year of `dates.recordingDate`, so it follows the same rules. Null when the file has no date tags.',
+      }),
+      Type.Null(),
+    ]),
+    genres: Type.Optional(
+      Type.Array(EntityRefSchema, {
+        description: "Genres from the file's tags. Empty when it has none.",
+      }),
+    ),
+    duration: Type.Number({
+      minimum: -3.4028234663852886e38,
+      maximum: 3.4028234663852886e38,
+      description: 'Duration in seconds.',
+    }),
+    compilation: Type.Optional(
+      Type.Boolean({ description: 'Whether the track is part of a compilation.' }),
+    ),
+    explicitStatus: Type.Optional(
+      Type.Union([
+        Type.Union([Type.Literal('explicit'), Type.Literal('clean')], {
+          description:
+            "Explicit-content advisory from the file's tags. Null when the file has none. Open enum.",
+        }),
+        Type.Null(),
+      ]),
+    ),
+    addedAt: Type.String({
+      format: 'date-time',
+      description:
+        "When the track was added: its first scan time by default; the server can use the file's modification or creation time instead.",
+    }),
+    updatedAt: Type.String({
+      format: 'date-time',
+      description: 'When the file was last modified.',
+    }),
+    tags: Type.Optional(
+      Type.Record(Type.String(), Type.Array(Type.String()), {
+        description:
+          'Tags read from the file, by tag name. `include=tags` sends every stored tag; `include=tags.<name>` sends\nonly the named tags, with an empty array for a tag the track does not have, for example\n`include=tags.mood,tags.grouping`. Tags with their own track property, such as `title` or `artist`, are not\nrepeated here, but `genre` is: `genres` sends the same genres with their ids.\n',
+      }),
+    ),
+    participants: Type.Optional(
+      Type.Record(Type.String(), Type.Array(TrackParticipantSchema), {
+        description:
+          'Every artist credited on the track, by role (`artist`, `releaseartist`, `composer`, ...). New roles may appear.\n`include=participants.<role>` sends only the named roles, with an empty array for a role the track does not\nhave, for example `include=participants.composer`.\n',
+      }),
+    ),
+    replayGain: Type.Optional(TrackReplayGainSchema),
+    musicBrainz: Type.Optional(TrackMusicBrainzSchema),
+    audio: Type.Optional(TrackAudioSchema),
+    dates: Type.Optional(TrackDatesSchema),
+    library: Type.Optional(TrackLibrarySchema),
+    file: Type.Optional(TrackFileSchema),
+  },
+  {
+    ref: 'Track',
+    description:
+      'A track: one audio file in a library. The required properties are always sent. The optional ones are\nextras, sent only when named in `include`. An object extra sends only the members named, as in\n`include=audio.bitRate`, or all of them when named alone. `x-sortable` marks the properties a track list can\nsort by.\n',
+  },
+)
+
+export type Track = Static<typeof TrackSchema>
+
+export const TrackListSchema = Type.Object(
+  {
+    items: Type.Array(TrackSchema, { description: 'Tracks on this page, in the requested order.' }),
+    total: Type.Integer({
+      description: 'Total number of tracks matching the request, ignoring pagination.',
+    }),
+    offset: Type.Integer({ description: 'Zero-based index of the first returned item.' }),
+    limit: Type.Integer({ description: 'Maximum number of items in this page.' }),
+    seed: Type.Optional(
+      Type.String({
+        description:
+          'The seed of a random order, present only for `sort=random`. Send it back as `seed` to get the same order on later pages.',
+      }),
+    ),
+  },
+  { ref: 'TrackList', description: 'A page of tracks.' },
+)
+
+export type TrackList = Static<typeof TrackListSchema>
+
+export const TrackResponseSchema = Type.Object(
+  { item: TrackSchema },
+  {
+    ref: 'TrackResponse',
+    description:
+      'One track, under `item`, so the response can gain top-level members later without breaking clients.',
+  },
+)
+
+export type TrackResponse = Static<typeof TrackResponseSchema>
+
 export const OffsetParamsSchema = resolver(
   toStandardSchemaV1(
     Type.Optional(
@@ -399,6 +738,16 @@ export const LimitParamsSchema = resolver(
         .Encode((value) => String(value)),
     ),
   ),
+)
+export const SortParamsSchema = resolver(toStandardSchemaV1(Type.String({ maxLength: 512 })))
+export const SeedParamsSchema = resolver(
+  toStandardSchemaV1(Type.String({ pattern: '^[A-Za-z0-9_-]{1,64}$' })),
+)
+export const IdsParamsSchema = resolver(
+  toStandardSchemaV1(Type.Array(Type.String({ maxLength: 64 }), { maxItems: 200 })),
+)
+export const IncludeParamsSchema = resolver(
+  toStandardSchemaV1(Type.Array(Type.String({ maxLength: 64 }), { maxItems: 32 })),
 )
 
 export const WWWAuthenticateHeaderSchema = resolver(toStandardSchemaV1(Type.String()))

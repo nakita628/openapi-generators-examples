@@ -1317,6 +1317,7 @@ export const ExternalCalendarMeetingEventResponsePropertiesSchema = Schema.Struc
     'COMPANY_FAMILIES',
     'COMPANY_INSIGHTS',
     'CONNECTED_ACCOUNT',
+    'CONTACT_WATERFALL',
     'CONTACTS',
     'CONTACTS_WEB',
     'CONTENT_MEMBERSHIP',

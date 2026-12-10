@@ -1239,6 +1239,7 @@ export const ExternalCalendarMeetingEventResponsePropertiesSchema = Type.Object(
         Type.Literal('COMPANY_FAMILIES'),
         Type.Literal('COMPANY_INSIGHTS'),
         Type.Literal('CONNECTED_ACCOUNT'),
+        Type.Literal('CONTACT_WATERFALL'),
         Type.Literal('CONTACTS'),
         Type.Literal('CONTACTS_WEB'),
         Type.Literal('CONTENT_MEMBERSHIP'),

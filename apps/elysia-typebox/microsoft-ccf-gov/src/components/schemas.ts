@@ -24,7 +24,7 @@ export const CoseSchema = t.File()
 
 export const MemberIdSchema = t.String({
   pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-  maxLength: 104,
+  maxLength: 3552,
 })
 
 export const EncryptedRecoveryShareSchema = t.Object({
@@ -167,7 +167,7 @@ export const NetworkInterfaceSchema = t.Object({
 
 export const NodeIdSchema = t.String({
   pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-  maxLength: 104,
+  maxLength: 3552,
 })
 
 export const StringToNetworkInterfaceSchema = t.Record(t.String(), NetworkInterfaceSchema)
@@ -251,7 +251,7 @@ export const TransactionSchema = t.Object({
 
 export const UserIdSchema = t.String({
   pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-  maxLength: 104,
+  maxLength: 3552,
 })
 
 export const UserSchema = t.Object({

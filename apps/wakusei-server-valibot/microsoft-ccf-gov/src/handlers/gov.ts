@@ -113,7 +113,7 @@ export const getGovMembersProposalsProposalIdBallotsMemberId = os
       memberId: v.pipe(
         v.string(),
         v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-        v.maxCodePoints(104),
+        v.maxCodePoints(3552),
       ),
       'api-version': v.optional(v.optional(v.string(), 'latest')),
     }),
@@ -133,7 +133,7 @@ export const postGovMembersProposalsProposalIdBallotsMemberIdSubmit = os
       memberId: v.pipe(
         v.string(),
         v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-        v.maxCodePoints(104),
+        v.maxCodePoints(3552),
       ),
       'api-version': v.optional(v.optional(v.string(), 'latest')),
     }),
@@ -180,7 +180,7 @@ export const getGovMembersStateDigestsMemberId = os
       memberId: v.pipe(
         v.string(),
         v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-        v.maxCodePoints(104),
+        v.maxCodePoints(3552),
       ),
       'api-version': v.optional(v.optional(v.string(), 'latest')),
     }),
@@ -201,7 +201,7 @@ export const postGovMembersStateDigestsMemberIdAck = os
       memberId: v.pipe(
         v.string(),
         v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-        v.maxCodePoints(104),
+        v.maxCodePoints(3552),
       ),
       'api-version': v.optional(v.optional(v.string(), 'latest')),
     }),
@@ -220,7 +220,7 @@ export const postGovMembersStateDigestsMemberIdUpdate = os
       memberId: v.pipe(
         v.string(),
         v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-        v.maxCodePoints(104),
+        v.maxCodePoints(3552),
       ),
       'api-version': v.optional(v.optional(v.string(), 'latest')),
     }),
@@ -275,7 +275,7 @@ export const getGovRecoveryEncryptedSharesMemberId = os
       memberId: v.pipe(
         v.string(),
         v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-        v.maxCodePoints(104),
+        v.maxCodePoints(3552),
       ),
       'api-version': v.optional(v.optional(v.string(), 'latest')),
     }),
@@ -295,7 +295,7 @@ export const postGovRecoveryMembersMemberIdRecover = os
       memberId: v.pipe(
         v.string(),
         v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-        v.maxCodePoints(104),
+        v.maxCodePoints(3552),
       ),
       'api-version': v.optional(v.optional(v.string(), 'latest')),
     }),
@@ -411,7 +411,7 @@ export const getGovServiceMembersMemberId = os
       memberId: v.pipe(
         v.string(),
         v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-        v.maxCodePoints(104),
+        v.maxCodePoints(3552),
       ),
       'api-version': v.optional(v.optional(v.string(), 'latest')),
     }),
@@ -442,7 +442,7 @@ export const getGovServiceNodesNodeId = os
       nodeId: v.pipe(
         v.string(),
         v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-        v.maxCodePoints(104),
+        v.maxCodePoints(3552),
       ),
       'api-version': v.optional(v.optional(v.string(), 'latest')),
     }),
@@ -500,7 +500,7 @@ export const getGovServiceUsersUserId = os
       userId: v.pipe(
         v.string(),
         v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-        v.maxCodePoints(104),
+        v.maxCodePoints(3552),
       ),
       'api-version': v.optional(v.optional(v.string(), 'latest')),
     }),

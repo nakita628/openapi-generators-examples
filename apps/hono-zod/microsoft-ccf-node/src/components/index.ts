@@ -15,7 +15,7 @@ export type String = z.infer<typeof StringSchema>
 export const NodeIdSchema = z
   .string()
   .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-  .max(104)
+  .max(3552)
 
 export type NodeId = z.infer<typeof NodeIdSchema>
 

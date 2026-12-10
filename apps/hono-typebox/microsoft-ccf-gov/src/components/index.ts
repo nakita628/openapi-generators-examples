@@ -34,7 +34,7 @@ export type Cose = Static<typeof CoseSchema>
 
 export const MemberIdSchema = Type.String({
   pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-  maxLength: 104,
+  maxLength: 3552,
 })
 
 export type MemberId = Static<typeof MemberIdSchema>
@@ -274,7 +274,7 @@ export type NetworkInterface = Static<typeof NetworkInterfaceSchema>
 
 export const NodeIdSchema = Type.String({
   pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-  maxLength: 104,
+  maxLength: 3552,
 })
 
 export type NodeId = Static<typeof NodeIdSchema>
@@ -403,7 +403,7 @@ export type Transaction = Static<typeof TransactionSchema>
 
 export const UserIdSchema = Type.String({
   pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-  maxLength: 104,
+  maxLength: 3552,
 })
 
 export type UserId = Static<typeof UserIdSchema>

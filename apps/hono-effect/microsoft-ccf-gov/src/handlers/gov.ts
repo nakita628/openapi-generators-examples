@@ -125,8 +125,8 @@ export const govHandler = new Hono()
           proposalId: Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/)),
           memberId: Schema.String.check(
             Schema.isPattern(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-            Schema.makeFilter((input) => [...input].length <= 104, {
-              expected: 'a string of at most 104 characters',
+            Schema.makeFilter((input) => [...input].length <= 3552, {
+              expected: 'a string of at most 3552 characters',
             }),
           ),
         }),
@@ -153,8 +153,8 @@ export const govHandler = new Hono()
           proposalId: Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/)),
           memberId: Schema.String.check(
             Schema.isPattern(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-            Schema.makeFilter((input) => [...input].length <= 104, {
-              expected: 'a string of at most 104 characters',
+            Schema.makeFilter((input) => [...input].length <= 3552, {
+              expected: 'a string of at most 3552 characters',
             }),
           ),
         }),
@@ -214,8 +214,8 @@ export const govHandler = new Hono()
         Schema.Struct({
           memberId: Schema.String.check(
             Schema.isPattern(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-            Schema.makeFilter((input) => [...input].length <= 104, {
-              expected: 'a string of at most 104 characters',
+            Schema.makeFilter((input) => [...input].length <= 3552, {
+              expected: 'a string of at most 3552 characters',
             }),
           ),
         }),
@@ -241,8 +241,8 @@ export const govHandler = new Hono()
         Schema.Struct({
           memberId: Schema.String.check(
             Schema.isPattern(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-            Schema.makeFilter((input) => [...input].length <= 104, {
-              expected: 'a string of at most 104 characters',
+            Schema.makeFilter((input) => [...input].length <= 3552, {
+              expected: 'a string of at most 3552 characters',
             }),
           ),
         }),
@@ -268,8 +268,8 @@ export const govHandler = new Hono()
         Schema.Struct({
           memberId: Schema.String.check(
             Schema.isPattern(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-            Schema.makeFilter((input) => [...input].length <= 104, {
-              expected: 'a string of at most 104 characters',
+            Schema.makeFilter((input) => [...input].length <= 3552, {
+              expected: 'a string of at most 3552 characters',
             }),
           ),
         }),
@@ -326,8 +326,8 @@ export const govHandler = new Hono()
         Schema.Struct({
           memberId: Schema.String.check(
             Schema.isPattern(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-            Schema.makeFilter((input) => [...input].length <= 104, {
-              expected: 'a string of at most 104 characters',
+            Schema.makeFilter((input) => [...input].length <= 3552, {
+              expected: 'a string of at most 3552 characters',
             }),
           ),
         }),
@@ -353,8 +353,8 @@ export const govHandler = new Hono()
         Schema.Struct({
           memberId: Schema.String.check(
             Schema.isPattern(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-            Schema.makeFilter((input) => [...input].length <= 104, {
-              expected: 'a string of at most 104 characters',
+            Schema.makeFilter((input) => [...input].length <= 3552, {
+              expected: 'a string of at most 3552 characters',
             }),
           ),
         }),
@@ -494,8 +494,8 @@ export const govHandler = new Hono()
         Schema.Struct({
           memberId: Schema.String.check(
             Schema.isPattern(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-            Schema.makeFilter((input) => [...input].length <= 104, {
-              expected: 'a string of at most 104 characters',
+            Schema.makeFilter((input) => [...input].length <= 3552, {
+              expected: 'a string of at most 3552 characters',
             }),
           ),
         }),
@@ -535,8 +535,8 @@ export const govHandler = new Hono()
         Schema.Struct({
           nodeId: Schema.String.check(
             Schema.isPattern(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-            Schema.makeFilter((input) => [...input].length <= 104, {
-              expected: 'a string of at most 104 characters',
+            Schema.makeFilter((input) => [...input].length <= 3552, {
+              expected: 'a string of at most 3552 characters',
             }),
           ),
         }),
@@ -610,8 +610,8 @@ export const govHandler = new Hono()
         Schema.Struct({
           userId: Schema.String.check(
             Schema.isPattern(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-            Schema.makeFilter((input) => [...input].length <= 104, {
-              expected: 'a string of at most 104 characters',
+            Schema.makeFilter((input) => [...input].length <= 3552, {
+              expected: 'a string of at most 3552 characters',
             }),
           ),
         }),

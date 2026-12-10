@@ -65,7 +65,11 @@ export const putPrincipalRolesPrincipalRoleName = os
       currentEntityVersion: type('number.integer').describe(
         'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
       ),
-      properties: type({ '[string]': 'string' }),
+      properties: type(type({ '[string]': 'string' }))
+        .or('null')
+        .describe(
+          'If null, the principal role properties remain unchanged. Otherwise this map replaces the current principal role properties, so an empty map clears them.',
+        ),
     }),
   )
   .output(PrincipalRoleSchema)

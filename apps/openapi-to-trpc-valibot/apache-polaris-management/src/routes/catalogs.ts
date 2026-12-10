@@ -158,7 +158,12 @@ export const catalogsRouter = t.router({
             'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
           ),
         ),
-        properties: v.record(v.string(), v.string()),
+        properties: v.pipe(
+          v.nullable(v.record(v.string(), v.string())),
+          v.description(
+            'If null, the catalog role properties remain unchanged. Otherwise this map replaces the current catalog role properties, so an empty map clears them.',
+          ),
+        ),
       }),
     )
     .output(CatalogRoleSchema)

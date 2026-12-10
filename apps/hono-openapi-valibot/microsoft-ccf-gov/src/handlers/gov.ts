@@ -163,7 +163,7 @@ export const govHandler = new Hono()
         memberId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
       }),
     ),
@@ -190,7 +190,7 @@ export const govHandler = new Hono()
         memberId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
       }),
     ),
@@ -250,7 +250,7 @@ export const govHandler = new Hono()
         memberId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
       }),
     ),
@@ -273,7 +273,7 @@ export const govHandler = new Hono()
         memberId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
       }),
     ),
@@ -299,7 +299,7 @@ export const govHandler = new Hono()
         memberId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
       }),
     ),
@@ -383,7 +383,7 @@ export const govHandler = new Hono()
         memberId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
       }),
     ),
@@ -409,7 +409,7 @@ export const govHandler = new Hono()
         memberId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
       }),
     ),
@@ -570,7 +570,7 @@ export const govHandler = new Hono()
         memberId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
       }),
     ),
@@ -612,7 +612,7 @@ export const govHandler = new Hono()
         nodeId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
       }),
     ),
@@ -690,7 +690,7 @@ export const govHandler = new Hono()
         userId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
       }),
     ),

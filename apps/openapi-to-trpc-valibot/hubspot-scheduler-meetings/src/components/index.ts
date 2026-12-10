@@ -1526,6 +1526,7 @@ export const ExternalCalendarMeetingEventResponsePropertiesSchema = v.pipe(
         'COMPANY_FAMILIES',
         'COMPANY_INSIGHTS',
         'CONNECTED_ACCOUNT',
+        'CONTACT_WATERFALL',
         'CONTACTS',
         'CONTACTS_WEB',
         'CONTENT_MEMBERSHIP',

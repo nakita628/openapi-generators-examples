@@ -84,7 +84,7 @@ export const govRouter = t.router({
         memberId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
         'api-version': z.string().default('latest').exactOptional(),
       }),
     )
@@ -98,7 +98,7 @@ export const govRouter = t.router({
         memberId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
         'api-version': z.string().default('latest').exactOptional(),
       }),
     )
@@ -129,7 +129,7 @@ export const govRouter = t.router({
         memberId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
         'api-version': z.string().default('latest').exactOptional(),
       }),
     )
@@ -143,7 +143,7 @@ export const govRouter = t.router({
         memberId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
         'api-version': z.string().default('latest').exactOptional(),
       }),
     )
@@ -156,7 +156,7 @@ export const govRouter = t.router({
         memberId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
         'api-version': z.string().default('latest').exactOptional(),
       }),
     )
@@ -192,7 +192,7 @@ export const govRouter = t.router({
         memberId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
         'api-version': z.string().default('latest').exactOptional(),
       }),
     )
@@ -206,7 +206,7 @@ export const govRouter = t.router({
         memberId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
         'api-version': z.string().default('latest').exactOptional(),
       }),
     )
@@ -276,7 +276,7 @@ export const govRouter = t.router({
         memberId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
         'api-version': z.string().default('latest').exactOptional(),
       }),
     )
@@ -296,7 +296,7 @@ export const govRouter = t.router({
         nodeId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
         'api-version': z.string().default('latest').exactOptional(),
       }),
     )
@@ -333,7 +333,7 @@ export const govRouter = t.router({
         userId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
         'api-version': z.string().default('latest').exactOptional(),
       }),
     )

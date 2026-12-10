@@ -471,7 +471,13 @@ export const UpdatePrincipalRequestSchema = Type.Object(
       description:
         'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
     }),
-    properties: Type.Record(Type.String(), Type.String()),
+    properties: Type.Union([
+      Type.Record(Type.String(), Type.String(), {
+        description:
+          'If null, the principal properties remain unchanged. Otherwise this map replaces the current principal properties, so an empty map clears them.',
+      }),
+      Type.Null(),
+    ]),
   },
   { ref: 'UpdatePrincipalRequest', description: 'Updates to apply to a Principal' },
 )
@@ -555,7 +561,13 @@ export const UpdatePrincipalRoleRequestSchema = Type.Object(
       description:
         'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
     }),
-    properties: Type.Record(Type.String(), Type.String()),
+    properties: Type.Union([
+      Type.Record(Type.String(), Type.String(), {
+        description:
+          'If null, the principal role properties remain unchanged. Otherwise this map replaces the current principal role properties, so an empty map clears them.',
+      }),
+      Type.Null(),
+    ]),
   },
   { ref: 'UpdatePrincipalRoleRequest', description: 'Updates to apply to a Principal Role' },
 )
@@ -612,7 +624,13 @@ export const UpdateCatalogRoleRequestSchema = Type.Object(
       description:
         'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
     }),
-    properties: Type.Record(Type.String(), Type.String()),
+    properties: Type.Union([
+      Type.Record(Type.String(), Type.String(), {
+        description:
+          'If null, the catalog role properties remain unchanged. Otherwise this map replaces the current catalog role properties, so an empty map clears them.',
+      }),
+      Type.Null(),
+    ]),
   },
   { ref: 'UpdateCatalogRoleRequest', description: 'Updates to apply to a Catalog Role' },
 )

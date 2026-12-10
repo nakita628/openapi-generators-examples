@@ -12,7 +12,7 @@ export const StringSchema = t.String()
 
 export const NodeIdSchema = t.String({
   pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-  maxLength: 104,
+  maxLength: 3552,
 })
 
 export const AttestationSchema = t.Object({

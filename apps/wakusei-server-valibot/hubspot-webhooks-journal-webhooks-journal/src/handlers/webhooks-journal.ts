@@ -30,7 +30,13 @@ export const getWebhooksJournalJournalLocal202609BatchEarliestCount = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: 1,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -45,7 +51,13 @@ export const getWebhooksJournalJournalLocal202609BatchEarliestCount = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -76,7 +88,13 @@ export const getWebhooksJournalJournalLocal202609BatchLatestCount = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: 1,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -91,7 +109,13 @@ export const getWebhooksJournalJournalLocal202609BatchLatestCount = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -123,7 +147,13 @@ export const postWebhooksJournalJournalLocal202609BatchRead = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -161,7 +191,13 @@ export const getWebhooksJournalJournalLocal202609BatchOffsetNextCount = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: 1,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -177,7 +213,13 @@ export const getWebhooksJournalJournalLocal202609BatchOffsetNextCount = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -209,7 +251,13 @@ export const getWebhooksJournalJournalLocal202609Earliest = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -241,7 +289,13 @@ export const getWebhooksJournalJournalLocal202609Latest = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -274,7 +328,13 @@ export const getWebhooksJournalJournalLocal202609OffsetOffsetNext = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -331,7 +391,13 @@ export const getWebhooksJournalJournal202609BatchEarliestCount = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: 1,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -346,7 +412,13 @@ export const getWebhooksJournalJournal202609BatchEarliestCount = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -377,7 +449,13 @@ export const getWebhooksJournalJournal202609BatchLatestCount = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: 1,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -392,7 +470,13 @@ export const getWebhooksJournalJournal202609BatchLatestCount = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -424,7 +508,13 @@ export const postWebhooksJournalJournal202609BatchRead = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -462,7 +552,13 @@ export const getWebhooksJournalJournal202609BatchOffsetNextCount = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: 1,
+            maximum: 2147483647,
+            examples: [null],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -478,7 +574,13 @@ export const getWebhooksJournalJournal202609BatchOffsetNextCount = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -510,7 +612,13 @@ export const getWebhooksJournalJournal202609Earliest = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -542,7 +650,13 @@ export const getWebhooksJournalJournal202609Latest = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -575,7 +689,13 @@ export const getWebhooksJournalJournal202609OffsetOffsetNext = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -623,7 +743,7 @@ export const postWebhooksJournalSnapshots202609Crm = os
     tags: ['Advanced'],
     summary: 'Create Snapshot',
     description:
-      'Capture the current state of up to 200 CRM objects. Each snapshot is written to your journal as a `SNAPSHOT` entry, and its progress can be checked with the status endpoint using the returned `snapshotStatusId`. This operation is exempt from daily and ten-secondly rate limits.',
+      "Capture the current state of up to 200 CRM objects. Each snapshot is written to your journal as a `SNAPSHOT` entry, and its progress can be checked with the status endpoint using the returned `snapshotStatusId`. This operation doesn't count toward the standard daily and ten-secondly rate limits, but is limited to 10 requests per second per app.",
     successDescription: 'successful operation',
   })
   .input(CrmObjectSnapshotBatchRequestSchema)
@@ -684,10 +804,14 @@ export const getWebhooksJournalSubscriptions202609FiltersSubscriptionSubscriptio
       subscriptionId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -710,10 +834,14 @@ export const getWebhooksJournalSubscriptions202609FiltersFilterId = os
       filterId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -737,10 +865,14 @@ export const deleteWebhooksJournalSubscriptions202609FiltersFilterId = os
       filterId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -764,10 +896,14 @@ export const deleteWebhooksJournalSubscriptions202609PortalsPortalId = os
       portalId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -789,10 +925,14 @@ export const getWebhooksJournalSubscriptions202609SubscriptionId = os
       subscriptionId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -816,10 +956,14 @@ export const deleteWebhooksJournalSubscriptions202609SubscriptionId = os
       subscriptionId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),

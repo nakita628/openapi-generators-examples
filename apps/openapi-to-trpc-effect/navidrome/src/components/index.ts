@@ -1,4 +1,4 @@
-import { Effect, Schema } from 'effect'
+import { Effect, Schema, SchemaTransformation } from 'effect'
 
 export const PasswordLoginMethodSchema = Schema.Struct({}).annotate({
   description: 'Username and password login (`POST /auth/login`). No settings yet.',
@@ -316,3 +316,309 @@ export const PasswordChangeRequestSchema = Schema.Struct({
 }).annotate({ description: "Change the caller's own password." })
 
 export type PasswordChangeRequestSchema = Schema.Schema.Type<typeof PasswordChangeRequestSchema>
+
+export const EntityRefSchema = Schema.Struct({
+  id: Schema.String.annotate({ description: 'Id of the referenced resource.' }),
+  name: Schema.String.annotate({ description: 'Display name of the referenced resource.' }),
+}).annotate({ description: 'A reference to another resource by id, with its display name.' })
+
+export type EntityRefSchema = Schema.Schema.Type<typeof EntityRefSchema>
+
+export const TrackParticipantSchema = Schema.Struct({
+  id: Schema.String.annotate({ description: 'Artist id.' }),
+  name: Schema.String.annotate({ description: 'Artist name.' }),
+  subRole: Schema.NullOr(Schema.String).annotate({
+    description:
+      'Refinement of the role, for example the instrument of a `performer`. Null when the credit has none.',
+  }),
+}).annotate({ description: 'An artist credited on a track in a given role.' })
+
+export type TrackParticipantSchema = Schema.Schema.Type<typeof TrackParticipantSchema>
+
+export const TrackReplayGainSchema = Schema.Struct({
+  trackGain: Schema.optionalKey(
+    Schema.NullOr(Schema.Number).annotate({
+      description: 'Track gain in dB. Null when the file has none.',
+    }),
+  ),
+  trackPeak: Schema.optionalKey(
+    Schema.NullOr(Schema.Number).annotate({
+      description: 'Track peak, as a linear amplitude. Null when the file has none.',
+    }),
+  ),
+  albumGain: Schema.optionalKey(
+    Schema.NullOr(Schema.Number).annotate({
+      description: 'Album gain in dB. Null when the file has none.',
+    }),
+  ),
+  albumPeak: Schema.optionalKey(
+    Schema.NullOr(Schema.Number).annotate({
+      description: 'Album peak, as a linear amplitude. Null when the file has none.',
+    }),
+  ),
+}).annotate({ description: "ReplayGain values read from the file's tags." })
+
+export type TrackReplayGainSchema = Schema.Schema.Type<typeof TrackReplayGainSchema>
+
+export const TrackMusicBrainzSchema = Schema.Struct({
+  recordingId: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({ description: 'MusicBrainz recording id.' }),
+  ),
+  releaseTrackId: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({ description: 'MusicBrainz release track id.' }),
+  ),
+  albumId: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({ description: 'MusicBrainz release id.' }),
+  ),
+  releaseGroupId: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({ description: 'MusicBrainz release group id.' }),
+  ),
+  artistIds: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.String).annotate({
+      description:
+        "MusicBrainz artist id of each of the track's artists, release artists and other participants that has one, keyed by its `id` in `artists`, `releaseArtists` and `participants`.",
+    }),
+  ),
+}).annotate({
+  description:
+    "MusicBrainz identifiers read from the file's tags. Each single id is null when the file has none.",
+})
+
+export type TrackMusicBrainzSchema = Schema.Schema.Type<typeof TrackMusicBrainzSchema>
+
+export const TrackAudioSchema = Schema.Struct({
+  codec: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Codec name, for example `alac` or `aac`, both found in `m4a` files.',
+    }),
+  ),
+  bitRate: Schema.optionalKey(
+    Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+      description: 'Bit rate in kbps.',
+    }),
+  ),
+  sampleRate: Schema.optionalKey(
+    Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+      description: 'Sample rate in Hz.',
+    }),
+  ),
+  bitDepth: Schema.optionalKey(
+    Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+      description: 'Bits per sample. Null for lossy formats.',
+    }),
+  ),
+  channels: Schema.optionalKey(
+    Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+      description: 'Number of audio channels.',
+    }),
+  ),
+}).annotate({
+  description: 'Properties of the audio stream in the file. Each is null when unknown.',
+})
+
+export type TrackAudioSchema = Schema.Schema.Type<typeof TrackAudioSchema>
+
+export const TrackDatesSchema = Schema.Struct({
+  recordingDate: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description:
+        'Recording date. When the file has none, the original date, else the release date. When the file has an original date but no release date, and a recording date not before the original date, the server reads that recording date as the release date (a common tagging habit): it sends it as `releaseDate`, and the original date here.',
+    }),
+  ),
+  originalDate: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({ description: 'Original release date.' }),
+  ),
+  releaseDate: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({ description: 'Release date of this edition.' }),
+  ),
+}).annotate({
+  description:
+    "Dates from the file's tags: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. Each is null when the file has none.",
+})
+
+export type TrackDatesSchema = Schema.Schema.Type<typeof TrackDatesSchema>
+
+export const TrackLibrarySchema = Schema.Struct({
+  id: Schema.optionalKey(Schema.String.annotate({ description: 'Library id.' })),
+  name: Schema.optionalKey(Schema.String.annotate({ description: 'Library name.' })),
+  path: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "Absolute path of the library's root on the server. Join it with `file.path` to get the file's location.",
+    }),
+  ),
+}).annotate({ description: 'The library holding the track. Each member is sent only when asked.' })
+
+export type TrackLibrarySchema = Schema.Schema.Type<typeof TrackLibrarySchema>
+
+export const TrackFileSchema = Schema.Struct({
+  path: Schema.optionalKey(
+    Schema.String.annotate({ description: "Path of the file, relative to its library's root." }),
+  ),
+  suffix: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'File name suffix, lowercase, for example `flac` or `m4a`. One container can have several suffixes.',
+    }),
+  ),
+  size: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ description: 'File size in bytes.' }),
+  ),
+}).annotate({ description: 'The file holding the track. Each member is sent only when asked.' })
+
+export type TrackFileSchema = Schema.Schema.Type<typeof TrackFileSchema>
+
+export const TrackSchema = Schema.Struct({
+  id: Schema.String.annotate({ description: 'Track id.' }),
+  title: Schema.String.annotate({
+    description: 'Track title. Falls back to the file name when the file has no title tag.',
+  }),
+  release: Schema.NullOr(EntityRefSchema).annotate({
+    description: 'The release (album) the track belongs to. Null when the file has no album tag.',
+  }),
+  displayArtist: Schema.NullOr(Schema.String).annotate({
+    description:
+      'Track artists as one display string, for example `Artist A feat. Artist B`. Null when the file has no artist tag.',
+  }),
+  artists: Schema.Array(EntityRefSchema).annotate({
+    description: 'Track artists, in tag order. Empty when the file has no artist tag.',
+  }),
+  displayReleaseArtist: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description:
+        'Release artists as one display string. Null when the track has no release artist.',
+    }),
+  ),
+  releaseArtists: Schema.optionalKey(
+    Schema.Array(EntityRefSchema).annotate({
+      description: 'Release artists, in tag order. Empty when the track has no release artist.',
+    }),
+  ),
+  trackNumber: Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+    description: 'Track number within its disc. Null when the file has none.',
+  }),
+  discNumber: Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+    description: 'Disc number within the release. Null when the file has none.',
+  }),
+  discSubtitle: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: "Subtitle of the track's disc. Null when the file has none.",
+    }),
+  ),
+  year: Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+    description:
+      'Year of `dates.recordingDate`, so it follows the same rules. Null when the file has no date tags.',
+  }),
+  genres: Schema.optionalKey(
+    Schema.Array(EntityRefSchema).annotate({
+      description: "Genres from the file's tags. Empty when it has none.",
+    }),
+  ),
+  duration: Schema.Number.check(
+    Schema.isBetween({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 }),
+  ).annotate({ description: 'Duration in seconds.' }),
+  compilation: Schema.optionalKey(
+    Schema.Boolean.annotate({ description: 'Whether the track is part of a compilation.' }),
+  ),
+  explicitStatus: Schema.optionalKey(
+    Schema.NullOr(Schema.Literals(['explicit', 'clean'])).annotate({
+      description:
+        "Explicit-content advisory from the file's tags. Null when the file has none. Open enum.",
+    }),
+  ),
+  addedAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description:
+      "When the track was added: its first scan time by default; the server can use the file's modification or creation time instead.",
+  }),
+  updatedAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({ description: 'When the file was last modified.' }),
+  tags: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.Array(Schema.String)).annotate({
+      description:
+        'Tags read from the file, by tag name. `include=tags` sends every stored tag; `include=tags.<name>` sends\nonly the named tags, with an empty array for a tag the track does not have, for example\n`include=tags.mood,tags.grouping`. Tags with their own track property, such as `title` or `artist`, are not\nrepeated here, but `genre` is: `genres` sends the same genres with their ids.\n',
+    }),
+  ),
+  participants: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.Array(TrackParticipantSchema)).annotate({
+      description:
+        'Every artist credited on the track, by role (`artist`, `releaseartist`, `composer`, ...). New roles may appear.\n`include=participants.<role>` sends only the named roles, with an empty array for a role the track does not\nhave, for example `include=participants.composer`.\n',
+    }),
+  ),
+  replayGain: Schema.optionalKey(
+    TrackReplayGainSchema.annotate({ description: 'ReplayGain values.' }),
+  ),
+  musicBrainz: Schema.optionalKey(
+    TrackMusicBrainzSchema.annotate({ description: 'MusicBrainz identifiers.' }),
+  ),
+  audio: Schema.optionalKey(
+    TrackAudioSchema.annotate({ description: 'Properties of the audio stream.' }),
+  ),
+  dates: Schema.optionalKey(
+    TrackDatesSchema.annotate({ description: "Dates from the file's tags." }),
+  ),
+  library: Schema.optionalKey(
+    TrackLibrarySchema.annotate({ description: 'The library holding the track.' }),
+  ),
+  file: Schema.optionalKey(
+    TrackFileSchema.annotate({ description: 'The file holding the track.' }),
+  ),
+}).annotate({
+  description:
+    'A track: one audio file in a library. The required properties are always sent. The optional ones are\nextras, sent only when named in `include`. An object extra sends only the members named, as in\n`include=audio.bitRate`, or all of them when named alone. `x-sortable` marks the properties a track list can\nsort by.\n',
+})
+
+export type TrackSchema = Schema.Schema.Type<typeof TrackSchema>
+
+export const TrackListSchema = Schema.Struct({
+  items: Schema.Array(TrackSchema).annotate({
+    description: 'Tracks on this page, in the requested order.',
+  }),
+  total: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'Total number of tracks matching the request, ignoring pagination.',
+  }),
+  offset: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'Zero-based index of the first returned item.',
+  }),
+  limit: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'Maximum number of items in this page.',
+  }),
+  seed: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'The seed of a random order, present only for `sort=random`. Send it back as `seed` to get the same order on later pages.',
+    }),
+  ),
+}).annotate({ description: 'A page of tracks.' })
+
+export type TrackListSchema = Schema.Schema.Type<typeof TrackListSchema>
+
+export const TrackResponseSchema = Schema.Struct({ item: TrackSchema }).annotate({
+  description:
+    'One track, under `item`, so the response can gain top-level members later without breaking clients.',
+})
+
+export type TrackResponseSchema = Schema.Schema.Type<typeof TrackResponseSchema>

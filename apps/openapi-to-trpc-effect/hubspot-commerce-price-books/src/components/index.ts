@@ -35,11 +35,13 @@ export const PriceUpdateEntrySchema = Schema.Struct({
       jsonSchemaExamples: [null],
     }),
   ),
-  price: Schema.Struct({}).annotate({
-    description:
-      'An object representing the price details for the entry. The specific structure of this object is not detailed in the specification.',
-    jsonSchemaExamples: [null],
-  }),
+  price: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        'An object representing the price details for the entry. The specific structure of this object is not detailed in the specification.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
 }).annotate({ jsonSchemaExamples: [null] })
 
 export type PriceUpdateEntrySchema = Schema.Schema.Type<typeof PriceUpdateEntrySchema>
@@ -61,16 +63,31 @@ export const PriceBookItemUpdateRequestSchema = Schema.Struct({
       jsonSchemaExamples: [null],
     }),
   ),
-  billingFrequency: Schema.Struct({}).annotate({
-    description:
-      'An object specifying the frequency at which billing occurs for the price book item.',
-    jsonSchemaExamples: [null],
-  }),
-  billingPeriod: Schema.Struct({}).annotate({
-    description:
-      'An object specifying the period over which billing occurs for the price book item.',
-    jsonSchemaExamples: [null],
-  }),
+  billingFrequency: Schema.optionalKey(
+    Schema.Literals([
+      'ANNUALLY',
+      'BIWEEKLY',
+      'MONTHLY',
+      'PER_FIVE_YEARS',
+      'PER_FOUR_YEARS',
+      'PER_SIX_MONTHS',
+      'PER_THREE_YEARS',
+      'PER_TWO_YEARS',
+      'QUARTERLY',
+      'WEEKLY',
+    ]).annotate({
+      description:
+        'An object specifying the frequency at which billing occurs for the price book item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  billingPeriod: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'An object specifying the period over which billing occurs for the price book item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
   customProperties: Schema.Record(
     Schema.String,
     Schema.String.annotate({ jsonSchemaExamples: [null] }),
@@ -80,10 +97,12 @@ export const PriceBookItemUpdateRequestSchema = Schema.Struct({
     jsonSchemaExamples: [null],
   }),
   pricing: Schema.optionalKey(PricingUpdateRequestSchema),
-  status: Schema.Struct({}).annotate({
-    description: 'An object indicating the current status of the price book item.',
-    jsonSchemaExamples: [null],
-  }),
+  status: Schema.optionalKey(
+    Schema.Literals(['active', 'inactive']).annotate({
+      description: 'An object indicating the current status of the price book item.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
 }).annotate({ jsonSchemaExamples: [null] })
 
 export type PriceBookItemUpdateRequestSchema = Schema.Schema.Type<
@@ -821,14 +840,18 @@ export const PriceBookUpdateRequestSchema = Schema.Struct({
       'An object containing custom properties for the price book, where each key is a property name and the value is a string.',
     jsonSchemaExamples: [null],
   }),
-  description: Schema.Struct({}).annotate({
-    description: 'An object representing the description of the price book to be updated.',
-    jsonSchemaExamples: [null],
-  }),
-  name: Schema.Struct({}).annotate({
-    description: 'An object representing the name of the price book to be updated.',
-    jsonSchemaExamples: [null],
-  }),
+  description: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the description of the price book to be updated.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  name: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An object representing the name of the price book to be updated.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
   supportedCurrencies: Schema.optionalKey(
     Schema.Array(Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
       description: 'An array of strings representing the currencies supported by the price book.',

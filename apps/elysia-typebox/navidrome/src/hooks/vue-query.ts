@@ -5,7 +5,7 @@ import type {
   UseMutationOptions,
   QueryClient,
 } from '@tanstack/vue-query'
-import { toValue } from 'vue'
+import { computed, toValue } from 'vue'
 import type { MaybeRefOrGetter } from 'vue'
 import { client } from '../lib'
 
@@ -27,6 +27,10 @@ export function getOpenapiYamlKey() {
 
 export function getServerKey() {
   return ['server'] as const
+}
+
+export function getTracksKey() {
+  return ['tracks'] as const
 }
 
 export function getServerQueryKey() {
@@ -275,6 +279,65 @@ export function useAuthGrants<
   )
 }
 
+export function getTracksQueryKey(options?: Parameters<typeof client.tracks.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['tracks', '/tracks', keyArgs] as const
+}
+
+export function getTracksQueryOptions(options?: Parameters<typeof client.tracks.get>[0]) {
+  return {
+    queryKey: getTracksQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.tracks.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useTracks<
+  TData = Extract<Awaited<ReturnType<typeof client.tracks.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.tracks.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<Awaited<ReturnType<typeof client.tracks.get>>, { error: null }>['data'],
+          TError,
+          TData,
+          Extract<Awaited<ReturnType<typeof client.tracks.get>>, { error: null }>['data'],
+          ReturnType<typeof getTracksQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.tracks.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getTracksQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.tracks.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
 export function getOpenapiYamlQueryKey() {
   return ['openapi.yaml', '/openapi.yaml'] as const
 }
@@ -413,6 +476,79 @@ export function useDeleteAuthGrantsId<
       ...mutation,
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getTracksIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.tracks>[0]>,
+  options?: Parameters<ReturnType<typeof client.tracks>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['tracks', '/tracks/{id}', toValue(params), keyArgs] as const
+}
+
+export function getTracksIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.tracks>[0]>,
+  options?: Parameters<ReturnType<typeof client.tracks>['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getTracksIdQueryKey(params, options)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client
+        .tracks(toValue(params))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useTracksId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.tracks>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<ReturnType<typeof client.tracks>['get']>>['error'], null>,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.tracks>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.tracks>['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.tracks>['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getTracksIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.tracks>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getTracksIdQueryKey(params, clientOptions)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client
+          .tracks(toValue(params))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
     },
     queryClient,
   )

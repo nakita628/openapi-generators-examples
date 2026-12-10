@@ -662,6 +662,7 @@ export const PmemConfigSchema = Schema.Struct({
   ),
   iommu: Schema.optionalKey(IommuTypeSchema),
   discard_writes: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+  readonly: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
   pci_segment: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
   pci_device_id: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
   id: Schema.optionalKey(Schema.String),

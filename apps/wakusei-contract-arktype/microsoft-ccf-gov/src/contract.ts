@@ -97,7 +97,7 @@ export const contract = {
         proposalId: type('string').and(/^[a-f0-9]{64}$/),
         memberId: type('string')
           .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+          .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
         'api-version?': type('string'),
       }),
     ),
@@ -113,7 +113,7 @@ export const contract = {
         proposalId: type('string').and(/^[a-f0-9]{64}$/),
         memberId: type('string')
           .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+          .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
         'api-version?': type('string'),
       }),
     )
@@ -149,7 +149,7 @@ export const contract = {
       type({
         memberId: type('string')
           .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+          .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
         'api-version?': type('string'),
       }),
     )
@@ -166,7 +166,7 @@ export const contract = {
       type({
         memberId: type('string')
           .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+          .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
         'api-version?': type('string'),
       }),
     ),
@@ -181,7 +181,7 @@ export const contract = {
       type({
         memberId: type('string')
           .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+          .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
         'api-version?': type('string'),
       }),
     )
@@ -223,7 +223,7 @@ export const contract = {
       type({
         memberId: type('string')
           .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+          .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
         'api-version?': type('string'),
       }),
     )
@@ -239,7 +239,7 @@ export const contract = {
       type({
         memberId: type('string')
           .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+          .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
         'api-version?': type('string'),
       }),
     )
@@ -325,7 +325,7 @@ export const contract = {
       type({
         memberId: type('string')
           .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+          .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
         'api-version?': type('string'),
       }),
     )
@@ -350,7 +350,7 @@ export const contract = {
       type({
         nodeId: type('string')
           .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+          .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
         'api-version?': type('string'),
       }),
     )
@@ -398,7 +398,7 @@ export const contract = {
       type({
         userId: type('string')
           .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+          .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
         'api-version?': type('string'),
       }),
     )

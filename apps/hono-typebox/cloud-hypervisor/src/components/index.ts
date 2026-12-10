@@ -388,6 +388,7 @@ export const PmemConfigSchema = Type.Object({
   size: Type.Optional(Type.Integer()),
   iommu: Type.Optional(IommuTypeSchema),
   discard_writes: Type.Optional(Type.Boolean({ default: false })),
+  readonly: Type.Optional(Type.Boolean({ default: false })),
   pci_segment: Type.Optional(Type.Integer()),
   pci_device_id: Type.Optional(Type.Integer()),
   id: Type.Optional(Type.String()),

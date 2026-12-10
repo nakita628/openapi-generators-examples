@@ -18,7 +18,7 @@ export type String = Static<typeof StringSchema>
 
 export const NodeIdSchema = Type.String({
   pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-  maxLength: 104,
+  maxLength: 3552,
 })
 
 export type NodeId = Static<typeof NodeIdSchema>

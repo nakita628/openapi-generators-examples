@@ -2,7 +2,7 @@ import { defineConfig } from 'asphodelos'
 
 export default defineConfig({
   // Polaris Management Service 0.0.1, official OpenAPI spec:
-  // https://github.com/apache/polaris/blob/113cbf18808b0f6d6b0f2c2d3c7516eca2a5a728/spec/polaris-management-service.yml
+  // https://github.com/apache/polaris/blob/1c153e258998c8a1c61e5a3d0540efd7459de1fb/spec/polaris-management-service.yml
   input: 'https://raw.githubusercontent.com/apache/polaris/main/spec/polaris-management-service.yml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },

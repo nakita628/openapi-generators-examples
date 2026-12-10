@@ -38,7 +38,7 @@ export type Cose = typeof CoseSchema.infer
 
 export const MemberIdSchema = type('string')
   .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-  .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters'))
+  .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters'))
   .configure({ ref: 'MemberId' })
 
 export type MemberId = typeof MemberIdSchema.infer
@@ -297,7 +297,7 @@ export type NetworkInterface = typeof NetworkInterfaceSchema.infer
 
 export const NodeIdSchema = type('string')
   .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-  .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters'))
+  .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters'))
   .configure({ ref: 'NodeId' })
 
 export type NodeId = typeof NodeIdSchema.infer
@@ -422,7 +422,7 @@ export type Transaction = typeof TransactionSchema.infer
 
 export const UserIdSchema = type('string')
   .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-  .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters'))
+  .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters'))
   .configure({ ref: 'UserId' })
 
 export type UserId = typeof UserIdSchema.infer

@@ -3,6 +3,7 @@ import { server } from './modules/server'
 import { capabilities } from './modules/capabilities'
 import { openapiJson } from './modules/openapiJson'
 import { auth } from './modules/auth'
+import { tracks } from './modules/tracks'
 import { openapiYaml } from './modules/openapiYaml'
 
 export const app = new Elysia()
@@ -10,6 +11,7 @@ export const app = new Elysia()
   .use(capabilities)
   .use(openapiJson)
   .use(auth)
+  .use(tracks)
   .use(openapiYaml)
 
 if (import.meta.main) {

@@ -84,10 +84,12 @@ export const commerceRouter = t.router({
         customProperties: type({ '[string]': 'string' }).describe(
           'An object containing custom properties for the price book, where each key is a property name and the value is a string.',
         ),
-        description: type({}).describe(
+        'description?': type('string').describe(
           'An object representing the description of the price book to be updated.',
         ),
-        name: type({}).describe('An object representing the name of the price book to be updated.'),
+        'name?': type('string').describe(
+          'An object representing the name of the price book to be updated.',
+        ),
         'supportedCurrencies?': type('string[]').describe(
           'An array of strings representing the currencies supported by the price book.',
         ),
@@ -308,17 +310,19 @@ export const commerceRouter = t.router({
               ctx.mustBe('an int64'),
           ),
         'archived?': 'boolean',
-        billingFrequency: type({}).describe(
+        'billingFrequency?': type(
+          "'ANNUALLY' | 'BIWEEKLY' | 'MONTHLY' | 'PER_FIVE_YEARS' | 'PER_FOUR_YEARS' | 'PER_SIX_MONTHS' | 'PER_THREE_YEARS' | 'PER_TWO_YEARS' | 'QUARTERLY' | 'WEEKLY'",
+        ).describe(
           'An object specifying the frequency at which billing occurs for the price book item.',
         ),
-        billingPeriod: type({}).describe(
+        'billingPeriod?': type('string').describe(
           'An object specifying the period over which billing occurs for the price book item.',
         ),
         customProperties: type({ '[string]': 'string' }).describe(
           'A map of custom property names to their values, allowing for additional customization of the price book item.',
         ),
         'pricing?': PricingUpdateRequestSchema,
-        status: type({}).describe(
+        'status?': type("'active' | 'inactive'").describe(
           'An object indicating the current status of the price book item.',
         ),
       }),

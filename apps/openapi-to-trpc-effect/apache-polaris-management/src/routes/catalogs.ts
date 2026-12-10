@@ -192,7 +192,10 @@ export const catalogsRouter = t.router({
             description:
               'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
           }),
-          properties: Schema.Record(Schema.String, Schema.String),
+          properties: Schema.NullOr(Schema.Record(Schema.String, Schema.String)).annotate({
+            description:
+              'If null, the catalog role properties remain unchanged. Otherwise this map replaces the current catalog role properties, so an empty map clears them.',
+          }),
         }),
       ),
     )

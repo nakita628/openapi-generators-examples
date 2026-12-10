@@ -132,6 +132,8 @@ export const CollectionResponseWithTotalPublicSequenceLiteResponseSchema = Type.
       examples: [null],
     }),
     total: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'The total number of sequences available. It is an integer value.',
       examples: [null],
     }),
@@ -322,6 +324,8 @@ export const PublicSequenceStepDependencyResponseSchema = Type.Object(
       examples: [null],
     }),
     reliesOnStepOrder: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'The order number of the step that this dependency relies on.',
       examples: [null],
     }),
@@ -330,6 +334,8 @@ export const PublicSequenceStepDependencyResponseSchema = Type.Object(
       examples: [null],
     }),
     requiredByStepOrder: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'The order number of the step that requires this dependency.',
       examples: [null],
     }),
@@ -375,16 +381,22 @@ export const PublicSequenceSettingsResponseSchema = Type.Object(
       examples: [null],
     }),
     sendWindowEndMinute: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'The ending minute of the window during which emails can be sent, represented as an integer.',
       examples: [null],
     }),
     sendWindowStartMinute: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'The starting minute of the window during which emails can be sent, represented as an integer.',
       examples: [null],
     }),
     taskReminderMinute: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'The minute at which task reminders are sent, represented as an integer.',
       examples: [null],
     }),
@@ -418,6 +430,8 @@ export const PublicEmailPatternResponseSchema = Type.Object(
     }),
     threadEmailToStepOrder: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           'An integer representing the order of the step to which this email pattern is threaded.',
         examples: [null],
@@ -492,6 +506,8 @@ export const PublicTaskPatternResponseV2Schema = Type.Object(
     ),
     threadEmailToStepOrder: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           'An integer representing the order of the step to which this email thread relates.',
         examples: [null],
@@ -538,6 +554,8 @@ export const PublicSequenceStepResponseV2Schema = Type.Object(
       examples: [null],
     }),
     stepOrder: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'An integer indicating the order of this step within the sequence.',
       examples: [null],
     }),
@@ -665,6 +683,8 @@ export const PublicSequenceEmailPatternRequestSchema = Type.Object(
     }),
     threadEmailToStepOrder: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           'An integer indicating the step order to which the email should be threaded. This property is optional.',
         examples: [null],
@@ -682,6 +702,8 @@ export const PublicSequenceEngagementTriggersRequestSchema = Type.Object(
   {
     numberOfClicks: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           'An integer representing the number of times links within an email must be clicked to trigger an engagement action.',
         examples: [null],
@@ -689,6 +711,8 @@ export const PublicSequenceEngagementTriggersRequestSchema = Type.Object(
     ),
     numberOfOpens: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           'An integer representing the number of times an email must be opened to trigger an engagement action.',
         examples: [null],
@@ -814,6 +838,8 @@ export const PublicSequenceEnrollmentStatusByStepResponseSchema = Type.Object(
       examples: [null],
     }),
     currentStepOrder: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'An integer indicating the order of the current step in the sequence.',
       examples: [null],
     }),
@@ -889,6 +915,8 @@ export const PublicSequenceStepPerformanceResponseSchema = Type.Object(
       examples: [null],
     }),
     stepOrder: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'An integer representing the order of the step within the sequence.',
       examples: [null],
     }),
@@ -1043,6 +1071,8 @@ export type PublicSequencePerformanceResponse = Static<
 export const PublicSequenceStepDependencyRequestSchema = Type.Object(
   {
     branchNumber: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'An integer indicating the branch number associated with the dependency.',
       examples: [null],
     }),
@@ -1059,11 +1089,15 @@ export const PublicSequenceStepDependencyRequestSchema = Type.Object(
       },
     ),
     reliesOnStepOrder: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'An integer representing the order of the step that is relied upon by another step.',
       examples: [null],
     }),
     requiredByStepOrder: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'An integer representing the order of the step that requires the dependency.',
       examples: [null],
     }),
@@ -1102,20 +1136,28 @@ export const PublicSequenceSettingsRequestSchema = Type.Object(
       examples: [null],
     }),
     sendWindowEndMinute: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'An integer representing the end minute of the window during which emails can be sent.',
       examples: [null],
     }),
     sendWindowStartMinute: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'An integer representing the start minute of the window during which emails can be sent.',
       examples: [null],
     }),
     taskCreationMinute: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'An integer indicating the minute at which tasks should be created.',
       examples: [null],
     }),
     taskReminderMinute: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'An integer indicating the minute at which task reminders should be sent.',
       examples: [null],
     }),
@@ -1181,6 +1223,8 @@ export const PublicSequenceTaskPatternRequestSchema = Type.Object(
     ),
     threadEmailToStepOrder: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           'An integer representing the order of the step to which the email should be threaded.',
         examples: [null],
@@ -1201,6 +1245,8 @@ export const PublicSequenceStepVariantRequestSchema = Type.Object(
     emailPattern: Type.Optional(PublicSequenceEmailPatternRequestSchema),
     taskPattern: Type.Optional(PublicSequenceTaskPatternRequestSchema),
     variantOrdinal: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'An integer indicating the order of this variant among other variants of the same step.',
       examples: [null],
@@ -1227,6 +1273,8 @@ export const PublicSequenceStepRequestSchema = Type.Object(
       },
     ),
     branchNumber: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'An integer representing the branch number of this step, used for branching logic in sequences.',
       examples: [null],
@@ -1255,6 +1303,8 @@ export const PublicSequenceStepRequestSchema = Type.Object(
     }),
     emailPattern: Type.Optional(PublicSequenceEmailPatternRequestSchema),
     stepOrder: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'An integer indicating the order of the step within the sequence.',
       examples: [null],
     }),
@@ -1323,6 +1373,8 @@ export const PublicTaskPatternResponseSchema = Type.Object(
     ),
     queueId: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'An integer representing the ID of the queue to which this task belongs.',
         examples: [null],
       }),
@@ -1364,6 +1416,8 @@ export const PublicTaskPatternResponseSchema = Type.Object(
     ),
     threadEmailToStepOrder: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'An integer indicating the step order to which this email task is threaded.',
         examples: [null],
       }),
@@ -1410,6 +1464,8 @@ export const PublicSequenceStepResponseSchema = Type.Object(
       examples: [null],
     }),
     stepOrder: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'An integer indicating the order of this step within the sequence.',
       examples: [null],
     }),
@@ -1497,7 +1553,11 @@ export const Oauth2SecurityScheme = {
       user: ['public', 'private'],
       developer: false,
     },
-    'automation.sequences.write': { portal: ['public', 'private'], developer: false },
+    'automation.sequences.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
   },
 }
 

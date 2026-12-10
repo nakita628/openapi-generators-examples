@@ -1072,7 +1072,11 @@ export const Oauth2SecurityScheme = {
       user: ['public', 'private'],
       developer: false,
     },
-    'automation.sequences.write': { portal: ['public', 'private'], developer: false },
+    'automation.sequences.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
   },
 }
 

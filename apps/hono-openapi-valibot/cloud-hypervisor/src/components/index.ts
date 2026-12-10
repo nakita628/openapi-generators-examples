@@ -622,6 +622,7 @@ export const PmemConfigSchema = v.pipe(
     ),
     iommu: v.optional(IommuTypeSchema),
     discard_writes: v.optional(v.boolean(), false),
+    readonly: v.optional(v.boolean(), false),
     pci_segment: v.optional(v.pipe(v.number(), v.integer())),
     pci_device_id: v.optional(v.pipe(v.number(), v.integer())),
     id: v.optional(v.string()),

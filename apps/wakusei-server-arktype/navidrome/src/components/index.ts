@@ -212,3 +212,187 @@ export const PasswordChangeRequestSchema = type({
 }).describe("Change the caller's own password.")
 
 export type PasswordChangeRequestSchema = typeof PasswordChangeRequestSchema.infer
+
+export const EntityRefSchema = type({
+  id: type('string').describe('Id of the referenced resource.'),
+  name: type('string').describe('Display name of the referenced resource.'),
+}).describe('A reference to another resource by id, with its display name.')
+
+export type EntityRefSchema = typeof EntityRefSchema.infer
+
+export const TrackParticipantSchema = type({
+  id: type('string').describe('Artist id.'),
+  name: type('string').describe('Artist name.'),
+  subRole: type('string | null').describe(
+    'Refinement of the role, for example the instrument of a `performer`. Null when the credit has none.',
+  ),
+}).describe('An artist credited on a track in a given role.')
+
+export type TrackParticipantSchema = typeof TrackParticipantSchema.infer
+
+export const TrackReplayGainSchema = type({
+  'trackGain?': type('number | null').describe('Track gain in dB. Null when the file has none.'),
+  'trackPeak?': type('number | null').describe(
+    'Track peak, as a linear amplitude. Null when the file has none.',
+  ),
+  'albumGain?': type('number | null').describe('Album gain in dB. Null when the file has none.'),
+  'albumPeak?': type('number | null').describe(
+    'Album peak, as a linear amplitude. Null when the file has none.',
+  ),
+}).describe("ReplayGain values read from the file's tags.")
+
+export type TrackReplayGainSchema = typeof TrackReplayGainSchema.infer
+
+export const TrackMusicBrainzSchema = type({
+  'recordingId?': type('string | null').describe('MusicBrainz recording id.'),
+  'releaseTrackId?': type('string | null').describe('MusicBrainz release track id.'),
+  'albumId?': type('string | null').describe('MusicBrainz release id.'),
+  'releaseGroupId?': type('string | null').describe('MusicBrainz release group id.'),
+  'artistIds?': type({ '[string]': 'string' }).describe(
+    "MusicBrainz artist id of each of the track's artists, release artists and other participants that has one, keyed by its `id` in `artists`, `releaseArtists` and `participants`.",
+  ),
+}).describe(
+  "MusicBrainz identifiers read from the file's tags. Each single id is null when the file has none.",
+)
+
+export type TrackMusicBrainzSchema = typeof TrackMusicBrainzSchema.infer
+
+export const TrackAudioSchema = type({
+  'codec?': type('string | null').describe(
+    'Codec name, for example `alac` or `aac`, both found in `m4a` files.',
+  ),
+  'bitRate?': type('number.integer | null').describe('Bit rate in kbps.'),
+  'sampleRate?': type('number.integer | null').describe('Sample rate in Hz.'),
+  'bitDepth?': type('number.integer | null').describe('Bits per sample. Null for lossy formats.'),
+  'channels?': type('number.integer | null').describe('Number of audio channels.'),
+}).describe('Properties of the audio stream in the file. Each is null when unknown.')
+
+export type TrackAudioSchema = typeof TrackAudioSchema.infer
+
+export const TrackDatesSchema = type({
+  'recordingDate?': type('string | null').describe(
+    'Recording date. When the file has none, the original date, else the release date. When the file has an original date but no release date, and a recording date not before the original date, the server reads that recording date as the release date (a common tagging habit): it sends it as `releaseDate`, and the original date here.',
+  ),
+  'originalDate?': type('string | null').describe('Original release date.'),
+  'releaseDate?': type('string | null').describe('Release date of this edition.'),
+}).describe(
+  "Dates from the file's tags: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. Each is null when the file has none.",
+)
+
+export type TrackDatesSchema = typeof TrackDatesSchema.infer
+
+export const TrackLibrarySchema = type({
+  'id?': type('string').describe('Library id.'),
+  'name?': type('string').describe('Library name.'),
+  'path?': type('string').describe(
+    "Absolute path of the library's root on the server. Join it with `file.path` to get the file's location.",
+  ),
+}).describe('The library holding the track. Each member is sent only when asked.')
+
+export type TrackLibrarySchema = typeof TrackLibrarySchema.infer
+
+export const TrackFileSchema = type({
+  'path?': type('string').describe("Path of the file, relative to its library's root."),
+  'suffix?': type('string').describe(
+    'File name suffix, lowercase, for example `flac` or `m4a`. One container can have several suffixes.',
+  ),
+  'size?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('File size in bytes.'),
+}).describe('The file holding the track. Each member is sent only when asked.')
+
+export type TrackFileSchema = typeof TrackFileSchema.infer
+
+export const TrackSchema = type({
+  id: type('string').describe('Track id.'),
+  title: type('string').describe(
+    'Track title. Falls back to the file name when the file has no title tag.',
+  ),
+  release: type(EntityRefSchema)
+    .or('null')
+    .describe('The release (album) the track belongs to. Null when the file has no album tag.'),
+  displayArtist: type('string | null').describe(
+    'Track artists as one display string, for example `Artist A feat. Artist B`. Null when the file has no artist tag.',
+  ),
+  artists: type(EntityRefSchema)
+    .array()
+    .describe('Track artists, in tag order. Empty when the file has no artist tag.'),
+  'displayReleaseArtist?': type('string | null').describe(
+    'Release artists as one display string. Null when the track has no release artist.',
+  ),
+  'releaseArtists?': type(EntityRefSchema)
+    .array()
+    .describe('Release artists, in tag order. Empty when the track has no release artist.'),
+  trackNumber: type('number.integer | null').describe(
+    'Track number within its disc. Null when the file has none.',
+  ),
+  discNumber: type('number.integer | null').describe(
+    'Disc number within the release. Null when the file has none.',
+  ),
+  'discSubtitle?': type('string | null').describe(
+    "Subtitle of the track's disc. Null when the file has none.",
+  ),
+  year: type('number.integer | null').describe(
+    'Year of `dates.recordingDate`, so it follows the same rules. Null when the file has no date tags.',
+  ),
+  'genres?': type(EntityRefSchema)
+    .array()
+    .describe("Genres from the file's tags. Empty when it has none."),
+  duration: type('number')
+    .atLeast(-3.4028234663852886e38)
+    .atMost(3.4028234663852886e38)
+    .describe('Duration in seconds.'),
+  'compilation?': type('boolean').describe('Whether the track is part of a compilation.'),
+  'explicitStatus?': type("'explicit' | 'clean' | null").describe(
+    "Explicit-content advisory from the file's tags. Null when the file has none. Open enum.",
+  ),
+  addedAt: type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe(
+    "When the track was added: its first scan time by default; the server can use the file's modification or creation time instead.",
+  ),
+  updatedAt: type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('When the file was last modified.'),
+  'tags?': type({ '[string]': 'string[]' }).describe(
+    'Tags read from the file, by tag name. `include=tags` sends every stored tag; `include=tags.<name>` sends\nonly the named tags, with an empty array for a tag the track does not have, for example\n`include=tags.mood,tags.grouping`. Tags with their own track property, such as `title` or `artist`, are not\nrepeated here, but `genre` is: `genres` sends the same genres with their ids.\n',
+  ),
+  'participants?': type({ '[string]': type(TrackParticipantSchema).array() }).describe(
+    'Every artist credited on the track, by role (`artist`, `releaseartist`, `composer`, ...). New roles may appear.\n`include=participants.<role>` sends only the named roles, with an empty array for a role the track does not\nhave, for example `include=participants.composer`.\n',
+  ),
+  'replayGain?': TrackReplayGainSchema.describe('ReplayGain values.'),
+  'musicBrainz?': TrackMusicBrainzSchema.describe('MusicBrainz identifiers.'),
+  'audio?': TrackAudioSchema.describe('Properties of the audio stream.'),
+  'dates?': TrackDatesSchema.describe("Dates from the file's tags."),
+  'library?': TrackLibrarySchema.describe('The library holding the track.'),
+  'file?': TrackFileSchema.describe('The file holding the track.'),
+}).describe(
+  'A track: one audio file in a library. The required properties are always sent. The optional ones are\nextras, sent only when named in `include`. An object extra sends only the members named, as in\n`include=audio.bitRate`, or all of them when named alone. `x-sortable` marks the properties a track list can\nsort by.\n',
+)
+
+export type TrackSchema = typeof TrackSchema.infer
+
+export const TrackListSchema = type({
+  items: type(TrackSchema).array().describe('Tracks on this page, in the requested order.'),
+  total: type('number.integer').describe(
+    'Total number of tracks matching the request, ignoring pagination.',
+  ),
+  offset: type('number.integer').describe('Zero-based index of the first returned item.'),
+  limit: type('number.integer').describe('Maximum number of items in this page.'),
+  'seed?': type('string').describe(
+    'The seed of a random order, present only for `sort=random`. Send it back as `seed` to get the same order on later pages.',
+  ),
+}).describe('A page of tracks.')
+
+export type TrackListSchema = typeof TrackListSchema.infer
+
+export const TrackResponseSchema = type({ item: TrackSchema }).describe(
+  'One track, under `item`, so the response can gain top-level members later without breaking clients.',
+)
+
+export type TrackResponseSchema = typeof TrackResponseSchema.infer

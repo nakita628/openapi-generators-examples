@@ -131,17 +131,19 @@ export const patchCommercePriceBooks202609PriceBooksPriceBookId = os
           examples: [null],
         }),
       description: z
-        .object({})
+        .string()
         .meta({
           description: 'An object representing the description of the price book to be updated.',
           examples: [null],
-        }),
+        })
+        .exactOptional(),
       name: z
-        .object({})
+        .string()
         .meta({
           description: 'An object representing the name of the price book to be updated.',
           examples: [null],
-        }),
+        })
+        .exactOptional(),
       supportedCurrencies: z
         .array(z.string().meta({ examples: [null] }))
         .meta({
@@ -436,19 +438,32 @@ export const patchCommercePriceBooks202609PriceBooksPriceBookIdItemsPriceBookIte
         .meta({ examples: [null] })
         .exactOptional(),
       billingFrequency: z
-        .object({})
+        .enum([
+          'ANNUALLY',
+          'BIWEEKLY',
+          'MONTHLY',
+          'PER_FIVE_YEARS',
+          'PER_FOUR_YEARS',
+          'PER_SIX_MONTHS',
+          'PER_THREE_YEARS',
+          'PER_TWO_YEARS',
+          'QUARTERLY',
+          'WEEKLY',
+        ])
         .meta({
           description:
             'An object specifying the frequency at which billing occurs for the price book item.',
           examples: [null],
-        }),
+        })
+        .exactOptional(),
       billingPeriod: z
-        .object({})
+        .string()
         .meta({
           description:
             'An object specifying the period over which billing occurs for the price book item.',
           examples: [null],
-        }),
+        })
+        .exactOptional(),
       customProperties: z
         .record(z.string(), z.string().meta({ examples: [null] }))
         .meta({
@@ -458,11 +473,12 @@ export const patchCommercePriceBooks202609PriceBooksPriceBookIdItemsPriceBookIte
         }),
       pricing: PricingUpdateRequestSchema.exactOptional(),
       status: z
-        .object({})
+        .enum(['active', 'inactive'])
         .meta({
           description: 'An object indicating the current status of the price book item.',
           examples: [null],
-        }),
+        })
+        .exactOptional(),
     }),
   )
   .output(PriceBookItemResponseSchema)

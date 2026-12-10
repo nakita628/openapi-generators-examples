@@ -38,7 +38,7 @@ export type Cose = v.InferOutput<typeof CoseSchema>
 export const MemberIdSchema = v.pipe(
   v.string(),
   v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-  v.maxCodePoints(104),
+  v.maxCodePoints(3552),
 )
 
 export type MemberId = v.InferOutput<typeof MemberIdSchema>
@@ -266,7 +266,7 @@ export type NetworkInterface = v.InferOutput<typeof NetworkInterfaceSchema>
 export const NodeIdSchema = v.pipe(
   v.string(),
   v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-  v.maxCodePoints(104),
+  v.maxCodePoints(3552),
 )
 
 export type NodeId = v.InferOutput<typeof NodeIdSchema>
@@ -394,7 +394,7 @@ export type Transaction = v.InferOutput<typeof TransactionSchema>
 export const UserIdSchema = v.pipe(
   v.string(),
   v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-  v.maxCodePoints(104),
+  v.maxCodePoints(3552),
 )
 
 export type UserId = v.InferOutput<typeof UserIdSchema>
@@ -478,7 +478,7 @@ export const getGovMembersProposalsProposalIdBallotsMemberIdHandler = defineHand
     memberId: v.pipe(
       v.string(),
       v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-      v.maxCodePoints(104),
+      v.maxCodePoints(3552),
     ),
   }),
   query: v.object({ 'api-version': v.optional(v.string(), 'latest') }),
@@ -490,7 +490,7 @@ export const postGovMembersProposalsProposalIdBallotsMemberIdSubmitHandler = def
     memberId: v.pipe(
       v.string(),
       v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-      v.maxCodePoints(104),
+      v.maxCodePoints(3552),
     ),
   }),
   query: v.object({ 'api-version': v.optional(v.string(), 'latest') }),
@@ -513,7 +513,7 @@ export const getGovMembersStateDigestsMemberIdHandler = defineHandler({
     memberId: v.pipe(
       v.string(),
       v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-      v.maxCodePoints(104),
+      v.maxCodePoints(3552),
     ),
   }),
   query: v.object({ 'api-version': v.optional(v.string(), 'latest') }),
@@ -525,7 +525,7 @@ export const postGovMembersStateDigestsMemberIdAckHandler = defineHandler({
     memberId: v.pipe(
       v.string(),
       v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-      v.maxCodePoints(104),
+      v.maxCodePoints(3552),
     ),
   }),
   query: v.object({ 'api-version': v.optional(v.string(), 'latest') }),
@@ -536,7 +536,7 @@ export const postGovMembersStateDigestsMemberIdUpdateHandler = defineHandler({
     memberId: v.pipe(
       v.string(),
       v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-      v.maxCodePoints(104),
+      v.maxCodePoints(3552),
     ),
   }),
   query: v.object({ 'api-version': v.optional(v.string(), 'latest') }),
@@ -564,7 +564,7 @@ export const getGovRecoveryEncryptedSharesMemberIdHandler = defineHandler({
     memberId: v.pipe(
       v.string(),
       v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-      v.maxCodePoints(104),
+      v.maxCodePoints(3552),
     ),
   }),
   query: v.object({ 'api-version': v.optional(v.string(), 'latest') }),
@@ -576,7 +576,7 @@ export const postGovRecoveryMembersMemberIdRecoverHandler = defineHandler({
     memberId: v.pipe(
       v.string(),
       v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-      v.maxCodePoints(104),
+      v.maxCodePoints(3552),
     ),
   }),
   query: v.object({ 'api-version': v.optional(v.string(), 'latest') }),
@@ -630,7 +630,7 @@ export const getGovServiceMembersMemberIdHandler = defineHandler({
     memberId: v.pipe(
       v.string(),
       v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-      v.maxCodePoints(104),
+      v.maxCodePoints(3552),
     ),
   }),
   query: v.object({ 'api-version': v.optional(v.string(), 'latest') }),
@@ -647,7 +647,7 @@ export const getGovServiceNodesNodeIdHandler = defineHandler({
     nodeId: v.pipe(
       v.string(),
       v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-      v.maxCodePoints(104),
+      v.maxCodePoints(3552),
     ),
   }),
   query: v.object({ 'api-version': v.optional(v.string(), 'latest') }),
@@ -675,7 +675,7 @@ export const getGovServiceUsersUserIdHandler = defineHandler({
     userId: v.pipe(
       v.string(),
       v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-      v.maxCodePoints(104),
+      v.maxCodePoints(3552),
     ),
   }),
   query: v.object({ 'api-version': v.optional(v.string(), 'latest') }),

@@ -102,7 +102,7 @@ export const getGovMembersProposalsProposalIdBallotsMemberId = os
       proposalId: type('string').and(/^[a-f0-9]{64}$/),
       memberId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
       'api-version?': type('string'),
     }),
   )
@@ -120,7 +120,7 @@ export const postGovMembersProposalsProposalIdBallotsMemberIdSubmit = os
       proposalId: type('string').and(/^[a-f0-9]{64}$/),
       memberId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
       'api-version?': type('string'),
     }),
   )
@@ -160,7 +160,7 @@ export const getGovMembersStateDigestsMemberId = os
     type({
       memberId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
       'api-version?': type('string'),
     }),
   )
@@ -179,7 +179,7 @@ export const postGovMembersStateDigestsMemberIdAck = os
     type({
       memberId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
       'api-version?': type('string'),
     }),
   )
@@ -196,7 +196,7 @@ export const postGovMembersStateDigestsMemberIdUpdate = os
     type({
       memberId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
       'api-version?': type('string'),
     }),
   )
@@ -244,7 +244,7 @@ export const getGovRecoveryEncryptedSharesMemberId = os
     type({
       memberId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
       'api-version?': type('string'),
     }),
   )
@@ -262,7 +262,7 @@ export const postGovRecoveryMembersMemberIdRecover = os
     type({
       memberId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
       'api-version?': type('string'),
     }),
   )
@@ -366,7 +366,7 @@ export const getGovServiceMembersMemberId = os
     type({
       memberId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
       'api-version?': type('string'),
     }),
   )
@@ -395,7 +395,7 @@ export const getGovServiceNodesNodeId = os
     type({
       nodeId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
       'api-version?': type('string'),
     }),
   )
@@ -448,7 +448,7 @@ export const getGovServiceUsersUserId = os
     type({
       userId: type('string')
         .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-        .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters')),
+        .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters')),
       'api-version?': type('string'),
     }),
   )

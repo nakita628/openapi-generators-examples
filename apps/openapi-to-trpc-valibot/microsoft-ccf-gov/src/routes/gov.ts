@@ -84,7 +84,7 @@ export const govRouter = t.router({
         memberId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
         'api-version': v.optional(v.string(), 'latest'),
       }),
@@ -99,7 +99,7 @@ export const govRouter = t.router({
         memberId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
         'api-version': v.optional(v.string(), 'latest'),
       }),
@@ -131,7 +131,7 @@ export const govRouter = t.router({
         memberId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
         'api-version': v.optional(v.string(), 'latest'),
       }),
@@ -146,7 +146,7 @@ export const govRouter = t.router({
         memberId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
         'api-version': v.optional(v.string(), 'latest'),
       }),
@@ -160,7 +160,7 @@ export const govRouter = t.router({
         memberId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
         'api-version': v.optional(v.string(), 'latest'),
       }),
@@ -197,7 +197,7 @@ export const govRouter = t.router({
         memberId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
         'api-version': v.optional(v.string(), 'latest'),
       }),
@@ -212,7 +212,7 @@ export const govRouter = t.router({
         memberId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
         'api-version': v.optional(v.string(), 'latest'),
       }),
@@ -278,7 +278,7 @@ export const govRouter = t.router({
         memberId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
         'api-version': v.optional(v.string(), 'latest'),
       }),
@@ -299,7 +299,7 @@ export const govRouter = t.router({
         nodeId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
         'api-version': v.optional(v.string(), 'latest'),
       }),
@@ -337,7 +337,7 @@ export const govRouter = t.router({
         userId: v.pipe(
           v.string(),
           v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-          v.maxCodePoints(104),
+          v.maxCodePoints(3552),
         ),
         'api-version': v.optional(v.string(), 'latest'),
       }),

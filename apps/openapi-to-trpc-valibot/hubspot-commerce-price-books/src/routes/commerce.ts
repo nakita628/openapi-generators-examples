@@ -108,15 +108,21 @@ export const commerceRouter = t.router({
           ),
           v.metadata({ examples: [null] }),
         ),
-        description: v.pipe(
-          v.partial(v.object({})),
-          v.description('An object representing the description of the price book to be updated.'),
-          v.metadata({ examples: [null] }),
+        description: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'An object representing the description of the price book to be updated.',
+            ),
+            v.metadata({ examples: [null] }),
+          ),
         ),
-        name: v.pipe(
-          v.partial(v.object({})),
-          v.description('An object representing the name of the price book to be updated.'),
-          v.metadata({ examples: [null] }),
+        name: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('An object representing the name of the price book to be updated.'),
+            v.metadata({ examples: [null] }),
+          ),
         ),
         supportedCurrencies: v.optional(
           v.pipe(
@@ -434,19 +440,34 @@ export const commerceRouter = t.router({
           v.metadata({ examples: [null] }),
         ),
         archived: v.optional(v.pipe(v.boolean(), v.metadata({ examples: [null] }))),
-        billingFrequency: v.pipe(
-          v.partial(v.object({})),
-          v.description(
-            'An object specifying the frequency at which billing occurs for the price book item.',
+        billingFrequency: v.optional(
+          v.pipe(
+            v.picklist([
+              'ANNUALLY',
+              'BIWEEKLY',
+              'MONTHLY',
+              'PER_FIVE_YEARS',
+              'PER_FOUR_YEARS',
+              'PER_SIX_MONTHS',
+              'PER_THREE_YEARS',
+              'PER_TWO_YEARS',
+              'QUARTERLY',
+              'WEEKLY',
+            ]),
+            v.description(
+              'An object specifying the frequency at which billing occurs for the price book item.',
+            ),
+            v.metadata({ examples: [null] }),
           ),
-          v.metadata({ examples: [null] }),
         ),
-        billingPeriod: v.pipe(
-          v.partial(v.object({})),
-          v.description(
-            'An object specifying the period over which billing occurs for the price book item.',
+        billingPeriod: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'An object specifying the period over which billing occurs for the price book item.',
+            ),
+            v.metadata({ examples: [null] }),
           ),
-          v.metadata({ examples: [null] }),
         ),
         customProperties: v.pipe(
           v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
@@ -456,10 +477,12 @@ export const commerceRouter = t.router({
           v.metadata({ examples: [null] }),
         ),
         pricing: v.optional(PricingUpdateRequestSchema),
-        status: v.pipe(
-          v.partial(v.object({})),
-          v.description('An object indicating the current status of the price book item.'),
-          v.metadata({ examples: [null] }),
+        status: v.optional(
+          v.pipe(
+            v.picklist(['active', 'inactive']),
+            v.description('An object indicating the current status of the price book item.'),
+            v.metadata({ examples: [null] }),
+          ),
         ),
       }),
     )

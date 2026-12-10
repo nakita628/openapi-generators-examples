@@ -54,7 +54,7 @@ export type AppLifecycleEventSubscriptionUpsertRequestSchema =
 
 export const AssociationSubscriptionUpsertRequestSchema = type({
   actions: type(
-    "'CREATE' | 'UPDATE' | 'DELETE' | 'MERGE' | 'RESTORE' | 'ASSOCIATION_ADDED' | 'ASSOCIATION_REMOVED' | 'SNAPSHOT' | 'APP_INSTALL' | 'APP_UNINSTALL' | 'ADDED_TO_LIST' | 'REMOVED_FROM_LIST' | 'GDPR_DELETE'",
+    "'CREATE' | 'UPDATE' | 'DELETE' | 'MERGE' | 'RESTORE' | 'MERGE_REVERT' | 'ASSOCIATION_ADDED' | 'ASSOCIATION_REMOVED' | 'SNAPSHOT' | 'APP_INSTALL' | 'APP_UNINSTALL' | 'ADDED_TO_LIST' | 'REMOVED_FROM_LIST' | 'GDPR_DELETE'",
   )
     .array()
     .describe('The actions to track: `ASSOCIATION_ADDED` or `ASSOCIATION_REMOVED`.'),
@@ -219,7 +219,7 @@ export const SubscriptionResponseSchema = type({
     'An object containing overrides for actions, where each key is an action and the value is an ActionOverrideRequest object.',
   ),
   actions: type(
-    "'CREATE' | 'UPDATE' | 'DELETE' | 'MERGE' | 'RESTORE' | 'ASSOCIATION_ADDED' | 'ASSOCIATION_REMOVED' | 'SNAPSHOT' | 'APP_INSTALL' | 'APP_UNINSTALL' | 'ADDED_TO_LIST' | 'REMOVED_FROM_LIST' | 'GDPR_DELETE'",
+    "'CREATE' | 'UPDATE' | 'DELETE' | 'MERGE' | 'RESTORE' | 'MERGE_REVERT' | 'ASSOCIATION_ADDED' | 'ASSOCIATION_REMOVED' | 'SNAPSHOT' | 'APP_INSTALL' | 'APP_UNINSTALL' | 'ADDED_TO_LIST' | 'REMOVED_FROM_LIST' | 'GDPR_DELETE'",
   )
     .array()
     .describe(
@@ -516,7 +516,7 @@ export type FilterResponseSchema = typeof FilterResponseSchema.infer
 
 export const GdprPrivacyDeletionSubscriptionUpsertRequestSchema = type({
   actions: type(
-    "'CREATE' | 'UPDATE' | 'DELETE' | 'MERGE' | 'RESTORE' | 'ASSOCIATION_ADDED' | 'ASSOCIATION_REMOVED' | 'SNAPSHOT' | 'APP_INSTALL' | 'APP_UNINSTALL' | 'ADDED_TO_LIST' | 'REMOVED_FROM_LIST' | 'GDPR_DELETE'",
+    "'CREATE' | 'UPDATE' | 'DELETE' | 'MERGE' | 'RESTORE' | 'MERGE_REVERT' | 'ASSOCIATION_ADDED' | 'ASSOCIATION_REMOVED' | 'SNAPSHOT' | 'APP_INSTALL' | 'APP_UNINSTALL' | 'ADDED_TO_LIST' | 'REMOVED_FROM_LIST' | 'GDPR_DELETE'",
   )
     .array()
     .describe('The actions to track. The only valid action is `GDPR_DELETE`.'),
@@ -541,7 +541,7 @@ export type GdprPrivacyDeletionSubscriptionUpsertRequestSchema =
 
 export const ListMembershipSubscriptionUpsertRequestSchema = type({
   actions: type(
-    "'CREATE' | 'UPDATE' | 'DELETE' | 'MERGE' | 'RESTORE' | 'ASSOCIATION_ADDED' | 'ASSOCIATION_REMOVED' | 'SNAPSHOT' | 'APP_INSTALL' | 'APP_UNINSTALL' | 'ADDED_TO_LIST' | 'REMOVED_FROM_LIST' | 'GDPR_DELETE'",
+    "'CREATE' | 'UPDATE' | 'DELETE' | 'MERGE' | 'RESTORE' | 'MERGE_REVERT' | 'ASSOCIATION_ADDED' | 'ASSOCIATION_REMOVED' | 'SNAPSHOT' | 'APP_INSTALL' | 'APP_UNINSTALL' | 'ADDED_TO_LIST' | 'REMOVED_FROM_LIST' | 'GDPR_DELETE'",
   )
     .array()
     .describe('The actions to track: `ADDED_TO_LIST` or `REMOVED_FROM_LIST`.'),
@@ -587,7 +587,7 @@ export type ListMembershipSubscriptionUpsertRequestSchema =
 
 export const ObjectSubscriptionUpsertRequestSchema = type({
   actions: type(
-    "'CREATE' | 'UPDATE' | 'DELETE' | 'MERGE' | 'RESTORE' | 'ASSOCIATION_ADDED' | 'ASSOCIATION_REMOVED' | 'SNAPSHOT' | 'APP_INSTALL' | 'APP_UNINSTALL' | 'ADDED_TO_LIST' | 'REMOVED_FROM_LIST' | 'GDPR_DELETE'",
+    "'CREATE' | 'UPDATE' | 'DELETE' | 'MERGE' | 'RESTORE' | 'MERGE_REVERT' | 'ASSOCIATION_ADDED' | 'ASSOCIATION_REMOVED' | 'SNAPSHOT' | 'APP_INSTALL' | 'APP_UNINSTALL' | 'ADDED_TO_LIST' | 'REMOVED_FROM_LIST' | 'GDPR_DELETE'",
   )
     .array()
     .describe('The actions to track: `CREATE`, `UPDATE`, `DELETE`, `MERGE`, or `RESTORE`.'),

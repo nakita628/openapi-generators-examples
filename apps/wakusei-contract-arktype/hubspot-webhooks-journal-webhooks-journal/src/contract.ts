@@ -386,7 +386,7 @@ export const contract = {
       tags: ['Advanced'],
       summary: 'Create Snapshot',
       description:
-        'Capture the current state of up to 200 CRM objects. Each snapshot is written to your journal as a `SNAPSHOT` entry, and its progress can be checked with the status endpoint using the returned `snapshotStatusId`. This operation is exempt from daily and ten-secondly rate limits.',
+        "Capture the current state of up to 200 CRM objects. Each snapshot is written to your journal as a `SNAPSHOT` entry, and its progress can be checked with the status endpoint using the returned `snapshotStatusId`. This operation doesn't count toward the standard daily and ten-secondly rate limits, but is limited to 10 requests per second per app.",
       successDescription: 'successful operation',
     })
     .input(CrmObjectSnapshotBatchRequestSchema)

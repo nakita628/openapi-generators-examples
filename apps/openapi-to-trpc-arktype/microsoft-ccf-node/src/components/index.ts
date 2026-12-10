@@ -14,7 +14,7 @@ export type StringSchema = typeof StringSchema.infer
 
 export const NodeIdSchema = type('string')
   .and(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-  .narrow((data, ctx) => [...data].length <= 104 || ctx.mustBe('at most 104 characters'))
+  .narrow((data, ctx) => [...data].length <= 3552 || ctx.mustBe('at most 3552 characters'))
 
 export type NodeIdSchema = typeof NodeIdSchema.infer
 

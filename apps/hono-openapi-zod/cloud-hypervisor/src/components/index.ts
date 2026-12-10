@@ -455,6 +455,7 @@ export const PmemConfigSchema = z
       .exactOptional(),
     iommu: IommuTypeSchema.exactOptional(),
     discard_writes: z.boolean().default(false).exactOptional(),
+    readonly: z.boolean().default(false).exactOptional(),
     pci_segment: z.int().exactOptional(),
     pci_device_id: z.int().exactOptional(),
     id: z.string().exactOptional(),

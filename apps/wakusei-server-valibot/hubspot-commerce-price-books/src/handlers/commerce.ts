@@ -31,8 +31,12 @@ export const getCommercePriceBooks202609PriceBooks = os
         v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),
@@ -42,7 +46,13 @@ export const getCommercePriceBooks202609PriceBooks = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -87,10 +97,14 @@ export const getCommercePriceBooks202609PriceBooksPriceBookId = os
       priceBookId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -98,8 +112,12 @@ export const getCommercePriceBooks202609PriceBooksPriceBookId = os
         v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),
@@ -125,10 +143,14 @@ export const deleteCommercePriceBooks202609PriceBooksPriceBookId = os
       priceBookId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -151,10 +173,14 @@ export const patchCommercePriceBooks202609PriceBooksPriceBookId = os
       priceBookId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -165,15 +191,19 @@ export const patchCommercePriceBooks202609PriceBooksPriceBookId = os
         ),
         v.metadata({ examples: [null] }),
       ),
-      description: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the description of the price book to be updated.'),
-        v.metadata({ examples: [null] }),
+      description: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the description of the price book to be updated.'),
+          v.metadata({ examples: [null] }),
+        ),
       ),
-      name: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object representing the name of the price book to be updated.'),
-        v.metadata({ examples: [null] }),
+      name: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('An object representing the name of the price book to be updated.'),
+          v.metadata({ examples: [null] }),
+        ),
       ),
       supportedCurrencies: v.optional(
         v.pipe(
@@ -204,10 +234,14 @@ export const postCommercePriceBooks202609PriceBooksPriceBookIdActivate = os
       priceBookId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -231,10 +265,14 @@ export const postCommercePriceBooks202609PriceBooksPriceBookIdDeactivate = os
       priceBookId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -258,10 +296,14 @@ export const getCommercePriceBooks202609PriceBooksPriceBookIdItems = os
       priceBookId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -271,7 +313,13 @@ export const getCommercePriceBooks202609PriceBooksPriceBookIdItems = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              format: 'int32',
+              minimum: -2147483648,
+              maximum: 2147483647,
+              examples: [null],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -285,6 +333,11 @@ export const getCommercePriceBooks202609PriceBooksPriceBookIdItems = os
         v.pipe(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', examples: [null] },
+              examples: [null],
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
           ),
@@ -312,10 +365,14 @@ export const postCommercePriceBooks202609PriceBooksPriceBookIdItems = os
       priceBookId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -347,10 +404,14 @@ export const postCommercePriceBooks202609PriceBooksPriceBookIdItemsBatchArchive 
       priceBookId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -381,10 +442,14 @@ export const postCommercePriceBooks202609PriceBooksPriceBookIdItemsBatchCreate =
       priceBookId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -415,10 +480,14 @@ export const postCommercePriceBooks202609PriceBooksPriceBookIdItemsBatchUpdate =
       priceBookId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -449,20 +518,28 @@ export const getCommercePriceBooks202609PriceBooksPriceBookIdItemsPriceBookItemI
       priceBookId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
       priceBookItemId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -470,8 +547,12 @@ export const getCommercePriceBooks202609PriceBooksPriceBookIdItemsPriceBookItemI
         v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),
@@ -480,6 +561,11 @@ export const getCommercePriceBooks202609PriceBooksPriceBookIdItemsPriceBookItemI
         v.pipe(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', examples: [null] },
+              examples: [null],
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
           ),
@@ -507,20 +593,28 @@ export const deleteCommercePriceBooks202609PriceBooksPriceBookIdItemsPriceBookIt
       priceBookId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
       priceBookItemId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -543,20 +637,28 @@ export const patchCommercePriceBooks202609PriceBooksPriceBookIdItemsPriceBookIte
       priceBookId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
       priceBookItemId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),
@@ -564,25 +666,44 @@ export const patchCommercePriceBooks202609PriceBooksPriceBookIdItemsPriceBookIte
         v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean', examples: [null] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           v.metadata({ examples: [null] }),
         ),
       ),
-      billingFrequency: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object specifying the frequency at which billing occurs for the price book item.',
+      billingFrequency: v.optional(
+        v.pipe(
+          v.picklist([
+            'ANNUALLY',
+            'BIWEEKLY',
+            'MONTHLY',
+            'PER_FIVE_YEARS',
+            'PER_FOUR_YEARS',
+            'PER_SIX_MONTHS',
+            'PER_THREE_YEARS',
+            'PER_TWO_YEARS',
+            'QUARTERLY',
+            'WEEKLY',
+          ]),
+          v.description(
+            'An object specifying the frequency at which billing occurs for the price book item.',
+          ),
+          v.metadata({ examples: [null] }),
         ),
-        v.metadata({ examples: [null] }),
       ),
-      billingPeriod: v.pipe(
-        v.partial(v.object({})),
-        v.description(
-          'An object specifying the period over which billing occurs for the price book item.',
+      billingPeriod: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'An object specifying the period over which billing occurs for the price book item.',
+          ),
+          v.metadata({ examples: [null] }),
         ),
-        v.metadata({ examples: [null] }),
       ),
       customProperties: v.pipe(
         v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
@@ -592,10 +713,12 @@ export const patchCommercePriceBooks202609PriceBooksPriceBookIdItemsPriceBookIte
         v.metadata({ examples: [null] }),
       ),
       pricing: v.optional(PricingUpdateRequestSchema),
-      status: v.pipe(
-        v.partial(v.object({})),
-        v.description('An object indicating the current status of the price book item.'),
-        v.metadata({ examples: [null] }),
+      status: v.optional(
+        v.pipe(
+          v.picklist(['active', 'inactive']),
+          v.description('An object indicating the current status of the price book item.'),
+          v.metadata({ examples: [null] }),
+        ),
       ),
     }),
   )
@@ -617,10 +740,14 @@ export const postCommercePriceBooks202609PriceBooksPriceBookIdValidate = os
       priceBookId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [null] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [null] }),
       ),

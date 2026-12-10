@@ -85,7 +85,7 @@ export const govHandler = new Hono()
         proposalId: Type.String({ pattern: '^[a-f0-9]{64}$' }),
         memberId: Type.String({
           pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-          maxLength: 104,
+          maxLength: 3552,
         }),
       }),
     ),
@@ -103,7 +103,7 @@ export const govHandler = new Hono()
         proposalId: Type.String({ pattern: '^[a-f0-9]{64}$' }),
         memberId: Type.String({
           pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-          maxLength: 104,
+          maxLength: 3552,
         }),
       }),
     ),
@@ -137,7 +137,7 @@ export const govHandler = new Hono()
       Type.Object({
         memberId: Type.String({
           pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-          maxLength: 104,
+          maxLength: 3552,
         }),
       }),
     ),
@@ -154,7 +154,7 @@ export const govHandler = new Hono()
       Type.Object({
         memberId: Type.String({
           pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-          maxLength: 104,
+          maxLength: 3552,
         }),
       }),
     ),
@@ -171,7 +171,7 @@ export const govHandler = new Hono()
       Type.Object({
         memberId: Type.String({
           pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-          maxLength: 104,
+          maxLength: 3552,
         }),
       }),
     ),
@@ -211,7 +211,7 @@ export const govHandler = new Hono()
       Type.Object({
         memberId: Type.String({
           pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-          maxLength: 104,
+          maxLength: 3552,
         }),
       }),
     ),
@@ -228,7 +228,7 @@ export const govHandler = new Hono()
       Type.Object({
         memberId: Type.String({
           pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-          maxLength: 104,
+          maxLength: 3552,
         }),
       }),
     ),
@@ -313,7 +313,7 @@ export const govHandler = new Hono()
       Type.Object({
         memberId: Type.String({
           pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-          maxLength: 104,
+          maxLength: 3552,
         }),
       }),
     ),
@@ -338,7 +338,7 @@ export const govHandler = new Hono()
       Type.Object({
         nodeId: Type.String({
           pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-          maxLength: 104,
+          maxLength: 3552,
         }),
       }),
     ),
@@ -383,7 +383,7 @@ export const govHandler = new Hono()
       Type.Object({
         userId: Type.String({
           pattern: '^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$',
-          maxLength: 104,
+          maxLength: 3552,
         }),
       }),
     ),

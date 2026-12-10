@@ -37,7 +37,7 @@ export type Cose = v.InferOutput<typeof CoseSchema>
 export const MemberIdSchema = v.pipe(
   v.string(),
   v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-  v.maxCodePoints(104),
+  v.maxCodePoints(3552),
 )
 
 export type MemberId = v.InferOutput<typeof MemberIdSchema>
@@ -265,7 +265,7 @@ export type NetworkInterface = v.InferOutput<typeof NetworkInterfaceSchema>
 export const NodeIdSchema = v.pipe(
   v.string(),
   v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-  v.maxCodePoints(104),
+  v.maxCodePoints(3552),
 )
 
 export type NodeId = v.InferOutput<typeof NodeIdSchema>
@@ -393,7 +393,7 @@ export type Transaction = v.InferOutput<typeof TransactionSchema>
 export const UserIdSchema = v.pipe(
   v.string(),
   v.regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/),
-  v.maxCodePoints(104),
+  v.maxCodePoints(3552),
 )
 
 export type UserId = v.InferOutput<typeof UserIdSchema>

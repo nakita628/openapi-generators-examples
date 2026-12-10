@@ -36,17 +36,18 @@ export const PriceUpdateEntrySchema = Type.Object(
     }),
     maxQuantity: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The maximum quantity applicable for this price, represented as a string.',
         examples: [null],
       }),
     ),
-    price: Type.Object(
-      {},
-      {
+    price: Type.Optional(
+      Type.Number({
         description:
           'An object representing the price details for the entry. The specific structure of this object is not detailed in the specification.',
         examples: [null],
-      },
+      }),
     ),
   },
   { examples: [null] },
@@ -75,21 +76,33 @@ export const PriceBookItemUpdateRequestSchema = Type.Object(
         examples: [null],
       }),
     ),
-    billingFrequency: Type.Object(
-      {},
-      {
-        description:
-          'An object specifying the frequency at which billing occurs for the price book item.',
-        examples: [null],
-      },
+    billingFrequency: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('ANNUALLY'),
+          Type.Literal('BIWEEKLY'),
+          Type.Literal('MONTHLY'),
+          Type.Literal('PER_FIVE_YEARS'),
+          Type.Literal('PER_FOUR_YEARS'),
+          Type.Literal('PER_SIX_MONTHS'),
+          Type.Literal('PER_THREE_YEARS'),
+          Type.Literal('PER_TWO_YEARS'),
+          Type.Literal('QUARTERLY'),
+          Type.Literal('WEEKLY'),
+        ],
+        {
+          description:
+            'An object specifying the frequency at which billing occurs for the price book item.',
+          examples: [null],
+        },
+      ),
     ),
-    billingPeriod: Type.Object(
-      {},
-      {
+    billingPeriod: Type.Optional(
+      Type.String({
         description:
           'An object specifying the period over which billing occurs for the price book item.',
         examples: [null],
-      },
+      }),
     ),
     customProperties: Type.Record(Type.String(), Type.String({ examples: [null] }), {
       description:
@@ -97,12 +110,11 @@ export const PriceBookItemUpdateRequestSchema = Type.Object(
       examples: [null],
     }),
     pricing: Type.Optional(PricingUpdateRequestSchema),
-    status: Type.Object(
-      {},
-      {
+    status: Type.Optional(
+      Type.Union([Type.Literal('active'), Type.Literal('inactive')], {
         description: 'An object indicating the current status of the price book item.',
         examples: [null],
-      },
+      }),
     ),
   },
   { examples: [null] },
@@ -175,6 +187,8 @@ export const PriceEntrySchema = Type.Object(
     }),
     maxQuantity: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           'A string specifying the maximum quantity for which this pricing entry is applicable.',
         examples: [null],
@@ -531,6 +545,8 @@ export const BatchResponsePriceBookItemResponseWithErrorsSchema = Type.Object(
     ),
     numErrors: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description: 'The number of errors encountered during the batch operation.',
         examples: [null],
       }),
@@ -581,7 +597,9 @@ export const BatchResponseSimplePublicObjectIdWithErrorsSchema = Type.Object(
     links: Type.Optional(
       Type.Record(Type.String(), Type.String({ examples: [null] }), { examples: [null] }),
     ),
-    numErrors: Type.Optional(Type.Integer({ examples: [null] })),
+    numErrors: Type.Optional(
+      Type.Integer({ minimum: -2147483648, maximum: 2147483647, examples: [null] }),
+    ),
     requestedAt: Type.Optional(Type.String({ format: 'date-time', examples: [null] })),
     results: Type.Array(SimplePublicObjectIdSchema, { examples: [null] }),
     startedAt: Type.String({ format: 'date-time', examples: [null] }),
@@ -673,6 +691,8 @@ export const PriceBookResponseSchema = Type.Object(
       examples: [null],
     }),
     countOfIncludedProducts: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'The number of products included in this price book.',
       examples: [null],
     }),
@@ -836,19 +856,17 @@ export const PriceBookUpdateRequestSchema = Type.Object(
         'An object containing custom properties for the price book, where each key is a property name and the value is a string.',
       examples: [null],
     }),
-    description: Type.Object(
-      {},
-      {
+    description: Type.Optional(
+      Type.String({
         description: 'An object representing the description of the price book to be updated.',
         examples: [null],
-      },
+      }),
     ),
-    name: Type.Object(
-      {},
-      {
+    name: Type.Optional(
+      Type.String({
         description: 'An object representing the name of the price book to be updated.',
         examples: [null],
-      },
+      }),
     ),
     supportedCurrencies: Type.Optional(
       Type.Array(Type.String({ examples: [null] }), {

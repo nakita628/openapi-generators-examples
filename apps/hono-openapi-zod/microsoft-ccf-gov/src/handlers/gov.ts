@@ -148,7 +148,7 @@ export const govHandler = new Hono()
         memberId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
       }),
     ),
     validator('query', z.object({ 'api-version': z.string().default('latest').exactOptional() })),
@@ -174,7 +174,7 @@ export const govHandler = new Hono()
         memberId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
       }),
     ),
     validator('query', z.object({ 'api-version': z.string().default('latest').exactOptional() })),
@@ -233,7 +233,7 @@ export const govHandler = new Hono()
         memberId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
       }),
     ),
     validator('query', z.object({ 'api-version': z.string().default('latest').exactOptional() })),
@@ -255,7 +255,7 @@ export const govHandler = new Hono()
         memberId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
       }),
     ),
     validator('query', z.object({ 'api-version': z.string().default('latest').exactOptional() })),
@@ -280,7 +280,7 @@ export const govHandler = new Hono()
         memberId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
       }),
     ),
     validator('query', z.object({ 'api-version': z.string().default('latest').exactOptional() })),
@@ -363,7 +363,7 @@ export const govHandler = new Hono()
         memberId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
       }),
     ),
     validator('query', z.object({ 'api-version': z.string().default('latest').exactOptional() })),
@@ -388,7 +388,7 @@ export const govHandler = new Hono()
         memberId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
       }),
     ),
     validator('query', z.object({ 'api-version': z.string().default('latest').exactOptional() })),
@@ -548,7 +548,7 @@ export const govHandler = new Hono()
         memberId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
       }),
     ),
     validator('query', z.object({ 'api-version': z.string().default('latest').exactOptional() })),
@@ -589,7 +589,7 @@ export const govHandler = new Hono()
         nodeId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
       }),
     ),
     validator('query', z.object({ 'api-version': z.string().default('latest').exactOptional() })),
@@ -663,7 +663,7 @@ export const govHandler = new Hono()
         userId: z
           .string()
           .regex(/^([a-f0-9]{64}|did:key:z[1-9A-HJ-NP-Za-km-z]+)$/)
-          .max(104),
+          .max(3552),
       }),
     ),
     validator('query', z.object({ 'api-version': z.string().default('latest').exactOptional() })),

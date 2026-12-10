@@ -414,6 +414,7 @@ export const PmemConfigSchema = type({
     ),
   'iommu?': IommuTypeSchema,
   'discard_writes?': 'boolean',
+  'readonly?': 'boolean',
   'pci_segment?': 'number.integer',
   'pci_device_id?': 'number.integer',
   'id?': 'string',
